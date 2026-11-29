@@ -32,6 +32,14 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 29 novembre 2026 — Carte : calque « 🪦 קברים » (branche `claude/kevarim`)
+- Demande de Lionel : tous les קברים, avec la religion précisée pour chacun.
+- `tools/build-graves.mjs` (robot `.github/workflows/graves.yml`) → `public/graves/graves.json` : **OpenStreetMap** (historic=tomb + lieux dont le nom commence par « קבר / קברי / ציון / מקאם / נבי / Tomb of / Kever / مقام… ») + **Wikidata** (tombeaux et mausolées ; cénotaphes et mémoriaux exclus). Zone : Israël, Judée-Samarie, Golan. Cimetières exclus.
+- Résultat : 254 tombes — juives 150, musulmanes 52, chrétiennes 7, druzes 8, non précisées 37.
+- **Religion** : tag OSM ou Wikidata (y compris la religion de la personne inhumée, P119), sinon déduite du nom et affichée « (לפי השם) » ; sinon « לא צוין ». Les noms hébreux « קבר … » sans indice musulman ou chrétien sont classés juifs (déduit).
+- `map.html` : bouton 🪦 קברים, filtres par religion avec compteurs (mémorisés), épingles colorées, liste (400 premiers, recherche par nom), fiche (religion et son origine, type de tombe, liens OSM / Wikipédia / Wikidata). `sw.js` : cache `v109`. `tests/map-browser.mjs` : 9 calques.
+- ✅ `graves.test.mjs`, `map-browser` sans échec. 🟡 pas vu sur un vrai téléphone. Limite : OSM et Wikidata ne recensent pas tous les קברי צדיקים ; on peut compléter en ajoutant des tags dans OSM ou une liste source.
+
 ### 29 novembre 2026 — Jérusalem 3D : Siloé, rue des pèlerins, canal, barrage (branche `claude/j3d-shiloah`)
 - **Rue des pèlerins** : la partie fouillée s'arrête maintenant au secteur de Givati. Les fouilles 2023–2024 (Drive « דרך עולי הרגל », §3, et point de guidage de Yosef Kahana) montrent que la rue quitte le canal et monte en diagonale vers les portes sud ; ajout de « המשך דרך עולי הרגל (השערה) », Givati → marches sud, en hypothèse.
 - ➕ **Canal de drainage hérodien** (périodes 5–8, attesté) : nouveau type de tracé `channel` (bande sombre + regards), Siloé → Givati → arc de Robinson ; découverte 2006, fouille en tunnel horizontal, marmites, cachette de 70 (Josèphe), en usage jusqu'aux VIIIe–IXe s.
