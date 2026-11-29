@@ -28,7 +28,7 @@ async function progress(now = '2026-10-27T10:00:00') {
 test('référentiel : événements valides (≥ 120, 16 périodes), IDs uniques et stables, ordre chronologique', async () => {
   const H = await lib();
   assert.deepEqual([...H.validate(DATA)], []);
-  const N = DATA.events.length; assert.ok(N >= 120, 'nombre d’événements : ' + N); assert.equal(DATA.periods.length, 16);
+  const N = DATA.events.length; assert.ok(N >= 120, 'nombre d’événements : ' + N); assert.equal(DATA.periods.length, 19);
   assert.equal(new Set(DATA.events.map(e => e.id)).size, N);
   DATA.events.forEach(e => assert.match(e.id, /^[a-z0-9]+(-[a-z0-9]+)*$/, e.id));
   for (let i = 1; i < N; i++) assert.ok(DATA.events[i].year >= DATA.events[i - 1].year, DATA.events[i].id);
@@ -268,4 +268,13 @@ test('quiz : plusieurs périodes et plusieurs types à la fois', async () => {
   assert.equal(H.typeList('multi,order').join(), 'multiPeriod,multiBefore,first,century');
   assert.equal(H.typeList('xx'), H.TYPE_GROUPS.mix);
   assert.equal(H.pool(DATA, { period: 'all' }).length, DATA.events.length);
+});
+
+test('frise : passage d’un royaume à l’autre (croisés, Ayyoubides, Mamelouks, Ottomans)', () => {
+  const P = Object.fromEntries(DATA.periods.map(p => [p.id, p])), E = Object.fromEntries(DATA.events.map(e => [e.id, e]));
+  assert.deepEqual(['crusader', 'ayyubid', 'crusader2', 'mamluk', 'ottoman'].map(k => P[k].range), ['1099–1187 לספירה', '1187–1260 לספירה', '1192–1291 לספירה', '1260–1516/17 לספירה', '1516/17–1800 לספירה']);
+  assert.ok(!P.mamluk_ottoman, 'ancienne période fusionnée supprimée');
+  for (const [id, per] of [['crusaders-jerusalem', 'crusader'], ['hattin', 'ayyubid'], ['jaffa-treaty', 'crusader2'], ['ain-jalut', 'mamluk'], ['fall-of-acre', 'crusader2'], ['ottoman-conquest', 'ottoman']]) assert.equal(E[id].period, per, id);
+  assert.deepEqual(P.ayyubid.parallel, ['crusader2']);
+  assert.equal(P.mamluk.from, 'ayyubid');
 });

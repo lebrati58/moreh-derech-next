@@ -172,9 +172,18 @@
     $('heroStats').innerHTML = `<span>✅ ${mastered}/${DATA.events.length} אירועים שעניתם נכון</span>` + (st && st.points ? `<span>🏆 ${fmt(st.points)} נק׳ במבחנים</span>` : '');
     if (!visible.length) { $('list').innerHTML = '<p class="empty">לא נמצאו אירועים. נסו מילה אחרת או את כל התקופות.</p>'; return; }
     const groups = DATA.periods.map(p => ({ p, evs: visible.filter(e => e.period === p.id) })).filter(g => g.evs.length);
-    $('list').innerHTML = groups.map(({ p, evs }) => `<section class="period" style="${styleP(p.id)}" aria-labelledby="ph-${p.id}">
+    $('list').innerHTML = groups.map(({ p, evs }, gi) => `${handover(gi ? groups[gi - 1].p : null, p)}<section class="period" style="${styleP(p.id)}" aria-labelledby="ph-${p.id}">
       <header class="phead"><span class="pi" aria-hidden="true">${p.icon}</span><div><h2 id="ph-${p.id}">${esc(p.name)}</h2><small>${esc(p.range)} · ${evs.length === 1 ? 'אירוע אחד' : evs.length + ' אירועים'}</small></div><button type="button" class="pq" data-quiz="${p.id}" aria-label="חידון על ${esc(p.name)}">🎯 <span>חידון</span></button></header>
-      <ol class="line">${evs.map(evItem).join('')}</ol></section>`).join('');
+      ${p.note ? `<p class="pnote">↔️ ${esc(p.note)}</p>` : ''}<ol class="line">${evs.map(evItem).join('')}</ol></section>`).join('');
+  }
+  // Passage d'un royaume / d'une époque à l'autre, entre deux sections de la frise.
+  function handover(prev, p) {
+    if (!prev) return '';
+    const start = r => String(r).split('–')[0].replace(/^מ־/, '').trim(), end = r => (String(r).split('–')[1] || '').replace(/\s*(לספירה|לפנה״ס)$/, '').trim();
+    const src = p.from && PER[p.from] ? PER[p.from] : prev; // « from » : le royaume réellement remplacé, quand ce n'est pas la section précédente
+    const par = !p.from && ((p.parallel || []).includes(prev.id) || (prev.parallel || []).includes(p.id));
+    const still = src !== prev && (prev.parallel || []).includes(p.id) ? `<small>↔️ ${esc(prev.short)} ממשיכה עד ${esc(end(prev.range))}</small>` : '';
+    return `<div class="handover${par ? ' par' : ''}" role="separator"><span>${par ? '↔️ במקביל' : '🔄 מעבר שלטון'}</span><b>${esc(src.short)} ← ${esc(p.short)}</b><span class="hy">${esc(start(p.range))}</span>${still}</div>`;
   }
   function evItem(e) {
     const s = status(e.id), tags = [];
