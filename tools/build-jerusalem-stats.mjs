@@ -15,7 +15,8 @@ const q = `[out:json][timeout:180];
 (rel["place"~"^(quarter|neighbourhood)$"](${B});way["place"~"^(quarter|neighbourhood)$"](${B});
  rel["name:en"~"^Old City"](${B});way["name:en"~"^Old City"](${B});
  nwr["amenity"="place_of_worship"](${B});nwr["building"~"^(church|cathedral|chapel|mosque|synagogue)$"](${B});
- way["building"](${B});rel["building"](${B});
+ way["building"](${B});rel["building"](${B});way["barrier"="city_wall"](${B});
+ rel["boundary"](${B});rel["historic"](${B});way["historic"~"district|city"](${B});
  nwr["name:en"~"Temple Mount|Haram|Noble Sanctuary"](${B});nwr["name:he"="הר הבית"](${B}););
 out geom tags;`;
 let j = null;
@@ -41,10 +42,10 @@ function assemble(ways) {
     let guard = 0;
     while (guard++ < 500) {
       const a = ring[0], b = ring[ring.length - 1];
-      if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.01 && ring.length > 3) break;
-      const i = segs.findIndex(s => { const s0 = s[0], s1 = s[s.length - 1]; return Math.hypot(s0[0] - b[0], s0[1] - b[1]) < 0.01 || Math.hypot(s1[0] - b[0], s1[1] - b[1]) < 0.01; });
+      if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 2 && ring.length > 3) break;
+      const i = segs.findIndex(s => { const s0 = s[0], s1 = s[s.length - 1]; return Math.hypot(s0[0] - b[0], s0[1] - b[1]) < 2 || Math.hypot(s1[0] - b[0], s1[1] - b[1]) < 2; });
       if (i < 0) break;
-      let s = segs.splice(i, 1)[0]; if (Math.hypot(s[0][0] - b[0], s[0][1] - b[1]) >= 0.01) s = s.slice().reverse();
+      let s = segs.splice(i, 1)[0]; if (Math.hypot(s[0][0] - b[0], s[0][1] - b[1]) >= 2) s = s.slice().reverse();
       ring = ring.concat(s.slice(1));
     }
     if (ring.length > 3) rings.push(ring);
@@ -63,18 +64,27 @@ const area = P => P.outer.reduce((s, R) => s + ringArea(R), 0) - P.inner.reduce(
 const inPoly = (pt, P) => P.outer.some(R => inRing(pt, R)) && !P.inner.some(R => inRing(pt, R));
 const ptOf = el => el.type === 'node' ? xy(el) : el.center ? xy(el.center) : el.bounds ? xy({ lat: (el.bounds.minlat + el.bounds.maxlat) / 2, lon: (el.bounds.minlon + el.bounds.maxlon) / 2 }) : null;
 
+// ---------- diagnostic : ce qu'OSM appelle quartier / Vieille Ville / mont du Temple ----------
+for (const el of j.elements) { const t = el.tags || {}; const nm = [t.name, t['name:en'], t['name:he']].filter(Boolean).join(' | ');
+  if (t.place || /Quarter|Old City|Temple Mount|Haram|רובע|העיר העתיקה|הר הבית/i.test(nm)) { const P = polygon(el); console.log('DIAG', el.type, el.id, 'place=' + (t.place || ''), 'boundary=' + (t.boundary || ''), 'historic=' + (t.historic || ''), 'landuse=' + (t.landuse || ''), 'amenity=' + (t.amenity || ''), nm.slice(0, 80), P ? 'poly ' + Math.round(area(P)) + ' m²' : (el.type === 'relation' ? 'membres:' + (el.members || []).length + ' geom:' + (el.members || []).filter(m => m.geometry).length : 'pas de polygone')); } }
+
 // ---------- Vieille Ville et quartiers ----------
 const T = el => el.tags || {};
 const QN = { muslim: /Muslim Quarter|הרובע המוסלמי/i, christian: /Christian Quarter|הרובע הנוצרי/i, jewish: /Jewish Quarter|הרובע היהודי/i, armenian: /Armenian Quarter|הרובע הארמני/i };
 const QH = { muslim: 'הרובע המוסלמי', christian: 'הרובע הנוצרי', jewish: 'הרובע היהודי', armenian: 'הרובע הארמני', temple: 'הר הבית' };
 const quarters = {};
 for (const el of j.elements) { const t = T(el), nm = [t.name, t['name:en'], t['name:he']].join(' | ');
-  if (!/^(quarter|neighbourhood)$/.test(t.place || '')) continue;
+  if (!t.place && !t.boundary && !t.historic && !t.landuse) continue;
   for (const [k, rx] of Object.entries(QN)) if (rx.test(nm) && !quarters[k]) { const P = polygon(el); if (P) quarters[k] = { P, osm: el.type[0] + el.id, area: area(P) }; } }
 let temple = null;
 for (const el of j.elements) { const t = T(el); if (!/Temple Mount|Haram|Noble Sanctuary|הר הבית/i.test([t['name:en'], t['name:he'], t.name].join(' '))) continue; const P = polygon(el); if (!P) continue; const a = area(P); if (a > 100000 && a < 200000 && (!temple || a > temple.area)) temple = { P, osm: el.type[0] + el.id, area: a, tags: { amenity: t.amenity, religion: t.religion } }; }
 let old = null;
-for (const el of j.elements) { const t = T(el); if (!/^Old City/i.test(t['name:en'] || '')) continue; const P = polygon(el); if (P) { const a = area(P); if (a > 700000 && a < 1200000 && (!old || a > old.area)) old = { P, osm: el.type[0] + el.id, area: a }; } }
+for (const el of j.elements) { const t = T(el); if (!/^Old City|^העיר העתיקה/i.test(t['name:en'] || t['name:he'] || '')) continue; const P = polygon(el); if (P) { const a = area(P); if (a > 700000 && a < 1200000 && (!old || a > old.area)) old = { P, osm: el.type[0] + el.id, area: a }; } }
+// plan B : contour = anneau des murailles ottomanes (chemins barrier=city_wall de la zone, assemblés)
+if (!old) { const walls = j.elements.filter(el => el.type === 'way' && (el.tags || {}).barrier === 'city_wall' && el.geometry).map(el => el.geometry);
+  const rings = assemble(walls).map(R => ({ outer: [R], inner: [] })).map(P => ({ P, a: area(P) })).filter(x => x.a > 700000 && x.a < 1200000);
+  console.log('murailles :', walls.length, 'chemins →', rings.map(x => Math.round(x.a)).join(', ') || 'aucun anneau fermé');
+  if (rings.length) old = { P: rings[0].P, osm: 'barrier=city_wall', area: rings[0].a }; }
 const qSum = Object.values(quarters).reduce((s, x) => s + x.area, 0);
 console.log('Vieille Ville', old && Math.round(old.area), '· quartiers', Object.keys(quarters).join(','), Math.round(qSum), '· mont du Temple', temple && Math.round(temple.area));
 const OLD_AREA = old ? old.area : qSum + (temple ? temple.area : 0);
