@@ -55,6 +55,28 @@ body.mode2d #plan2d{display:block}body.mode2d #stage{display:none}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:10}
 .lb{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;white-space:nowrap;font-size:12px;font-weight:800;padding:4px 8px;border-radius:9px;background:#0b1230d9;border:1.5px solid var(--c,#fff);color:#fff;cursor:pointer;user-select:none}
 .lb.old{opacity:.75;border-style:dashed}
+.lb.dist{font-size:13px;font-weight:900;padding:5px 10px;background:#0b1230b8;border-width:2px;letter-spacing:.2px}
+.distcard{position:fixed;z-index:21;top:calc(112px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);max-width:min(72vw,520px);padding:7px 14px;border-radius:14px;background:#0b1230e6;border:1px solid var(--line);border-inline-start:5px solid var(--c,#fff);font-size:13px;font-weight:800;line-height:1.35;text-align:center;pointer-events:none}
+.distcard[hidden]{display:none}.distcard small{display:block;font-weight:600;color:var(--soft);font-size:11.5px}
+/* transition entre périodes : l'en-tête glisse, la frise défile */
+@keyframes pflip{0%{opacity:0;transform:translateY(10px);filter:blur(4px)}100%{opacity:1;transform:none;filter:none}}
+.pflip{animation:pflip .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes lbin{0%{opacity:0;transform:translate(-50%,-80%) scale(.9)}100%{opacity:1}}
+.lb.in{animation:lbin .5s ease-out both}
+@media (prefers-reduced-motion:reduce){.pflip,.lb.in{animation:none}}
+/* statistiques */
+.st-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.st-tile{padding:10px 12px;border-radius:12px;background:#121b3f;border:1px solid var(--line)}
+.st-tile b{display:block;font-size:22px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.st-tile span{display:block;font-size:12px;color:var(--soft);margin-top:3px}
+.st-chart{margin:8px 0 14px}.st-row{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.st-row .nm{font-weight:800;display:flex;align-items:center;gap:6px}.st-row .nm i{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.st-bar{height:14px;border-radius:0 4px 4px 0;background:var(--c);min-width:2px}[dir=rtl] .st-bar{border-radius:4px 0 0 4px}
+.st-row .v{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}.st-row .v small{color:var(--soft);font-weight:600}.st-row .v .ex{display:block;font-size:11px}.st-tile strong{color:var(--ink,#fff)}
+.st-row:hover .st-bar{filter:brightness(1.2)}
+table.st{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;margin:6px 0 12px}
+table.st th,table.st td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:start}table.st th{color:var(--soft);font-weight:800}
+table.st td.n{text-align:end}
+.st-note{font-size:12px;color:var(--soft);line-height:1.5}
 .lb.poi{font-size:11px;padding:3px 7px;background:#0b1230c4;border-width:1px;opacity:.95}
 .poibar{position:fixed;z-index:21;left:50%;transform:translateX(-50%);bottom:calc(178px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:999px;background:#0b1230e0;border:1px solid var(--line);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
 .poibar[hidden]{display:none}.poibar::-webkit-scrollbar{display:none}
@@ -161,6 +183,8 @@ body.cinema #museumChip{display:none!important}
   <button type="button" id="bMenu" title="" aria-expanded="false" aria-controls="toolsMenu">☰</button>
 </div>
 <div class="toolsmenu" id="toolsMenu" role="menu">
+  <button type="button" id="bStats"><span class="ti">📊</span><span class="tl"></span></button>
+  <button type="button" id="bDist" aria-pressed="false"><span class="ti">🏳️</span><span class="tl"></span></button>
   <button type="button" id="bCompare" aria-pressed="false"><span class="ti">🧱</span><span class="tl"></span></button>
   <button type="button" id="b2d" aria-pressed="false"><span class="ti" style="font-size:13px;font-weight:900">2D</span><span class="tl"></span></button>
   <button type="button" id="bBase" aria-pressed="false"><span class="ti">🗺️</span><span class="tl"></span></button>
@@ -175,6 +199,7 @@ body.cinema #museumChip{display:none!important}
 <div id="museumChip" hidden role="status" aria-live="polite"></div>
 <div class="legend" id="legend"></div>
 <div class="poibar" id="poiBar" role="group" hidden></div>
+<div class="distcard" id="distCard" hidden></div>
 <section class="periods" aria-label="תקופות">
   <div class="pnow"><button type="button" class="pstep" id="pPrev" aria-label="">‹</button><button type="button" class="pbig" id="pBig" aria-expanded="false" aria-controls="pPick"><span class="pi">🕰️</span><span class="pt"><b id="pName"></b><small id="pDates"></small></span><span class="pv">▾</span></button><button type="button" class="pstep" id="pNext" aria-label="">›</button><button type="button" class="count" id="pCount"></button></div>
   <div class="ppick" id="pPick" hidden></div>

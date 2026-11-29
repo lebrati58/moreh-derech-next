@@ -32,6 +32,15 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-11-29 — Jérusalem 3D : statistiques, sol colorié par pouvoir et quartiers, transitions animées (branche `claude/j3d-stats`)
+- 📊 **Statistiques** (menu Outils) : surface de la Vieille Ville (0,86 km²), bâti total, emprise des synagogues, églises et mosquées (m², part du bâti, nombre, médiane), tableau par quartier, plus grands sites, méthode et limites. Le mont du Temple est compté à part.
+- Données : `tools/build-jerusalem-stats.mjs` (OSM Overpass) lancé par le robot `.github/workflows/jerusalem-stats.yml` → `public/jerusalem3d/stats.json`. Garde-fou : `tests/jerusalem-stats.test.mjs`.
+- Limite connue : OSM est incomplet (par exemple seulement 102 m² de mosquées cartographiées dans le quartier musulman, et des lieux notés par un simple point). C'est affiché comme une estimation, pas comme un recensement.
+- 🏳️ **Pouvoirs et quartiers** : le sol est teinté à la couleur du pouvoir de chaque période. Pour les périodes anciennes, c'est l'enveloppe des murailles de l'époque (schématique). Pour les périodes ottomane et actuelle, ce sont les 4 quartiers et le mont du Temple, avec leurs contours OSM et leurs noms écrits. Le même rendu existe sur le plan 2D.
+- ✨ **Transitions** entre périodes : l'ancienne ville s'enfonce, la nouvelle sort de terre en vague depuis le centre, les étiquettes apparaissent en fondu, l'en-tête s'anime et la frise défile en douceur. Tout est désactivé si l'appareil demande `prefers-reduced-motion`.
+- Tests : `e2e:jerusalem3d` passe en navigateur avec 11 nouvelles vérifications (testé en navigateur, pas encore sur un vrai téléphone). La fluidité de l'animation n'est pas vérifiable en rendu logiciel. Service worker : v111.
+
+
 ### 29 novembre 2026 — Carte : calque « 🪦 קברים » (branche `claude/kevarim`)
 - Demande de Lionel : tous les קברים, avec la religion précisée pour chacun.
 - `tools/build-graves.mjs` (robot `.github/workflows/graves.yml`) → `public/graves/graves.json` : **OpenStreetMap** (historic=tomb + lieux dont le nom commence par « קבר / קברי / ציון / מקאם / נבי / Tomb of / Kever / مقام… ») + **Wikidata** (tombeaux et mausolées ; cénotaphes et mémoriaux exclus). Zone : Israël, Judée-Samarie, Golan. Cimetières exclus.

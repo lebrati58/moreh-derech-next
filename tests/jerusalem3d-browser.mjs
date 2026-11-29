@@ -128,12 +128,35 @@ const dl = page.waitForEvent('download', { timeout: 120000 }).catch(() => null);
 await tool('#bRec'); await page.waitForTimeout(4000); await page.click('#cineStop');
 const file = await dl; ok(file && /\.webm$/.test(file.suggestedFilename()), 'enregistrement : fichier vidéo ' + (file ? file.suggestedFilename() : 'absent'));
 
+// statistiques : lieux de culte de la Vieille Ville
+await tool('#bStats'); await page.waitForSelector('#sBody .st-tile');
+ok((await page.locator('#sBody .st-row').count()) >= 6, 'statistiques : barres par religion (surface bâtie, nombre)');
+ok(/0[.,]86/.test(await page.textContent('#sBody .st-tiles')), 'statistiques : surface de la Vieille Ville ≈ 0,86 km²');
+ok((await page.locator('#sBody table.st tbody tr').count()) === 4, 'statistiques : tableau des 4 quartiers');
+await shot('08-statistiques');
+await page.evaluate(() => document.getElementById('sheet').classList.remove('open'));
+// pouvoirs et quartiers : sol colorié + transition animée
+await tool('#bDist'); await page.waitForTimeout(600);
+ok(await page.isVisible('#distCard') && (await page.textContent('#distCard')).includes('הורדוס'), 'sol colorié : pouvoir de la période (Hérode)');
+await shot('09-pouvoir-herode');
+await page.click('#strip [data-p="12"]'); await page.waitForTimeout(400);
+ok(await page.evaluate(() => document.getElementById('pBig').classList.contains('pflip')), 'transition : en-tête de période animé');
+await page.waitForFunction(() => document.querySelectorAll('.lb.dist').length >= 5, null, { timeout: 60000 });
+ok((await page.textContent('#distCard')).includes('ישראל'), 'sol colorié : période actuelle');
+ok((await page.locator('.lb.dist').allTextContents()).some(t => t.includes('הרובע הארמני')), 'sol colorié : noms des quartiers écrits sur la carte');
+await page.waitForTimeout(1500);
+await shot('10-quartiers-aujourdhui');
 // plan 2D
 await tool('#b2d'); await page.waitForTimeout(500);
 ok(await page.isVisible('#plan2d'), 'plan 2D affiché');
 ok((await page.locator('#plan2d [data-id]').count()) > 3, 'monuments sur le plan 2D');
 await page.click('#strip [data-p="5"]'); await page.waitForTimeout(400);
 await shot('07-plan2d-herodien');
+ok((await page.locator('#plan2d polygon[fill-opacity]').count()) >= 1, 'plan 2D : sol colorié aussi');
+await page.click('#strip [data-p="12"]'); await page.waitForTimeout(800);
+ok((await page.locator('#plan2d text').allTextContents()).some(t => t.includes('הרובע היהודי')), 'plan 2D : quartiers nommés');
+await shot('11-plan2d-quartiers');
+await tool('#bDist');
 
 await browser.close(); server.close();
 if (errors.length) { console.log('\nErreurs :\n' + errors.join('\n')); process.exit(1); }
