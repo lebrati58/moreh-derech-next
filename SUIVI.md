@@ -32,6 +32,19 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-11-29 — « 🗺️ מסע בני ישראל » : l'histoire des Hébreux en cartes, des patriarches à 586 (branche `claude/royaumes`)
+- Demande de Lionel : voir les différences entre les royaumes, à partir de la sortie d'Égypte et des 40 ans dans le désert, avec les parcours, et des sources talmudiques.
+- `public/kingdoms/hebrews.json` : 17 étapes en 4 ères (האבות · יציאת מצרים והמדבר · כיבוש והתנחלות · המלכים). Pour chaque étape : texte en 4 langues, « ce qui change », royaumes et peuples (statut propre, vassal, ennemi ou empire), parcours, lieux, sources.
+  - Sources : cours (שיעור 7 ברזל 1-2, תקציר ברזל, תקציר ברונזה pour ימי האבות), versets (Sefaria), et « 📜 חז״ל » pour 7 étapes (Bereshit Rabba, Houlin 91b, Rachi, Avot 5:4, Taanit 9a/29a, Sota 14a/34b, Berakhot 54a, Baba Batra 122a, Zeva'him 118b).
+  - Les étapes avant Saül sont marquées « מסורת מקראית ». L'emplacement du mont Sinaï et du passage de la mer est dit inconnu (la carte suit la tradition du Djebel Moussa).
+  - Les tracés sont schématiques et l'écran le dit. Les cartes « Biblical Tips » et « Holy Land Atlas » envoyées par Lionel n'ont pas été copiées.
+  - Générateur : `python3 tools/hebrews-map/build.py` (régions et rois dans `base.py`).
+- `public/kingdoms.js` : carte plein écran « parchemin » en SVG, avec la navigation ères → étapes, les parcours animés, la frontière précédente en pointillés, un glissement du doigt pour changer d'étape, et une adresse partageable (`?kg=david`).
+  - Accès depuis la page Histoire : bouton dans l'en-tête, plus « 🗺️ מפה » sur les périodes du bronze et du fer.
+  - Accès depuis la carte d'Israël : bouton 🗺️ dans la frise, qui ouvre l'étape de l'événement choisi.
+- Tests : `tests/kingdoms.test.mjs` (dans `npm test`) et `npm run e2e:kingdoms`, qui passe en navigateur. Pas encore vérifié sur un vrai téléphone. SW v113.
+- Idées pour la suite : dessiner aussi les royaumes sur la vraie carte Leaflet ; continuer après 586 (exil, retour à Sion, Hasmonéens).
+
 ### 2026-11-29 — Jérusalem 3D : statistiques (panneau illustré : carte des quartiers, chiffres-clés, gaufre de 100 carrés, fiches par quartier), sol colorié par pouvoir et quartiers, transitions animées (branche `claude/j3d-stats`)
 - 📊 **Statistiques** (menu Outils) : surface de la Vieille Ville (0,86 km²), bâti total, emprise des synagogues, églises et mosquées (m², part du bâti, nombre, médiane), tableau par quartier, plus grands sites, méthode et limites. Le mont du Temple est compté à part.
 - Données : `tools/build-jerusalem-stats.mjs` (OSM Overpass) lancé par le robot `.github/workflows/jerusalem-stats.yml` → `public/jerusalem3d/stats.json`. Garde-fou : `tests/jerusalem-stats.test.mjs`.
