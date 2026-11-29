@@ -38,7 +38,7 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
   - Sources : cours (שיעור 7 ברזל 1-2, תקציר ברזל, תקציר ברונזה pour ימי האבות), versets (Sefaria), et « 📜 חז״ל » pour 7 étapes (Bereshit Rabba, Houlin 91b, Rachi, Avot 5:4, Taanit 9a/29a, Sota 14a/34b, Berakhot 54a, Baba Batra 122a, Zeva'him 118b).
   - Les étapes avant Saül sont marquées « מסורת מקראית ». L'emplacement du mont Sinaï et du passage de la mer est dit inconnu (la carte suit la tradition du Djebel Moussa).
   - Les tracés sont schématiques et l'écran le dit. Les cartes « Biblical Tips » et « Holy Land Atlas » envoyées par Lionel n'ont pas été copiées.
-  - Générateur : `/tmp/kg/gen2.py`. À recréer dans `tools/` si on veut modifier les données de façon reproductible.
+  - Générateur : `python3 tools/hebrews-map/build.py` (régions et rois dans `base.py`).
 - `public/kingdoms.js` : carte plein écran « parchemin » en SVG, avec la navigation ères → étapes, les parcours animés, la frontière précédente en pointillés, un glissement du doigt pour changer d'étape, et une adresse partageable (`?kg=david`).
   - Accès depuis la page Histoire : bouton dans l'en-tête, plus « 🗺️ מפה » sur les périodes du bronze et du fer.
   - Accès depuis la carte d'Israël : bouton 🗺️ dans la frise, qui ouvre l'étape de l'événement choisi.
