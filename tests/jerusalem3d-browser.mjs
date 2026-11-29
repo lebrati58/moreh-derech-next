@@ -129,11 +129,12 @@ await tool('#bRec'); await page.waitForTimeout(4000); await page.click('#cineSto
 const file = await dl; ok(file && /\.webm$/.test(file.suggestedFilename()), 'enregistrement : fichier vidéo ' + (file ? file.suggestedFilename() : 'absent'));
 
 // statistiques : lieux de culte de la Vieille Ville
-await tool('#bStats'); await page.waitForSelector('#sBody .st-tile');
-ok((await page.locator('#sBody .st-row').count()) >= 6, 'statistiques : barres par religion (surface bâtie, nombre)');
-ok(/0[.,]86/.test(await page.textContent('#sBody .st-tiles')), 'statistiques : surface de la Vieille Ville ≈ 0,86 km²');
-ok((await page.locator('#sBody table.st tbody tr').count()) === 4, 'statistiques : tableau des 4 quartiers');
-await shot('08-statistiques');
+await tool('#bStats'); await page.waitForSelector('#sBody .st-hero-n');
+ok((await page.locator('#sBody .st-waffle i').count()) === 100, 'statistiques : gaufre de 100 carrés par religion');
+ok((await page.locator('#sBody .st-map polygon').count()) >= 6, 'statistiques : carte des quartiers');
+ok(/0[.,]86/.test(await page.textContent('#sBody .st-hero-n')), 'statistiques : surface de la Vieille Ville ≈ 0,86 km²');
+ok((await page.locator('#sBody .st-q').count()) === 4, 'statistiques : fiches des 4 quartiers');
+await page.waitForTimeout(1500); await shot('08-statistiques'); await page.evaluate(() => document.querySelector('#sBody .st-sec').scrollIntoView()); await shot('08b-statistiques-suite');
 await page.evaluate(() => document.getElementById('sheet').classList.remove('open'));
 // pouvoirs et quartiers : sol colorié + transition animée
 await tool('#bDist'); await page.waitForTimeout(600);

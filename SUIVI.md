@@ -32,7 +32,7 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
-### 2026-11-29 — Jérusalem 3D : statistiques, sol colorié par pouvoir et quartiers, transitions animées (branche `claude/j3d-stats`)
+### 2026-11-29 — Jérusalem 3D : statistiques (panneau illustré : carte des quartiers, chiffres-clés, gaufre de 100 carrés, fiches par quartier), sol colorié par pouvoir et quartiers, transitions animées (branche `claude/j3d-stats`)
 - 📊 **Statistiques** (menu Outils) : surface de la Vieille Ville (0,86 km²), bâti total, emprise des synagogues, églises et mosquées (m², part du bâti, nombre, médiane), tableau par quartier, plus grands sites, méthode et limites. Le mont du Temple est compté à part.
 - Données : `tools/build-jerusalem-stats.mjs` (OSM Overpass) lancé par le robot `.github/workflows/jerusalem-stats.yml` → `public/jerusalem3d/stats.json`. Garde-fou : `tests/jerusalem-stats.test.mjs`.
 - Limite connue : OSM est incomplet (par exemple seulement 102 m² de mosquées cartographiées dans le quartier musulman, et des lieux notés par un simple point). C'est affiché comme une estimation, pas comme un recensement.
