@@ -213,6 +213,22 @@ body.cinema #museumChip{display:none!important}
 .ppick[hidden]{display:none}
 .pnow{gap:6px!important;padding:0 10px 6px!important}
 @media(max-width:600px){.pnow .count{display:none}}
+/* Anchor floating controls to the actual timeline height, including wrapped text. */
+.poibar{bottom:calc(var(--periods-height,210px) + 10px)}
+#backChip{bottom:calc(var(--periods-height,210px) + 62px)}
+@media(max-width:600px){
+ .top{flex-wrap:wrap;gap:6px}
+ .top h1{order:3;flex-basis:100%;font-size:14px}
+ .top .langs{margin-inline-start:auto}
+ .tools,.legend{top:calc(100px + env(safe-area-inset-top,0px))}
+ .tools button{width:42px;height:42px}
+ .lb{max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;font-size:11px}
+ .lb small{display:none}
+ .pbig{padding:7px 10px}.pbig b{font-size:15px}
+ .pstep{width:40px;min-height:44px}
+ .eras small{display:none}
+ .eras button{min-height:42px}
+}
 </style>
 </head>
 <body>
