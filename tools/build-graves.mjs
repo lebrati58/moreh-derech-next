@@ -32,7 +32,7 @@ const REL = { jewish: 'jewish', muslim: 'muslim', christian: 'christian', druze:
 // déduction par le nom (seulement si le tag religion manque) : prudente, et signalée dans la fiche
 const byName = s => {
   if (/(^|\s)(St\.?|Saint|Sainte|Santa|הקדוש|הקדושה|כנסיית|Church|Chapel|Abbot|Bishop)(\s|$)/i.test(s)) return 'christian';
-  if (/מקאם|مقام|ضريح|الشيخ|الشيخة|النبي|الولي|سيدنا|الإمام|נבי |Nabi |Nebi |Sheikh|Sheik|שייח|שיח['׳]|ש['׳]יח['׳]|Imam|אימאם|אל-|א־/i.test(s)) return 'muslim';
+  if (/מקאם|مقام|ضريح|الشيخ|الشيخة|النبي|الولي|سيدنا|الإمام|נבי |Nabi |Nebi |Sheikh|Sheik|שייח|שיח['׳]|^שיח |\| שיח |ש['׳]יח['׳]|Imam|אימאם|אל-|א־| א-[א-ת]/i.test(s)) return 'muslim';
   if (/القديس|القديسة|كنيسة|دير /.test(s)) return 'christian';
   if (/רבי |רבנו|הרב |ר' |צדיק|אבינו|אמנו|Rabbi|Kever|Tzadik|הנביא|Rav /i.test(s)) return 'jewish';
   // « קבר / קברי / ציון … » en hébreu, sans indice musulman ou chrétien : tombe juive (déduction signalée « לפי השם »)
@@ -68,6 +68,7 @@ for (const el of j.elements) {
 const WREL = { Q9268: 'jewish', Q432: 'muslim', Q483654: 'muslim', Q9585: 'muslim', Q5043: 'christian', Q9592: 'christian', Q1841: 'christian', Q35032: 'christian', Q101849: 'christian', Q178169: 'druze', Q211077: 'druze', Q1424: 'samaritan', Q205418: 'samaritan', Q81050: 'bahai' };
 const sparql = `SELECT ?item ?coord ?rel ?prel ?he ?en ?ar WHERE {
   { ?item wdt:P31/wdt:P279* wd:Q381885 } UNION { ?item wdt:P31/wdt:P279* wd:Q162875 }
+  FILTER NOT EXISTS { ?item wdt:P31 wd:Q321053 } FILTER NOT EXISTS { ?item wdt:P31 wd:Q5003624 } FILTER NOT EXISTS { ?item wdt:P31 wd:Q575759 }
   SERVICE wikibase:box { ?item wdt:P625 ?coord . bd:serviceParam wikibase:cornerSouthWest "Point(34.2 29.45)"^^geo:wktLiteral . bd:serviceParam wikibase:cornerNorthEast "Point(35.92 33.36)"^^geo:wktLiteral . }
   ?item wdt:P17 ?c . FILTER(?c IN (wd:Q801, wd:Q219060, wd:Q407199, wd:Q36678, wd:Q39760) || ?c = wd:Q858)
   OPTIONAL { ?item wdt:P140 ?rel }
@@ -98,7 +99,7 @@ if (W) {
     const o = byWd.get(it.qid);
     if (o) { if (o.rel === 'unknown' && rel) { o.rel = rel; o.relBy = 'wikidata'; wEnriched++; } if (!o.n.he && it.he) o.n.he = it.he; continue; }
     const name = it.he || it.en || it.ar; if (!name || /^Q\d+$/.test(name)) continue;
-    if (/אנדרט|^יד ל|הנצחה|Memorial|Monument|نصب/i.test(name)) continue; // mémoriaux : pas des tombes
+    if (/אנדרט|^יד |הנצחה|הזיכרון|^גבעת|^מצפה|^גן |^בקעת|Memorial|Monument|نصب/i.test(name)) continue; // mémoriaux et lieux : pas des tombes
     // même tombe déjà venue d'OSM (même nom, à moins de 300 m)
     const near = out.find(x => Math.hypot((x.lat - it.lat) * 111000, (x.lon - it.lon) * 94000) < 300 && [x.n.he, x.n.en, x.n.name].some(v => v && (v === it.he || v === it.en)));
     if (near) { if (!near.wd) near.wd = it.qid; if (near.rel === 'unknown' && rel) { near.rel = rel; near.relBy = 'wikidata'; wEnriched++; } continue; }
