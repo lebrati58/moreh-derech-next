@@ -214,6 +214,17 @@ await page.click('#itl [data-id="gamla_falls"]');
 await page.waitForFunction(() => /גמלא/.test(document.querySelector('.itl-pop')?.textContent || ''), null, { timeout: 15000 });
 await shot('10c-frise-batailles');
 await page.click('#itlBattles');
+// tremblements de terre : icône sismographe à chaque fois + filtre
+const nq = await page.evaluate(() => window.MDTimeline.events.filter(e => e.quake).length);
+ok(nq >= 6 && await page.locator('#itl .ev .qk').count() === nq, 'frise : ' + nq + ' tremblements de terre, chacun avec l’icône 〰');
+await page.click('#itlQuakes');
+const vq = await page.evaluate(() => [...document.querySelectorAll('#itl .ev')].filter(b => getComputedStyle(b).display !== 'none' && !b.querySelector('.qk')).length);
+ok(vq === 0 && await page.locator('#itl .ev .qk:visible').count() >= 1, 'frise : filtre séismes — seuls les tremblements de terre restent');
+await page.click('#itlBig [data-b="3"]'); await page.click('#itlPer [data-e="early_islamic"]'); await page.click('#itl [data-id="earthquake_749"]');
+await page.waitForSelector('.itl-pulse.quake', { timeout: 15000 }); await page.waitForFunction(() => /749/.test(document.querySelector('.itl-pop')?.textContent || ''), null, { timeout: 15000 });
+{ const t = await page.textContent('.itl-pop'), n = await page.locator('.itl-pop .qk').count(); ok(/749/.test(t) && n === 1, 'frise : 749 — bulle avec icône, ondes sur la carte (' + n + ' icône) ' + (/749/.test(t) ? '' : t.slice(0, 80))); }
+await shot('10d-frise-seismes');
+await page.click('#itlQuakes');
 await page.click('#itlHide');
 ok(await page.locator('#itl').isHidden() && await page.locator('.itl-open').isVisible(), 'frise : masquable, bouton pour la rouvrir');
 await page.click('.itl-open');
