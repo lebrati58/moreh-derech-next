@@ -32,6 +32,16 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-11-29 (soir, 3) — Carte d'Israël : frise du temps à 3 étages (branche `claude/frise-carte-3-etages`)
+- Demande de Lionel : « 3 couches » sur la frise de la carte.
+- `israel-timeline.js` :
+  - en bas, 5 grandes ères (mêmes regroupements que la 3D) ;
+  - au milieu, les époques de l'ère choisie, avec le nombre d'événements ;
+  - en haut, seulement les événements de cette époque.
+- Les flèches ‹ › parcourent tous les événements et changent d'ère et d'époque toutes seules. Le filtre ⚔️ marche à chaque étage. Les boutons 🗺️ ⚔️ ✕ sont passés sur la ligne des époques, pour laisser plus de place aux événements.
+- Ajout du libellé manquant « החשמונאים » (les événements hasmonéens n'avaient pas de nom d'époque).
+- Tests : `e2e:map` (3 vérifications de plus, tout est vert) et `e2e:kingdoms` verts en navigateur. SW v116.
+
 ### 2026-11-29 (soir, 2) — « מסע בני ישראל » directement dans la frise de la carte d'Israël (branche `claude/royaumes-carte`)
 - Demande de Lionel : avoir les royaumes « dans la map frise où il y a tout ».
 - `public/kingdoms-map.js` : le bouton 🗺️ de la frise de `map.html` passe en **mode royaumes** sur la vraie carte Leaflet.

@@ -12,12 +12,20 @@ const L = {
   ru: { kg: 'Путь евреев на картах', battles: 'Сражения', more: 'Подробнее', src: 'Источник', title: 'Лента времени', hide: 'Скрыть ленту', show: 'Лента времени', prev: 'Предыдущее событие', next: 'Следующее событие', tradition: 'Предание', d3: '🏛️ В 3D', tour: '🧭 Открыть маршрут', where: 'Место', bce: 'до н. э.', ce: 'н. э.', c: 'ок. ' },
 }[LANG] || {};
 const ERA = {
-  he: { canaanite: 'כנען', iron: 'ימי המקרא', persian: 'פרס', herodian: 'הורדוס', roman: 'רומא', byzantine: 'ביזנטיון', early_islamic: 'האסלאם הקדום', crusader: 'הצלבנים', mamluk: 'האיובים והממלוכים', ottoman: 'העות׳מאנים', mandate: 'המנדט', israel: 'מדינת ישראל' },
-  fr: { canaanite: 'Canaan', iron: 'Époque biblique', persian: 'Perses', herodian: 'Hérode', roman: 'Rome', byzantine: 'Byzance', early_islamic: 'Premiers temps de l’islam', crusader: 'Croisés', mamluk: 'Ayyoubides et Mamelouks', ottoman: 'Ottomans', mandate: 'Mandat', israel: 'État d’Israël' },
-  en: { canaanite: 'Canaan', iron: 'Biblical period', persian: 'Persia', herodian: 'Herod', roman: 'Rome', byzantine: 'Byzantium', early_islamic: 'Early Islam', crusader: 'Crusaders', mamluk: 'Ayyubids and Mamluks', ottoman: 'Ottomans', mandate: 'Mandate', israel: 'State of Israel' },
-  ru: { canaanite: 'Ханаан', iron: 'Библейская эпоха', persian: 'Персия', herodian: 'Ирод', roman: 'Рим', byzantine: 'Византия', early_islamic: 'Ранний ислам', crusader: 'Крестоносцы', mamluk: 'Айюбиды и мамлюки', ottoman: 'Османы', mandate: 'Мандат', israel: 'Государство Израиль' },
+  he: { hasmonean: 'החשמונאים', canaanite: 'כנען', iron: 'ימי המקרא', persian: 'פרס', herodian: 'הורדוס', roman: 'רומא', byzantine: 'ביזנטיון', early_islamic: 'האסלאם הקדום', crusader: 'הצלבנים', mamluk: 'האיובים והממלוכים', ottoman: 'העות׳מאנים', mandate: 'המנדט', israel: 'מדינת ישראל' },
+  fr: { hasmonean: 'Hasmonéens', canaanite: 'Canaan', iron: 'Époque biblique', persian: 'Perses', herodian: 'Hérode', roman: 'Rome', byzantine: 'Byzance', early_islamic: 'Premiers temps de l’islam', crusader: 'Croisés', mamluk: 'Ayyoubides et Mamelouks', ottoman: 'Ottomans', mandate: 'Mandat', israel: 'État d’Israël' },
+  en: { hasmonean: 'Hasmoneans', canaanite: 'Canaan', iron: 'Biblical period', persian: 'Persia', herodian: 'Herod', roman: 'Rome', byzantine: 'Byzantium', early_islamic: 'Early Islam', crusader: 'Crusaders', mamluk: 'Ayyubids and Mamluks', ottoman: 'Ottomans', mandate: 'Mandate', israel: 'State of Israel' },
+  ru: { hasmonean: 'Хасмонеи', canaanite: 'Ханаан', iron: 'Библейская эпоха', persian: 'Персия', herodian: 'Ирод', roman: 'Рим', byzantine: 'Византия', early_islamic: 'Ранний ислам', crusader: 'Крестоносцы', mamluk: 'Айюбиды и мамлюки', ottoman: 'Османы', mandate: 'Мандат', israel: 'Государство Израиль' },
 }[LANG] || {};
 const tx = o => (o && (o[LANG] || o.he)) || '';
+// Frise à 3 étages : grandes ères (en bas) → époques → événements (en haut).
+const BIG = [
+  { eras: ['canaanite', 'iron'], name: { he: 'ימי המקרא', fr: 'Temps bibliques', en: 'Biblical times', ru: 'Библейские времена' } },
+  { eras: ['persian', 'hasmonean', 'herodian'], name: { he: 'בית שני', fr: 'Second Temple', en: 'Second Temple', ru: 'Второй Храм' } },
+  { eras: ['roman', 'byzantine'], name: { he: 'רומא וביזנטיון', fr: 'Rome et Byzance', en: 'Rome and Byzantium', ru: 'Рим и Византия' } },
+  { eras: ['early_islamic', 'crusader', 'mamluk'], name: { he: 'אסלאם וצלבנים', fr: 'Islam et croisades', en: 'Islam and Crusades', ru: 'Ислам и крестоносцы' } },
+  { eras: ['ottoman', 'mandate', 'israel'], name: { he: 'העות׳מאנים ועד היום', fr: 'Des Ottomans à aujourd’hui', en: 'Ottomans to today', ru: 'От османов до наших дней' } }];
+const bigOf = era => Math.max(0, BIG.findIndex(b => b.eras.includes(era)));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // références « 4.1–83 », « 15.331–341 » : gardées de gauche à droite dans un texte hébreu
 const num = h => h.replace(/\d+(?:[.:]\d+)*(?:[–-]\d+(?:[.:]\d+)*)?/g, m => /[.:–-]/.test(m) ? `<bdi dir="ltr">${m}</bdi>` : m);
@@ -47,6 +55,21 @@ body.list-view .itl,body.itl-sheet .itl{display:none}
 .itl .nav.bt{width:auto;padding:0 9px;font-size:13px;font-weight:900}.itl .nav.bt[aria-pressed=true]{background:#c8333a;border-color:#fff}
 .itl-pop details{margin:4px 0 6px}.itl-pop summary{cursor:pointer;font-weight:900;font-size:13px;color:#2a4fa8}.itl-pop details p{margin:6px 0 0}
 .itl-pop .src{display:block;font-size:12px;margin:2px 0 6px;opacity:.85}
+.itl{flex-wrap:wrap}
+.itl .lv{flex:0 0 100%;display:flex;gap:4px;padding:0 8px;box-sizing:border-box}
+.itl .lv.per{gap:6px;align-items:center;padding-top:4px}
+.itl .lv.per .chips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.itl .lv.per .chips::-webkit-scrollbar{display:none}
+.itl .lv.per .tools{flex:none;display:flex;gap:4px}.itl .lv.per .tools .nav{width:34px;height:34px;margin:0;font-size:15px;padding:0;border-radius:10px}
+.itl .lv.per .chips button{all:unset;flex:none;cursor:pointer;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:900;background:color-mix(in srgb,var(--c) 30%,#121b3f);color:#fff;border:1px solid color-mix(in srgb,var(--c) 70%,transparent)}
+.itl .lv.per .chips button[aria-pressed=true]{background:var(--c);color:var(--ink);box-shadow:0 0 0 2px #fff}
+.itl .lv.per .chips.swap{animation:itlswap .35s ease-out}@keyframes itlswap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.itl .lv.big{padding-top:5px}
+.itl .lv.big button{all:unset;box-sizing:border-box;flex:1 1 0;min-width:0;cursor:pointer;text-align:center;padding:6px 3px;border-radius:10px;font-size:11px;font-weight:900;line-height:1.15;color:var(--ink);background:linear-gradient(90deg,var(--a),var(--b));opacity:.5;filter:saturate(.6);transition:opacity .2s,filter .2s}
+[dir=rtl] .itl .lv.big button{background:linear-gradient(270deg,var(--a),var(--b))}
+.itl .lv.big button[aria-pressed=true]{opacity:1;filter:none;box-shadow:0 0 0 2px #fff}
+.itl .lv button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.itl .ev .era{display:none}.itl .strip{padding-top:8px}
+@media (prefers-reduced-motion:reduce){.itl .lv.per .chips.swap{animation:none}}
 .itl .nav.hide{width:30px;font-size:15px;background:#0b1230;margin-inline-end:8px}
 .itl-open{position:fixed;z-index:950;inset-inline-start:72px;bottom:calc(20px + env(safe-area-inset-bottom,0px));border:1px solid #ffffff40;background:#0b1230e6;color:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:900}
 body.list-view .itl-open,body.itl-sheet .itl-open{display:none}
@@ -74,8 +97,10 @@ async function start() {
   bar.innerHTML = `<button type="button" class="nav" id="itlPrev" aria-label="${esc(L.prev)}">‹</button><div class="strip" id="itlStrip" role="group">` +
     E.map((e, i) => { const p = eraColor(e.era), first = e.era !== prevEra; prevEra = e.era;
       return `<button type="button" class="ev${e.kind === 'tradition' ? ' trad' : ''}" data-i="${i}" data-id="${esc(e.id)}" aria-pressed="false" style="--c:${p.c};--ink:${p.ink}"><span class="era">${first ? esc(ERA[e.era] || '') : ''}</span><span class="bar"><b>${e.battle ? '⚔️ ' : ''}${esc(yearLabel(e))}</b><span>${esc(tx(e.title))}</span></span></button>`; }).join('') +
-    `</div><button type="button" class="nav" id="itlNext" aria-label="${esc(L.next)}">›</button><button type="button" class="nav bt" id="itlKg" title="${esc(L.kg)}" aria-label="${esc(L.kg)}">🗺️</button><button type="button" class="nav bt" id="itlBattles" aria-pressed="false" title="${esc(L.battles)}">⚔️</button><button type="button" class="nav hide" id="itlHide" aria-label="${esc(L.hide)}" title="${esc(L.hide)}">✕</button>`;
+    `</div><button type="button" class="nav" id="itlNext" aria-label="${esc(L.next)}">›</button><button type="button" class="nav bt" id="itlKg" title="${esc(L.kg)}" aria-label="${esc(L.kg)}">🗺️</button><button type="button" class="nav bt" id="itlBattles" aria-pressed="false" title="${esc(L.battles)}">⚔️</button><button type="button" class="nav hide" id="itlHide" aria-label="${esc(L.hide)}" title="${esc(L.hide)}">✕</button>` +
+    `<div class="lv per"><div class="chips" id="itlPer" role="group" aria-label="${esc(L.title)}"></div><span class="tools" id="itlTools"></span></div><div class="lv big" id="itlBig" role="group"></div>`;
   document.body.appendChild(bar);
+  ['itlKg', 'itlBattles', 'itlHide'].forEach(id => bar.querySelector('#itlTools').appendChild(bar.querySelector('#' + id))); // outils sur la ligne des époques : plus de place pour les événements
   const openBtn = document.createElement('button'); openBtn.type = 'button'; openBtn.className = 'itl-open'; openBtn.textContent = '⏳ ' + L.show; openBtn.hidden = true; document.body.appendChild(openBtn);
   const $ = id => document.getElementById(id), strip = $('itlStrip');
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -96,9 +121,23 @@ async function start() {
   show(store.get('mdl_itl') !== '0');
 
   const layer = Lf.layerGroup().addTo(map);
-  let cur = -1;
+  let cur = -1, selEra = E[0].era, battleOnly = false;
+  const vis = i => !battleOnly || E[i].battle;
+  // les 3 étages : grande ère → époque → événements de l'époque
+  function levels(swap) {
+    const bi = bigOf(selEra), eras = BIG[bi].eras.filter(k => E.some(e => e.era === k));
+    $('itlBig').innerHTML = BIG.map((b, k) => { const a = eraColor(b.eras[0]), z = eraColor(b.eras[b.eras.length - 1]); return `<button type="button" data-b="${k}" aria-pressed="${k === bi}" style="--a:${a.c};--b:${z.c};--ink:${a.ink}">${esc(tx(b.name))}</button>`; }).join('');
+    const per = $('itlPer'); per.innerHTML = eras.map(k => { const c = eraColor(k); return `<button type="button" data-e="${k}" aria-pressed="${k === selEra}" style="--c:${c.c};--ink:${c.ink}">${esc(ERA[k] || k)} <small>${E.filter(e => e.era === k && vis(E.indexOf(e))).length}</small></button>`; }).join('');
+    if (swap && !matchMedia('(prefers-reduced-motion: reduce)').matches) { per.classList.remove('swap'); void per.offsetWidth; per.classList.add('swap'); }
+    strip.querySelectorAll('.ev').forEach((b, k) => b.classList.toggle('off', E[k].era !== selEra || !vis(k)));
+    strip.scrollLeft = 0; const on = strip.querySelector('.ev[aria-pressed=true]:not(.off)'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    sync();
+  }
+  $('itlBig').addEventListener('click', ev => { const b = ev.target.closest('[data-b]'); if (!b) return; const k = BIG[+b.dataset.b].eras.find(x => E.some(e => e.era === x)); if (k && k !== selEra) { selEra = k; levels(true); } });
+  $('itlPer').addEventListener('click', ev => { const b = ev.target.closest('[data-e]'); if (b && b.dataset.e !== selEra) { selEra = b.dataset.e; levels(); } });
   function select(i, fly = true) {
     if (i < 0 || i >= E.length) return; cur = i; const e = E[i], p = eraColor(e.era);
+    if (e.era !== selEra) { const sw = bigOf(e.era) !== bigOf(selEra); selEra = e.era; levels(sw); }
     strip.querySelectorAll('.ev').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
     const btn = strip.querySelector(`[data-i="${i}"]`); if (btn) btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     layer.clearLayers();
@@ -114,18 +153,17 @@ async function start() {
     const u = new URL(location.href); u.searchParams.set('event', e.id); history.replaceState(history.state, '', u);
   }
   strip.addEventListener('click', ev => { const b = ev.target.closest('[data-i]'); if (b) select(Number(b.dataset.i)); });
-  let battleOnly = false;
-  const vis = i => !battleOnly || E[i].battle;
   const step = d => { let i = cur < 0 ? (d > 0 ? -1 : E.length) : cur; do { i += d; } while (i >= 0 && i < E.length && !vis(i)); if (i >= 0 && i < E.length) select(i); };
   $('itlPrev').onclick = () => step(-1); $('itlNext').onclick = () => step(1);
   $('itlKg').onclick = () => { if (!window.MDKingdoms) return; const y = cur >= 0 ? E[cur].year : null; const o = y != null && y < -500 ? { year: y } : {}; if (window.MDKingdomsMap) MDKingdomsMap.toggle(o); else MDKingdoms.open(o); };
   $('itlBattles').onclick = () => {
     battleOnly = !battleOnly; $('itlBattles').setAttribute('aria-pressed', String(battleOnly));
-    strip.querySelectorAll('.ev').forEach((b, k) => b.classList.toggle('off', !vis(k)));
-    if (cur >= 0 && !vis(cur)) step(1); else if (cur >= 0) strip.querySelector(`[data-i="${cur}"]`).scrollIntoView({ block: 'nearest', inline: 'center' });
+    levels();
+    if (cur >= 0 && !vis(cur)) step(1);
   };
+  levels();
   const want = new URLSearchParams(location.search).get('event'), wi = E.findIndex(e => e.id === want);
   if (wi >= 0) { show(true); setTimeout(() => select(wi), 600); }
-  window.MDTimeline = { events: E, select, get current() { return cur; }, get battleOnly() { return battleOnly; } };
+  window.MDTimeline = { events: E, select, bigOf, get era() { return selEra; }, get current() { return cur; }, get battleOnly() { return battleOnly; } };
 }
 start().catch(e => console.error('frise', e));
