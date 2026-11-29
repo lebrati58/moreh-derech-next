@@ -993,7 +993,10 @@ function loop() {
   if (rec) drawRecFrame();
   // brume proportionnée au cadrage : nette de près, profondeur de champ atmosphérique de loin
   const cd = camera.position.distanceTo(controls.target); scene.fog.near = Math.max(900, cd * 1.3); scene.fog.far = Math.max(5000, cd * 5);
-  const w = innerWidth, h = innerHeight, taken = [];
+  const w = innerWidth, h = innerHeight;
+  const taken = [...document.querySelectorAll('.top,.tools,.legend,.periods,.poibar,#backChip,.distcard')]
+    .filter(el => !el.hidden && el.getClientRects().length)
+    .map(el => { const r = el.getBoundingClientRect(); return [r.left - 6, r.top - 6, r.right + 6, r.bottom + 6]; });
   // étiquettes sans chevauchement : priorité à la sélection, puis aux sites de la période, puis aux murailles, puis aux vestiges
   const order = labels.slice().sort((a, b) => (b.id === selected) - (a.id === selected) || a.pr - b.pr);
   for (const l of order) {
@@ -1001,13 +1004,19 @@ function loop() {
     vtmp.copy(l.p).project(camera);
     let vis = vtmp.z < 1 && vtmp.x > -1.1 && vtmp.x < 1.1 && vtmp.y > -1.1 && vtmp.y < 1.1;
     const sx = (vtmp.x + 1) / 2 * w, sy = (1 - vtmp.y) / 2 * h - l.dy;
-    if (vis) { if (!l.w) { l.w = l.el.offsetWidth || 120; l.h = l.el.offsetHeight || 26; }
+    if (vis) { l.w = l.el.offsetWidth || l.w || 120; l.h = l.el.offsetHeight || l.h || 26;
       const r = [sx - l.w / 2 - 3, sy - l.h - 2, sx + l.w / 2 + 3, sy + 2];
-      if (l.id !== selected && taken.some(t => r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1])) vis = false; else taken.push(r); }
+      if (r[0] < 6 || r[2] > w - 6 || r[1] < 6 || r[3] > h - 6 || taken.some(t => r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1])) vis = false; else taken.push(r); }
     l.el.style.display = vis ? '' : 'none';
     if (vis) l.el.style.transform = `translate(-50%,-100%) translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px)`, l.el.style.left = '0', l.el.style.top = '0';
   }
 }
+
+// Keep floating controls above the timeline as periods, language and viewport change.
+const timelineObserver = new ResizeObserver(entries => {
+  document.documentElement.style.setProperty('--periods-height', `${entries[0].target.getBoundingClientRect().height}px`);
+});
+timelineObserver.observe(document.querySelector('.periods'));
 
 // ---------- lieux de culte et portes d'aujourd'hui (OpenStreetMap, worship.json) ----------
 // Bâtiments actuels sans date de construction connue : affichés seulement à la période 12 (« aujourd'hui »).
