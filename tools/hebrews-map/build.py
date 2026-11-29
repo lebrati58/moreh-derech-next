@@ -129,6 +129,37 @@ ST = [
   'src':[L7,V('שופטים ג','Judges.3'),V('שופטים ד–ה','Judges.4'),V('שופטים ו–ז','Judges.6'),V('שופטים יא','Judges.11'),V('שופטים יג–טז','Judges.13')]},
 ]
 for s in S_KINGS: s['era']=3; s['kind']='hist'; s['view']=NEAR; s.setdefault('routes',[])
+# Jéroboam II et Ozias : l'apogée des deux royaumes (versets), entre Omri et 732
+R['HAMATH']=[(34.55,36.25),(35.35,36.40),(35.35,37.15),(34.55,37.00)]
+R['ARAMN']=[(33.80,35.95),(34.55,36.25),(34.55,37.00),(33.80,36.70)]
+R['PHOEN2']=[(33.56,35.37),(34.10,35.64),(34.55,35.95),(34.55,36.10),(33.80,35.95),(33.56,35.52)]
+VIS=L('לפי מל״ב יד, כח','selon 2 R 14,28','per 2 Kgs 14:28','по 4 Цар 14:28')
+J2={'id':'jeroboam2','era':3,'kind':'hist','year':-786,'view':[29.45,33.95,35.45,37.45],'routes':[],
+ 'yt':L('כ־786–746 לפנה״ס','v. 786–746 av. J.-C.','c. 786–746 BCE','ок. 786–746 до н. э.'),
+ 'title':L('ירבעם השני ועוזיהו — שיא שתי הממלכות','Jéroboam II et Ozias : l’apogée des deux royaumes','Jeroboam II and Uzziah: both kingdoms at their peak','Иеровоам II и Озия: расцвет обоих царств'),
+ 'text':L('ירבעם השני ״השיב את גבול ישראל מלבוא חמת עד ים הערבה״ והשיב את דמשק ואת חמת. בדרום עוזיהו (עזריה) מלך יהודה בונה את אילת, נלחם בפלשתים ופורץ את חומות גת, יבנה ואשדוד, והעמונים נותנים לו מנחה.',
+          'Jéroboam II « rétablit la frontière d’Israël depuis Lebo-Hamath jusqu’à la mer de la Araba » et reprend Damas et Hamath. Au sud, Ozias (Azaria) roi de Juda rebâtit Eilat, combat les Philistins (Gat, Yavné, Ashdod) et reçoit le tribut des Ammonites.',
+          'Jeroboam II “restored Israel’s border from Lebo-Hamath to the Sea of the Arabah” and recovered Damascus and Hamath. In the south Uzziah (Azariah) of Judah rebuilds Elath, fights the Philistines (Gath, Jabneh, Ashdod) and receives tribute from Ammon.',
+          'Иеровоам II «восстановил пределы Израиля от входа в Емаф до моря пустыни» и вернул Дамаск и Емаф. На юге Озия (Азария) Иудейский отстраивает Елаф, воюет с филистимлянами (Гат, Явне, Ашдод), аммонитяне платят ему дань.'),
+ 'chg':[L('+ ישראל: מלבוא חמת עד ים הערבה; דמשק וחמת','+ Israël : de Lebo-Hamath à la mer de la Araba ; Damas et Hamath','+ Israel: Lebo-Hamath to the Sea of the Arabah; Damascus and Hamath','+ Израиль: от Емафа до моря Аравы; Дамаск и Емаф'),
+        L('+ יהודה: אילת, ערי הפלשתים, מס מעמון','+ Juda : Eilat, villes philistines, tribut d’Ammon','+ Judah: Elath, Philistine cities, tribute from Ammon','+ Иудея: Елаф, филистимские города, дань Аммона'),
+        L('⚠️ היקף השליטה בדמשק ובחמת אינו ברור — המפה סכמטית','⚠️ L’étendue du contrôle sur Damas et Hamath est incertaine — carte schématique','⚠️ The extent of control over Damascus and Hamath is unclear — schematic map','⚠️ Степень контроля над Дамаском и Емафом неясна — схема')],
+ 'pol':[pol('israel',['HILLN','GALIL','SHARON','GILEAD']),pol('aram',['ARAM','ARAMN'],'vassal',sub=VIS),pol('aram',['HAMATH'],'vassal',name=L('חמת','Hamath','Hamath','Емаф'),sub=VIS),
+        pol('judah',['BENJ','JUDAH','SHEPH']),pol('edom',['EDOM'],'vassal',sub=L('אילת ליהודה','Eilat à Juda','Elath to Judah','Елаф — Иудее')),pol('phil',['PHIL'],'vassal',sub=L('כפופים ליהודה','soumis à Juda','subject to Judah','подчинены Иудее')),
+        pol('ammon',['AMMON'],'vassal',sub=L('מס ליהודה','tribut à Juda','tribute to Judah','дань Иудее')),pol('moab',['MOAB'],'other'),pol('phoen',['PHOEN','PHOEN2'],'other')],
+ 'caps':[CAP('ירושלים','Jérusalem','Jerusalem','Иерусалим',31.776,35.235),CAP('שומרון','Samarie','Samaria','Самария',32.276,35.19),CAP('דמשק','Damas','Damascus','Дамаск',33.51,36.29),CAP('חמת','Hamath','Hamath','Емаф',35.13,36.75),CAP('אילת','Eilat','Elath','Елаф',29.55,34.97)],
+ 'src':[V('מלכים ב׳ יד, כה — מלבוא חמת עד ים הערבה','II_Kings.14.25'),V('מלכים ב׳ יד, כב — עזריה בונה את אילת','II_Kings.14.22'),V('מלכים ב׳ יד, כח — דמשק וחמת','II_Kings.14.28'),V('דברי הימים ב׳ כו, ב–ח — עוזיהו','II_Chronicles.26.2-8')]}
+S_KINGS.insert([s['id'] for s in S_KINGS].index('tiglath'), J2)
+# villes repères sur toutes les cartes des rois (sans doublon avec les lieux de l'étape)
+CITIES=[('דן','Dan','Dan','Дан',33.249,35.652),('חצור','Hatsor','Hazor','Асор',33.017,35.568),('מגידו','Megiddo','Megiddo','Мегиддо',32.585,35.185),('בית שאן','Beït-Shéan','Beth-shean','Бет-Шеан',32.50,35.50),
+ ('יזרעאל','Jezreel','Jezreel','Изреель',32.557,35.33),('שומרון','Samarie','Samaria','Самария',32.276,35.19),('שכם','Sichem','Shechem','Сихем',32.21,35.28),('בית אל','Béthel','Bethel','Вефиль',31.93,35.22),
+ ('ירושלים','Jérusalem','Jerusalem','Иерусалим',31.776,35.235),('חברון','Hébron','Hebron','Хеврон',31.53,35.10),('לכיש','Lakish','Lachish','Лахиш',31.565,34.85),('גזר','Guézer','Gezer','Гезер',31.859,34.92),
+ ('ערד','Arad','Arad','Арад',31.28,35.125),('באר שבע','Beer-Sheva','Beersheba','Беэр-Шева',31.245,34.84),('עזה','Gaza','Gaza','Газа',31.50,34.46),('אשדוד','Ashdod','Ashdod','Ашдод',31.80,34.65),
+ ('עקרון','Ékron','Ekron','Экрон',31.78,34.85),('יפו','Jaffa','Joppa','Яффа',32.05,34.75),('דור','Dor','Dor','Дор',32.62,34.92),('עכו','Akko','Acco','Акко',32.92,35.08),('צור','Tyr','Tyre','Тир',33.27,35.20),
+ ('צידון','Sidon','Sidon','Сидон',33.56,35.37),('דמשק','Damas','Damascus','Дамаск',33.51,36.29),('רבת עמון','Rabbat-Ammon','Rabbah of Ammon','Равва Аммонитская',31.95,35.93),('רמות גלעד','Ramoth de Galaad','Ramoth-gilead','Рамоф Галаадский',32.43,35.98),
+ ('דיבון','Dibon','Dibon','Дивон',31.50,35.78),('קיר מואב','Kir-Moab','Kir-moab','Кир-Моав',31.18,35.70)]
+CITIES=[{'name':L(a,b,c,d),'lat':la,'lon':lo} for a,b,c,d,la,lo in CITIES]
+
 ERAS=[{'name':L('האבות','Les patriarches','The patriarchs','Праотцы')},{'name':L('יציאת מצרים והמדבר','Sortie d’Égypte et désert','Exodus and desert','Исход и пустыня')},{'name':L('כיבוש והתנחלות','Conquête et installation','Conquest and settlement','Завоевание и поселение')},{'name':L('המלכים','Les rois','The kings','Цари')}]
 GEO.update({
  'seaW':[(31.2,29.0),(31.2,29.9),(31.45,30.35),(31.55,31.0),(31.42,31.81),(31.25,32.3),(31.10,33.0),(31.15,33.8),(31.25,34.28)]+GEO['coast'][1:]+[(34.4,35.8),(35.5,35.8),(36.6,36.15),(36.8,35.6),(36.6,34.6),(36.2,32.5),(36.3,29.0)],
@@ -140,7 +171,18 @@ GEO.update({
  'tigris':[(37.6,42.0),(36.35,43.15),(35.0,43.5),(33.3,44.4),(32.5,45.8),(31.0,47.4),(30.5,47.7)],
 })
 del GEO['coast']
-out={'note':'Tracés schématiques : régions et parcours approximatifs reliant des lieux connus. Les étapes « trad » suivent le récit biblique (versets cités) ; les étapes des rois suivent le cours (שיעור 7, תקציר ברזל) et les versets cités.',
+# rois un par un : chaque roi renvoie à un « état » de la carte (étapes clés + 4 états intermédiaires tirés des versets)
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kings import KINGS
+STATES = {s['id']: s['pol'] for s in S_KINGS}
+base = lambda: [pol('phil',['PHIL'],'other'),pol('phoen',['PHOEN'],'other'),pol('ammon',['AMMON'],'other')]
+STATES['joram'] = [pol('israel',['HILLN','GALIL','SHARON','GILEAD']),pol('judah',['BENJ','JUDAH','SHEPH']),pol('moab',['MOAB'],'other',sub=L('מרד בישראל','révolté contre Israël','rebelled against Israel','восстал')),pol('edom',['EDOM'],'other',sub=L('מרד ביהודה','révolté contre Juda','rebelled against Judah','восстал')),pol('aram',['ARAM'],'enemy')]+base()
+STATES['hazael'] = [pol('israel',['HILLN','GALIL','SHARON']),pol('aram',['ARAM','GILEAD'],'enemy',sub=L('חזאל לוקח את הגלעד','Hazaël prend Galaad','Hazael takes Gilead','Хазаил берёт Галаад')),pol('judah',['BENJ','JUDAH','SHEPH']),pol('moab',['MOAB'],'other'),pol('edom',['EDOM'],'other')]+base()
+STATES['amaziah'] = [pol('israel',['HILLN','GALIL','SHARON','GILEAD']),pol('judah',['BENJ','JUDAH','SHEPH']),pol('edom',['EDOM'],'vassal',sub=L('הסלע נכבשה','Séla prise','Sela taken','Села взята')),pol('moab',['MOAB'],'other'),pol('aram',['ARAM'],'enemy')]+base()
+STATES['babylon'] = [pol('judah',['BENJ','JUDAH','SHEPH'],'vassal',sub=L('כפופה לבבל','vassal de Babylone','vassal of Babylon','вассал Вавилона')),pol('babylon',['HILLN','GALIL','SHARON','GILEAD','ARAM','PHIL','PHOEN'],'empire'),pol('ammon',['AMMON'],'other'),pol('moab',['MOAB'],'other'),pol('edom',['EDOM'],'other')]
+STATES['jeroboam2'] = J2['pol']
+for k in KINGS: assert k['state'] in STATES, k['id']
+out={'kings':KINGS,'states':STATES,'cities':CITIES,'note':'Tracés schématiques : régions et parcours approximatifs reliant des lieux connus. Les étapes « trad » suivent le récit biblique (versets cités) ; les étapes des rois suivent le cours (שיעור 7, תקציר ברזל) et les versets cités.',
      'eras':ERAS,'regions':R,'geo':GEO,'steps':ST+S_KINGS,'colors':C}
 json.dump(out,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','public','kingdoms','hebrews.json'),'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 print(len(ST+S_KINGS))

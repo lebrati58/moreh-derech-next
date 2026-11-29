@@ -32,6 +32,15 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-11-29 (soir) — « מסע בני ישראל » : les rois un par un, et des cartes des rois plus précises (branche `claude/rois-precis`)
+- Demande de Lionel : les rois « aussi précis » que sa carte de Jéroboam II, puis « tous les rois un par un ».
+- **👑 מלך אחר מלך** : 42 rois (Saül, David, Salomon, puis 20 de Juda à droite et 19 d'Israël à gauche, comme dans le cours). Toucher un roi met la carte à l'état de son règne avec ses lieux ; les flèches passent d'un roi au suivant ; l'adresse est partageable (`?kg=king:ahab`).
+  - Pour chaque roi : durée de règne et fait marquant d'après le Tanakh (verset Sefaria) ; dynastie et dates d'Israël d'après le cours (שיעור 7).
+  - **Aucune année par roi** : le cours ne donne pas de liste roi par roi (vérifié : שיעור 7, הרצאת זום ממלכות יהודה וישראל, טבלת מידע, תאריכון).
+- Nouveaux états de carte : Joram (Moab et Édom se révoltent), Hazaël (Galaad perdu, 2 R 10,32), Amatsia (Séla), vassalité envers Babylone.
+- Nouvelle étape **Jéroboam II et Ozias** (2 R 14,22-28 ; 2 Ch 26), cadrée de Hamath à Eilat. Calque de 27 villes repères sur toutes les cartes des rois, dont les noms s'effacent quand ils chevauchent un autre texte.
+- Données : `tools/hebrews-map/build.py` et `kings.py`. Tests : `kingdoms.test.mjs` (6) et `e2e:kingdoms`, qui passe en navigateur. Pas encore vérifié sur un vrai téléphone. SW v114.
+
 ### 2026-11-29 — « 🗺️ מסע בני ישראל » : l'histoire des Hébreux en cartes, des patriarches à 586 (branche `claude/royaumes`)
 - Demande de Lionel : voir les différences entre les royaumes, à partir de la sortie d'Égypte et des 40 ans dans le désert, avec les parcours, et des sources talmudiques.
 - `public/kingdoms/hebrews.json` : 17 étapes en 4 ères (האבות · יציאת מצרים והמדבר · כיבוש והתנחלות · המלכים). Pour chaque étape : texte en 4 langues, « ce qui change », royaumes et peuples (statut propre, vassal, ennemi ou empire), parcours, lieux, sources.

@@ -9,7 +9,7 @@ test('étapes : des patriarches à 586, dans l’ordre, 4 ères', () => {
   assert.equal(D.steps[0].id, 'abraham'); assert.equal(D.steps.at(-1).id, 'destruction');
   for (let i = 1; i < D.steps.length; i++) { assert.ok(D.steps[i].year >= D.steps[i - 1].year, D.steps[i].id); assert.ok(D.steps[i].era >= D.steps[i - 1].era); }
   for (const e of [0, 1, 2, 3]) assert.ok(D.steps.some(s => s.era === e), 'ère ' + e);
-  assert.deepEqual(D.steps.filter(s => s.era === 3).map(s => s.id), ['saul', 'david', 'solomon', 'split', 'omri', 'tiglath', 'fall', 'sennacherib', 'destruction']);
+  assert.deepEqual(D.steps.filter(s => s.era === 3).map(s => s.id), ['saul', 'david', 'solomon', 'split', 'omri', 'jeroboam2', 'tiglath', 'fall', 'sennacherib', 'destruction']);
 });
 test('chaque étape : 4 langues, sources liées, nature (récit biblique / histoire)', () => {
   for (const s of D.steps) {
@@ -33,4 +33,20 @@ test('géométrie : régions connues, lieux et parcours dans le cadre de la cart
 test('incertitudes écrites : mont Sinaï et passage de la mer', () => {
   const ex = D.steps.find(s => s.id === 'exodus');
   assert.match(ex.text.he, /אינם ידועים/); assert.ok(ex.caps.some(c => /המסורת/.test(c.name.he)));
+});
+test('rois : villes repères et étape de Jéroboam II', () => {
+  assert.ok(D.cities.length >= 20); D.cities.forEach(c => assert.ok(c.name.he && c.lat > 29 && c.lat < 34 && c.lon > 34 && c.lon < 37));
+  const j = D.steps.find(s => s.id === 'jeroboam2'); assert.ok(j.src.some(x => /II_Kings\.14\.25/.test(x.url)) && j.src.some(x => /II_Chronicles\.26/.test(x.url)));
+  assert.ok(j.view[2] >= 35.1, 'cadre jusqu’à Hamath');
+});
+test('rois un par un : 42 rois, durée de règne et verset pour chacun', () => {
+  assert.equal(D.kings.length, 42);
+  assert.equal(D.kings.filter(k => k.k === 'judah').length, 20); assert.equal(D.kings.filter(k => k.k === 'israel').length, 19);
+  assert.deepEqual([D.kings[0].id, D.kings.at(-1).id], ['saul', 'zedekiah']);
+  assert.equal(new Set(D.kings.map(k => k.id)).size, 42);
+  for (const k of D.kings) {
+    assert.ok(D.states[k.state], k.id + ' état'); assert.ok(k.src.length >= 1 && k.src.every(x => /sefaria\.org/.test(x.url)), k.id);
+    for (const l of ['he', 'fr', 'en']) { assert.ok(k.name[l] && k.fact[l] && k.yrs[l], k.id + ' ' + l); }
+    k.places.forEach(p => assert.ok(p.lat > 29 && p.lat < 35.5 && p.lon > 34 && p.lon < 37, k.id));
+  }
 });
