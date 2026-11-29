@@ -40,6 +40,7 @@ const byName = s => {
   return null;
 };
 const BOX = { s: 29.45, n: 33.36, w: 34.2, e: 35.92 };
+const nk = v => String(v || '').replace(/[\u0591-\u05C7]/g, '').replace(/[.,;:'"׳״()\-־–—]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 const seen = new Map(), out = [], skipped = { noname: 0, cemetery: 0, dup: 0, box: 0 };
 for (const el of j.elements) {
   const t = el.tags || {}, lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
@@ -53,7 +54,7 @@ for (const el of j.elements) {
   let rel = REL[t.religion] || null, relBy = rel ? 'tag' : null;
   if (!rel && t.religion) { rel = 'other'; relBy = 'tag'; }
   if (!rel) { rel = byName(all); relBy = rel ? 'name' : null; }
-  const key = t.wikidata || (n.he || n.name || n.en).replace(/\s+/g, ' ').trim().toLowerCase();
+  const key = t.wikidata || nk(n.he || n.name || n.en || n.ar);
   const prev = seen.get(key);
   if (prev && Math.hypot((prev.lat - lat) * 111000, (prev.lon - lon) * 94000) < 300) { skipped.dup++; if (!prev.rel && rel) { prev.rel = rel; prev.relBy = relBy; } continue; }
   const o = { id: el.type[0] + el.id, lat: +lat.toFixed(5), lon: +lon.toFixed(5), n: Object.fromEntries(Object.entries(n).filter(([, v]) => v)), rel: rel || 'unknown' };
@@ -101,7 +102,7 @@ if (W) {
     const name = it.he || it.en || it.ar; if (!name || /^Q\d+$/.test(name)) continue;
     if (/אנדרט|^יד |הנצחה|הזיכרון|^גבעת|^מצפה|^גן |^בקעת|Memorial|Monument|نصب/i.test(name)) continue; // mémoriaux et lieux : pas des tombes
     // même tombe déjà venue d'OSM (même nom, à moins de 300 m)
-    const near = out.find(x => Math.hypot((x.lat - it.lat) * 111000, (x.lon - it.lon) * 94000) < 300 && [x.n.he, x.n.en, x.n.name].some(v => v && (v === it.he || v === it.en)));
+    const near = out.find(x => Math.hypot((x.lat - it.lat) * 111000, (x.lon - it.lon) * 94000) < 400 && [x.n.he, x.n.en, x.n.name].some(v => v && (nk(v) === nk(it.he) || nk(v) === nk(it.en))));
     if (near) { if (!near.wd) near.wd = it.qid; if (near.rel === 'unknown' && rel) { near.rel = rel; near.relBy = 'wikidata'; wEnriched++; } continue; }
     let r2 = rel, by = rel ? 'wikidata' : null; if (!r2) { r2 = byName([it.he, it.en, it.ar].join(' | ')); by = r2 ? 'name' : null; }
     const w = { id: 'q' + it.qid.slice(1), lat: +it.lat.toFixed(5), lon: +it.lon.toFixed(5), n: Object.fromEntries(Object.entries({ he: it.he, en: it.en, ar: it.ar }).filter(([, v]) => v)), rel: r2 || 'unknown', wd: it.qid, src: 'wikidata' };
