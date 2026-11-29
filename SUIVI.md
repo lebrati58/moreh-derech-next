@@ -32,6 +32,13 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 29 novembre 2026 — Jérusalem 3D : Siloé, rue des pèlerins, canal, barrage (branche `claude/j3d-shiloah`)
+- **Rue des pèlerins** : la partie fouillée s'arrête maintenant au secteur de Givati. Les fouilles 2023–2024 (Drive « דרך עולי הרגל », §3, et point de guidage de Yosef Kahana) montrent que la rue quitte le canal et monte en diagonale vers les portes sud ; ajout de « המשך דרך עולי הרגל (השערה) », Givati → marches sud, en hypothèse.
+- ➕ **Canal de drainage hérodien** (périodes 5–8, attesté) : nouveau type de tracé `channel` (bande sombre + regards), Siloé → Givati → arc de Robinson ; découverte 2006, fouille en tunnel horizontal, marmites, cachette de 70 (Josèphe), en usage jusqu'aux VIIIe–IXe s.
+- ➕ **Période « היום »** : « דרך עולי הרגל — פתוחה למבקרים » (ouverture début 2026 après 13 ans de fouilles ; visite guidée sur réservation, d'après le Drive סיור 13).
+- ➕ **Barrage de Siloé** (périodes 2–12, attesté) : côté est du réservoir (Drive סיור 12), vers 805–795 av. J.-C., 12 m de haut, > 8 m d'épaisseur, 21 m dégagés (Cité de David / PNAS).
+- Plan 2D : la rue et le canal sont maintenant dessinés en lignes (avant : un point). `sw.js` : cache `v108`. ✅ `jerusalem3d.test.mjs`, `e2e:jerusalem3d`. 🟡 pas vu sur un vrai téléphone.
+
 ### 26 novembre 2026 — Sites 3D : bâtiments d'aujourd'hui et végétation sur tous les sites (même branche)
 - Demande de Lionel : « fais ça partout ».
 - `tools/build-site3d-context.mjs` (robot `.github/workflows/site3d-context.yml`, une tâche par site) → `public/sites3d/<site>/context.json` : tous les bâtiments OpenStreetMap du cadre (hors ruines et monuments), réduits à leur rectangle orienté ; hauteur = tag `height`, sinon étages × 3,2 m, sinon **estimée** selon le type (champ dédié). 23 sites (Nazareth 4 473 bâtiments, Beit Shean 884…, Nimrod 0). Atlit, Shilo, Soussia : pas de `site.json`, ignorés.

@@ -387,6 +387,19 @@ export function pilgrimRoad(points, groundAt) {
   }
   return g;
 }
+// CANAL DE DRAINAGE hérodien (Drive, « דרך עולי הרגל ») : souterrain, sous la rue ; montré comme une bande sombre au niveau du sol
+// avec des regards (pierres percées pour l'entretien) tous les ~30 m. Largeur schématique.
+export function drainChannel(points, groundAt) {
+  const g = new THREE.Group(), P = [points[0]], dark = new THREE.MeshStandardMaterial({ color: '#3b4a5e', roughness: 0.9 }), cover = stone('ashlar', { tint: '#cbbd9f' });
+  for (let i = 1; i < points.length; i++) { const [a, b] = [points[i - 1], points[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6)); for (let k = 1; k <= n; k++) P.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }
+  let run = 0;
+  for (let i = 1; i < P.length; i++) {
+    const [x1, z1] = P[i - 1], [x2, z2] = P[i], L = Math.hypot(x2 - x1, z2 - z1), r = -Math.atan2(z2 - z1, x2 - x1), mx = (x1 + x2) / 2, mz = (z1 + z2) / 2, y = groundAt(mx, mz);
+    const s = box(L + 0.05, 0.35, 1.6, dark); s.position.set(mx, y + 0.05, mz); s.rotation.y = r; g.add(s);
+    run += L; if (run >= 30) { run = 0; const c = box(1.2, 0.5, 1.2, cover); c.position.set(x2, groundAt(x2, z2) + 0.1, z2); c.rotation.y = r; g.add(c); }
+  }
+  return g;
+}
 // BASSIN DE SILOÉ (Second Temple) : 69 m de large (Wikipedia, fouilles Reich–Shukron), trois volées de cinq marches séparées
 // par deux paliers (Drive, סיור 12 « הגבעה המזרחית »). Côtés nord et est seulement (fouillés) ; longueur et profondeur schématiques.
 export function siloamPool(W = 69, D = 45) {

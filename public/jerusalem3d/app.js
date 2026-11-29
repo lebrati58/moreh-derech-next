@@ -450,7 +450,7 @@ function tmEdges() {
     out.push({ x1, z1, x2, z2, L, inward: [nx, nz], south: -(nx * TM.south[0] + nz * TM.south[1]) > 0.7, north: (nx * TM.south[0] + nz * TM.south[1]) > 0.7 }); }
   return out;
 }
-const SCHEMATIC = new Set(['eccehomo', 'pilgrimroad', 'siloam', 'hippicus', 'mariamne', 'gate', 'hadrian', 'cardo', 'temple', 'porticoes', 'royalstoa', 'antonia', 'palace', 'sepulchre_byz', 'nea', 'phasael', 'wilson']);
+const SCHEMATIC = new Set(['eccehomo', 'pilgrimroad', 'channel', 'siloam', 'hippicus', 'mariamne', 'gate', 'hadrian', 'cardo', 'temple', 'porticoes', 'royalstoa', 'antonia', 'palace', 'sepulchre_byz', 'nea', 'phasael', 'wilson']);
 const PERIOD_STONE = { 12: ['ottoman', '#ffffff'], 1: ['ashlar', '#cfbb93'], 2: ['ashlar', '#d6c39b'], 3: ['ashlar', '#d6c39b'], 4: ['herodian', '#efe3cb'], 5: ['herodian', '#f2e8d5'], 6: ['ashlar', '#e3d6bb'], 7: ['ashlar', '#e8dcc2'], 8: ['ashlar', '#e2d3b4'], 9: ['ashlar', '#e2d3b4'], 11: ['ottoman', '#ffffff'] };
 // Construit un monument « réaliste » selon son type ; renvoie [objet, point d'étiquette] ou null.
 function buildModel(m, sh, now) {
@@ -493,6 +493,7 @@ function buildModel(m, sh, now) {
       const g = MD.ottomanGate(kind === 'damascus' ? { w: 15, h: 14, span: 5, openH: 7, kind } : kind === 'golden' ? { w: 22, h: 12, span: 5, openH: 6, d: 16, kind } : /jaffa/.test(m.id) ? { w: 17, h: 15 } : {});
       if (wallX > 1) g.scale.setScalar(1.8); // suit l'agrandissement d'affichage des murailles
       place(g, at[0], ground(at[0], at[1]) - 0.8, at[1], nearestWallYaw(at[0], at[1])); return [g, [at[0], ground(...at) + 22 * (wallX > 1 ? 1.8 : 1), at[1]]]; }
+    case 'channel': { const pts = (sh.via || []).map(wpt).filter(Boolean); if (pts.length < 2) return null; const g = MD.drainChannel(pts, ground); const c = pts[Math.floor(pts.length / 2)]; return [g, [c[0], ground(...c) + 10, c[1]]]; }
     case 'pilgrimroad': { const pts = (sh.via || []).map(wpt).filter(Boolean); if (pts.length < 2) return null; const g = MD.pilgrimRoad(pts, ground); const c = pts[1]; return [g, [c[0], ground(...c) + 14, c[1]]]; }
     case 'siloam': { if (!at) return null; const g = MD.siloamPool(), gy = ground(at[0], at[1]); g.position.set(at[0], gy - 0.3 + g.position.y, at[1]); return [g, [at[0], ground(...at) + 12, at[1]]]; }
     case 'phasael': { if (!at) return null; const g = now ? MD.phasael(C) : MD.box(40 * C, 20, 40 * C, stone('herodian')); place(g, at[0], ground(at[0], at[1]) - 1, at[1], TM ? TM.yaw : 0); return [g, [at[0], ground(...at) + 48, at[1]]]; }
@@ -882,6 +883,11 @@ function draw2d() {
     if (sh.type === 'wallline') { const lines = wallLines(m); if (!lines.length) continue; placed.add(m.id);
       P.push(`<g data-id="${m.id}">${lines.map(L => pl(L, `stroke="${now ? sh.color : '#bdb5a6'}" stroke-width="${sw * 1.2}" stroke-linejoin="round" ${m.certainty === 'hypothesis' ? 'stroke-dasharray="18 10"' : ''}`)).join('')}</g>`);
       const c = lineMid(lines); if (c && now) P.push(`<text data-id="${m.id}" x="${c[0].toFixed(1)}" y="${(c[1] - 14).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${sh.color}" stroke="#0b1230" stroke-width="${fs / 4.5}" paint-order="stroke">▬ ${esc(tx(m.name))}</text>`);
+      continue; }
+    if (sh.type === 'pilgrimroad' || sh.type === 'channel') { const L = (sh.via || []).map(wpt).filter(Boolean); if (L.length < 2) continue; placed.add(m.id);
+      const road = sh.type === 'pilgrimroad';
+      P.push(`<g data-id="${m.id}">${pl(L, road ? `stroke="${col}" stroke-width="${sw * 1.6}" stroke-linecap="round" stroke-linejoin="round" ${m.certainty === 'hypothesis' ? 'stroke-dasharray="14 10"' : ''} opacity=".9"` : `stroke="#5b7aa8" stroke-width="${sw * 0.8}" stroke-dasharray="6 6" stroke-linecap="round"`)}</g>`);
+      const c = L[Math.floor(L.length / 2)]; P.push(`<text data-id="${m.id}" x="${(c[0] + (road ? 0 : fs)).toFixed(1)}" y="${(c[1] - 12).toFixed(1)}" text-anchor="middle" font-size="${fs * 0.8}" font-weight="800" fill="${road ? '#fff' : '#a9c4ef'}" stroke="#0b1230" stroke-width="${fs / 5}" paint-order="stroke">${esc(tx(m.name))}</text>`);
       continue; }
     const FOOT = { domerock: 'Dome of the Rock', aqsa: 'Al-Aqsa Mosque', sepulchre: 'Church of the Holy Sepulchre', sepulchre_byz: 'Church of the Holy Sepulchre' };
     const foot = ((sh.type === 'osmfoot' || sh.type === 'dome') && sh.match && shapeByName(sh.match)) || (FOOT[sh.type] && shapeByName(FOOT[sh.type]));
