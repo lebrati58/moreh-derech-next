@@ -32,6 +32,14 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 29 novembre 2026 — Carte : calque « 🪦 קברים » (branche `claude/kevarim`)
+- Demande de Lionel : tous les קברים, avec la religion précisée pour chacun.
+- `tools/build-graves.mjs` (robot `.github/workflows/graves.yml`) → `public/graves/graves.json` : **OpenStreetMap** (historic=tomb + lieux dont le nom commence par « קבר / קברי / ציון / מקאם / נבי / Tomb of / Kever / مقام… ») + **Wikidata** (tombeaux et mausolées ; cénotaphes et mémoriaux exclus). Zone : Israël, Judée-Samarie, Golan. Cimetières exclus.
+- Résultat : 254 tombes — juives 150, musulmanes 52, chrétiennes 7, druzes 8, non précisées 37.
+- **Religion** : tag OSM ou Wikidata (y compris la religion de la personne inhumée, P119), sinon déduite du nom et affichée « (לפי השם) » ; sinon « לא צוין ». Les noms hébreux « קבר … » sans indice musulman ou chrétien sont classés juifs (déduit).
+- `map.html` : bouton 🪦 קברים, filtres par religion avec compteurs (mémorisés), épingles colorées, liste (400 premiers, recherche par nom), fiche (religion et son origine, type de tombe, liens OSM / Wikipédia / Wikidata). `sw.js` : cache `v109`. `tests/map-browser.mjs` : 9 calques.
+- ✅ `graves.test.mjs`, `map-browser` sans échec. 🟡 pas vu sur un vrai téléphone. Limite : OSM et Wikidata ne recensent pas tous les קברי צדיקים ; on peut compléter en ajoutant des tags dans OSM ou une liste source.
+
 ### 26 novembre 2026 — Sites 3D : bâtiments d'aujourd'hui et végétation sur tous les sites (même branche)
 - Demande de Lionel : « fais ça partout ».
 - `tools/build-site3d-context.mjs` (robot `.github/workflows/site3d-context.yml`, une tâche par site) → `public/sites3d/<site>/context.json` : tous les bâtiments OpenStreetMap du cadre (hors ruines et monuments), réduits à leur rectangle orienté ; hauteur = tag `height`, sinon étages × 3,2 m, sinon **estimée** selon le type (champ dédié). 23 sites (Nazareth 4 473 bâtiments, Beit Shean 884…, Nimrod 0). Atlit, Shilo, Soussia : pas de `site.json`, ignorés.
