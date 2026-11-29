@@ -203,7 +203,7 @@ NEW = [
 ]
 
 # ---- fusion idempotente ----
-order = ["chalcolithic", "bronze", "iron"] + [p["id"] for p in D["periods"] if p["id"] not in {x["id"] for x in NEW_PERIODS}] + ["early_islamic", "crusader", "mamluk_ottoman", "c19", "mandate", "israel"]
+order = ["chalcolithic", "bronze", "iron"] + [p["id"] for p in D["periods"] if p["id"] not in {x["id"] for x in NEW_PERIODS}] + ["early_islamic", "crusader", "ayyubid", "crusader2", "mamluk", "ottoman", "c19", "mandate", "israel"]
 pmap = {p["id"]: p for p in D["periods"]}; pmap.update({p["id"]: {k: v for k, v in p.items() if v is not None or k != "j3d"} for p in NEW_PERIODS})
 D["periods"] = [pmap[i] for i in order]
 prev = set(D.get("addedIds", []))

@@ -32,6 +32,14 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 29 novembre 2026 — Frise : passage d'un royaume à l'autre au Moyen Âge (branche `claude/frise-royaumes-medievaux`)
+
+D'après la diapo du cours (photo de Lionel) : צלבנית ראשונה 1099–1187, איובית 1187–1260, צלבנית שנייה 1192–1291, ממלוכית 1260–1516/17.
+- ✅ `history-events.json` : « צלבנית » devient « צלבנית א׳ » (1099–1187) ; nouvelles périodes `ayyubid`, `crusader2`, `mamluk`, `ottoman` (1516/17–1800) à la place de `mamluk_ottoman`. 19 périodes.
+- ✅ 2 événements de passage : הסכם יפו (1192, début צלבנית ב׳) et עין ג׳אלות (1260, début ממלוכית). חיטין → איובית, עכו 1291 → fin de צלבנית ב׳, כיבוש עות׳מאני 1516/17.
+- ✅ Frise : bandeau « 🔄 מעבר שלטון X ← Y · année » entre chaque période ; « ↔️ במקביל » quand deux périodes se chevauchent (איובית / צלבנית ב׳) ; note sous l'en-tête des périodes simultanées. Champ `parallel` (jamais leurres l'une de l'autre dans les questions « אילו אירועים שייכים לתקופה ») et `from` (ממלוכית remplace איובית, צלבנית ב׳ continue jusqu'en 1291).
+- ✅ `sw.js` : cache `v111`. Tests history (20) + campus + navigateur S24/ordinateur : verts.
+
 ### 29 novembre 2026 — Carte : calque « 🪦 קברים » (branche `claude/kevarim`)
 - Demande de Lionel : tous les קברים, avec la religion précisée pour chacun.
 - `tools/build-graves.mjs` (robot `.github/workflows/graves.yml`) → `public/graves/graves.json` : **OpenStreetMap** (historic=tomb + lieux dont le nom commence par « קבר / קברי / ציון / מקאם / נבי / Tomb of / Kever / مقام… ») + **Wikidata** (tombeaux et mausolées ; cénotaphes et mémoriaux exclus). Zone : Israël, Judée-Samarie, Golan. Cimetières exclus.

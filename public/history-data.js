@@ -16,7 +16,7 @@
     3: { id: 3, icon: '🔥', label: 'קשה', desc: 'קרוב מאוד · 20 שנ׳', minGap: 3, window: 60, spacing: 2, steps: [3, 4, 6, 8, 10, 12, 15, 20], far: 5, century: [-2, -1, 1, 2], ms: 20000, multiMs: 35000, mult: 1 }
   };
   function lvl(n) { return LEVELS[n] || LEVELS[2]; }
-  var PERIOD_IDS = ['chalcolithic', 'bronze', 'iron', 'babylon', 'persian', 'hellenistic', 'hasmonean', 'roman', 'late_roman', 'byzantine', 'early_islamic', 'crusader', 'mamluk_ottoman', 'c19', 'mandate', 'israel'];
+  var PERIOD_IDS = ['chalcolithic', 'bronze', 'iron', 'babylon', 'persian', 'hellenistic', 'hasmonean', 'roman', 'late_roman', 'byzantine', 'early_islamic', 'crusader', 'ayyubid', 'crusader2', 'mamluk', 'ottoman', 'c19', 'mandate', 'israel'];
   var CERTAINTY = ['firm', 'approx', 'disputed'];
   var SOURCES = ['course', 'course-diff', 'external'];
 
@@ -167,7 +167,8 @@
       var rnd = rng(seed + '|' + ev.id + '|multiPeriod'), B = periodBounds(events), b = B[ev.period] || [ev.year, Infinity];
       if (nearBound(ev.year, b)) return null;
       var same = events.filter(function (o) { return o.id !== ev.id && o.period === ev.period && !nearBound(o.year, b); });
-      var other = events.filter(function (o) { return o.period !== ev.period && !nearBound(o.year, b) && Math.abs(o.year - ev.year) <= 250; });
+      var par = function (x, y) { return ((PERIODS[x] || {}).parallel || []).indexOf(y) >= 0; }; // époques simultanées (ex. איובית / צלבנית ב׳) : jamais leurres l'une de l'autre
+      var other = events.filter(function (o) { return o.period !== ev.period && !par(ev.period, o.period) && !par(o.period, ev.period) && !nearBound(o.year, b) && Math.abs(o.year - ev.year) <= 250; });
       var k = Math.min(same.length, Math.floor(rnd() * 3)), right = [ev];
       shuffle(same, rnd).forEach(function (o) { if (right.length < k + 1 && right.every(function (x) { return apart(x, o, 5); })) right.push(o); });
       var wrong = [];

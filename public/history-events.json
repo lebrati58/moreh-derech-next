@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "dataVersion": "2026-11-03",
+  "dataVersion": "2026-11-29",
   "quizId": "history-48-dates",
   "_note": "Source unique de la frise et du quiz « ציר הזמן והחידון ». Les identifiants (id) sont stables : ne jamais les renommer, ils servent à la progression des joueurs. source = course (même année dans les documents du cours), course-diff (le cours donne une autre année ou une autre formulation : à valider par Lionel), external (absent des documents du cours consultés, date de référence générale). examReady = false → l'événement n'apparaît qu'en entraînement, jamais dans l'examen noté. Extension à tout le cours (תאריכון + תקצירים 01–14) : tools/history-more.py. Extension à tout le cours (תאריכון + תקצירים 01–14) : tools/history-more.py. Extension à tout le cours (תאריכון + תקצירים 01–14) : tools/history-more.py. Extension à tout le cours (תאריכון + תקצירים 01–14) : tools/history-more.py. Extension à tout le cours (תאריכון + תקצירים 01–14) : tools/history-more.py. Extension à tout le cours (תאריכון + תקצירים 01–14) : tools/history-more.py. Audit détaillé : docs/AUDIT_histoire_48.md",
   "course": {
@@ -195,9 +195,9 @@
     },
     {
       "id": "crusader",
-      "name": "התקופה הצלבנית",
-      "short": "צלבנית",
-      "range": "1099–1291 לספירה",
+      "name": "התקופה הצלבנית הראשונה (ממלכת ירושלים)",
+      "short": "צלבנית א׳",
+      "range": "1099–1187 לספירה",
       "icon": "🛡️",
       "color": "#c7a0ff",
       "j3d": 9,
@@ -207,13 +207,61 @@
       }
     },
     {
-      "id": "mamluk_ottoman",
-      "name": "התקופה הממלוכית-עות׳מאנית",
-      "short": "ממלוכית-עות׳מאנית",
-      "range": "1291–1800 לספירה",
+      "id": "ayyubid",
+      "name": "התקופה האיובית (צלאח א־דין ויורשיו)",
+      "short": "איובית",
+      "range": "1187–1260 לספירה",
+      "icon": "🏹",
+      "color": "#ffd27a",
+      "j3d": 10,
+      "doc": {
+        "url": "https://drive.google.com/file/d/1fsw544HbLk-xpgzKzepeA4pH9GUTeAlR/view",
+        "title": "תקציר מאורגן — התקופה הצלבנית"
+      },
+      "parallel": [
+        "crusader2"
+      ],
+      "note": "מ־1192 לספירה שולטים האיובים בירושלים ובפנים הארץ, ובמקביל הצלבנים ברצועת החוף (התקופה הצלבנית השנייה)."
+    },
+    {
+      "id": "crusader2",
+      "name": "התקופה הצלבנית השנייה (ממלכת עכו)",
+      "short": "צלבנית ב׳",
+      "range": "1192–1291 לספירה",
+      "icon": "⚓",
+      "color": "#ffa8d8",
+      "j3d": 9,
+      "doc": {
+        "url": "https://drive.google.com/file/d/1fsw544HbLk-xpgzKzepeA4pH9GUTeAlR/view",
+        "title": "תקציר מאורגן — התקופה הצלבנית"
+      },
+      "parallel": [
+        "ayyubid",
+        "mamluk"
+      ],
+      "note": "חופפת לתקופה האיובית ולראשית התקופה הממלוכית: הצלבנים מחזיקים בעיקר ברצועת החוף, ובירתם עכו."
+    },
+    {
+      "id": "mamluk",
+      "name": "התקופה הממלוכית",
+      "short": "ממלוכית",
+      "range": "1260–1516/17 לספירה",
       "icon": "🌙",
       "color": "#9fc4a8",
       "j3d": 10,
+      "doc": {
+        "url": "https://drive.google.com/file/d/1Reuecke_XjijOxgjHCvljf_6eUrFBFFh/view",
+        "title": "תקציר מאורגן — התקופה הממלוכית-עות׳מאנית"
+      },
+      "from": "ayyubid"
+    },
+    {
+      "id": "ottoman",
+      "name": "התקופה העות׳מאנית",
+      "short": "עות׳מאנית",
+      "range": "1516/17–1800 לספירה",
+      "icon": "🧱",
+      "color": "#a8e0e8",
       "doc": {
         "url": "https://drive.google.com/file/d/1Reuecke_XjijOxgjHCvljf_6eUrFBFFh/view",
         "title": "תקציר מאורגן — התקופה הממלוכית-עות׳מאנית"
@@ -1641,19 +1689,29 @@
     {
       "id": "hattin",
       "year": 1187,
-      "period": "crusader",
+      "period": "ayyubid",
       "certainty": "firm",
-      "source": "external",
+      "source": "course",
       "examReady": true,
       "title": "קרב קרני חיטין",
       "q": "באיזו שנה הביס צלאח א-דין את הצלבנים בקרני חיטין?",
-      "desc": "תבוסת ממלכת ירושלים; ירושלים נכבשת בידי צלאח א-דין באותה שנה.",
-      "note": "לא נמצא תאריך מפורש בחומרי הקורס שנבדקו; תאריך מקובל במחקר."
+      "desc": "צלאח א־דין מביס את צבא ממלכת ירושלים ונכנס לירושלים באותה שנה (2 באוקטובר 1187 לספירה) — סוף התקופה הצלבנית הראשונה וראשית התקופה האיובית."
+    },
+    {
+      "id": "jaffa-treaty",
+      "year": 1192,
+      "period": "crusader2",
+      "certainty": "firm",
+      "source": "course",
+      "examReady": true,
+      "title": "הסכם יפו — ראשית התקופה הצלבנית השנייה",
+      "q": "באיזו שנה נחתם הסכם יפו בין ריצ׳רד לב הארי לצלאח א־דין, שפתח את התקופה הצלבנית השנייה?",
+      "desc": "בסוף מסע הצלב השלישי: רצועת החוף מצור ועד יפו נשארת בידי הצלבנים, וירושלים ופנים הארץ בידי האיובים (לעולי רגל נוצרים מותר לבקר בה). בירת הממלכה הצלבנית השנייה — עכו."
     },
     {
       "id": "louis-ix-caesarea",
       "year": 1251,
-      "period": "crusader",
+      "period": "crusader2",
       "certainty": "firm",
       "source": "course",
       "examReady": true,
@@ -1665,9 +1723,20 @@
       ]
     },
     {
+      "id": "ain-jalut",
+      "year": 1260,
+      "period": "mamluk",
+      "certainty": "firm",
+      "source": "course",
+      "examReady": true,
+      "title": "קרב עין ג׳אלות — ראשית התקופה הממלוכית",
+      "q": "באיזו שנה הביסו הממלוכים את המונגולים בקרב עין ג׳אלות, ופתחו את התקופה הממלוכית בארץ?",
+      "desc": "3 בספטמבר 1260 לספירה, ליד מעיין חרוד: קוטוז ובייברס עוצרים את המונגולים. השלטון האיובי בסוריה כבר קרס, ומכאן שולטים הממלוכים בארץ — עד הכיבוש העות׳מאני."
+    },
+    {
       "id": "baybars-caesarea",
       "year": 1265,
-      "period": "crusader",
+      "period": "mamluk",
       "certainty": "firm",
       "source": "course",
       "examReady": true,
@@ -1681,33 +1750,33 @@
     {
       "id": "fall-of-acre",
       "year": 1291,
-      "period": "mamluk_ottoman",
+      "period": "crusader2",
       "certainty": "firm",
       "source": "course",
       "examReady": true,
       "title": "נפילת עכו — סוף הממלכה הצלבנית",
       "q": "באיזו שנה נפלה עכו בידי הממלוכים, וקץ לממלכה הצלבנית?",
-      "desc": "הממלוכים מחריבים את ערי החוף כדי למנוע את שיבת הצלבנים."
+      "desc": "הממלוכים כובשים את עכו, בירת הממלכה הצלבנית השנייה; עתלית מפונה באוגוסט. הממלוכים מחריבים את ערי החוף כדי למנוע את שיבת הצלבנים."
     },
     {
       "id": "ottoman-conquest",
       "year": 1516,
-      "period": "mamluk_ottoman",
+      "period": "ottoman",
       "certainty": "firm",
-      "source": "external",
+      "source": "course",
       "examReady": true,
       "title": "הכיבוש העות׳מאני",
       "q": "באיזו שנה כבשו העות׳מאנים את הארץ מידי הממלוכים?",
-      "desc": "סלים הראשון מביס את הממלוכים ב־1516 לספירה ונכנס לירושלים ב־1517 לספירה.",
+      "desc": "סלים הראשון מביס את הממלוכים במרג׳ דאבק (1516 לספירה) ומשלים את כיבוש מצרים ב־1517 לספירה — סוף התקופה הממלוכית וראשית התקופה העות׳מאנית.",
       "alts": [
         1517
       ],
-      "note": "לא נמצא תאריך מפורש בחומרי הקורס שנבדקו; תאריך מקובל במחקר."
+      "yearText": "1516/17 לספירה"
     },
     {
       "id": "suleiman-walls",
       "year": 1537,
-      "period": "mamluk_ottoman",
+      "period": "ottoman",
       "certainty": "firm",
       "source": "external",
       "examReady": true,
@@ -1721,7 +1790,7 @@
     {
       "id": "napoleon",
       "year": 1799,
-      "period": "mamluk_ottoman",
+      "period": "ottoman",
       "certainty": "firm",
       "source": "course",
       "examReady": true,
