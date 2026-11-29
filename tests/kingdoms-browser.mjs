@@ -60,9 +60,19 @@ ok((await page.textContent('.kg-card h3')).includes('שאול'), 'frise : bouton
 await page.click('.kg-x');
 // carte d'Israël
 await page.goto(base + 'map.html'); await page.waitForSelector('#itlKg', { timeout: 60000 });
-await page.click('#itlKg'); await page.waitForSelector('.kg:not([hidden]) .kg-map .poly, .kg:not([hidden]) .kg-map .route');
-ok(true, 'carte d’Israël : bouton 🗺️ ouvre la carte des Hébreux');
-await page.screenshot({ path: OUT + '/07-depuis-carte.png' });
+await page.click('#itlKg'); await page.waitForSelector('.kgm:not([hidden]) .kgm-card h3');
+ok(await page.locator('.leaflet-kgmPoly-pane path').count() >= 1, 'carte d’Israël : parcours d’Abraham dessiné sur la vraie carte');
+ok(await page.locator('.itl').isHidden(), 'la frise devient la frise des Hébreux');
+await page.waitForTimeout(1200); await page.screenshot({ path: OUT + '/07-carte-abraham.png' });
+await page.click('.kgm-row .era[data-e="3"]'); await page.waitForTimeout(400);
+ok((await page.textContent('.kgm-card h3')).includes('שאול'), 'carte : ère des rois → Saül');
+ok(await page.locator('.leaflet-kgmPoly-pane path').count() >= 5, 'carte : royaumes dessinés');
+await page.click('.kgm-strip .kt'); await page.waitForTimeout(300);
+await page.locator('.kgm-strip [data-k]', { hasText: /^אחאב$/ }).click(); await page.waitForTimeout(900);
+ok((await page.textContent('.kgm-card h3')).includes('אחאב'), 'carte : roi par roi — Achab');
+await page.click('.kgm-card .more'); await page.waitForTimeout(200);
+await page.screenshot({ path: OUT + '/07b-carte-achab.png' });
+await page.click('.kgm-row .x'); ok(await page.locator('.kgm').isHidden() && await page.locator('.itl').isVisible(), 'carte : retour à la frise normale');
 await browser.close(); server.close();
 if (errors.length) { console.log('\nErreurs :\n' + errors.join('\n')); process.exit(1); }
 console.log('\n✅ Carte des Hébreux OK — captures dans', OUT);

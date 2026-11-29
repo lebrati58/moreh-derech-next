@@ -118,7 +118,7 @@ async function start() {
   const vis = i => !battleOnly || E[i].battle;
   const step = d => { let i = cur < 0 ? (d > 0 ? -1 : E.length) : cur; do { i += d; } while (i >= 0 && i < E.length && !vis(i)); if (i >= 0 && i < E.length) select(i); };
   $('itlPrev').onclick = () => step(-1); $('itlNext').onclick = () => step(1);
-  $('itlKg').onclick = () => { if (!window.MDKingdoms) return; const y = cur >= 0 ? E[cur].year : null; MDKingdoms.open(y != null && y < -500 ? { year: y } : {}); };
+  $('itlKg').onclick = () => { if (!window.MDKingdoms) return; const y = cur >= 0 ? E[cur].year : null; const o = y != null && y < -500 ? { year: y } : {}; if (window.MDKingdomsMap) MDKingdomsMap.toggle(o); else MDKingdoms.open(o); };
   $('itlBattles').onclick = () => {
     battleOnly = !battleOnly; $('itlBattles').setAttribute('aria-pressed', String(battleOnly));
     strip.querySelectorAll('.ev').forEach((b, k) => b.classList.toggle('off', !vis(k)));
