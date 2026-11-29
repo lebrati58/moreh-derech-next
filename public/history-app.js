@@ -113,8 +113,11 @@
     $('q').addEventListener('input', () => { tl.q = $('q').value; renderTimeline(); });
     $('qClear').addEventListener('click', () => { $('q').value = ''; tl.q = ''; renderTimeline(); $('q').focus(); });
     $('reset').addEventListener('click', () => { $('q').value = ''; tl.q = ''; setTlPeriod('all'); });
+    $('kgOpen').addEventListener('click', () => { if (window.MDKingdoms) { lastFocus = $('kgOpen'); MDKingdoms.open(); } });
+    if (window.MDKingdoms) MDKingdoms.open.onclose = () => { if (lastFocus) lastFocus.focus(); };
     $('list').addEventListener('click', e => {
       const ev = e.target.closest('[data-ev]'); if (ev) { sheetFromApp = true; lastFocus = ev; go('#/event/' + ev.dataset.ev); return; }
+      const kg = e.target.closest('[data-kg]'); if (kg && window.MDKingdoms) { lastFocus = kg; MDKingdoms.open({ step: kg.dataset.kg }); return; }
       const pq = e.target.closest('[data-quiz]'); if (pq) go('#/quiz?period=' + pq.dataset.quiz);
     });
     $('footT').innerHTML = `📚 התאריכים נבדקו מול <a href="${esc(DATA.course.taarichon.url)}" target="_blank" rel="noopener noreferrer">תאריכון הקורס</a> והתקצירים המאורגנים בתיקיית הקורס. ליד כל אירוע כתוב אם התאריך מופיע בחומרי הקורס, אם הוא מקורב או שנוי במחלוקת. אירועים שתאריכם שנוי במחלוקת מופיעים באימון בלבד, לא במבחן. זה כלי חזרה — לא תחליף לחומר הרשמי.`;
@@ -162,6 +165,7 @@
     const hay = norm([e.title, e.desc, e.note, e.q, H.yearLabel(e), String(Math.abs(e.year)), p.name, p.short].join(' '));
     return q.split(' ').every(w => hay.includes(w));
   }
+  const KG_P = { bronze: 'abraham', iron: 'saul' }; // période de la frise → première étape de la carte « מסע בני ישראל »
   function renderTimeline() {
     if (!DATA) return;
     visible = DATA.events.filter(matches);
@@ -173,7 +177,7 @@
     if (!visible.length) { $('list').innerHTML = '<p class="empty">לא נמצאו אירועים. נסו מילה אחרת או את כל התקופות.</p>'; return; }
     const groups = DATA.periods.map(p => ({ p, evs: visible.filter(e => e.period === p.id) })).filter(g => g.evs.length);
     $('list').innerHTML = groups.map(({ p, evs }, gi) => `${handover(gi ? groups[gi - 1].p : null, p)}<section class="period" style="${styleP(p.id)}" aria-labelledby="ph-${p.id}">
-      <header class="phead"><span class="pi" aria-hidden="true">${p.icon}</span><div><h2 id="ph-${p.id}">${esc(p.name)}</h2><small>${esc(p.range)} · ${evs.length === 1 ? 'אירוע אחד' : evs.length + ' אירועים'}</small></div><button type="button" class="pq" data-quiz="${p.id}" aria-label="חידון על ${esc(p.name)}">🎯 <span>חידון</span></button></header>
+      <header class="phead"><span class="pi" aria-hidden="true">${p.icon}</span><div><h2 id="ph-${p.id}">${esc(p.name)}</h2><small>${esc(p.range)} · ${evs.length === 1 ? 'אירוע אחד' : evs.length + ' אירועים'}</small></div>${KG_P[p.id] ? `<button type="button" class="pk" data-kg="${KG_P[p.id]}" aria-label="מפה: ${esc(p.name)}">🗺️ מפה</button>` : ''}<button type="button" class="pq" data-quiz="${p.id}" aria-label="חידון על ${esc(p.name)}">🎯 <span>חידון</span></button></header>
       ${p.note ? `<p class="pnote">↔️ ${esc(p.note)}</p>` : ''}<ol class="line">${evs.map(evItem).join('')}</ol></section>`).join('');
   }
   // Passage d'un royaume / d'une époque à l'autre, entre deux sections de la frise.

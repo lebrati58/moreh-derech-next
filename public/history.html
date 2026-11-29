@@ -78,6 +78,10 @@ a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
 .phead .pi{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:24px;background:var(--pc)}
 .phead h2{margin:0;font-size:17px;line-height:1.25}
 .phead small{display:block;color:var(--soft);font-size:12.5px;font-weight:700;margin-top:2px}
+.kgopen{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border-radius:16px;cursor:pointer;background:linear-gradient(135deg,#f3e6c4,#d9c08a);color:#2a1e08;box-shadow:0 6px 0 #9c8550,0 10px 22px #0006}
+.kgopen .kgi{font-size:30px}.kgopen b{display:block;font-size:16px;font-weight:900}.kgopen small{display:block;font-size:12.5px;font-weight:700;opacity:.8;margin-top:2px}.kgopen>span:last-child{margin-inline-start:auto;font-size:20px;font-weight:900}
+.kgopen:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.phead .pk{flex:none;min-height:44px;border-radius:12px;border:1px solid #f3e6c4;background:#f3e6c41a;color:#f3e6c4;font-weight:900;font-size:13px;padding:8px 11px;margin-inline-start:6px}
 .phead .pq{margin-inline-start:auto;flex:none;min-height:44px;border-radius:12px;border:0;background:var(--gold);color:#1c1f45;font-weight:900;font-size:13px;padding:8px 11px;box-shadow:0 4px 0 #b98a2e}
 .line{list-style:none;margin:0;padding:6px 0 0;position:relative}
 .line:before{content:'';position:absolute;top:0;bottom:12px;inset-inline-start:21px;width:4px;border-radius:4px;background:color-mix(in srgb,var(--pc) 55%,transparent)}
@@ -267,6 +271,7 @@ body.locked{overflow:hidden}
       <h1><span aria-hidden="true">⏳</span> מסע בזמן בארץ ישראל</h1>
       <p id="heroSub">טוען את האירועים…</p>
       <div class="stats" id="heroStats"></div>
+      <button type="button" class="kgopen" id="kgOpen"><span class="kgi" aria-hidden="true">🗺️</span><span><b>מסע בני ישראל במפות</b><small>מהאבות, יציאת מצרים והמדבר — ועד המלכים והחורבן</small></span><span aria-hidden="true">←</span></button>
     </section>
     <div class="eras" id="eras" role="group" aria-label="תקופות לפי אורך הזמן"></div>
     <div class="eras-legend" aria-hidden="true"><span id="eraFrom"></span><span id="eraTo"></span></div>
@@ -363,6 +368,7 @@ body.locked{overflow:hidden}
 <script src="config.js"></script>
 <script src="progress.js"></script>
 <script src="feedback.js" data-float="0"></script>
+<script src="kingdoms.js?v=1"></script>
 <script src="history-app.js"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
 </body>

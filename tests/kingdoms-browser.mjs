@@ -1,0 +1,52 @@
+// « מסע בני ישראל » : la carte s'ouvre depuis la page Histoire et la carte d'Israël (S24 simulé).
+import { createServer } from 'node:http';
+import { readFile, mkdir } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { chromium } from 'playwright-core';
+const ROOT = new URL('../public/', import.meta.url).pathname, OUT = process.argv[2] || 'screens-kingdoms';
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
+const server = createServer(async (req, res) => { const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^\/+/, '') || 'index.html'; try { const b = await readFile(join(ROOT, path)); res.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' }); res.end(b); } catch { res.writeHead(404); res.end(); } });
+await new Promise(r => server.listen(0, r)); const base = `http://127.0.0.1:${server.address().port}/`;
+await mkdir(OUT, { recursive: true });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--no-sandbox'] });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'he-IL', reducedMotion: 'reduce' });
+await ctx.route(/supabase\.co|tile\.openstreetmap/, r => r.abort());
+const page = await ctx.newPage(), errors = [];
+page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+page.on('console', m => { if (m.type() === 'error' && !/supabase|ERR_|net::|Failed to load resource/i.test(m.text())) errors.push('console: ' + m.text()); });
+const ok = (c, msg) => { console.log(c ? '✅' : '❌', msg); if (!c) errors.push(msg); };
+await page.goto(base + 'history.html#/timeline'); await page.waitForSelector('#kgOpen');
+await page.click('#kgOpen'); await page.waitForSelector('.kg:not([hidden]) .kg-map .poly, .kg:not([hidden]) .kg-map .route');
+ok(await page.locator('.kg-eras button').count() === 4, '4 ères (האבות … המלכים)');
+ok((await page.textContent('.kg-card h3')).includes('אברהם'), 'première étape : Abraham');
+ok(await page.locator('.kg-map .route').count() >= 2, 'Abraham : parcours tracé');
+await page.screenshot({ path: OUT + '/01-abraham.png' });
+await page.click('.kg-eras [data-e="1"]'); await page.waitForTimeout(300);
+ok((await page.textContent('.kg-card')).includes('אינם ידועים'), 'sortie d’Égypte : lieux incertains signalés');
+await page.screenshot({ path: OUT + '/02-exode.png' });
+await page.click('.kg-n'); await page.waitForTimeout(300);
+ok(await page.locator('.kg-src.hz a').count() >= 3, '40 ans : sources de חז״ל');
+await page.screenshot({ path: OUT + '/03-desert.png' });
+await page.click('.kg-eras [data-e="2"]'); await page.click('.kg-n'); await page.waitForTimeout(300);
+ok((await page.locator('.kg-map .pl').allTextContents()).filter(t => /^(אשר|נפתלי|יהודה|דן|גד)$/.test(t)).length >= 5, 'tribus nommées sur la carte');
+await page.screenshot({ path: OUT + '/04-tribus.png' });
+await page.click('.kg-eras [data-e="3"]'); for (let i = 0; i < 3; i++) await page.click('.kg-n'); await page.waitForTimeout(300);
+ok((await page.textContent('.kg-card h3')).includes('פילוג'), 'rois : le schisme');
+ok((await page.locator('.kg-map .pl').allTextContents()).some(t => t === 'ממלכת ישראל') && (await page.locator('.kg-map .pl').allTextContents()).some(t => t === 'ממלכת יהודה'), 'Israël et Juda nommés');
+ok(await page.locator('.kg-map path[stroke-dasharray="7 6"]').count() >= 1, 'frontière précédente en pointillés');
+await page.screenshot({ path: OUT + '/05-schisme.png' });
+for (let i = 0; i < 2; i++) await page.click('.kg-n'); await page.waitForTimeout(300);
+await page.screenshot({ path: OUT + '/06-732.png' });
+await page.click('.kg-x'); ok(await page.locator('.kg').isHidden(), 'fermeture');
+// depuis la frise : bouton 🗺️ de la période du fer
+await page.click('.pk[data-kg="saul"]'); await page.waitForSelector('.kg:not([hidden])');
+ok((await page.textContent('.kg-card h3')).includes('שאול'), 'frise : bouton 🗺️ de l’âge du fer → Saül');
+await page.click('.kg-x');
+// carte d'Israël
+await page.goto(base + 'map.html'); await page.waitForSelector('#itlKg', { timeout: 60000 });
+await page.click('#itlKg'); await page.waitForSelector('.kg:not([hidden]) .kg-map .poly, .kg:not([hidden]) .kg-map .route');
+ok(true, 'carte d’Israël : bouton 🗺️ ouvre la carte des Hébreux');
+await page.screenshot({ path: OUT + '/07-depuis-carte.png' });
+await browser.close(); server.close();
+if (errors.length) { console.log('\nErreurs :\n' + errors.join('\n')); process.exit(1); }
+console.log('\n✅ Carte des Hébreux OK — captures dans', OUT);
