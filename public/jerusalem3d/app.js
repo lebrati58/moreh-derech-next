@@ -3,7 +3,7 @@
 // générée par tools/build-jerusalem3d.mjs). Aucune coordonnée saisie à la main : tout objet est posé sur un repère
 // Wikidata ou sur un tracé OpenStreetMap ; un objet sans repère reste dans la liste, sans position dans la scène.
 // Quiz 3D : préparés (API window.MDJerusalem3D) mais NON affichés tant que monuments.quiz3dEnabled === false.
-import { renderTimeline, markTimeline, pickStyle } from '../era-timeline.js';
+import { renderTimeline, markTimeline, pickStyle, eraPaint } from '../era-timeline.js';
 import * as THREE from 'three';
 import { loadPalette, applyOriginal, wanted, mountToggle } from '../polychromy.js';
 import { install as installMuseumTools } from './museum-tools.js';
@@ -26,10 +26,10 @@ const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ==
 const EXAG = 1; // relief réel (SRTM), sans exagération
 
 const UI = {
-  he: { poiBar: 'מקומות תפילה ושערים (היום)', church: 'כנסיות', mosque: 'מסגדים', synagogue: 'בתי כנסת', gate: 'שערים', poiK: { church: 'כנסייה', mosque: 'מסגד', synagogue: 'בית כנסת', gate: 'שער' }, poiNote: 'מקום של היום, לפי OpenStreetMap. מועד הבנייה אינו ידוע כאן, ולכן הוא מוצג רק בתקופה "היום".', denom: 'זרם', prevP: 'התקופה הקודמת', nextP: 'התקופה הבאה', pickP: 'בחירת תקופה', water: 'נחלים ומים', museumLoading: 'טוען את מודל הר הבית…', museumFailed: 'מודל הר הבית לא נטען — מוצגת גרסה פשוטה', modelParts: 'רכיבי המודל ומידת הוודאות', modelCredit: 'מודל תלת-ממד של הר הבית (כ-30 לסה״נ, לפי מידות, יוסף בן מתתיהו והחפירות):', function: 'תפקיד', events: 'אירועים', cmpToday: 'להשוות להיום', tools: 'כלים', preparing: 'מכין את התלת-ממד…', builtBy: 'נבנתה בידי', wallX2: 'חומות: גובה ×2 (להבלטה) — לחצו לגובה האמיתי', wallX1: 'חומות: גובה אמיתי — לחצו להגדלה ×2', cinema: 'סיור מצולם (מצב הצגה)', record: 'הקלטת וידאו של הסיור', quality: 'איכות תצוגה: גבוהה / חסכונית', colors: 'צבעים לפי ודאות / חומרים מציאותיים', noRec: 'הדפדפן הזה לא תומך בהקלטה. אפשר להקליט מסך.', stop: 'עצירה', schem: 'מידות לפי המקורות; פרטים משוחזרים',  compare: 'השוואת חומות', compareHint: 'כל החומות של כל התקופות. לחיצה על קו פותחת את הכרטיס; אפשר להסתיר חומות.', basemap: 'מפת רקע (OpenStreetMap)', city: 'העיר של היום בשקיפות, לצורך התמצאות (OpenStreetMap)', walls: 'חומות', showAll: 'הצג הכול', hideAll: 'הסתר הכול', map: 'מפה', title: 'ירושלים · העיר העתיקה', sub: 'שחזור לפי מקורות — לא עיר דמיונית', old: 'שרידים מתקופה קודמת', today: 'קו החומה של היום', exag: 'תבליט אמיתי (SRTM 30 מ׳)', sites: 'אתרים', all: 'כל האתרים בתקופה', noPos: 'ללא מיקום בסצנה', dims: 'ממדים מתועדים', remains: 'מה נשאר היום', debate: 'מחלוקת', other: 'מקורות אחרים', note: 'על הסימון בסצנה', sources: 'מקורות', show: '📍 הראו בסצנה', drive: 'מסמך קורס', primary: 'מקור קדום', online: 'מקור מקוון', period: 'תקופה', list2d: 'מפה דו-ממדית', loadErr: 'לא ניתן לטעון את הנתונים. נסו שוב עם חיבור.', geoMissing: 'נתוני המפה עוד לא נוצרו (geo.json).', noWebgl: 'הטלפון לא תומך בתלת-ממד — מוצגת מפה דו-ממדית.', toggleToday: 'קו החומה של היום', toggle2d: 'דו-ממד / תלת-ממד', home: 'חזרה למבט הכללי', list: 'רשימת האתרים', attr: 'מיקומים: ויקינתונים · תוואים: © תורמי OpenStreetMap · גבהים: ' },
-  fr: { poiBar: 'Lieux de culte et portes (aujourd’hui)', church: 'Églises', mosque: 'Mosquées', synagogue: 'Synagogues', gate: 'Portes', poiK: { church: 'Église', mosque: 'Mosquée', synagogue: 'Synagogue', gate: 'Porte' }, poiNote: 'Lieu actuel, d’après OpenStreetMap. Sa date de construction n’est pas connue ici : il n’apparaît qu’à la période « aujourd’hui ».', denom: 'Confession', prevP: 'Époque précédente', nextP: 'Époque suivante', pickP: 'Choisir l’époque', water: 'Vallées et eau', museumLoading: 'Chargement du modèle du mont du Temple…', museumFailed: 'Modèle du mont du Temple indisponible — version simplifiée affichée', modelParts: 'Éléments du modèle et degré de certitude', modelCredit: 'Modèle 3D du mont du Temple (vers 30 apr. J.-C., d’après Middot, Josèphe et les fouilles) :', function: 'Fonction', events: 'Événements', cmpToday: 'Comparer avec aujourd’hui', tools: 'Outils', preparing: 'Préparation de la 3D…', builtBy: 'Bâtie par', wallX2: 'Murailles : hauteur ×2 (lisibilité) — toucher pour la hauteur réelle', wallX1: 'Murailles : hauteur réelle — toucher pour ×2', cinema: 'Survol filmé (mode présentation)', record: 'Enregistrer le survol en vidéo', quality: 'Qualité : haute / économe', colors: 'Couleurs de certitude / matériaux réalistes', noRec: 'Ce navigateur ne sait pas enregistrer. Utilisez la capture d’écran.', stop: 'Arrêter', schem: 'Dimensions d’après les sources ; détails reconstitués',  compare: 'Comparer les murailles', compareHint: 'Toutes les murailles de toutes les époques. Touchez une ligne pour sa fiche ; vous pouvez en masquer.', basemap: 'Carte de fond (OpenStreetMap)', city: 'La ville d’aujourd’hui en transparence, pour se repérer (OpenStreetMap)', walls: 'Murailles', showAll: 'Tout afficher', hideAll: 'Tout masquer', map: 'Carte', title: 'Jérusalem · Vieille Ville', sub: 'Reconstitution sourcée — pas une ville imaginaire', old: 'Vestiges d’une période antérieure', today: 'Tracé actuel des murailles', exag: 'Relief réel (SRTM 30 m)', sites: 'sites', all: 'Tous les sites de la période', noPos: 'Sans position dans la scène', dims: 'Dimensions documentées', remains: 'Ce qui reste aujourd’hui', debate: 'Débat', other: 'Autre avis', note: 'À propos du repère', sources: 'Sources', show: '📍 Montrer dans la scène', drive: 'Document du cours', primary: 'Source antique', online: 'Source en ligne', period: 'Période', list2d: 'Plan 2D', loadErr: 'Impossible de charger les données. Réessayez avec une connexion.', geoMissing: 'Les données géographiques (geo.json) ne sont pas encore générées.', noWebgl: 'Ce téléphone ne gère pas la 3D — plan 2D affiché.', toggleToday: 'Tracé actuel', toggle2d: '2D / 3D', home: 'Vue d’ensemble', list: 'Liste des sites', attr: 'Positions : Wikidata · Tracés : © contributeurs OpenStreetMap · Relief : ' },
-  en: { poiBar: 'Places of worship and gates (today)', church: 'Churches', mosque: 'Mosques', synagogue: 'Synagogues', gate: 'Gates', poiK: { church: 'Church', mosque: 'Mosque', synagogue: 'Synagogue', gate: 'Gate' }, poiNote: 'Present-day place, from OpenStreetMap. Its construction date is not known here, so it only appears in the “today” period.', denom: 'Denomination', prevP: 'Previous period', nextP: 'Next period', pickP: 'Choose the period', water: 'Valleys and water', museumLoading: 'Loading the Temple Mount model…', museumFailed: 'Temple Mount model unavailable — simplified version shown', modelParts: 'Model elements and certainty', modelCredit: '3D model of the Temple Mount (c. 30 CE, after Middot, Josephus and the excavations):', function: 'Function', events: 'Events', cmpToday: 'Compare with today', tools: 'Tools', preparing: 'Preparing the 3D view…', builtBy: 'Built by', wallX2: 'Walls: height ×2 (for legibility) — tap for true height', wallX1: 'Walls: true height — tap for ×2', cinema: 'Filmed fly-through (presentation mode)', record: 'Record the fly-through as video', quality: 'Quality: high / light', colors: 'Certainty colours / realistic materials', noRec: 'This browser cannot record. Use screen capture.', stop: 'Stop', schem: 'Dimensions from the sources; details reconstructed',  compare: 'Compare the walls', compareHint: 'All walls of all periods. Tap a line for its card; you can hide some.', basemap: 'Base map (OpenStreetMap)', city: 'Today’s city, see-through, for orientation (OpenStreetMap)', walls: 'Walls', showAll: 'Show all', hideAll: 'Hide all', map: 'Map', title: 'Jerusalem · Old City', sub: 'Source-based reconstruction — not an imaginary city', old: 'Remains from an earlier period', today: 'Today’s wall line', exag: 'True relief (SRTM 30 m)', sites: 'sites', all: 'All sites in this period', noPos: 'No position in the scene', dims: 'Documented dimensions', remains: 'What remains today', debate: 'Debate', other: 'Other view', note: 'About the marker', sources: 'Sources', show: '📍 Show in scene', drive: 'Course document', primary: 'Ancient source', online: 'Online source', period: 'Period', list2d: '2D plan', loadErr: 'Could not load the data. Try again online.', geoMissing: 'Geographic data (geo.json) not generated yet.', noWebgl: 'This phone does not support 3D — showing the 2D plan.', toggleToday: 'Today’s walls', toggle2d: '2D / 3D', home: 'Overview', list: 'Site list', attr: 'Positions: Wikidata · Lines: © OpenStreetMap contributors · Relief: ' },
-  ru: { poiBar: 'Места молитвы и ворота (сегодня)', church: 'Церкви', mosque: 'Мечети', synagogue: 'Синагоги', gate: 'Ворота', poiK: { church: 'Церковь', mosque: 'Мечеть', synagogue: 'Синагога', gate: 'Ворота' }, poiNote: 'Современное место по данным OpenStreetMap. Дата постройки здесь неизвестна, поэтому оно показано только в эпохе «сегодня».', denom: 'Конфессия', prevP: 'Предыдущая эпоха', nextP: 'Следующая эпоха', pickP: 'Выбрать эпоху', water: 'Долины и вода', museumLoading: 'Загрузка модели Храмовой горы…', museumFailed: 'Модель Храмовой горы недоступна — показана упрощённая версия', modelParts: 'Элементы модели и степень достоверности', modelCredit: '3D-модель Храмовой горы (ок. 30 г. н. э., по Мидот, Иосифу и раскопкам):', function: 'Назначение', events: 'События', cmpToday: 'Сравнить с сегодняшним днём', tools: 'Инструменты', preparing: 'Подготовка 3D…', builtBy: 'Построена', wallX2: 'Стены: высота ×2 (для наглядности) — нажмите для реальной', wallX1: 'Стены: реальная высота — нажмите для ×2', cinema: 'Облёт (режим показа)', record: 'Записать облёт на видео', quality: 'Качество: высокое / экономное', colors: 'Цвета достоверности / реальные материалы', noRec: 'Этот браузер не умеет записывать. Используйте запись экрана.', stop: 'Стоп', schem: 'Размеры по источникам; детали реконструированы',  compare: 'Сравнить стены', compareHint: 'Все стены всех эпох. Нажмите на линию, чтобы открыть карточку; можно скрыть.', basemap: 'Подложка (OpenStreetMap)', city: 'Современный город, полупрозрачно, для ориентации (OpenStreetMap)', walls: 'Стены', showAll: 'Показать все', hideAll: 'Скрыть все', map: 'Карта', title: 'Иерусалим · Старый город', sub: 'Реконструкция по источникам — не вымышленный город', old: 'Остатки более раннего периода', today: 'Нынешняя линия стен', exag: 'Реальный рельеф (SRTM 30 м)', sites: 'объектов', all: 'Все объекты периода', noPos: 'Без места в сцене', dims: 'Документированные размеры', remains: 'Что сохранилось', debate: 'Спор', other: 'Другое мнение', note: 'О метке', sources: 'Источники', show: '📍 Показать в сцене', drive: 'Документ курса', primary: 'Древний источник', online: 'Онлайн-источник', period: 'Период', list2d: 'План 2D', loadErr: 'Не удалось загрузить данные.', geoMissing: 'Географические данные (geo.json) ещё не созданы.', noWebgl: 'Телефон не поддерживает 3D — показан план 2D.', toggleToday: 'Нынешние стены', toggle2d: '2D / 3D', home: 'Общий вид', list: 'Список объектов', attr: 'Координаты: Wikidata · Линии: © участники OpenStreetMap · Рельеф: ' }
+  he: { stats: 'סטטיסטיקה: מקומות תפילה בעיר העתיקה', dist: 'שליטה ורבעים (צביעת הקרקע)', poiBar: 'מקומות תפילה ושערים (היום)', church: 'כנסיות', mosque: 'מסגדים', synagogue: 'בתי כנסת', gate: 'שערים', poiK: { church: 'כנסייה', mosque: 'מסגד', synagogue: 'בית כנסת', gate: 'שער' }, poiNote: 'מקום של היום, לפי OpenStreetMap. מועד הבנייה אינו ידוע כאן, ולכן הוא מוצג רק בתקופה "היום".', denom: 'זרם', prevP: 'התקופה הקודמת', nextP: 'התקופה הבאה', pickP: 'בחירת תקופה', water: 'נחלים ומים', museumLoading: 'טוען את מודל הר הבית…', museumFailed: 'מודל הר הבית לא נטען — מוצגת גרסה פשוטה', modelParts: 'רכיבי המודל ומידת הוודאות', modelCredit: 'מודל תלת-ממד של הר הבית (כ-30 לסה״נ, לפי מידות, יוסף בן מתתיהו והחפירות):', function: 'תפקיד', events: 'אירועים', cmpToday: 'להשוות להיום', tools: 'כלים', preparing: 'מכין את התלת-ממד…', builtBy: 'נבנתה בידי', wallX2: 'חומות: גובה ×2 (להבלטה) — לחצו לגובה האמיתי', wallX1: 'חומות: גובה אמיתי — לחצו להגדלה ×2', cinema: 'סיור מצולם (מצב הצגה)', record: 'הקלטת וידאו של הסיור', quality: 'איכות תצוגה: גבוהה / חסכונית', colors: 'צבעים לפי ודאות / חומרים מציאותיים', noRec: 'הדפדפן הזה לא תומך בהקלטה. אפשר להקליט מסך.', stop: 'עצירה', schem: 'מידות לפי המקורות; פרטים משוחזרים',  compare: 'השוואת חומות', compareHint: 'כל החומות של כל התקופות. לחיצה על קו פותחת את הכרטיס; אפשר להסתיר חומות.', basemap: 'מפת רקע (OpenStreetMap)', city: 'העיר של היום בשקיפות, לצורך התמצאות (OpenStreetMap)', walls: 'חומות', showAll: 'הצג הכול', hideAll: 'הסתר הכול', map: 'מפה', title: 'ירושלים · העיר העתיקה', sub: 'שחזור לפי מקורות — לא עיר דמיונית', old: 'שרידים מתקופה קודמת', today: 'קו החומה של היום', exag: 'תבליט אמיתי (SRTM 30 מ׳)', sites: 'אתרים', all: 'כל האתרים בתקופה', noPos: 'ללא מיקום בסצנה', dims: 'ממדים מתועדים', remains: 'מה נשאר היום', debate: 'מחלוקת', other: 'מקורות אחרים', note: 'על הסימון בסצנה', sources: 'מקורות', show: '📍 הראו בסצנה', drive: 'מסמך קורס', primary: 'מקור קדום', online: 'מקור מקוון', period: 'תקופה', list2d: 'מפה דו-ממדית', loadErr: 'לא ניתן לטעון את הנתונים. נסו שוב עם חיבור.', geoMissing: 'נתוני המפה עוד לא נוצרו (geo.json).', noWebgl: 'הטלפון לא תומך בתלת-ממד — מוצגת מפה דו-ממדית.', toggleToday: 'קו החומה של היום', toggle2d: 'דו-ממד / תלת-ממד', home: 'חזרה למבט הכללי', list: 'רשימת האתרים', attr: 'מיקומים: ויקינתונים · תוואים: © תורמי OpenStreetMap · גבהים: ' },
+  fr: { stats: 'Statistiques : lieux de culte de la Vieille Ville', dist: 'Pouvoirs et quartiers (sol colorié)', poiBar: 'Lieux de culte et portes (aujourd’hui)', church: 'Églises', mosque: 'Mosquées', synagogue: 'Synagogues', gate: 'Portes', poiK: { church: 'Église', mosque: 'Mosquée', synagogue: 'Synagogue', gate: 'Porte' }, poiNote: 'Lieu actuel, d’après OpenStreetMap. Sa date de construction n’est pas connue ici : il n’apparaît qu’à la période « aujourd’hui ».', denom: 'Confession', prevP: 'Époque précédente', nextP: 'Époque suivante', pickP: 'Choisir l’époque', water: 'Vallées et eau', museumLoading: 'Chargement du modèle du mont du Temple…', museumFailed: 'Modèle du mont du Temple indisponible — version simplifiée affichée', modelParts: 'Éléments du modèle et degré de certitude', modelCredit: 'Modèle 3D du mont du Temple (vers 30 apr. J.-C., d’après Middot, Josèphe et les fouilles) :', function: 'Fonction', events: 'Événements', cmpToday: 'Comparer avec aujourd’hui', tools: 'Outils', preparing: 'Préparation de la 3D…', builtBy: 'Bâtie par', wallX2: 'Murailles : hauteur ×2 (lisibilité) — toucher pour la hauteur réelle', wallX1: 'Murailles : hauteur réelle — toucher pour ×2', cinema: 'Survol filmé (mode présentation)', record: 'Enregistrer le survol en vidéo', quality: 'Qualité : haute / économe', colors: 'Couleurs de certitude / matériaux réalistes', noRec: 'Ce navigateur ne sait pas enregistrer. Utilisez la capture d’écran.', stop: 'Arrêter', schem: 'Dimensions d’après les sources ; détails reconstitués',  compare: 'Comparer les murailles', compareHint: 'Toutes les murailles de toutes les époques. Touchez une ligne pour sa fiche ; vous pouvez en masquer.', basemap: 'Carte de fond (OpenStreetMap)', city: 'La ville d’aujourd’hui en transparence, pour se repérer (OpenStreetMap)', walls: 'Murailles', showAll: 'Tout afficher', hideAll: 'Tout masquer', map: 'Carte', title: 'Jérusalem · Vieille Ville', sub: 'Reconstitution sourcée — pas une ville imaginaire', old: 'Vestiges d’une période antérieure', today: 'Tracé actuel des murailles', exag: 'Relief réel (SRTM 30 m)', sites: 'sites', all: 'Tous les sites de la période', noPos: 'Sans position dans la scène', dims: 'Dimensions documentées', remains: 'Ce qui reste aujourd’hui', debate: 'Débat', other: 'Autre avis', note: 'À propos du repère', sources: 'Sources', show: '📍 Montrer dans la scène', drive: 'Document du cours', primary: 'Source antique', online: 'Source en ligne', period: 'Période', list2d: 'Plan 2D', loadErr: 'Impossible de charger les données. Réessayez avec une connexion.', geoMissing: 'Les données géographiques (geo.json) ne sont pas encore générées.', noWebgl: 'Ce téléphone ne gère pas la 3D — plan 2D affiché.', toggleToday: 'Tracé actuel', toggle2d: '2D / 3D', home: 'Vue d’ensemble', list: 'Liste des sites', attr: 'Positions : Wikidata · Tracés : © contributeurs OpenStreetMap · Relief : ' },
+  en: { stats: 'Statistics: places of worship in the Old City', dist: 'Rulers and quarters (coloured ground)', poiBar: 'Places of worship and gates (today)', church: 'Churches', mosque: 'Mosques', synagogue: 'Synagogues', gate: 'Gates', poiK: { church: 'Church', mosque: 'Mosque', synagogue: 'Synagogue', gate: 'Gate' }, poiNote: 'Present-day place, from OpenStreetMap. Its construction date is not known here, so it only appears in the “today” period.', denom: 'Denomination', prevP: 'Previous period', nextP: 'Next period', pickP: 'Choose the period', water: 'Valleys and water', museumLoading: 'Loading the Temple Mount model…', museumFailed: 'Temple Mount model unavailable — simplified version shown', modelParts: 'Model elements and certainty', modelCredit: '3D model of the Temple Mount (c. 30 CE, after Middot, Josephus and the excavations):', function: 'Function', events: 'Events', cmpToday: 'Compare with today', tools: 'Tools', preparing: 'Preparing the 3D view…', builtBy: 'Built by', wallX2: 'Walls: height ×2 (for legibility) — tap for true height', wallX1: 'Walls: true height — tap for ×2', cinema: 'Filmed fly-through (presentation mode)', record: 'Record the fly-through as video', quality: 'Quality: high / light', colors: 'Certainty colours / realistic materials', noRec: 'This browser cannot record. Use screen capture.', stop: 'Stop', schem: 'Dimensions from the sources; details reconstructed',  compare: 'Compare the walls', compareHint: 'All walls of all periods. Tap a line for its card; you can hide some.', basemap: 'Base map (OpenStreetMap)', city: 'Today’s city, see-through, for orientation (OpenStreetMap)', walls: 'Walls', showAll: 'Show all', hideAll: 'Hide all', map: 'Map', title: 'Jerusalem · Old City', sub: 'Source-based reconstruction — not an imaginary city', old: 'Remains from an earlier period', today: 'Today’s wall line', exag: 'True relief (SRTM 30 m)', sites: 'sites', all: 'All sites in this period', noPos: 'No position in the scene', dims: 'Documented dimensions', remains: 'What remains today', debate: 'Debate', other: 'Other view', note: 'About the marker', sources: 'Sources', show: '📍 Show in scene', drive: 'Course document', primary: 'Ancient source', online: 'Online source', period: 'Period', list2d: '2D plan', loadErr: 'Could not load the data. Try again online.', geoMissing: 'Geographic data (geo.json) not generated yet.', noWebgl: 'This phone does not support 3D — showing the 2D plan.', toggleToday: 'Today’s walls', toggle2d: '2D / 3D', home: 'Overview', list: 'Site list', attr: 'Positions: Wikidata · Lines: © OpenStreetMap contributors · Relief: ' },
+  ru: { stats: 'Статистика: места молитвы в Старом городе', dist: 'Власть и кварталы (цвет земли)', poiBar: 'Места молитвы и ворота (сегодня)', church: 'Церкви', mosque: 'Мечети', synagogue: 'Синагоги', gate: 'Ворота', poiK: { church: 'Церковь', mosque: 'Мечеть', synagogue: 'Синагога', gate: 'Ворота' }, poiNote: 'Современное место по данным OpenStreetMap. Дата постройки здесь неизвестна, поэтому оно показано только в эпохе «сегодня».', denom: 'Конфессия', prevP: 'Предыдущая эпоха', nextP: 'Следующая эпоха', pickP: 'Выбрать эпоху', water: 'Долины и вода', museumLoading: 'Загрузка модели Храмовой горы…', museumFailed: 'Модель Храмовой горы недоступна — показана упрощённая версия', modelParts: 'Элементы модели и степень достоверности', modelCredit: '3D-модель Храмовой горы (ок. 30 г. н. э., по Мидот, Иосифу и раскопкам):', function: 'Назначение', events: 'События', cmpToday: 'Сравнить с сегодняшним днём', tools: 'Инструменты', preparing: 'Подготовка 3D…', builtBy: 'Построена', wallX2: 'Стены: высота ×2 (для наглядности) — нажмите для реальной', wallX1: 'Стены: реальная высота — нажмите для ×2', cinema: 'Облёт (режим показа)', record: 'Записать облёт на видео', quality: 'Качество: высокое / экономное', colors: 'Цвета достоверности / реальные материалы', noRec: 'Этот браузер не умеет записывать. Используйте запись экрана.', stop: 'Стоп', schem: 'Размеры по источникам; детали реконструированы',  compare: 'Сравнить стены', compareHint: 'Все стены всех эпох. Нажмите на линию, чтобы открыть карточку; можно скрыть.', basemap: 'Подложка (OpenStreetMap)', city: 'Современный город, полупрозрачно, для ориентации (OpenStreetMap)', walls: 'Стены', showAll: 'Показать все', hideAll: 'Скрыть все', map: 'Карта', title: 'Иерусалим · Старый город', sub: 'Реконструкция по источникам — не вымышленный город', old: 'Остатки более раннего периода', today: 'Нынешняя линия стен', exag: 'Реальный рельеф (SRTM 30 м)', sites: 'объектов', all: 'Все объекты периода', noPos: 'Без места в сцене', dims: 'Документированные размеры', remains: 'Что сохранилось', debate: 'Спор', other: 'Другое мнение', note: 'О метке', sources: 'Источники', show: '📍 Показать в сцене', drive: 'Документ курса', primary: 'Древний источник', online: 'Онлайн-источник', period: 'Период', list2d: 'План 2D', loadErr: 'Не удалось загрузить данные.', geoMissing: 'Географические данные (geo.json) ещё не созданы.', noWebgl: 'Телефон не поддерживает 3D — показан план 2D.', toggleToday: 'Нынешние стены', toggle2d: '2D / 3D', home: 'Общий вид', list: 'Список объектов', attr: 'Координаты: Wikidata · Линии: © участники OpenStreetMap · Рельеф: ' }
 };
 let lang = store.get('mdl_mode_lang', store.get('mdl_lang', 'he')); if (!UI[lang]) lang = 'he';
 const t = k => UI[lang][k] || UI.he[k] || k;
@@ -105,7 +105,7 @@ function applyUI() {
   $('bToday').title = t('toggleToday'); $('b2d').title = t('toggle2d'); $('bHome').title = t('home'); $('bList').title = t('list');
   for (const [b, k] of [['bCine', 'cinema'], ['bRec', 'record'], ['bQual', 'quality'], ['bColors', 'colors'], ['bMenu', 'tools']]) { $(b).title = t(k); $(b).setAttribute('aria-label', t(k)); }
   // libellés visibles du menu Outils
-  for (const [b, k] of [['bCompare', 'compare'], ['b2d', 'toggle2d'], ['bBase', 'basemap'], ['bToday', 'toggleToday'], ['bRec', 'record'], ['bColors', 'colors'], ['bQual', 'quality'], ['bWallX2', wallX > 1 ? 'wallX2' : 'wallX1'], ['bWater', 'water']]) { const el = $(b) && $(b).querySelector('.tl'); if (el) el.textContent = t(k); }
+  for (const [b, k] of [['bStats', 'stats'], ['bDist', 'dist'], ['bCompare', 'compare'], ['b2d', 'toggle2d'], ['bBase', 'basemap'], ['bToday', 'toggleToday'], ['bRec', 'record'], ['bColors', 'colors'], ['bQual', 'quality'], ['bWallX2', wallX > 1 ? 'wallX2' : 'wallX1'], ['bWater', 'water']]) { const el = $(b) && $(b).querySelector('.tl'); if (el) el.textContent = t(k); }
   $('bWater').onclick = () => { showWater = !showWater; store.set('mdl_j3d_water', showWater ? '1' : '0'); applyUI(); };
   $('bWater').setAttribute('aria-pressed', String(showWater));
   $('bWallX2').onclick = () => { wallX = wallX > 1 ? 1 : 2; store.set('mdl_j3d_wallx', String(wallX)); applyUI(); };
@@ -118,17 +118,36 @@ function applyUI() {
   const bw = $('bWallX'); if (bw) bw.onclick = e => { e.stopPropagation(); wallX = wallX > 1 ? 1 : 2; store.set('mdl_j3d_wallx', String(wallX)); applyUI(); };
   renderStrip(); renderPeriod(); renderPoiBar(); if (selected && !String(selected).startsWith('poi:')) openSheet(selected); else if (selected) openPoi(String(selected).slice(4));
 }
+// Frise à deux étages : en bas les grandes ères (on passe de royaume en royaume), au-dessus les périodes précises de l'ère choisie.
+const ERAS = [
+  { ps: [1, 2], he: 'ימי המקרא', fr: 'Temps bibliques', en: 'Biblical times', ru: 'Библейские времена', d: { he: 'עד 586 לפנה״ס', fr: 'jusqu’en 586 av. J.-C.', en: 'until 586 BCE', ru: 'до 586 г. до н. э.' } },
+  { ps: [3, 4, 5], he: 'בית שני', fr: 'Second Temple', en: 'Second Temple', ru: 'Второй Храм', d: { he: '538 לפנה״ס – 70 לסה״נ', fr: '538 av. – 70 apr. J.-C.', en: '538 BCE – 70 CE', ru: '538 до н. э. – 70 н. э.' } },
+  { ps: [6, 7], he: 'רומא וביזנטיון', fr: 'Rome et Byzance', en: 'Rome and Byzantium', ru: 'Рим и Византия', d: { he: '70 – 638', fr: '70 – 638', en: '70 – 638', ru: '70 – 638' } },
+  { ps: [8, 9, 10], he: 'אסלאם וצלבנים', fr: 'Islam et croisades', en: 'Islam and Crusades', ru: 'Ислам и крестоносцы', d: { he: '638 – 1517', fr: '638 – 1517', en: '638 – 1517', ru: '638 – 1517' } },
+  { ps: [11, 12], he: 'העות׳מאנים ועד היום', fr: 'Des Ottomans à aujourd’hui', en: 'Ottomans to today', ru: 'От османов до наших дней', d: { he: '1517 – היום', fr: '1517 – aujourd’hui', en: '1517 – today', ru: '1517 – сегодня' } }];
+const eraOf = n => Math.max(0, ERAS.findIndex(e => e.ps.includes(n)));
+const eraPeriods = n => DATA.periods.filter(p => ERAS[eraOf(n)].ps.includes(p.n));
+let shownEra = -1;
+function renderEras() {
+  const paint = eraPaint(DATA.periods), col = n => paint[DATA.periods.findIndex(p => p.n === n)] || { c: '#8090b0', ink: '#fff' }, cur = eraOf(period);
+  $('eras').innerHTML = ERAS.map((e, i) => { const a = col(e.ps[0]), b = col(e.ps[e.ps.length - 1]);
+    return `<button type="button" data-e="${i}" data-ps="${e.ps.join(' ')}" aria-pressed="${i === cur}" class="${i > cur ? 'after' : ''}" style="--a:${a.c};--b:${b.c};--ink:${a.ink}"><b>${esc(tx(e))}</b><small>${esc(tx(e.d))}</small><span class="dots">${e.ps.map(n => `<i class="${n === period ? 'on' : ''}"></i>`).join('')}</span></button>`; }).join('');
+}
 function renderStrip() {
-  renderTimeline($('strip'), DATA.periods, period, tx, esc, ({ he: 'ציר הזמן', fr: 'le temps', en: 'time', ru: 'время' })[lang]);
-  const cur = $('strip').querySelector('[aria-pressed=true]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+  const era = eraOf(period), changed = shownEra !== -1 && era !== shownEra, dir = era > shownEra ? 1 : -1; shownEra = era;
+  renderTimeline($('strip'), eraPeriods(period), period, tx, esc, '');
+  renderEras();
+  if (changed && !reducedMotion()) { const s = $('strip'); s.style.setProperty('--dx', (dir * (document.documentElement.dir === 'rtl' ? -1 : 1) * 40) + 'px'); s.classList.remove('swap'); void s.offsetWidth; s.classList.add('swap'); }
+  const cur = $('strip').querySelector('[aria-pressed=true]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
 }
 const inPeriod = m => m.from <= period && period <= m.to;
 const isNow = m => m.from === period;
 function renderPeriod() {
   const p = DATA.periods.find(x => x.n === period);
+  if ($('pName').textContent && $('pName').textContent !== tx(p.name)) { const hd = $('pBig'); hd.classList.remove('pflip'); void hd.offsetWidth; hd.classList.add('pflip'); }
   $('pName').textContent = tx(p.name); $('pDates').textContent = tx(p.dates);
   $('pCount').textContent = '📋 ' + DATA.monuments.filter(inPeriod).length + ' ' + t('sites');
-  markTimeline($('strip'), $('pBig'), DATA.periods, period);
+  if (eraOf(period) !== shownEra) renderStrip(); else { markTimeline($('strip'), $('pBig'), eraPeriods(period), period); renderEras(); }
   { const ns = DATA.periods.map(x => x.n), i = ns.indexOf(period); $('pPrev').textContent = '‹'; $('pNext').textContent = '›'; /* le navigateur retourne ‹ › en hébreu */ $('pPrev').disabled = compare || i <= 0; $('pNext').disabled = compare || i >= ns.length - 1; $('pPrev').setAttribute('aria-label', t('prevP')); $('pNext').setAttribute('aria-label', t('nextP')); $('pBig').title = t('pickP'); }
   $('bToday').setAttribute('aria-pressed', String(showToday)); $('bBase').setAttribute('aria-pressed', String(basemap));
   $('pBig').classList.toggle('tl', !compare);
@@ -181,8 +200,9 @@ function openList() {
   $('sBody').querySelectorAll('[data-id]').forEach(b => b.onclick = () => openSheet(b.dataset.id));
 }
 $('sClose').onclick = () => { $('sheet').classList.remove('open'); selected = null; updateLabelSel(); };
-function goPeriod(n, keepView) { if (!DATA.periods.some(p => p.n === n)) return; if (compare) { compare = false; $('bCompare').setAttribute('aria-pressed', 'false'); document.body.classList.remove('compare'); } period = n; store.set('mdl_j3d_period', String(period)); backTo = null; $('backChip').hidden = true; $('sheet').classList.remove('open'); selected = null; closePick(); renderPeriod(); { const cur = $('strip').querySelector('[aria-pressed=true]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } if (!mode2d && camera && !keepView && !walking) homeView(true); }
+function goPeriod(n, keepView) { if (!DATA.periods.some(p => p.n === n)) return; if (compare) { compare = false; $('bCompare').setAttribute('aria-pressed', 'false'); document.body.classList.remove('compare'); } period = n; store.set('mdl_j3d_period', String(period)); backTo = null; $('backChip').hidden = true; $('sheet').classList.remove('open'); selected = null; closePick(); renderPeriod(); { const cur = $('strip').querySelector('[aria-pressed=true]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' }); } if (!mode2d && camera && !keepView && !walking) homeView(true); }
 $('strip').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) goPeriod(Number(b.dataset.p)); });
+$('eras').addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (!b) return; const E = ERAS[Number(b.dataset.e)]; if (!E.ps.includes(period)) goPeriod(E.ps.find(n => DATA.periods.some(p => p.n === n))); });
 // grand sélecteur d'époque : bouton bien visible + flèches ‹ › + liste des 12 périodes en gros boutons
 function closePick() { $('pPick').hidden = true; $('pBig').setAttribute('aria-expanded', 'false'); document.querySelector('.periods').classList.remove('picking'); }
 $('pBig').onclick = () => { if (!$('pPick').hidden) return closePick();
@@ -537,7 +557,186 @@ function setupPoly() {
     onChange: on => loadPalette().then(() => { if (on && !realistic) { realistic = true; store.set('mdl_j3d_real', '1'); $('bColors').setAttribute('aria-pressed', 'false'); renderPeriod(); } else applyPoly(); }) });
   if (wanted()) loadPalette().then(() => POLY.set(true));
 }
-function rebuildScene() { rebuildScene0(); addPoi(); setupPoly(); applyPoly(); }
+let builtPeriod = null, trans = null;
+function reducedMotion() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } }
+function rebuildScene() {
+  // changement de période : l'ancienne ville s'enfonce, la nouvelle sort de terre depuis le centre de la vue (effet « vague »)
+  const anim = world && builtPeriod !== null && builtPeriod !== period && !compare && !reducedMotion() && !cine;
+  let ghost = null;
+  if (anim) { if (trans) endTransition(); ghost = new THREE.Group(); while (world.children.length) ghost.add(world.children[0]); scene.add(ghost); }
+  rebuildScene0(); addPoi(); addDistricts(); setupPoly(); applyPoly();
+  if (anim) startTransition(ghost);
+  builtPeriod = period;
+}
+function startTransition(ghost) {
+  const c = controls ? controls.target : new THREE.Vector3(), box = new THREE.Box3(), v = new THREE.Vector3();
+  const items = world.children.map(o => { box.setFromObject(o); if (box.isEmpty()) v.copy(c); else box.getCenter(v); return { o, d: Math.hypot(v.x - c.x, v.z - c.z) }; });
+  const maxD = Math.max(1, ...items.map(i => i.d));
+  items.forEach(i => { i.delay = 120 + 520 * Math.min(1, i.d / maxD); i.o.scale.y = 0.001; if (i.o.userData.fade) i.o.userData.fade.forEach(m => { m.userData.o = m.userData.o ?? m.opacity; m.opacity = 0; }); });
+  labels.forEach((l, k) => { l.el.classList.add('in'); l.el.style.animationDelay = (250 + Math.min(700, k * 12)) + 'ms'; });
+  trans = { t0: performance.now(), ghost, items, dur: 650 };
+}
+function stepTransition(now) {
+  if (!trans) return;
+  const ease = k => 1 - Math.pow(1 - k, 3), t = now - trans.t0;
+  const g = Math.min(1, t / 420); trans.ghost.children.forEach(o => { o.scale.y = Math.max(0.001, 1 - ease(g)); });
+  let done = g >= 1;
+  for (const i of trans.items) { const k = Math.max(0, Math.min(1, (t - i.delay) / trans.dur)); i.o.scale.y = Math.max(0.001, ease(k)); if (i.o.userData.fade) i.o.userData.fade.forEach(m => { m.opacity = m.userData.o * ease(k); }); if (k < 1) done = false; }
+  if (done) endTransition();
+}
+function endTransition() {
+  if (!trans) return;
+  trans.items.forEach(i => { i.o.scale.y = 1; if (i.o.userData.fade) i.o.userData.fade.forEach(m => { m.opacity = m.userData.o; }); });
+  scene.remove(trans.ghost); disposeTree(trans.ghost); trans = null;
+}
+
+// ---------- pouvoirs et quartiers : sol colorié (bouton 🏳️) ----------
+// Couleurs validées (contraste, daltonisme entre quartiers voisins) ; le nom est toujours écrit, la couleur n'est jamais seule.
+const QC = { muslim: '#00a888', christian: '#338ced', jewish: '#d28e05', armenian: '#e24d8b', temple: '#9887ef' };
+const QNAME = { muslim: { he: 'הרובע המוסלמי', fr: 'Quartier musulman', en: 'Muslim Quarter', ru: 'Мусульманский квартал' }, christian: { he: 'הרובע הנוצרי', fr: 'Quartier chrétien', en: 'Christian Quarter', ru: 'Христианский квартал' }, jewish: { he: 'הרובע היהודי', fr: 'Quartier juif', en: 'Jewish Quarter', ru: 'Еврейский квартал' }, armenian: { he: 'הרובע הארמני', fr: 'Quartier arménien', en: 'Armenian Quarter', ru: 'Армянский квартал' }, temple: { he: 'הר הבית / אל-חרם א-שריף', fr: 'Mont du Temple / Haram al-Sharif', en: 'Temple Mount / Haram al-Sharif', ru: 'Храмовая гора / Харам аш-Шариф' } };
+// qui tenait la ville à chaque période (repères historiques généraux, cohérents avec les noms des périodes du jeu)
+const RULER = {
+  1: { c: '#9887ef', he: 'עיר כנענית (יבוס)', fr: 'Cité cananéenne (Jébus)', en: 'Canaanite city (Jebus)', ru: 'Ханаанский город (Иевус)' },
+  2: { c: '#338ced', he: 'ממלכת יהודה — בית דוד', fr: 'Royaume de Juda — maison de David', en: 'Kingdom of Judah — House of David', ru: 'Иудейское царство — дом Давида' },
+  3: { c: '#e76624', he: 'האימפריה הפרסית — פחוות יהוד', fr: 'Empire perse — province de Yehoud', en: 'Persian Empire — province of Yehud', ru: 'Персидская империя — провинция Иехуд' },
+  4: { c: '#338ced', he: 'ממלכת החשמונאים', fr: 'Royaume hasmonéen', en: 'Hasmonean kingdom', ru: 'Хасмонейское царство' },
+  5: { c: '#e24d8b', he: 'הורדוס ובית הורדוס תחת רומא; נציבים רומאים', fr: 'Hérode et sa dynastie sous Rome ; préfets romains', en: 'Herod and his dynasty under Rome; Roman prefects', ru: 'Ирод и его династия под Римом; римские префекты' },
+  6: { c: '#e24d8b', he: 'האימפריה הרומית — איליה קפיטולינה', fr: 'Empire romain — Aelia Capitolina', en: 'Roman Empire — Aelia Capitolina', ru: 'Римская империя — Элия Капитолина' },
+  7: { c: '#d28e05', he: 'האימפריה הביזנטית', fr: 'Empire byzantin', en: 'Byzantine Empire', ru: 'Византийская империя' },
+  8: { c: '#0aac23', he: 'הח׳ליפויות: אומיים, עבאסים, פאטימים', fr: 'Califats : Omeyyades, Abbassides, Fatimides', en: 'Caliphates: Umayyads, Abbasids, Fatimids', ru: 'Халифаты: Омейяды, Аббасиды, Фатимиды' },
+  9: { c: '#e76624', he: 'ממלכת ירושלים הצלבנית', fr: 'Royaume croisé de Jérusalem', en: 'Crusader Kingdom of Jerusalem', ru: 'Иерусалимское королевство крестоносцев' },
+  10: { c: '#00a888', he: 'האיובים, ואחריהם הממלוכים', fr: 'Ayyoubides, puis Mamelouks', en: 'Ayyubids, then Mamluks', ru: 'Айюбиды, затем мамлюки' },
+  11: { c: '#0aac23', he: 'האימפריה העות׳מאנית', fr: 'Empire ottoman', en: 'Ottoman Empire', ru: 'Османская империя' },
+  12: { c: '#338ced', he: 'מדינת ישראל (מ-1967; בשנים 1948–1967 העיר העתיקה בשליטת ירדן)', fr: 'État d’Israël (depuis 1967 ; de 1948 à 1967, la Vieille Ville était sous contrôle jordanien)', en: 'State of Israel (since 1967; 1948–1967 the Old City was under Jordanian control)', ru: 'Государство Израиль (с 1967 г.; в 1948–1967 гг. Старый город — под контролем Иордании)' } };
+let distOn = store.get('mdl_j3d_dist', '0') === '1', STATS = null, statsLoading = null;
+const loadStats = () => statsLoading || (statsLoading = fetch('jerusalem3d/stats.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => { STATS = d; return d; }).catch(() => null));
+const ringXZ = R => R.map(([la, lo]) => toXZ(la, lo));
+function hull(P) { // enveloppe convexe (monotone chain)
+  const p = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); if (p.length < 3) return p;
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
+  for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  for (const q of p.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+const insideXZ = ([x, z], R) => { let c = false; for (let i = 0, k = R.length - 1; i < R.length; k = i++) { const [xi, zi] = R[i], [xk, zk] = R[k]; if ((zi > z) !== (zk > z) && x < (xk - xi) * (z - zi) / (zk - zi) + xi) c = !c; } return c; };
+// voile posé sur le relief : grille de 6 m dans le polygone + liseré
+function drape(R, color, opacity, lift) {
+  const g = new THREE.Group(), xs = R.map(p => p[0]), zs = R.map(p => p[1]), S = 6, pos = [], idx = [], id = new Map();
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+  const vtx = (i, k) => { const key = i + ',' + k; if (id.has(key)) return id.get(key); const x = x0 + i * S, z = z0 + k * S; id.set(key, pos.length / 3); pos.push(x, ground(x, z) + lift, z); return id.get(key); };
+  for (let i = 0; x0 + i * S < x1; i++) for (let k = 0; z0 + k * S < z1; k++) { if (!insideXZ([x0 + (i + 0.5) * S, z0 + (k + 0.5) * S], R)) continue; const a = vtx(i, k), b = vtx(i + 1, k), c = vtx(i, k + 1), d = vtx(i + 1, k + 1); idx.push(a, c, b, b, c, d); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
+  const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(geo, mat); mesh.renderOrder = 2; g.add(mesh);
+  const L = []; for (let i = 0; i < R.length; i++) { const a = R[i], b = R[(i + 1) % R.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5)); for (let k = 0; k < n; k++) { const x = a[0] + (b[0] - a[0]) * k / n, z = a[1] + (b[1] - a[1]) * k / n; L.push(new THREE.Vector3(x, ground(x, z) + lift + 0.4, z)); } }
+  if (L.length) L.push(L[0].clone());
+  const lm = new THREE.LineBasicMaterial({ color, transparent: true, opacity: Math.min(1, opacity * 3) });
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(L), lm)); g.userData.fade = [mat, lm]; return g;
+}
+// zones à colorier pour la période : [{ R (x,z), color, op, name }]
+function districtZones() {
+  if (!distOn || compare) return [];
+  const Z = [], r = RULER[period];
+  if (period >= 11 && STATS && STATS.quarters) {
+    if (STATS.oldRing) Z.push({ R: ringXZ(STATS.oldRing), color: r.c, op: 0.10 });
+    for (const [k, q] of Object.entries(STATS.quarters)) if (q.ring) Z.push({ R: ringXZ(q.ring), color: QC[k], op: 0.26, name: tx(QNAME[k]) });
+    if (STATS.templeRing) Z.push({ R: ringXZ(STATS.templeRing), color: QC.temple, op: 0.30, name: tx(QNAME.temple) });
+    return Z;
+  }
+  // périodes anciennes : la ville dans ses murailles de l'époque (enveloppe des tracés), à la couleur du pouvoir
+  const pts = []; DATA.monuments.filter(m => m.wall && inPeriod(m)).forEach(m => wallLines(m).forEach(L => L.forEach(p => pts.push(p))));
+  if (pts.length >= 3) Z.push({ R: hull(pts), color: r.c, op: 0.24 });
+  return Z;
+}
+function renderDistCard() {
+  const c = $('distCard'); if (!c) return;
+  c.hidden = !distOn || compare; if (c.hidden) return;
+  const r = RULER[period]; c.style.setProperty('--c', r.c);
+  const sub = period >= 11 ? { he: 'גבולות ארבעת הרבעים והר הבית — לפי OpenStreetMap (של היום)', fr: 'Limites des quatre quartiers et du mont du Temple — OpenStreetMap (actuelles)', en: 'Boundaries of the four quarters and the Temple Mount — OpenStreetMap (present-day)', ru: 'Границы четырёх кварталов и Храмовой горы — OpenStreetMap (современные)' }
+    : { he: 'השטח בתוך חומות התקופה (סכמטי)', fr: 'La ville dans les murailles de l’époque (schématique)', en: 'The city inside the walls of the period (schematic)', ru: 'Город в стенах эпохи (схематично)' };
+  c.innerHTML = `🏳️ ${esc(tx(r))}<small>${esc(sub[lang] || sub.he)}</small>`;
+}
+function addDistricts() {
+  renderDistCard(); if (!world || !distOn || compare) return;
+  if (period >= 11 && !STATS) { loadStats().then(() => { if (distOn && !mode2d) rebuildScene(); }); return; }
+  for (const z of districtZones()) {
+    world.add(drape(z.R, z.color, z.op, 0.8));
+    if (z.name) { const [x, zz] = centroid(z.R), el = document.createElement('div'); el.className = 'lb dist'; el.style.setProperty('--c', z.color); el.textContent = z.name; labelsEl.appendChild(el); labels.push({ el, p: new THREE.Vector3(x, ground(x, zz) + 30, zz), id: 'dist:' + z.name, dy: 0, pr: 1 }); }
+  }
+}
+function dist2d(fs) { // même coloriage sur le plan 2D
+  if (period >= 11 && distOn && !STATS) { loadStats().then(() => { if (mode2d) draw2d(); }); return []; }
+  return districtZones().map(z => `<g pointer-events="none"><polygon points="${z.R.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="${z.color}" fill-opacity="${z.op}" stroke="${z.color}" stroke-width="${fs / 6}"/>${z.name ? (() => { const [x, y] = centroid(z.R); return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="#fff" stroke="#0b1230" stroke-width="${fs / 5}" paint-order="stroke">${esc(z.name)}</text>`; })() : ''}</g>`);
+}
+$('bDist').setAttribute('aria-pressed', String(distOn));
+$('bDist').addEventListener('click', () => { distOn = !distOn; store.set('mdl_j3d_dist', distOn ? '1' : '0'); $('bDist').setAttribute('aria-pressed', String(distOn)); $('toolsMenu').classList.remove('open'); renderDistCard(); if (mode2d) draw2d(); else rebuildScene(); });
+
+// ---------- statistiques (bouton 📊) ----------
+const RC = { jewish: '#d28e05', christian: '#338ced', muslim: '#00a888' };
+const RN = { jewish: { he: 'בתי כנסת', fr: 'Synagogues', en: 'Synagogues', ru: 'Синагоги' }, christian: { he: 'כנסיות', fr: 'Églises', en: 'Churches', ru: 'Церкви' }, muslim: { he: 'מסגדים', fr: 'Mosquées', en: 'Mosques', ru: 'Мечети' } };
+const fmt = n => Math.round(n).toLocaleString(lang === 'he' ? 'he-IL' : lang);
+const pct = (a, b) => b ? (100 * a / b).toFixed(a / b < 0.1 ? 1 : 0) + '%' : '—';
+const L4 = o => o[lang] || o.he;
+const QSHORT = { muslim: { he: 'מוסלמי', fr: 'Musulman', en: 'Muslim', ru: 'Мусульманский' }, christian: { he: 'נוצרי', fr: 'Chrétien', en: 'Christian', ru: 'Христианский' }, jewish: { he: 'יהודי', fr: 'Juif', en: 'Jewish', ru: 'Еврейский' }, armenian: { he: 'ארמני', fr: 'Arménien', en: 'Armenian', ru: 'Армянский' }, temple: { he: 'הר הבית', fr: 'Mont du Temple', en: 'Temple Mount', ru: 'Храмовая гора' } };
+const RICON = { jewish: '🕍', christian: '⛪', muslim: '🕌' };
+// répartition entière sur 100 (plus grands restes) : la somme fait toujours 100
+function split100(vals) { const S = vals.reduce((a, b) => a + b, 0) || 1, raw = vals.map(v => 100 * v / S), out = raw.map(Math.floor); let rest = 100 - out.reduce((a, b) => a + b, 0); raw.map((r, i) => [r - out[i], i]).sort((a, b) => b[0] - a[0]).slice(0, rest).forEach(([, i]) => out[i]++); return out; }
+function statsMap(d) { // petite carte de la Vieille Ville : quartiers + mont du Temple, nommés
+  if (!d.oldRing) return '';
+  const P = R => R.map(([la, lo]) => toXZ(la, lo)), O = P(d.oldRing), xs = O.map(p => p[0]), zs = O.map(p => p[1]);
+  const x0 = Math.min(...xs) - 30, z0 = Math.min(...zs) - 30, w = Math.max(...xs) - x0 + 30, h = Math.max(...zs) - z0 + 30;
+  const pts = R => R.map(p => p[0].toFixed(0) + ',' + p[1].toFixed(0)).join(' '), parts = [];
+  const zone = (k, R, i) => { const [cx, cz] = centroid(R); parts.push(`<g class="sm-z" style="--d:${i * 90}ms"><polygon points="${pts(R)}" fill="${QC[k]}" fill-opacity=".55" stroke="${QC[k]}" stroke-width="5" stroke-linejoin="round"><title>${esc(L4(QNAME[k]))}${d.quarters[k] ? ' · ' + fmt(d.quarters[k].area) + ' m²' : ''}</title></polygon><text x="${cx.toFixed(0)}" y="${cz.toFixed(0)}">${esc(L4(QSHORT[k]))}</text></g>`); };
+  Object.entries(d.quarters || {}).forEach(([k, q], i) => q.ring && zone(k, P(q.ring), i));
+  if (d.templeRing) zone('temple', P(d.templeRing), 5);
+  return `<svg class="st-map" viewBox="${x0.toFixed(0)} ${z0.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="${esc(Object.keys(d.quarters || {}).map(k => L4(QNAME[k])).join(', '))}"><polygon points="${pts(O)}" fill="none" stroke="#f3e6c4" stroke-width="12" stroke-linejoin="round" opacity=".9"/>${parts.join('')}</svg>`;
+}
+async function openStats() {
+  $('toolsMenu').classList.remove('open');
+  $('sBody').innerHTML = `<h2 id="sTitle">📊 ${esc(t('stats'))}</h2><p class="st-note">…</p>`; $('sheet').classList.add('open'); selected = null;
+  const d = await loadStats();
+  if (!d || !d.religions) { $('sBody').innerHTML = `<h2 id="sTitle">📊 ${esc(t('stats'))}</h2><div class="box note">${esc(t('loadErr'))}</div>`; return; }
+  const R = ['christian', 'jewish', 'muslim'], X = d.religions, oc = d.oldCity, m2 = L4({ he: 'מ״ר', fr: 'm²', en: 'm²', ru: 'м²' });
+  const builtRel = R.reduce((s, r) => s + X[r].built, 0), Q = d.quarters || {}, QK = Object.keys(Q);
+  const x1 = v => v.toLocaleString(lang === 'he' ? 'he-IL' : lang, { maximumFractionDigits: 1 });
+  const L = { he: { kick: 'העיר העתיקה במספרים', sub: 'כמה מקום תופסים בתי הכנסת, הכנסיות והמסגדים בתוך החומות', km: 'קמ״ר בתוך החומות', bld: 'מבנים', rel: 'מהשטח הבנוי הם מבני תפילה', tm: 'מהעיר העתיקה היא רחבת הר הבית', ratio: 'יותר שטח כנסיות מבתי כנסת', ratioS: `${fmt(X.christian.built)} מול ${fmt(X.jewish.built)} מ״ר`, tmx: 'רחבת הר הבית גדולה מכל מבני התפילה יחד', waffle: 'מכל 100 מ״ר של מבני תפילה', waffleS: 'כל ריבוע = 1% מטביעת הרגל של מבני התפילה (כולל אל-אקצא וכיפת הסלע)', places: 'מקומות', med: 'מבנה טיפוסי', qh: 'לפי רובע', qa: 'שטח', none: 'אין במפה', top: 'האתרים הגדולים', meth: 'איך חישבנו — ומה חסר' },
+    fr: { kick: 'La Vieille Ville en chiffres', sub: 'Quelle place prennent synagogues, églises et mosquées dans les murailles', km: 'km² dans les murailles', bld: 'bâtiments', rel: 'du bâti sont des lieux de culte', tm: 'de la Vieille Ville : l’esplanade du mont du Temple', ratio: 'plus de surface d’églises que de synagogues', ratioS: `${fmt(X.christian.built)} contre ${fmt(X.jewish.built)} m²`, tmx: 'l’esplanade du mont du Temple, face à tous les lieux de culte réunis', waffle: 'Sur 100 m² de lieux de culte', waffleS: 'Chaque carré = 1 % de l’emprise des lieux de culte (al-Aqsa et le Dôme du Rocher compris)', places: 'lieux', med: 'bâtiment type', qh: 'Par quartier', qa: 'surface', none: 'non cartographié', top: 'Les plus grands sites', meth: 'Comment c’est calculé — et ce qui manque' },
+    en: { kick: 'The Old City in numbers', sub: 'How much room synagogues, churches and mosques take inside the walls', km: 'km² inside the walls', bld: 'buildings', rel: 'of the built area is places of worship', tm: 'of the Old City is the Temple Mount platform', ratio: 'more church area than synagogue area', ratioS: `${fmt(X.christian.built)} vs ${fmt(X.jewish.built)} m²`, tmx: 'the Temple Mount platform vs all places of worship combined', waffle: 'Out of every 100 m² of worship buildings', waffleS: 'Each square = 1% of the worship-building footprint (al-Aqsa and the Dome of the Rock included)', places: 'places', med: 'typical building', qh: 'By quarter', qa: 'area', none: 'not mapped', top: 'Largest sites', meth: 'How it is computed — and what is missing' },
+    ru: { kick: 'Старый город в цифрах', sub: 'Сколько места внутри стен занимают синагоги, церкви и мечети', km: 'км² внутри стен', bld: 'зданий', rel: 'застройки — культовые здания', tm: 'Старого города — площадка Храмовой горы', ratio: 'больше площадь церквей, чем синагог', ratioS: `${fmt(X.christian.built)} против ${fmt(X.jewish.built)} м²`, tmx: 'площадка Храмовой горы против всех культовых зданий вместе', waffle: 'Из каждых 100 м² культовых зданий', waffleS: 'Каждый квадрат = 1% площади культовых зданий (включая аль-Аксу и Купол Скалы)', places: 'мест', med: 'типичное здание', qh: 'По кварталам', qa: 'площадь', none: 'нет на карте', top: 'Крупнейшие объекты', meth: 'Как считали — и чего не хватает' } }[lang];
+  let h = `<div class="st-hero"><div class="st-kick">📊 ${esc(L.kick)}</div><h2 id="sTitle">${esc(L.sub)}</h2>${statsMap(d)}
+    <div class="st-hero-n"><b>${(oc.area / 1e6).toLocaleString(lang === 'he' ? 'he-IL' : lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b><span>${esc(L.km)} · ${fmt(oc.buildings)} ${esc(L.bld)}</span></div></div>`;
+  // trois chiffres qui racontent l'histoire
+  const facts = [[`×${x1(X.christian.built / Math.max(1, X.jewish.built))}`, L.ratio, L.ratioS, RC.christian], [pct(builtRel, oc.builtTotal), L.rel, fmt(builtRel) + ' / ' + fmt(oc.builtTotal) + ' ' + m2, '#f3e6c4']];
+  if (d.temple) facts.push([pct(d.temple.area, oc.area), L.tm, `×${x1(d.temple.area / Math.max(1, builtRel))} — ${L.tmx}`, QC.temple]);
+  h += `<div class="st-facts">${facts.map(([n, a, b, c], i) => `<div class="st-fact" style="--c:${c};--d:${i * 110}ms"><b>${esc(n)}</b><span>${esc(a)}</span><small>${esc(b)}</small></div>`).join('')}</div>`;
+  // gaufre : 100 carrés
+  const W = split100(R.map(r => X[r].built)); let cells = '', k = 0;
+  R.forEach((r, i) => { for (let j = 0; j < W[i]; j++, k++) cells += `<i style="--c:${RC[r]};--d:${k * 9}ms" title="${esc(L4(RN[r]))}"></i>`; });
+  h += `<section class="st-sec"><h3>${esc(L.waffle)}</h3><div class="st-waffle-wrap"><div class="st-waffle" role="img" aria-label="${esc(R.map((r, i) => L4(RN[r]) + ' ' + W[i] + '%').join(' · '))}">${cells}</div>
+    <ul class="st-leg">${R.map((r, i) => `<li style="--c:${RC[r]}"><span class="ic">${RICON[r]}</span><b>${W[i]}<small>%</small></b><span class="nm">${esc(L4(RN[r]))}</span><small>${fmt(X[r].built)} ${esc(m2)} · ${X[r].n} ${esc(L.places)} · ${esc(L.med)} ${fmt(X[r].median)} ${esc(m2)}</small></li>`).join('')}</ul></div><p class="st-note">${esc(L.waffleS)}</p></section>`;
+  // quartiers : une carte par quartier, barre empilée des lieux de culte
+  if (QK.length) {
+    const qmax = Math.max(1, ...QK.map(q => R.reduce((s, r) => s + d.byQuarter[q][r].built, 0)));
+    h += `<section class="st-sec"><h3>${esc(L.qh)}</h3><div class="st-qs">` + QK.sort((a, b) => Q[b].area - Q[a].area).map((q, i) => {
+      const B = d.byQuarter[q], tot = R.reduce((s, r) => s + B[r].built, 0);
+      return `<div class="st-q" style="--q:${QC[q]};--d:${i * 90}ms"><div class="st-qh"><b>${esc(L4(QNAME[q]))}</b><span>${fmt(Q[q].area)} ${esc(m2)} · ${pct(Q[q].area, oc.area)}</span></div>
+        <div class="st-stack" style="width:${(100 * tot / qmax).toFixed(1)}%">${R.filter(r => B[r].built).map(r => `<span style="--c:${RC[r]};flex:${B[r].built}" title="${esc(L4(RN[r]) + ': ' + fmt(B[r].built) + ' ' + m2)}"></span>`).join('')}</div>
+        <div class="st-chips">${R.map(r => `<span style="--c:${RC[r]}">${RICON[r]} ${B[r].built ? fmt(B[r].built) + ' ' + esc(m2) : esc(L.none)}${B[r].n ? ' <small>(' + B[r].n + ')</small>' : ''}</span>`).join('')}</div></div>`;
+    }).join('') + '</div></section>';
+  }
+  // plus grands sites, classés
+  const top = R.flatMap(r => (d.largest[r] || []).map(x => ({ ...x, r, v: Math.max(x.site, x.built) }))).sort((a, b) => b.v - a.v).slice(0, 8), tmax = Math.max(1, ...top.map(x => x.v));
+  h += `<section class="st-sec"><h3>${esc(L.top)}</h3><ol class="st-top">${top.map((x, i) => `<li style="--c:${RC[x.r]};--d:${i * 70}ms"><span class="ic">${RICON[x.r]}</span><span class="nm">${esc(lang === 'he' ? x.name : (x.en || x.name))}</span><span class="v">${fmt(x.v)} <small>${esc(m2)}</small></span><span class="bar" style="width:${(100 * x.v / tmax).toFixed(1)}%"></span></li>`).join('')}</ol></section>`;
+  const pts = R.map(r => L4(RN[r]) + ' ' + X[r].points).join(', '), dt = esc(String(d.generatedAt).slice(0, 10)), cov = { he: 'מקומות שמסומנים במפה כנקודה בלבד נספרים, אבל השטח שלהם לא ידוע', fr: 'Les lieux cartographiés par un simple point sont comptés, mais leur surface est inconnue', en: 'Places mapped only as a point are counted, but their area is unknown', ru: 'Места, отмеченные только точкой, учтены, но их площадь неизвестна' }[lang];
+  const meth = { he: `נתונים: OpenStreetMap (${dt}). שטחים מחושבים מקווי המתאר (נוסחת השרוך, הטלה מקומית; שגיאה זניחה בקנה מידה זה). מבנה תפילה = מבנה שמסומן ככזה, או מבנה שמרכזו בתוך אתר תפילה. אתרים מקוננים נספרים פעם אחת. רחבת הר הבית מוצגת בנפרד: היא מקודשת ליהודים ולמוסלמים. ${esc(cov)}: ${esc(pts)}. המפה הפתוחה אינה שלמה — ראו את המספרים כאומדן, לא כמפקד.`,
+    fr: `Données : OpenStreetMap (${dt}). Surfaces calculées sur les contours (formule du lacet, projection locale ; erreur négligeable à cette échelle). Bâtiment de culte = bâtiment étiqueté comme tel, ou dont le centre est dans un site de culte. Les sites imbriqués comptent une fois. L’esplanade du mont du Temple est à part : elle est sacrée pour les juifs et les musulmans. ${esc(cov)} : ${esc(pts)}. La carte libre n’est pas exhaustive : lisez ces chiffres comme une estimation, pas comme un recensement.`,
+    en: `Data: OpenStreetMap (${dt}). Areas computed from outlines (shoelace formula, local projection; negligible error at this scale). Worship building = a building tagged as such, or whose centre lies inside a worship site. Nested sites count once. The Temple Mount platform is shown separately: it is holy to Jews and Muslims. ${esc(cov)}: ${esc(pts)}. The open map is not exhaustive — read these figures as estimates, not a census.`,
+    ru: `Данные: OpenStreetMap (${dt}). Площади по контурам (формула шнурования, локальная проекция; ошибка пренебрежимо мала). Культовое здание — отмеченное как таковое или с центром внутри культовой территории. Вложенные объекты считаются один раз. Площадка Храмовой горы — отдельно: она свята для евреев и мусульман. ${esc(cov)}: ${esc(pts)}. Открытая карта неполна — это оценка, а не перепись.` }[lang];
+  h += `<details class="st-meth"><summary>${esc(L.meth)}</summary><p class="st-note">${meth}</p><p class="st-note">© OpenStreetMap contributors (ODbL)</p></details>`;
+  $('sBody').innerHTML = `<div class="st">${h}</div>`;
+}
+$('bStats').addEventListener('click', openStats);
+
 function rebuildScene0() {
   if (!world) return; clearWorld(); TM = tmFrame(); styleCity();
   if (period === 5 && realistic && MUSEUM.state === 'idle') loadMuseum();
@@ -785,6 +984,7 @@ function loop() {
   if (cine) cineFrame(now);
   else if (tw) { const k = Math.min(1, (now - tw.t0) / tw.dur), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; camera.position.lerpVectors(tw.e0, tw.e1, e); controls.target.lerpVectors(tw.t0v, tw.t1, e); if (k >= 1) tw = null; }
   if (mode2d) return;
+  stepTransition(now);
   if (!cine && !walking) controls.update();
   if (flowTex) flowTex.offset.x = -(now / 1000) * 0.25; // le courant descend la vallée
   followSun(); // l'ombre suit la zone regardée (cadrage serré = ombres nettes)
@@ -867,6 +1067,7 @@ function draw2d() {
   const tm = shapeByName('Temple Mount');
   const fs = Math.max(22, Math.min(60, vb[2] / 34)), sw = fs / 3.2; // tailles lisibles quel que soit le zoom
   const pl = (L, st) => `<polyline points="${L.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" ${st}/>`;
+  renderDistCard(); if (!compare) P.push(...dist2d(fs));
   if (compare) {
     if (tm) P.push(poly(tm, 'fill="#8f8a7c" fill-opacity=".5" stroke="none"'));
     DATA.monuments.filter(m => m.wall && !hiddenWalls.has(m.id)).forEach(m => { const lines = wallLines(m); if (!lines.length) return; placed.add(m.id);

@@ -32,6 +32,15 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-11-29 — Jérusalem 3D : statistiques (panneau illustré : carte des quartiers, chiffres-clés, gaufre de 100 carrés, fiches par quartier), sol colorié par pouvoir et quartiers, transitions animées (branche `claude/j3d-stats`)
+- 📊 **Statistiques** (menu Outils) : surface de la Vieille Ville (0,86 km²), bâti total, emprise des synagogues, églises et mosquées (m², part du bâti, nombre, médiane), tableau par quartier, plus grands sites, méthode et limites. Le mont du Temple est compté à part.
+- Données : `tools/build-jerusalem-stats.mjs` (OSM Overpass) lancé par le robot `.github/workflows/jerusalem-stats.yml` → `public/jerusalem3d/stats.json`. Garde-fou : `tests/jerusalem-stats.test.mjs`.
+- Limite connue : OSM est incomplet (par exemple seulement 102 m² de mosquées cartographiées dans le quartier musulman, et des lieux notés par un simple point). C'est affiché comme une estimation, pas comme un recensement.
+- 🏳️ **Pouvoirs et quartiers** : le sol est teinté à la couleur du pouvoir de chaque période. Pour les périodes anciennes, c'est l'enveloppe des murailles de l'époque (schématique). Pour les périodes ottomane et actuelle, ce sont les 4 quartiers et le mont du Temple, avec leurs contours OSM et leurs noms écrits. Le même rendu existe sur le plan 2D.
+- ✨ **Transitions** entre périodes : l'ancienne ville s'enfonce, la nouvelle sort de terre en vague depuis le centre, les étiquettes apparaissent en fondu, l'en-tête s'anime et la frise défile en douceur. Tout est désactivé si l'appareil demande `prefers-reduced-motion`.
+- 🕰️ **Frise à deux étages** : en bas, 5 grandes ères toujours visibles (ימי המקרא, בית שני, רומא וביזנטיון, אסלאם וצלבנים, העות׳מאנים ועד היום). Au-dessus, seulement les périodes précises de l'ère choisie, qui glissent quand on change d'ère. Les 12 périodes sont inchangées et le grand sélecteur reste.
+- Tests : `e2e:jerusalem3d` passe en navigateur avec 11 nouvelles vérifications (testé en navigateur, pas encore sur un vrai téléphone). La fluidité de l'animation n'est pas vérifiable en rendu logiciel. Service worker : v112.
+
 ### 29 novembre 2026 — Frise : passage d'un royaume à l'autre au Moyen Âge (branche `claude/frise-royaumes-medievaux`)
 
 D'après la diapo du cours (photo de Lionel) : צלבנית ראשונה 1099–1187, איובית 1187–1260, צלבנית שנייה 1192–1291, ממלוכית 1260–1516/17.
