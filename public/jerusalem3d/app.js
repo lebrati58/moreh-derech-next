@@ -3,7 +3,7 @@
 // générée par tools/build-jerusalem3d.mjs). Aucune coordonnée saisie à la main : tout objet est posé sur un repère
 // Wikidata ou sur un tracé OpenStreetMap ; un objet sans repère reste dans la liste, sans position dans la scène.
 // Quiz 3D : préparés (API window.MDJerusalem3D) mais NON affichés tant que monuments.quiz3dEnabled === false.
-import { renderTimeline, markTimeline, pickStyle } from '../era-timeline.js';
+import { renderTimeline, markTimeline, pickStyle, eraPaint } from '../era-timeline.js';
 import * as THREE from 'three';
 import { loadPalette, applyOriginal, wanted, mountToggle } from '../polychromy.js';
 import { install as installMuseumTools } from './museum-tools.js';
@@ -118,8 +118,26 @@ function applyUI() {
   const bw = $('bWallX'); if (bw) bw.onclick = e => { e.stopPropagation(); wallX = wallX > 1 ? 1 : 2; store.set('mdl_j3d_wallx', String(wallX)); applyUI(); };
   renderStrip(); renderPeriod(); renderPoiBar(); if (selected && !String(selected).startsWith('poi:')) openSheet(selected); else if (selected) openPoi(String(selected).slice(4));
 }
+// Frise à deux étages : en bas les grandes ères (on passe de royaume en royaume), au-dessus les périodes précises de l'ère choisie.
+const ERAS = [
+  { ps: [1, 2], he: 'ימי המקרא', fr: 'Temps bibliques', en: 'Biblical times', ru: 'Библейские времена', d: { he: 'עד 586 לפנה״ס', fr: 'jusqu’en 586 av. J.-C.', en: 'until 586 BCE', ru: 'до 586 г. до н. э.' } },
+  { ps: [3, 4, 5], he: 'בית שני', fr: 'Second Temple', en: 'Second Temple', ru: 'Второй Храм', d: { he: '538 לפנה״ס – 70 לסה״נ', fr: '538 av. – 70 apr. J.-C.', en: '538 BCE – 70 CE', ru: '538 до н. э. – 70 н. э.' } },
+  { ps: [6, 7], he: 'רומא וביזנטיון', fr: 'Rome et Byzance', en: 'Rome and Byzantium', ru: 'Рим и Византия', d: { he: '70 – 638', fr: '70 – 638', en: '70 – 638', ru: '70 – 638' } },
+  { ps: [8, 9, 10], he: 'אסלאם וצלבנים', fr: 'Islam et croisades', en: 'Islam and Crusades', ru: 'Ислам и крестоносцы', d: { he: '638 – 1517', fr: '638 – 1517', en: '638 – 1517', ru: '638 – 1517' } },
+  { ps: [11, 12], he: 'העות׳מאנים ועד היום', fr: 'Des Ottomans à aujourd’hui', en: 'Ottomans to today', ru: 'От османов до наших дней', d: { he: '1517 – היום', fr: '1517 – aujourd’hui', en: '1517 – today', ru: '1517 – сегодня' } }];
+const eraOf = n => Math.max(0, ERAS.findIndex(e => e.ps.includes(n)));
+const eraPeriods = n => DATA.periods.filter(p => ERAS[eraOf(n)].ps.includes(p.n));
+let shownEra = -1;
+function renderEras() {
+  const paint = eraPaint(DATA.periods), col = n => paint[DATA.periods.findIndex(p => p.n === n)] || { c: '#8090b0', ink: '#fff' }, cur = eraOf(period);
+  $('eras').innerHTML = ERAS.map((e, i) => { const a = col(e.ps[0]), b = col(e.ps[e.ps.length - 1]);
+    return `<button type="button" data-e="${i}" data-ps="${e.ps.join(' ')}" aria-pressed="${i === cur}" class="${i > cur ? 'after' : ''}" style="--a:${a.c};--b:${b.c};--ink:${a.ink}"><b>${esc(tx(e))}</b><small>${esc(tx(e.d))}</small><span class="dots">${e.ps.map(n => `<i class="${n === period ? 'on' : ''}"></i>`).join('')}</span></button>`; }).join('');
+}
 function renderStrip() {
-  renderTimeline($('strip'), DATA.periods, period, tx, esc, ({ he: 'ציר הזמן', fr: 'le temps', en: 'time', ru: 'время' })[lang]);
+  const era = eraOf(period), changed = shownEra !== -1 && era !== shownEra, dir = era > shownEra ? 1 : -1; shownEra = era;
+  renderTimeline($('strip'), eraPeriods(period), period, tx, esc, '');
+  renderEras();
+  if (changed && !reducedMotion()) { const s = $('strip'); s.style.setProperty('--dx', (dir * (document.documentElement.dir === 'rtl' ? -1 : 1) * 40) + 'px'); s.classList.remove('swap'); void s.offsetWidth; s.classList.add('swap'); }
   const cur = $('strip').querySelector('[aria-pressed=true]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
 }
 const inPeriod = m => m.from <= period && period <= m.to;
@@ -129,7 +147,7 @@ function renderPeriod() {
   if ($('pName').textContent && $('pName').textContent !== tx(p.name)) { const hd = $('pBig'); hd.classList.remove('pflip'); void hd.offsetWidth; hd.classList.add('pflip'); }
   $('pName').textContent = tx(p.name); $('pDates').textContent = tx(p.dates);
   $('pCount').textContent = '📋 ' + DATA.monuments.filter(inPeriod).length + ' ' + t('sites');
-  markTimeline($('strip'), $('pBig'), DATA.periods, period);
+  if (eraOf(period) !== shownEra) renderStrip(); else { markTimeline($('strip'), $('pBig'), eraPeriods(period), period); renderEras(); }
   { const ns = DATA.periods.map(x => x.n), i = ns.indexOf(period); $('pPrev').textContent = '‹'; $('pNext').textContent = '›'; /* le navigateur retourne ‹ › en hébreu */ $('pPrev').disabled = compare || i <= 0; $('pNext').disabled = compare || i >= ns.length - 1; $('pPrev').setAttribute('aria-label', t('prevP')); $('pNext').setAttribute('aria-label', t('nextP')); $('pBig').title = t('pickP'); }
   $('bToday').setAttribute('aria-pressed', String(showToday)); $('bBase').setAttribute('aria-pressed', String(basemap));
   $('pBig').classList.toggle('tl', !compare);
@@ -184,6 +202,7 @@ function openList() {
 $('sClose').onclick = () => { $('sheet').classList.remove('open'); selected = null; updateLabelSel(); };
 function goPeriod(n, keepView) { if (!DATA.periods.some(p => p.n === n)) return; if (compare) { compare = false; $('bCompare').setAttribute('aria-pressed', 'false'); document.body.classList.remove('compare'); } period = n; store.set('mdl_j3d_period', String(period)); backTo = null; $('backChip').hidden = true; $('sheet').classList.remove('open'); selected = null; closePick(); renderPeriod(); { const cur = $('strip').querySelector('[aria-pressed=true]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' }); } if (!mode2d && camera && !keepView && !walking) homeView(true); }
 $('strip').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) goPeriod(Number(b.dataset.p)); });
+$('eras').addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (!b) return; const E = ERAS[Number(b.dataset.e)]; if (!E.ps.includes(period)) goPeriod(E.ps.find(n => DATA.periods.some(p => p.n === n))); });
 // grand sélecteur d'époque : bouton bien visible + flèches ‹ › + liste des 12 périodes en gros boutons
 function closePick() { $('pPick').hidden = true; $('pBig').setAttribute('aria-expanded', 'false'); document.querySelector('.periods').classList.remove('picking'); }
 $('pBig').onclick = () => { if (!$('pPick').hidden) return closePick();

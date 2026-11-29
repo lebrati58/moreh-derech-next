@@ -38,6 +38,7 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - Limite connue : OSM est incomplet (par exemple seulement 102 m² de mosquées cartographiées dans le quartier musulman, et des lieux notés par un simple point). C'est affiché comme une estimation, pas comme un recensement.
 - 🏳️ **Pouvoirs et quartiers** : le sol est teinté à la couleur du pouvoir de chaque période. Pour les périodes anciennes, c'est l'enveloppe des murailles de l'époque (schématique). Pour les périodes ottomane et actuelle, ce sont les 4 quartiers et le mont du Temple, avec leurs contours OSM et leurs noms écrits. Le même rendu existe sur le plan 2D.
 - ✨ **Transitions** entre périodes : l'ancienne ville s'enfonce, la nouvelle sort de terre en vague depuis le centre, les étiquettes apparaissent en fondu, l'en-tête s'anime et la frise défile en douceur. Tout est désactivé si l'appareil demande `prefers-reduced-motion`.
+- 🕰️ **Frise à deux étages** : en bas, 5 grandes ères toujours visibles (ימי המקרא, בית שני, רומא וביזנטיון, אסלאם וצלבנים, העות׳מאנים ועד היום). Au-dessus, seulement les périodes précises de l'ère choisie, qui glissent quand on change d'ère. Les 12 périodes sont inchangées et le grand sélecteur reste.
 - Tests : `e2e:jerusalem3d` passe en navigateur avec 11 nouvelles vérifications (testé en navigateur, pas encore sur un vrai téléphone). La fluidité de l'animation n'est pas vérifiable en rendu logiciel. Service worker : v111.
 
 
