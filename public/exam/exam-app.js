@@ -77,7 +77,7 @@
     if (key === 'guide') return '<span class="src">🧑‍🏫 כלל המדריך</span>';
     if (!s) return key === 'model' ? '<span class="src">📐 תנאי המבחן</span>' : '';
     const href = s.url || ('https://drive.google.com/open?id=' + encodeURIComponent(s.id));
-    if (s.kind === 'official') return `<a class="src official" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(s.title)}">🌿 ${esc(label || 'רט״ג')}</a>${s.rtg ? ` <a class="src" href="rtg.html#/d/${esc(s.rtg)}" title="בספריית רט״ג">📚</a>` : ''}`;
+    if (s.kind === 'official') return `<a class="src official" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(s.title)}">🌿 ${esc(label || s.publisher || 'רט״ג')}</a>${s.rtg ? ` <a class="src" href="rtg.html#/d/${esc(s.rtg)}" title="בספריית רט״ג">📚</a>` : ''}`;
     return `<a class="src" href="${esc(href)}" target="_blank" rel="noopener">📄 ${esc(label || s.title)}</a>`;
   };
   // Un fait du cours : on le touche → la phrase originale du document s'affiche juste en dessous (pas de lien à suivre).
@@ -181,14 +181,18 @@
   const ST = { yes: ['✅', 'יש'], unknown: ['❓', 'לברר'], caution: ['⚠️', 'שימו לב'], no: ['⛔', 'אין'] };
   function logisticsHtml(p, compact) {
     const L = p.logistics2; if (!L) return '';
+    const drive = L.cityDrive;
     const row = (ico, lab, v) => v ? `<li><span class="lk">${ico} ${lab}</span><span>${esc(v.he)} ${v.src ? srcLink(v.src, 'מקור') : ''}</span></li>` : '';
-    const flag = (ico, lab, v) => v ? `<li class="st-${v.status}"><span class="lk">${ico} ${lab}</span><span><b>${ST[v.status][1]}</b> — ${esc(v.he)} ${v.src ? srcLink(v.src, 'מקור') : ''}</span></li>` : '';
+    const flag = (ico, lab, v) => v ? `<li class="st-${v.status}"><span class="lk">${ico} ${lab}</span><span><b>${(ST[v.status === 'ok' ? 'yes' : v.status] || ST.unknown)[1]}</b> — ${esc(v.he)} ${v.src ? srcLink(v.src, 'מקור') : ''}</span></li>` : '';
     const nav = C.navLinks(null, p);
     return `<div class="logi"><h4>🧾 לוגיסטיקה לתכנון</h4><ul>
+      ${drive ? `<li><span class="lk">🚗 מעיר מרכזית קרובה</span><span>${esc(drive.he)} <a href="${esc(drive.routeUrl)}" target="_blank" rel="noopener">מסלול ועדכון זמן נסיעה</a> ${srcLink(drive.src, 'מקור החישוב')}</span></li>` : ''}
       ${row('🕘', 'שעות', L.hours)}${row('⏮️', 'כניסה אחרונה', L.lastEntry)}${row('💳', 'תשלום', L.price)}
       ${flag('🚻', 'שירותים', L.toilets)}${flag('🅿️', 'חניה לאוטובוס', L.parking)}${flag('🎫', 'קופה / המתנה', L.queue)}
       ${row('📞', 'טלפון', L.phone)}${row('👥', 'קבוצות', L.group)}
       <li><span class="lk">🧭 ניווט</span><span><a href="${nav.google}" target="_blank" rel="noopener">Google Maps</a></span></li></ul>
+      ${p.practicalCheckedAt ? `<p class="muted">מידע מעשי נבדק: ${esc(p.practicalCheckedAt)}. זמני נסיעה ללא פקקים; העיר נבחרה מתוך מרכזי הערים האזוריות שברשימת החישוב.</p>` : ''}
+      ${p.facilityScope ? `<p class="muted">${esc(p.facilityScope)}</p>` : ''}
       ${compact ? '' : '<p class="muted">מה שלא אומת במקורות מסומן ״לברר״ — במבחן כותבים את זה בעמודת ״תיאומים ומנהלות״ (לברר שירותים, חניה, תשלום).</p>'}</div>`;
   }
   // Bloc d'un site dans un panneau : en-tête bien visible (numéro, nom, statut) + logistique.
@@ -203,7 +207,7 @@
     sheet.innerHTML = `<div class="sheet-in"><button type="button" class="x" aria-label="סגירה">✕</button>
       <h3>${esc(p.he)}</h3><div class="chips">${statusChips(p)}</div>
       ${p.periods ? `<p class="per">🕰️ ${p.periods.map(esc).join(' · ')}</p>` : ''}
-      ${p.hours ? `<p>🕘 ${esc(p.hours.he)}</p>` : '<p class="muted">🕘 שעות פתיחה: לא צוינו בחומר</p>'}
+      ${p.hours ? `<p>🕘 ${esc(p.hours.he)} ${p.hours.src ? srcLink(p.hours.src, 'מקור') : ''}</p>` : '<p class="muted">🕘 שעות פתיחה: לא צוינו בחומר</p>'}
       ${p.access ? `<p>🚌 ${esc(p.access.he)}</p>` : ''}
       ${p.logistics ? `<p>📞 ${esc(p.logistics.he)}</p>` : ''}
       <p class="muted">⏳ משך ביקור: ${p.visit ? esc(p.visit) : 'לא צוין בחומר — לא ממציאים'}</p>
@@ -435,7 +439,7 @@
         <section><h2>🕘 לוח זמנים</h2>${(D.plan || []).length ? `<table class="ptab"><thead><tr><th>התחלה</th><th>סיום</th><th>משך</th><th>פירוט המסלול</th><th>תיאומים ומנהלות</th></tr></thead><tbody>
           ${D.plan.map(r => `<tr><td>${esc(r.start || '')}</td><td>${esc(r.end || '')}</td><td>${dur(r)}</td><td>${esc(r.what || '')}</td><td>${esc(r.log || '')}</td></tr>`).join('')}</tbody></table>` : '<p class="meta">עוד לא מולא.</p>'}</section>
         <section><h2>🧾 לוגיסטיקה</h2>${order.map(id => { const L2 = P[id].logistics2 || {}, v = x => x && x.he ? esc(x.he) : '';
-          return `<div class="plog"><b>${esc(P[id].he)}</b><ul>${[['שעות', L2.hours], ['תשלום', L2.price], ['שירותים', L2.toilets], ['חניה לאוטובוס', L2.parking], ['קופה', L2.queue], ['טלפון', L2.phone], ['קבוצות', L2.group]].filter(([, x]) => v(x)).map(([k, x]) => `<li><b>${k}:</b> ${v(x)}${x.status === 'unknown' ? ' (לברר)' : ''}</li>`).join('')}</ul></div>`; }).join('') || '<p class="meta">—</p>'}</section>
+          return `<div class="plog"><b>${esc(P[id].he)}</b><ul>${[['🚗 מעיר מרכזית קרובה', L2.cityDrive], ['שעות', L2.hours], ['תשלום', L2.price], ['שירותים', L2.toilets], ['חניה לאוטובוס', L2.parking], ['קופה', L2.queue], ['טלפון', L2.phone], ['קבוצות', L2.group]].filter(([, x]) => v(x)).map(([k, x]) => `<li><b>${k}:</b> ${v(x)}${x.status === 'unknown' ? ' (לברר)' : ''}</li>`).join('')}</ul></div>`; }).join('') || '<p class="meta">—</p>'}</section>
         <section><h2>🎤 יחידות הדרכה</h2>${(m.slots.map((sl, i) => unit((D.units || {})[sl.id], (i + 1) + '. ' + sl.he)).join('') + unit(D.long, '★ ' + ((m.long && m.long.he) || 'יחידה מורחבת'))) || '<p class="meta">עוד לא נכתבו (שלבים 3–4).</p>'}</section>
         <footer class="meta">מורה דרך EXAM · ${esc(model.day.he)}</footer>
       </article>`;

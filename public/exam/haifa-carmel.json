@@ -113,6 +113,20 @@
   "ezer": {
    "title": "חומר עזר למבחן — תקצירים לטבלה / נקודות הרחבה",
    "note": "קובץ Word שליונל שלח (9.11.2026); לא בדרייב הקורס. כל עובדה מלווה במשפט המקורי."
+  },
+  "practical_driving": {
+   "title": "זמן נסיעה בכבישים — OSRM / OpenStreetMap",
+   "url": "https://project-osrm.org/",
+   "kind": "routing",
+   "publisher": "OSRM / OpenStreetMap",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_bahai": {
+   "title": "הגנים הבהאיים חיפה — מידע למבקרים",
+   "url": "https://ganbahai.org.il/he/visit-us-haifa/",
+   "kind": "official",
+   "publisher": "המרכז הבהאי העולמי",
+   "checkedAt": "2026-11-29"
   }
  },
  "sites": [
@@ -257,7 +271,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מחיפה: כ־5 דקות ברכב, 3.5 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 6,
+     "displayMinutes": 5,
+     "km": 3.5,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.82,34.99056&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "hc_german",
@@ -273,7 +302,8 @@
    "coordRef": "he:המושבה הגרמנית (חיפה)",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "bahai",
@@ -424,25 +454,54 @@
     }
    ],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "גנים חיצוניים ותצפיות 09:00–17:00; מקדש וגנים פנימיים 09:00–12:00; מועדי סגירה באתר.",
+     "src": "practical_bahai",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "ביקור וסיורים ללא תשלום.",
+     "src": "practical_bahai",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים ציבוריים כ־100 מ׳ מזרחית לכניסה ביפה נוף 61.",
+     "src": "practical_bahai",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "חניה ברחוב יפה נוף; אין אישור לחניה שמורה לאוטובוס.",
+     "src": "practical_bahai",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "caution",
-     "he": "רישום לביקור באתר הגנים באינטרנט; קבוצות מעל 20 – רישום 7 ימי עבודה מראש",
-     "src": "hc_bahai"
+     "he": "סיור מודרך בהרשמה מראש בלבד.",
+     "src": "practical_bahai",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "phone": null,
     "group": {
-     "he": "בסיור הקורס הודרכו בידי מדריך מקומי של הגנים",
-     "src": "hc_bahai"
+     "he": "לבוש המכסה כתפיים וברכיים; לבחור כניסה ומסלול בעת ההרשמה.",
+     "src": "practical_bahai",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מחיפה: כ־5 דקות ברכב, 3.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 7,
+     "displayMinutes": 5,
+     "km": 3.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.81444,34.98722&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -457,9 +516,14 @@
    "lon": 34.98722,
    "coordSource": "wiki",
    "coordRef": "he:מקדש הבאב",
-   "hours": null,
+   "hours": {
+    "he": "תצפיות וגנים חיצוניים: כל יום 09:00–17:00; מקדש הבאב והגנים הפנימיים 09:00–12:00. סגור בחגים בהאיים וביום כיפור.",
+    "src": "practical_bahai",
+    "checkedAt": "2026-11-29"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "ahmadi",
@@ -618,6 +682,21 @@
     "group": {
      "he": "הדרכה מקומית (איש העדה) או עצמית – תלוי בזמן המוקצה לקבוצה",
      "src": "hc_ahmadi"
+    },
+    "cityDrive": {
+     "he": "מחיפה: כ־10 דקות ברכב, 6.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 11,
+     "displayMinutes": 10,
+     "km": 6.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.8042,34.97315&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -631,9 +710,13 @@
    "lon": 34.97315,
    "coordSource": "wiki",
    "coordRef": "he:כבאביר",
-   "hours": null,
+   "hours": {
+    "he": "פתוח כל היום, בתיאום מראש",
+    "src": "hc_ahmadi"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "stella_maris",
@@ -847,7 +930,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מחיפה: כ־10 דקות ברכב, 5.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 10,
+     "displayMinutes": 10,
+     "km": 5.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.82667,34.97028&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "hc_stella",
@@ -860,9 +958,13 @@
    "lon": 34.97028,
    "coordSource": "wiki",
    "coordRef": "he:מנזר סטלה מאריס",
-   "hours": null,
+   "hours": {
+    "he": "מנזר הכרמליתים: א-שבת 8:30-12:00, 15:00-18:00",
+    "src": "hc_stella"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "elijah_cave",
@@ -981,6 +1083,21 @@
     "group": {
      "he": "לקבוצות מסורתיות – להגיע בזמן תפילה",
      "src": "hc_elijah"
+    },
+    "cityDrive": {
+     "he": "מחיפה: כ־10 דקות ברכב, 6.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 11,
+     "displayMinutes": 10,
+     "km": 6.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.82973,34.96777&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -993,9 +1110,13 @@
    "lon": 34.96777,
    "coordSource": "wiki",
    "coordRef": "he:מערת אליהו",
-   "hours": null,
+   "hours": {
+    "he": "א-ה 8:00-21:45; ו' חורף 8:00-13:45, קיץ 8:00-14:45; שבת וחג סגור",
+    "src": "hc_elijah"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "daliyat",
@@ -1137,6 +1258,21 @@
     "group": {
      "he": "בסיור הקורס: עצירה לסיור, הסברים על העדה וארוחת צהריים בדליה",
      "src": "c_road"
+    },
+    "cityDrive": {
+     "he": "מחיפה: כ־25 דקות ברכב, 20 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 23,
+     "displayMinutes": 25,
+     "km": 20,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.69371,35.05088&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -1155,7 +1291,8 @@
    "coordRef": "he:דאלית אל-כרמל",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "muhraka",
@@ -1299,7 +1436,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מחיפה: כ־30 דקות ברכב, 23.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 29,
+     "displayMinutes": 30,
+     "km": 23.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.67278,35.08861&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "hc_elijah",
@@ -1316,7 +1468,8 @@
    "coordRef": "he:קרן הכרמל",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "louis",
@@ -1410,7 +1563,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מחיפה: כ־10 דקות ברכב, 5.1 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 9,
+     "displayMinutes": 10,
+     "km": 5.1,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.80975,34.98579&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "hc_louis"
@@ -1424,7 +1592,8 @@
    "coordRef": "he:טיילת לואי",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "nahal_oren",
@@ -1523,7 +1692,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מחיפה: כ־25 דקות ברכב, 17 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 27,
+     "displayMinutes": 25,
+     "km": 17,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.726,35&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "g_intro",
@@ -1542,7 +1726,8 @@
    "coordRef": "he:נחל אורן",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "har_shokef",
@@ -1636,7 +1821,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מחיפה: כ־30 דקות ברכב, 23.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 32,
+     "displayMinutes": 30,
+     "km": 23.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.70816,35.02587&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "g_defs",
@@ -1652,7 +1852,8 @@
    "coordRef": "he:הר שוקף",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "rakit",
@@ -1748,7 +1949,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מחיפה: כ־25 דקות ברכב, 19.8 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 27,
+     "displayMinutes": 25,
+     "km": 19.8,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.71394,35.01588&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "g_rakit",
@@ -1763,7 +1979,8 @@
    "coordRef": "he:חורבת רקית",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "atlit_kurkar",
@@ -1843,7 +2060,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מחיפה: כ־20 דקות ברכב, 20.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 22,
+     "displayMinutes": 20,
+     "km": 20.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.69101,34.94266&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "g_defs",
@@ -1863,7 +2095,8 @@
    "coordRef": "he:עתלית",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   }
  ],
  "roads": [
@@ -3294,5 +3527,6 @@
     "km": 11.6
    }
   }
- }
+ },
+ "practicalPolicy": "עיר מרכזית קרובה: המסלול הקצר בזמן מבין מרכזי הערים ברשימה המפורשת; לא דירוג אוכלוסייה ולא חיפוש של כל הערים בישראל. ללא פקקים; נקודות ייחוס במפה ולא כניסות רכב מדודות."
 }

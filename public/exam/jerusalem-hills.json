@@ -146,6 +146,34 @@
   "ezer": {
    "title": "חומר עזר למבחן — תקצירים לטבלה / נקודות הרחבה",
    "note": "קובץ Word שליונל שלח (9.11.2026); לא בדרייב הקורס. כל עובדה מלווה במשפט המקורי."
+  },
+  "practical_sataf": {
+   "title": "סטף — מתקנים וגישה",
+   "url": "https://www.kkl.org.il/travel/trips/sataf/",
+   "kind": "official",
+   "publisher": "קק״ל",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_sataf_updates": {
+   "title": "סטף — עדכוני גישה ושירותים",
+   "url": "https://www.kkl.org.il/travel/trips/270/",
+   "kind": "official",
+   "publisher": "קק״ל",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_driving": {
+   "title": "זמן נסיעה בכבישים — OSRM / OpenStreetMap",
+   "url": "https://project-osrm.org/",
+   "kind": "routing",
+   "publisher": "OSRM / OpenStreetMap",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_nebi_samuel": {
+   "title": "פארק גן לאומי נבי סמואל",
+   "url": "https://www.parks.org.il/reserve-park/פארק-גן-לאומי-נבי-סמואל/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
   }
  },
  "sites": [
@@ -385,16 +413,27 @@
     }
    ],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "מוקד היער: קיץ 07:00–17:00; חורף 07:00–15:00; ו׳ וערבי חג עד 15:00. אלה שעות המוקד והשירותים, לא שעות כל השבילים.",
+     "src": "practical_sataf",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "הכניסה לאתר ללא תשלום.",
+     "src": "practical_sataf",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "בחניה העליונה, לפי פעילות בית הקפה: קיץ 07:00–17:00; חורף 07:00–15:00; ו׳ עד 15:00.",
+     "src": "practical_sataf_updates",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "caution",
-     "he": "החניון האמצעי (מסלול השומרות) לא מתאים לאוטובוסים; מסלול הכפר יורד מהחניון לחניון התחתון",
-     "src": "s10_sataf"
+     "he": "מ־03.05.2026 אין כניסת אוטובוסים לכביש היורד מהחניה העליונה; המתנה ליד חניון הלילה או בחניה התחתונה.",
+     "src": "practical_sataf_updates",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
      "status": "caution",
@@ -402,7 +441,26 @@
      "src": "s10_sataf"
     },
     "phone": null,
-    "group": null
+    "group": {
+     "he": "המקטע לכיוון עין חנדק וכיכר עין כרם סגור כמפורט בעדכון קק״ל; לבחור מסלול פתוח.",
+     "src": "practical_sataf_updates",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־25 דקות ברכב, 16.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 27,
+     "displayMinutes": 25,
+     "km": 16.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.7691,35.1273&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_sataf",
@@ -415,9 +473,18 @@
    "lon": 35.1273,
    "coordSource": "wiki",
    "coordRef": "he:סטף",
-   "hours": null,
+   "hours": {
+    "he": "מוקד היער: קיץ 07:00–17:00; חורף 07:00–15:00; ו׳ וערבי חג עד 15:00. אלה שעות המוקד והשירותים, לא שעות כל השבילים.",
+    "src": "practical_sataf",
+    "checkedAt": "2026-11-29"
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "הגעה לחניה העליונה מצומת סטף בכביש 395; המסלול יורד לחניה התחתונה ודורש רכב איסוף.",
+    "src": "practical_sataf",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "mesrek",
@@ -541,7 +608,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־30 דקות ברכב, 20.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 31,
+     "displayMinutes": 30,
+     "km": 20.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.79925,35.04563&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "s10_mesrek",
@@ -556,7 +638,8 @@
    "coordRef": "he:שמורת המסרק",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "yad_hashmona",
@@ -658,7 +741,22 @@
      "he": "02-5942000",
      "src": "s10_yadhash"
     },
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־20 דקות ברכב, 15.5 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 19,
+     "displayMinutes": 20,
+     "km": 15.5,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.80983,35.08965&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "s10_road",
@@ -671,9 +769,13 @@
    "lon": 35.08965,
    "coordSource": "wiki",
    "coordRef": "he:יד השמונה",
-   "hours": null,
+   "hours": {
+    "he": "א'-ה' 08:00-17:00; ו' קיץ 08:00-15:00, חורף 08:00-13:00",
+    "src": "s10_yadhash"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "radar_hill",
@@ -905,7 +1007,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־20 דקות ברכב, 16.5 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 20,
+     "displayMinutes": 20,
+     "km": 16.5,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.8247,35.13&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_radar",
@@ -921,7 +1038,8 @@
    "coordRef": "he:גבעת הרדאר",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "gvilei_haesh",
@@ -1185,7 +1303,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־35 דקות ברכב, 24.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 33,
+     "displayMinutes": 35,
+     "km": 24.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.78056,35.06111&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_kdoshim",
@@ -1202,7 +1335,8 @@
    "coordRef": "he:יער הקדושים",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "nebi_samuel",
@@ -1438,27 +1572,62 @@
    ],
    "logistics2": {
     "hours": {
-     "he": "גן לאומי (רט\"ג): א'-ד' 04:00-02:00, ה'-ו' 00:00 עד שעתיים לפני כניסת השבת; תצפית וקבר: א'-ה' 08:00 עד שעה לפני השקיעה, ו' 08:00 עד שעתיים לפני כניסת השבת; שבת סגור",
-     "src": "s14_nebi"
+     "he": "הפארק, העתיקות והמעיין: 08:00 עד שעה לפני השקיעה; ו׳ עד שעתיים לפני שבת. ציון הקבר: פתוח למעט 02:00–04:00; בליל חמישי פתוח כל הלילה, ו׳ נסגר שעתיים לפני שבת.",
+     "src": "practical_nebi_samuel",
+     "checkedAt": "2026-11-29"
     },
     "price": {
-     "he": "גן לאומי ללא תשלום",
-     "src": "b_nebi"
+     "he": "ללא תשלום",
+     "src": "practical_nebi_samuel",
+     "checkedAt": "2026-11-29"
     },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_nebi_samuel",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
      "status": "unknown",
      "he": "לברר"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "לביקור בקבר ובפארק שעות שונות; לתאם לקבוצה מול האתר.",
+     "src": "practical_nebi_samuel",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "02-5863281 · 3639* — מוקד רט״ג",
+     "src": "practical_nebi_samuel",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_nebi_samuel",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "מכיוון ירושלים נוסעים צפונה בשדרות גולדה מאיר (כביש 436). כחצי ק\"מ אחרי רמות פונים ימינה על פי השלט החום המפנה לאתר. מכיוון תל אביב נוסעים בכביש 443, חולפים על פני מודיעין ובצומת עופר פונים ימינה לכביש 436. חולפים על פני גבעת זאב ומיד אחרי צומת הר שמואל פונים שמאלה על פי השלט החום המפנה לאתר.",
+     "src": "practical_nebi_samuel",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־15 דקות ברכב, 9.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 14,
+     "displayMinutes": 15,
+     "km": 9.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.8327,35.1801&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "b_nebi",
@@ -1471,9 +1640,18 @@
    "lon": 35.1801,
    "coordSource": "wiki",
    "coordRef": "he:נבי סמואל",
-   "hours": null,
+   "hours": {
+    "he": "הפארק, העתיקות והמעיין: 08:00 עד שעה לפני השקיעה; ו׳ עד שעתיים לפני שבת. ציון הקבר: פתוח למעט 02:00–04:00; בליל חמישי פתוח כל הלילה, ו׳ נסגר שעתיים לפני שבת.",
+    "src": "practical_nebi_samuel",
+    "checkedAt": "2026-11-29"
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "מכיוון ירושלים נוסעים צפונה בשדרות גולדה מאיר (כביש 436). כחצי ק\"מ אחרי רמות פונים ימינה על פי השלט החום המפנה לאתר. מכיוון תל אביב נוסעים בכביש 443, חולפים על פני מודיעין ובצומת עופר פונים ימינה לכביש 436. חולפים על פני גבעת זאב ומיד אחרי צומת הר שמואל פונים שמאלה על פי השלט החום המפנה לאתר.",
+    "src": "practical_nebi_samuel",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "har_gilo",
@@ -1686,7 +1864,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־20 דקות ברכב, 13.1 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 21,
+     "displayMinutes": 20,
+     "km": 13.1,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.72159,35.17226&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "b_gilo",
@@ -1701,7 +1894,8 @@
    "coordRef": "he:הר גילה",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "ramat_rachel",
@@ -1966,7 +2160,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־10 דקות ברכב, 6.9 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 11,
+     "displayMinutes": 10,
+     "km": 6.9,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.73981,35.21837&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "b_rr",
@@ -1981,7 +2190,8 @@
    "coordRef": "he:רמת רחל",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "aqueduct",
@@ -2196,7 +2406,22 @@
      "he": "077-9966726",
      "src": "s14_aq"
     },
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־10 דקות ברכב, 5.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 9,
+     "displayMinutes": 10,
+     "km": 5.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.7545,35.2366&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "b_aq",
@@ -2210,9 +2435,13 @@
    "lon": 35.2366,
    "coordSource": "wiki",
    "coordRef": "he:ארמון הנציב",
-   "hours": null,
+   "hours": {
+    "he": "אתר האמה התחתונה (ארמון הנציב, דרך עיר דוד): א'-ה' 08:00-17:00, ו' 08:00-14:00",
+    "src": "s14_aq"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "mount_olives",
@@ -2435,7 +2664,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 3.8 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 7,
+     "displayMinutes": 5,
+     "km": 3.8,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.78333,35.25083&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "s14_olives"
@@ -2449,7 +2693,8 @@
    "coordRef": "he:הר הזיתים",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   }
  ],
  "roads": [
@@ -4028,5 +4273,6 @@
     "km": 7.2
    }
   }
- }
+ },
+ "practicalPolicy": "עיר מרכזית קרובה: המסלול הקצר בזמן מבין מרכזי הערים ברשימה המפורשת; לא דירוג אוכלוסייה ולא חיפוש של כל הערים בישראל. ללא פקקים; נקודות ייחוס במפה ולא כניסות רכב מדודות."
 }

@@ -6,6 +6,7 @@
 // Un lieu sans coordonnées vérifiables n'est PAS publié (signalé dans le rapport).
 // Usage : node tools/exam-region-build.mjs shfela [--online]   (réseau : GitHub Actions)
 import { readFile, writeFile } from 'node:fs/promises';
+import { enrichPractical } from './exam-practical.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const UA = 'MorehDerechNext/1.0 (github.com/lebrati58/moreh-derech-next; exam region builder)';
@@ -108,6 +109,7 @@ const out = {
   sources, sites, roads, missions, models, errorSets, pitfalls: src.pitfalls || [], anchors,
   drive: drive ? { source: drive.source, fetchedAt: drive.fetchedAt, legs: drive.legs } : undefined
 };
+await enrichPractical(out);
 const file = `${id.replace(/_/g, '-')}.json`;
 const regsPath = new URL('public/exam/regions.json', ROOT), regs = JSON.parse(await readFile(regsPath, 'utf8'));
 const r = regs.regions.find(x => x.id === src.region);

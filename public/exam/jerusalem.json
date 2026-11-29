@@ -128,6 +128,27 @@
   "ezer": {
    "title": "חומר עזר למבחן — תקצירים לטבלה / נקודות הרחבה",
    "note": "קובץ Word שליונל שלח (9.11.2026); לא בדרייב הקורס. כל עובדה מלווה במשפט המקורי."
+  },
+  "practical_driving": {
+   "title": "זמן נסיעה בכבישים — OSRM / OpenStreetMap",
+   "url": "https://project-osrm.org/",
+   "kind": "routing",
+   "publisher": "OSRM / OpenStreetMap",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_city_of_david": {
+   "title": "גן לאומי עיר דוד",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-עיר-דוד/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_rova": {
+   "title": "אתרי הרובע היהודי — מחירון ושעות",
+   "url": "https://travelrova.co.il/information/",
+   "kind": "official",
+   "publisher": "החברה לפיתוח הרובע היהודי",
+   "checkedAt": "2026-11-29"
   }
  },
  "sites": [
@@ -298,6 +319,21 @@
     "group": {
      "he": "בסיור הקורס עברו לסקירה ההיסטורית למקום מוצל",
      "src": "j_promenade"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־10 דקות ברכב, 5.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 9,
+     "displayMinutes": 10,
+     "km": 5.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.75567,35.23442&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -315,7 +351,8 @@
    "coordRef": "he:טיילת ארמון הנציב",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "ketef_hinnom",
@@ -465,7 +502,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 3 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 6,
+     "displayMinutes": 5,
+     "km": 3,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.76885,35.22535&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_hinnom",
@@ -481,7 +533,8 @@
    "coordRef": "he:כתף הינום",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "city_of_david",
@@ -692,29 +745,62 @@
    ],
    "logistics2": {
     "hours": {
-     "he": "א'-ה': קיץ 08:00-17:00, חורף 08:00-16:00; ו'/ערבי חג 08:00-14:00; ערב ראש השנה/פסח 08:00-13:00; ערב כיפור 08:00-12:00; שבת סגור",
-     "src": "j_cod"
+     "he": "א׳–ה׳: קיץ 08:00–17:00, חורף 08:00–16:00; ו׳ וערבי חג 08:00–14:00. ערב ראש השנה ופסח עד 13:00; ערב כיפור עד 12:00. יש לוודא מסלול וכרטיס מול המפעיל.",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 31 ₪; ילד 16 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "ok",
-     "he": "יש שירותים ליד הכניסה למפעל המים",
-     "src": "j_cod"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
      "status": "unknown",
      "he": "לברר"
     },
     "queue": {
-     "status": "caution",
-     "he": "סרטון ההכרה בכניסה – צריך תיאום וכרטיס נפרד",
-     "src": "j_cod"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "phone": {
-     "he": "08-6220835 (לפי דף עיר דוד; ראו סתירה)",
-     "src": "j_cod"
+     "he": "08-6220835 · 3639* — מוקד רט״ג",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29"
     },
-    "group": null
+    "group": null,
+    "lastEntry": {
+     "he": "הקופות נסגרות שעתיים לפני סגירת האתר.",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "הכניסה לאתר עיר דוד סמוכה לשער האשפות, ניתן להגיע באמצעות תחבורה ציבורית לכותל המערבי ומשם מרחק צעידה של 5 דקות (קיים שילוט הכוונה במקום). בעלי רכבים יכולים להחנות את מכוניתם בחניונים הסמוכים לעיר העתיקה (חניון הר ציון, חניון ממילא) ומשם להמשיך רגלית לכיוון האתר.",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 4.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 7,
+     "displayMinutes": 5,
+     "km": 4.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.77304,35.23481&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_cod",
@@ -728,9 +814,70 @@
    "lon": 35.23481,
    "coordSource": "wiki",
    "coordRef": "he:עיר דוד",
-   "hours": null,
+   "hours": {
+    "he": "א׳–ה׳: קיץ 08:00–17:00, חורף 08:00–16:00; ו׳ וערבי חג 08:00–14:00. ערב ראש השנה ופסח עד 13:00; ערב כיפור עד 12:00. יש לוודא מסלול וכרטיס מול המפעיל.",
+    "src": "practical_city_of_david",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "14:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "14:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "הכניסה לאתר עיר דוד סמוכה לשער האשפות, ניתן להגיע באמצעות תחבורה ציבורית לכותל המערבי ומשם מרחק צעידה של 5 דקות (קיים שילוט הכוונה במקום). בעלי רכבים יכולים להחנות את מכוניתם בחניונים הסמוכים לעיר העתיקה (חניון הר ציון, חניון ממילא) ומשם להמשיך רגלית לכיוון האתר.",
+    "src": "practical_city_of_david",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "gihon_water",
@@ -840,26 +987,62 @@
    "conflicts": [],
    "logistics2": {
     "hours": {
-     "he": "לפי שעות הגן הלאומי עיר דוד (ו' עד 14:00, שבת סגור)",
-     "src": "j_cod"
+     "he": "א׳–ה׳: קיץ 08:00–17:00, חורף 08:00–16:00; ו׳ וערבי חג 08:00–14:00. ערב ראש השנה ופסח עד 13:00; ערב כיפור עד 12:00. יש לוודא מסלול וכרטיס מול המפעיל.",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 31 ₪; ילד 16 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "ok",
-     "he": "שירותים ליד הכניסה",
-     "src": "j_cod"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
      "status": "unknown",
      "he": "לברר"
     },
     "queue": {
-     "status": "caution",
-     "he": "כניסה בהצגת כרטיס",
-     "src": "j_cod"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "08-6220835 · 3639* — מוקד רט״ג",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "הקופות נסגרות שעתיים לפני סגירת האתר.",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "הכניסה לאתר עיר דוד סמוכה לשער האשפות, ניתן להגיע באמצעות תחבורה ציבורית לכותל המערבי ומשם מרחק צעידה של 5 דקות (קיים שילוט הכוונה במקום). בעלי רכבים יכולים להחנות את מכוניתם בחניונים הסמוכים לעיר העתיקה (חניון הר ציון, חניון ממילא) ומשם להמשיך רגלית לכיוון האתר.",
+     "src": "practical_city_of_david",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 4.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 7,
+     "displayMinutes": 5,
+     "km": 4.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.77236,35.23567&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_cod",
@@ -872,9 +1055,71 @@
    "lon": 35.23567,
    "coordSource": "wiki",
    "coordRef": "he:נקבת השילוח",
-   "hours": null,
+   "hours": {
+    "he": "א׳–ה׳: קיץ 08:00–17:00, חורף 08:00–16:00; ו׳ וערבי חג 08:00–14:00. ערב ראש השנה ופסח עד 13:00; ערב כיפור עד 12:00. יש לוודא מסלול וכרטיס מול המפעיל.",
+    "src": "practical_city_of_david",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "14:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "14:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "הכניסה לאתר עיר דוד סמוכה לשער האשפות, ניתן להגיע באמצעות תחבורה ציבורית לכותל המערבי ומשם מרחק צעידה של 5 דקות (קיים שילוט הכוונה במקום). בעלי רכבים יכולים להחנות את מכוניתם בחניונים הסמוכים לעיר העתיקה (חניון הר ציון, חניון ממילא) ומשם להמשיך רגלית לכיוון האתר.",
+    "src": "practical_city_of_david",
+    "checkedAt": "2026-11-29"
+   },
+   "facilityScope": "השעות והתשלום שייכים למתחם כולו; אין מדובר בקופה נפרדת לנקודה זו.",
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "broad_wall",
@@ -960,7 +1205,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 3.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 7,
+     "displayMinutes": 5,
+     "km": 3.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.77608,35.23189&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_wall",
@@ -975,7 +1235,8 @@
    "coordRef": "he:החומה הרחבה",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "israel_museum_model",
@@ -1140,7 +1401,22 @@
      "he": "02-6708811",
      "src": "j_museum"
     },
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 3.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 7,
+     "displayMinutes": 5,
+     "km": 3.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.7732,35.2023&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_museum",
@@ -1153,9 +1429,13 @@
    "lon": 35.2023,
    "coordSource": "wiki",
    "coordRef": "he:דגם ירושלים בסוף ימי בית שני",
-   "hours": null,
+   "hours": {
+    "he": "ב',ד' 10:00-16:00; ג' 10:00-20:00; ה', שבת 10:00-18:00; ו' 10:00-14:00; א' סגור",
+    "src": "j_museum"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "shrine_of_book",
@@ -1254,7 +1534,22 @@
      "he": "02-6708811",
      "src": "j_museum"
     },
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 3.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 7,
+     "displayMinutes": 5,
+     "km": 3.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.77333,35.20278&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_museum"
@@ -1266,9 +1561,13 @@
    "lon": 35.20278,
    "coordSource": "wiki",
    "coordRef": "he:היכל הספר",
-   "hours": null,
+   "hours": {
+    "he": "לפי שעות מוזיאון ישראל",
+    "src": "j_museum"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "burnt_house",
@@ -1343,28 +1642,52 @@
    "conflicts": [],
    "logistics2": {
     "hours": {
-     "he": "א'-ה' 9:00-17:00 (בדף: '09:17:00'); ו' 09:00-13:00 בתיאום מראש בלבד; שבת סגור",
-     "src": "j_burnt"
+     "he": "א׳–ה׳ 09:00–17:00; ו׳ בתיאום מראש. דוידסון ביום ו׳ 09:00–14:00.",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 24 ₪; מחיר מיוחד לקבוצה מעל 25 איש בתיאום.",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
      "status": "unknown",
      "he": "לברר"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "המפעיל מפנה לחניוני הר ציון, קרתא או שדרות והמשך ברגל; חניית אוטובוס לא אושרה.",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "caution",
-     "he": "בשישי רק בתיאום מראש",
-     "src": "j_burnt"
+     "he": "קבוצות וימי שישי: לתאם מראש מול מרכז ההזמנות.",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "phone": {
-     "he": "02-6265906, *4987",
-     "src": "j_burnt"
+     "he": "4987* — מרכז הזמנות",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29"
     },
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 3.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 7,
+     "displayMinutes": 5,
+     "km": 3.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.77557,35.23259&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_burnt",
@@ -1377,9 +1700,14 @@
    "lon": 35.23259,
    "coordSource": "wiki",
    "coordRef": "he:הבית השרוף",
-   "hours": null,
+   "hours": {
+    "he": "א׳–ה׳ 09:00–17:00; ו׳ בתיאום מראש. מרכז דוידסון ביום ו׳ 09:00–14:00.",
+    "src": "practical_rova",
+    "checkedAt": "2026-11-29"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "herodian_quarter",
@@ -1497,29 +1825,54 @@
    "conflicts": [],
    "logistics2": {
     "hours": {
-     "he": "א'-ה' 9:00-17:00 (בדף: '09:17:00'); ו' 09:00-13:00 בתיאום מראש בלבד; שבת סגור",
-     "src": "j_herodian"
+     "he": "א׳–ה׳ 09:00–17:00; ו׳ בתיאום מראש. דוידסון ביום ו׳ 09:00–14:00.",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 40 ₪; מחיר מיוחד לקבוצה מעל 25 איש בתיאום.",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
      "status": "unknown",
      "he": "לברר"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "המפעיל מפנה לחניוני הר ציון, קרתא או שדרות והמשך ברגל; חניית אוטובוס לא אושרה.",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "קבוצות וימי שישי: לתאם מראש מול מרכז ההזמנות.",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "phone": {
-     "he": "02-6265906, *4987",
-     "src": "j_herodian"
+     "he": "4987* — מרכז הזמנות",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29"
     },
     "group": {
      "he": "מומלץ לבקש לבטל את המיצג האור-קולי",
      "src": "j_herodian"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 3.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 7,
+     "displayMinutes": 5,
+     "km": 3.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.77519,35.23214&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -1532,9 +1885,14 @@
    "lon": 35.23214,
    "coordSource": "wiki",
    "coordRef": "en:Herodian Quarter",
-   "hours": null,
+   "hours": {
+    "he": "א׳–ה׳ 09:00–17:00; ו׳ בתיאום מראש. מרכז דוידסון ביום ו׳ 09:00–14:00.",
+    "src": "practical_rova",
+    "checkedAt": "2026-11-29"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "siloam_pilgrim_road",
@@ -1679,6 +2037,21 @@
     "group": {
      "he": "עלייה ארוכה ותלולה – כמה עצירות קצרות",
      "src": "j_east"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 4.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 7,
+     "displayMinutes": 5,
+     "km": 4.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.77056,35.235&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -1691,9 +2064,13 @@
    "lon": 35.235,
    "coordSource": "wiki",
    "coordRef": "he:בריכת השילוח",
-   "hours": null,
+   "hours": {
+    "he": "א'-ה' קיץ 08:00-17:00, חורף 08:00-16:00; ו'/ערבי חג 08:00-14:00; שבת סגור",
+    "src": "j_east"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "givati",
@@ -1786,7 +2163,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 3.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 7,
+     "displayMinutes": 5,
+     "km": 3.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.77453,35.23509&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_east"
@@ -1800,7 +2192,8 @@
    "coordRef": "he:חניון גבעתי (עיר דוד)",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "kidron_tombs",
@@ -1938,7 +2331,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 3 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 5,
+     "displayMinutes": 5,
+     "km": 3,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.77696,35.23896&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_kidron",
@@ -1953,7 +2361,8 @@
    "coordRef": "he:יד אבשלום",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "western_wall_tunnels",
@@ -2052,6 +2461,21 @@
     "group": {
      "he": "סיור מודרך (הגשר הגדול / האבן הגדולה) או זמן סיור עצמאי למורי דרך",
      "src": "j_tunnels"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 3.5 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 7,
+     "displayMinutes": 5,
+     "km": 3.5,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.77698,35.23447&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -2064,9 +2488,13 @@
    "lon": 35.23447,
    "coordSource": "wiki",
    "coordRef": "he:מנהרות הכותל",
-   "hours": null,
+   "hours": {
+    "he": "א'-ה' 07:50-21:50; ו' וערבי חג 07:50-11:35",
+    "src": "j_tunnels"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "davidson",
@@ -2209,28 +2637,52 @@
    ],
    "logistics2": {
     "hours": {
-     "he": "א'-ה' 9:00-17:00 (בדף: '09:17:00'); ו' 09:00-14:00 בתיאום מראש בלבד; שבת סגור",
-     "src": "j_davidson"
+     "he": "א׳–ה׳ 09:00–17:00; ו׳ בתיאום מראש. דוידסון ביום ו׳ 09:00–14:00.",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 40 ₪; מחיר מיוחד לקבוצה מעל 25 איש בתיאום.",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
      "status": "unknown",
      "he": "לברר"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "המפעיל מפנה לחניוני הר ציון, קרתא או שדרות והמשך ברגל; חניית אוטובוס לא אושרה.",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "caution",
-     "he": "הזמנות: orders@jqc.org.il",
-     "src": "j_davidson"
+     "he": "קבוצות וימי שישי: לתאם מראש מול מרכז ההזמנות.",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "phone": {
-     "he": "*4987",
-     "src": "j_davidson"
+     "he": "4987* — מרכז הזמנות",
+     "src": "practical_rova",
+     "checkedAt": "2026-11-29"
     },
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־10 דקות ברכב, 4.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 8,
+     "displayMinutes": 10,
+     "km": 4.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.77417,35.23611&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_davidson",
@@ -2244,9 +2696,14 @@
    "lon": 35.23611,
    "coordSource": "wiki",
    "coordRef": "en:Ophel",
-   "hours": null,
+   "hours": {
+    "he": "א׳–ה׳ 09:00–17:00; ו׳ בתיאום מראש. מרכז דוידסון ביום ו׳ 09:00–14:00.",
+    "src": "practical_rova",
+    "checkedAt": "2026-11-29"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "holy_sepulchre",
@@ -2417,6 +2874,21 @@
     "group": {
      "he": "באלכסנדר נבסקי אפשר לבקר בעתיקות בלי לעבור בכנסייה",
      "src": "j_churches"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 2.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 5,
+     "displayMinutes": 5,
+     "km": 2.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.77844,35.22975&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -2430,9 +2902,13 @@
    "lon": 35.22975,
    "coordSource": "wiki",
    "coordRef": "he:כנסיית הקבר",
-   "hours": null,
+   "hours": {
+    "he": "כנסיית הקבר: א'-שבת קיץ 04:00-21:00, חורף 05:00-19:00; אלכסנדר נבסקי: א'-שבת 09:00-18:00",
+    "src": "j_churches"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "sisters_of_zion",
@@ -2602,6 +3078,21 @@
     "group": {
      "he": "3 חללי הדרכה עם אמצעי עזר",
      "src": "j_sion"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 3 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 6,
+     "displayMinutes": 5,
+     "km": 3,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.7803,35.23364&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -2615,9 +3106,13 @@
    "lon": 35.23364,
    "coordSource": "wiki",
    "coordRef": "en:Struthion Pool",
-   "hours": null,
+   "hours": {
+    "he": "א'-שבת 08:00-17:00",
+    "src": "j_sion"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "zedekiah_cave",
@@ -2785,6 +3280,21 @@
     "group": {
      "he": "החברה לפיתוח מזרח ירושלים",
      "src": "j_zedekiah"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 1.5 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 3,
+     "displayMinutes": 5,
+     "km": 1.5,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.78211,35.23074&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -2799,9 +3309,13 @@
    "lon": 35.23074,
    "coordSource": "wiki",
    "coordRef": "he:מערת צדקיהו",
-   "hours": null,
+   "hours": {
+    "he": "א'-ה': קיץ 09:00-17:00, חורף 09:00-16:00; קבוצות מאורגנות: קיץ 10:00-15:00, חורף 10:00-14:00",
+    "src": "j_zedekiah"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "ramparts",
@@ -2939,7 +3453,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 2.1 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 4,
+     "displayMinutes": 5,
+     "km": 2.1,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.77472,35.22778&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_ramparts",
@@ -2954,7 +3483,8 @@
    "coordRef": "he:חומות ירושלים",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "damascus_gate",
@@ -3045,7 +3575,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־5 דקות ברכב, 1.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 3,
+     "displayMinutes": 5,
+     "km": 1.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.78164,35.2305&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "j_short",
@@ -3060,7 +3605,8 @@
    "coordRef": "he:שער שכם",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   }
  ],
  "roads": [
@@ -6276,5 +6822,6 @@
     "km": 1.5
    }
   }
- }
+ },
+ "practicalPolicy": "עיר מרכזית קרובה: המסלול הקצר בזמן מבין מרכזי הערים ברשימה המפורשת; לא דירוג אוכלוסייה ולא חיפוש של כל הערים בישראל. ללא פקקים; נקודות ייחוס במפה ולא כניסות רכב מדודות."
 }

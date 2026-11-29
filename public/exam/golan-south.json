@@ -71,6 +71,27 @@
   "ezer": {
    "title": "חומר עזר למבחן — תקצירים לטבלה / נקודות הרחבה",
    "note": "קובץ Word שליונל שלח (9.11.2026); לא בדרייב הקורס. כל עובדה מלווה במשפט המקורי."
+  },
+  "practical_driving": {
+   "title": "זמן נסיעה בכבישים — OSRM / OpenStreetMap",
+   "url": "https://project-osrm.org/",
+   "kind": "routing",
+   "publisher": "OSRM / OpenStreetMap",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_hippos": {
+   "title": "גן לאומי סוסיתא",
+   "url": "https://www.parks.org.il/reserve-park/susita/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_kursi": {
+   "title": "גן לאומי כורסי",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-כורסי/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
   }
  },
  "sites": [
@@ -196,8 +217,24 @@
      "status": "unknown",
      "he": "זמן המתנה בקופה לא ידוע — להוסיף מרווח ולשקול תשלום מראש לקבוצה",
      "src": null
+    },
+    "cityDrive": {
+     "he": "מטבריה: כ־60 דקות ברכב, 55.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 60,
+     "displayMinutes": 60,
+     "km": 55.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=32.8497,35.73783&travelmode=driving",
+     "src": "practical_driving"
     }
-   }
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "mitzpe_ofir",
@@ -220,7 +257,10 @@
     "bible",
     "geography"
    ],
-   "hours": null,
+   "hours": {
+    "he": "אתר פתוח, ללא שעות פתיחה (חניון/תצפית)",
+    "src": "mo_edu"
+   },
    "visit": null,
    "access": {
     "he": "הכניסה מכביש 789; אפשרית לאוטובוסים",
@@ -293,8 +333,24 @@
      "status": "yes",
      "he": "אין קופה לפי המקורות (כניסה חופשית)",
      "src": null
+    },
+    "cityDrive": {
+     "he": "מטבריה: כ־45 דקות ברכב, 42.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 45,
+     "displayMinutes": 45,
+     "km": 42.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=32.81491,35.6626&travelmode=driving",
+     "src": "practical_driving"
     }
-   }
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "tel_saki",
@@ -403,8 +459,24 @@
      "status": "yes",
      "he": "אין קופה לפי המקורות (כניסה חופשית)",
      "src": null
+    },
+    "cityDrive": {
+     "he": "מטבריה: כ־55 דקות ברכב, 57.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 56,
+     "displayMinutes": 55,
+     "km": 57.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=32.86639,35.83056&travelmode=driving",
+     "src": "practical_driving"
     }
-   }
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "hippos",
@@ -430,21 +502,69 @@
     "city"
    ],
    "hours": {
-    "he": "גן לאומי של רט״ג — שעות לפי עונה; לא אומתו. במבחן: אתרי רט״ג 08:00–17:00 (שיעור 26)",
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_hippos",
+    "checkedAt": "2026-11-29",
     "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
      "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
       "08:00",
       "17:00"
      ]
     },
     "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
      "tue": [
       "08:00",
       "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
      ]
-    },
-    "src": "lesson26",
-    "assumed": true
+    }
    },
    "visit": null,
    "access": null,
@@ -464,34 +584,61 @@
    ],
    "logistics2": {
     "hours": {
-     "he": "גן לאומי של רט״ג — שעות לפי עונה; לא אומתו. במבחן: אתרי רט״ג 08:00–17:00 (שיעור 26)",
-     "src": [
-      "inpa",
-      "lesson26"
-     ]
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_hippos",
+     "checkedAt": "2026-11-29"
     },
     "price": {
-     "he": "מבוגר 22 ₪ · ילד 9 ₪ (פרסום מ-2023 — לבדוק)",
-     "src": "hippos_news"
+     "he": "מבוגר 24 ₪; ילד 10 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_hippos",
+     "checkedAt": "2026-11-29"
     },
     "toilets": {
-     "status": "unknown",
-     "he": "יש מרכז מבקרים (2023); שירותים לא אומתו",
-     "src": "hippos_news"
+     "he": "שירותים במרכז השירות.",
+     "src": "practical_hippos",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "כביש גישה סלול נפתח (2023); חניית אוטובוס לא אומתה",
-     "src": "hippos_news"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_hippos",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
+    "phone": {
+     "he": "04-6154368 · 3639* — מוקד רט״ג",
+     "src": "practical_hippos",
+     "checkedAt": "2026-11-29"
+    },
     "group": null,
     "queue": {
-     "status": "unknown",
-     "he": "זמן המתנה בקופה לא ידוע — להוסיף מרווח ולשקול תשלום מראש לקבוצה",
-     "src": null
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_hippos",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_hippos",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מטבריה: כ־40 דקות ברכב, 34 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 40,
+     "displayMinutes": 40,
+     "km": 34,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=32.7789,35.66&travelmode=driving",
+     "src": "practical_driving"
     }
-   }
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "kursi",
@@ -514,24 +661,76 @@
     "new_testament"
    ],
    "hours": {
-    "he": "גן לאומי של רט״ג — שעות לפי עונה; לא אומתו. במבחן: אתרי רט״ג 08:00–17:00 (שיעור 26)",
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_kursi",
+    "checkedAt": "2026-11-29",
     "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
      "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
       "08:00",
       "17:00"
      ]
     },
     "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
      "tue": [
       "08:00",
       "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
      ]
-    },
-    "src": "lesson26",
-    "assumed": true
+    }
    },
    "visit": null,
-   "access": null,
+   "access": {
+    "he": "בצומת כורסי שעל כביש 92 (מזרח הכינרת), הנמצא 5 ק\"מ צפונית לעין גב, יש לפנות מזרחה ואחרי כ- 50 מטר נמצא שלט הפנייה לאתר.",
+    "src": "practical_kursi",
+    "checkedAt": "2026-11-29"
+   },
    "facts": [
     {
      "he": "לפי המסורת הנוצרית — אתר ״נס החזירים״ מהברית החדשה: ישו ריפא אדם שרדפו אותו רוחות רעות.",
@@ -573,34 +772,66 @@
    ],
    "logistics2": {
     "hours": {
-     "he": "גן לאומי של רט״ג — שעות לפי עונה; לא אומתו. במבחן: אתרי רט״ג 08:00–17:00 (שיעור 26)",
-     "src": [
-      "inpa",
-      "lesson26"
-     ]
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_kursi",
+     "checkedAt": "2026-11-29"
     },
     "price": {
-     "he": "לא אומת",
-     "src": null
+     "he": "מבוגר 16 ₪; ילד 7 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_kursi",
+     "checkedAt": "2026-11-29"
     },
     "toilets": {
-     "status": "unknown",
-     "he": "לא נמצא אישור — לברר ברט״ג",
-     "src": null
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_kursi",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לא אומת — לברר",
-     "src": null
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_kursi",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
+    "phone": {
+     "he": "04-6731983 · 3639* — מוקד רט״ג",
+     "src": "practical_kursi",
+     "checkedAt": "2026-11-29"
+    },
     "group": null,
     "queue": {
-     "status": "unknown",
-     "he": "זמן המתנה בקופה לא ידוע — להוסיף מרווח ולשקול תשלום מראש לקבוצה",
-     "src": null
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_kursi",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_kursi",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "בצומת כורסי שעל כביש 92 (מזרח הכינרת), הנמצא 5 ק\"מ צפונית לעין גב, יש לפנות מזרחה ואחרי כ- 50 מטר נמצא שלט הפנייה לאתר.",
+     "src": "practical_kursi",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מטבריה: כ־35 דקות ברכב, 32.3 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 35,
+     "displayMinutes": 35,
+     "km": 32.3,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=32.8261,35.6504&travelmode=driving",
+     "src": "practical_driving"
     }
-   }
+   },
+   "practicalCheckedAt": "2026-11-29"
   }
  ],
  "roads": [
@@ -1416,5 +1647,6 @@
     "km": 12.2
    }
   }
- }
+ },
+ "practicalPolicy": "עיר מרכזית קרובה: המסלול הקצר בזמן מבין מרכזי הערים ברשימה המפורשת; לא דירוג אוכלוסייה ולא חיפוש של כל הערים בישראל. ללא פקקים; נקודות ייחוס במפה ולא כניסות רכב מדודות."
 }

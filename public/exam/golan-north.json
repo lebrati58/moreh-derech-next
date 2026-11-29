@@ -66,6 +66,62 @@
   "ezer": {
    "title": "חומר עזר למבחן — תקצירים לטבלה / נקודות הרחבה",
    "note": "קובץ Word שליונל שלח (9.11.2026); לא בדרייב הקורס. כל עובדה מלווה במשפט המקורי."
+  },
+  "practical_driving": {
+   "title": "זמן נסיעה בכבישים — OSRM / OpenStreetMap",
+   "url": "https://project-osrm.org/",
+   "kind": "routing",
+   "publisher": "OSRM / OpenStreetMap",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_bental": {
+   "title": "הר בנטל — מידע למבקר",
+   "url": "https://tourgolan.org.il/listing/bental_mountain/",
+   "kind": "official",
+   "publisher": "תיירות גולן",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_bental_parking": {
+   "title": "מסלול שביל גולן — חניית פסגת בנטל",
+   "url": "https://mhg.rgl.org.il/מקטע-שביל-גולן/",
+   "kind": "official",
+   "publisher": "מדרשת הגולן",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_bental_facilities": {
+   "title": "הר בנטל — מתקנים",
+   "url": "https://makom.hamoreshet.org.il/landmark/mount-bental-golan-heights/",
+   "kind": "official",
+   "publisher": "אבני מורשת",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_gadot": {
+   "title": "מצפה גדות — מידע למבקר",
+   "url": "https://tourgolan.org.il/listing/gadot_lookout/",
+   "kind": "official",
+   "publisher": "תיירות גולן",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_nimrod": {
+   "title": "גן לאומי מבצר נמרוד קלעת נמרוד",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-מבצר-נמרוד-קלעת-נמרוד/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_ram": {
+   "title": "ברכת רם — גישה",
+   "url": "https://ikinneret.org.il/trips/מסלול-טיול-ברכת-רם/",
+   "kind": "official",
+   "publisher": "איגוד ערים כינרת",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_golan_info": {
+   "title": "שירותים ציבוריים בגולן",
+   "url": "https://tourgolan.org.il/info/",
+   "kind": "official",
+   "publisher": "תיירות גולן",
+   "checkedAt": "2026-11-29"
   }
  },
  "sites": [
@@ -251,7 +307,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מטבריה: כ־75 דקות ברכב, 75.8 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 77,
+     "displayMinutes": 75,
+     "km": 75.8,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=33.19649,35.75555&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "g_juba"
@@ -265,7 +336,8 @@
    "coordRef": "he:הר אודם",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "har_bental",
@@ -373,22 +445,55 @@
    ],
    "conflicts": [],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "כל השבוע, עד החשיכה.",
+     "src": "practical_bental",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "הכניסה לתצפית ללא תשלום.",
+     "src": "practical_bental",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים, מזנון וברז מים מפורסמים באתר המורשת; זמינות בפועל מול המפעיל.",
+     "src": "practical_bental_facilities",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "חניה ללא תשלום לרכב ולאוטובוסים בפסגה; כביש העלייה צר ומפותל.",
+     "src": "practical_bental_parking",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "תצפית חופשית; אין נתון על עומס או זמני המתנה.",
+     "src": "practical_bental",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6962885 — תיירות גולן",
+     "src": "practical_bental",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "cityDrive": {
+     "he": "מטבריה: כ־65 דקות ברכב, 66.5 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 66,
+     "displayMinutes": 65,
+     "km": 66.5,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=33.12917,35.78278&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "g_bental"
@@ -400,9 +505,18 @@
    "lon": 35.78278,
    "coordSource": "wiki",
    "coordRef": "he:הר בנטל",
-   "hours": null,
+   "hours": {
+    "he": "כל השבוע, עד החשיכה.",
+    "src": "practical_bental",
+    "checkedAt": "2026-11-29"
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "מכביש 959 פונים לכיוון מרום גולן, ומשם לפי השילוט לפסגה; הכביש צר ומפותל.",
+    "src": "practical_bental_parking",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "tel_fakhr",
@@ -577,6 +691,21 @@
     "group": {
      "he": "ניתן לתאם ביקור/הסבר של לוחם גולני באתר (עמותת גולני)",
      "src": "g_fakhr"
+    },
+    "cityDrive": {
+     "he": "מטבריה: כ־75 דקות ברכב, 75 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 76,
+     "displayMinutes": 75,
+     "km": 75,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=33.22472,35.69134&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -591,7 +720,8 @@
    "coordRef": "he:קרב תל פאחר",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "mitzpe_gadot",
@@ -785,7 +915,11 @@
    ],
    "logistics2": {
     "hours": null,
-    "price": null,
+    "price": {
+     "he": "כניסה ללא תשלום.",
+     "src": "practical_gadot",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
      "status": "unknown",
      "he": "לברר"
@@ -799,7 +933,26 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": {
+     "he": "מסלול מעגלי ותצפית באתר ההנצחה.",
+     "src": "practical_gadot",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מטבריה: כ־40 דקות ברכב, 39 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 39,
+     "displayMinutes": 40,
+     "km": 39,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=33.01908,35.61939&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "g_gadot"
@@ -813,7 +966,8 @@
    "coordRef": "he:גדות",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "katzrin",
@@ -940,6 +1094,21 @@
     "group": {
      "he": "הפעלות חווייתיות (תלבושות, טחינה ואפייה, גת, בית בד) בתיאום מראש",
      "src": "g_katzrin"
+    },
+    "cityDrive": {
+     "he": "מטבריה: כ־45 דקות ברכב, 43.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 44,
+     "displayMinutes": 45,
+     "km": 43.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=32.992,35.691&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -952,9 +1121,13 @@
    "lon": 35.691,
    "coordSource": "wiki",
    "coordRef": "en:Katzrin",
-   "hours": null,
+   "hours": {
+    "he": "קצרין העתיקה: א'-ה' קיץ 09:00-17:00, חורף 09:00-16:00; ו' וערבי חג 09:00-14:00; שבת סגור",
+    "src": "g_katzrin"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "nimrod",
@@ -1231,27 +1404,64 @@
    "conflicts": [],
    "logistics2": {
     "hours": {
-     "he": "רט\"ג: א'-ה' ושבת קיץ 08:00-17:00, חורף 08:00-16:00; ו' וערב חג קיץ 08:00-16:00, חורף 08:00-15:00; ערב ר\"ה, כיפור ופסח 08:00-13:00",
-     "src": "g_nimrod"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_nimrod",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 24 ₪; ילד 10 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_nimrod",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_nimrod",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_nimrod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_nimrod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "phone": {
-     "he": "04-6949277",
-     "src": "g_nimrod"
+     "he": "04-6949277 · 3639* — מוקד רט״ג",
+     "src": "practical_nimrod",
+     "checkedAt": "2026-11-29"
     },
-    "group": null
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_nimrod",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "על כביש על כביש 989 בין ק. שמונה לחרמון. 30 דקות מקריית שמונה.",
+     "src": "practical_nimrod",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מטבריה: כ־75 דקות ברכב, 78.8 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 77,
+     "displayMinutes": 75,
+     "km": 78.8,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=33.25278,35.71472&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "g_nimrod"
@@ -1263,9 +1473,78 @@
    "lon": 35.71472,
    "coordSource": "wiki",
    "coordRef": "he:מבצר נמרוד",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_nimrod",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "על כביש על כביש 989 בין ק. שמונה לחרמון. 30 דקות מקריית שמונה.",
+    "src": "practical_nimrod",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "birkat_ram",
@@ -1340,8 +1619,10 @@
     "hours": null,
     "price": null,
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "תיירות גולן מציינת שירותים ציבוריים בשוק ברכת רם; לא הוכח שהם בנקודת התצפית עצמה.",
+     "src": "practical_golan_info",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "parking": {
      "status": "unknown",
@@ -1351,8 +1632,27 @@
      "status": "unknown",
      "he": "לברר"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6962885 — תיירות גולן",
+     "src": "practical_golan_info",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "cityDrive": {
+     "he": "מטבריה: כ־80 דקות ברכב, 78.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 79,
+     "displayMinutes": 80,
+     "km": 78.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=33.2325,35.76611&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "g_road"
@@ -1366,7 +1666,12 @@
    "coordRef": "he:בריכת רם",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": {
+    "he": "מכביש 98 דרך מסעדה לכיוון החרמון; לפני גשר נחל סער ממשיכים לכיוון שפת האגם.",
+    "src": "practical_ram",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   }
  ],
  "roads": [
@@ -2430,5 +2735,6 @@
     "km": 11.3
    }
   }
- }
+ },
+ "practicalPolicy": "עיר מרכזית קרובה: המסלול הקצר בזמן מבין מרכזי הערים ברשימה המפורשת; לא דירוג אוכלוסייה ולא חיפוש של כל הערים בישראל. ללא פקקים; נקודות ייחוס במפה ולא כניסות רכב מדודות."
 }

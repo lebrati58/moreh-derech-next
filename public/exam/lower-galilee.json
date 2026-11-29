@@ -45,6 +45,27 @@
   "ezer": {
    "title": "חומר עזר למבחן — תקצירים לטבלה / נקודות הרחבה",
    "note": "קובץ Word שליונל שלח (9.11.2026); לא בדרייב הקורס. כל עובדה מלווה במשפט המקורי."
+  },
+  "practical_driving": {
+   "title": "זמן נסיעה בכבישים — OSRM / OpenStreetMap",
+   "url": "https://project-osrm.org/",
+   "kind": "routing",
+   "publisher": "OSRM / OpenStreetMap",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_beit_shearim_necropolis": {
+   "title": "גן לאומי בית שערים",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-בית-שערים/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_tzippori_city": {
+   "title": "גן לאומי ציפורי",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-ציפורי/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
   }
  },
  "sites": [
@@ -291,7 +312,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מחיפה: כ־20 דקות ברכב, 19.1 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 20,
+     "displayMinutes": 20,
+     "km": 19.1,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.70094,35.12894&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "bs_tr",
@@ -307,7 +343,8 @@
    "coordRef": "he:שייח' אבריק",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "beit_shearim_town",
@@ -503,7 +540,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מחיפה: כ־20 דקות ברכב, 19.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 20,
+     "displayMinutes": 20,
+     "km": 19.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.70333,35.12917&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "bs_tr",
@@ -518,7 +570,8 @@
    "coordRef": "he:בית שערים",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "beit_shearim_necropolis",
@@ -680,22 +733,69 @@
     }
    ],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_beit_shearim_necropolis",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 24 ₪; ילד 10 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_beit_shearim_necropolis",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_beit_shearim_necropolis",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_beit_shearim_necropolis",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_beit_shearim_necropolis",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-9831643 · 3639* — מוקד רט״ג",
+     "src": "practical_beit_shearim_necropolis",
+     "checkedAt": "2026-11-29"
+    },
+    "group": {
+     "he": "למיצג המנורה להגיע 15 דקות לפני השעה שנקבעה; הגעה ברכב למערות המנורה בתיאום.",
+     "src": "practical_beit_shearim_necropolis",
+     "checkedAt": "2026-11-29"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_beit_shearim_necropolis",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "מתל אביב נוסעים בכביש מספר 4 עד צומת פורידיס, שם פונים ימינה (לכיוון מזרח) לכביש 70. נוסעים עד צומת יוקנעם וממשיכים על כביש 722 עד צומת השומרים, שם פונים בפנייה הראשונה שמאלה עד לגן הלאומי בית שערים.( 10 דקות ממרכז קריית טבעון). וויז: 32.7027036,35.1275862",
+     "src": "practical_beit_shearim_necropolis",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מחיפה: כ־20 דקות ברכב, 19.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "חיפה",
+     "cityLat": 32.80375,
+     "cityLon": 35.00874,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%97%D7%99%D7%A4%D7%94",
+     "minutes": 19,
+     "displayMinutes": 20,
+     "km": 19.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.80375,35.00874&destination=32.70222,35.12694&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "bs_tr",
@@ -708,9 +808,78 @@
    "lon": 35.12694,
    "coordSource": "wiki",
    "coordRef": "en:Beit She'arim necropolis",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_beit_shearim_necropolis",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "מתל אביב נוסעים בכביש מספר 4 עד צומת פורידיס, שם פונים ימינה (לכיוון מזרח) לכביש 70. נוסעים עד צומת יוקנעם וממשיכים על כביש 722 עד צומת השומרים, שם פונים בפנייה הראשונה שמאלה עד לגן הלאומי בית שערים.( 10 דקות ממרכז קריית טבעון). וויז: 32.7027036,35.1275862",
+    "src": "practical_beit_shearim_necropolis",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "tzippori_water",
@@ -827,22 +996,69 @@
    ],
    "conflicts": [],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 31 ₪; ילד 16 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6568272 · 3639* — מוקד רט״ג",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "group": {
+     "he": "תצפית פסיפס אורפיאוס סגורה לתחזוקה; המאגר פתוח חלקית. מערכת הגברה טעונה תיאום.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "מכביש צומת המוביל – נצרת (כביש מס' 79), בין סימני ק\"מ 22-23",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מעפולה: כ־25 דקות ברכב, 22.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "עפולה",
+     "cityLat": 32.61,
+     "cityLon": 35.29,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A2%D7%A4%D7%95%D7%9C%D7%94",
+     "minutes": 24,
+     "displayMinutes": 25,
+     "km": 22.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.61,35.29&destination=32.74556,35.27861&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "tz_tr"
@@ -854,9 +1070,79 @@
    "lon": 35.27861,
    "coordSource": "wiki",
    "coordRef": "en:Sepphoris",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_tzippori_city",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "מכביש צומת המוביל – נצרת (כביש מס' 79), בין סימני ק\"מ 22-23",
+    "src": "practical_tzippori_city",
+    "checkedAt": "2026-11-29"
+   },
+   "facilityScope": "השעות והתשלום שייכים למתחם כולו; אין מדובר בקופה נפרדת לנקודה זו.",
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "tzippori_synagogue",
@@ -969,22 +1255,69 @@
    ],
    "conflicts": [],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 31 ₪; ילד 16 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6568272 · 3639* — מוקד רט״ג",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "group": {
+     "he": "תצפית פסיפס אורפיאוס סגורה לתחזוקה; המאגר פתוח חלקית. מערכת הגברה טעונה תיאום.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "מכביש צומת המוביל – נצרת (כביש מס' 79), בין סימני ק\"מ 22-23",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מעפולה: כ־25 דקות ברכב, 22.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "עפולה",
+     "cityLat": 32.61,
+     "cityLon": 35.29,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A2%D7%A4%D7%95%D7%9C%D7%94",
+     "minutes": 24,
+     "displayMinutes": 25,
+     "km": 22.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.61,35.29&destination=32.74556,35.27861&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "tz_tr"
@@ -996,9 +1329,79 @@
    "lon": 35.27861,
    "coordSource": "wiki",
    "coordRef": "en:Sepphoris",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_tzippori_city",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "מכביש צומת המוביל – נצרת (כביש מס' 79), בין סימני ק\"מ 22-23",
+    "src": "practical_tzippori_city",
+    "checkedAt": "2026-11-29"
+   },
+   "facilityScope": "השעות והתשלום שייכים למתחם כולו; אין מדובר בקופה נפרדת לנקודה זו.",
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "tzippori_city",
@@ -1154,22 +1557,69 @@
    ],
    "conflicts": [],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 31 ₪; ילד 16 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6568272 · 3639* — מוקד רט״ג",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "group": {
+     "he": "תצפית פסיפס אורפיאוס סגורה לתחזוקה; המאגר פתוח חלקית. מערכת הגברה טעונה תיאום.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "מכביש צומת המוביל – נצרת (כביש מס' 79), בין סימני ק\"מ 22-23",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מעפולה: כ־25 דקות ברכב, 22.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "עפולה",
+     "cityLat": 32.61,
+     "cityLon": 35.29,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A2%D7%A4%D7%95%D7%9C%D7%94",
+     "minutes": 24,
+     "displayMinutes": 25,
+     "km": 22.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.61,35.29&destination=32.74556,35.27861&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "tz_tr"
@@ -1181,9 +1631,78 @@
    "lon": 35.27861,
    "coordSource": "wiki",
    "coordRef": "en:Sepphoris",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_tzippori_city",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "מכביש צומת המוביל – נצרת (כביש מס' 79), בין סימני ק\"מ 22-23",
+    "src": "practical_tzippori_city",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "tzippori_citadel",
@@ -1295,22 +1814,69 @@
    ],
    "conflicts": [],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 31 ₪; ילד 16 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6568272 · 3639* — מוקד רט״ג",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "group": {
+     "he": "תצפית פסיפס אורפיאוס סגורה לתחזוקה; המאגר פתוח חלקית. מערכת הגברה טעונה תיאום.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "מכביש צומת המוביל – נצרת (כביש מס' 79), בין סימני ק\"מ 22-23",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מעפולה: כ־25 דקות ברכב, 22.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "עפולה",
+     "cityLat": 32.61,
+     "cityLon": 35.29,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A2%D7%A4%D7%95%D7%9C%D7%94",
+     "minutes": 24,
+     "displayMinutes": 25,
+     "km": 22.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.61,35.29&destination=32.74556,35.27861&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "tz_tr",
@@ -1323,9 +1889,79 @@
    "lon": 35.27861,
    "coordSource": "wiki",
    "coordRef": "en:Sepphoris",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_tzippori_city",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "מכביש צומת המוביל – נצרת (כביש מס' 79), בין סימני ק\"מ 22-23",
+    "src": "practical_tzippori_city",
+    "checkedAt": "2026-11-29"
+   },
+   "facilityScope": "השעות והתשלום שייכים למתחם כולו; אין מדובר בקופה נפרדת לנקודה זו.",
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "tzippori_villas",
@@ -1419,22 +2055,69 @@
    ],
    "conflicts": [],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 31 ₪; ילד 16 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6568272 · 3639* — מוקד רט״ג",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "group": {
+     "he": "תצפית פסיפס אורפיאוס סגורה לתחזוקה; המאגר פתוח חלקית. מערכת הגברה טעונה תיאום.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "מכביש צומת המוביל – נצרת (כביש מס' 79), בין סימני ק\"מ 22-23",
+     "src": "practical_tzippori_city",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מעפולה: כ־25 דקות ברכב, 22.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "עפולה",
+     "cityLat": 32.61,
+     "cityLon": 35.29,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A2%D7%A4%D7%95%D7%9C%D7%94",
+     "minutes": 24,
+     "displayMinutes": 25,
+     "km": 22.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.61,35.29&destination=32.74556,35.27861&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "tz_tr"
@@ -1446,9 +2129,79 @@
    "lon": 35.27861,
    "coordSource": "wiki",
    "coordRef": "en:Sepphoris",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_tzippori_city",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "מכביש צומת המוביל – נצרת (כביש מס' 79), בין סימני ק\"מ 22-23",
+    "src": "practical_tzippori_city",
+    "checkedAt": "2026-11-29"
+   },
+   "facilityScope": "השעות והתשלום שייכים למתחם כולו; אין מדובר בקופה נפרדת לנקודה זו.",
+   "practicalCheckedAt": "2026-11-29"
   }
  ],
  "roads": [
@@ -2439,5 +3192,6 @@
     "km": 0
    }
   }
- }
+ },
+ "practicalPolicy": "עיר מרכזית קרובה: המסלול הקצר בזמן מבין מרכזי הערים ברשימה המפורשת; לא דירוג אוכלוסייה ולא חיפוש של כל הערים בישראל. ללא פקקים; נקודות ייחוס במפה ולא כניסות רכב מדודות."
 }

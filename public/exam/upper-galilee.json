@@ -173,6 +173,41 @@
   "ezer": {
    "title": "חומר עזר למבחן — תקצירים לטבלה / נקודות הרחבה",
    "note": "קובץ Word שליונל שלח (9.11.2026); לא בדרייב הקורס. כל עובדה מלווה במשפט המקורי."
+  },
+  "practical_driving": {
+   "title": "זמן נסיעה בכבישים — OSRM / OpenStreetMap",
+   "url": "https://project-osrm.org/",
+   "kind": "routing",
+   "publisher": "OSRM / OpenStreetMap",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_hula_reserve": {
+   "title": "שמורת טבע החולה",
+   "url": "https://www.parks.org.il/reserve-park/שמורת-טבע-החולה/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_baram": {
+   "title": "גן לאומי ברעם",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-ברעם/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_keshet": {
+   "title": "מערת קשת — גישה ומתקנים",
+   "url": "https://www.parks.org.il/trip/keshet/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_goren": {
+   "title": "פארק גורן — מצב השירותים",
+   "url": "https://www.kkl.org.il/travel/campground_park_goren/",
+   "kind": "official",
+   "publisher": "קק״ל",
+   "checkedAt": "2026-11-29"
   }
  },
  "sites": [
@@ -394,7 +429,22 @@
      "he": "054-6949647",
      "src": "ug_rp"
     },
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מטבריה: כ־30 דקות ברכב, 30.1 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 30,
+     "displayMinutes": 30,
+     "km": 30.1,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=32.96908,35.54246&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ug_rp"
@@ -406,9 +456,13 @@
    "lon": 35.54246,
    "coordSource": "wiki",
    "coordRef": "he:ראש פינה",
-   "hours": null,
+   "hours": {
+    "he": "עמותה לשחזור ראש פינה: א'-ה' 08:00-15:00; ו', שבת סגור",
+    "src": "ug_rp"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "tel_hai",
@@ -568,7 +622,22 @@
      "he": "04-6951333",
      "src": "ug_th"
     },
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מטבריה: כ־60 דקות ברכב, 61.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 60,
+     "displayMinutes": 60,
+     "km": 61.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=33.235,35.57833&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ug_th"
@@ -580,9 +649,13 @@
    "lon": 35.57833,
    "coordSource": "wiki",
    "coordRef": "he:תל חי",
-   "hours": null,
+   "hours": {
+    "he": "מוזאון חצר תל חי: א'-ה' 09:00-15:00",
+    "src": "ug_th"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "hula_reserve",
@@ -729,28 +802,64 @@
    "conflicts": [],
    "logistics2": {
     "hours": {
-     "he": "א'-ה', שבת: קיץ 08:00-17:00, חורף 08:00-16:00; ו' וערב חג: קיץ 08:00-16:00, חורף 08:00-15:00",
-     "src": "ug_hr"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_hula_reserve",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 40 ₪; ילד 25 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_hula_reserve",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_hula_reserve",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_hula_reserve",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "caution",
-     "he": "מיצג אור-קולי, חידון וסרטון תלת-ממד – בתיאום",
-     "src": "ug_hr"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_hula_reserve",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "phone": {
-     "he": "04-6937069",
-     "src": "ug_hr"
+     "he": "04-6937069 · 3639* — מוקד רט״ג",
+     "src": "practical_hula_reserve",
+     "checkedAt": "2026-11-29"
     },
-    "group": null
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_hula_reserve",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "3 ק\"מ צפונה מצומת יסוד המעלה (כביש 90 : ראש פינה – קריית שמונה) פונים מזרחה.",
+     "src": "practical_hula_reserve",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מטבריה: כ־60 דקות ברכב, 46.8 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 60,
+     "displayMinutes": 60,
+     "km": 46.8,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=33.07806,35.59833&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ug_hr",
@@ -764,9 +873,78 @@
    "lon": 35.59833,
    "coordSource": "wiki",
    "coordRef": "he:שמורת החולה",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_hula_reserve",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "3 ק\"מ צפונה מצומת יסוד המעלה (כביש 90 : ראש פינה – קריית שמונה) פונים מזרחה.",
+    "src": "practical_hula_reserve",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "agamon",
@@ -940,6 +1118,21 @@
     "group": {
      "he": "תיאום קבוצות: groups@agamon-hula.co.il; השכרת אופניים ותומקאר; הדרכה בעגלות מסתור",
      "src": "ug_ag"
+    },
+    "cityDrive": {
+     "he": "מטבריה: כ־70 דקות ברכב, 50.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 70,
+     "displayMinutes": 70,
+     "km": 50.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=33.10583,35.60361&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -953,9 +1146,13 @@
    "lon": 35.60361,
    "coordSource": "wiki",
    "coordRef": "he:אגמון החולה",
-   "hours": null,
+   "hours": {
+    "he": "א'-ה' 08:00-17:00; ו' 06:30-16:00; שבת 06:30-17:00",
+    "src": "ug_ag"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "metzudat_koach",
@@ -1181,7 +1378,22 @@
      "src": "ug_koach2"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מטבריה: כ־50 דקות ברכב, 53.1 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 50,
+     "displayMinutes": 50,
+     "km": 53.1,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=33.11472,35.55611&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ug_ziv",
@@ -1197,7 +1409,8 @@
    "coordRef": "he:מצודת כ\"ח",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "rihaniya",
@@ -1320,7 +1533,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מטבריה: כ־45 דקות ברכב, 47.9 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 45,
+     "displayMinutes": 45,
+     "km": 47.9,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=33.04947,35.48741&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ug_rih"
@@ -1334,7 +1562,8 @@
    "coordRef": "he:ריחאניה",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "rashbi_meron",
@@ -1482,7 +1711,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מטבריה: כ־40 דקות ברכב, 41 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 42,
+     "displayMinutes": 40,
+     "km": 41,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=32.98103,35.44095&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ug_rashbi",
@@ -1497,7 +1741,8 @@
    "coordRef": "he:קבר רבי שמעון בר יוחאי",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "baram",
@@ -1634,22 +1879,65 @@
     }
    ],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_baram",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 16 ₪; ילד 7 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_baram",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_baram",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_baram",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_baram",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6989301 · 3639* — מוקד רט״ג",
+     "src": "practical_baram",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_baram",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "גן לאומי ברעם שוכן בצד כביש הצפון, בין קיבוץ סאסא וקיבוץ ברעם (כביש מס' 899), כחצי קילומטר מהצומת של כביש הצפון החדש (כ- 3 ק\"מ ממזרח לצומת חירם).",
+     "src": "practical_baram",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מנהריה: כ־35 דקות ברכב, 36.8 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "נהריה",
+     "cityLat": 33.00863,
+     "cityLon": 35.09753,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A0%D7%94%D7%A8%D7%99%D7%94",
+     "minutes": 37,
+     "displayMinutes": 35,
+     "km": 36.8,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=33.00863,35.09753&destination=33.04348,35.41404&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ug_baram",
@@ -1663,9 +1951,78 @@
    "lon": 35.41404,
    "coordSource": "wiki",
    "coordRef": "he:כפר בירעם",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_baram",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "גן לאומי ברעם שוכן בצד כביש הצפון, בין קיבוץ סאסא וקיבוץ ברעם (כביש מס' 899), כחצי קילומטר מהצומת של כביש הצפון החדש (כ- 3 ק\"מ ממזרח לצומת חירם).",
+    "src": "practical_baram",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "keshet_cave",
@@ -1758,13 +2115,16 @@
     "hours": null,
     "price": null,
     "toilets": {
-     "status": "ok",
-     "he": "פינות ישיבה ושירותים",
-     "src": "ug_keshet"
+     "he": "בפארק אדמית, בכניסה לשביל מימין; פתוחים בשעות היום.",
+     "src": "practical_keshet",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "חניה מרכזית בפארק אדמית; כיוון הנסיעה חד־סטרי. התאמת אוטובוס לתאם.",
+     "src": "practical_keshet",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
      "status": "unknown",
@@ -1774,6 +2134,21 @@
     "group": {
      "he": "מנוהל בידי קק\"ל; שביל נגיש לעגלות מהחניה לתצפית",
      "src": "ug_keshet"
+    },
+    "cityDrive": {
+     "he": "מנהריה: כ־15 דקות ברכב, 17 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "נהריה",
+     "cityLat": 33.00863,
+     "cityLon": 35.09753,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A0%D7%94%D7%A8%D7%99%D7%94",
+     "minutes": 16,
+     "displayMinutes": 15,
+     "km": 17,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=33.00863,35.09753&destination=33.07622,35.19169&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -1790,7 +2165,12 @@
    "coordRef": "he:מערת קשת",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": {
+    "he": "דרך פארק אדמית אל החניה המרכזית; שביל נגיש לתצפית, כ־10 דקות הליכה.",
+    "src": "practical_keshet",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "peqiin",
@@ -1956,7 +2336,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מנהריה: כ־30 דקות ברכב, 26.5 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "נהריה",
+     "cityLat": 33.00863,
+     "cityLon": 35.09753,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A0%D7%94%D7%A8%D7%99%D7%94",
+     "minutes": 28,
+     "displayMinutes": 30,
+     "km": 26.5,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=33.00863,35.09753&destination=32.97309,35.32671&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ug_peqiin",
@@ -1971,7 +2366,8 @@
    "coordRef": "he:פקיעין",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "yehiam_convoy",
@@ -2094,6 +2490,21 @@
     "group": {
      "he": "באתר פינות ישיבה",
      "src": "ug_yehiam"
+    },
+    "cityDrive": {
+     "he": "מנהריה: כ־15 דקות ברכב, 13 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "נהריה",
+     "cityLat": 33.00863,
+     "cityLon": 35.09753,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A0%D7%94%D7%A8%D7%99%D7%94",
+     "minutes": 15,
+     "displayMinutes": 15,
+     "km": 13,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=33.00863,35.09753&destination=32.99686,35.22081&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -2109,7 +2520,8 @@
    "coordRef": "he:יחיעם",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "montfort",
@@ -2255,9 +2667,10 @@
     "hours": null,
     "price": null,
     "toilets": {
-     "status": "ok",
-     "he": "פינות ישיבה ושירותים בפארק",
-     "src": "ug_goren"
+     "he": "מבני השירותים בפארק סגורים עד להודעה חדשה; במרכז הפארק הוצבו שירותים כימיים. לא במבצר עצמו.",
+     "src": "practical_goren",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "parking": {
      "status": "unknown",
@@ -2271,6 +2684,21 @@
     "group": {
      "he": "פארק גורן מנוהל בידי קק\"ל",
      "src": "ug_goren"
+    },
+    "cityDrive": {
+     "he": "מנהריה: כ־25 דקות ברכב, 19.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "נהריה",
+     "cityLat": 33.00863,
+     "cityLon": 35.09753,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A0%D7%94%D7%A8%D7%99%D7%94",
+     "minutes": 27,
+     "displayMinutes": 25,
+     "km": 19.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=33.00863,35.09753&destination=33.04472,35.22611&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -2286,7 +2714,8 @@
    "coordRef": "he:מונפור (מבצר)",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "rosh_hanikra",
@@ -2473,7 +2902,22 @@
      "he": "073-2710100",
      "src": "ug_rh"
     },
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מנהריה: כ־10 דקות ברכב, 10.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "נהריה",
+     "cityLat": 33.00863,
+     "cityLon": 35.09753,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A0%D7%94%D7%A8%D7%99%D7%94",
+     "minutes": 11,
+     "displayMinutes": 10,
+     "km": 10.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=33.00863,35.09753&destination=33.09312,35.10477&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ug_rh",
@@ -2488,9 +2932,13 @@
    "lon": 35.10477,
    "coordSource": "wiki",
    "coordRef": "he:ראש הנקרה",
-   "hours": null,
+   "hours": {
+    "he": "א'-ה': קיץ 10:00-18:00, חורף 09:00-16:00; ו': 09:00-16:00; שבת: קיץ 09:00-17:00, חורף 09:00-16:00",
+    "src": "ug_rh"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   }
  ],
  "roads": [
@@ -4685,5 +5133,6 @@
     "km": 27.5
    }
   }
- }
+ },
+ "practicalPolicy": "עיר מרכזית קרובה: המסלול הקצר בזמן מבין מרכזי הערים ברשימה המפורשת; לא דירוג אוכלוסייה ולא חיפוש של כל הערים בישראל. ללא פקקים; נקודות ייחוס במפה ולא כניסות רכב מדודות."
 }

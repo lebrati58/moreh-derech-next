@@ -93,6 +93,27 @@
   "ezer": {
    "title": "חומר עזר למבחן — תקצירים לטבלה / נקודות הרחבה",
    "note": "קובץ Word שליונל שלח (9.11.2026); לא בדרייב הקורס. כל עובדה מלווה במשפט המקורי."
+  },
+  "practical_driving": {
+   "title": "זמן נסיעה בכבישים — OSRM / OpenStreetMap",
+   "url": "https://project-osrm.org/",
+   "kind": "routing",
+   "publisher": "OSRM / OpenStreetMap",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_herodium": {
+   "title": "פארק גן לאומי הרודיון",
+   "url": "https://www.parks.org.il/reserve-park/פארק-גן-לאומי-הרודיון/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_gerizim": {
+   "title": "הר גריזים",
+   "url": "https://www.parks.org.il/reserve-park/הר-גריזים/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
   }
  },
  "sites": [
@@ -352,7 +373,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מבאר שבע: כ־40 דקות ברכב, 41.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 39,
+     "displayMinutes": 40,
+     "km": 41.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.39194,35.11222&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "hb_susya",
@@ -369,7 +405,8 @@
    "coordRef": "en:Susya",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "herodium",
@@ -571,24 +608,62 @@
    ],
    "conflicts": [],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_herodium",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 31 ₪; ילד 16 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_herodium",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_herodium",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_herodium",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "מ־01.01.2026 כניסה ברישום מראש בלבד. זמן ההמתנה אינו מפורסם.",
+     "src": "practical_herodium",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
+    "phone": {
+     "he": "02-5953591 · 3639* — מוקד רט״ג",
+     "src": "practical_herodium",
+     "checkedAt": "2026-11-29"
+    },
     "group": {
      "he": "בתא המלכותי בתאטרון מוקרן סרטון הסבר קצר – צריך להזמין הפעלה מראש",
      "src": "hb_herodium"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_herodium",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־25 דקות ברכב, 19.1 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 25,
+     "displayMinutes": 25,
+     "km": 19.1,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.66583,35.24139&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -601,9 +676,74 @@
    "lon": 35.24139,
    "coordSource": "wiki",
    "coordRef": "he:הרודיון",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_herodium",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "machpela",
@@ -791,6 +931,21 @@
     "group": {
      "he": "אסור להכניס נשק למבנה",
      "src": "hb_machpela"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־40 דקות ברכב, 40.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 41,
+     "displayMinutes": 40,
+     "km": 40.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.52463,35.1107&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -806,7 +961,8 @@
    "coordRef": "he:מערת המכפלה",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "hebron_settlement",
@@ -907,7 +1063,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־45 דקות ברכב, 41.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 43,
+     "displayMinutes": 45,
+     "km": 41.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.53542,35.1181&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "hb_road"
@@ -921,7 +1092,8 @@
    "coordRef": "he:קריית ארבע",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "maale_levona",
@@ -1047,7 +1219,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־40 דקות ברכב, 42.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 42,
+     "displayMinutes": 40,
+     "km": 42.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=32.0549,35.24045&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "sm_levona",
@@ -1062,7 +1249,8 @@
    "coordRef": "he:מעלה לבונה",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "shiloh",
@@ -1292,6 +1480,21 @@
     "group": {
      "he": "בסיור הקורס נעשתה במקום ארוחת בוקר",
      "src": "sm_road"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־40 דקות ברכב, 40.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 41,
+     "displayMinutes": 40,
+     "km": 40.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=32.0557,35.28954&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -1305,9 +1508,13 @@
    "lon": 35.28954,
    "coordSource": "wiki",
    "coordRef": "he:שילה (יישוב מקראי)",
-   "hours": null,
+   "hours": {
+    "he": "א'-ה' 8:00–17:00; ו' 8:00–13:00; שבת סגור",
+    "src": "sm_shiloh"
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "gerizim",
@@ -1542,31 +1749,66 @@
    ],
    "logistics2": {
     "hours": {
-     "he": "רט\"ג: א'-ה' קיץ 08:00–17:00, חורף 08:00–16:00; ו' קיץ 08:00–16:00, חורף 08:00–15:00; שבת סגור",
-     "src": "sm_gerizim"
+     "he": "קיץ: א׳–ה׳ 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ 08:00–16:00; ו׳ וערבי חג 08:00–15:00. שבת אינה מופיעה בימי הפעילות המפורסמים — לתאם.",
+     "src": "practical_gerizim",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 24 ₪; ילד 10 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_gerizim",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "yes",
-     "he": "באתר שירותים וקיוסק",
-     "src": "sm_gerizim"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_gerizim",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_gerizim",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "caution",
-     "he": "ביקור בתיאום מראש",
-     "src": "sm_gerizim"
+     "he": "מ־01.01.2026 כניסה ברישום מראש בלבד. זמן ההמתנה אינו מפורסם.",
+     "src": "practical_gerizim",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "phone": {
-     "he": "02-5950077",
-     "src": "sm_gerizim"
+     "he": "02-5950077 · 3639* — מוקד רט״ג",
+     "src": "practical_gerizim",
+     "checkedAt": "2026-11-29"
     },
     "group": {
      "he": "באתר סרט הסברה",
      "src": "sm_gerizim"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_gerizim",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "הר גריזים נמצא ליד הישוב ברכה. לבאים מאריאל, הגעה מכביש 505 או מירושלים, נוסעים בכביש 60 צפונה, עד צומת תפוח. מצומת תפוח ממשיכים צפונה על עוקף חווארה ויוצאים ימינה בצומת יצהר. ממשיכים עד צומת מחנה חורון, שם פונים שמאלה אל הישוב ברכה. בשער הכניסה לישוב ברכה פונים ימינה וממשיכים דרך שכונה השומרונית אל האתר. (לפי השילוט)",
+     "src": "practical_gerizim",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מתל אביב-יפו: כ־65 דקות ברכב, 59.7 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "תל אביב-יפו",
+     "cityLat": 32.07632,
+     "cityLon": 34.78947,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%AA%D7%9C_%D7%90%D7%91%D7%99%D7%91-%D7%99%D7%A4%D7%95",
+     "minutes": 67,
+     "displayMinutes": 65,
+     "km": 59.7,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.07632,34.78947&destination=32.20714,35.26568&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -1581,9 +1823,70 @@
    "lon": 35.26568,
    "coordSource": "wiki",
    "coordRef": "he:הר גריזים",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ 08:00–16:00; ו׳ וערבי חג 08:00–15:00. שבת אינה מופיעה בימי הפעילות המפורסמים — לתאם.",
+    "src": "practical_gerizim",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "הר גריזים נמצא ליד הישוב ברכה. לבאים מאריאל, הגעה מכביש 505 או מירושלים, נוסעים בכביש 60 צפונה, עד צומת תפוח. מצומת תפוח ממשיכים צפונה על עוקף חווארה ויוצאים ימינה בצומת יצהר. ממשיכים עד צומת מחנה חורון, שם פונים שמאלה אל הישוב ברכה. בשער הכניסה לישוב ברכה פונים ימינה וממשיכים דרך שכונה השומרונית אל האתר. (לפי השילוט)",
+    "src": "practical_gerizim",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "har_kabir",
@@ -1722,7 +2025,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מתל אביב-יפו: כ־70 דקות ברכב, 68.5 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "תל אביב-יפו",
+     "cityLat": 32.07632,
+     "cityLon": 34.78947,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%AA%D7%9C_%D7%90%D7%91%D7%99%D7%91-%D7%99%D7%A4%D7%95",
+     "minutes": 72,
+     "displayMinutes": 70,
+     "km": 68.5,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.07632,34.78947&destination=32.23268,35.33494&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "sm_elon"
@@ -1736,7 +2054,8 @@
    "coordRef": "he:אלון מורה",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   }
  ],
  "roads": [
@@ -3105,5 +3424,6 @@
     "km": 14.1
    }
   }
- }
+ },
+ "practicalPolicy": "עיר מרכזית קרובה: המסלול הקצר בזמן מבין מרכזי הערים ברשימה המפורשת; לא דירוג אוכלוסייה ולא חיפוש של כל הערים בישראל. ללא פקקים; נקודות ייחוס במפה ולא כניסות רכב מדודות."
 }

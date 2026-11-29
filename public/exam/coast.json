@@ -50,6 +50,34 @@
   "ezer": {
    "title": "חומר עזר למבחן — תקצירים לטבלה / נקודות הרחבה",
    "note": "קובץ Word שליונל שלח (9.11.2026); לא בדרייב הקורס. כל עובדה מלווה במשפט המקורי."
+  },
+  "practical_caesarea_herod": {
+   "title": "גן לאומי קיסריה",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-קיסריה/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_driving": {
+   "title": "זמן נסיעה בכבישים — OSRM / OpenStreetMap",
+   "url": "https://project-osrm.org/",
+   "kind": "routing",
+   "publisher": "OSRM / OpenStreetMap",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_taninim": {
+   "title": "שמורת טבע נחל תנינים",
+   "url": "https://www.parks.org.il/reserve-park/שמורת-טבע-נחל-תנינים/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_apollonia_city": {
+   "title": "גן לאומי אפולוניה תל ארשף",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-אפולוניה-תל-ארשף/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
   }
  },
  "sites": [
@@ -252,24 +280,64 @@
    ],
    "logistics2": {
     "hours": {
-     "he": "רט\"ג: א'–ה', שבת: קיץ 08:00–17:00, חורף 08:00–16:00; ו' וערב חג: קיץ 08:00–16:00, חורף 08:00–15:00; ערב ר\"ה, כיפור, פסח: 08:00–13:00. נמל קיסריה (החברה לפיתוח קיסריה): א'–שבת פתוח עד השעות הקטנות של הלילה",
-     "src": "c15_caesarea"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 46 ₪; ילד 27 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6267080 · 3639* — מוקד רט״ג",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "סמוך לכביש החוף, ליד היישובים קיסריה, שדות ים וממערב לאור עקיבא. הגעה מכביש החוף דרך המחלף שליד תחנת הכח \"אורות רבין\" ומהכביש הישן כנ\"ל או דרך אור עקיבא.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מנתניה: כ־25 דקות ברכב, 26.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "נתניה",
+     "cityLat": 32.332,
+     "cityLon": 34.855,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A0%D7%AA%D7%A0%D7%99%D7%94",
+     "minutes": 23,
+     "displayMinutes": 25,
+     "km": 26.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.332,34.855&destination=32.5,34.89167&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "c15_caesarea"
@@ -281,9 +349,78 @@
    "lon": 34.89167,
    "coordSource": "wiki",
    "coordRef": "en:Caesarea Maritima",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_caesarea_herod",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "סמוך לכביש החוף, ליד היישובים קיסריה, שדות ים וממערב לאור עקיבא. הגעה מכביש החוף דרך המחלף שליד תחנת הכח \"אורות רבין\" ומהכביש הישן כנ\"ל או דרך אור עקיבא.",
+    "src": "practical_caesarea_herod",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "caesarea_theatre",
@@ -358,24 +495,64 @@
    "conflicts": [],
    "logistics2": {
     "hours": {
-     "he": "רט\"ג: א'–ה', שבת: קיץ 08:00–17:00, חורף 08:00–16:00; ו' וערב חג: קיץ 08:00–16:00, חורף 08:00–15:00; ערב ר\"ה, כיפור, פסח: 08:00–13:00",
-     "src": "c15_caesarea"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 46 ₪; ילד 27 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6267080 · 3639* — מוקד רט״ג",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "סמוך לכביש החוף, ליד היישובים קיסריה, שדות ים וממערב לאור עקיבא. הגעה מכביש החוף דרך המחלף שליד תחנת הכח \"אורות רבין\" ומהכביש הישן כנ\"ל או דרך אור עקיבא.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מנתניה: כ־25 דקות ברכב, 26.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "נתניה",
+     "cityLat": 32.332,
+     "cityLon": 34.855,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A0%D7%AA%D7%A0%D7%99%D7%94",
+     "minutes": 23,
+     "displayMinutes": 25,
+     "km": 26.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.332,34.855&destination=32.5,34.89167&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "c15_caesarea"
@@ -387,9 +564,79 @@
    "lon": 34.89167,
    "coordSource": "wiki",
    "coordRef": "en:Caesarea Maritima",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_caesarea_herod",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "סמוך לכביש החוף, ליד היישובים קיסריה, שדות ים וממערב לאור עקיבא. הגעה מכביש החוף דרך המחלף שליד תחנת הכח \"אורות רבין\" ומהכביש הישן כנ\"ל או דרך אור עקיבא.",
+    "src": "practical_caesarea_herod",
+    "checkedAt": "2026-11-29"
+   },
+   "facilityScope": "השעות והתשלום שייכים למתחם כולו; אין מדובר בקופה נפרדת לנקודה זו.",
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "caesarea_palace",
@@ -507,24 +754,64 @@
    "conflicts": [],
    "logistics2": {
     "hours": {
-     "he": "רט\"ג: א'–ה', שבת: קיץ 08:00–17:00, חורף 08:00–16:00; ו' וערב חג: קיץ 08:00–16:00, חורף 08:00–15:00; ערב ר\"ה, כיפור, פסח: 08:00–13:00",
-     "src": "c15_caesarea"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 46 ₪; ילד 27 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6267080 · 3639* — מוקד רט״ג",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "סמוך לכביש החוף, ליד היישובים קיסריה, שדות ים וממערב לאור עקיבא. הגעה מכביש החוף דרך המחלף שליד תחנת הכח \"אורות רבין\" ומהכביש הישן כנ\"ל או דרך אור עקיבא.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מנתניה: כ־25 דקות ברכב, 26.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "נתניה",
+     "cityLat": 32.332,
+     "cityLon": 34.855,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A0%D7%AA%D7%A0%D7%99%D7%94",
+     "minutes": 23,
+     "displayMinutes": 25,
+     "km": 26.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.332,34.855&destination=32.5,34.89167&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "c15_caesarea"
@@ -536,9 +823,79 @@
    "lon": 34.89167,
    "coordSource": "wiki",
    "coordRef": "en:Caesarea Maritima",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_caesarea_herod",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "סמוך לכביש החוף, ליד היישובים קיסריה, שדות ים וממערב לאור עקיבא. הגעה מכביש החוף דרך המחלף שליד תחנת הכח \"אורות רבין\" ומהכביש הישן כנ\"ל או דרך אור עקיבא.",
+    "src": "practical_caesarea_herod",
+    "checkedAt": "2026-11-29"
+   },
+   "facilityScope": "השעות והתשלום שייכים למתחם כולו; אין מדובר בקופה נפרדת לנקודה זו.",
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "caesarea_mithras",
@@ -618,24 +975,64 @@
    "conflicts": [],
    "logistics2": {
     "hours": {
-     "he": "רט\"ג: א'–ה', שבת: קיץ 08:00–17:00, חורף 08:00–16:00; ו' וערב חג: קיץ 08:00–16:00, חורף 08:00–15:00; ערב ר\"ה, כיפור, פסח: 08:00–13:00",
-     "src": "c15_caesarea"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 46 ₪; ילד 27 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6267080 · 3639* — מוקד רט״ג",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "סמוך לכביש החוף, ליד היישובים קיסריה, שדות ים וממערב לאור עקיבא. הגעה מכביש החוף דרך המחלף שליד תחנת הכח \"אורות רבין\" ומהכביש הישן כנ\"ל או דרך אור עקיבא.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מנתניה: כ־25 דקות ברכב, 26.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "נתניה",
+     "cityLat": 32.332,
+     "cityLon": 34.855,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A0%D7%AA%D7%A0%D7%99%D7%94",
+     "minutes": 23,
+     "displayMinutes": 25,
+     "km": 26.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.332,34.855&destination=32.5,34.89167&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "c15_caesarea"
@@ -647,9 +1044,79 @@
    "lon": 34.89167,
    "coordSource": "wiki",
    "coordRef": "en:Caesarea Maritima",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_caesarea_herod",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "סמוך לכביש החוף, ליד היישובים קיסריה, שדות ים וממערב לאור עקיבא. הגעה מכביש החוף דרך המחלף שליד תחנת הכח \"אורות רבין\" ומהכביש הישן כנ\"ל או דרך אור עקיבא.",
+    "src": "practical_caesarea_herod",
+    "checkedAt": "2026-11-29"
+   },
+   "facilityScope": "השעות והתשלום שייכים למתחם כולו; אין מדובר בקופה נפרדת לנקודה זו.",
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "caesarea_bath",
@@ -706,24 +1173,64 @@
    "conflicts": [],
    "logistics2": {
     "hours": {
-     "he": "רט\"ג: א'–ה', שבת: קיץ 08:00–17:00, חורף 08:00–16:00; ו' וערב חג: קיץ 08:00–16:00, חורף 08:00–15:00; ערב ר\"ה, כיפור, פסח: 08:00–13:00",
-     "src": "c15_caesarea"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 46 ₪; ילד 27 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6267080 · 3639* — מוקד רט״ג",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "סמוך לכביש החוף, ליד היישובים קיסריה, שדות ים וממערב לאור עקיבא. הגעה מכביש החוף דרך המחלף שליד תחנת הכח \"אורות רבין\" ומהכביש הישן כנ\"ל או דרך אור עקיבא.",
+     "src": "practical_caesarea_herod",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מנתניה: כ־25 דקות ברכב, 26.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "נתניה",
+     "cityLat": 32.332,
+     "cityLon": 34.855,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A0%D7%AA%D7%A0%D7%99%D7%94",
+     "minutes": 23,
+     "displayMinutes": 25,
+     "km": 26.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.332,34.855&destination=32.5,34.89167&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "c15_caesarea"
@@ -736,9 +1243,79 @@
    "lon": 34.89167,
    "coordSource": "wiki",
    "coordRef": "en:Caesarea Maritima",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_caesarea_herod",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "סמוך לכביש החוף, ליד היישובים קיסריה, שדות ים וממערב לאור עקיבא. הגעה מכביש החוף דרך המחלף שליד תחנת הכח \"אורות רבין\" ומהכביש הישן כנ\"ל או דרך אור עקיבא.",
+    "src": "practical_caesarea_herod",
+    "checkedAt": "2026-11-29"
+   },
+   "facilityScope": "השעות והתשלום שייכים למתחם כולו; אין מדובר בקופה נפרדת לנקודה זו.",
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "taninim",
@@ -896,24 +1473,60 @@
    ],
    "logistics2": {
     "hours": {
-     "he": "רט\"ג: א'–ה', שבת: קיץ 08:00–17:00, חורף 08:00–16:00; ו' וערב חג: קיץ 08:00–16:00, חורף 08:00–15:00; ערב ר\"ה, כיפור, פסח: 08:00–13:00",
-     "src": "c15_taninim"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_taninim",
+     "checkedAt": "2026-11-29"
     },
     "price": null,
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_taninim",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_taninim",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_taninim",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "04-6265151 · 3639* — מוקד רט״ג",
+     "src": "practical_taninim",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_taninim",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "לבאים מצפון נוסעים דרומה על כביש 4. לאחר שנעבור את צומת פארדיס נמשיך ישר ונעבור את פסי הרכבת. כק\"מ לאחר מכן פונים ימינה לכיוון מושב בית חנניה, ישנו במקום גם שילוט לנחל תנינים. ממשיכים ישר מערבה עד לפנייה ימינה. לאחר שפנינו נמשיך עם כביש זה עד לדרך עפר בה נפנה שוב ימינה אל השמורה עצמה. או לרשום בוויז: שמורת טבע נחל תנינים",
+     "src": "practical_taninim",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מנתניה: כ־30 דקות ברכב, 31.6 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "נתניה",
+     "cityLat": 32.332,
+     "cityLon": 34.855,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A0%D7%AA%D7%A0%D7%99%D7%94",
+     "minutes": 30,
+     "displayMinutes": 30,
+     "km": 31.6,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.332,34.855&destination=32.5475,34.915&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "c15_taninim",
@@ -926,9 +1539,78 @@
    "lon": 34.915,
    "coordSource": "wiki",
    "coordRef": "he:נחל תנינים",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_taninim",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "לבאים מצפון נוסעים דרומה על כביש 4. לאחר שנעבור את צומת פארדיס נמשיך ישר ונעבור את פסי הרכבת. כק\"מ לאחר מכן פונים ימינה לכיוון מושב בית חנניה, ישנו במקום גם שילוט לנחל תנינים. ממשיכים ישר מערבה עד לפנייה ימינה. לאחר שפנינו נמשיך עם כביש זה עד לדרך עפר בה נפנה שוב ימינה אל השמורה עצמה. או לרשום בוויז: שמורת טבע נחל תנינים",
+    "src": "practical_taninim",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "apollonia_city",
@@ -1307,24 +1989,64 @@
    "conflicts": [],
    "logistics2": {
     "hours": {
-     "he": "רט\"ג: א'–ה', שבת: קיץ 08:00–17:00, חורף 08:00–16:00; ו' וערב חג: קיץ 08:00–16:00, חורף 08:00–15:00; ערב ר\"ה, כיפור, פסח: 08:00–13:00",
-     "src": "c15_apollonia"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 24 ₪; ילד 10 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "09-9550929 · 3639* — מוקד רט״ג",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "בצומת כפר שמריהו פונים לכיוון הרצליה פיתוח (שילוט חום ילווה אתכם עד לכניסה לגן ), בכיכר השנייה פונים ימינה לרח' ווינגיט וממשיכים ישר עד לגן.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מתל אביב-יפו: כ־20 דקות ברכב, 16.3 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "תל אביב-יפו",
+     "cityLat": 32.07632,
+     "cityLon": 34.78947,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%AA%D7%9C_%D7%90%D7%91%D7%99%D7%91-%D7%99%D7%A4%D7%95",
+     "minutes": 18,
+     "displayMinutes": 20,
+     "km": 16.3,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.07632,34.78947&destination=32.19528,34.80667&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "c15_apollonia",
@@ -1337,9 +2059,78 @@
    "lon": 34.80667,
    "coordSource": "wiki",
    "coordRef": "en:Apollonia–Arsuf",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_apollonia_city",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "בצומת כפר שמריהו פונים לכיוון הרצליה פיתוח (שילוט חום ילווה אתכם עד לכניסה לגן ), בכיכר השנייה פונים ימינה לרח' ווינגיט וממשיכים ישר עד לגן.",
+    "src": "practical_apollonia_city",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "apollonia_fortress",
@@ -1662,24 +2453,64 @@
    "conflicts": [],
    "logistics2": {
     "hours": {
-     "he": "רט\"ג: א'–ה', שבת: קיץ 08:00–17:00, חורף 08:00–16:00; ו' וערב חג: קיץ 08:00–16:00, חורף 08:00–15:00; ערב ר\"ה, כיפור, פסח: 08:00–13:00",
-     "src": "c15_apollonia"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 24 ₪; ילד 10 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "09-9550929 · 3639* — מוקד רט״ג",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "בצומת כפר שמריהו פונים לכיוון הרצליה פיתוח (שילוט חום ילווה אתכם עד לכניסה לגן ), בכיכר השנייה פונים ימינה לרח' ווינגיט וממשיכים ישר עד לגן.",
+     "src": "practical_apollonia_city",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מתל אביב-יפו: כ־20 דקות ברכב, 16.3 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "תל אביב-יפו",
+     "cityLat": 32.07632,
+     "cityLon": 34.78947,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%AA%D7%9C_%D7%90%D7%91%D7%99%D7%91-%D7%99%D7%A4%D7%95",
+     "minutes": 18,
+     "displayMinutes": 20,
+     "km": 16.3,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.07632,34.78947&destination=32.19528,34.80667&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "c15_apollonia",
@@ -1693,9 +2524,79 @@
    "lon": 34.80667,
    "coordSource": "wiki",
    "coordRef": "en:Apollonia–Arsuf",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_apollonia_city",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "בצומת כפר שמריהו פונים לכיוון הרצליה פיתוח (שילוט חום ילווה אתכם עד לכניסה לגן ), בכיכר השנייה פונים ימינה לרח' ווינגיט וממשיכים ישר עד לגן.",
+    "src": "practical_apollonia_city",
+    "checkedAt": "2026-11-29"
+   },
+   "facilityScope": "השעות והתשלום שייכים למתחם כולו; אין מדובר בקופה נפרדת לנקודה זו.",
+   "practicalCheckedAt": "2026-11-29"
   }
  ],
  "roads": [],
@@ -2676,5 +3577,6 @@
     "km": 0
    }
   }
- }
+ },
+ "practicalPolicy": "עיר מרכזית קרובה: המסלול הקצר בזמן מבין מרכזי הערים ברשימה המפורשת; לא דירוג אוכלוסייה ולא חיפוש של כל הערים בישראל. ללא פקקים; נקודות ייחוס במפה ולא כניסות רכב מדודות."
 }

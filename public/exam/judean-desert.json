@@ -81,6 +81,34 @@
   "ezer": {
    "title": "חומר עזר למבחן — תקצירים לטבלה / נקודות הרחבה",
    "note": "קובץ Word שליונל שלח (9.11.2026); לא בדרייב הקורס. כל עובדה מלווה במשפט המקורי."
+  },
+  "practical_driving": {
+   "title": "זמן נסיעה בכבישים — OSRM / OpenStreetMap",
+   "url": "https://project-osrm.org/",
+   "kind": "routing",
+   "publisher": "OSRM / OpenStreetMap",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_qumran": {
+   "title": "פארק גן לאומי קומראן",
+   "url": "https://www.parks.org.il/reserve-park/פארק-גן-לאומי-קומראן/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_nahal_david": {
+   "title": "שמורת טבע עין גדי",
+   "url": "https://www.parks.org.il/reserve-park/שמורת-טבע-עין-גדי/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_ein_gedi_synagogue": {
+   "title": "גן לאומי עתיקות עין גדי",
+   "url": "https://www.parks.org.il/reserve-park/engedi/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
   }
  },
  "sites": [
@@ -221,7 +249,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־30 דקות ברכב, 27.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 28,
+     "displayMinutes": 30,
+     "km": 27.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.78639,35.43111&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "nm",
@@ -237,7 +280,8 @@
    "coordRef": "en:Nabi Musa",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "qumran",
@@ -446,22 +490,65 @@
    ],
    "conflicts": [],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_qumran",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 31 ₪; ילד 16 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_qumran",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_qumran",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_qumran",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "מ־01.01.2026 כניסה ברישום מראש בלבד. זמן ההמתנה אינו מפורסם.",
+     "src": "practical_qumran",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "02-9942235 · 3639* — מוקד רט״ג",
+     "src": "practical_qumran",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "לאתר: שעה לפני הסגירה; למוזיאון ולסרט: חצי שעה לפני הסגירה.",
+     "src": "practical_qumran",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "האתר נמצא בצפון ים המלח. נוסעים על כביש 90 וליד קיבוץ קלי\"ה פונים מערבה לפי השילוט.",
+     "src": "practical_qumran",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־40 דקות ברכב, 41.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 41,
+     "displayMinutes": 40,
+     "km": 41.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.7419,35.45994&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "qm",
@@ -475,9 +562,78 @@
    "lon": 35.45994,
    "coordSource": "wiki",
    "coordRef": "he:קומראן",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_qumran",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "האתר נמצא בצפון ים המלח. נוסעים על כביש 90 וליד קיבוץ קלי\"ה פונים מערבה לפי השילוט.",
+    "src": "practical_qumran",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "lido",
@@ -674,7 +830,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־45 דקות ברכב, 40.9 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 44,
+     "displayMinutes": 45,
+     "km": 40.9,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.83709,35.5465&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ld",
@@ -689,7 +860,8 @@
    "coordRef": "he:קסר אל-יהוד",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "nahal_david",
@@ -889,29 +1061,66 @@
    ],
    "logistics2": {
     "hours": {
-     "he": "רט\"ג: א'-ה', שבת: קיץ 08:00-17:00, חורף 08:00-16:00; ו', ערב חג: קיץ 08:00-16:00, חורף 08:00-15:00; ערב ראש השנה, כיפור, פסח: 08:00-13:00",
-     "src": "nd"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_nahal_david",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 31 ₪; ילד 16 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_nahal_david",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_nahal_david",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_nahal_david",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_nahal_david",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "phone": {
-     "he": "*3639",
-     "src": "nd"
+     "he": "3639* — מוקד רט״ג",
+     "src": "practical_nahal_david",
+     "checkedAt": "2026-11-29"
     },
     "group": {
      "he": "כרטיס כניסה משולב לשלושת האתרים (נחל דוד, נחל ערוגות, בית הכנסת), אך רישום ותיאום ביקור לכל אתר בנפרד",
      "src": "nd"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_nahal_david",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "על כביש 90 (ים המלח) כקילומטר אחד צפונית לקיבוץ עין גדי",
+     "src": "practical_nahal_david",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־70 דקות ברכב, 74.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 72,
+     "displayMinutes": 70,
+     "km": 74.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.46667,35.39444&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -925,9 +1134,78 @@
    "lon": 35.39444,
    "coordSource": "wiki",
    "coordRef": "he:עין גדי (שמורה)",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_nahal_david",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "על כביש 90 (ים המלח) כקילומטר אחד צפונית לקיבוץ עין גדי",
+    "src": "practical_nahal_david",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "ein_gedi_synagogue",
@@ -1197,29 +1475,64 @@
    ],
    "logistics2": {
     "hours": {
-     "he": "רט\"ג: א'-ה', שבת: קיץ 08:00-17:00, חורף 08:00-16:00; ו', ערב חג: קיץ 08:00-16:00, חורף 08:00-15:00; ערב ראש השנה, כיפור, פסח: 08:00-13:00",
-     "src": "eg"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_ein_gedi_synagogue",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 16 ₪; ילד 7 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_ein_gedi_synagogue",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_ein_gedi_synagogue",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
      "status": "unknown",
      "he": "לברר"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_ein_gedi_synagogue",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "phone": {
-     "he": "*3639",
-     "src": "eg"
+     "he": "3639* — מוקד רט״ג",
+     "src": "practical_ein_gedi_synagogue",
+     "checkedAt": "2026-11-29"
     },
     "group": {
      "he": "כרטיס משולב עם נחל דוד ונחל ערוגות; רישום ותיאום ביקור לכל אתר בנפרד",
      "src": "nd"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_ein_gedi_synagogue",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "גן לאומי עתיקות עין גדי ממוקם על כביש 90 מעט צפונה לקיבוץ עין גדי ודרומה לנחל דוד. לרשום בוויז \"עתיקות עין גדי\"",
+     "src": "practical_ein_gedi_synagogue",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־70 דקות ברכב, 74.9 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 72,
+     "displayMinutes": 70,
+     "km": 74.9,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.46147,35.3925&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -1234,9 +1547,78 @@
    "lon": 35.3925,
    "coordSource": "wiki",
    "coordRef": "he:בית הכנסת העתיק בעין גדי",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_ein_gedi_synagogue",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "גן לאומי עתיקות עין גדי ממוקם על כביש 90 מעט צפונה לקיבוץ עין גדי ודרומה לנחל דוד. לרשום בוויז \"עתיקות עין גדי\"",
+    "src": "practical_ein_gedi_synagogue",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "dead_sea",
@@ -1350,7 +1732,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־85 דקות ברכב, 91.3 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 85,
+     "displayMinutes": 85,
+     "km": 91.3,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.5,35.5&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "eg",
@@ -1367,7 +1764,8 @@
    "coordRef": "he:ים המלח",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "har_sedom",
@@ -1499,7 +1897,22 @@
      "src": "hs_sum"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מבאר שבע: כ־70 דקות ברכב, 81.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 72,
+     "displayMinutes": 70,
+     "km": 81.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.07194,35.39694&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "hs",
@@ -1515,7 +1928,8 @@
    "coordRef": "he:הר סדום",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   }
  ],
  "roads": [
@@ -2891,5 +3305,6 @@
     "km": 151.9
    }
   }
- }
+ },
+ "practicalPolicy": "עיר מרכזית קרובה: המסלול הקצר בזמן מבין מרכזי הערים ברשימה המפורשת; לא דירוג אוכלוסייה ולא חיפוש של כל הערים בישראל. ללא פקקים; נקודות ייחוס במפה ולא כניסות רכב מדודות."
 }

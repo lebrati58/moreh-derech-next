@@ -606,6 +606,9 @@ function renderPlaceSheet(p){
     var st=p.site,labels={taught:'נלמד בכיתה',visited:'ביקרנו בשטח',material:'מופיע בחומר',unverified:'טרם אומת'};
     h+='<div class="tags" style="margin-top:12px">'+(st.status||[]).map(function(k){return '<span class="tag">'+esc(labels[k]||k)+'</span>';}).join('')+'</div>';
     if(st.periods&&st.periods.length)h+='<p class="notice">🕰️ '+esc(st.periods.join(' · '))+'</p>';
+    var practical=st.logistics2||{},drive=practical.cityDrive;
+    if(drive)h+='<div class="sec-title">🚗 מעיר מרכזית קרובה</div><div class="notice">'+esc(drive.he)+'<br><a href="'+esc(drive.routeUrl)+'" target="_blank" rel="noopener">מסלול ועדכון זמן נסיעה</a><br><small>נבדק: '+esc(drive.checkedAt)+' · OSRM / OpenStreetMap</small></div>';
+    ['hours','lastEntry','price','toilets','parking','queue','phone','group'].forEach(function(key){var v=practical[key];if(!v||!v.he)return;var labels={hours:'🕘 שעות',lastEntry:'⏮ כניסה אחרונה',price:'💳 תשלום',toilets:'🚻 שירותים',parking:'🅿 חניית אוטובוס',queue:'🎫 תיאום',phone:'📞 טלפון',group:'👥 קבוצות'};h+='<p class="notice"><b>'+labels[key]+'</b>: '+esc(v.he)+'</p>';});
     var fc=(st.facts||[]),off=fc.filter(function(f){return f.official;}).length;
     h+='<div class="sec-title">מה יש בכרטיס</div><div class="notice">'+fc.length+' עובדות מחומר הקורס'+(off?' · מהן '+off+' ממסמכי רט״ג 🌿':'')+(st.hours?'<br>🕘 '+esc(st.hours.he||st.hours):'')+'</div>';
     if(rtgHere&&rtgHere.p){h+='<div class="sec-title">🌿 מסמכי רט״ג על האתר · '+rtgHere.p.docs.length+'</div><div class="doclist">'+rtgHere.p.docs.slice(0,6).map(docLink).join('')+'</div>';}

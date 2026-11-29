@@ -61,6 +61,27 @@
   "ezer": {
    "title": "חומר עזר למבחן — תקצירים לטבלה / נקודות הרחבה",
    "note": "קובץ Word שליונל שלח (9.11.2026); לא בדרייב הקורס. כל עובדה מלווה במשפט המקורי."
+  },
+  "practical_driving": {
+   "title": "זמן נסיעה בכבישים — OSRM / OpenStreetMap",
+   "url": "https://project-osrm.org/",
+   "kind": "routing",
+   "publisher": "OSRM / OpenStreetMap",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_maresha": {
+   "title": "גן לאומי בית גוברין",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-בית-גוברין/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_lachish": {
+   "title": "גן לאומי תל לכיש",
+   "url": "https://www.parks.org.il/reserve-park/lachish/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
   }
  },
  "sites": [
@@ -259,6 +280,21 @@
     "group": {
      "he": "להצביע על הממצאים בשטח ולהסביר במרחב מוצל ונוח",
      "src": "yuval_qeiyafa"
+    },
+    "cityDrive": {
+     "he": "מירושלים: כ־50 דקות ברכב, 41.1 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 51,
+     "displayMinutes": 50,
+     "km": 41.1,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.6963,34.9575&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -272,7 +308,8 @@
    "coordRef": "he:חורבת קייאפה",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "azeka",
@@ -416,7 +453,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מירושלים: כ־50 דקות ברכב, 42.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "ירושלים",
+     "cityLat": 31.78265,
+     "cityLon": 35.21933,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D",
+     "minutes": 52,
+     "displayMinutes": 50,
+     "km": 42.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.78265,35.21933&destination=31.70098,34.93567&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "yuval_azeka",
@@ -429,7 +481,8 @@
    "coordRef": "he:עזקה",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "maresha",
@@ -686,22 +739,65 @@
    ],
    "conflicts": [],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 31 ₪; ילד 16 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "08-6811020 · 3639* — מוקד רט״ג",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "סמוך לקיבוץ בית גוברין על כביש בית שמש – קריית גת. רשמו בוויז: גן לאומי בית גוברין",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מבאר שבע: כ־45 דקות ברכב, 52.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 47,
+     "displayMinutes": 45,
+     "km": 52.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.59296,34.89824&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "yuval_maresha",
@@ -711,9 +807,78 @@
    "lon": 34.89824,
    "coordSource": "wiki",
    "coordRef": "he:מרשה",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_maresha",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "סמוך לקיבוץ בית גוברין על כביש בית שמש – קריית גת. רשמו בוויז: גן לאומי בית גוברין",
+    "src": "practical_maresha",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "beit_guvrin",
@@ -1216,22 +1381,65 @@
     }
    ],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 31 ₪; ילד 16 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "08-6811020 · 3639* — מוקד רט״ג",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "סמוך לקיבוץ בית גוברין על כביש בית שמש – קריית גת. רשמו בוויז: גן לאומי בית גוברין",
+     "src": "practical_maresha",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מבאר שבע: כ־45 דקות ברכב, 51.9 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 45,
+     "displayMinutes": 45,
+     "km": 51.9,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.59696,34.90065&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "yuval_maresha",
@@ -1243,9 +1451,79 @@
    "lon": 34.90065,
    "coordSource": "wiki",
    "coordRef": "en:Beit Guvrin-Maresha National Park",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_maresha",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "סמוך לקיבוץ בית גוברין על כביש בית שמש – קריית גת. רשמו בוויז: גן לאומי בית גוברין",
+    "src": "practical_maresha",
+    "checkedAt": "2026-11-29"
+   },
+   "facilityScope": "השעות והתשלום שייכים למתחם כולו; אין מדובר בקופה נפרדת לנקודה זו.",
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "lachish",
@@ -1654,22 +1932,60 @@
    ],
    "conflicts": [],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_lachish",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 24 ₪; ילד 10 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_lachish",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים במרכז המבקרים.",
+     "src": "practical_lachish",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_lachish",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "מרכז המבקרים והמיצג בהזמנה מראש; לתאם שעת כניסה לקבוצה.",
+     "src": "practical_lachish",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "050-2695907 · 3639* — מוקד רט״ג",
+     "src": "practical_lachish",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "מרכז המבקרים: שעה לפני סגירת האתר.",
+     "src": "practical_lachish",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מבאר שבע: כ־45 דקות ברכב, 47.1 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 44,
+     "displayMinutes": 45,
+     "km": 47.1,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.565,34.84889&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "summary",
@@ -1680,9 +1996,74 @@
    "lon": 34.84889,
    "coordSource": "wiki",
    "coordRef": "en:Tel Lachish",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_lachish",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   }
  ],
  "roads": [
@@ -2504,5 +2885,6 @@
     "km": 11
    }
   }
- }
+ },
+ "practicalPolicy": "עיר מרכזית קרובה: המסלול הקצר בזמן מבין מרכזי הערים ברשימה המפורשת; לא דירוג אוכלוסייה ולא חיפוש של כל הערים בישראל. ללא פקקים; נקודות ייחוס במפה ולא כניסות רכב מדודות."
 }

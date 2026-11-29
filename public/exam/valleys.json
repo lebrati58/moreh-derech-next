@@ -88,6 +88,41 @@
   "ezer": {
    "title": "חומר עזר למבחן — תקצירים לטבלה / נקודות הרחבה",
    "note": "קובץ Word שליונל שלח (9.11.2026); לא בדרייב הקורס. כל עובדה מלווה במשפט המקורי."
+  },
+  "practical_driving": {
+   "title": "זמן נסיעה בכבישים — OSRM / OpenStreetMap",
+   "url": "https://project-osrm.org/",
+   "kind": "routing",
+   "publisher": "OSRM / OpenStreetMap",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_beit_alpha": {
+   "title": "גן לאומי בית אלפא",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-בית-אלפא/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_ein_harod": {
+   "title": "גן לאומי מעיין חרוד",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-מעיין-חרוד/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_beit_shean": {
+   "title": "גן לאומי בית שאן",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-בית-שאן/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_kokhav_hayarden": {
+   "title": "גן לאומי כוכב הירדן",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-כוכב-הירדן/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
   }
  },
  "sites": [
@@ -280,7 +315,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מעפולה: כ־10 דקות ברכב, 8 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "עפולה",
+     "cityLat": 32.61,
+     "cityLon": 35.29,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A2%D7%A4%D7%95%D7%9C%D7%94",
+     "minutes": 8,
+     "displayMinutes": 10,
+     "km": 8,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.61,35.29&destination=32.55785,35.32795&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "v_jezreel"
@@ -294,7 +344,8 @@
    "coordRef": "he:תל יזרעאל",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "har_shaul",
@@ -371,7 +422,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מעפולה: כ־35 דקות ברכב, 33.1 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "עפולה",
+     "cityLat": 32.61,
+     "cityLon": 35.29,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A2%D7%A4%D7%95%D7%9C%D7%94",
+     "minutes": 35,
+     "displayMinutes": 35,
+     "km": 33.1,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.61,35.29&destination=32.43389,35.41444&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "v_shaul",
@@ -387,7 +453,8 @@
    "coordRef": "he:הר הגלבוע",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "har_barkan",
@@ -468,7 +535,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מעפולה: כ־20 דקות ברכב, 18.9 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "עפולה",
+     "cityLat": 32.61,
+     "cityLon": 35.29,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A2%D7%A4%D7%95%D7%9C%D7%94",
+     "minutes": 18,
+     "displayMinutes": 20,
+     "km": 18.9,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.61,35.29&destination=32.50972,35.40917&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "v_barkan",
@@ -483,7 +565,8 @@
    "coordRef": "he:הר ברקן",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "beit_alpha",
@@ -586,25 +669,67 @@
    ],
    "conflicts": [],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_beit_alpha",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 24 ₪; ילד 10 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_beit_alpha",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_beit_alpha",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "ok",
-     "he": "האוטובוס עוצר כ-20 מטר מהמבנה",
-     "src": "v_rail"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_beit_alpha",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_beit_alpha",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
+    "phone": {
+     "he": "04-6532004 · 3639* — מוקד רט״ג",
+     "src": "practical_beit_alpha",
+     "checkedAt": "2026-11-29"
+    },
     "group": {
      "he": "בסיור הקורס הוקרן סרטון הסבר לפני ההדרכה",
      "src": "v_alpha"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_beit_alpha",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "בתוך קיבוץ חפציבה. על כביש 669 בין צומת השיטה לבית שאן. כ- 10 דקות מערבית מבית שאן. קו 412 מבית שאן לעפולה -פרטים במודיעין אגד.",
+     "src": "practical_beit_alpha",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מעפולה: כ־20 דקות ברכב, 21.3 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "עפולה",
+     "cityLat": 32.61,
+     "cityLon": 35.29,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A2%D7%A4%D7%95%D7%9C%D7%94",
+     "minutes": 22,
+     "displayMinutes": 20,
+     "km": 21.3,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.61,35.29&destination=32.5217,35.43236&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -618,9 +743,78 @@
    "lon": 35.43236,
    "coordSource": "wiki",
    "coordRef": "he:בית הכנסת בבית אלפא",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_beit_alpha",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "בתוך קיבוץ חפציבה. על כביש 669 בין צומת השיטה לבית שאן. כ- 10 דקות מערבית מבית שאן. קו 412 מבית שאן לעפולה -פרטים במודיעין אגד.",
+    "src": "practical_beit_alpha",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "ein_harod",
@@ -836,28 +1030,64 @@
    ],
    "logistics2": {
     "hours": {
-     "he": "א'-ה', שבת: קיץ 08:00-17:00, חורף 08:00-16:00; ו' וערב חג: קיץ 08:00-16:00, חורף 08:00-15:00; ערב ר\"ה, כיפור, פסח: 08:00-13:00",
-     "src": "b_harod"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_ein_harod",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 40 ₪; ילד 25 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_ein_harod",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_ein_harod",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "ok",
-     "he": "בצמוד לגן הלאומי חניון עין גדעונה, פתוח תמיד; בגן גם חניון לילה",
-     "src": "b_harod"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_ein_harod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_ein_harod",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "phone": {
-     "he": "04-6532211",
-     "src": "b_harod"
+     "he": "04-6532211 · 3639* — מוקד רט״ג",
+     "src": "practical_ein_harod",
+     "checkedAt": "2026-11-29"
     },
-    "group": null
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_ein_harod",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "בין עפולה לבית שאן, על כביש 71. כעשרה ק\"מ מעפולה יש לפנות לכיוון גדעונה (לעלות על הגשר). אפשרות נוספת לנסוע בכביש 675 מצומת הסרגל (התענכים) לצומת נבות ולאחר קילומטר נוסף לפנות למעיין חרוד.",
+     "src": "practical_ein_harod",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מעפולה: כ־15 דקות ברכב, 12.9 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "עפולה",
+     "cityLat": 32.61,
+     "cityLon": 35.29,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A2%D7%A4%D7%95%D7%9C%D7%94",
+     "minutes": 13,
+     "displayMinutes": 15,
+     "km": 12.9,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.61,35.29&destination=32.54861,35.35583&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "b_harod",
@@ -871,9 +1101,78 @@
    "lon": 35.35583,
    "coordSource": "wiki",
    "coordRef": "he:מעיין חרוד",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_ein_harod",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "בין עפולה לבית שאן, על כביש 71. כעשרה ק\"מ מעפולה יש לפנות לכיוון גדעונה (לעלות על הגשר). אפשרות נוספת לנסוע בכביש 675 מצומת הסרגל (התענכים) לצומת נבות ולאחר קילומטר נוסף לפנות למעיין חרוד.",
+    "src": "practical_ein_harod",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "beit_shean",
@@ -1181,30 +1480,66 @@
    ],
    "logistics2": {
     "hours": {
-     "he": "א'-ה', שבת: קיץ 08:00-17:00, חורף 08:00-16:00; ו' וערב חג: קיץ 08:00-16:00, חורף 08:00-15:00; ערב ר\"ה, כיפור, פסח: 08:00-13:00",
-     "src": "b_shean"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_beit_shean",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "ביקור יום: מבוגר 31 ₪; ילד 16 ₪. מופע לילות שאן הוא הזמנה נפרדת.",
+     "src": "practical_beit_shean",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_beit_shean",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_beit_shean",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "caution",
-     "he": "כניסה אחורית בשער העיר ליד נחל חרוד – צריך להתקשר לפתיחה; 'לילות שאן' (ב'-ה', אוגוסט–אוקטובר) בתיאום טלפוני",
-     "src": "b_shean"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_beit_shean",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "phone": {
-     "he": "04-6481122",
-     "src": "b_shean"
+     "he": "04-6481122 · 3639* — מוקד רט״ג",
+     "src": "practical_beit_shean",
+     "checkedAt": "2026-11-29"
     },
     "group": {
      "he": "אפשר להתחיל בדגם העיר, בכניסה האחורית עם תצפית, או בסיבוב מהאמפיתיאטרון בטיילת",
      "src": "b_shean"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_beit_shean",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "הגן הלאומי נמצא בתוך העיר בית שאן, בכניסות לעיר שלטי הכוונה אל האתר קו 412 מירושלים לעפולה לפרטים מודיעין אגד",
+     "src": "practical_beit_shean",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מעפולה: כ־25 דקות ברכב, 27 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "עפולה",
+     "cityLat": 32.61,
+     "cityLon": 35.29,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%A2%D7%A4%D7%95%D7%9C%D7%94",
+     "minutes": 26,
+     "displayMinutes": 25,
+     "km": 27,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.61,35.29&destination=32.5022,35.5022&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -1219,9 +1554,78 @@
    "lon": 35.5022,
    "coordSource": "wiki",
    "coordRef": "he:גן לאומי בית שאן",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_beit_shean",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "הגן הלאומי נמצא בתוך העיר בית שאן, בכניסות לעיר שלטי הכוונה אל האתר קו 412 מירושלים לעפולה לפרטים מודיעין אגד",
+    "src": "practical_beit_shean",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "kokhav_hayarden",
@@ -1500,29 +1904,66 @@
    ],
    "logistics2": {
     "hours": {
-     "he": "א'-ה', שבת: קיץ 08:00-17:00, חורף 08:00-16:00; ו' וערב חג: קיץ 08:00-16:00, חורף 08:00-15:00; ערב ר\"ה, כיפור, פסח: 08:00-13:00; המצפור הצמוד פתוח וחינמי",
-     "src": "b_kokhav"
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_kokhav_hayarden",
+     "checkedAt": "2026-11-29"
     },
-    "price": null,
+    "price": {
+     "he": "מבוגר 24 ₪; ילד 10 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_kokhav_hayarden",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_kokhav_hayarden",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_kokhav_hayarden",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_kokhav_hayarden",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "phone": {
-     "he": "04-6581766",
-     "src": "b_kokhav"
+     "he": "04-6581766 · 3639* — מוקד רט״ג",
+     "src": "practical_kokhav_hayarden",
+     "checkedAt": "2026-11-29"
     },
     "group": {
      "he": "הגן מונגש להולכי רגל",
      "src": "b_kokhav"
+    },
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_kokhav_hayarden",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "בכביש 90 (בית שאן – טבריה) פונים לכביש 717 כ- 15 ק\"מ צפונית מבית שאן.",
+     "src": "practical_kokhav_hayarden",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מטבריה: כ־45 דקות ברכב, 35 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "טבריה",
+     "cityLat": 32.78753,
+     "cityLon": 35.52437,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%A8%D7%99%D7%94",
+     "minutes": 47,
+     "displayMinutes": 45,
+     "km": 35,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=32.78753,35.52437&destination=32.59556,35.52139&travelmode=driving",
+     "src": "practical_driving"
     }
    },
    "sources": [
@@ -1537,9 +1978,78 @@
    "lon": 35.52139,
    "coordSource": "wiki",
    "coordRef": "he:כוכב הירדן",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_kokhav_hayarden",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "בכביש 90 (בית שאן – טבריה) פונים לכביש 717 כ- 15 ק\"מ צפונית מבית שאן.",
+    "src": "practical_kokhav_hayarden",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   }
  ],
  "roads": [
@@ -2827,5 +3337,6 @@
     "km": 20.7
    }
   }
- }
+ },
+ "practicalPolicy": "עיר מרכזית קרובה: המסלול הקצר בזמן מבין מרכזי הערים ברשימה המפורשת; לא דירוג אוכלוסייה ולא חיפוש של כל הערים בישראל. ללא פקקים; נקודות ייחוס במפה ולא כניסות רכב מדודות."
 }

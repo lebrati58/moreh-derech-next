@@ -59,6 +59,27 @@
   "wiki": {
    "title": "Wikipedia (קואורדינטות)",
    "url": "https://www.wikipedia.org"
+  },
+  "practical_tel_beer_sheva": {
+   "title": "גן לאומי תל באר שבע",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-תל-באר-שבע/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_driving": {
+   "title": "זמן נסיעה בכבישים — OSRM / OpenStreetMap",
+   "url": "https://project-osrm.org/",
+   "kind": "routing",
+   "publisher": "OSRM / OpenStreetMap",
+   "checkedAt": "2026-11-29"
+  },
+  "practical_tel_arad_city": {
+   "title": "גן לאומי תל ערד",
+   "url": "https://www.parks.org.il/reserve-park/גן-לאומי-תל-ערד/",
+   "kind": "official",
+   "publisher": "רט״ג",
+   "checkedAt": "2026-11-29"
   }
  },
  "sites": [
@@ -199,22 +220,65 @@
     }
    ],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_tel_beer_sheva",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 16 ₪; ילד 7 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_tel_beer_sheva",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_tel_beer_sheva",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_tel_beer_sheva",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_tel_beer_sheva",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "08-6467286 · 3639* — מוקד רט״ג",
+     "src": "practical_tel_beer_sheva",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_tel_beer_sheva",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "על כביש באר שבע- צומת שוקת. ​דרומית לעומר ובסמוך לישוב הבדואי תל שבע. 10 דקות מבאר שבע.",
+     "src": "practical_tel_beer_sheva",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מבאר שבע: כ־15 דקות ברכב, 9.5 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 17,
+     "displayMinutes": 15,
+     "km": 9.5,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.24472,34.84083&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ng_tel"
@@ -230,9 +294,78 @@
    "lon": 34.84083,
    "coordSource": "wiki",
    "coordRef": "he:תל באר שבע",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_tel_beer_sheva",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "על כביש באר שבע- צומת שוקת. ​דרומית לעומר ובסמוך לישוב הבדואי תל שבע. 10 דקות מבאר שבע.",
+    "src": "practical_tel_beer_sheva",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "negev_memorial",
@@ -335,7 +468,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מבאר שבע: כ־10 דקות ברכב, 5.4 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 9,
+     "displayMinutes": 10,
+     "km": 5.4,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.26666,34.8206&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ng_memorial",
@@ -351,7 +499,8 @@
    "coordRef": "he:אנדרטת חטיבת הנגב",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "tel_tzafit",
@@ -431,7 +580,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מבאר שבע: כ־70 דקות ברכב, 58.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 70,
+     "displayMinutes": 70,
+     "km": 58.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.69937,34.84669&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ng_road"
@@ -445,7 +609,8 @@
    "coordRef": "he:תל צפית",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "joe_alon",
@@ -538,7 +703,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מבאר שבע: כ־30 דקות ברכב, 27.5 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 28,
+     "displayMinutes": 30,
+     "km": 27.5,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.37931,34.86486&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "sources": [
     "ng_road",
@@ -553,7 +733,8 @@
    "coordRef": "he:מרכז ג'ו אלון",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "tel_arad_city",
@@ -681,22 +862,65 @@
     "03"
    ],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 16 ₪; ילד 7 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "08-6992447 · 3639* — מוקד רט״ג",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "בצומת תל ערד הנמצאת על כביש 31 (ערד-צומת שוקת), פונים 2 ק\"מ צפונה בכביש 2808",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מבאר שבע: כ־40 דקות ברכב, 42 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 42,
+     "displayMinutes": 40,
+     "km": 42,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.28083,35.125&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "aliases": [
     "תל ערד",
@@ -707,9 +931,78 @@
    "lon": 35.125,
    "coordSource": "wiki",
    "coordRef": "he:תל ערד",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_tel_arad_city",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "בצומת תל ערד הנמצאת על כביש 31 (ערד-צומת שוקת), פונים 2 ק\"מ צפונה בכביש 2808",
+    "src": "practical_tel_arad_city",
+    "checkedAt": "2026-11-29"
+   },
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "arad_fortress",
@@ -825,22 +1118,65 @@
     "03"
    ],
    "logistics2": {
-    "hours": null,
-    "price": null,
+    "hours": {
+     "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29"
+    },
+    "price": {
+     "he": "מבוגר 16 ₪; ילד 7 ₪. כרטיס רגיל; הנחות וכרטיסים מיוחדים לפי המפעיל.",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29"
+    },
     "toilets": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "שירותים באתר, כולל התאמות נגישות המתוארות בדף המפעיל.",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29",
+     "status": "yes"
     },
     "parking": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "פורסמה חניה באתר. מקום וסיבוב לאוטובוס לא אושרו בדף — לתאם עם הנהג והמפעיל.",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
     "queue": {
-     "status": "unknown",
-     "he": "לברר"
+     "he": "להירשם מראש ולשמור אישור; אין נתון רשמי על זמן ההמתנה.",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29",
+     "status": "caution"
     },
-    "phone": null,
-    "group": null
+    "phone": {
+     "he": "08-6992447 · 3639* — מוקד רט״ג",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29"
+    },
+    "group": null,
+    "lastEntry": {
+     "he": "כניסה אחרונה שעה לפני הסגירה.",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29"
+    },
+    "access": {
+     "he": "בצומת תל ערד הנמצאת על כביש 31 (ערד-צומת שוקת), פונים 2 ק\"מ צפונה בכביש 2808",
+     "src": "practical_tel_arad_city",
+     "checkedAt": "2026-11-29"
+    },
+    "cityDrive": {
+     "he": "מבאר שבע: כ־40 דקות ברכב, 42 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 42,
+     "displayMinutes": 40,
+     "km": 42,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.28083,35.125&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "aliases": [
     "המצודה בערד",
@@ -850,9 +1186,79 @@
    "lon": 35.125,
    "coordSource": "wiki",
    "coordRef": "he:תל ערד",
-   "hours": null,
+   "hours": {
+    "he": "קיץ: א׳–ה׳ ושבת 08:00–17:00; ו׳ וערבי חג 08:00–16:00. חורף: א׳–ה׳ ושבת 08:00–16:00; ו׳ וערבי חג 08:00–15:00. ערבי ראש השנה, פסח וכיפור עד 13:00.",
+    "src": "practical_tel_arad_city",
+    "checkedAt": "2026-11-29",
+    "summer": {
+     "sun": [
+      "08:00",
+      "17:00"
+     ],
+     "mon": [
+      "08:00",
+      "17:00"
+     ],
+     "tue": [
+      "08:00",
+      "17:00"
+     ],
+     "wed": [
+      "08:00",
+      "17:00"
+     ],
+     "thu": [
+      "08:00",
+      "17:00"
+     ],
+     "fri": [
+      "08:00",
+      "16:00"
+     ],
+     "sat": [
+      "08:00",
+      "17:00"
+     ]
+    },
+    "winter": {
+     "sun": [
+      "08:00",
+      "16:00"
+     ],
+     "mon": [
+      "08:00",
+      "16:00"
+     ],
+     "tue": [
+      "08:00",
+      "16:00"
+     ],
+     "wed": [
+      "08:00",
+      "16:00"
+     ],
+     "thu": [
+      "08:00",
+      "16:00"
+     ],
+     "fri": [
+      "08:00",
+      "15:00"
+     ],
+     "sat": [
+      "08:00",
+      "16:00"
+     ]
+    }
+   },
    "visit": null,
-   "access": null
+   "access": {
+    "he": "בצומת תל ערד הנמצאת על כביש 31 (ערד-צומת שוקת), פונים 2 ק\"מ צפונה בכביש 2808",
+    "src": "practical_tel_arad_city",
+    "checkedAt": "2026-11-29"
+   },
+   "facilityScope": "השעות והתשלום שייכים למתחם כולו; אין מדובר בקופה נפרדת לנקודה זו.",
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "old_beer_sheva",
@@ -975,7 +1381,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מבאר שבע: כ־5 דקות ברכב, 0 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 1,
+     "displayMinutes": 5,
+     "km": 0,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.25311,34.78671&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "aliases": [
     "העיר העתיקה של באר שבע",
@@ -988,7 +1409,8 @@
    "coordRef": "he:באר שבע",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "british_cemetery",
@@ -1087,7 +1509,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מבאר שבע: כ־5 דקות ברכב, 2.3 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 4,
+     "displayMinutes": 5,
+     "km": 2.3,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.24417,34.78391&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "lat": 31.24417,
    "lon": 34.78391,
@@ -1095,7 +1532,8 @@
    "coordRef": "he:בית הקברות הצבאי הבריטי בבאר שבע",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   },
   {
    "id": "turkish_station",
@@ -1199,7 +1637,22 @@
      "he": "לברר"
     },
     "phone": null,
-    "group": null
+    "group": null,
+    "cityDrive": {
+     "he": "מבאר שבע: כ־5 דקות ברכב, 2.2 ק״מ. אומדן ללא פקקים; מנקודת הייחוס בעיר לנקודת האתר במפה, לא בהכרח לכניסת הרכב.",
+     "city": "באר שבע",
+     "cityLat": 31.25311,
+     "cityLon": 34.78671,
+     "cityCoordinateSource": "https://he.wikipedia.org/wiki/%D7%91%D7%90%D7%A8_%D7%A9%D7%91%D7%A2",
+     "minutes": 4,
+     "displayMinutes": 5,
+     "km": 2.2,
+     "method": "OSRM driving; fastest among listed regional urban hubs",
+     "traffic": false,
+     "checkedAt": "2026-11-29",
+     "routeUrl": "https://www.google.com/maps/dir/?api=1&origin=31.25311,34.78671&destination=31.24537,34.78488&travelmode=driving",
+     "src": "practical_driving"
+    }
    },
    "aliases": [
     "תחנת הרכבת העות׳מאנית",
@@ -1211,7 +1664,8 @@
    "coordRef": "he:תחנת הרכבת הטורקית בבאר שבע",
    "hours": null,
    "visit": null,
-   "access": null
+   "access": null,
+   "practicalCheckedAt": "2026-11-29"
   }
  ],
  "roads": [
@@ -2744,5 +3198,6 @@
     "km": 0.3
    }
   }
- }
+ },
+ "practicalPolicy": "עיר מרכזית קרובה: המסלול הקצר בזמן מבין מרכזי הערים ברשימה המפורשת; לא דירוג אוכלוסייה ולא חיפוש של כל הערים בישראל. ללא פקקים; נקודות ייחוס במפה ולא כניסות רכב מדודות."
 }
