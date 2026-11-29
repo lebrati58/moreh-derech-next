@@ -20,7 +20,7 @@ jobs:
       - run: node tools/build-jerusalem-stats.mjs | tee /tmp/stats.log
       - name: Résumé
         if: always()
-        run: grep -E "DIAG|murailles|Vieille Ville" /tmp/stats.log | head -60 | while IFS= read -r l; do echo "::notice title=stats::$l"; done
+        run: grep -E "murailles|Vieille Ville" /tmp/stats.log | head -10 | while IFS= read -r l; do echo "::notice title=stats::$l"; done
       - name: Vérifier
         id: guard
         continue-on-error: true

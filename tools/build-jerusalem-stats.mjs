@@ -18,7 +18,7 @@ const q = `[out:json][timeout:180];
  way["building"](${B});rel["building"](${B});way["barrier"="city_wall"](${B});
  rel["boundary"](${B});rel["historic"](${B});way["historic"~"district|city"](${B});
  nwr["name:en"~"Temple Mount|Haram|Noble Sanctuary"](${B});nwr["name:he"="הר הבית"](${B}););
-out geom tags;`;
+out body geom;`;
 let j = null;
 for (let round = 0; round < 4 && !j; round++) for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']) {
   try { const r = await fetch(ep, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
@@ -116,11 +116,16 @@ const agg = (rel, q) => {
   return { n: ww.filter(w => w.site || !ww.some(o => o !== w && o.site && o.P && inPoly(w.pt, o.P))).length, mapped: ww.filter(w => w.P).length, points: ww.filter(w => !w.P).length,
     built: r1(bb.reduce((s, b) => s + b.a, 0)), site: r1(ss.reduce((s, x) => s + x.a, 0)), sizes: bb.map(b => r1(b.a)).sort((a, b) => a - b) };
 };
+// contours exportés pour le coloriage du sol (lat/lon, simplifiés à ~2 m)
+const toLL = ([x, y]) => [+(y / KY + LAT0).toFixed(6), +(x / KX + 35.2315).toFixed(6)];
+const simp = (R, eps = 2) => { if (R.length < 4) return R; const keep = [R[0]]; let last = R[0]; for (let i = 1; i < R.length - 1; i++) { const p = R[i]; if (Math.hypot(p[0] - last[0], p[1] - last[1]) >= eps) { keep.push(p); last = p; } } keep.push(R[R.length - 1]); return keep; };
+const ringLL = P => simp(P.outer.slice().sort((a, b) => ringArea(b) - ringArea(a))[0]).map(toLL);
 const med = A => A.length ? (A.length % 2 ? A[(A.length - 1) / 2] : (A[A.length / 2 - 1] + A[A.length / 2]) / 2) : 0;
 const out = { generatedAt: new Date().toISOString(), license: '© OpenStreetMap contributors, ODbL',
   oldCity: { area: r1(OLD_AREA), source: old ? 'osm ' + old.osm : 'somme des quartiers + mont du Temple', builtTotal: r1(totalBuilt), buildings: blds.length },
   temple: temple ? { area: r1(temple.area), osm: temple.osm, built: r1(relBld.filter(b => b.rel === 'temple').reduce((s, b) => s + b.a, 0)) } : null,
-  quarters: Object.fromEntries(QS.filter(k => quarters[k]).map(k => [k, { he: QH[k], area: r1(quarters[k].area), osm: quarters[k].osm, builtTotal: r1(blds.filter(b => quarterOf(b.pt) === k).reduce((s, b) => s + b.a, 0)) }])),
+  oldRing: old ? ringLL(old.P) : null, templeRing: temple ? ringLL(temple.P) : null,
+  quarters: Object.fromEntries(QS.filter(k => quarters[k]).map(k => [k, { he: QH[k], area: r1(quarters[k].area), osm: quarters[k].osm, ring: ringLL(quarters[k].P), builtTotal: r1(blds.filter(b => quarterOf(b.pt) === k).reduce((s, b) => s + b.a, 0)) }])),
   religions: Object.fromEntries(RELS.map(r => { const a = agg(r); return [r, { ...a, median: r1(med(a.sizes)), sizes: undefined }]; })),
   byQuarter: Object.fromEntries(QS.filter(k => quarters[k]).map(k => [k, Object.fromEntries(RELS.map(r => { const a = agg(r, k); return [r, { n: a.n, built: a.built }]; }))])),
   largest: Object.fromEntries(RELS.map(r => [r, top.filter(s => s.rel === r).slice(0, 5).map(s => ({ name: s.name, en: s.en, site: r1(s.a), built: r1(relBld.filter(b => inPoly(b.pt, s.P)).reduce((x, b) => x + b.a, 0)), q: s.q }))])) };
