@@ -32,6 +32,21 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-11-29 (soir, 3) — Carte d'Israël : frise du temps à 3 étages (branche `claude/frise-carte-3-etages`)
+- Demande de Lionel : « 3 couches » sur la frise de la carte.
+- `israel-timeline.js` :
+  - en bas, 5 grandes ères (mêmes regroupements que la 3D) ;
+  - au milieu, les époques de l'ère choisie, avec le nombre d'événements ;
+  - en haut, seulement les événements de cette époque.
+- Les flèches ‹ › parcourent tous les événements et changent d'ère et d'époque toutes seules. Le filtre ⚔️ marche à chaque étage. Les boutons 🗺️ ⚔️ ✕ sont passés sur la ligne des époques, pour laisser plus de place aux événements.
+- Ajout du libellé manquant « החשמונאים » (les événements hasmonéens n'avaient pas de nom d'époque).
+- Tests : `e2e:map` (3 vérifications de plus, tout est vert) et `e2e:kingdoms` verts en navigateur. SW v116.
+- **Tremblements de terre** (demande de Lionel : « les noter chaque fois par une icône spéciale ») : icône sismographe 〰 dessinée (pas un émoji), dans la frise et la bulle ; ondes animées sur la carte ; filtre 〰 comme ⚔️.
+  - 6 séismes : Ozias (מסורת, Amos 1,1 ; Zacharie 14,5), 31 av. J.-C. (Qumrân), 363 (Beït-Shéarim), 749 (Beït-Shéan), 1759 (Nimrod), 1837 (Safed et Peqi'in).
+  - Sources : versets, « חומר עזר למבחן » et fiches de sortie 17 et 22 du Drive.
+  - Tibériade 1670 (mentionné dans le חומר עזר) **n'est pas ajouté** : aucune position vérifiée de Tibériade dans le dépôt (la frise refuse les coordonnées à la main).
+- Correctif : le style global `.chips` de map.html débordait sur la ligne des époques ; la classe a été renommée `itl-chips`. SW v117.
+
 ### 2026-11-29 (soir, 2) — « מסע בני ישראל » directement dans la frise de la carte d'Israël (branche `claude/royaumes-carte`)
 - Demande de Lionel : avoir les royaumes « dans la map frise où il y a tout ».
 - `public/kingdoms-map.js` : le bouton 🗺️ de la frise de `map.html` passe en **mode royaumes** sur la vraie carte Leaflet.

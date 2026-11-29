@@ -181,6 +181,14 @@ ok(nEv >= 30, 'frise : ' + nEv + ' événements');
 await page.waitForTimeout(500); // fin de l'animation du bouton
 const fabUp = await page.evaluate(() => { const f = document.getElementById('fit').getBoundingClientRect(), t = document.getElementById('itl').getBoundingClientRect(); return f.bottom <= t.top + 1; });
 ok(fabUp, 'frise : le bouton 🇮🇱 reste au-dessus de la frise');
+// frise à 3 étages : grande ère → époque → événements
+ok(await page.locator('#itlBig [data-b]').count() === 5, 'frise : 5 grandes ères en bas');
+const reveal = async id => { const r = await page.evaluate(id => { const T = window.MDTimeline, e = T.events.find(x => x.id === id); return { b: T.bigOf(e.era), e: e.era }; }, id); await page.click(`#itlBig [data-b="${r.b}"]`); await page.click(`#itlPer [data-e="${r.e}"]`); };
+await page.click('#itlBig [data-b="1"]');
+ok(await page.locator('#itlPer [data-e]').count() === 3 && await page.locator('#itl [data-id="masada_falls"]').isHidden(), 'frise : בית שני → 3 époques ; événements filtrés par époque');
+await page.click('#itlBig [data-b="2"]'); await page.click('#itlPer [data-e="roman"]');
+ok(await page.locator('#itl [data-id="masada_falls"]').isVisible(), 'frise : רומא וביזנטיון → רומא → Massada visible');
+await shot('10a-frise-3-etages');
 await page.locator('#itl [data-id="masada_falls"]').scrollIntoViewIfNeeded();
 await page.click('#itl [data-id="masada_falls"]');
 await page.waitForSelector('.itl-pop', { timeout: 15000 });
@@ -190,21 +198,33 @@ ok(/מצדה/.test(at.pop) && /73/.test(at.pop), 'frise : bulle « נפילת מ
 ok(await page.locator('.itl-pop a[href="site3d.html?site=masada"]').count() === 1, 'frise : lien vers Massada 3D');
 ok(/event=masada_falls/.test(page.url()), 'frise : lien partageable ?event=masada_falls');
 await shot('10b-frise-massada');
-await page.click('#itl [data-id="elijah_carmel"]');
+await reveal('elijah_carmel'); await page.click('#itl [data-id="elijah_carmel"]');
 await page.waitForFunction(() => /מסורת/.test(document.querySelector('.itl-pop')?.textContent || ''), null, { timeout: 15000 });
 ok(true, 'frise : Élie au Carmel marqué « מסורת » (tradition)');
-await page.click('#itl [data-id="qeiyafa"]');
+await reveal('qeiyafa'); await page.click('#itl [data-id="qeiyafa"]');
 await page.waitForFunction(() => /חורבת קייאפה/.test(document.querySelector('.itl-pop')?.textContent || ''), null, { timeout: 15000 });
 ok(await page.locator('.itl-pop details summary').count() === 1 && /מקור/.test(await page.textContent('.itl-pop')), 'frise : « לפרטים נוספים » et source');
 ok(/גלית/.test(await page.evaluate(() => document.querySelector('.itl-pop details p').textContent)), 'Qeiyafa : David et Goliath mentionnés');
 await page.click('#itlBattles');
-const nb = await page.evaluate(() => [...document.querySelectorAll('#itl .ev')].filter(b => getComputedStyle(b).display !== 'none').length);
-ok(nb >= 25 && nb < nEv, 'frise : filtre ⚔️ — ' + nb + ' batailles affichées');
+const nb = await page.evaluate(() => window.MDTimeline.events.filter(e => e.battle).length);
+ok(nb >= 25 && nb < nEv, 'frise : filtre ⚔️ — ' + nb + ' batailles');
+await reveal('gamla_falls');
 ok(await page.locator('#itl [data-id="gamla_falls"]').isVisible(), 'frise : Gamla parmi les batailles');
 await page.click('#itl [data-id="gamla_falls"]');
 await page.waitForFunction(() => /גמלא/.test(document.querySelector('.itl-pop')?.textContent || ''), null, { timeout: 15000 });
 await shot('10c-frise-batailles');
 await page.click('#itlBattles');
+// tremblements de terre : icône sismographe à chaque fois + filtre
+const nq = await page.evaluate(() => window.MDTimeline.events.filter(e => e.quake).length);
+ok(nq >= 6 && await page.locator('#itl .ev .qk').count() === nq, 'frise : ' + nq + ' tremblements de terre, chacun avec l’icône 〰');
+await page.click('#itlQuakes');
+const vq = await page.evaluate(() => [...document.querySelectorAll('#itl .ev')].filter(b => getComputedStyle(b).display !== 'none' && !b.querySelector('.qk')).length);
+ok(vq === 0 && await page.locator('#itl .ev .qk:visible').count() >= 1, 'frise : filtre séismes — seuls les tremblements de terre restent');
+await page.click('#itlBig [data-b="3"]'); await page.click('#itlPer [data-e="early_islamic"]'); await page.click('#itl [data-id="earthquake_749"]');
+await page.waitForSelector('.itl-pulse.quake', { timeout: 15000 }); await page.waitForFunction(() => /749/.test(document.querySelector('.itl-pop')?.textContent || ''), null, { timeout: 15000 });
+{ const t = await page.textContent('.itl-pop'), n = await page.locator('.itl-pop .qk').count(); ok(/749/.test(t) && n === 1, 'frise : 749 — bulle avec icône, ondes sur la carte (' + n + ' icône) ' + (/749/.test(t) ? '' : t.slice(0, 80))); }
+await shot('10d-frise-seismes');
+await page.click('#itlQuakes');
 await page.click('#itlHide');
 ok(await page.locator('#itl').isHidden() && await page.locator('.itl-open').isVisible(), 'frise : masquable, bouton pour la rouvrir');
 await page.click('.itl-open');
