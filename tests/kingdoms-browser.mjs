@@ -36,7 +36,23 @@ ok((await page.locator('.kg-map .pl').allTextContents()).some(t => t === 'ממל
 ok(await page.locator('.kg-map path[stroke-dasharray="7 6"]').count() >= 1, 'frontière précédente en pointillés');
 await page.screenshot({ path: OUT + '/05-schisme.png' });
 for (let i = 0; i < 2; i++) await page.click('.kg-n'); await page.waitForTimeout(300);
-await page.screenshot({ path: OUT + '/06-732.png' });
+ok((await page.textContent('.kg-card h3')).includes('ירבעם השני'), 'rois : Jéroboam II et Ozias');
+ok((await page.locator('.kg-map .lbl').allTextContents()).filter(t => /^(דן|מגידו|לכיש|עזה|צור|רבת עמון)$/.test(t)).length >= 3, 'villes repères nommées');
+await page.screenshot({ path: OUT + '/06-jeroboam2.png' });
+await page.click('.kg-n'); await page.waitForTimeout(300);
+await page.screenshot({ path: OUT + '/06b-732.png' });
+// rois un par un
+ok(await page.locator('.kg-kings [data-k]').count() === 42, 'roi par roi : 42 rois (Juda à droite, Israël à gauche)');
+await page.click('.kg-kings button:has-text("אחאב")'); await page.waitForTimeout(300);
+ok((await page.textContent('.kg-card h3')).includes('אחאב') && (await page.textContent('.kg-card')).includes('22'), 'Achab : 22 ans, fiche');
+ok((await page.locator('.kg-map .lbl').allTextContents()).some(t => t.includes('יזרעאל')), 'Achab : Jezreel sur la carte');
+await page.screenshot({ path: OUT + '/08-achab.png' });
+await page.click('.kg-n'); await page.waitForTimeout(300);
+ok((await page.textContent('.kg-card h3')).includes('יהושפט'), 'flèche : roi suivant (Josaphat)');
+await page.locator('.kg-kings button', { hasText: /^יהוא\s*\d/ }).click(); await page.waitForTimeout(300);
+ok((await page.textContent('.kg-card h3')).includes('יהוא') && (await page.locator('.kg-map .pl').allTextContents()).some(t => t.includes('חזאל')), 'Jéhu : Hazaël prend Galaad');
+await page.screenshot({ path: OUT + '/09-jehu.png' });
+await page.click('.kg-back'); ok(!(await page.locator('.kg-back').count()), 'retour aux étapes');
 await page.click('.kg-x'); ok(await page.locator('.kg').isHidden(), 'fermeture');
 // depuis la frise : bouton 🗺️ de la période du fer
 await page.click('.pk[data-kg="saul"]'); await page.waitForSelector('.kg:not([hidden])');
