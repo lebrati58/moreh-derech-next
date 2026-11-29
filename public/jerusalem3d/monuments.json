@@ -673,6 +673,60 @@
    }
   },
   {
+   "id": "jerusalem_siloam_dam",
+   "from": 2,
+   "to": 12,
+   "certainty": "attested",
+   "anchor": "siloam_pool",
+   "shape": {
+    "type": "marker"
+   },
+   "name": {
+    "he": "סכר השילוח (ימי בית ראשון)",
+    "fr": "Le barrage de Siloé (Premier Temple)",
+    "en": "The Siloam dam (First Temple)",
+    "ru": "Силоамская плотина (Первый Храм)"
+   },
+   "text": {
+    "he": "בצד המזרחי של מאגר השילוח נחשף קיר סכר ענק, מטויח ונטוי. בדיקות פחמן 14 בקש ובענפים שבטיט תיארכו אותו לימי בית ראשון — כ-805–795 לפנה״ס, בימי יואש או אמציה מלכי יהודה. גובהו כ-12 מ׳, רוחבו יותר מ-8 מ׳, ונחשפו 21 מ׳ מאורכו. הסכר אגר את מי הגיחון ואת מי השיטפונות שירדו בגיא אל הקדרון — והוא שיצר את מאגר השילוח. זה הסכר הגדול ביותר שנמצא בארץ והקדום ביותר בירושלים.",
+    "fr": "Du côté est du réservoir de Siloé, un énorme mur-barrage enduit et incliné a été dégagé. Le carbone 14 de la paille et des branchettes du mortier le date du Premier Temple — vers 805–795 av. J.-C., sous Joas ou Amatsia, rois de Juda. Environ 12 m de haut, plus de 8 m d’épaisseur, 21 m dégagés en longueur. Il retenait l’eau du Gihon et les crues descendant le vallon vers le Cédron : c’est lui qui a créé le réservoir de Siloé. Le plus grand barrage trouvé en Israël et le plus ancien de Jérusalem.",
+    "en": "On the east side of the Siloam reservoir a huge, plastered, sloping dam wall was exposed. Carbon-14 dating of straw and twigs in its mortar places it in the First Temple period — about 805–795 BCE, under Joash or Amaziah of Judah. About 12 m high, over 8 m thick, with 21 m of its length exposed. It held back the Gihon water and the floods running down the valley toward the Kidron — it is what created the Siloam reservoir. The largest dam found in Israel and the oldest in Jerusalem.",
+    "ru": "С восточной стороны Силоамского водоёма открыта огромная оштукатуренная наклонная стена-плотина. Радиоуглеродный анализ соломы и веточек в растворе датирует её эпохой Первого Храма — около 805–795 гг. до н. э., при иудейских царях Иоаше или Амасии. Высота около 12 м, толщина более 8 м, раскрыто 21 м длины. Она задерживала воду Гихона и паводки, стекавшие по долине к Кедрону, — так возник Силоамский водоём. Самая большая плотина, найденная в Израиле, и древнейшая в Иерусалиме."
+   },
+   "dims": {
+    "he": "גובה כ-12 מ׳ · רוחב יותר מ-8 מ׳ · 21 מ׳ חשופים",
+    "fr": "env. 12 m de haut · plus de 8 m d’épaisseur · 21 m dégagés",
+    "en": "c. 12 m high · over 8 m thick · 21 m exposed",
+    "ru": "высота ок. 12 м · толщина более 8 м · раскрыто 21 м"
+   },
+   "builder": {
+    "he": "ממלכת יהודה (יואש או אמציה) · כ-805–795 לפנה״ס",
+    "fr": "Royaume de Juda (Joas ou Amatsia) · v. 805–795 av. J.-C.",
+    "en": "Kingdom of Judah (Joash or Amaziah) · c. 805–795 BCE",
+    "ru": "Иудейское царство (Иоаш или Амасия) · ок. 805–795 гг. до н. э."
+   },
+   "otherView": {
+    "he": "חפרו: ד״ר נחשון זנטון, איתמר ברקו וד״ר פיליפ ווקוסבוביץ׳ (רשות העתיקות); תיארוך: ד״ר יוהנה רגב ופרופ׳ אליזבטה בוארטו (מכון ויצמן); פורסם ב-PNAS.",
+    "fr": "Fouilles : Dr Nahshon Szanton, Itamar Berko et Dr Filip Vukosavović (Autorité des antiquités) ; datation : Dr Johanna Regev et Pr Elisabetta Boaretto (Institut Weizmann) ; publié dans PNAS.",
+    "en": "Excavated by Dr Nahshon Szanton, Itamar Berko and Dr Filip Vukosavović (IAA); dated by Dr Johanna Regev and Prof. Elisabetta Boaretto (Weizmann Institute); published in PNAS.",
+    "ru": "Раскопки: д-р Нахшон Сантон, Итамар Берко и д-р Филип Вукосавович (Управление древностей); датировка: д-р Йоханна Регев и проф. Элизабетта Боаретто (Институт Вейцмана); опубликовано в PNAS."
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "label": "סיור 12 — הגבעה המזרחית",
+     "url": "https://drive.google.com/file/d/1JI2fqdwQW-CHAGC7cvmgY1HLARgF4zJI/view"
+    },
+    {
+     "kind": "online",
+     "label": "עיר דוד — The dam at the Siloam Pool (רשות העתיקות ומכון ויצמן, PNAS)",
+     "url": "https://cityofdavid.org.il/en/dam/"
+    }
+   ],
+   "questions": [],
+   "quiz3d": null
+  },
+  {
    "id": "jerusalem_house_bullae",
    "from": 2,
    "to": 2,
@@ -1820,8 +1874,7 @@
     "type": "pilgrimroad",
     "via": [
      "off:siloam_pool,0,-26",
-     "a:givati",
-     "a:robinsons_arch"
+     "a:givati"
     ]
    },
    "name": {
@@ -1849,10 +1902,10 @@
     "ru": "«Дорога паломников» — сеть улиц, а не одна улица. Раскопки 2023–2024 гг. показали, что улица отходит от канала и поднимается наискось к южным воротам Храмовой горы. Датировка тоже спорна: улицу приписывали Ироду, иродианскому периоду или Агриппе II (Эйлат Мазар); исследование монет 2019 г. (Сантон, Хагби, Узиэль, Ариэль) предлагает ок. 31 г. н. э., при Понтии Пилате."
    },
    "placementNote": {
-    "he": "תוואי סכמטי בקווים ישרים: בריכת השילוח ← חניון גבעתי ← אזור קשת רובינסון (נקודות Wikidata).",
-    "fr": "Tracé schématique en lignes droites : bassin de Siloé → parking Givati → secteur de l’arc de Robinson (repères Wikidata).",
-    "en": "Schematic route in straight lines: Pool of Siloam → Givati parking lot → Robinson's Arch area (Wikidata points).",
-    "ru": "Схематичная трасса прямыми отрезками: Силоамская купель → стоянка Гивати → район арки Робинсона (точки Wikidata)."
+    "he": "מוצג רק הקטע התחתון שנחפר, מהשילוח עד אזור גבעתי. בחפירות 2023–2024 התברר שמשם הרחוב נפרד מתעלת הניקוז ועולה באלכסון אל שערי הר הבית הדרומיים — ראו ״המשך דרך עולי הרגל (השערה)״. התוואי סכמטי.",
+    "fr": "Seule la partie basse fouillée est montrée, de Siloé au secteur de Givati. Les fouilles de 2023–2024 ont montré qu’ensuite la rue quitte le canal et monte en diagonale vers les portes sud du mont du Temple — voir « Suite de la rue des pèlerins (hypothèse) ». Tracé schématique.",
+    "en": "Only the excavated lower part is shown, from Siloam to the Givati area. The 2023–2024 excavations showed that from there the street leaves the channel and climbs diagonally to the southern Temple Mount gates — see “Continuation of the Pilgrims’ Road (hypothesis)”. Schematic line.",
+    "ru": "Показан только раскопанный нижний участок, от Силоама до района Гивати. Раскопки 2023–2024 гг. показали, что дальше улица отходит от канала и поднимается наискось к южным воротам Храмовой горы — см. «Продолжение дороги паломников (гипотеза)». Схематично."
    },
    "sources": [
     {
@@ -1896,6 +1949,155 @@
     "en": "Summer 70 CE: the last rebels and residents hid in the drainage channel beneath the street; the Romans tore up paving stones to find them (course, after Josephus).",
     "ru": "Лето 70 г.: последние повстанцы и жители прятались в канале под улицей; римляне вскрывали плиты, чтобы их найти (курс, по Иосифу)."
    }
+  },
+  {
+   "id": "jerusalem_pilgrim_road_upper",
+   "from": 5,
+   "to": 5,
+   "certainty": "hypothesis",
+   "anchor": "givati",
+   "shape": {
+    "type": "pilgrimroad",
+    "via": [
+     "a:givati",
+     "a:southern_steps"
+    ]
+   },
+   "name": {
+    "he": "המשך דרך עולי הרגל (השערה)",
+    "fr": "Suite de la rue des pèlerins (hypothèse)",
+    "en": "Continuation of the Pilgrims’ Road (hypothesis)",
+    "ru": "Продолжение дороги паломников (гипотеза)"
+   },
+   "text": {
+    "he": "ההנחה הייתה שהרחוב המדורג עולה תמיד מעל תעלת הניקוז, בקרקעית הגיא. אבל במעלה התעלה לא נמצאו שרידי הרחוב מימי בית שני, ומעל התעלה עובר רחוב ביזנטי. בחפירות 2023–2024 התברר שהרחוב נפרד מהתעלה ועולה באלכסון לעבר שערי הר הבית הדרומיים: המים זורמים בתחתית הערוץ, ואנשים בוחרים בדרך הנוחה והרחבה אל המקדש.",
+    "fr": "On pensait que la rue à degrés montait toujours au-dessus du canal, au fond du vallon. Mais en amont du canal, aucune trace de la rue du Second Temple : c’est une rue byzantine qui passe au-dessus. Les fouilles de 2023–2024 ont montré que la rue quitte le canal et monte en diagonale vers les portes sud du mont du Temple : l’eau suit le fond du ravin, les gens choisissent le chemin le plus commode vers le Temple.",
+    "en": "The stepped street was thought to run always above the drainage channel, at the bottom of the valley. But further up the channel no remains of the Second Temple street were found; a Byzantine street runs above it. The 2023–2024 excavations showed the street leaves the channel and climbs diagonally toward the southern Temple Mount gates: water follows the bottom of the gully, people take the easiest, widest way to the Temple.",
+    "ru": "Считалось, что ступенчатая улица всё время идёт над дренажным каналом по дну долины. Но выше по каналу остатков улицы эпохи Второго Храма не нашли — над ним проходит византийская улица. Раскопки 2023–2024 гг. показали, что улица отходит от канала и поднимается наискось к южным воротам Храмовой горы: вода течёт по дну оврага, а люди выбирают самый удобный путь к Храму."
+   },
+   "placementNote": {
+    "he": "הכיוון לפי מסמך הקורס (״לכיוון שערי הר הבית הדרומיים״). נקודת ההיפרדות והתוואי המדויק לא פורסמו: קו ישר מגבעתי אל המדרגות הדרומיות, כהשערה.",
+    "fr": "Direction d’après le cours (« vers les portes sud du mont du Temple »). Le point de séparation et le tracé exact ne sont pas publiés : ligne droite de Givati aux marches sud, en hypothèse.",
+    "en": "Direction from the course document (“toward the southern Temple Mount gates”). The split point and exact line are not published: a straight line from Givati to the Southern Steps, as a hypothesis.",
+    "ru": "Направление по документу курса («к южным воротам Храмовой горы»). Точка разделения и точная трасса не опубликованы: прямая от Гивати к южным ступеням, как гипотеза."
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "label": "דרך עולי הרגל (סיור 12)",
+     "url": "https://drive.google.com/file/d/13pJS8V4vv6LEIw-hY9KVzqzjnQAuYpMI/view"
+    },
+    {
+     "kind": "drive",
+     "label": "נקודת הדרכה — הרחוב המדורג (יוסף כהנא, 1.8.26)",
+     "url": "https://drive.google.com/file/d/1zuzzY0dwGGXG_hx2Orob-NllPnJkEuYI/view"
+    }
+   ],
+   "questions": [],
+   "quiz3d": null
+  },
+  {
+   "id": "jerusalem_drainage_channel",
+   "from": 5,
+   "to": 8,
+   "certainty": "attested",
+   "anchor": "givati",
+   "shape": {
+    "type": "channel",
+    "via": [
+     "off:siloam_pool,0,-26",
+     "a:givati",
+     "a:robinsons_arch"
+    ]
+   },
+   "name": {
+    "he": "תעלת הניקוז ההרודיאנית",
+    "fr": "Le canal de drainage hérodien",
+    "en": "The Herodian drainage channel",
+    "ru": "Иродианский дренажный канал"
+   },
+   "text": {
+    "he": "תעלה תת-קרקעית מרווחת בתחתית הגיא, מתחת לרחוב, מהשילוח ועד פינת הר הבית, שם היא עוקפת את פינתו הדרומית-מערבית. התגלתה ב-2006 ונחפרה במנהור אופקי — לראשונה בירושלים — כי מעליה בתים. נמצאו בה שני סירי בישול שלמים, וסימני עקירת מרצפות בידי הרומאים: לפי יוסף בן מתתיהו התחבאו בתעלות אחרוני המורדים בקיץ 70. התעלה פעלה עד המאות ה-8–9 ואז נסתמה.",
+    "fr": "Canal souterrain spacieux au fond du vallon, sous la rue, de Siloé à l’angle du mont du Temple, qu’il contourne au sud-ouest. Découvert en 2006, fouillé en tunnel horizontal — une première à Jérusalem — parce que des maisons sont au-dessus. On y a trouvé deux marmites intactes et des dalles arrachées par les Romains : selon Josèphe, les derniers insurgés s’y cachaient à l’été 70. Le canal a fonctionné jusqu’aux VIIIe–IXe siècles, puis s’est bouché.",
+    "en": "A roomy underground channel at the bottom of the valley, under the street, from Siloam to the corner of the Temple Mount, which it bypasses at the southwest. Discovered in 2006 and excavated by horizontal tunnelling — a first in Jerusalem — because houses stand above. Two intact cooking pots were found, and paving torn up by the Romans: according to Josephus, the last rebels hid in the channels in summer 70. It worked until the 8th–9th centuries, then silted up.",
+    "ru": "Просторный подземный канал по дну долины, под улицей, от Силоама до угла Храмовой горы, который он огибает с юго-запада. Обнаружен в 2006 г., раскопан горизонтальным тоннелем — впервые в Иерусалиме, — потому что сверху стоят дома. Найдены два целых горшка и плиты, сорванные римлянами: по Иосифу Флавию, летом 70 г. в каналах прятались последние повстанцы. Канал работал до VIII–IX вв., затем заилился."
+   },
+   "events": {
+    "he": "70 לסה״נ: מסתור למורדים ולתושבים בחורבן; הרומאים עוקרים מרצפות כדי למצוא אותם.",
+    "fr": "70 apr. J.-C. : cachette des insurgés et des habitants pendant la destruction ; les Romains arrachent les dalles pour les trouver.",
+    "en": "70 CE: hiding place of rebels and residents during the destruction; the Romans tore up the paving to find them.",
+    "ru": "70 г. н. э.: укрытие повстанцев и жителей во время разрушения; римляне срывали плиты, чтобы их найти."
+   },
+   "placementNote": {
+    "he": "התעלה תת-קרקעית; מוצגת כפס כהה בגובה הקרקע, עם פתחי תחזוקה. התוואי סכמטי.",
+    "fr": "Le canal est souterrain ; montré comme une bande sombre au niveau du sol, avec des regards. Tracé schématique.",
+    "en": "The channel is underground; shown as a dark strip at ground level with manholes. Schematic line.",
+    "ru": "Канал подземный; показан тёмной полосой на уровне земли со смотровыми люками. Схематично."
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "label": "דרך עולי הרגל (סיור 12)",
+     "url": "https://drive.google.com/file/d/13pJS8V4vv6LEIw-hY9KVzqzjnQAuYpMI/view"
+    },
+    {
+     "kind": "drive",
+     "label": "סיור 13 — ירושלים, גבעתי",
+     "url": "https://drive.google.com/file/d/1l-xNOOULFOEPTDkzZd9ubmR9B17E7QBL/view"
+    },
+    {
+     "kind": "drive",
+     "label": "סיכום סיור ירושלים בית שני ב׳ (איתי הורביץ, 6.8.26)",
+     "url": "https://drive.google.com/file/d/1DM3MC7hVMNYuZfnWDEzE8bCvEG3Zp44V/view"
+    }
+   ],
+   "questions": [],
+   "quiz3d": null
+  },
+  {
+   "id": "jerusalem_pilgrim_road_today",
+   "from": 12,
+   "to": 12,
+   "certainty": "attested",
+   "anchor": "givati",
+   "shape": {
+    "type": "pilgrimroad",
+    "via": [
+     "off:siloam_pool,0,-26",
+     "a:givati"
+    ]
+   },
+   "name": {
+    "he": "דרך עולי הרגל — פתוחה למבקרים",
+    "fr": "La rue des pèlerins — ouverte au public",
+    "en": "The Pilgrims’ Road — open to visitors",
+    "ru": "Дорога паломников — открыта для посетителей"
+   },
+   "text": {
+    "he": "בתחילת 2026, אחרי 13 שנות חפירה, נפתח הרחוב מבריכת השילוח לציבור. הכניסה בכרטיס נפרד בגן הלאומי עיר דוד, בסיור מודרך בלבד ובתיאום מראש. בתעלת הניקוז שמתחת אפשר ללכת עד גבעתי ועד פינת הר הבית. בין הממצאים: מטבעות, שולחן מידות, סירי בישול, נרות שמן וחרב של לגיונר רומי.",
+    "fr": "Début 2026, après 13 ans de fouilles, la rue a été ouverte au public depuis la piscine de Siloé. Billet séparé au parc national de la Cité de David, visite guidée uniquement, sur réservation. Dans le canal de drainage, on marche jusqu’à Givati et jusqu’à l’angle du mont du Temple. Parmi les trouvailles : monnaies, table de mesures, marmites, lampes à huile et l’épée d’un légionnaire romain.",
+    "en": "In early 2026, after 13 years of excavation, the street opened to the public from the Pool of Siloam. Separate ticket at the City of David National Park, guided visits only, booked in advance. In the drainage channel below you can walk to Givati and to the corner of the Temple Mount. Finds include coins, a weighing table, cooking pots, oil lamps and a Roman legionary’s sword.",
+    "ru": "В начале 2026 г., после 13 лет раскопок, улица открыта для публики от Силоамской купели. Отдельный билет в национальном парке «Город Давида», только экскурсия с гидом по предварительной записи. По дренажному каналу внизу можно дойти до Гивати и до угла Храмовой горы. Среди находок — монеты, стол для мер, горшки, масляные светильники и меч римского легионера."
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "label": "Greek Reporter, 5.2.2026 — 2,000-Year-Old Road to the Temple Mount Reemerges (פתיחה לציבור)",
+     "url": "https://greekreporter.com/2026/02/05/temple-mount-road-jerusalem/"
+    },
+    {
+     "kind": "drive",
+     "label": "סיור 13 — ירושלים, גבעתי",
+     "url": "https://drive.google.com/file/d/1l-xNOOULFOEPTDkzZd9ubmR9B17E7QBL/view"
+    },
+    {
+     "kind": "drive",
+     "label": "דרך עולי הרגל (סיור 12)",
+     "url": "https://drive.google.com/file/d/13pJS8V4vv6LEIw-hY9KVzqzjnQAuYpMI/view"
+    }
+   ],
+   "questions": [],
+   "quiz3d": null
   },
   {
    "id": "jerusalem_hadrian_arch",
