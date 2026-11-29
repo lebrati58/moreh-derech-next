@@ -328,6 +328,12 @@
     "en": "Amos 1:1; Zechariah 14:5",
     "ru": "Амос 1:1; Захария 14:5"
    },
+   "more": {
+    "he": "עמוס א, א: ״דברי עמוס... בימי עזיה מלך יהודה... שנתיים לפני הרעש״. זכריה יד, ה: ״כאשר נסתם מפני הרעש בימי עזיה מלך יהודה״. המקרא לא מציין את מקום הרעידה; הסיכה מונחת בירושלים, עירו של עוזיהו.",
+    "fr": "Amos 1,1 date sa prophétie « deux ans avant le séisme », au temps d’Ozias roi de Juda ; Zacharie 14,5 rappelle la fuite « devant le séisme ». La Bible ne dit pas où il a frappé : l’épingle est posée à Jérusalem, la ville d’Ozias.",
+    "en": "Amos 1:1 dates his prophecy “two years before the earthquake”, in the days of Uzziah king of Judah; Zechariah 14:5 recalls the flight “from the earthquake”. The Bible does not say where it struck: the pin is placed in Jerusalem, Uzziah’s city.",
+    "ru": "Амос 1:1 датирует пророчество «за два года до землетрясения» при Озии, царе Иудеи; Захария 14:5 вспоминает бегство «от землетрясения». Где оно было, Библия не говорит: метка стоит в Иерусалиме, городе Озии."
+   },
    "lat": 31.77303703,
    "lon": 35.23481082,
    "qid": "Q1177750",
@@ -744,6 +750,12 @@
     "fr": "« Matériel d’aide pour l’examen » (fichier Word du cours, 9.11.2026)",
     "en": "“Exam help material” (course Word file, 9 Nov 2026)",
     "ru": "«Вспомогательный материал к экзамену» (Word-файл курса, 9.11.2026)"
+   },
+   "more": {
+    "he": "לפי חומר העזר של הקורס: ״קומראן נפגעה ברעידת אדמה בשנת 31 לפנה״ס, שוקמה ע״י הורדוס אך חרבה בעת המרד הגדול״.",
+    "fr": "D’après le matériel d’aide du cours : Qumrân a été touchée par un séisme en 31 av. J.-C., restaurée par Hérode, puis détruite pendant la Grande Révolte.",
+    "en": "Per the course help material: Qumran was damaged by an earthquake in 31 BCE, restored by Herod, then destroyed during the Great Revolt.",
+    "ru": "По вспомогательному материалу курса: Кумран пострадал от землетрясения в 31 г. до н. э., был восстановлен Иродом и разрушен во время Великого восстания."
    },
    "lat": 31.74083,
    "lon": 35.45861,
@@ -1415,6 +1427,12 @@
     "en": "“Exam help material” (course Word file, 9 Nov 2026)",
     "ru": "«Вспомогательный материал к экзамену» (Word-файл курса, 9.11.2026)"
    },
+   "more": {
+    "he": "לפי חומר העזר של הקורס: ״סופו של היישוב הוא בשנת 351 (מרד גאלוס — שגרם למצב כלכלי קשה שהפסיק הבאת נקברים מבחוץ) ורעידת אדמה בשנת 363״.",
+    "fr": "D’après le matériel d’aide du cours : la révolte de Gallus (351) ruine l’économie et arrête l’arrivée des défunts de l’extérieur ; le séisme de 363 achève le bourg.",
+    "en": "Per the course help material: the Gallus revolt (351) ruined the economy and stopped burials from abroad; the earthquake of 363 finished the town.",
+    "ru": "По вспомогательному материалу курса: восстание Галла (351) подорвало хозяйство и прекратило привоз умерших извне; землетрясение 363 г. добило поселение."
+   },
    "lat": 32.70222,
    "lon": 35.12694,
    "qid": "Q830805",
@@ -2017,6 +2035,12 @@
     "en": "“Tour 17, Nimrod Fortress” (course Drive)",
     "ru": "«Экскурсия 17, крепость Нимрод» (диск курса)"
    },
+   "more": {
+    "he": "לפי חוברת הסיור (סיור 17): המבצר נבנה בידי האיובים, לא נכבש מעולם, שימש כלא במאה ה־15 וננטש בתקופה העות׳מאנית; רעש האדמה של 1759 מוטט מבנים וחומות, ועצי האלון שצמחו בין האבנים השלימו את ההרס.",
+    "fr": "D’après le livret de la sortie 17 : forteresse ayyoubide jamais prise, prison au XVe siècle, abandonnée sous les Ottomans ; le séisme de 1759 abat bâtiments et murailles, et les chênes poussés entre les pierres achèvent la ruine.",
+    "en": "Per the tour 17 booklet: an Ayyubid fortress never captured, a prison in the 15th century, abandoned under the Ottomans; the 1759 quake brought down buildings and walls, and oaks growing between the stones finished the ruin.",
+    "ru": "По буклету экскурсии 17: айюбидская крепость, никогда не взятая, в XV в. тюрьма, заброшена при османах; землетрясение 1759 г. обрушило здания и стены, а дубы между камнями довершили разрушение."
+   },
    "lat": 33.25278,
    "lon": 35.71472,
    "qid": "Q1404704",
@@ -2081,6 +2105,12 @@
     "fr": "« Sortie 22, Peqi’in » (Drive du cours)",
     "en": "“Tour 22, Peki’in” (course Drive)",
     "ru": "«Экскурсия 22, Пкиин» (диск курса)"
+   },
+   "more": {
+    "he": "לפי חוברת הסיור (סיור 22): ״המערה קרסה ברעידת האדמה בשנת 1837, ברעידת האדמה שהרסה את העיר צפת, וכיום מה שנשאר מהמערה זה חדרון קטן״; בעקבות הרעידה העתיק המעיין את מקומו למרכז הכפר.",
+    "fr": "D’après le livret de la sortie 22 : la grotte s’est effondrée lors du séisme de 1837, celui qui a détruit Safed ; il n’en reste qu’une petite pièce, et la source s’est déplacée au centre du village.",
+    "en": "Per the tour 22 booklet: the cave collapsed in the 1837 earthquake, the one that destroyed Safed; only a small chamber remains, and the spring moved to the village centre.",
+    "ru": "По буклету экскурсии 22: пещера обрушилась при землетрясении 1837 г., разрушившем Цфат; от неё осталась маленькая комнатка, а источник переместился в центр деревни."
    },
    "lat": 32.97417,
    "lon": 35.33139,
