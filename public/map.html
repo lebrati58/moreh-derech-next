@@ -356,7 +356,7 @@ function ensureLayers(){
     buildGr();render(false);}).catch(function(){grPlaces=[];});}
   syncSc();syncGr();
 }
-function grName(o){return o.n.he||o.n.name||o.n.en;}
+function grName(o){return o.n.he||o.n.name||o.n.en||o.n.ar;}
 function visGr(){return on('graves')&&grPlaces?grPlaces.filter(function(s){return grOn[s.p.rel]!==false&&(!filter.q||s.search.indexOf(filter.q)>=0);}):[];}
 function buildGr(){var order=['jewish','muslim','christian','druze','samaritan','bahai','other','unknown'].filter(function(k){return gr.counts[k];});
   $('grBar').innerHTML='<span class="lbl">🪦 דת:</span>'+order.map(function(k){var r=GR_REL[k];return '<button type="button" data-grr="'+k+'" aria-pressed="'+(grOn[k]!==false)+'" style="--c:'+r.c+'">'+r.i+' '+esc(r.he)+' · '+gr.counts[k]+'</button>';}).join('');

@@ -32,7 +32,8 @@ const REL = { jewish: 'jewish', muslim: 'muslim', christian: 'christian', druze:
 // déduction par le nom (seulement si le tag religion manque) : prudente, et signalée dans la fiche
 const byName = s => {
   if (/(^|\s)(St\.?|Saint|Sainte|Santa|הקדוש|הקדושה|כנסיית|Church|Chapel|Abbot|Bishop)(\s|$)/i.test(s)) return 'christian';
-  if (/מקאם|مقام|ضريح|נבי |Nabi |Nebi |Sheikh|Sheik|שייח|שיח'|ש'יח'|Imam|אימאם|אל-/i.test(s)) return 'muslim';
+  if (/מקאם|مقام|ضريح|الشيخ|الشيخة|النبي|الولي|سيدنا|الإمام|נבי |Nabi |Nebi |Sheikh|Sheik|שייח|שיח'|ש'יח'|Imam|אימאם|אל-/i.test(s)) return 'muslim';
+  if (/القديس|القديسة|كنيسة|دير /.test(s)) return 'christian';
   if (/רבי |רבנו|הרב |ר' |צדיק|אבינו|אמנו|Rabbi|Kever|Tzadik|הנביא|Rav /i.test(s)) return 'jewish';
   return null;
 };
@@ -42,7 +43,7 @@ for (const el of j.elements) {
   const t = el.tags || {}, lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
   if (lat == null || lat < BOX.s || lat > BOX.n || lon < BOX.w || lon > BOX.e) { skipped.box++; continue; }
   const n = { he: t['name:he'] || '', en: t['name:en'] || '', ar: t['name:ar'] || '', fr: t['name:fr'] || '', ru: t['name:ru'] || '', name: t.name || '' };
-  if (!n.he && !n.en && !n.name) { skipped.noname++; continue; }
+  if (!n.he && !n.en && !n.name && !n.ar) { skipped.noname++; continue; }
   if (t.landuse === 'cemetery' || t.amenity === 'grave_yard') { skipped.cemetery++; continue; }
   const nm0 = n.he || n.name || n.en;
   if (/^ציון /.test(nm0) && !/קבר|צדיק|רבי|הרב/.test(nm0) && t.historic !== 'tomb') { skipped.memorial = (skipped.memorial || 0) + 1; continue; } // « ציון » seul = souvent un mémorial // cimetières : hors sujet (on veut les tombes nommées)
@@ -63,11 +64,12 @@ for (const el of j.elements) {
 }
 // ---------- complément Wikidata : tombeaux, mausolées, maqams ----------
 const WREL = { Q9268: 'jewish', Q432: 'muslim', Q483654: 'muslim', Q9585: 'muslim', Q5043: 'christian', Q9592: 'christian', Q1841: 'christian', Q35032: 'christian', Q101849: 'christian', Q178169: 'druze', Q211077: 'druze', Q1424: 'samaritan', Q205418: 'samaritan', Q81050: 'bahai' };
-const sparql = `SELECT ?item ?coord ?rel ?he ?en ?ar WHERE {
+const sparql = `SELECT ?item ?coord ?rel ?prel ?he ?en ?ar WHERE {
   { ?item wdt:P31/wdt:P279* wd:Q381885 } UNION { ?item wdt:P31/wdt:P279* wd:Q2006071 } UNION { ?item wdt:P31/wdt:P279* wd:Q12034364 }
   SERVICE wikibase:box { ?item wdt:P625 ?coord . bd:serviceParam wikibase:cornerSouthWest "Point(34.2 29.45)"^^geo:wktLiteral . bd:serviceParam wikibase:cornerNorthEast "Point(35.92 33.36)"^^geo:wktLiteral . }
   ?item wdt:P17 ?c . FILTER(?c IN (wd:Q801, wd:Q219060, wd:Q407199, wd:Q36678, wd:Q39760) || ?c = wd:Q858)
   OPTIONAL { ?item wdt:P140 ?rel }
+  OPTIONAL { ?person wdt:P119 ?item . ?person wdt:P140 ?prel }
   OPTIONAL { ?item rdfs:label ?he FILTER(LANG(?he) = "he") } OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = "en") } OPTIONAL { ?item rdfs:label ?ar FILTER(LANG(?ar) = "ar") }
 }`;
 let W = null;
@@ -85,11 +87,12 @@ if (W) {
     const it = items.get(qid) || { qid, lat, lon, he: '', en: '', ar: '', rels: new Set() };
     if (b.he) it.he = b.he.value; if (b.en) it.en = b.en.value; if (b.ar) it.ar = b.ar.value;
     if (b.rel) { const r = WREL[b.rel.value.split('/').pop()]; if (r) it.rels.add(r); }
+    if (b.prel) { const r = WREL[b.prel.value.split('/').pop()]; if (r) (it.prels || (it.prels = new Set())).add(r); } // religion de la personne inhumée (P119)
     items.set(qid, it);
   }
   for (const it of items.values()) {
     if (it.lon > 35.58 && it.lat > 32.55 && it.lat < 33.36) { /* Golan : gardé */ } else if (it.lon > 35.58 && it.lat > 32.55) continue;
-    const rel = it.rels.size === 1 ? [...it.rels][0] : null;
+    const rel = it.rels.size === 1 ? [...it.rels][0] : (!it.rels.size && it.prels && it.prels.size === 1 ? [...it.prels][0] : null);
     const o = byWd.get(it.qid);
     if (o) { if (o.rel === 'unknown' && rel) { o.rel = rel; o.relBy = 'wikidata'; wEnriched++; } if (!o.n.he && it.he) o.n.he = it.he; continue; }
     const name = it.he || it.en || it.ar; if (!name || /^Q\d+$/.test(name)) continue;
