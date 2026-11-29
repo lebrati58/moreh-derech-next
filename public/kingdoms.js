@@ -225,6 +225,6 @@
     let i = DATA.steps.findIndex(s => s.id === opts.step); if (i < 0) i = DATA.steps.findIndex(s => opts.year != null && s.year >= opts.year); if (i < 0) i = 0;
     shownEra = -1; go(i, true); root.querySelector('.kg-x').focus();
   }
-  window.MDKingdoms = { open, close, load, get data() { return DATA; }, get current() { return cur; }, go: i => go(i) };
-  const want = new URLSearchParams(location.search).get('kg'); if (want) addEventListener('load', () => open({ step: want }));
+  window.MDKingdoms = { open, close, load, get data() { return DATA; }, get current() { return cur; }, go: i => go(i), tx, esc, T, KSTEP, LANG, RTL };
+  const want = new URLSearchParams(location.search).get('kg'); if (want) addEventListener('load', () => { if (!window.MDKingdomsMap) open({ step: want }); }); // sur la carte d'Israël, kingdoms-map.js prend la main
 })();

@@ -32,6 +32,15 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-11-29 (soir, 2) — « מסע בני ישראל » directement dans la frise de la carte d'Israël (branche `claude/royaumes-carte`)
+- Demande de Lionel : avoir les royaumes « dans la map frise où il y a tout ».
+- `public/kingdoms-map.js` : le bouton 🗺️ de la frise de `map.html` passe en **mode royaumes** sur la vraie carte Leaflet.
+  - Sur la carte : polygones des royaumes, parcours animés, lieux et villes repères. Les pins des סיורים passent en transparence.
+  - En bas : la frise devient ères → étapes → « 👑 מלך אחר מלך » (les 42 rois), avec une fiche repliable (texte, ce qui change, חז״ל, sources). Le bouton ✕ ramène la frise normale.
+  - En mode royaumes, le zoom arrière est autorisé jusqu'à Ur et Haran ; les limites normales reviennent en sortant. Adresse partageable : `map.html?kg=king:ahab`.
+- La page Histoire garde la fenêtre plein écran (kingdoms.js). Les deux pages lisent les mêmes données.
+- Tests : `e2e:kingdoms` (6 vérifications de plus sur la carte), qui passe en navigateur. Les tuiles sont bloquées dans l'environnement de test : le fond de carte réel n'a pas été vu. SW v115.
+
 ### 2026-11-29 (soir) — « מסע בני ישראל » : les rois un par un, et des cartes des rois plus précises (branche `claude/rois-precis`)
 - Demande de Lionel : les rois « aussi précis » que sa carte de Jéroboam II, puis « tous les rois un par un ».
 - **👑 מלך אחר מלך** : 42 rois (Saül, David, Salomon, puis 20 de Juda à droite et 19 d'Israël à gauche, comme dans le cours). Toucher un roi met la carte à l'état de son règne avec ses lieux ; les flèches passent d'un roi au suivant ; l'adresse est partageable (`?kg=king:ahab`).
