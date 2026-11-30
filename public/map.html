@@ -248,7 +248,7 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 <script src="progress.js"></script>
 <script src="kingdoms.js?v=3"></script>
 <script src="kingdoms-map.js?v=1"></script>
-<script src="place-search.js?v=3"></script>
+<script src="place-search.js?v=4"></script>
 <script type="module" src="israel-timeline.js?v=7"></script>
 <script>
 (function(){
@@ -366,6 +366,10 @@ function buildGr(){var order=['jewish','muslim','christian','druze','samaritan',
   $('grBar').addEventListener('click',function(e){var b=e.target.closest('[data-grr]');if(!b)return;var k=b.dataset.grr;grOn[k]=grOn[k]===false;b.setAttribute('aria-pressed',String(grOn[k]!==false));store.set('mdl_map_graves_rel',JSON.stringify(grOn));render(false);});
   syncGr();}
 function syncGr(){var b=$('grBar');if(!b)return;var h=!(on('graves')&&gr);if(b.hidden!==h){b.hidden=h;syncTop();}}
+/* fiche d'un résultat de recherche (monument 3D…) : contenu fourni par place-search.js */
+function renderInfoSheet(p){
+  $('sheetHead').innerHTML='<span class="tnum" style="--c:#ffd98a">'+esc(p.icon||'🏛️')+'</span><div style="min-width:0"><div class="sub">'+esc(p.sub||'')+'</div><h2 id="sheetTitle">'+esc(p.title)+'</h2>'+(p.sub2?'<div class="sub">'+esc(p.sub2)+'</div>':'')+'</div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
+  $('sheetBody').innerHTML=p.html||'';$('closeSheet').addEventListener('click',function(){closeSheet();});}
 function renderGrSheet(p){
   var o=p.p,r=GR_REL[o.rel]||GR_REL.unknown;
   $('sheetHead').innerHTML='<span class="tnum" style="--c:'+r.c+'">🪦</span><div style="min-width:0"><div class="sub">קברים · '+r.i+' '+esc(r.he)+'</div><h2 id="sheetTitle">'+esc(grName(o))+'</h2><div class="sub">'+esc([o.n.en,o.n.ar].filter(function(v){return v&&v!==grName(o);}).join(' · '))+'</div></div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
@@ -600,6 +604,7 @@ function docLink(d){return '<a class="'+(d.ty==='guide'?'g':'')+'" href="rtg.htm
 function renderPlaceSheet(p){
   if(p.sc)return renderScSheet(p);
   if(p.kind==='graves')return renderGrSheet(p);
+  if(p.kind==='info')return renderInfoSheet(p);
   var isEx=p.kind==='exam',color=isEx?'#9be3ff':'#5fd18b';
   $('sheetHead').innerHTML='<span class="tnum" style="--c:'+color+'">'+(isEx?'📝':'🌿')+'</span><div style="min-width:0"><div class="sub">'+(isEx?'אתגר המבחן · '+esc(p.regionHe):(p.p.regionHe?'רט״ג · '+esc(p.p.regionHe):'רט״ג · '+esc(p.p.tourHe||'')))+'</div><h2 id="sheetTitle">'+esc(isEx?p.site.he:p.p.he)+'</h2></div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
   var h='<div class="cta-zone">';
