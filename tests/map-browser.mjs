@@ -183,9 +183,17 @@ const fabUp = await page.evaluate(() => { const f = document.getElementById('fit
 ok(fabUp, 'frise : le bouton 🇮🇱 reste au-dessus de la frise');
 // frise à 3 étages : grande ère → époque → événements
 ok(await page.locator('#itlBig [data-b]').count() === 5, 'frise : 5 grandes ères en bas');
-const reveal = async id => { const r = await page.evaluate(id => { const T = window.MDTimeline, e = T.events.find(x => x.id === id); return { b: T.bigOf(e.era), e: e.era }; }, id); await page.click(`#itlBig [data-b="${r.b}"]`); await page.click(`#itlPer [data-e="${r.e}"]`); };
+const reveal = async id => { const r = await page.evaluate(id => { const T = window.MDTimeline, e = T.events.find(x => x.id === id); return { b: T.bigOf(e.era), e: T.keyOf(e) }; }, id); await page.click(`#itlBig [data-b="${r.b}"]`); await page.click(`#itlPer [data-e="${r.e}"]`); };
 await page.click('#itlBig [data-b="1"]');
 ok(await page.locator('#itlPer [data-e]').count() === 3 && await page.locator('#itl [data-id="masada_falls"]').isHidden(), 'frise : בית שני → 3 époques ; événements filtrés par époque');
+// אסלאם וצלבנים : découpage par dynastie (tableau du cours)
+await page.click('#itlBig [data-b="3"]');
+ok((await page.locator('#itlPer [data-e]').allTextContents()).map(t => t.replace(/\s*\d+.*$/s, '').trim()).join('|') === 'הכיבוש המוסלמי|אומיים|עבאסים|פאטימים|סלג׳וקים|צלבנים I|איובים|צלבנים II|ממלוכים', 'frise : islam et croisades découpés en 9 dynasties');
+await page.click('#itlPer [data-e="fatimid"]');
+ok(await page.locator('#itl [data-id="hakim_1009"]').isVisible() && await page.locator('#itl [data-id="hospital_1070"]').isVisible(), 'frise : Fatimides — 1009 al-Hakim, 1070 hôpital');
+await page.click('#itlPer [data-e="abbasid"]');
+ok(await page.locator('#itl .ev-empty').isVisible(), 'frise : Abbassides — « pas encore d’événement daté » (rien d’inventé)');
+await shot('10b-frise-dynasties');
 await page.click('#itlBig [data-b="2"]'); await page.click('#itlPer [data-e="roman"]');
 ok(await page.locator('#itl [data-id="masada_falls"]').isVisible(), 'frise : רומא וביזנטיון → רומא → Massada visible');
 await shot('10a-frise-3-etages');
@@ -220,7 +228,7 @@ ok(nq >= 6 && await page.locator('#itl .ev .qk').count() === nq, 'frise : ' + nq
 await page.click('#itlQuakes');
 const vq = await page.evaluate(() => [...document.querySelectorAll('#itl .ev')].filter(b => getComputedStyle(b).display !== 'none' && !b.querySelector('.qk')).length);
 ok(vq === 0 && await page.locator('#itl .ev .qk:visible').count() >= 1, 'frise : filtre séismes — seuls les tremblements de terre restent');
-await page.click('#itlBig [data-b="3"]'); await page.click('#itlPer [data-e="early_islamic"]'); await page.click('#itl [data-id="earthquake_749"]');
+await page.click('#itlBig [data-b="3"]'); await page.click('#itlPer [data-e="umayyad"]'); await page.click('#itl [data-id="earthquake_749"]');
 await page.waitForSelector('.itl-pulse.quake', { timeout: 15000 }); await page.waitForFunction(() => /749/.test(document.querySelector('.itl-pop')?.textContent || ''), null, { timeout: 15000 });
 { const t = await page.textContent('.itl-pop'), n = await page.locator('.itl-pop .qk').count(); ok(/749/.test(t) && n === 1, 'frise : 749 — bulle avec icône, ondes sur la carte (' + n + ' icône) ' + (/749/.test(t) ? '' : t.slice(0, 80))); }
 await shot('10d-frise-seismes');
@@ -244,7 +252,10 @@ const pk = await page.evaluate(() => [window.MDPlaceSearch.parseKw('כל בתי 
 ok(pk[0].hit.join('+') === 'בתי כנסת+בית שני' && !pk[0].free.length && pk[1].hit.length === 2 && pk[2].hit.join('+') === 'מבצרים+צלבנית', 'mots-clés : type + époque reconnus (hébreu, français/anglais, « bayit 2 »)');
 await page.fill('#q', 'כל בתי הכנסת מימי בית שני'); await page.waitForSelector('#psr .kwh', { timeout: 10000 });
 const nSyn = await page.locator('#psr [data-i]').count();
-{ const t = await page.textContent('#psr'), first = await page.textContent('#psr [data-i="0"]'); ok(nSyn >= 3 && t.includes('הרודיון') && t.includes('עיר דוד') && first.includes('✓'), 'mots-clés : synagogues du Second Temple — ' + nSyn + ' lieux (Hérodion, Cité de David…), preuve affichée'); }
+{ const t = await page.textContent('#psr'), first = await page.textContent('#psr [data-i="0"]'); ok(nSyn >= 5 && ['עיר דוד', 'גמלא', 'מצדה', 'הרודיון'].every(x => t.includes(x)) && first.includes('✓') && t.includes('🏛️'), 'mots-clés : synagogues du Second Temple — ' + nSyn + ' lieux (Cité de David, Gamla, Massada, Hérodion…), sites 3D compris, preuve affichée'); }
+await page.fill('#q', 'בית כנסת בית שני ירושלים'); await page.waitForTimeout(400);
+{ const t = await page.textContent('#psr'); ok(t.includes('עיר דוד') && t.includes('הרודיון') && !t.includes('גמלא') && t.includes('ירושלים'), 'mots-clés : « … ירושלים » = région de Jérusalem (20 km) : Cité de David, Hérodion, pas Gamla'); }
+await page.fill('#q', 'כל בתי הכנסת מימי בית שני'); await page.waitForTimeout(400);
 await shot('10f-mots-cles');
 await page.click('#psr [data-all]'); await page.waitForTimeout(1200);
 ok(await page.locator('.ps-hit').count() === nSyn, 'mots-clés : « tout montrer sur la carte » — repères numérotés');

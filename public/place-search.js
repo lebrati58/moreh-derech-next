@@ -4,10 +4,10 @@
 (function () {
   const LANG = (document.documentElement.lang || 'he').slice(0, 2);
   const T = {
-    he: { kw: 'לפי מילות מפתח', showAll: 'הצגת כולם על המפה', places: 'מקומות', noKw: 'אין מקום שמתאים לכל המילים', clearAll: 'ניקוי הסימון', ours: 'בסיורים שלנו', osm: 'בכל מקום (OpenStreetMap)', none: 'לא נמצא מקום בשם הזה', look: 'מחפש…', err: 'החיפוש לא זמין כרגע', tour: 'סיור', clear: 'הסרת הסימון', here: 'המקום שחיפשתם' },
-    fr: { kw: 'Par mots-clés', showAll: 'Tout montrer sur la carte', places: 'lieux', noKw: 'Aucun lieu ne correspond à tous les mots', clearAll: 'Effacer', ours: 'Dans nos sorties', osm: 'Partout (OpenStreetMap)', none: 'Aucun lieu de ce nom', look: 'Recherche…', err: 'Recherche indisponible pour le moment', tour: 'sortie', clear: 'Retirer le repère', here: 'Le lieu cherché' },
-    en: { kw: 'By keyword', showAll: 'Show all on the map', places: 'places', noKw: 'No place matches all the words', clearAll: 'Clear', ours: 'In our tours', osm: 'Anywhere (OpenStreetMap)', none: 'No place by that name', look: 'Searching…', err: 'Search unavailable right now', tour: 'tour', clear: 'Remove marker', here: 'The place you searched' },
-    ru: { kw: 'По ключевым словам', showAll: 'Показать все на карте', places: 'мест', noKw: 'Нет мест по всем словам', clearAll: 'Очистить', ours: 'В наших экскурсиях', osm: 'Везде (OpenStreetMap)', none: 'Такого места нет', look: 'Поиск…', err: 'Поиск сейчас недоступен', tour: 'экскурсия', clear: 'Убрать метку', here: 'Найденное место' },
+    he: { m3: 'תלת-ממד', kw: 'לפי מילות מפתח', showAll: 'הצגת כולם על המפה', places: 'מקומות', noKw: 'אין מקום שמתאים לכל המילים', clearAll: 'ניקוי הסימון', ours: 'בסיורים שלנו', osm: 'בכל מקום (OpenStreetMap)', none: 'לא נמצא מקום בשם הזה', look: 'מחפש…', err: 'החיפוש לא זמין כרגע', tour: 'סיור', clear: 'הסרת הסימון', here: 'המקום שחיפשתם' },
+    fr: { m3: 'site 3D', kw: 'Par mots-clés', showAll: 'Tout montrer sur la carte', places: 'lieux', noKw: 'Aucun lieu ne correspond à tous les mots', clearAll: 'Effacer', ours: 'Dans nos sorties', osm: 'Partout (OpenStreetMap)', none: 'Aucun lieu de ce nom', look: 'Recherche…', err: 'Recherche indisponible pour le moment', tour: 'sortie', clear: 'Retirer le repère', here: 'Le lieu cherché' },
+    en: { m3: '3D site', kw: 'By keyword', showAll: 'Show all on the map', places: 'places', noKw: 'No place matches all the words', clearAll: 'Clear', ours: 'In our tours', osm: 'Anywhere (OpenStreetMap)', none: 'No place by that name', look: 'Searching…', err: 'Search unavailable right now', tour: 'tour', clear: 'Remove marker', here: 'The place you searched' },
+    ru: { m3: '3D-объект', kw: 'По ключевым словам', showAll: 'Показать все на карте', places: 'мест', noKw: 'Нет мест по всем словам', clearAll: 'Очистить', ours: 'В наших экскурсиях', osm: 'Везде (OpenStreetMap)', none: 'Такого места нет', look: 'Поиск…', err: 'Поиск сейчас недоступен', tour: 'экскурсия', clear: 'Убрать метку', here: 'Найденное место' },
   }[LANG] || {};
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[֑-ׇ̀-ͯ]/g, '').replace(/[׳'"״\-–—.,()]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -26,6 +26,7 @@
 .ps-hit span{display:inline-grid;place-items:center;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 4px;border-radius:12px;background:#ffd98a;color:#2a1e08;font-size:12px;font-weight:900;border:2px solid #fff;box-shadow:0 2px 8px #000a;cursor:pointer}
 .psr .cr{padding:4px 10px 2px;font-size:10.5px;color:#8a94b8}.psr .cr a{color:#9ec5ff}
 .ps-pin span{display:inline-block;transform:translate(-50%,calc(-100% - 10px));white-space:nowrap;font-size:13px;font-weight:900;color:#2a1e08;background:#ffd98a;border:2px solid #fff;border-radius:9px;padding:2px 8px;box-shadow:0 3px 10px #000a}
+.ps-pin .ps3d{color:#2a1e08;background:#fff;border-radius:6px;padding:0 5px;text-decoration:none;margin-inline:3px}
 .ps-dot{width:18px;height:18px;border-radius:50%;background:#ff4d6d;border:3px solid #fff;box-shadow:0 0 0 0 #ff4d6d;animation:psp 1.6s infinite;transform:translate(-50%,-50%)}
 @keyframes psp{0%{box-shadow:0 0 0 0 #ff4d6daa}100%{box-shadow:0 0 0 18px #ff4d6d00}}
 @media (prefers-reduced-motion:reduce){.ps-dot{animation:none}}
@@ -48,24 +49,31 @@
     { he: 'דרוזים', rx: /דרוז/, w: ['דרוזים', 'דרוזי', 'druze', 'druzes'], f: tag('druze') },
     { he: 'תנ״ך', w: ['תנך', 'תנ״ך', 'מקרא', 'bible', 'biblique', 'biblical'], f: tag('bible') },
     { he: 'ארכאולוגיה', w: ['ארכאולוגיה', 'ארכיאולוגיה', 'archaeology', 'archeologie', 'fouilles', 'תל'], f: tag('archaeology') },
-    { he: 'בית שני', rx: /בית שני|הבית השני|הורדוס|חשמונא|המרד הגדול|מכבי/, w: ['בית שני', 'הבית השני', 'second temple', 'deuxieme temple', 'second temple', 'bayit 2', 'bayit2', 'beit 2', 'bait 2', 'bayit sheni', 'beit sheni', 'בית 2'], f: or(tag('second_temple'), per(/בית שני|הבית השני|הורדוס|הרודיאנ|הרודינ|חשמונא|המרד הגדול|חורבן בית שני/)) },
-    { he: 'בית ראשון', rx: /בית ראשון|ברזל|מלכי יהודה|מלכי ישראל|ממלכת/, w: ['בית ראשון', 'הבית הראשון', 'first temple', 'premier temple', 'bayit 1', 'bayit rishon', 'beit rishon', 'ברזל', 'iron age', 'age du fer', 'בית 1'], f: or(tag('iron_age'), per(/בית ראשון|ברזל|המקרא|מקראית|השופטים|ההתנחלות/)) },
-    { he: 'רומית', rx: /רומ/, w: ['רומי', 'רומית', 'רומאים', 'roman', 'romans', 'romain', 'romaine'], f: or(tag('hellenistic_roman'), per(/רומית|רומי/)) },
-    { he: 'ביזנטית', rx: /ביזנט/, w: ['ביזנטי', 'ביזנטית', 'byzantine', 'byzantin', 'byzantins'], f: or(tag('byzantine'), per(/ביזנט/)) },
-    { he: 'הלניסטית', rx: /הלניסט|יוונ/, w: ['הלניסטי', 'הלניסטית', 'יוונים', 'hellenistic', 'hellenistique', 'grec'], f: per(/הלניסט|הליניסט/) },
-    { he: 'חשמונאים', rx: /חשמונא|מכבי/, w: ['חשמונאים', 'חשמונאי', 'חשמונאית', 'hasmonean', 'hasmoneen', 'maccabees', 'macchabees'], f: per(/חשמונא/) },
+    { he: 'בית שני', eras: ['persian', 'hellenistic', 'hasmonean', 'herodian', 'roman<73'], rx: /בית שני|הבית השני|הורדוס|חשמונא|המרד הגדול|מכבי/, w: ['בית שני', 'הבית השני', 'second temple', 'deuxieme temple', 'second temple', 'bayit 2', 'bayit2', 'beit 2', 'bait 2', 'bayit sheni', 'beit sheni', 'בית 2'], f: or(tag('second_temple'), per(/בית שני|הבית השני|הורדוס|הרודיאנ|הרודינ|חשמונא|המרד הגדול|חורבן בית שני/)) },
+    { he: 'בית ראשון', eras: ['iron'], rx: /בית ראשון|ברזל|מלכי יהודה|מלכי ישראל|ממלכת/, w: ['בית ראשון', 'הבית הראשון', 'first temple', 'premier temple', 'bayit 1', 'bayit rishon', 'beit rishon', 'ברזל', 'iron age', 'age du fer', 'בית 1'], f: or(tag('iron_age'), per(/בית ראשון|ברזל|המקרא|מקראית|השופטים|ההתנחלות/)) },
+    { he: 'רומית', eras: ['roman', 'roman<73'], rx: /רומ/, w: ['רומי', 'רומית', 'רומאים', 'roman', 'romans', 'romain', 'romaine'], f: or(tag('hellenistic_roman'), per(/רומית|רומי/)) },
+    { he: 'ביזנטית', eras: ['byzantine'], rx: /ביזנט/, w: ['ביזנטי', 'ביזנטית', 'byzantine', 'byzantin', 'byzantins'], f: or(tag('byzantine'), per(/ביזנט/)) },
+    { he: 'הלניסטית', eras: ['hellenistic'], rx: /הלניסט|יוונ/, w: ['הלניסטי', 'הלניסטית', 'יוונים', 'hellenistic', 'hellenistique', 'grec'], f: per(/הלניסט|הליניסט/) },
+    { he: 'חשמונאים', eras: ['hasmonean'], rx: /חשמונא|מכבי/, w: ['חשמונאים', 'חשמונאי', 'חשמונאית', 'hasmonean', 'hasmoneen', 'maccabees', 'macchabees'], f: per(/חשמונא/) },
     { he: 'משנה ותלמוד', rx: /משנה|תלמוד/, w: ['משנה', 'תלמוד', 'mishna', 'mishnah', 'talmud'], f: per(/משנה|תלמוד/) },
-    { he: 'צלבנית', rx: /צלבנ/, w: ['צלבני', 'צלבנית', 'צלבנים', 'crusader', 'crusaders', 'croise', 'croises', 'croisade', 'croisades'], f: or(tag('crusader', 'crusaders'), per(/צלבנ/)) },
-    { he: 'ממלוכית / איובית', rx: /ממלוכ|איוב/, w: ['ממלוכי', 'ממלוכית', 'ממלוכים', 'איובי', 'איובית', 'mamluk', 'mamelouk', 'ayyubid', 'ayyoubide'], f: or(tag('ayyubid_mamluk'), per(/ממלוכ|איוב/)) },
-    { he: 'מוסלמית קדומה', rx: /אומיי|עבאס|פאטימ/, w: ['מוסלמית קדומה', 'early islamic', 'omeyyade', 'umayyad', 'אומיי', 'עבאסי'], f: per(/מוסלמית הקדומה|עבאס|פאטימ|הערבית/) },
-    { he: 'עות׳מאנית', rx: /עות.?מאנ|טורק/, w: ['עותמאני', 'עותמאנית', 'עות׳מאני', 'עות׳מאנית', 'טורקי', 'ottoman', 'ottomane', 'ottomans'], f: or(tag('ottoman'), per(/עות.?מאנ/)) },
+    { he: 'צלבנית', eras: ['crusader'], rx: /צלבנ/, w: ['צלבני', 'צלבנית', 'צלבנים', 'crusader', 'crusaders', 'croise', 'croises', 'croisade', 'croisades'], f: or(tag('crusader', 'crusaders'), per(/צלבנ/)) },
+    { he: 'ממלוכית / איובית', eras: ['mamluk'], rx: /ממלוכ|איוב/, w: ['ממלוכי', 'ממלוכית', 'ממלוכים', 'איובי', 'איובית', 'mamluk', 'mamelouk', 'ayyubid', 'ayyoubide'], f: or(tag('ayyubid_mamluk'), per(/ממלוכ|איוב/)) },
+    { he: 'מוסלמית קדומה', eras: ['early_islamic'], rx: /אומיי|עבאס|פאטימ/, w: ['מוסלמית קדומה', 'early islamic', 'omeyyade', 'umayyad', 'אומיי', 'עבאסי'], f: per(/מוסלמית הקדומה|עבאס|פאטימ|הערבית/) },
+    { he: 'עות׳מאנית', eras: ['ottoman'], rx: /עות.?מאנ|טורק/, w: ['עותמאני', 'עותמאנית', 'עות׳מאני', 'עות׳מאנית', 'טורקי', 'ottoman', 'ottomane', 'ottomans'], f: or(tag('ottoman'), per(/עות.?מאנ/)) },
     { he: 'מנדט', rx: /מנדט|בריט/, w: ['מנדט', 'הבריטים', 'בריטי', 'mandate', 'mandat', 'british', 'britannique'], f: or(tag('mandate'), per(/מנדט/)) },
-    { he: 'כנענית / ברונזה', rx: /כנענ|ברונזה/, w: ['כנעני', 'כנענית', 'כנענים', 'ברונזה', 'canaanite', 'cananeen', 'bronze'], f: per(/כנענ|ברונזה|האבות/) },
+    { he: 'כנענית / ברונזה', eras: ['canaanite', 'ebronze'], rx: /כנענ|ברונזה/, w: ['כנעני', 'כנענית', 'כנענים', 'ברונזה', 'canaanite', 'cananeen', 'bronze'], f: per(/כנענ|ברונזה|האבות/) },
     { he: 'מלחמת העצמאות', rx: /מלחמת העצמאות|תשח/, w: ['מלחמת העצמאות', 'תשח', 'independence', 'independance', '1948'], f: per(/מלחמת העצמאות/) },
   ].map(k => ({ ...k, w: k.w.map(norm).sort((a, b) => b.length - a.length) }));
+  const REG = [
+    { he: 'ירושלים', w: ['ירושלים', 'בירושלים', 'jerusalem', 'jérusalem', 'yerushalayim'], f: (la, lo) => Math.hypot((la - 31.7767) * 111, (lo - 35.2345) * 94.6) <= 20 },
+    { he: 'גליל', w: ['גליל', 'בגליל', 'הגליל', 'galilee', 'galilée'], f: (la, lo) => la >= 32.55 && la <= 33.35 && lo < 35.66 },
+    { he: 'גולן', w: ['גולן', 'בגולן', 'הגולן', 'golan'], f: (la, lo) => la >= 32.65 && lo >= 35.62 },
+    { he: 'נגב', w: ['נגב', 'בנגב', 'הנגב', 'negev', 'néguev'], f: (la, lo) => la < 31.35 },
+    { he: 'מדבר יהודה', w: ['מדבר יהודה', 'במדבר יהודה', 'ים המלח', 'judean desert', 'désert de judée', 'dead sea', 'mer morte'], f: (la, lo) => la >= 31.0 && la <= 31.95 && lo >= 35.3 && lo <= 35.6 },
+  ].map(k => ({ ...k, geo: true, w: k.w.map(norm) }));
   function parseKw(q) { // retire les mots-clés reconnus (expressions les plus longues d'abord) ; le reste = texte libre
     let rest = ' ' + q + ' '; const hit = [];
-    const words = KW.flatMap(k => k.w.map(w => [w, k])).sort((a, b) => b[0].length - a[0].length);
+    const words = KW.concat(REG).flatMap(k => k.w.map(w => [w, k])).sort((a, b) => b[0].length - a[0].length);
     for (const [w, k] of words) { const re = new RegExp('(^|\\s)(?:ו|ה|ב|של )?' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=\\s|$)'); if (re.test(rest)) { if (!hit.includes(k)) hit.push(k); rest = rest.replace(re, ' '); } }
     rest = rest.replace(/\s(כל|את|של|מימי|מתקופת|תקופת|ימי|בתקופת|ה|all|the|of|from|de|des|du|la|le|les|toutes|tous)(?=\s)/g, ' ').trim();
     return { hit, free: rest ? rest.split(' ').filter(t => t.length > 1) : [] };
@@ -80,31 +88,62 @@
     } catch (e) { exam = []; }
     return exam;
   }
+  let mons = null;
+  async function loadMons() {
+    if (mons) return mons; mons = [];
+    const yr0 = p => { const t = (p.dates && p.dates.he) || '', m = t.match(/\d+/); if (!m) return null; return /לפנה/.test(t.split(/[–-]/)[0]) ? -m[0] : +m[0]; };
+    // liste des sites 3D publiés = « otherSites » d'un site (la même liste que les liens « אתרים נוספים בתלת-ממד »)
+    let SITES3D = [];
+    try { const g = await (await fetch('sites3d/gamla/site.json', { cache: 'force-cache' })).json(); SITES3D = ['gamla', ...Object.keys(g.otherSites || {}).filter(k => k !== 'gamla')]; } catch (e) { return mons; }
+    const all = await Promise.all(SITES3D.map(site => Promise.all([fetch('sites3d/' + site + '/site.json', { cache: 'force-cache' }).then(r => r.json()), fetch('sites3d/' + site + '/geo.json', { cache: 'force-cache' }).then(r => r.json())]).then(([d, g]) => {
+      const a = g.anchors[site] || Object.values(g.anchors)[0]; if (!a) return [];
+      return (d.monuments || []).map(m => { const ps = (d.periods || []).filter(p => p.n >= (m.from || 1) && p.n <= (m.to || 99)), nm = (m.name && m.name.he) || '', tt = (m.text && m.text.he) || '';
+        return { mon: m, site, title: d.title, lat: a.lat, lon: a.lon, eras: ps.map(p => p.era === 'roman' && yr0(p) != null && yr0(p) <= 73 ? 'roman<73' : p.era), per: ps.map(p => (p.name && p.name.he) || ''), n0: m.from || 1,
+          nt: ' ' + norm(nm + ' ' + tt) + ' ', text: norm([d.title && d.title.he, nm, tt].join(' ')) }; });
+    }).catch(() => [])));
+    mons = all.flat(); return mons;
+  }
   function kwSearch(q) {
-    const { hit, free } = parseKw(q); if (!hit.length) return null;
+    const P = parseKw(q), free = P.free, geo = P.hit.filter(k => k.geo), hit = P.hit.filter(k => !k.geo); if (!hit.length && !geo.length) return null;
+    const inGeo = (la, lo) => geo.every(g => g.f(la, lo));
     // un mot-clé correspond par l'étiquette / la période du site, ou s'il est écrit dans un fait du site ;
     // preuve affichée = le fait qui contient le plus de mots-clés ; en tête, les sites où un même fait les contient tous
     const res = [];
     for (const x of exam) {
-      if (!free.every(t => x.text.includes(t))) continue;
+      if (!free.every(t => x.text.includes(t)) || !inGeo(x.s.lat, x.s.lon)) continue;
       let best = null, bestN = -1;
       for (const f of x.facts) { const n = hit.filter(k => k.rx && k.rx.test(f.n)).length; if (n > bestN) { bestN = n; best = f; } }
       const ok = hit.every(k => k.f(x.s) || (k.rx && x.facts.some(f => k.rx.test(f.n))));
       if (!ok) continue;
       res.push({ ...x, ev: bestN > 0 ? best.he : '', score: bestN === hit.length ? 2 : bestN > 0 ? 1 : 0 });
     }
-    res.sort((a, b) => b.score - a.score);
-    return { hit, free, res };
+    // monuments des sites 3D : époques du monument (début → fin) ; un type demandé doit être écrit dans son nom ou son texte
+    for (const m of (mons || [])) {
+      if (!free.every(t => m.text.includes(t)) || !inGeo(m.lat, m.lon)) continue;
+      const types = hit.filter(k => !k.eras), pers = hit.filter(k => k.eras);
+      if (!types.every(k => k.rx && k.rx.test(m.nt))) continue;
+      if (!pers.every(k => m.eras.some(e => k.eras.includes(e)) || (k.rx && k.rx.test(m.nt)))) continue;
+      const n = hit.filter(k => k.rx && k.rx.test(m.nt)).length;
+      res.push({ m3: m, ev: (m.mon.text && m.mon.text.he) || '', score: n === hit.length ? 2 : 1, lat: m.lat, lon: m.lon });
+    }
+    // site d'examen et monument 3D au même endroit : on garde le plus précis (monument), sauf meilleure preuve
+    const pos = r => r.m3 ? [r.lat, r.lon] : [r.s.lat, r.s.lon], out = [];
+    res.sort((a, b) => b.score - a.score || (a.m3 ? -1 : 1));
+    for (const r of res) { const [la, lo] = pos(r);
+      if (out.some(o => { const [ol, oo] = pos(o); return !o.m3 !== !r.m3 && Math.hypot((ol - la) * 111, (oo - lo) * 94.6) < 2 && o.score >= r.score; })) continue;
+      out.push(r); }
+    return { hit: hit.concat(geo), free, res: out };
   }
   let hl = null;
   function showAll(res) {
     const map = window.MDMap, L = window.L; if (!map || !L || !res.length) return;
     if (hl) map.removeLayer(hl);
-    hl = L.layerGroup(res.map((x, i) => L.marker([x.s.lat, x.s.lon], { keyboard: false, title: x.s.short || x.s.he, icon: L.divIcon({ className: 'ps-hit', iconSize: [0, 0], html: `<span>${i + 1}</span>` }) }).on('click', () => openExam(x)))).addTo(map);
-    map.flyToBounds(res.map(x => [x.s.lat, x.s.lon]), { padding: [60, 60], maxZoom: 13, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.9 });
+    hl = L.layerGroup(res.map((x, i) => L.marker(x.m3 ? [x.lat, x.lon] : [x.s.lat, x.s.lon], { keyboard: false, title: x.m3 ? ((x.m3.mon.name && x.m3.mon.name.he) || '') : (x.s.short || x.s.he), icon: L.divIcon({ className: 'ps-hit', iconSize: [0, 0], html: `<span>${i + 1}</span>` }) }).on('click', () => openExam(x)))).addTo(map);
+    map.flyToBounds(res.map(x => x.m3 ? [x.lat, x.lon] : [x.s.lat, x.s.lon]), { padding: [60, 60], maxZoom: 13, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.9 });
     close(); input.blur();
   }
   function openExam(x) {
+    if (x.m3) { const m = x.m3, nm = (m.mon.name && m.mon.name.he) || ''; go({ name: nm + ' — ' + ((m.title && m.title.he) || ''), lat: m.lat, lon: m.lon, link: 'site3d.html?site=' + encodeURIComponent(m.site) + '&period=' + m.n0 + '&q=' + encodeURIComponent(nm) }); return; }
     const s = x.s, r = x.r, p = { kind: 'exam', key: 'exam:' + r.id + ':' + s.id, id: 'exam:' + r.id + ':' + s.id, region: r.id, regionHe: r.he, emoji: r.emoji || '📝', site: s, title: s.short || s.he, lat: s.lat, lon: s.lon, placed: [{ name: s.short || s.he, lat: s.lat, lon: s.lon }] };
     const map = window.MDMap; if (map) map.flyTo([s.lat, s.lon], Math.max(map.getZoom(), 13), { duration: 0.6 });
     if (window.MDOpenPlace) window.MDOpenPlace(p);
@@ -123,7 +162,8 @@
   function renderKw(q, k) {
     items = k.res.slice(0, 40).map(x => ({ exam: x }));
     let h = `<div class="kwh"><span>🔎 ${esc(T.kw)}:</span>${k.hit.map(x => `<span class="chip">${esc(x.he)}</span>`).join('')}${k.free.map(t => `<span class="chip">“${esc(t)}”</span>`).join('')}${k.res.length ? `<button type="button" class="all" data-all="1">🗺️ ${esc(T.showAll)} (${k.res.length})</button>` : ''}</div>`;
-    h += k.res.length ? items.map((it, i) => { const s = it.exam.s, r = it.exam.r; return `<button type="button" role="option" id="psr${i}" data-i="${i}"><span class="ic" aria-hidden="true">${esc(r.emoji || '📝')}</span><span class="tx"><b>${i + 1}. ${esc(s.short || s.he)}</b><small>${esc(r.he)}${(s.periods || []).length ? ' · ' + esc(s.periods.slice(0, 3).join(' · ')) : ''}</small>${it.exam.ev ? `<small class="ev">${it.exam.score === 2 ? '✓ ' : ''}« ${esc(it.exam.ev)} »</small>` : ''}</span></button>`; }).join('') : `<div class="msg">${esc(T.noKw)}</div>`;
+    h += k.res.length ? items.map((it, i) => { if (it.exam.m3) { const m = it.exam.m3, ev = it.exam.ev; return `<button type="button" role="option" id="psr${i}" data-i="${i}"><span class="ic" aria-hidden="true">🏛️</span><span class="tx"><b>${i + 1}. ${esc((m.mon.name && m.mon.name.he) || '')} — ${esc((m.title && m.title.he) || m.site)}</b><small>${esc(T.m3)} · ${esc([...new Set(m.per)].slice(0, 3).join(' · '))}</small>${ev ? `<small class="ev">${it.exam.score === 2 ? '✓ ' : ''}« ${esc(ev.length > 170 ? ev.slice(0, 167) + '…' : ev)} »</small>` : ''}</span></button>`; }
+      const s = it.exam.s, r = it.exam.r; return `<button type="button" role="option" id="psr${i}" data-i="${i}"><span class="ic" aria-hidden="true">${esc(r.emoji || '📝')}</span><span class="tx"><b>${i + 1}. ${esc(s.short || s.he)}</b><small>📝 ${esc(r.he)}${(s.periods || []).length ? ' · ' + esc(s.periods.slice(0, 3).join(' · ')) : ''}</small>${it.exam.ev ? `<small class="ev">${it.exam.score === 2 ? '✓ ' : ''}« ${esc(it.exam.ev)} »</small>` : ''}</span></button>`; }).join('') : `<div class="msg">${esc(T.noKw)}</div>`;
     box.innerHTML = h; box.hidden = false; active = -1; input.setAttribute('aria-expanded', 'true'); lastKw = k;
   }
   let lastKw = null;
@@ -153,7 +193,7 @@
   }
   async function run(now) {
     const q = norm(input.value); if (q.length < 2) { close(); return; }
-    await Promise.all([loadOurs(), loadExam()]); lastQ = q;
+    await Promise.all([loadOurs(), loadExam(), loadMons()]); lastQ = q;
     const k = kwSearch(q); if (k) { renderKw(q, k); return; } lastKw = null;
     if (q.length < 3 && !now) { render(q, null, null); return; }
     render(q, null, 'look');
@@ -165,7 +205,7 @@
     if (pin) map.removeLayer(pin);
     pin = L.layerGroup([
       L.marker([p.lat, p.lon], { interactive: false, keyboard: false, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="ps-dot"></div>' }) }),
-      L.marker([p.lat, p.lon], { keyboard: false, title: T.clear, icon: L.divIcon({ className: 'ps-pin', iconSize: [0, 0], html: `<span>${esc(p.name)} ✕</span>` }) }).on('click', () => { map.removeLayer(pin); pin = null; })
+      L.marker([p.lat, p.lon], { keyboard: false, title: T.clear, icon: L.divIcon({ className: 'ps-pin', iconSize: [0, 0], html: `<span>${esc(p.name)}${p.link ? ` <a href="${esc(p.link)}" class="ps3d">🏛️ 3D</a>` : ''} ✕</span>` }) }).on('click', ev => { const t = ev.originalEvent && ev.originalEvent.target; if (t && t.closest && t.closest('.ps3d')) return; map.removeLayer(pin); pin = null; })
     ]).addTo(map);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (p.bb && p.bb[1] - p.bb[0] > 0.02) map.flyToBounds([[p.bb[0], p.bb[2]], [p.bb[1], p.bb[3]]], { maxZoom: 15, duration: reduce ? 0 : 0.9 });
@@ -180,7 +220,7 @@
     box = document.createElement('div'); box.className = 'psr'; box.id = 'psr'; box.hidden = true; box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', T.osm);
     input.parentElement.appendChild(box);
     input.setAttribute('role', 'combobox'); input.setAttribute('aria-controls', 'psr'); input.setAttribute('aria-expanded', 'false'); input.setAttribute('aria-autocomplete', 'list');
-    input.addEventListener('input', async () => { clearTimeout(timer); const q = norm(input.value); if (q.length < 2) return close(); await loadExam(); const k = kwSearch(q); if (k) { renderKw(q, k); return; } timer = setTimeout(() => run(false), 900); });
+    input.addEventListener('input', async () => { clearTimeout(timer); const q = norm(input.value); if (q.length < 2) return close(); await Promise.all([loadExam(), loadMons()]); const k = kwSearch(q); if (k) { renderKw(q, k); return; } timer = setTimeout(() => run(false), 900); });
     input.addEventListener('keydown', e => {
       if (e.key === 'Escape') return close();
       if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !box.hidden && items.length) { e.preventDefault(); active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; box.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === active)); input.setAttribute('aria-activedescendant', 'psr' + active); return; }
