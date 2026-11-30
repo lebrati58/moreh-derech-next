@@ -32,6 +32,16 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-11-30 — Carte d'Israël : rechercher n'importe quel endroit (branche `claude/recherche-lieux`)
+- Demande de Lionel : « un espace où on peut rechercher l'endroit ».
+- `public/place-search.js` : sous la barre de recherche de `map.html`, une liste « 📍 » apparaît pendant la frappe.
+  - En tête, « בסיורים שלנו » : nos arrêts déjà vérifiés (`places.json`).
+  - Ensuite, « בכל מקום » : n'importe quel endroit d'Israël via OpenStreetMap (Nominatim, `countrycodes=il,ps`).
+  - Toucher un résultat amène la carte à l'endroit, pose un repère nommé (✕ pour le retirer) et vide le filtre pour que tous les pins reviennent.
+  - Clavier : ↑ ↓ Entrée Échap ; lecteurs d'écran : combobox et listbox.
+- Règles Nominatim respectées : au plus 1 requête par seconde, envoyée seulement après 0,9 s sans frappe ou sur Entrée ; résultats en cache ; crédit OSM affiché.
+- Tests : `e2e:map` (5 vérifications de plus, réponse Nominatim simulée), qui passe en navigateur. Pas encore vérifié sur un vrai téléphone ni avec le vrai Nominatim : l'environnement de test n'a pas accès au réseau. SW v118.
+
 ### 2026-11-29 (soir, 3) — Carte d'Israël : frise du temps à 3 étages (branche `claude/frise-carte-3-etages`)
 - Demande de Lionel : « 3 couches » sur la frise de la carte.
 - `israel-timeline.js` :
