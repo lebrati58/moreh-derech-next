@@ -144,20 +144,24 @@ const sqP = `SELECT ?p ?he ?place ?placeHe ?coord ?links ?died ?prec ?cal ?art ?
 let PW = null;
 for (let i = 0; i < 3 && !PW; i++) { try { const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(sqP), { headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' } }); if (r.ok) PW = await r.json(); else { console.log('Wikidata personnes HTTP', r.status); await sleep(10000); } } catch (e) { console.log('Wikidata personnes', e.message); await sleep(10000); } }
 let gAdded = 0, gMatched = 0;
+const EXCL = new Set(['ברוך גולדשטיין']); // auteur d'un massacre : pas parmi les « grands »
+const nq = v => nk(String(v || '').replace(/["'׳״]/g, '')).replace(/יי/g, 'י').replace(/וו/g, 'ו');
 if (PW) {
   const ppl = new Map();
   for (const b of PW.results.bindings) {
     const qid = b.p.value.split('/').pop(); if (ppl.has(qid)) continue;
     if (b.jew.value !== 'true' && b.isr.value !== 'true') continue;
+    if (EXCL.has(b.he.value)) continue;
     const m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(b.coord.value); if (!m) continue;
     ppl.set(qid, { qid, he: b.he.value, place: b.place.value.split('/').pop(), placeHe: b.placeHe?.value || '', lat: +m[2], lon: +m[1], links: +b.links.value,
       died: b.died && b.prec?.value === '11' && /Q1985727$/.test(b.cal?.value || '') ? b.died.value : null, art: b.art ? decodeURIComponent(b.art.value.split('/wiki/').pop()).replace(/_/g, ' ') : null, rabbi: b.rabbi.value === 'true', jew: b.jew.value === 'true' });
   }
   const perPlace = {};
   for (const x of [...ppl.values()].sort((a, b) => b.links - a.links)) {
+    if (!x.died || +x.died.slice(0, 4) < 1800) continue; // figures antiques : couvertes par OSM et le modèle des צדיקים (lieu P119 souvent une ville)
     // tombe déjà sur la carte (ex. « קבר הרצל » sur le mont Herzl) : on la complète
-    const last = x.he.split(' ').pop(), full = nk(x.he);
-    const o = out.find(g => (g.rel === 'jewish' || g.rel === 'unknown') && dist(g, x) < 2500 && [g.n.he, g.n.name].some(v => { if (!v) return false; const c = nk(v.replace(/^(קבר|ציון|קברי)\s+/, '')); const L = nk(last); return L.length >= 3 && c.includes(L); }));
+    const last = x.he.split(' ').pop();
+    const o = out.find(g => (g.rel === 'jewish' || g.rel === 'unknown') && dist(g, x) < 6000 && [g.n.he, g.n.name].some(v => { if (!v) return false; const c = nq(v.replace(/^(קבר|ציון|קברי)\s+/, '')); const L = nq(last).replace(/^בן /, ''); return L.length >= 3 && c.includes(L); }));
     if (o) { o.who = x.qid; if (!o.wp && x.art) o.wp = 'he:' + x.art; if (!o.died && x.died) o.died = x.died.slice(0, 10); if (x.rabbi) o._rabbi = 1; gMatched++; continue; }
     const k = perPlace[x.place] = (perPlace[x.place] || 0) + 1, a = k * 2.4, r = 0.00009 * Math.sqrt(k); // pas la vraie tombe : léger décalage autour du cimetière
     const g = { id: 'q' + x.qid.slice(1), lat: +(x.lat + r * Math.sin(a)).toFixed(5), lon: +(x.lon + r * Math.cos(a)).toFixed(5), n: { he: 'קבר ' + x.he }, rel: x.jew ? 'jewish' : 'unknown', src: 'wikidata', who: x.qid, great: 1 };
