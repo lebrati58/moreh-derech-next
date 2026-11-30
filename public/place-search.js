@@ -74,9 +74,12 @@
   function parseKw(q) { // retire les mots-clés reconnus (expressions les plus longues d'abord) ; le reste = texte libre
     let rest = ' ' + q + ' '; const hit = [];
     const words = KW.concat(REG).flatMap(k => k.w.map(w => [w, k])).sort((a, b) => b[0].length - a[0].length);
-    for (const [w, k] of words) { const re = new RegExp('(^|\\s)(?:ו|ה|ב|של )?' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=\\s|$)'); if (re.test(rest)) { if (!hit.includes(k)) hit.push(k); rest = rest.replace(re, ' '); } }
-    rest = rest.replace(/\s(כל|את|של|מימי|מתקופת|תקופת|ימי|בתקופת|ה|all|the|of|from|de|des|du|la|le|les|toutes|tous)(?=\s)/g, ' ').trim();
-    return { hit, free: rest ? rest.split(' ').filter(t => t.length > 1) : [] };
+    for (const [w, k] of words) { const re = new RegExp('(^|\\s)(?:ו|ה|ב|של )?' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (/[a-z]$/.test(w) ? 's?' : '') + '(?=\\s|$)'); if (re.test(rest)) { if (!hit.includes(k)) hit.push(k); rest = rest.replace(re, ' '); } }
+    const QW = /\s(מתי|מה|מהו|מהי|מהם|מהן|מי|מיהו|מיהי|איפה|היכן|איזה|איזו|אילו|באיזה|באיזו|למה|מדוע|איך|כיצד|כמה|האם|where|when|what|who|which|why|how|ou|quand|quoi|qui|quel|quelle|quels|quelles|pourquoi|comment|combien|est ce que)(?=\s)/g;
+    const question = QW.test(rest); rest = rest.replace(QW, ' ');
+    for (let i = 0; i < 2; i++) rest = rest.replace(/\s(כל|את|של|מימי|מתקופת|תקופת|ימי|בתקופת|ה|יש|היו|היה|הייתה|נמצא|נמצאת|נמצאים|נמצאו|עם|על|אל|לי|is|are|was|were|there|in|a|an|all|the|of|from|de|des|du|la|le|les|il|y|a|sont|est|toutes|tous|un|une|en|dans)(?=\s)/g, ' ');
+    rest = rest.trim();
+    return { hit, question, free: rest ? rest.split(' ').filter(t => t.length > 1) : [] };
   }
   let exam = null;
   async function loadExam() {
@@ -103,23 +106,24 @@
     }).catch(() => [])));
     mons = all.flat(); return mons;
   }
+  const has = (txt, t) => txt.includes(t) || (t.length > 3 && /^[הבולמש]/.test(t) && txt.includes(t.slice(1))); // « בקיסריה » trouve « קיסריה »
   function kwSearch(q) {
-    const P = parseKw(q), free = P.free, geo = P.hit.filter(k => k.geo), hit = P.hit.filter(k => !k.geo); if (!hit.length && !geo.length) return null;
+    const P = parseKw(q), free = P.free, geo = P.hit.filter(k => k.geo), hit = P.hit.filter(k => !k.geo); if (!hit.length && !geo.length && !(P.question && free.length)) return null;
     const inGeo = (la, lo) => geo.every(g => g.f(la, lo));
     // un mot-clé correspond par l'étiquette / la période du site, ou s'il est écrit dans un fait du site ;
     // preuve affichée = le fait qui contient le plus de mots-clés ; en tête, les sites où un même fait les contient tous
     const res = [];
     for (const x of exam) {
-      if (!free.every(t => x.text.includes(t)) || !inGeo(x.s.lat, x.s.lon)) continue;
+      if (!free.every(t => has(x.text, t)) || !inGeo(x.s.lat, x.s.lon)) continue;
       let best = null, bestN = -1;
-      for (const f of x.facts) { const n = hit.filter(k => k.rx && k.rx.test(f.n)).length; if (n > bestN) { bestN = n; best = f; } }
+      for (const f of x.facts) { const n = hit.filter(k => k.rx && k.rx.test(f.n)).length + free.filter(t => has(f.n, t)).length; if (n > bestN) { bestN = n; best = f; } }
       const ok = hit.every(k => k.f(x.s) || (k.rx && x.facts.some(f => k.rx.test(f.n))));
       if (!ok) continue;
-      res.push({ ...x, ev: bestN > 0 ? best.he : '', score: bestN === hit.length ? 2 : bestN > 0 ? 1 : 0 });
+      res.push({ ...x, ev: bestN > 0 ? best.he : '', score: bestN === hit.length + free.length ? 2 : bestN > 0 ? 1 : 0 });
     }
     // monuments des sites 3D : époques du monument (début → fin) ; un type demandé doit être écrit dans son nom ou son texte
     for (const m of (mons || [])) {
-      if (!free.every(t => m.text.includes(t)) || !inGeo(m.lat, m.lon)) continue;
+      if (!free.every(t => has(m.text, t)) || !inGeo(m.lat, m.lon)) continue;
       const types = hit.filter(k => !k.eras), pers = hit.filter(k => k.eras);
       if (!types.every(k => k.rx && k.rx.test(m.nt))) continue;
       if (!pers.every(k => m.eras.some(e => k.eras.includes(e)) || (k.rx && k.rx.test(m.nt)))) continue;
@@ -135,12 +139,13 @@
     return { hit: hit.concat(geo), free, res: out };
   }
   let hl = null;
-  function showAll(res) {
-    const map = window.MDMap, L = window.L; if (!map || !L || !res.length) return;
+  function showAll(res, auto) {
+    const map = window.MDMap, L = window.L; if (!map || !L) return;
+    if (!res.length) { if (hl) { map.removeLayer(hl); hl = null; } return; }
     if (hl) map.removeLayer(hl);
     hl = L.layerGroup(res.map((x, i) => L.marker(x.m3 ? [x.lat, x.lon] : [x.s.lat, x.s.lon], { keyboard: false, title: x.m3 ? ((x.m3.mon.name && x.m3.mon.name.he) || '') : (x.s.short || x.s.he), icon: L.divIcon({ className: 'ps-hit', iconSize: [0, 0], html: `<span>${i + 1}</span>` }) }).on('click', () => openExam(x)))).addTo(map);
     map.flyToBounds(res.map(x => x.m3 ? [x.lat, x.lon] : [x.s.lat, x.s.lon]), { padding: [60, 60], maxZoom: 13, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.9 });
-    close(); input.blur();
+    if (!auto) { close(); input.blur(); }
   }
   function openExam(x) {
     if (x.m3) { const m = x.m3, nm = (m.mon.name && m.mon.name.he) || ''; go({ name: nm + ' — ' + ((m.title && m.title.he) || ''), lat: m.lat, lon: m.lon, link: 'site3d.html?site=' + encodeURIComponent(m.site) + '&period=' + m.n0 + '&q=' + encodeURIComponent(nm) }); return; }
@@ -166,7 +171,8 @@
       const s = it.exam.s, r = it.exam.r; return `<button type="button" role="option" id="psr${i}" data-i="${i}"><span class="ic" aria-hidden="true">${esc(r.emoji || '📝')}</span><span class="tx"><b>${i + 1}. ${esc(s.short || s.he)}</b><small>📝 ${esc(r.he)}${(s.periods || []).length ? ' · ' + esc(s.periods.slice(0, 3).join(' · ')) : ''}</small>${it.exam.ev ? `<small class="ev">${it.exam.score === 2 ? '✓ ' : ''}« ${esc(it.exam.ev)} »</small>` : ''}</span></button>`; }).join('') : `<div class="msg">${esc(T.noKw)}</div>`;
     box.innerHTML = h; box.hidden = false; active = -1; input.setAttribute('aria-expanded', 'true'); lastKw = k;
   }
-  let lastKw = null;
+  let lastKw = null, autoT = null;
+  function clearHits() { if (hl && window.MDMap) { window.MDMap.removeLayer(hl); hl = null; } }
   function render(q, osm, state) {
     const mine = (ours || []).filter(p => p.key.includes(q)).slice(0, 5);
     items = [...mine.map(p => ({ ...p, ic: '🧭' })), ...(osm || []).map(p => ({ ...p, ic: '📍' }))];
@@ -220,7 +226,9 @@
     box = document.createElement('div'); box.className = 'psr'; box.id = 'psr'; box.hidden = true; box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', T.osm);
     input.parentElement.appendChild(box);
     input.setAttribute('role', 'combobox'); input.setAttribute('aria-controls', 'psr'); input.setAttribute('aria-expanded', 'false'); input.setAttribute('aria-autocomplete', 'list');
-    input.addEventListener('input', async () => { clearTimeout(timer); const q = norm(input.value); if (q.length < 2) return close(); await Promise.all([loadExam(), loadMons()]); const k = kwSearch(q); if (k) { renderKw(q, k); return; } timer = setTimeout(() => run(false), 900); });
+    input.addEventListener('input', async () => { clearTimeout(timer); clearTimeout(autoT); const q = norm(input.value); if (q.length < 2) { clearHits(); return close(); } await Promise.all([loadExam(), loadMons()]); if (norm(input.value) !== q) return; const k = kwSearch(q);
+      if (k) { renderKw(q, k); autoT = setTimeout(() => { if (lastKw === k) showAll(k.res, true); }, 700); return; } // la carte se filtre toute seule sur les résultats
+      clearHits(); timer = setTimeout(() => run(false), 900); });
     input.addEventListener('keydown', e => {
       if (e.key === 'Escape') return close();
       if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !box.hidden && items.length) { e.preventDefault(); active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; box.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === active)); input.setAttribute('aria-activedescendant', 'psr' + active); return; }
@@ -230,5 +238,5 @@
     document.addEventListener('pointerdown', e => { if (!box.hidden && !box.contains(e.target) && e.target !== input) close(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.MDPlaceSearch = { run: () => run(true), go, parseKw: q => { const r = parseKw(norm(q)); return { hit: r.hit.map(k => k.he), free: r.free }; }, clearHits: () => { if (hl && window.MDMap) { window.MDMap.removeLayer(hl); hl = null; } } };
+  window.MDPlaceSearch = { run: () => run(true), go, parseKw: q => { const r = parseKw(norm(q)); return { hit: r.hit.map(k => k.he), free: r.free }; }, clearHits, isKw: q => !!(exam && exam.length && kwSearch(norm(q))) };
 })();

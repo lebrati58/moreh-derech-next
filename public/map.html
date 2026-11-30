@@ -426,7 +426,10 @@ function buildChips(){
   $('chips').addEventListener('click',function(e){var b=e.target.closest('[data-region]');if(!b)return;filter.region=b.dataset.region;
     $('chips').querySelectorAll('[data-region]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});filterDot();render(true);});
   $('theme').addEventListener('change',function(e){filter.theme=e.target.value;filterDot();render(true);});
-  var t;$('q').addEventListener('input',function(e){clearTimeout(t);t=setTimeout(function(){filter.q=norm(e.target.value);render(true);},120);});
+  var t;$('q').addEventListener('input',function(e){clearTimeout(t);t=setTimeout(function(){var v=e.target.value;filter.q=norm(v);
+    // phrase ou question reconnue (« בתי כנסת בית שני ירושלים », « איפה… ») : la carte montre les résultats numérotés, sans zoom intermédiaire
+    var kw=window.MDPlaceSearch&&window.MDPlaceSearch.isKw&&window.MDPlaceSearch.isKw(v);
+    render(!kw&&filter.q.length>=3);},kwDelay());});
   $('q').addEventListener('keydown',function(e){if(e.key==='Enter'){var v=visible();if(v.length===1){$('q').blur();openTour(v[0].id);}else $('q').blur();}});
 }
 /* menu « ⋯ » et filtres repliables : l'en-tête tient sur deux rangées */
@@ -434,6 +437,7 @@ function toggle(btn,panel,open){open=open==null?panel.hidden:open;panel.hidden=!
 $('moreBtn').addEventListener('click',function(){toggle($('moreBtn'),$('morePanel'));if(!$('morePanel').hidden)toggle($('filtBtn'),$('chips'),false);});
 $('filtBtn').addEventListener('click',function(){toggle($('filtBtn'),$('chips'));if(!$('chips').hidden)toggle($('moreBtn'),$('morePanel'),false);});
 document.addEventListener('click',function(e){if(!$('morePanel').hidden&&!e.target.closest('#morePanel,#moreBtn'))toggle($('moreBtn'),$('morePanel'),false);});
+function kwDelay(){return 250;}
 function filterDot(){$('filtBtn').querySelector('.on-dot').hidden=filter.region==='all'&&filter.theme==='all';}
 function visible(){return tours.filter(function(t){
   if(t.road?!on('road'):!on('quiz'))return false;
