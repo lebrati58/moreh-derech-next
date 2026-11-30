@@ -255,6 +255,14 @@ const nSyn = await page.locator('#psr [data-i]').count();
 { const t = await page.textContent('#psr'), first = await page.textContent('#psr [data-i="0"]'); ok(nSyn >= 5 && ['עיר דוד', 'גמלא', 'מצדה', 'הרודיון'].every(x => t.includes(x)) && first.includes('✓') && t.includes('🏛️'), 'mots-clés : synagogues du Second Temple — ' + nSyn + ' lieux (Cité de David, Gamla, Massada, Hérodion…), sites 3D compris, preuve affichée'); }
 await page.fill('#q', 'בית כנסת בית שני ירושלים'); await page.waitForTimeout(400);
 { const t = await page.textContent('#psr'); ok(t.includes('עיר דוד') && t.includes('הרודיון') && !t.includes('גמלא') && t.includes('ירושלים'), 'mots-clés : « … ירושלים » = région de Jérusalem (20 km) : Cité de David, Hérodion, pas Gamla'); }
+// la carte se filtre toute seule, même en tapant lettre par lettre (avant : zoom sur des épingles « בית… » au Liban)
+await page.fill('#q', ''); await page.waitForTimeout(300); await page.click('#q'); await page.keyboard.type('בית שני בית כנסת ירושלים', { delay: 60 }); await page.waitForTimeout(2000);
+{ const c = await page.evaluate(() => window.MDMap.getCenter()); ok(await page.locator('.ps-hit').count() >= 2 && Math.hypot((c.lat - 31.75) * 111, (c.lng - 35.23) * 94.6) < 25, 'mots-clés : la carte va seule sur les résultats de Jérusalem (centre ' + c.lat.toFixed(2) + ',' + c.lng.toFixed(2) + ')'); }
+{ const q = await page.evaluate(() => [window.MDPlaceSearch.parseKw('איפה יש בתי כנסת מימי בית שני'), window.MDPlaceSearch.parseKw('מתי נבנתה קיסריה'), window.MDPlaceSearch.parseKw('où sont les mosaïques byzantines')]);
+  ok(q[0].hit.join('+') === 'בתי כנסת+בית שני' && !q[0].free.length && q[1].free.join('+') === 'נבנתה+קיסריה' && q[2].hit.join('+') === 'פסיפסים+ביזנטית' && !q[2].free.length, 'questions : מתי / איפה / où… retirés, pluriels reconnus'); }
+await page.fill('#q', 'מתי נבנתה קיסריה'); await page.waitForTimeout(400);
+ok((await page.textContent('#psr')).includes('קיסריה'), 'question libre « מתי נבנתה קיסריה » : réponses tirées du cours');
+await page.evaluate(() => window.MDPlaceSearch.clearHits());
 await page.fill('#q', 'כל בתי הכנסת מימי בית שני'); await page.waitForTimeout(400);
 await shot('10f-mots-cles');
 await page.click('#psr [data-all]'); await page.waitForTimeout(1200);

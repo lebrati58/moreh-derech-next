@@ -32,6 +32,12 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 30/11/2026 (soir) — Carte : la recherche filtre la carte toute seule + questions (Claude)
+- Bug signalé par Lionel : « בית שני בית כנסת ירושלים » affichait le Liban/la Syrie. Cause : en tapant, le filtre texte de la carte zoomait sur les épingles qui contenaient le début (« בית… », dont des lieux du Coran hors d'Israël), puis la phrase complète ne donnait plus aucune épingle, donc la carte restait là.
+- Correction : quand la phrase est reconnue (mots-clés ou question), les résultats numérotés s'affichent et la carte va dessus toute seule (0,7 s après la frappe), sans fermer la liste. Le filtre texte ne zoome plus pendant une recherche par mots-clés, ni sous 3 lettres.
+- Questions : מתי, מה, מי, איפה, היכן, איזה, אילו, למה, איך, כמה, האם (et where/when/who…, où/quand/qui/quoi…) sont retirés. Une question sans mot-clé reconnu cherche ses mots dans les sites et les faits du cours (« מתי נבנתה קיסריה »). « בקיסריה » trouve « קיסריה ». Pluriels français/anglais reconnus (« mosaïques byzantines »).
+- Tests : `e2e:map` vert (3 vérifications de plus, dont la frappe lettre par lettre). Pas encore vérifié sur un vrai téléphone. SW v124, place-search.js?v=3.
+
 ### 2026-11-30 (2) — Frise : l'époque musulmane par dynastie ; recherche par mots-clés étendue aux monuments 3D (branche `claude/frise-islam-precise`)
 - **Frise de la carte**, ère « אסלאם וצלבנים » découpée selon le tableau du cours (שיעור 32–33, ד״ר אייל מירון), avec années et capitale : הכיבוש המוסלמי · אומיים (דמשק) · עבאסים (בגדד) · פאטימים (קהיר) · סלג׳וקים · צלבנים I · איובים · צלבנים II (עכו) · ממלוכים.
   - Les tranches sans événement (Abbassides, Seldjoukides) affichent « אין עדיין אירוע מתוארך בקורס » : rien n'est inventé.
