@@ -6,10 +6,10 @@ import { eraColor } from './era-timeline.js';
 
 const LANG = (document.documentElement.lang || 'he').slice(0, 2);
 const L = {
-  he: { quakes: 'רעידות אדמה', kg: 'מסע בני ישראל במפות', battles: 'קרבות', more: 'לפרטים נוספים', src: 'מקור', title: 'ציר הזמן', hide: 'הסתרת ציר הזמן', show: 'ציר הזמן', prev: 'האירוע הקודם', next: 'האירוע הבא', tradition: 'מסורת', d3: '🏛️ בתלת-ממד', tour: '🧭 פתיחת סיור', where: 'מיקום', bce: 'לפנה״ס', ce: 'לסה״נ', c: 'כ-' },
-  fr: { quakes: 'Tremblements de terre', kg: 'Le voyage des Hébreux en cartes', battles: 'Batailles', more: 'En savoir plus', src: 'Source', title: 'Frise du temps', hide: 'Masquer la frise', show: 'Frise du temps', prev: 'Événement précédent', next: 'Événement suivant', tradition: 'Tradition', d3: '🏛️ En 3D', tour: '🧭 Ouvrir la sortie', where: 'Position', bce: 'av. J.-C.', ce: 'apr. J.-C.', c: 'vers ' },
-  en: { quakes: 'Earthquakes', kg: 'The Hebrews’ journey in maps', battles: 'Battles', more: 'More details', src: 'Source', title: 'Timeline', hide: 'Hide timeline', show: 'Timeline', prev: 'Previous event', next: 'Next event', tradition: 'Tradition', d3: '🏛️ In 3D', tour: '🧭 Open tour', where: 'Position', bce: 'BCE', ce: 'CE', c: 'c. ' },
-  ru: { quakes: 'Землетрясения', kg: 'Путь евреев на картах', battles: 'Сражения', more: 'Подробнее', src: 'Источник', title: 'Лента времени', hide: 'Скрыть ленту', show: 'Лента времени', prev: 'Предыдущее событие', next: 'Следующее событие', tradition: 'Предание', d3: '🏛️ В 3D', tour: '🧭 Открыть маршрут', where: 'Место', bce: 'до н. э.', ce: 'н. э.', c: 'ок. ' },
+  he: { empty: 'אין עדיין אירוע מתוארך בקורס לתקופה הזו', quakes: 'רעידות אדמה', kg: 'מסע בני ישראל במפות', battles: 'קרבות', more: 'לפרטים נוספים', src: 'מקור', title: 'ציר הזמן', hide: 'הסתרת ציר הזמן', show: 'ציר הזמן', prev: 'האירוע הקודם', next: 'האירוע הבא', tradition: 'מסורת', d3: '🏛️ בתלת-ממד', tour: '🧭 פתיחת סיור', where: 'מיקום', bce: 'לפנה״ס', ce: 'לסה״נ', c: 'כ-' },
+  fr: { empty: 'Pas encore d’événement daté dans le cours pour cette période', quakes: 'Tremblements de terre', kg: 'Le voyage des Hébreux en cartes', battles: 'Batailles', more: 'En savoir plus', src: 'Source', title: 'Frise du temps', hide: 'Masquer la frise', show: 'Frise du temps', prev: 'Événement précédent', next: 'Événement suivant', tradition: 'Tradition', d3: '🏛️ En 3D', tour: '🧭 Ouvrir la sortie', where: 'Position', bce: 'av. J.-C.', ce: 'apr. J.-C.', c: 'vers ' },
+  en: { empty: 'No dated event from the course for this period yet', quakes: 'Earthquakes', kg: 'The Hebrews’ journey in maps', battles: 'Battles', more: 'More details', src: 'Source', title: 'Timeline', hide: 'Hide timeline', show: 'Timeline', prev: 'Previous event', next: 'Next event', tradition: 'Tradition', d3: '🏛️ In 3D', tour: '🧭 Open tour', where: 'Position', bce: 'BCE', ce: 'CE', c: 'c. ' },
+  ru: { empty: 'В курсе пока нет датированных событий этого периода', quakes: 'Землетрясения', kg: 'Путь евреев на картах', battles: 'Сражения', more: 'Подробнее', src: 'Источник', title: 'Лента времени', hide: 'Скрыть ленту', show: 'Лента времени', prev: 'Предыдущее событие', next: 'Следующее событие', tradition: 'Предание', d3: '🏛️ В 3D', tour: '🧭 Открыть маршрут', where: 'Место', bce: 'до н. э.', ce: 'н. э.', c: 'ок. ' },
 }[LANG] || {};
 const ERA = {
   he: { hasmonean: 'החשמונאים', canaanite: 'כנען', iron: 'ימי המקרא', persian: 'פרס', herodian: 'הורדוס', roman: 'רומא', byzantine: 'ביזנטיון', early_islamic: 'האסלאם הקדום', crusader: 'הצלבנים', mamluk: 'האיובים והממלוכים', ottoman: 'העות׳מאנים', mandate: 'המנדט', israel: 'מדינת ישראל' },
@@ -28,6 +28,20 @@ const BIG = [
 // icône « sismographe » des tremblements de terre (dessinée, pas un émoji : identique sur tous les téléphones)
 const QK = '<svg class="qk" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7h5l2-6 3 12 3-10 2 7 2-3h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const bigOf = era => Math.max(0, BIG.findIndex(b => b.eras.includes(era)));
+// « אסלאם וצלבנים » découpé par dynastie, d'après le tableau du cours (שיעור 32–33, ד״ר אייל מירון)
+const SUBS = [
+  { k: 'conquest', era: 'early_islamic', to: 661, y: '638–661', he: 'הכיבוש המוסלמי', fr: 'Conquête musulmane', en: 'Muslim conquest', ru: 'Мусульманское завоевание' },
+  { k: 'umayyad', era: 'early_islamic', to: 750, y: '661–750', cap: { he: 'דמשק', fr: 'Damas', en: 'Damascus', ru: 'Дамаск' }, he: 'אומיים', fr: 'Omeyyades', en: 'Umayyads', ru: 'Омейяды' },
+  { k: 'abbasid', era: 'early_islamic', to: 969, y: '750–969', cap: { he: 'בגדד', fr: 'Bagdad', en: 'Baghdad', ru: 'Багдад' }, he: 'עבאסים', fr: 'Abbassides', en: 'Abbasids', ru: 'Аббасиды' },
+  { k: 'fatimid', era: 'early_islamic', to: 1071, y: '969–1071', cap: { he: 'קהיר', fr: 'Le Caire', en: 'Cairo', ru: 'Каир' }, he: 'פאטימים', fr: 'Fatimides', en: 'Fatimids', ru: 'Фатимиды' },
+  { k: 'seljuk', era: 'early_islamic', to: 1099, y: '1071–1098', cap: { he: 'איספהאן', fr: 'Ispahan', en: 'Isfahan', ru: 'Исфахан' }, he: 'סלג׳וקים', fr: 'Seldjoukides', en: 'Seljuks', ru: 'Сельджуки' },
+  { k: 'crusader1', era: 'crusader', to: 1187, y: '1099–1187', cap: { he: 'ירושלים', fr: 'Jérusalem', en: 'Jerusalem', ru: 'Иерусалим' }, he: 'צלבנים I', fr: 'Croisés I', en: 'Crusaders I', ru: 'Крестоносцы I' },
+  { k: 'ayyubid', era: 'mamluk', to: 1260, y: '1187–1260', cap: { he: 'קהיר', fr: 'Le Caire', en: 'Cairo', ru: 'Каир' }, he: 'איובים', fr: 'Ayyoubides', en: 'Ayyubids', ru: 'Айюбиды' },
+  { k: 'crusader2', era: 'crusader', to: 1292, y: '1192–1291', cap: { he: 'עכו', fr: 'Acre', en: 'Acre', ru: 'Акко' }, he: 'צלבנים II', fr: 'Croisés II', en: 'Crusaders II', ru: 'Крестоносцы II' },
+  { k: 'mamluk', era: 'mamluk', to: 1518, y: '1260–1516/17', cap: { he: 'קהיר', fr: 'Le Caire', en: 'Cairo', ru: 'Каир' }, he: 'ממלוכים', fr: 'Mamelouks', en: 'Mamluks', ru: 'Мамлюки' }];
+const subOf = e => (SUBS.find(x => x.era === e.era && e.year < x.to) || SUBS.filter(x => x.era === e.era).pop()).k;
+const keyOf = e => bigOf(e.era) === 3 ? subOf(e) : e.era;
+const keyBig = k => { const x = SUBS.find(s => s.k === k); return x ? 3 : bigOf(k); };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // références « 4.1–83 », « 15.331–341 » : gardées de gauche à droite dans un texte hébreu
 const num = h => h.replace(/\d+(?:[.:]\d+)*(?:[–-]\d+(?:[.:]\d+)*)?/g, m => /[.:–-]/.test(m) ? `<bdi dir="ltr">${m}</bdi>` : m);
@@ -63,6 +77,10 @@ body.list-view .itl,body.itl-sheet .itl{display:none}
 .itl .lv.per .itl-chips{flex:1 1 0;width:0;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.itl .lv.per .itl-chips::-webkit-scrollbar{display:none}
 .itl .lv.per .tools{flex:none;display:flex;gap:3px}.itl .lv.per .tools .nav{width:31px;height:32px;margin:0;font-size:14px;padding:0;border-radius:9px}
 .itl .lv.per .itl-chips button{all:unset;flex:none;cursor:pointer;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:900;background:color-mix(in srgb,var(--c) 30%,#121b3f);color:#fff;border:1px solid color-mix(in srgb,var(--c) 70%,transparent)}
+.itl .lv.per .itl-chips button i{display:block;font-style:normal;font-size:9.5px;font-weight:800;opacity:.85;line-height:1.1}
+.itl .lv.per .itl-chips button.none{opacity:.55;border-style:dashed}
+.itl .ev-empty{align-self:center;padding:10px 14px;font-size:12.5px;font-weight:800;color:#c9d1ee;white-space:normal}
+.itl .ev-empty[hidden]{display:none}
 .itl .lv.per .itl-chips button[aria-pressed=true]{background:var(--c);color:var(--ink);box-shadow:0 0 0 2px #fff}
 .itl .lv.per .itl-chips.swap{animation:itlswap .35s ease-out}@keyframes itlswap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .itl .lv.big{padding-top:5px}
@@ -130,23 +148,26 @@ async function start() {
   show(store.get('mdl_itl') !== '0');
 
   const layer = Lf.layerGroup().addTo(map);
-  let cur = -1, selEra = E[0].era, battleOnly = false, quakeOnly = false;
+  let cur = -1, selEra = keyOf(E[0]), battleOnly = false, quakeOnly = false;
   const vis = i => (!battleOnly || E[i].battle) && (!quakeOnly || E[i].quake);
   // les 3 étages : grande ère → époque → événements de l'époque
   function levels(swap) {
-    const bi = bigOf(selEra), eras = BIG[bi].eras.filter(k => E.some(e => e.era === k));
+    const bi = keyBig(selEra), eras = bi === 3 ? SUBS.map(x => x.k) : BIG[bi].eras.filter(k => E.some(e => e.era === k));
     $('itlBig').innerHTML = BIG.map((b, k) => { const a = eraColor(b.eras[0]), z = eraColor(b.eras[b.eras.length - 1]); return `<button type="button" data-b="${k}" aria-pressed="${k === bi}" style="--a:${a.c};--b:${z.c};--ink:${a.ink}">${esc(tx(b.name))}</button>`; }).join('');
-    const per = $('itlPer'); per.innerHTML = eras.map(k => { const c = eraColor(k); return `<button type="button" data-e="${k}" aria-pressed="${k === selEra}" style="--c:${c.c};--ink:${c.ink}">${esc(ERA[k] || k)} <small>${E.filter(e => e.era === k && vis(E.indexOf(e))).length}</small></button>`; }).join('');
+    const per = $('itlPer'); per.innerHTML = eras.map(k => { const sb = SUBS.find(x => x.k === k), c = eraColor(sb ? sb.era : k), n = E.filter((e, j) => keyOf(e) === k && vis(j)).length;
+      return `<button type="button" data-e="${k}" aria-pressed="${k === selEra}" class="${n ? '' : 'none'}" style="--c:${c.c};--ink:${c.ink}"${sb ? ` title="${esc(tx(sb) + ' · ' + sb.y + (sb.cap ? ' · ' + tx(sb.cap) : ''))}"` : ''}>${esc(sb ? tx(sb) : (ERA[k] || k))} <small>${n}</small>${sb ? `<i>${esc(sb.y)}${sb.cap ? ' · ' + esc(tx(sb.cap)) : ''}</i>` : ''}</button>`; }).join('');
     if (swap && !matchMedia('(prefers-reduced-motion: reduce)').matches) { per.classList.remove('swap'); void per.offsetWidth; per.classList.add('swap'); }
-    strip.querySelectorAll('.ev').forEach((b, k) => b.classList.toggle('off', E[k].era !== selEra || !vis(k)));
+    strip.querySelectorAll('.ev').forEach((b, k) => b.classList.toggle('off', keyOf(E[k]) !== selEra || !vis(k)));
+    let em = strip.querySelector('.ev-empty'); if (!em) { em = document.createElement('span'); em.className = 'ev-empty'; strip.appendChild(em); }
+    em.textContent = E.some((e, k) => keyOf(e) === selEra && vis(k)) ? '' : L.empty; em.hidden = !em.textContent;
     strip.scrollLeft = 0; const on = strip.querySelector('.ev[aria-pressed=true]:not(.off)'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
     sync();
   }
-  $('itlBig').addEventListener('click', ev => { const b = ev.target.closest('[data-b]'); if (!b) return; const k = BIG[+b.dataset.b].eras.find(x => E.some(e => e.era === x)); if (k && k !== selEra) { selEra = k; levels(true); } });
+  $('itlBig').addEventListener('click', ev => { const b = ev.target.closest('[data-b]'); if (!b) return; const first = E.find(e => bigOf(e.era) === +b.dataset.b), k = first && keyOf(first); if (k && k !== selEra) { selEra = k; levels(true); } });
   $('itlPer').addEventListener('click', ev => { const b = ev.target.closest('[data-e]'); if (b && b.dataset.e !== selEra) { selEra = b.dataset.e; levels(); } });
   function select(i, fly = true) {
     if (i < 0 || i >= E.length) return; cur = i; const e = E[i], p = eraColor(e.era);
-    if (e.era !== selEra) { const sw = bigOf(e.era) !== bigOf(selEra); selEra = e.era; levels(sw); }
+    if (keyOf(e) !== selEra) { const sw = bigOf(e.era) !== keyBig(selEra); selEra = keyOf(e); levels(sw); }
     strip.querySelectorAll('.ev').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
     const btn = strip.querySelector(`[data-i="${i}"]`); if (btn) btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     layer.clearLayers();
@@ -167,7 +188,7 @@ async function start() {
   $('itlKg').onclick = () => { if (!window.MDKingdoms) return; const y = cur >= 0 ? E[cur].year : null; const o = y != null && y < -500 ? { year: y } : {}; if (window.MDKingdomsMap) MDKingdomsMap.toggle(o); else MDKingdoms.open(o); };
   $('itlQuakes').onclick = () => {
     quakeOnly = !quakeOnly; battleOnly = false; $('itlQuakes').setAttribute('aria-pressed', String(quakeOnly)); $('itlBattles').setAttribute('aria-pressed', 'false');
-    if (quakeOnly && !E.some((e, k) => e.era === selEra && vis(k))) { const k = E.findIndex((e, j) => vis(j)); if (k >= 0) { selEra = E[k].era; } }
+    if (quakeOnly && !E.some((e, k) => keyOf(e) === selEra && vis(k))) { const k = E.findIndex((e, j) => vis(j)); if (k >= 0) { selEra = keyOf(E[k]); } }
     levels(true);
     if (cur >= 0 && !vis(cur)) step(1);
   };
@@ -179,6 +200,6 @@ async function start() {
   levels();
   const want = new URLSearchParams(location.search).get('event'), wi = E.findIndex(e => e.id === want);
   if (wi >= 0) { show(true); setTimeout(() => select(wi), 600); }
-  window.MDTimeline = { get quakeOnly() { return quakeOnly; }, events: E, select, bigOf, get era() { return selEra; }, get current() { return cur; }, get battleOnly() { return battleOnly; } };
+  window.MDTimeline = { keyOf, get quakeOnly() { return quakeOnly; }, events: E, select, bigOf, get era() { return selEra; }, get current() { return cur; }, get battleOnly() { return battleOnly; } };
 }
 start().catch(e => console.error('frise', e));

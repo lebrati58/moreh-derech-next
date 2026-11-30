@@ -1641,6 +1641,76 @@
    "from": "sites3d/beitshean/geo.json · tel"
   },
   {
+   "id": "hakim_1009",
+   "year": 1009,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "j3d:holy_sepulchre",
+   "title": {
+    "he": "אל־חכים הורס את כנסיית הקבר",
+    "fr": "Al-Hakim détruit le Saint-Sépulcre",
+    "en": "Al-Hakim destroys the Holy Sepulchre",
+    "ru": "Аль-Хаким разрушает храм Гроба Господня"
+   },
+   "text": {
+    "he": "הח׳ליף הפאטימי אל־חכים הורס את כנסיית הקבר.",
+    "fr": "Le calife fatimide al-Hakim fait détruire l’église du Saint-Sépulcre.",
+    "en": "The Fatimid caliph al-Hakim has the Church of the Holy Sepulchre destroyed.",
+    "ru": "Фатимидский халиф аль-Хаким разрушает храм Гроба Господня."
+   },
+   "more": {
+    "he": "לפי חוברת הסיור: ״ב־1009 הרס החליף אל־חכים את הכנסייה; קונסטנטינוס מונומכוס שיקם אותה״.",
+    "fr": "D’après le livret de sortie : en 1009 le calife al-Hakim détruit l’église ; l’empereur Constantin Monomaque la restaure.",
+    "en": "Per the tour booklet: in 1009 caliph al-Hakim destroyed the church; Constantine Monomachos restored it.",
+    "ru": "По буклету экскурсии: в 1009 г. халиф аль-Хаким разрушил храм; Константин Мономах его восстановил."
+   },
+   "src": {
+    "he": "״20260910 סיור 18 ירושלים ביזנטית — כנסיות״ (דרייב הקורס)",
+    "fr": "« Sortie 18, Jérusalem byzantine — églises » (Drive du cours)",
+    "en": "“Tour 18, Byzantine Jerusalem — churches” (course Drive)",
+    "ru": "«Экскурсия 18, византийский Иерусалим — церкви» (диск курса)"
+   },
+   "lat": 31.77844444,
+   "lon": 35.22975,
+   "qid": "Q187702",
+   "from": "jerusalem3d/geo.json · holy_sepulchre"
+  },
+  {
+   "id": "hospital_1070",
+   "year": 1070,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "j3d:muristan",
+   "title": {
+    "he": "בית החולים של מסדר יוחנן הקדוש",
+    "fr": "L’hôpital de l’ordre de Saint-Jean",
+    "en": "The hospital of the Order of St John",
+    "ru": "Госпиталь ордена Святого Иоанна"
+   },
+   "text": {
+    "he": "עוד לפני הצלבנים מקים המסדר בית חולים לעולי רגל בירושלים — ראשית ההוספיטלרים.",
+    "fr": "Avant même les croisés, l’ordre fonde à Jérusalem un hôpital pour les pèlerins : le début des Hospitaliers.",
+    "en": "Even before the Crusaders, the order founds a hospital for pilgrims in Jerusalem — the beginning of the Hospitallers.",
+    "ru": "Ещё до крестоносцев орден основывает в Иерусалиме госпиталь для паломников — начало госпитальеров."
+   },
+   "more": {
+    "he": "לפי השיעור: במקור מסדר יוחנן הקדוש, על שם יוחנן פטריארך אלכסנדריה, ״הקימו בית חולים ב־1070 לטיפול בחולים בירושלים, לפני הממלכה הצלבנית״; בהמשך שינו את השם ליוחנן המטביל. מרכזם בירושלים — כנסיית הקבר.",
+    "fr": "D’après le cours : à l’origine l’ordre de saint Jean (patriarche d’Alexandrie) fonde en 1070 un hôpital à Jérusalem, avant le royaume croisé ; il est ensuite dédié à Jean-Baptiste. Son centre à Jérusalem : le Saint-Sépulcre.",
+    "en": "Per the lesson: originally named after John, patriarch of Alexandria, the order founded a hospital in Jerusalem in 1070, before the Crusader kingdom; it was later rededicated to John the Baptist. Its Jerusalem centre: the Holy Sepulchre.",
+    "ru": "По уроку: орден, изначально названный в честь Иоанна, патриарха Александрийского, в 1070 г. основал госпиталь в Иерусалиме, ещё до королевства крестоносцев; позже посвящён Иоанну Крестителю. Центр в Иерусалиме — храм Гроба Господня."
+   },
+   "src": {
+    "he": "שיעור 32 — ימי הביניים, צלבנים (ד״ר אייל מירון, קורס יובל)",
+    "fr": "Cours 32 — Moyen Âge, croisés (Dr Eyal Miron)",
+    "en": "Lesson 32 — Middle Ages, Crusaders (Dr Eyal Miron)",
+    "ru": "Урок 32 — Средние века, крестоносцы (д-р Эяль Мирон)"
+   },
+   "lat": 31.7775,
+   "lon": 35.22972222,
+   "qid": "Q1936208",
+   "from": "jerusalem3d/geo.json · muristan"
+  },
+  {
    "id": "crusaders_jerusalem",
    "year": 1099,
    "era": "crusader",
@@ -1676,6 +1746,41 @@
    "lon": 35.23375,
    "qid": "Q1484405",
    "from": "jerusalem3d/geo.json · herods_gate"
+  },
+  {
+   "id": "belvoir_1168",
+   "year": 1168,
+   "era": "crusader",
+   "kind": "fact",
+   "at": "stop:19:כוכב הירדן",
+   "title": {
+    "he": "ההוספיטלרים בונים את כוכב הירדן",
+    "fr": "Les Hospitaliers bâtissent Belvoir",
+    "en": "The Hospitallers build Belvoir",
+    "ru": "Госпитальеры строят Бельвуар"
+   },
+   "text": {
+    "he": "המשפחה הצלבנית מוכרת את האזור למסדר ההוספיטלרי, שמקים את המבצר מעל עמק הירדן.",
+    "fr": "La famille croisée vend la région à l’ordre des Hospitaliers, qui bâtit la forteresse au-dessus de la vallée du Jourdain.",
+    "en": "The Crusader family sells the area to the Hospitaller order, which builds the fortress above the Jordan Valley.",
+    "ru": "Семья крестоносцев продаёт землю ордену госпитальеров, который строит крепость над долиной Иордана."
+   },
+   "more": {
+    "he": "לפי חוברת הסיור: ״ב־1168 מכרה המשפחה את האזור למסדר ההוספיטלרי, שהקים את המבצר״. ב־1187, אחרי קרני חיטין, נפלה הממלכה.",
+    "fr": "D’après le livret de sortie : en 1168 la famille vend la région aux Hospitaliers, qui bâtissent la forteresse ; en 1187, après Hattin, le royaume tombe.",
+    "en": "Per the tour booklet: in 1168 the family sold the area to the Hospitallers, who built the fortress; in 1187, after Hattin, the kingdom fell.",
+    "ru": "По буклету экскурсии: в 1168 г. семья продала землю госпитальерам, построившим крепость; в 1187 г., после Хаттина, королевство пало."
+   },
+   "src": {
+    "he": "״20260914 סיור 19 כוכב הירדן״ (דרייב הקורס)",
+    "fr": "« Sortie 19, Belvoir » (Drive du cours)",
+    "en": "“Tour 19, Belvoir” (course Drive)",
+    "ru": "«Экскурсия 19, Бельвуар» (диск курса)"
+   },
+   "lat": 32.59556,
+   "lon": 35.52139,
+   "qid": "Q1010980",
+   "from": "places.json · סיור 19 · כוכב הירדן"
   },
   {
    "id": "saladin_jerusalem",

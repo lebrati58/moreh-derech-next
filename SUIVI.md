@@ -32,6 +32,18 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-11-30 (2) — Frise : l'époque musulmane par dynastie ; recherche par mots-clés étendue aux monuments 3D (branche `claude/frise-islam-precise`)
+- **Frise de la carte**, ère « אסלאם וצלבנים » découpée selon le tableau du cours (שיעור 32–33, ד״ר אייל מירון), avec années et capitale : הכיבוש המוסלמי · אומיים (דמשק) · עבאסים (בגדד) · פאטימים (קהיר) · סלג׳וקים · צלבנים I · איובים · צלבנים II (עכו) · ממלוכים.
+  - Les tranches sans événement (Abbassides, Seldjoukides) affichent « אין עדיין אירוע מתוארך בקורס » : rien n'est inventé.
+  - 3 événements sourcés ajoutés : 1009 al-Hakim détruit le Saint-Sépulcre (סיור 18) ; 1070 hôpital de l'ordre de Saint-Jean (שיעור 32) ; 1168 les Hospitaliers bâtissent Belvoir (סיור 19). La frise compte 72 événements.
+- **Recherche par mots-clés** (demande de Lionel : « tous les exemples ») :
+  - nouvelle source : les monuments des 23 sites 3D (époques du monument, nom, texte ; lien « 🏛️ 3D » sur le repère) ;
+  - régions géographiques : ירושלים (20 km), גליל, גולן, נגב, מדבר יהודה ;
+  - un site d'examen et un monument 3D au même endroit ne comptent qu'une fois ;
+  - « בתי כנסת בית שני » donne 10 lieux (Hérodion, Cité de David, Massada, Gamla, Césarée, Ein Gedi…) et « … ירושלים » donne la Cité de David et l'Hérodion.
+  - Bruit connu : un texte qui cite seulement le mot (le mont du Précipice à Nazareth, Kafr Kanna « peut-être une synagogue ») ressort aussi, avec sa phrase pour juger.
+- Tests : `e2e:map` vert (6 vérifications de plus). SW v120.
+
 ### 2026-11-30 — Carte d'Israël : rechercher n'importe quel endroit (branche `claude/recherche-lieux`)
 - Demande de Lionel : « un espace où on peut rechercher l'endroit ».
 - `public/place-search.js` : sous la barre de recherche de `map.html`, une liste « 📍 » apparaît pendant la frappe.
