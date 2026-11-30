@@ -157,7 +157,7 @@ if (PW) {
   for (const x of [...ppl.values()].sort((a, b) => b.links - a.links)) {
     // tombe déjà sur la carte (ex. « קבר הרצל » sur le mont Herzl) : on la complète
     const last = x.he.split(' ').pop(), full = nk(x.he);
-    const o = out.find(g => dist(g, x) < 2500 && [g.n.he, g.n.name].some(v => { if (!v) return false; const c = nk(v.replace(/^(קבר|ציון|קברי)\s+/, '')); const L = nk(last); return L.length >= 3 && c.includes(L); }));
+    const o = out.find(g => (g.rel === 'jewish' || g.rel === 'unknown') && dist(g, x) < 2500 && [g.n.he, g.n.name].some(v => { if (!v) return false; const c = nk(v.replace(/^(קבר|ציון|קברי)\s+/, '')); const L = nk(last); return L.length >= 3 && c.includes(L); }));
     if (o) { o.who = x.qid; if (!o.wp && x.art) o.wp = 'he:' + x.art; if (!o.died && x.died) o.died = x.died.slice(0, 10); if (x.rabbi) o._rabbi = 1; gMatched++; continue; }
     const k = perPlace[x.place] = (perPlace[x.place] || 0) + 1, a = k * 2.4, r = 0.00009 * Math.sqrt(k); // pas la vraie tombe : léger décalage autour du cimetière
     const g = { id: 'q' + x.qid.slice(1), lat: +(x.lat + r * Math.sin(a)).toFixed(5), lon: +(x.lon + r * Math.cos(a)).toFixed(5), n: { he: 'קבר ' + x.he }, rel: x.jew ? 'jewish' : 'unknown', src: 'wikidata', who: x.qid, great: 1 };
@@ -171,7 +171,7 @@ if (PW) {
   console.log('grands d\'Israël :', ppl.size, 'personnes ; reconnues', gMatched, '; ajoutées', gAdded);
 } else console.log('::warning title=graves::Wikidata personnes indisponible');
 // date hébraïque du décès, calculée (décès après 1900, date au jour près, calendrier grégorien), si pas déjà dans graves-hiloula.json
-for (const o of out) { if (!o.died || o.h) continue; const y = +o.died.slice(0, 4); if (y < 1900) continue; const hd = hebDate(o.died.slice(0, 10) + 'T12:00:00Z'); if (hd) o.hAuto = { ...hd, k: o._rabbi ? 'h' : 'y' }; }
+for (const o of out) { if (!o.died || o.h || o.rel !== 'jewish') continue; const y = +o.died.slice(0, 4); if (y < 1900) continue; const hd = hebDate(o.died.slice(0, 10) + 'T12:00:00Z'); if (hd) o.hAuto = { ...hd, k: o._rabbi ? 'h' : 'y' }; }
 for (const o of out) delete o._rabbi;
 // hiloula / date de décès (calendrier hébreu) : tools/graves-hiloula.json, par id
 const HIL = JSON.parse(await readFile(new URL('./graves-hiloula.json', import.meta.url), 'utf8')); delete HIL._doc;

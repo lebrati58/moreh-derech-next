@@ -11,7 +11,7 @@ test('graves.json : tombes nommées, religion pour chacune, dans le cadre, sans 
   const ids = new Set();
   for (const p of d.places) {
     assert.ok(['jewish', 'muslim', 'christian', 'druze', 'bahai', 'samaritan', 'other', 'unknown'].includes(p.rel), p.id + ' ' + p.rel);
-    assert.ok(p.rel === 'unknown' || ['tag', 'name', 'wikidata'].includes(p.relBy), p.id + ' : origine de la religion');
+    assert.ok(p.rel === 'unknown' || ['tag', 'name', 'wikidata', 'wikipedia'].includes(p.relBy), p.id + ' : origine de la religion');
     assert.ok(p.n.he || p.n.en || p.n.name || p.n.ar, p.id + ' : nom');
     assert.ok(p.lat > 29.4 && p.lat < 33.4 && p.lon > 34.2 && p.lon < 35.95, p.id);
     assert.ok(!ids.has(p.id), p.id); ids.add(p.id);
