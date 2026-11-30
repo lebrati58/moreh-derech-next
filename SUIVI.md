@@ -32,6 +32,10 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-01 — Carte קברים : hiloula
+- Fiche des tombes juives : 🕯️ הילולא (tsadikim) ou יום הפטירה (personnalités), date hébraïque + prochaine date civile **en hébreu** (Intl he-IL, calendrier hébreu du navigateur). Source : `tools/graves-hiloula.json` (39 tombes), appliqué par `build-graves.mjs`. PR #125, #126, puis correctif : une seule langue dans la fiche (plus de ligne française, sous-titre anglais masqué quand le nom hébreu existe).
+- 🟡 Testé en navigateur, pas sur un vrai téléphone. À compléter avec hiloulots.com (liste chargée en JavaScript, à lire depuis Chrome).
+
 ### 30/11/2026 (soir, 2) — Carte : détails quand on touche un résultat (Claude)
 - Demande de Lionel : en touchant un résultat (ex. n° 1), la liste disparaissait et rien ne s'affichait.
 - Monument 3D : une fiche s'ouvre (nom, site, époques, texte du monument, bouton « פתיחה בתלת-ממד »), avec un point rouge sur la carte.
