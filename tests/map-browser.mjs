@@ -269,6 +269,16 @@ await page.click('#psr [data-all]'); await page.waitForTimeout(1200);
 ok(await page.locator('.ps-hit').count() === nSyn, 'mots-clés : « tout montrer sur la carte » — repères numérotés');
 await page.evaluate(() => window.MDPlaceSearch.clearHits());
 await page.click('.ps-pin span'); ok(await page.locator('.ps-pin').count() === 0, 'recherche : ✕ retire le repère');
+// toucher un résultat ouvre une fiche avec les détails et un retour à la liste
+await page.fill('#q', 'בית כנסת בית שני'); await page.waitForSelector('#psr .kwh', { timeout: 10000 });
+await page.click('#psr [data-i="0"]'); await page.waitForTimeout(900);
+{ const h = await page.textContent('#sheetHead'), b = await page.textContent('#sheetBody'); ok(h.includes('חזרה לתוצאות') && b.length > 40, 'résultat 1 : fiche avec détails + « חזרה לתוצאות »'); }
+await page.click('#sheetHead [data-back]'); await page.waitForTimeout(700);
+ok(!(await page.locator('#psr').isHidden()) && await page.locator('#psr [data-i]').count() > 1, 'retour : la liste des résultats revient');
+{ const n = await page.locator('#psr [data-i]').count(); let i = 0; for (; i < n; i++) if ((await page.textContent(`#psr [data-i="${i}"]`)).includes('📝')) break;
+  await page.click(`#psr [data-i="${i}"]`); await page.waitForTimeout(900);
+  ok((await page.textContent('#sheetBody')).includes('מה אומר החומר'), 'site d’examen : la fiche montre d’abord les phrases du cours qui répondent'); }
+await page.click('#closeSheet'); await page.evaluate(() => window.MDPlaceSearch.clearHits());
 await page.fill('#q', ''); await page.dispatchEvent('#q', 'input'); await page.waitForTimeout(300);
 
 // 11. Catalogue : compteurs calculés

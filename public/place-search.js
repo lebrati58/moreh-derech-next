@@ -4,10 +4,10 @@
 (function () {
   const LANG = (document.documentElement.lang || 'he').slice(0, 2);
   const T = {
-    he: { m3: 'תלת-ממד', kw: 'לפי מילות מפתח', showAll: 'הצגת כולם על המפה', places: 'מקומות', noKw: 'אין מקום שמתאים לכל המילים', clearAll: 'ניקוי הסימון', ours: 'בסיורים שלנו', osm: 'בכל מקום (OpenStreetMap)', none: 'לא נמצא מקום בשם הזה', look: 'מחפש…', err: 'החיפוש לא זמין כרגע', tour: 'סיור', clear: 'הסרת הסימון', here: 'המקום שחיפשתם' },
-    fr: { m3: 'site 3D', kw: 'Par mots-clés', showAll: 'Tout montrer sur la carte', places: 'lieux', noKw: 'Aucun lieu ne correspond à tous les mots', clearAll: 'Effacer', ours: 'Dans nos sorties', osm: 'Partout (OpenStreetMap)', none: 'Aucun lieu de ce nom', look: 'Recherche…', err: 'Recherche indisponible pour le moment', tour: 'sortie', clear: 'Retirer le repère', here: 'Le lieu cherché' },
-    en: { m3: '3D site', kw: 'By keyword', showAll: 'Show all on the map', places: 'places', noKw: 'No place matches all the words', clearAll: 'Clear', ours: 'In our tours', osm: 'Anywhere (OpenStreetMap)', none: 'No place by that name', look: 'Searching…', err: 'Search unavailable right now', tour: 'tour', clear: 'Remove marker', here: 'The place you searched' },
-    ru: { m3: '3D-объект', kw: 'По ключевым словам', showAll: 'Показать все на карте', places: 'мест', noKw: 'Нет мест по всем словам', clearAll: 'Очистить', ours: 'В наших экскурсиях', osm: 'Везде (OpenStreetMap)', none: 'Такого места нет', look: 'Поиск…', err: 'Поиск сейчас недоступен', tour: 'экскурсия', clear: 'Убрать метку', here: 'Найденное место' },
+    he: { what: 'מה יש כאן', open3d: 'פתיחה בתלת-ממד', why: 'מה אומר החומר', back: 'חזרה לתוצאות', src3d: 'הטקסט מתוך שחזור התלת-ממד של האתר באפליקציה.', m3: 'תלת-ממד', kw: 'לפי מילות מפתח', showAll: 'הצגת כולם על המפה', places: 'מקומות', noKw: 'אין מקום שמתאים לכל המילים', clearAll: 'ניקוי הסימון', ours: 'בסיורים שלנו', osm: 'בכל מקום (OpenStreetMap)', none: 'לא נמצא מקום בשם הזה', look: 'מחפש…', err: 'החיפוש לא זמין כרגע', tour: 'סיור', clear: 'הסרת הסימון', here: 'המקום שחיפשתם' },
+    fr: { what: 'Ce qu’il y a ici', open3d: 'Ouvrir en 3D', why: 'Ce que dit le cours', back: 'Retour aux résultats', src3d: 'Texte tiré de la reconstitution 3D du site dans l’appli.', m3: 'site 3D', kw: 'Par mots-clés', showAll: 'Tout montrer sur la carte', places: 'lieux', noKw: 'Aucun lieu ne correspond à tous les mots', clearAll: 'Effacer', ours: 'Dans nos sorties', osm: 'Partout (OpenStreetMap)', none: 'Aucun lieu de ce nom', look: 'Recherche…', err: 'Recherche indisponible pour le moment', tour: 'sortie', clear: 'Retirer le repère', here: 'Le lieu cherché' },
+    en: { what: 'What is here', open3d: 'Open in 3D', why: 'What the course says', back: 'Back to results', src3d: 'Text from the app’s 3D reconstruction of the site.', m3: '3D site', kw: 'By keyword', showAll: 'Show all on the map', places: 'places', noKw: 'No place matches all the words', clearAll: 'Clear', ours: 'In our tours', osm: 'Anywhere (OpenStreetMap)', none: 'No place by that name', look: 'Searching…', err: 'Search unavailable right now', tour: 'tour', clear: 'Remove marker', here: 'The place you searched' },
+    ru: { what: 'Что здесь', open3d: 'Открыть в 3D', why: 'Что говорит курс', back: 'Назад к результатам', src3d: 'Текст из 3D-реконструкции объекта в приложении.', m3: '3D-объект', kw: 'По ключевым словам', showAll: 'Показать все на карте', places: 'мест', noKw: 'Нет мест по всем словам', clearAll: 'Очистить', ours: 'В наших экскурсиях', osm: 'Везде (OpenStreetMap)', none: 'Такого места нет', look: 'Поиск…', err: 'Поиск сейчас недоступен', tour: 'экскурсия', clear: 'Убрать метку', here: 'Найденное место' },
   }[LANG] || {};
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[֑-ׇ̀-ͯ]/g, '').replace(/[׳'"״\-–—.,()]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -24,8 +24,9 @@
 .psr .kwh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 6px 6px}.psr .kwh .chip{font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:999px;background:#f3e6c4;color:#2a1e08}
 .psr .kwh .all{all:unset;cursor:pointer;margin-inline-start:auto;font-size:12.5px;font-weight:900;padding:6px 11px;border-radius:10px;background:#ffd98a;color:#2a1e08}
 .ps-hit span{display:inline-grid;place-items:center;transform:translate(-50%,-50%);min-width:24px;height:24px;padding:0 4px;border-radius:12px;background:#ffd98a;color:#2a1e08;font-size:12px;font-weight:900;border:2px solid #fff;box-shadow:0 2px 8px #000a;cursor:pointer}
+.ps-back{all:unset;box-sizing:border-box;order:9;flex:1 0 100%;cursor:pointer;margin-top:8px;padding:8px 12px;border-radius:11px;background:#ffd98a;color:#2a1e08;font-size:13px;font-weight:900;text-align:center}
 .psr .cr{padding:4px 10px 2px;font-size:10.5px;color:#8a94b8}.psr .cr a{color:#9ec5ff}
-.ps-pin span{display:inline-block;transform:translate(-50%,calc(-100% - 10px));white-space:nowrap;font-size:13px;font-weight:900;color:#2a1e08;background:#ffd98a;border:2px solid #fff;border-radius:9px;padding:2px 8px;box-shadow:0 3px 10px #000a}
+.ps-pin span{display:inline-block;transform:translate(-50%,calc(-100% - 10px));white-space:normal;width:max-content;max-width:min(70vw,320px);text-align:center;font-size:13px;font-weight:900;color:#2a1e08;background:#ffd98a;border:2px solid #fff;border-radius:9px;padding:2px 8px;box-shadow:0 3px 10px #000a}
 .ps-pin .ps3d{color:#2a1e08;background:#fff;border-radius:6px;padding:0 5px;text-decoration:none;margin-inline:3px}
 .ps-dot{width:18px;height:18px;border-radius:50%;background:#ff4d6d;border:3px solid #fff;box-shadow:0 0 0 0 #ff4d6d;animation:psp 1.6s infinite;transform:translate(-50%,-50%)}
 @keyframes psp{0%{box-shadow:0 0 0 0 #ff4d6daa}100%{box-shadow:0 0 0 18px #ff4d6d00}}
@@ -147,11 +148,37 @@
     map.flyToBounds(res.map(x => x.m3 ? [x.lat, x.lon] : [x.s.lat, x.s.lon]), { padding: [60, 60], maxZoom: 13, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.9 });
     if (!auto) { close(); input.blur(); }
   }
+  // détails d'un résultat : la phrase du cours qui répond, les autres phrases utiles, retour à la liste
+  const hiFacts = (facts, k) => { const ws = (k ? k.free : []), rx = (k ? k.hit : []).filter(h => h.rx);
+    const sc = f => rx.filter(h => h.rx.test(f.n)).length + ws.filter(t => has(f.n, t)).length;
+    return facts.map(f => [sc(f), f]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 5).map(x => x[1]); };
+  // bouton « ↩ חזרה לתוצאות » dans l'en-tête de la fiche (toujours visible, même fiche repliée)
+  function addBack() { const h = document.getElementById('sheetHead'), c = document.getElementById('closeSheet'); if (!h || !c || !lastKw) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ps-back'; b.dataset.back = '1'; b.textContent = '↩ ' + T.back + ' (' + lastKw.res.length + ')';
+    b.addEventListener('click', () => { c.click(); reopen(); }); h.style.flexWrap = 'wrap'; [...h.children].forEach(x => { if (x !== c && x.tagName === 'DIV') x.style.flex = '1 1 0'; }); h.appendChild(b); }
+  function dot(lat, lon) { const map = window.MDMap, L = window.L; if (!map || !L) return; if (pin) map.removeLayer(pin);
+    pin = L.marker([lat, lon], { interactive: false, keyboard: false, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="ps-dot"></div>' }) }).addTo(map); }
   function openExam(x) {
-    if (x.m3) { const m = x.m3, nm = (m.mon.name && m.mon.name.he) || ''; go({ name: nm + ' — ' + ((m.title && m.title.he) || ''), lat: m.lat, lon: m.lon, link: 'site3d.html?site=' + encodeURIComponent(m.site) + '&period=' + m.n0 + '&q=' + encodeURIComponent(nm) }); return; }
+    if (x.m3) { const m = x.m3, nm = (m.mon.name && m.mon.name.he) || '', tt = (m.mon.text && m.mon.text.he) || '', site = (m.title && m.title.he) || m.site;
+      const link = 'site3d.html?site=' + encodeURIComponent(m.site) + '&period=' + m.n0 + '&q=' + encodeURIComponent(nm);
+      const per = [...new Set(m.per)].filter(Boolean);
+      const html = `${tt ? `<div class="tk-ref" style="border-inline-start-color:#ffd98a"><b>📖 ${esc(T.what)}</b><p>${esc(tt)}</p></div>` : ''}` +
+        (per.length ? `<p class="notice">🕰️ ${esc(per.join(' · '))}</p>` : '') +
+        `<div class="cta-zone"><a class="play" href="${esc(link)}">🏛️ ${esc(T.open3d)} ←</a></div>` +
+        `<p class="foot">${esc(T.src3d)}</p>`;
+      dot(m.lat, m.lon);
+      if (window.MDOpenPlace) window.MDOpenPlace({ kind: 'info', key: 'info:' + m.site + ':' + nm, id: 'info:' + m.site + ':' + nm, icon: '🏛️', sub: T.m3 + ' · ' + site, title: nm, sub2: per.slice(0, 3).join(' · '), html, lat: m.lat, lon: m.lon, placed: [{ name: nm, lat: m.lat, lon: m.lon }] });
+      else go({ name: nm + ' — ' + site, lat: m.lat, lon: m.lon, link });
+      addBack();
+      close(); input.blur(); return; }
     const s = x.s, r = x.r, p = { kind: 'exam', key: 'exam:' + r.id + ':' + s.id, id: 'exam:' + r.id + ':' + s.id, region: r.id, regionHe: r.he, emoji: r.emoji || '📝', site: s, title: s.short || s.he, lat: s.lat, lon: s.lon, placed: [{ name: s.short || s.he, lat: s.lat, lon: s.lon }] };
     const map = window.MDMap; if (map) map.flyTo([s.lat, s.lon], Math.max(map.getZoom(), 13), { duration: 0.6 });
     if (window.MDOpenPlace) window.MDOpenPlace(p);
+    // en haut de la fiche : pourquoi ce lieu sort dans la recherche (phrases du cours) + retour à la liste
+    const body = document.getElementById('sheetBody'), fs = hiFacts(x.facts || [], lastKw);
+    if (body && fs.length) { const d = document.createElement('div'); d.className = 'ps-why';
+      d.innerHTML = `<div class="tk-ref" style="border-inline-start-color:#ffd98a"><b>🔎 ${esc(T.why)}</b>${fs.map(f => `<p>${esc(f.he)}</p>`).join('')}</div>`; body.prepend(d); }
+    addBack();
     close(); input.blur();
   }
   let ours = null, box, input, pin, label, timer, lastQ = '', lastCall = 0, active = -1, items = [];
@@ -172,6 +199,7 @@
     box.innerHTML = h; box.hidden = false; active = -1; input.setAttribute('aria-expanded', 'true'); lastKw = k;
   }
   let lastKw = null, autoT = null;
+  function reopen() { if (!input) return; const q = norm(input.value); if (q.length < 2) return; const k = kwSearch(q); if (k) { renderKw(q, k); showAll(k.res, true); } else run(true); }
   function clearHits() { if (hl && window.MDMap) { window.MDMap.removeLayer(hl); hl = null; } }
   function render(q, osm, state) {
     const mine = (ours || []).filter(p => p.key.includes(q)).slice(0, 5);
@@ -229,6 +257,7 @@
     input.addEventListener('input', async () => { clearTimeout(timer); clearTimeout(autoT); const q = norm(input.value); if (q.length < 2) { clearHits(); return close(); } await Promise.all([loadExam(), loadMons()]); if (norm(input.value) !== q) return; const k = kwSearch(q);
       if (k) { renderKw(q, k); autoT = setTimeout(() => { if (lastKw === k) showAll(k.res, true); }, 700); return; } // la carte se filtre toute seule sur les résultats
       clearHits(); timer = setTimeout(() => run(false), 900); });
+    input.addEventListener('focus', () => { if (box.hidden && lastKw && norm(input.value).length >= 2) reopen(); });
     input.addEventListener('keydown', e => {
       if (e.key === 'Escape') return close();
       if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !box.hidden && items.length) { e.preventDefault(); active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; box.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === active)); input.setAttribute('aria-activedescendant', 'psr' + active); return; }
@@ -238,5 +267,5 @@
     document.addEventListener('pointerdown', e => { if (!box.hidden && !box.contains(e.target) && e.target !== input) close(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.MDPlaceSearch = { run: () => run(true), go, parseKw: q => { const r = parseKw(norm(q)); return { hit: r.hit.map(k => k.he), free: r.free }; }, clearHits, isKw: q => !!(exam && exam.length && kwSearch(norm(q))) };
+  window.MDPlaceSearch = { run: () => run(true), go, reopen, parseKw: q => { const r = parseKw(norm(q)); return { hit: r.hit.map(k => k.he), free: r.free }; }, clearHits, isKw: q => !!(exam && exam.length && kwSearch(norm(q))) };
 })();

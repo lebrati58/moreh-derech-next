@@ -32,6 +32,13 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 30/11/2026 (soir, 2) — Carte : détails quand on touche un résultat (Claude)
+- Demande de Lionel : en touchant un résultat (ex. n° 1), la liste disparaissait et rien ne s'affichait.
+- Monument 3D : une fiche s'ouvre (nom, site, époques, texte du monument, bouton « פתיחה בתלת-ממד »), avec un point rouge sur la carte.
+- Site d'examen : la fiche habituelle s'ouvre avec, en haut, « 🔎 מה אומר החומר » (les phrases du cours qui contiennent les mots cherchés, les plus pertinentes d'abord).
+- Dans les deux cas, bouton « ↩ חזרה לתוצאות » dans l'en-tête de la fiche ; toucher le champ de recherche rouvre aussi la liste. Le texte du repère ne déborde plus de l'écran.
+- `e2e:map` : 3 vérifications de plus. Testé en navigateur, pas encore sur un vrai téléphone. SW v125, place-search.js?v=4.
+
 ### 30/11/2026 (soir) — Carte : la recherche filtre la carte toute seule + questions (Claude)
 - Bug signalé par Lionel : « בית שני בית כנסת ירושלים » affichait le Liban/la Syrie. Cause : en tapant, le filtre texte de la carte zoomait sur les épingles qui contenaient le début (« בית… », dont des lieux du Coran hors d'Israël), puis la phrase complète ne donnait plus aucune épingle, donc la carte restait là.
 - Correction : quand la phrase est reconnue (mots-clés ou question), les résultats numérotés s'affichent et la carte va dessus toute seule (0,7 s après la frappe), sans fermer la liste. Le filtre texte ne zoome plus pendant une recherche par mots-clés, ni sous 3 lettres.
