@@ -239,6 +239,16 @@ ok(nomCalls >= 1 && (await page.textContent('#psr')).includes('OpenStreetMap'), 
 await page.locator('#psr button', { hasText: 'מחוז ירושלים' }).click(); await page.waitForTimeout(1200);
 ok(await page.locator('.ps-pin').count() === 1 && await page.locator('#psr').isHidden() && (await page.inputValue('#q')) === '', 'recherche : la carte va à l’endroit, repère posé, filtre vidé');
 await shot('10e-recherche-lieu');
+// mots-clés : « כל בתי הכנסת מימי בית שני » et « synagogue bayit 2 »
+const pk = await page.evaluate(() => [window.MDPlaceSearch.parseKw('כל בתי הכנסת מימי בית שני'), window.MDPlaceSearch.parseKw('synagogue bayit 2'), window.MDPlaceSearch.parseKw('מבצרים צלבנים')]);
+ok(pk[0].hit.join('+') === 'בתי כנסת+בית שני' && !pk[0].free.length && pk[1].hit.length === 2 && pk[2].hit.join('+') === 'מבצרים+צלבנית', 'mots-clés : type + époque reconnus (hébreu, français/anglais, « bayit 2 »)');
+await page.fill('#q', 'כל בתי הכנסת מימי בית שני'); await page.waitForSelector('#psr .kwh', { timeout: 10000 });
+const nSyn = await page.locator('#psr [data-i]').count();
+{ const t = await page.textContent('#psr'), first = await page.textContent('#psr [data-i="0"]'); ok(nSyn >= 3 && t.includes('הרודיון') && t.includes('עיר דוד') && first.includes('✓'), 'mots-clés : synagogues du Second Temple — ' + nSyn + ' lieux (Hérodion, Cité de David…), preuve affichée'); }
+await shot('10f-mots-cles');
+await page.click('#psr [data-all]'); await page.waitForTimeout(1200);
+ok(await page.locator('.ps-hit').count() === nSyn, 'mots-clés : « tout montrer sur la carte » — repères numérotés');
+await page.evaluate(() => window.MDPlaceSearch.clearHits());
 await page.click('.ps-pin span'); ok(await page.locator('.ps-pin').count() === 0, 'recherche : ✕ retire le repère');
 await page.fill('#q', ''); await page.dispatchEvent('#q', 'input'); await page.waitForTimeout(300);
 

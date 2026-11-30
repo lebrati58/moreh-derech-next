@@ -41,6 +41,11 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
   - Clavier : ↑ ↓ Entrée Échap ; lecteurs d'écran : combobox et listbox.
 - Règles Nominatim respectées : au plus 1 requête par seconde, envoyée seulement après 0,9 s sans frappe ou sur Entrée ; résultats en cache ; crédit OSM affiché.
 - Tests : `e2e:map` (5 vérifications de plus, réponse Nominatim simulée), qui passe en navigateur. Pas encore vérifié sur un vrai téléphone ni avec le vrai Nominatim : l'environnement de test n'a pas accès au réseau. SW v118.
+- **Recherche par mots-clés** (demande de Lionel : « toutes les synagogues de bayit 2 ») sur les 118 sites de l'examen.
+  - Mots reconnus : type de lieu (בית כנסת, כנסייה, מסגד, מבצר, קבר, מים, מערה, פסיפס, קרב, תצפית…) et époque (בית שני / bayit 2, בית ראשון, רומית, ביזנטית, צלבנית, ממלוכית, עות׳מאנית, מנדט…), en hébreu, français et anglais. Tous les mots doivent correspondre ; le reste cherche dans le nom et les faits.
+  - Un mot correspond par l'étiquette ou la période du site, ou s'il est écrit dans un fait du site.
+  - Sous chaque résultat, la phrase du cours qui le justifie. En tête, avec ✓, les sites où une même phrase contient tous les mots. Cela compense les trous de l'étiquetage (Gamla, par exemple, n'a pas de fait « בית כנסת » dans nos données) et les sites à plusieurs époques (Ein Gedi : la synagogue est d'époque romaine ou byzantine).
+  - Bouton « 🗺️ הצגת כולם על המפה » : repères numérotés de tous les résultats. Toucher un résultat ouvre la fiche du site. SW v119.
 
 ### 2026-11-29 (soir, 3) — Carte d'Israël : frise du temps à 3 étages (branche `claude/frise-carte-3-etages`)
 - Demande de Lionel : « 3 couches » sur la frise de la carte.
