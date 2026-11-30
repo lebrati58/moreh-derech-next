@@ -3,7 +3,7 @@
 // Zone : Israël, territoires palestiniens (Judée-Samarie, où sont Rachel, Makhpéla, Joseph…) et plateau du Golan.
 // Religion : le tag OSM « religion » ; sinon déduite du nom (mots-clés), et alors marquée relBy:'name' ; sinon « non précisée ».
 // Usage : node tools/build-graves.mjs   (Internet ; exécuté par .github/workflows/graves.yml)
-import { writeFile, mkdir } from 'node:fs/promises';
+import { writeFile, mkdir, readFile } from 'node:fs/promises';
 const UA = 'MorehDerechNext/1.0 (https://github.com/lebrati58/moreh-derech-next)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const NAMERX = 'קבר|מקאם|Tomb|Maqam|Kever|Qabr|مقام|قبر|ضريح';
@@ -111,6 +111,12 @@ if (W) {
   }
   console.log('Wikidata', items.size, 'éléments ; ajoutés', wAdded, '; religion complétée', wEnriched);
 } else console.log('::warning title=graves::Wikidata indisponible — OSM seul');
+// hiloula / date de décès (calendrier hébreu) : tools/graves-hiloula.json, par id
+const HIL = JSON.parse(await readFile(new URL('./graves-hiloula.json', import.meta.url), 'utf8')); delete HIL._doc;
+const HM = { tishrei: 'תשרי', cheshvan: 'חשוון', kislev: 'כסלו', tevet: 'טבת', shevat: 'שבט', adar: 'אדר', adar1: 'אדר א׳', adar2: 'אדר ב׳', nisan: 'ניסן', iyar: 'אייר', sivan: 'סיוון', tamuz: 'תמוז', av: 'אב', elul: 'אלול' };
+const gem = n => { if (n === 15) return 'ט״ו'; if (n === 16) return 'ט״ז'; const s = (n >= 30 ? 'ל' : n >= 20 ? 'כ' : n >= 10 ? 'י' : '') + (n % 10 ? 'אבגדהוזחט'[n % 10 - 1] : ''); return s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳'; };
+for (const o of out) { const h = HIL[o.id]; if (h) o.h = { ...h, he: gem(h.d) + ' ב' + HM[h.m] }; }
+const lost = Object.keys(HIL).filter(id => !out.some(o => o.id === id)); if (lost.length) console.log('hiloula sans tombe (id changé ?)', lost.join(' '));
 const counts = {}; for (const o of out) counts[o.rel] = (counts[o.rel] || 0) + 1;
 await mkdir(new URL('../public/graves/', import.meta.url), { recursive: true });
 await writeFile(new URL('../public/graves/graves.json', import.meta.url), JSON.stringify({

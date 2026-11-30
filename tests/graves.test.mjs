@@ -17,3 +17,18 @@ test('graves.json : tombes nommées, religion pour chacune, dans le cadre, sans 
     assert.ok(!ids.has(p.id), p.id); ids.add(p.id);
   }
 });
+
+test('graves.json : hiloula / date de décès hébraïque bien formée', { skip: !existsSync(F) && 'pas encore construit' }, () => {
+  const d = JSON.parse(readFileSync(F, 'utf8'));
+  const withH = d.places.filter(p => p.h);
+  assert.ok(withH.length >= 30, 'au moins 30 dates (' + withH.length + ')');
+  for (const p of withH) {
+    assert.equal(p.rel, 'jewish', p.id);
+    assert.ok(Number.isInteger(p.h.d) && p.h.d >= 1 && p.h.d <= 30, p.id);
+    assert.ok(['tishrei', 'cheshvan', 'kislev', 'tevet', 'shevat', 'adar', 'adar1', 'adar2', 'nisan', 'iyar', 'sivan', 'tamuz', 'av', 'elul'].includes(p.h.m), p.id);
+    assert.ok(['h', 'y'].includes(p.h.k), p.id);
+    assert.match(p.h.he, /^[א-ת׳״]+ ב[א-ת]/, p.id);
+  }
+  const rashbi = d.places.find(p => p.id === 'w493703983');
+  assert.equal(rashbi.h.he, 'י״ח באייר');
+});
