@@ -6,6 +6,7 @@ on:
     paths:
       - tools/build-graves.mjs
       - tools/graves-hiloula.json
+      - tools/wiki-kevarim.mjs
 permissions:
   contents: write
 concurrency:
@@ -19,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node tools/wiki-kevarim.mjs | tee /tmp/wiki.log
+        continue-on-error: true
       - run: node tools/build-graves.mjs | tee /tmp/graves.log
       - name: Résumé
         if: always()
@@ -32,6 +35,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/graves/graves.json
+          git add public/graves/graves.json public/graves/wiki-template.json 2>/dev/null || git add public/graves/graves.json
           git diff --cached --quiet || git commit -m "data(graves): tombes d'Israël (OpenStreetMap)"
           git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
