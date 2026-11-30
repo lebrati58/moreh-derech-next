@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - tools/build-graves.mjs
+      - tools/graves-hiloula.json
 permissions:
   contents: write
 concurrency:
