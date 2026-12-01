@@ -32,6 +32,10 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-01 — Carte allégée
+- Groupes de repères : plus de pastille de symboles (trop chargé) ; l'anneau aux couleurs des religions/types reste.
+- « ההילולא הקרובה » : bouton rond 🕯️ dans la colonne de droite (pastille = jours restants), à la place de la longue puce dans la barre.
+
 ### 2026-12-01 — Mise à jour automatique
 - Robots `graves.yml` et `museums.yml` : aussi chaque dimanche (cron), puis relance du déploiement Pages quand ils écrivent sur `main` (un push du robot ne le déclenche pas). Sécurité : une liste Overpass incomplète (< 95 % de la précédente) ne remplace jamais les données.
 - Calque קברים : bouton « 🕯️ ההילולא הקרובה » (ouvre la tombe) et section « הילולות קרובות » (6 prochaines) dans la liste, calculés à l'ouverture.
