@@ -34,6 +34,7 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ### 2026-12-01 — Mise à jour automatique
 - Robots `graves.yml` et `museums.yml` : aussi chaque dimanche (cron), puis relance du déploiement Pages quand ils écrivent sur `main` (un push du robot ne le déclenche pas). Sécurité : une liste Overpass incomplète (< 95 % de la précédente) ne remplace jamais les données.
+- Calque קברים : bouton « 🕯️ ההילולא הקרובה » (ouvre la tombe) et section « הילולות קרובות » (6 prochaines) dans la liste, calculés à l'ouverture.
 - Dates de hiloula : la prochaine date et « בעוד N ימים » sont calculées dans le navigateur à chaque ouverture (calendrier hébreu Intl) — rien à mettre à jour.
 
 ### 2026-12-01 — Carte קברים : fiche « מי היה »
