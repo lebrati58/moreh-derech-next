@@ -30,18 +30,20 @@ if (!j) { console.error('Overpass indisponible'); process.exit(1); }
 // type : étiquette OSM museum=* → catégorie du filtre
 const OSMT = { history: 'history', local: 'history', heritage: 'history', archaeological: 'archaeology', art: 'art', military: 'military', war: 'military', science: 'science', technology: 'science', natural_history: 'nature', nature: 'nature', children: 'children', railway: 'transport', transport: 'transport', aviation: 'transport', maritime: 'transport', holocaust: 'holocaust', religion: 'religion', ethnography: 'history', open_air: 'history' };
 const byName = s => {
-  if (/שואה|יד ושם|לוחמי הגטאות|holocaust/i.test(s)) return 'holocaust';
-  if (/אמנות|אמנים|art\b|gallery|גלריה/i.test(s)) return 'art';
-  if (/ארכאולוג|archaeolog|עתיקות/i.test(s)) return 'archaeology';
-  if (/מדע|science|technolog|טכנולוג|מדעטק/i.test(s)) return 'science';
-  if (/טבע|nature|natural history|זואולוג/i.test(s)) return 'nature';
-  if (/ילדים|children/i.test(s)) return 'children';
-  if (/צבא|צה"ל|צה״ל|military|army|חיל ה|הגנה|פלמ"ח|פלמ״ח|אצ"ל|אצ״ל|לח"י|לח״י|מעפילים|שריון|גבורה|מחתרות/i.test(s)) return 'military';
-  if (/רכבת|railway|תחבורה|transport|רכב|תעופה|aviation|ימי|maritime|ספינ/i.test(s)) return 'transport';
-  if (/תנ"ך|תנ״ך|מקרא|bible|תורה|כנסיי|church|islamic|אסלאם|יהדות/i.test(s)) return 'religion';
-  if (/היסטור|history|מורשת|heritage|ראשונים|מייסדים|עלייה|הישוב|היישוב|founders/i.test(s)) return 'history';
+  if (/שואה|יד ושם|לוחמי הגטאות|טרזין|שם עולם|holocaust/i.test(s)) return 'holocaust';
+  if (/גולני|גבעתי|התותחן|יד לבנים|ווטרנים|מעוז מול|המים והביטחון|חללי|צבא|צה"ל|צה״ל|military|army|חיל ה|ההגנה|פלמ"ח|פלמ״ח|אצ"ל|אצ״ל|לח"י|לח״י|מעפילים|שריון|גבורה|מחתרות|הגדודים/i.test(s)) return 'military';
+  if (/אמנות|אמנים|אומנים|art\b|gallery|גלריה|פיסול|פסלים|באוהאוס|דאדא|צילום|בצלאל|טיכו|רובינשטיין|מאנה-כץ|אילנה גור|ליבלינג|ינקו|אדריכלות|עיצוב|מוזיקה|תיבות נגינה|זכוכית|מזגגה/i.test(s)) return 'art';
+  if (/ארכאולוג|archaeolog|עתיקות|האדם הקדמון|הרודיאני|ירמוכית|הכיכר הרומית|אוצרות בחומה|מערת צדקיהו|היכל הספר|אולמות האבירים/i.test(s)) return 'archaeology';
+  if (/מדע|science|technolog|טכנולוג|מדעטק|טכנודע|מחשב|גיאולוג|השאיבה/i.test(s)) return 'science';
+  if (/טבע|nature|natural history|זואולוג|האדם והחי|אקולוגי/i.test(s)) return 'nature';
+  if (/ילדים|children|הראשון שלי|בובות/i.test(s)) return 'children';
+  if (/רכבת|railway|תחבורה|transport|רכב|תעופה|aviation|ימי|maritime|ספינ|אגד|טרקטורים|אופניים|המוטור/i.test(s)) return 'transport';
+  if (/תנ"ך|תנ״ך|מקרא|bible|תורה|כנסיי|church|islamic|אסלאם|יהדות|המקדש|שומרונ|ארמני|היכל שלמה|הרב /i.test(s)) return 'religion';
+  if (/היסטור|history|מורשת|heritage|ראשונים|מייסדים|עלי[יה]|הישוב|היישוב|founders|^(מוזיאון )?בית |צריף|מושבה|קיבוץ|חומה ומגדל|היכל העצמאות|הכנסת|מוזיאון העיר|ארץ ישראל|ארץ יהודה|מגדל דוד|תל חי|ביל"ויים|ביל״ויים|פרדסאות|איכרים|התיישבות|אדם ועמלו|נחלת|אחוזת|הבית המשותף|הקואופרציה|משטרת|מצודת|קישלה|חמאם|מועצת העם|שרשרת הדורות|הדפוס|מגדל הרואה|גוש קטיף|ניל"י|ניל״י|מחנה עתלית|סליק|טחנת|הרצל|ז.בוטינסקי|רבין|דוידסון|הבית השרוף|החצר הישנה|כפר סבא|כפר תבור|מוזיאון ערד|ג.וערה|זכרון ספרד|הרעות/i.test(s)) return 'history';
   return null;
 };
+// archives, cinémathèques et bibliothèques ne sont pas des musées (Wikidata les classe parfois ainsi)
+const NOTMUS = /סינמטק|ארכיון|ספרי[יה] לקולנוע|שירות הסרטים|מדיטק|cinematheque|archive/i;
 const seen = new Map(), out = []; let noHe = 0;
 for (const el of j.elements) {
   const t = el.tags || {}, lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
@@ -104,8 +106,12 @@ if (W) {
   console.log('Wikidata :', items.size, 'musées ; noms hébreux ajoutés', wEnriched, '; musées ajoutés', wAdded);
 } else console.log('::warning title=museums::Wikidata indisponible');
 
+// type encore inconnu : on essaie le nom ; doublons OSM / Wikidata au nom identique ; hors sujet
+for (const o of out) if (o.t === 'other') { const t = byName([o.n.he, o.n.en, o.n.name].filter(Boolean).join(' | ')); if (t) { o.t = t; o.tBy = 'name'; } }
+const ded = [];
+for (const o of out) { const k = nk(o.n.he || o.n.name || o.n.en); const d = ded.find(x => k && nk(x.n.he || x.n.name || x.n.en) === k && dist(x, o) < 2000); if (d) { if (!d.wd && o.wd) d.wd = o.wd; if (!d.wp && o.wp) d.wp = o.wp; if (d.t === 'other' && o.t !== 'other') { d.t = o.t; d.tBy = o.tBy; } continue; } ded.push(o); }
 // la carte est en hébreu : on ne garde que les musées qui ont un nom hébreu
-const keep = out.filter(o => HE.test(o.n.he || '')); noHe = out.length - keep.length;
+const keep = ded.filter(o => HE.test(o.n.he || '') && !NOTMUS.test([o.n.he, o.n.en, o.n.name].join(' '))); noHe = out.length - keep.length;
 const counts = {}; for (const o of keep) counts[o.t] = (counts[o.t] || 0) + 1;
 await mkdir(new URL('../public/museums/', import.meta.url), { recursive: true });
 await writeFile(new URL('../public/museums/museums.json', import.meta.url), JSON.stringify({

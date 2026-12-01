@@ -171,6 +171,7 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 .doclist a.g{border-inline-start:5px solid #5fd18b}
 .pin.tanakh{--c:#e8c27a;border-radius:50%;transform:rotate(0)}.pin.tanakh span{transform:none;font-size:17px}.pin.tanakh.on{transform:scale(1.22)}
 .pin.tanakh .jn{position:absolute;top:-9px;inset-inline-end:-9px;min-width:20px;height:20px;border-radius:10px;background:var(--jc,#fff);color:#0f1740;font:900 11px/20px inherit;text-align:center;border:2px solid #0a1230;transform:none}
+/* musées */.pin.museum{border-radius:8px;transform:rotate(0)}.pin.museum span{transform:none;font-size:15px}.pin.museum.on{transform:scale(1.22)}
 .pin.grave{--c:#c9a7ff;border-radius:50%;transform:rotate(0)}.pin.grave span{transform:none;font-size:15px}.pin.grave.on{transform:scale(1.22)}
 .tk-bar{display:flex;gap:6px;margin-top:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px;padding-bottom:2px}.tk-bar::-webkit-scrollbar{display:none}.tk-bar[hidden]{display:none}
 .tk-bar .lbl{flex:none;align-self:center;font-size:12px;font-weight:800;color:var(--sc,#e8c27a)}
@@ -224,6 +225,7 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
   <div class="tk-bar" id="ntBooks" role="group" aria-label="הברית החדשה: סינון לפי ספר" style="--sc:#b9a6ff" hidden></div>
   <div class="tk-bar" id="ntJourneys" role="group" aria-label="הברית החדשה: מסעות" style="--sc:#b9a6ff" hidden></div>
   <div class="tk-bar" id="grBar" role="group" aria-label="קברים: סינון לפי דת" style="--sc:#c9a7ff" hidden></div>
+  <div class="tk-bar" id="muBar" role="group" aria-label="מוזיאונים: סינון לפי סוג" style="--sc:#ffb36b" hidden></div>
 </header>
 
 <div id="map" role="application" aria-label="מפת ישראל עם אתרי הסיורים" dir="ltr"></div>
@@ -273,13 +275,17 @@ var LEVELS=[{n:1,icon:'🌱',label:'קל'},{n:2,icon:'⭐',label:'בינוני'}
 
 var catalog,places,counts,road,tours=[],filter={q:'',region:'all',theme:'all'},current=null,openStop=null,map,cluster,focusLayer,markers=[],roadLayer=null;
 /* ----- calques : une seule carte, on coche ce qu'on veut voir (le choix est mémorisé) ----- */
-var LAYERS=[{id:'quiz',icon:'🎯',label:'חידונים',c:'#ffd878'},{id:'exam',icon:'📝',label:'מבחן',c:'#9be3ff'},{id:'rtg',icon:'🌿',label:'רט״ג',c:'#5fd18b'},{id:'tanakh',icon:'📖',label:'תנ״ך',c:'#e8c27a'},{id:'quran',icon:'🕌',label:'קוראן',c:'#7fd6b0'},{id:'graves',icon:'🪦',label:'קברים',c:'#c9a7ff'},{id:'nt',icon:'✝️',label:'ברית חדשה',c:'#b9a6ff'},{id:'d3',icon:'🏛️',label:'3D',c:'#f0b44c'},{id:'road',icon:'🛣️',label:'67',c:'#ffffff'}];
+var LAYERS=[{id:'quiz',icon:'🎯',label:'חידונים',c:'#ffd878'},{id:'exam',icon:'📝',label:'מבחן',c:'#9be3ff'},{id:'rtg',icon:'🌿',label:'רט״ג',c:'#5fd18b'},{id:'tanakh',icon:'📖',label:'תנ״ך',c:'#e8c27a'},{id:'quran',icon:'🕌',label:'קוראן',c:'#7fd6b0'},{id:'graves',icon:'🪦',label:'קברים',c:'#c9a7ff'},{id:'museums',icon:'🖼️',label:'מוזיאונים',c:'#ffb36b'},{id:'nt',icon:'✝️',label:'ברית חדשה',c:'#b9a6ff'},{id:'d3',icon:'🏛️',label:'3D',c:'#f0b44c'},{id:'road',icon:'🛣️',label:'67',c:'#ffffff'}];
 var layers={};try{(JSON.parse(store.get('mdl_map_layers')||'null')||['quiz']).forEach(function(k){layers[k]=true;});}catch(e){layers={quiz:true};}
 if(params.get('layers'))params.get('layers').split(',').forEach(function(k){layers[k]=true;});
 var examSites=null,rtgPlaces=null,examLoading=null,rtgLoading=null,signs=[];
 /* ----- calque קברים (OpenStreetMap) : la religion est précisée pour chaque tombe ----- */
 var GR_REL={jewish:{he:'יהודי',i:'✡️',c:'#7fb3ff'},muslim:{he:'מוסלמי',i:'☪️',c:'#5fd18b'},christian:{he:'נוצרי',i:'✝️',c:'#ff9d9d'},druze:{he:'דרוזי',i:'⭐',c:'#ffd24d'},samaritan:{he:'שומרוני',i:'📜',c:'#e8c27a'},bahai:{he:'בהאי',i:'✴️',c:'#ffb36b'},other:{he:'אחר',i:'◆',c:'#c9c9c9'},unknown:{he:'לא צוין',i:'❔',c:'#9aa3bf'}};
 var GR_TOMB={'rock-cut':'קבר חצוב בסלע',tumulus:'תל קבורה',mausoleum:'מאוזוליאום',war_grave:'קבר מלחמה',hypogeum:'קבר תת-קרקעי',sarcophagus:'סרקופג',vault:'כוך קבורה',cenotaph:'ציון (קבר ריק)',crypt:'קריפטה',pyramid:'פירמידה',columbarium:'קולומבריום',tombstone:'מצבה'};
+/* ----- calque מוזיאונים (OpenStreetMap + ויקינתונים) : filtre par type ----- */
+var MU_T={history:{he:'היסטוריה ומורשת',i:'🏺',c:'#e8c27a'},archaeology:{he:'ארכאולוגיה',i:'⛏️',c:'#d9a066'},art:{he:'אמנות',i:'🎨',c:'#ff9dc8'},military:{he:'צבא וביטחון',i:'🎖️',c:'#9bc27a'},holocaust:{he:'שואה',i:'🕯️',c:'#b0b6c8'},science:{he:'מדע וטכנולוגיה',i:'🔬',c:'#7fd6ff'},nature:{he:'טבע',i:'🦋',c:'#5fd18b'},children:{he:'ילדים',i:'🧸',c:'#ffd24d'},transport:{he:'תחבורה',i:'🚂',c:'#ffb36b'},religion:{he:'דת ומקרא',i:'📜',c:'#c9a7ff'},other:{he:'אחר',i:'🖼️',c:'#c9c9c9'}};
+var MU_ORDER=['history','archaeology','art','military','holocaust','science','nature','children','transport','religion','other'];
+var mu=null,muPlaces=null,muLoading=null,muOn={};try{muOn=JSON.parse(store.get('mdl_map_museums_t')||'null')||{};}catch(e){muOn={};}
 var gr=null,grPlaces=null,grLoading=null,grOn={};try{grOn=JSON.parse(store.get('mdl_map_graves_rel')||'null')||{};}catch(e){grOn={};}
 /* calques des textes : תנ״ך, קוראן, ברית חדשה — même mécanique (lieux, filtre par livre, un parcours à la fois) */
 var SC={tanakh:{p:'tk',file:'tanakh/places.json',icon:'📖',c:'#e8c27a',name:'תנ״ך',bookLbl:'📖 ספר:',count:'מקומות בתנ״ך'},
@@ -357,7 +363,10 @@ function ensureLayers(){
   if(on('graves')&&!grPlaces&&!grLoading){grLoading=MDTours.getJSON('graves/graves.json').then(function(j){gr=j;
     grPlaces=(j.places||[]).map(function(o){return {kind:'graves',key:'gr:'+o.id,id:'gr:'+o.id,p:o,title:grName(o),lat:o.lat,lon:o.lon,placed:[{name:grName(o),lat:o.lat,lon:o.lon}],search:norm(Object.keys(o.n).map(function(k){return o.n[k];}).join(' ')+' '+(GR_REL[o.rel]||{}).he+(o.h?' הילולא '+o.h.he:''))};});
     buildGr();render(false);}).catch(function(){grPlaces=[];});}
-  syncSc();syncGr();
+  if(on('museums')&&!muPlaces&&!muLoading){muLoading=MDTours.getJSON('museums/museums.json').then(function(j){mu=j;
+    muPlaces=(j.places||[]).map(function(o){return {kind:'museums',key:'mu:'+o.id,id:'mu:'+o.id,p:o,title:o.n.he,lat:o.lat,lon:o.lon,placed:[{name:o.n.he,lat:o.lat,lon:o.lon}],search:norm([o.n.he,o.n.en,o.n.name,o.city,'מוזיאון',(MU_T[o.t]||{}).he].filter(Boolean).join(' '))};});
+    buildMu();render(false);}).catch(function(){muPlaces=[];});}
+  syncSc();syncGr();syncMu();
 }
 function grName(o){return o.n.he||o.n.name||o.n.en||o.n.ar;}
 /* hiloula : date hébraïque fixe → prochaine date civile (calendrier hébreu du navigateur, Intl) */
@@ -382,6 +391,27 @@ function buildGr(){var order=['jewish','muslim','christian','druze','samaritan',
   $('grBar').addEventListener('click',function(e){var b=e.target.closest('[data-grr]');if(!b)return;var k=b.dataset.grr;grOn[k]=grOn[k]===false;b.setAttribute('aria-pressed',String(grOn[k]!==false));store.set('mdl_map_graves_rel',JSON.stringify(grOn));render(false);});
   syncGr();}
 function syncGr(){var b=$('grBar');if(!b)return;var h=!(on('graves')&&gr);if(b.hidden!==h){b.hidden=h;syncTop();}}
+function visMu(){return on('museums')&&muPlaces?muPlaces.filter(function(s){return muOn[s.p.t]!==false&&(!filter.q||s.search.indexOf(filter.q)>=0);}):[];}
+function buildMu(){var order=MU_ORDER.filter(function(k){return mu.counts[k];});
+  $('muBar').innerHTML='<span class="lbl">🖼️ סוג:</span><button type="button" data-mua="1">הכול</button>'+order.map(function(k){var t=MU_T[k];return '<button type="button" data-mut="'+k+'" aria-pressed="'+(muOn[k]!==false)+'" style="--c:'+t.c+'">'+t.i+' '+esc(t.he)+' · '+mu.counts[k]+'</button>';}).join('');
+  $('muBar').addEventListener('click',function(e){var a=e.target.closest('[data-mua]');
+    if(a){var allOn=MU_ORDER.every(function(k){return muOn[k]!==false;});MU_ORDER.forEach(function(k){muOn[k]=!allOn;});$('muBar').querySelectorAll('[data-mut]').forEach(function(b){b.setAttribute('aria-pressed',String(!allOn));});}
+    else{var b=e.target.closest('[data-mut]');if(!b)return;var k=b.dataset.mut;muOn[k]=muOn[k]===false;b.setAttribute('aria-pressed',String(muOn[k]!==false));}
+    store.set('mdl_map_museums_t',JSON.stringify(muOn));render(false);});
+  syncMu();}
+function syncMu(){var b=$('muBar');if(!b)return;var h=!(on('museums')&&mu);if(b.hidden!==h){b.hidden=h;syncTop();}}
+function renderMuSheet(p){
+  var o=p.p,t=MU_T[o.t]||MU_T.other;
+  $('sheetHead').innerHTML='<span class="tnum" style="--c:'+t.c+'">'+t.i+'</span><div style="min-width:0"><div class="sub">מוזיאונים · '+esc(t.he)+'</div><h2 id="sheetTitle">'+esc(o.n.he)+'</h2>'+(o.city?'<div class="sub">'+esc(o.city)+'</div>':'')+'</div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
+  var h='<div class="tk-ref" style="border-inline-start-color:'+t.c+'"><b>סוג המוזיאון</b><p>'+t.i+' '+esc(t.he)+'</p><p style="font-size:12.5px;color:var(--muted)">'+(o.t==='other'?'הסוג לא צוין במקורות ולא עולה מהשם.':o.tBy==='name'?'הסוג נקבע לפי השם — כדאי לבדוק.':o.tBy==='wikidata'?'לפי ויקינתונים.':'לפי הנתון במפה (OpenStreetMap).')+'</p></div>';
+  var lk=[];if(o.web)lk.push('<a href="'+esc(o.web)+'" target="_blank" rel="noopener">אתר המוזיאון ↗</a>');
+  var wp=o.wp&&/^(\w+):(.+)$/.exec(o.wp);if(wp)lk.push('<a href="https://'+esc(wp[1])+'.wikipedia.org/wiki/'+encodeURIComponent(wp[2])+'" target="_blank" rel="noopener">ויקיפדיה ↗</a>');
+  if(!o.src)lk.push('<a href="https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[o.id[0]]+'/'+o.id.slice(1)+'" target="_blank" rel="noopener">OpenStreetMap ↗</a>');
+  if(o.wd)lk.push('<a href="https://www.wikidata.org/wiki/'+esc(o.wd)+'" target="_blank" rel="noopener">ויקינתונים ↗</a>');
+  lk.push('<a href="https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lon+'" target="_blank" rel="noopener">ניווט ↗</a>');
+  h+='<div class="sec-title">🔗 קישורים</div><p class="notice">'+lk.join(' · ')+'</p>';
+  h+='<p class="foot">מיקום ושם: '+(o.src==='wikidata'?'ויקינתונים (CC0)':'© תורמי OpenStreetMap (ODbL)')+'. שעות פתיחה ומחירים: באתר המוזיאון.</p>';
+  $('sheetBody').innerHTML=h;$('closeSheet').addEventListener('click',function(){closeSheet();});}
 /* fiche d'un résultat de recherche (monument 3D…) : contenu fourni par place-search.js */
 function renderInfoSheet(p){
   $('sheetHead').innerHTML='<span class="tnum" style="--c:#ffd98a">'+esc(p.icon||'🏛️')+'</span><div style="min-width:0"><div class="sub">'+esc(p.sub||'')+'</div><h2 id="sheetTitle">'+esc(p.title)+'</h2>'+(p.sub2?'<div class="sub">'+esc(p.sub2)+'</div>':'')+'</div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
@@ -436,7 +466,7 @@ function scIcon(p){return ((p.sc.d.kinds||{})[p.p.kind]||{}).icon||p.sc.icon;}
 function visExam(){return on('exam')&&examSites?examSites.filter(function(s){return !filter.q||s.search.indexOf(filter.q)>=0;}):[];}
 function visRtg(){return on('rtg')&&rtgPlaces?rtgPlaces.filter(function(s){return !filter.q||s.search.indexOf(filter.q)>=0;}):[];}
 function findRtg(key){return (rtgPlaces||[]).filter(function(x){return x.key===key;})[0]||null;}
-function findPlace(key){var all=(examSites||[]).concat(rtgPlaces||[]).concat(scAll()).concat(grPlaces||[]);for(var i=0;i<all.length;i++)if(all[i].key===key||all[i].id===key)return all[i];return null;}
+function findPlace(key){var all=(examSites||[]).concat(rtgPlaces||[]).concat(scAll()).concat(grPlaces||[]).concat(muPlaces||[]);for(var i=0;i<all.length;i++)if(all[i].key===key||all[i].id===key)return all[i];return null;}
 
 /* ----- filtres ----- */
 function buildChips(){
@@ -523,12 +553,17 @@ function drawMarkers(fit){
     var m=L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:'<div class="pinwrap"><div class="'+cls+'" style="--c:'+r.c+'"><span>'+r.i+'</span></div></div>',iconSize:[38,38],iconAnchor:[19,36]}),title:p.title,keyboard:true,riseOnHover:true});
     m.on('click',function(){openPlace(p);});m._tour=p.id;markers.push(m);pts.push([p.lat,p.lon]);
     if(isCur){m.setZIndexOffset(1000);focusLayer.addLayer(m);}else rest.push(m);});
+  var muv=visMu();
+  muv.forEach(function(p){var isCur=current&&current.id===p.id,t=MU_T[p.p.t]||MU_T.other,cls='pin museum'+(current?(isCur?' on':' dim'):'');
+    var m=L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:'<div class="pinwrap"><div class="'+cls+'" style="--c:'+t.c+'"><span>'+t.i+'</span></div></div>',iconSize:[38,38],iconAnchor:[19,36]}),title:p.title,keyboard:true,riseOnHover:true});
+    m.on('click',function(){openPlace(p);});m._tour=p.id;markers.push(m);pts.push([p.lat,p.lon]);
+    if(isCur){m.setZIndexOffset(1000);focusLayer.addLayer(m);}else rest.push(m);});
   cluster.addLayers(rest);
   syncSigns();
   var showRoad=roadLayer&&vis.some(function(t){return t.road;});
   if(roadLayer){if(showRoad)roadLayer.addTo(map);else map.removeLayer(roadLayer);if(showRoad)road.geometry.forEach(function(p){pts.push(p);});}
   var placedStops=vis.reduce(function(n,t){return n+t.placed.length;},0);
-  var parts=[];if(on('quiz'))parts.push(vis.filter(function(t){return !t.road;}).length+' סיורים · '+placedStops+' נקודות');if(on('exam'))parts.push(ex.length+' אתרי מבחן');if(on('rtg'))parts.push(rtAll+' אתרי רט״ג');SCK.forEach(function(k){if(on(k))parts.push(SC[k].icon+' '+scN[k]);});if(on('graves'))parts.push('🪦 '+grv.length+' קברים');
+  var parts=[];if(on('quiz'))parts.push(vis.filter(function(t){return !t.road;}).length+' סיורים · '+placedStops+' נקודות');if(on('exam'))parts.push(ex.length+' אתרי מבחן');if(on('rtg'))parts.push(rtAll+' אתרי רט״ג');SCK.forEach(function(k){if(on(k))parts.push(SC[k].icon+' '+scN[k]);});if(on('graves'))parts.push('🪦 '+grv.length+' קברים');if(on('museums'))parts.push('🖼️ '+muv.length+' מוזיאונים');
   $('countPill').textContent=parts.join(' · ')||'בחרו שכבה למעלה';
   if(fit&&pts.length&&!current&&!anyJourney())map.flyToBounds(L.latLngBounds(pts).pad(.08),viewPad({maxZoom:12,duration:.5}));
 }
@@ -572,8 +607,10 @@ function render(fit){
     if(sv.length)h+='<div class="sec-title">'+s.icon+' '+esc(s.count)+'</div>'+sv.map(function(p){return '<button type="button" class="tcard" data-place="'+esc(p.id)+'"><span class="tnum" style="--c:'+s.c+'">'+scIcon(p)+'</span><span class="tbody"><b>'+esc(p.title)+'</b><small>'+esc(p.p.refs.map(function(r){return r.label;}).join(' · '))+'</small></span></button>';}).join('');});
   var grv=visGr();
   if(grv.length)h+='<div class="sec-title">🪦 קברים</div>'+grv.slice(0,400).map(function(p){var r=GR_REL[p.p.rel]||GR_REL.unknown;return '<button type="button" class="tcard" data-place="'+esc(p.id)+'"><span class="tnum" style="--c:'+r.c+'">'+r.i+'</span><span class="tbody"><b>'+esc(p.title)+'</b><small>'+esc(r.he)+(p.p.relBy==='name'?' (לפי השם)':'')+(p.p.h?' · 🕯️ '+esc(p.p.h.he):'')+'</small></span></button>';}).join('')+(grv.length>400?'<p class="notice">מוצגים 400 הראשונים מתוך '+grv.length+'. אפשר לחפש לפי שם.</p>':'');
+  var muv=visMu();
+  if(muv.length)h+='<div class="sec-title">🖼️ מוזיאונים</div>'+muv.slice(0,400).map(function(p){var t=MU_T[p.p.t]||MU_T.other;return '<button type="button" class="tcard" data-place="'+esc(p.id)+'"><span class="tnum" style="--c:'+t.c+'">'+t.i+'</span><span class="tbody"><b>'+esc(p.title)+'</b><small>'+esc(t.he)+(p.p.city?' · '+esc(p.p.city):'')+'</small></span></button>';}).join('')+(muv.length>400?'<p class="notice">מוצגים 400 הראשונים מתוך '+muv.length+'. אפשר לחפש לפי שם.</p>':'');
   $('cards').insertAdjacentHTML('beforeend',h);
-  if(!vis.length&&!ex.length&&!rt.length&&!scTot&&!grv.length)$('cards').innerHTML='<p class="empty">'+(Object.keys(layers).some(on)?'לא נמצא דבר. נסו מילה אחרת או בטלו את הסינון.':'בחרו למעלה מה להציג: חידונים, מבחן, רט״ג…')+'</p>';
+  if(!vis.length&&!ex.length&&!rt.length&&!scTot&&!grv.length&&!muv.length)$('cards').innerHTML='<p class="empty">'+(Object.keys(layers).some(on)?'לא נמצא דבר. נסו מילה אחרת או בטלו את הסינון.':'בחרו למעלה מה להציג: חידונים, מבחן, רט״ג…')+'</p>';
   if(map)drawMarkers(fit);
 }
 $('cards').addEventListener('click',function(e){var b=e.target.closest('[data-tour]');if(b)return openTour(b.dataset.tour);var p=e.target.closest('[data-place]');if(p)openPlaceKey(p.dataset.place);});
@@ -621,6 +658,7 @@ function docLink(d){return '<a class="'+(d.ty==='guide'?'g':'')+'" href="rtg.htm
 function renderPlaceSheet(p){
   if(p.sc)return renderScSheet(p);
   if(p.kind==='graves')return renderGrSheet(p);
+  if(p.kind==='museums')return renderMuSheet(p);
   if(p.kind==='info')return renderInfoSheet(p);
   var isEx=p.kind==='exam',color=isEx?'#9be3ff':'#5fd18b';
   $('sheetHead').innerHTML='<span class="tnum" style="--c:'+color+'">'+(isEx?'📝':'🌿')+'</span><div style="min-width:0"><div class="sub">'+(isEx?'אתגר המבחן · '+esc(p.regionHe):(p.p.regionHe?'רט״ג · '+esc(p.p.regionHe):'רט״ג · '+esc(p.p.tourHe||'')))+'</div><h2 id="sheetTitle">'+esc(isEx?p.site.he:p.p.he)+'</h2></div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
