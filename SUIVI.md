@@ -32,6 +32,15 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-01 — 🫘 טיול בארץ : jeu de plateau façon Trivial Pursuit / Tiyoul (Claude)
+- Demande de Lionel : un jeu « comme tiyoul.fr » (plateau sur la carte d’Israël, pois chiches, victoire à Jérusalem), mais façon Trivial Pursuit avec les questions du jeu.
+- `tiyul.html` + `tiyul/{tiyul-core.js, tiyul-app.js, tiyul.css}`. 2 à 6 joueurs sur un seul téléphone. Boucle de 34 sites réels (de Tel Dan à Eilat), Jérusalem au centre, reliée par 2 שערים (יריחו, שער הגיא).
+- 6 catégories en couleur (comme les camemberts) : טבע וגאוגרפיה, פרהיסטוריה וכנען, מקרא ובית ראשון, בית שני (+ architecture), ביזנטים וימי הביניים, דתות, עדות ומורשת. Cases spéciales : ⭐ תחנת מפתח (question plus dure, 2 🫘 + l’étoile de la catégorie), 🧭 שאלת סיור (questions des 22 סיורים, 2 🫘), 🎲 עוד הטלה.
+- Bonne réponse = 🫘 + on rejoue (3 tours de suite au plus). Avec assez de 🫘 et de ⭐ (קצר 8/2, בינוני 14/4, ארוך 20/6), on entre à Jérusalem par un שער : les autres choisissent la catégorie de la question finale (niveau 3).
+- Questions : la banque d’אלוף הקורס (`MDCampus.buildBank`), donc uniquement des questions déjà sourcées (Drive / סיורים), avec le lien « 📄 למסמך בדרייב ». Aucune question nouvelle.
+- Options : niveau קל / מעורב / קשה, chrono 30 s facultatif. Partie sauvegardée sur le téléphone (reprise possible).
+- Accueil : carte « טיול בארץ » sous אלוף הקורס (4 langues, visible dans tous les modes). SW v140. `tests/tiyul.test.mjs` (6 tests).
+- 🟡 Testé en navigateur (S24 360×780 + ordinateur), pas encore sur un vrai téléphone. ⏳ Mode en ligne (chacun sur son téléphone, comme אלוף הקורס) : prochaine étape possible.
 ### 2026-12-01 — Mise à jour automatique
 - Robots `graves.yml` et `museums.yml` : aussi chaque dimanche (cron), puis relance du déploiement Pages quand ils écrivent sur `main` (un push du robot ne le déclenche pas). Sécurité : une liste Overpass incomplète (< 95 % de la précédente) ne remplace jamais les données.
 - Calque קברים : bouton « 🕯️ ההילולא הקרובה » (ouvre la tombe) et section « הילולות קרובות » (6 prochaines) dans la liste, calculés à l'ouverture.
