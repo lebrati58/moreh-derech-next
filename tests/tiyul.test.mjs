@@ -87,3 +87,14 @@ test('🎲 עוד הטלה : pas de question, on relance', () => {
   g.phase = 'move'; g.moves = [{ to: 4, dir: 1 }];
   assert.equal(T.move(g, BY, 4).type, 'roll-again'); assert.equal(g.phase, 'roll'); assert.equal(g.turn, 0);
 });
+
+test('site séparé (Vercel tiyul-baarets) : le build fabrique index.html + manifeste', async () => {
+  const { execFileSync } = await import('node:child_process');
+  execFileSync(process.execPath, [new URL('../sites/tiyul/build.mjs', import.meta.url).pathname], { stdio: 'pipe' });
+  const html = await read('sites/tiyul/dist/index.html');
+  assert.ok(html.includes('tiyul/tiyul-app.js') && html.includes('icon.svg') && !html.includes('href="index.html"'));
+  const man = await json('sites/tiyul/dist/manifest.webmanifest');
+  assert.equal(man.name, 'טיול בארץ');
+  for (const f of ['campus/lessons.json', 'guided-quiz.json', 'architecture/data.json', 'siyurim-catalog.json', 'campus/campus-core.js'])
+    assert.ok((await read('sites/tiyul/dist/' + f)).length > 100, f);
+});
