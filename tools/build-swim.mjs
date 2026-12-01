@@ -1,6 +1,6 @@
 // Construit public/swim/swim.json : calque « רחצה » (où se baigner) de la carte.
 // Source : OpenStreetMap (ODbL) : plages (natural=beach, leisure=beach_resort), lieux de baignade (leisure=bathing_place),
-// sources où l'on se baigne (natural=spring + swimming/bathing=yes), piscines ouvertes au public et parcs aquatiques.
+// toutes les sources nommées (baignade confirmée ou non : champ bath), vasques et bassins naturels nommés (natural=water « בריכת / גב… »), piscines ouvertes au public et parcs aquatiques.
 // Type (filtre) : ים (Méditerranée, mer Rouge), כנרת, ים המלח, מעיינות, בריכות ; d'après l'étiquette et la position.
 // Seulement les lieux qui ont un nom hébreu. Zone : Israël, Judée-Samarie, Golan.
 // Usage : node tools/build-swim.mjs   (Internet ; exécuté par .github/workflows/swim.yml)
@@ -16,6 +16,9 @@ const q = `[out:json][timeout:240];
  nwr["leisure"="bathing_place"](area.a);
  nwr["natural"="spring"]["swimming"="yes"](area.a);
  nwr["natural"="spring"]["bathing"="yes"](area.a);
+ nwr["natural"="spring"]["name"](area.a);
+ nwr["natural"="water"]["name"~"בריכת|בריכה|גב |גבי |גבים|גב$|מקווה|טבילה"](area.a);
+ nwr["natural"="spring"]["name"](32.55,35.58,33.35,35.92);
  nwr["leisure"="water_park"](area.a);
  nwr["leisure"="swimming_pool"]["access"~"^(yes|public|customers|permissive)$"]["name"](area.a);
  nwr["leisure"="sports_centre"]["sport"~"swimming"]["name"](area.a);
@@ -36,7 +39,7 @@ if (!j) { console.error('Overpass indisponible'); process.exit(1); }
 const inB = (lat, lon, s, n, w, e) => lat >= s && lat <= n && lon >= w && lon <= e;
 const kind = (t, lat, lon) => {
   if (t.leisure === 'swimming_pool' || t.leisure === 'water_park' || t.leisure === 'sports_centre') return 'pool';
-  if (t.natural === 'spring') return 'spring';
+  if (t.natural === 'spring' || t.natural === 'water') return 'spring';
   if (inB(lat, lon, 32.68, 32.93, 35.5, 35.67)) return 'kinneret';
   if (inB(lat, lon, 30.9, 31.8, 35.33, 35.6)) return 'deadsea';
   if (lon < 34.98 || lat < 29.62) return 'sea';
@@ -53,6 +56,9 @@ for (const el of j.elements) {
   const he = t['name:he'] || (HE.test(t.name || '') ? t.name : '');
   if (!he) { noHe++; continue; }
   const o = { id, lat: +lat.toFixed(5), lon: +lon.toFixed(5), n: { he }, t: kind(t, lat, lon) };
+  // sources et vasques : baignade confirmée seulement par swimming/bathing=yes, leisure=bathing_place, ou un nom de bassin
+  if (o.t === 'spring') o.bath = t.swimming === 'yes' || t.bathing === 'yes' || t.leisure === 'bathing_place' || /בריכת|בריכה|גב |גבי |גבים|מקווה|טבילה/.test(he) ? 1 : 0;
+  if (t.natural === 'water') o.pool = 1;
   if (t.supervised === 'yes' || t.lifeguard === 'yes' || t.leisure === 'beach_resort') o.guard = 1;
   if (t.supervised === 'no' || t.lifeguard === 'no') o.guard = 0;
   if (t.fee === 'yes') o.fee = 1; else if (t.fee === 'no') o.fee = 0;
@@ -70,5 +76,5 @@ const counts = {}; for (const o of out) counts[o.t] = (counts[o.t] || 0) + 1;
 try { const prev = JSON.parse(await readFile(new URL('../public/swim/swim.json', import.meta.url), 'utf8')); if (out.length < prev.places.length * 0.93) { console.error('::error title=swim::liste incomplète (' + out.length + ' contre ' + prev.places.length + ')'); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
 await mkdir(new URL('../public/swim/', import.meta.url), { recursive: true });
 await writeFile(new URL('../public/swim/swim.json', import.meta.url), JSON.stringify({ generatedAt: new Date().toISOString(), license: '© OpenStreetMap contributors, ODbL', method: 'OpenStreetMap : plages, lieux de baignade, sources (swimming/bathing=yes), piscines publiques, parcs aquatiques. Type d’après l’étiquette et la position. Seulement avec un nom hébreu.', counts, places: out }) + '\n');
-console.log('רחצה', out.length, JSON.stringify(counts), '; sans nom hébreu', noHe, '; avec מציל', out.filter(o => o.guard === 1).length);
+console.log('רחצה', out.length, JSON.stringify(counts), '; sans nom hébreu', noHe, '; avec מציל', out.filter(o => o.guard === 1).length, '; sources où la baignade est confirmée', out.filter(o => o.bath === 1).length, '/', out.filter(o => o.t === 'spring').length);
 console.log('exemples', out.filter(o => o.t !== 'pool').slice(0, 25).map(o => o.n.he).join(' | '));
