@@ -32,6 +32,11 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-01 — Carte קברים : modèle Wikipédia + grands d'Israël
+- `tools/wiki-kevarim.mjs` (robot graves.yml) lit `תבנית:קברי צדיקים בארץ ישראל` → `public/graves/wiki-template.json`. Les tombes du modèle absentes de la carte sont ajoutées (מערת המכפלה, קבר יוסף, נבי סמואל, אבנר, עתניאל, אלעזר, אלישע). Sans coordonnées, non placées : גבעת פינחס, איתמר, מערת הלל, קבר ראובן (+ אסתר ומרדכי, hors d'Israël).
+- Grands d'Israël : personnes inhumées en Israël (Wikidata P119), ≥ 25 Wikipédias, décès depuis 1800 ; placées sur le cimetière (« 📍 מקום הקבורה », pas la tombe exacte). Date hébraïque du décès calculée pour les tombes juives. Exclu : ברוך גולדשטיין.
+- 🟡 Testé en navigateur, pas sur un vrai téléphone.
+
 ### 2026-12-01 — Carte קברים : hiloula
 - Fiche des tombes juives : 🕯️ הילולא (tsadikim) ou יום הפטירה (personnalités), date hébraïque + prochaine date civile **en hébreu** (Intl he-IL, calendrier hébreu du navigateur). Source : `tools/graves-hiloula.json` (39 tombes), appliqué par `build-graves.mjs`. PR #125, #126, puis correctif : une seule langue dans la fiche (plus de ligne française, sous-titre anglais masqué quand le nom hébreu existe).
 - 🟡 Testé en navigateur, pas sur un vrai téléphone. À compléter avec hiloulots.com (liste chargée en JavaScript, à lire depuis Chrome).
