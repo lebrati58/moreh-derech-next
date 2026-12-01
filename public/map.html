@@ -400,11 +400,24 @@ function buildMu(){var order=MU_ORDER.filter(function(k){return mu.counts[k];});
     store.set('mdl_map_museums_t',JSON.stringify(muOn));render(false);});
   syncMu();}
 function syncMu(){var b=$('muBar');if(!b)return;var h=!(on('museums')&&mu);if(b.hidden!==h){b.hidden=h;syncTop();}}
+var MU_DAY=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+function muIv(iv){return iv.length?iv.map(function(x){return x[0]==='00:00'&&x[1]==='24:00'?'כל היום':'<bdi dir="ltr">'+x[0]+'–'+x[1]+'</bdi>';}).join(', '):'סגור';}
+function muNow(){try{var ps=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};ps.forEach(function(x){o[x.type]=x.value;});return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),t:(o.hour==='24'?'00':o.hour)+':'+o.minute};}catch(e){return null;}}
+function muHours(o,c){
+  if(!o.oh)return '<div class="tk-ref" style="border-inline-start-color:'+c+'"><b>🕐 שעות פתיחה</b><p style="font-size:13.5px">'+(o.ohx?'השעות משתנות לפי תאריך או עונה.':'השעות לא מופיעות במקורות.')+(o.web?' כדאי לבדוק באתר המוזיאון.':'')+'</p></div>';
+  var D=o.oh.days,rows=[],i=0;
+  while(i<7){var j=i;while(j+1<7&&JSON.stringify(D[j+1])===JSON.stringify(D[i]))j++;rows.push('<tr><td style="padding:2px 0 2px 14px;font-weight:700">'+(j>i?'יום '+MU_DAY[i]+'–'+MU_DAY[j]:'יום '+MU_DAY[i])+'</td><td>'+muIv(D[i])+'</td></tr>');i=j+1;}
+  var n=muNow(),st='';
+  if(n&&n.d>=0){var iv=D[n.d],open=null;iv.forEach(function(x){if(n.t>=x[0]&&n.t<x[1])open=x;});
+    st=open?'<p style="font-weight:800;color:#5fd18b">🟢 פתוח עכשיו'+(open[1]==='24:00'?'':' · נסגר ב־<bdi dir="ltr">'+open[1]+'</bdi>')+'</p>':'<p style="font-weight:800;color:#ff9d9d">🔴 סגור עכשיו</p>';}
+  return '<div class="tk-ref" style="border-inline-start-color:'+c+'"><b>🕐 שעות פתיחה</b>'+st+'<table style="font-size:14px;border-collapse:collapse;margin-top:4px">'+rows.join('')+'</table>'+(o.oh.ph==='off'?'<p style="font-size:13px">בחגים: סגור.</p>':'')+'<p style="font-size:12px;color:var(--muted)">לפי OpenStreetMap. השעות עשויות להשתנות — כדאי לבדוק לפני הביקור.</p></div>';}
 function renderMuSheet(p){
   var o=p.p,t=MU_T[o.t]||MU_T.other;
   $('sheetHead').innerHTML='<span class="tnum" style="--c:'+t.c+'">'+t.i+'</span><div style="min-width:0"><div class="sub">מוזיאונים · '+esc(t.he)+'</div><h2 id="sheetTitle">'+esc(o.n.he)+'</h2>'+(o.city?'<div class="sub">'+esc(o.city)+'</div>':'')+'</div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
   var h='<div class="tk-ref" style="border-inline-start-color:'+t.c+'"><b>סוג המוזיאון</b><p>'+t.i+' '+esc(t.he)+'</p><p style="font-size:12.5px;color:var(--muted)">'+(o.t==='other'?'הסוג לא צוין במקורות ולא עולה מהשם.':o.tBy==='name'?'הסוג נקבע לפי השם — כדאי לבדוק.':o.tBy==='wikidata'?'לפי ויקינתונים.':'לפי הנתון במפה (OpenStreetMap).')+'</p></div>';
-  var lk=[];if(o.web)lk.push('<a href="'+esc(o.web)+'" target="_blank" rel="noopener">אתר המוזיאון ↗</a>');
+  h+=muHours(o,t.c);
+  if(o.phone||o.web)h+='<div class="tk-ref" style="border-inline-start-color:'+t.c+'"><b>📇 יצירת קשר</b>'+(o.phone?'<p>📞 <a href="tel:'+esc(o.phone.tel)+'"><bdi dir="ltr">'+esc(o.phone.show)+'</bdi></a></p>':'')+(o.web?'<p>🌐 <a href="'+esc(o.web)+'" target="_blank" rel="noopener">אתר המוזיאון ↗</a></p>':'')+'</div>';
+  var lk=[];
   var wp=o.wp&&/^(\w+):(.+)$/.exec(o.wp);if(wp)lk.push('<a href="https://'+esc(wp[1])+'.wikipedia.org/wiki/'+encodeURIComponent(wp[2])+'" target="_blank" rel="noopener">ויקיפדיה ↗</a>');
   if(!o.src)lk.push('<a href="https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[o.id[0]]+'/'+o.id.slice(1)+'" target="_blank" rel="noopener">OpenStreetMap ↗</a>');
   if(o.wd)lk.push('<a href="https://www.wikidata.org/wiki/'+esc(o.wd)+'" target="_blank" rel="noopener">ויקינתונים ↗</a>');

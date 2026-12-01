@@ -14,6 +14,8 @@ test('museums.json : musées nommés en hébreu, type pour chacun, dans le cadre
     assert.match(p.n.he || '', /[א-ת]/, p.id + ' : nom en hébreu');
     assert.ok(p.lat > 29.4 && p.lat < 33.4 && p.lon > 34.2 && p.lon < 35.95, p.id);
     if (p.web) assert.match(p.web, /^https?:\/\//, p.id);
+    if (p.phone) assert.match(p.phone.tel, /^\+?\d{7,}$/, p.id);
+    if (p.oh) { assert.equal(p.oh.days.length, 7, p.id); for (const d of p.oh.days) for (const [a, b] of d) assert.ok(/^\d\d:\d\d$/.test(a) && /^\d\d:\d\d$/.test(b), p.id); }
     assert.ok(!ids.has(p.id), p.id); ids.add(p.id);
   }
   assert.ok(d.counts.art >= 5 && d.counts.history >= 10, JSON.stringify(d.counts));
