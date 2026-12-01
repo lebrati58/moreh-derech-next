@@ -9,6 +9,7 @@ on:
       - tools/wiki-kevarim.mjs
       - tools/graves-religion.json
       - tools/graves-names.json
+      - tools/graves-bio.mjs
 permissions:
   contents: write
 concurrency:
@@ -25,9 +26,11 @@ jobs:
       - run: node tools/wiki-kevarim.mjs | tee /tmp/wiki.log
         continue-on-error: true
       - run: node tools/build-graves.mjs | tee /tmp/graves.log
+      - run: node tools/graves-bio.mjs | tee -a /tmp/graves.log
+        continue-on-error: true
       - name: Résumé
         if: always()
-        run: tail -3 /tmp/graves.log | while IFS= read -r l; do echo "::notice title=graves::$l"; done
+        run: tail -4 /tmp/graves.log | while IFS= read -r l; do echo "::notice title=graves::$l"; done
       - name: Vérifier
         id: guard
         continue-on-error: true

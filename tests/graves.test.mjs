@@ -32,3 +32,13 @@ test('graves.json : hiloula / date de décès hébraïque bien formée', { skip:
   const rashbi = d.places.find(p => p.id === 'w493703983');
   assert.equal(rashbi.h.he, 'י״ח באייר');
 });
+
+test('graves.json : fiche « מי היה » bien formée (si construite)', { skip: !existsSync(F) && 'pas encore construit' }, () => {
+  const d = JSON.parse(readFileSync(F, 'utf8'));
+  for (const p of d.places.filter(p => p.bio)) {
+    assert.equal(p.rel, 'jewish', p.id);
+    assert.ok(p.bio.t && ['person', 'site'].includes(p.bio.k), p.id);
+    assert.ok(p.bio.d || p.bio.x, p.id);
+    if (p.bio.x) assert.ok(p.bio.x.length <= 430, p.id + ' : extrait court');
+  }
+});
