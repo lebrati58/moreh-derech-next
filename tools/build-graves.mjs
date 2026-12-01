@@ -175,6 +175,9 @@ if (PW) {
   }
   console.log('grands d\'Israël :', ppl.size, 'personnes ; reconnues', gMatched, '; ajoutées', gAdded);
 } else console.log('::warning title=graves::Wikidata personnes indisponible');
+// religion vérifiée à la main (tools/graves-religion.json) pour les tombes restées « non précisée »
+const REL2 = JSON.parse(await readFile(new URL('./graves-religion.json', import.meta.url), 'utf8')); delete REL2._doc;
+for (const o of out) if (REL2[o.id] && o.rel === 'unknown') { o.rel = REL2[o.id]; o.relBy = 'check'; }
 // date hébraïque du décès, calculée (décès après 1900, date au jour près, calendrier grégorien), si pas déjà dans graves-hiloula.json
 for (const o of out) { if (!o.died || o.h || o.rel !== 'jewish') continue; const y = +o.died.slice(0, 4); if (y < 1900) continue; const hd = hebDate(o.died.slice(0, 10) + 'T12:00:00Z'); if (hd) o.hAuto = { ...hd, k: o._rabbi ? 'h' : 'y' }; }
 for (const o of out) delete o._rabbi;
