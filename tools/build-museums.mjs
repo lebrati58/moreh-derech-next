@@ -3,7 +3,7 @@
 // Zone : Israël, Judée-Samarie, Golan. Seuls les musées qui ont un nom en hébreu sont gardés (la carte est en hébreu).
 // Type (filtre) : étiquette OSM « museum= », sinon déduit du nom (marqué tBy:'name'), sinon « אחר ».
 // Usage : node tools/build-museums.mjs   (Internet ; exécuté par .github/workflows/museums.yml)
-import { writeFile, mkdir } from 'node:fs/promises';
+import { writeFile, mkdir, readFile } from 'node:fs/promises';
 const UA = 'MorehDerechNext/1.0 (https://github.com/lebrati58/moreh-derech-next)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const BOX = { s: 29.45, n: 33.36, w: 34.2, e: 35.92 };
@@ -148,6 +148,8 @@ for (const o of out) { const k = nk(o.n.he || o.n.name || o.n.en); const d = ded
 // la carte est en hébreu : on ne garde que les musées qui ont un nom hébreu
 const keep = ded.filter(o => HE.test(o.n.he || '') && !NOTMUS.test([o.n.he, o.n.en, o.n.name].join(' '))); noHe = out.length - keep.length;
 const counts = {}; for (const o of keep) counts[o.t] = (counts[o.t] || 0) + 1;
+// sécurité : un serveur Overpass renvoie parfois une liste incomplète ; on ne remplace pas les données par bien moins
+try { const prev = JSON.parse(await readFile(new URL('../public/museums/museums.json', import.meta.url), 'utf8')); if (keep.length < prev.places.length * 0.95) { console.error('::error title=museums::liste incomplète (' + keep.length + ' contre ' + prev.places.length + ') : données gardées'); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
 await mkdir(new URL('../public/museums/', import.meta.url), { recursive: true });
 await writeFile(new URL('../public/museums/museums.json', import.meta.url), JSON.stringify({
   generatedAt: new Date().toISOString(), license: '© OpenStreetMap contributors, ODbL ; Wikidata CC0',

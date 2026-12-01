@@ -1,13 +1,16 @@
 name: Calque מוזיאונים (OpenStreetMap + Wikidata)
-# Régénère public/museums/museums.json quand l'outil change (toute branche), ou à la main.
+# Régénère (aussi chaque semaine) public/museums/museums.json quand l'outil change (toute branche), ou à la main.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '47 2 * * 0'   # chaque dimanche (UTC) : données à jour automatiquement
   push:
     paths:
       - tools/build-museums.mjs
       - tools/museums-web.mjs
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: museums-${{ github.ref }}
   cancel-in-progress: true
@@ -37,3 +40,8 @@ jobs:
           git add public/museums/museums.json
           git diff --cached --quiet || git commit -m "data(museums): musées (OpenStreetMap + Wikidata)"
           git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Déployer (main)
+        if: steps.guard.outcome == 'success' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
