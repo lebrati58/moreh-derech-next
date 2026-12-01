@@ -32,6 +32,11 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-01 — Carte קברים : fiche « מי היה »
+- `tools/graves-bio.mjs` (robot graves.yml, après build-graves) : pour chaque tombe juive, description Wikidata + 3 premières phrases de l'article Wikipédia hébreu (CC BY-SA, lien). Personne trouvée par Wikidata (who, P547, P138), l'article de la tombe, le nom (seulement si l'article est sur un humain) ou `tools/graves-bio-alias.json` (à la main). ≈ 175 tombes sur 222.
+- Corrigé : « קבר חסן בן עלי » et deux tombes de cheikhs étaient classées juives.
+- 🟡 Testé en navigateur, pas sur un vrai téléphone.
+
 ### 2026-12-01 — Carte : symboles dans les groupes, horaires lus sur les sites des musées
 - Groupes de repères (clusters) des calques קברים et מוזיאונים : anneau aux couleurs des religions/types (proportionnel) + pastille avec les 3 symboles principaux (✡️ ☪️ ✝️…).
 - `tools/museums-web.mjs` (robot museums.yml, après build-museums) : lit le site de chaque musée (accueil + pages « שעות / ביקור / hours ») → horaires (JSON-LD schema.org, sinon texte « שעות פתיחה ») et téléphone (lien tel:). Source + date dans la fiche.

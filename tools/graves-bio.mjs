@@ -34,7 +34,7 @@ for (const c of chunks([...new Set(wpTitles)], 50)) {
 }
 // 2. tombes sans lien : on essaie le nom, sans « קבר / ציון / מערת … »
 const strip = s => String(s || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/^(קבר|קברי|ציון|מערת|מערת קבורת|אוהל|מקום קבורת|בית הקברות של)\s+/, '').replace(/^ה(?=רב )/, '').trim();
-const nameOnly = J.filter(p => !p.who && !p.wd && !p.wp).map(p => strip(p.n.he || p.n.name)).filter(s => s.length >= 4);
+const nameOnly = J.map(p => strip(p.n.he || p.n.name)).filter(s => s.length >= 4); // aussi pour les tombes qui n'ont qu'un article « lieu »
 const nameToQ = {};
 for (const c of chunks([...new Set(nameOnly)], 50)) {
   const j = await api(WP, { action: 'query', titles: c.join('|'), prop: 'pageprops', ppprop: 'wikibase_item|disambiguation', redirects: '1' }); if (!j) continue;
