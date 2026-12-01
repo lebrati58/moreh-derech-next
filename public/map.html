@@ -79,6 +79,7 @@ body.itl-on .map-fab.light-fab{bottom:calc(var(--itl-h,0px) + 70px + var(--safe-
 .pin.gold{box-shadow:0 4px 0 #050a1f,0 0 0 3px #fff3b8,0 0 20px #ffd24acc}
 .pin.started{box-shadow:0 4px 0 #050a1f,0 0 0 2px #0a1230,0 0 0 4px #6ee9cf}
 .pbadge{position:absolute;top:-9px;right:-12px;min-width:22px;height:20px;padding:0 5px;border-radius:999px;background:#1b2552;color:#ffd878;border:2px solid #ffd878;font:900 11px/16px system-ui,sans-serif;text-align:center;box-shadow:0 2px 0 #050a1f;pointer-events:none;direction:ltr}
+.pbadge.sym{top:-15px;left:50%;right:auto;transform:translateX(-50%);background:#141c45;border:2px solid #ffffffcc;border-radius:999px;padding:0 4px;font-size:11px;line-height:1.35;white-space:nowrap;letter-spacing:1px}
 .cluster.has-gold{box-shadow:0 4px 0 #050a1f,0 0 0 3px #ffd24a,0 0 18px #ffd24aaa}
 .pbadge.g{background:#ffd24a;border-color:#fff3b8;font-size:12px}
 .pin.on{transform:rotate(-45deg) scale(1.22);box-shadow:0 5px 0 #050a1f,0 0 0 3px #fff,0 0 22px var(--c)}
@@ -410,7 +411,7 @@ function muHours(o,c){
   var n=muNow(),st='';
   if(n&&n.d>=0){var iv=D[n.d],open=null;iv.forEach(function(x){if(n.t>=x[0]&&n.t<x[1])open=x;});
     st=open?'<p style="font-weight:800;color:#5fd18b">🟢 פתוח עכשיו'+(open[1]==='24:00'?'':' · נסגר ב־<bdi dir="ltr">'+open[1]+'</bdi>')+'</p>':'<p style="font-weight:800;color:#ff9d9d">🔴 סגור עכשיו</p>';}
-  return '<div class="tk-ref" style="border-inline-start-color:'+c+'"><b>🕐 שעות פתיחה</b>'+st+'<table style="font-size:14px;border-collapse:collapse;margin-top:4px">'+rows.join('')+'</table>'+(o.oh.ph==='off'?'<p style="font-size:13px">בחגים: סגור.</p>':'')+'<p style="font-size:12px;color:var(--muted)">לפי OpenStreetMap. השעות עשויות להשתנות — כדאי לבדוק לפני הביקור.</p></div>';}
+  return '<div class="tk-ref" style="border-inline-start-color:'+c+'"><b>🕐 שעות פתיחה</b>'+st+'<table style="font-size:14px;border-collapse:collapse;margin-top:4px">'+rows.join('')+'</table>'+(o.oh.ph==='off'?'<p style="font-size:13px">בחגים: סגור.</p>':'')+'<p style="font-size:12px;color:var(--muted)">'+(o.ohBy==='web'?'לפי <a href="'+esc(o.ohUrl)+'" target="_blank" rel="noopener">אתר המוזיאון</a>'+(o.ohDate?' (נבדק ב־<bdi dir="ltr">'+o.ohDate.split('-').reverse().join('.')+'</bdi>)':''):'לפי OpenStreetMap')+'. השעות עשויות להשתנות — כדאי לבדוק לפני הביקור.</p></div>';}
 function renderMuSheet(p){
   var o=p.p,t=MU_T[o.t]||MU_T.other;
   $('sheetHead').innerHTML='<span class="tnum" style="--c:'+t.c+'">'+t.i+'</span><div style="min-width:0"><div class="sub">מוזיאונים · '+esc(t.he)+'</div><h2 id="sheetTitle">'+esc(o.n.he)+'</h2>'+(o.city?'<div class="sub">'+esc(o.city)+'</div>':'')+'</div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
@@ -526,7 +527,12 @@ function initMap(){
   map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
   cluster=L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:true,maxClusterRadius:44,disableClusteringAtZoom:14,
     iconCreateFunction:function(c){var ids={},g=0;c.getAllChildMarkers().forEach(function(m){ids[m._tour]=1;});Object.keys(ids).forEach(function(id){var t=tours.filter(function(x){return x.id===id;})[0];if(t&&prog(t).stars===3)g++;});
-      return L.divIcon({html:'<div class="pinwrap" style="width:46px;height:46px"><div class="cluster'+(g?' has-gold':'')+'">'+c.getChildCount()+'</div>'+(g?'<b class="pbadge g">👑'+(g>1?g:'')+'</b>':'')+'</div>',className:'',iconSize:[46,46]});}});
+      var sy={},col={},ns=0;c.getAllChildMarkers().forEach(function(m){if(m._sym){sy[m._sym]=(sy[m._sym]||0)+1;col[m._sym]=m._col;ns++;}});
+      var top=Object.keys(sy).sort(function(a,b){return sy[b]-sy[a];}),st='',bd='';
+      if(ns){var acc=0,stops=top.map(function(k){var a0=acc;acc+=sy[k]/ns*360;return col[k]+' '+a0.toFixed(1)+'deg '+acc.toFixed(1)+'deg';});
+        st=' style="background:radial-gradient(circle,#ffffff 0 42%,transparent 43%),conic-gradient('+stops.join(',')+')"';
+        bd='<b class="pbadge sym">'+top.slice(0,3).join('')+'</b>';}
+      return L.divIcon({html:'<div class="pinwrap" style="width:46px;height:46px"><div class="cluster'+(g?' has-gold':'')+'"'+st+'>'+c.getChildCount()+'</div>'+bd+(g?'<b class="pbadge g">👑'+(g>1?g:'')+'</b>':'')+'</div>',className:'',iconSize:[46,46]});}});
   map.addLayer(cluster);focusLayer=L.layerGroup().addTo(map);
   addJerusalem3dSign();
   if(road&&road.geometry){roadLayer=L.layerGroup([
@@ -566,12 +572,12 @@ function drawMarkers(fit){
   var grv=visGr();
   grv.forEach(function(p){var isCur=current&&current.id===p.id,r=GR_REL[p.p.rel]||GR_REL.unknown,cls='pin grave'+(current?(isCur?' on':' dim'):'');
     var m=L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:'<div class="pinwrap"><div class="'+cls+'" style="--c:'+r.c+'"><span>'+r.i+'</span></div></div>',iconSize:[38,38],iconAnchor:[19,36]}),title:p.title,keyboard:true,riseOnHover:true});
-    m.on('click',function(){openPlace(p);});m._tour=p.id;markers.push(m);pts.push([p.lat,p.lon]);
+    m.on('click',function(){openPlace(p);});m._tour=p.id;m._sym=r.i;m._col=r.c;markers.push(m);pts.push([p.lat,p.lon]);
     if(isCur){m.setZIndexOffset(1000);focusLayer.addLayer(m);}else rest.push(m);});
   var muv=visMu();
   muv.forEach(function(p){var isCur=current&&current.id===p.id,t=MU_T[p.p.t]||MU_T.other,cls='pin museum'+(current?(isCur?' on':' dim'):'');
     var m=L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:'<div class="pinwrap"><div class="'+cls+'" style="--c:'+t.c+'"><span>'+t.i+'</span></div></div>',iconSize:[38,38],iconAnchor:[19,36]}),title:p.title,keyboard:true,riseOnHover:true});
-    m.on('click',function(){openPlace(p);});m._tour=p.id;markers.push(m);pts.push([p.lat,p.lon]);
+    m.on('click',function(){openPlace(p);});m._tour=p.id;m._sym=t.i;m._col=t.c;markers.push(m);pts.push([p.lat,p.lon]);
     if(isCur){m.setZIndexOffset(1000);focusLayer.addLayer(m);}else rest.push(m);});
   cluster.addLayers(rest);
   syncSigns();

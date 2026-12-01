@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - tools/build-museums.mjs
+      - tools/museums-web.mjs
 permissions:
   contents: write
 concurrency:
@@ -19,9 +20,11 @@ jobs:
         with:
           node-version: 22
       - run: node tools/build-museums.mjs | tee /tmp/museums.log
+      - run: node tools/museums-web.mjs | tee -a /tmp/museums.log
+        continue-on-error: true
       - name: Résumé
         if: always()
-        run: tail -3 /tmp/museums.log | while IFS= read -r l; do echo "::notice title=museums::$l"; done
+        run: tail -4 /tmp/museums.log | while IFS= read -r l; do echo "::notice title=museums::$l"; done
       - name: Vérifier
         id: guard
         continue-on-error: true
