@@ -32,6 +32,12 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-01 — Carte : calque 🖼️ מוזיאונים
+- `tools/build-museums.mjs` (robot `.github/workflows/museums.yml`) → `public/museums/museums.json` : OpenStreetMap `tourism=museum` + Wikidata (Q33506). Environ 400 musées, uniquement ceux qui ont un nom hébreu. Archives et cinémathèques écartées.
+- Filtre par type (היסטוריה ומורשת, ארכאולוגיה, אמנות, צבא וביטחון, שואה, מדע, טבע, ילדים, תחבורה, דת ומקרא, אחר) + bouton « הכול ». Type : OSM `museum=`, sinon Wikidata, sinon déduit du nom (affiché « לפי השם »).
+- Fiche : type, ville, liens (site du musée, ויקיפדיה, OSM, ויקינתונים, ניווט). `tests/museums.test.mjs`.
+- 🟡 Testé en navigateur, pas sur un vrai téléphone.
+
 ### 2026-12-01 — Carte קברים : hiloula
 - Fiche des tombes juives : 🕯️ הילולא (tsadikim) ou יום הפטירה (personnalités), date hébraïque + prochaine date civile **en hébreu** (Intl he-IL, calendrier hébreu du navigateur). Source : `tools/graves-hiloula.json` (39 tombes), appliqué par `build-graves.mjs`. PR #125, #126, puis correctif : une seule langue dans la fiche (plus de ligne française, sous-titre anglais masqué quand le nom hébreu existe).
 - 🟡 Testé en navigateur, pas sur un vrai téléphone. À compléter avec hiloulots.com (liste chargée en JavaScript, à lire depuis Chrome).

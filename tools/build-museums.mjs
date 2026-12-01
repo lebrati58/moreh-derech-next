@@ -109,7 +109,7 @@ if (W) {
 // type encore inconnu : on essaie le nom ; doublons OSM / Wikidata au nom identique ; hors sujet
 for (const o of out) if (o.t === 'other') { const t = byName([o.n.he, o.n.en, o.n.name].filter(Boolean).join(' | ')); if (t) { o.t = t; o.tBy = 'name'; } }
 const ded = [];
-for (const o of out) { const k = nk(o.n.he || o.n.name || o.n.en); const d = ded.find(x => k && nk(x.n.he || x.n.name || x.n.en) === k && dist(x, o) < 2000); if (d) { if (!d.wd && o.wd) d.wd = o.wd; if (!d.wp && o.wp) d.wp = o.wp; if (d.t === 'other' && o.t !== 'other') { d.t = o.t; d.tBy = o.tBy; } continue; } ded.push(o); }
+for (const o of out) { const k = nk(o.n.he || o.n.name || o.n.en); const d = ded.find(x => { const kx = nk(x.n.he || x.n.name || x.n.en); return k && kx && ((kx === k && dist(x, o) < 2000) || ((kx.startsWith(k + ' ') || k.startsWith(kx + ' ')) && dist(x, o) < 300)); }); if (d) { if (!d.wd && o.wd) d.wd = o.wd; if (!d.wp && o.wp) d.wp = o.wp; if (d.t === 'other' && o.t !== 'other') { d.t = o.t; d.tBy = o.tBy; } continue; } ded.push(o); }
 // la carte est en hébreu : on ne garde que les musées qui ont un nom hébreu
 const keep = ded.filter(o => HE.test(o.n.he || '') && !NOTMUS.test([o.n.he, o.n.en, o.n.name].join(' '))); noHe = out.length - keep.length;
 const counts = {}; for (const o of keep) counts[o.t] = (counts[o.t] || 0) + 1;
