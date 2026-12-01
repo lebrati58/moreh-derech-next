@@ -191,6 +191,8 @@ const gem = n => { if (n === 15) return 'ט״ו'; if (n === 16) return 'ט״ז';
 for (const o of out) { const h = HIL[o.id] || o.hAuto; delete o.hAuto; if (h) o.h = { ...h, he: gem(h.d) + ' ב' + HM[h.m], ...(HIL[o.id] ? {} : { auto: 1 }) }; }
 const lost = Object.keys(HIL).filter(id => !out.some(o => o.id === id)); if (lost.length) console.log('hiloula sans tombe (id changé ?)', lost.join(' '));
 const counts = {}; for (const o of out) counts[o.rel] = (counts[o.rel] || 0) + 1;
+// sécurité : un serveur Overpass renvoie parfois une liste incomplète ; on ne remplace pas les données par bien moins
+try { const prev = JSON.parse(await readFile(new URL('../public/graves/graves.json', import.meta.url), 'utf8')); if (out.length < prev.places.length * 0.95) { console.error('::error title=graves::liste incomplète (' + out.length + ' contre ' + prev.places.length + ') : données gardées'); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
 await mkdir(new URL('../public/graves/', import.meta.url), { recursive: true });
 await writeFile(new URL('../public/graves/graves.json', import.meta.url), JSON.stringify({
   generatedAt: new Date().toISOString(), license: '© OpenStreetMap contributors, ODbL ; Wikidata CC0',
