@@ -36,6 +36,9 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - `tools/build-museums.mjs` (robot `.github/workflows/museums.yml`) → `public/museums/museums.json` : OpenStreetMap `tourism=museum` + Wikidata (Q33506). Environ 400 musées, uniquement ceux qui ont un nom hébreu. Archives et cinémathèques écartées.
 - Filtre par type (היסטוריה ומורשת, ארכאולוגיה, אמנות, צבא וביטחון, שואה, מדע, טבע, ילדים, תחבורה, דת ומקרא, אחר) + bouton « הכול ». Type : OSM `museum=`, sinon Wikidata, sinon déduit du nom (affiché « לפי השם »).
 - Fiche : type, ville, liens (site du musée, ויקיפדיה, OSM, ויקינתונים, ניווט). `tests/museums.test.mjs`.
+### 2026-12-01 — Carte קברים : modèle Wikipédia + grands d'Israël
+- `tools/wiki-kevarim.mjs` (robot graves.yml) lit `תבנית:קברי צדיקים בארץ ישראל` → `public/graves/wiki-template.json`. Les tombes du modèle absentes de la carte sont ajoutées (מערת המכפלה, קבר יוסף, נבי סמואל, אבנר, עתניאל, אלעזר, אלישע). Sans coordonnées, non placées : גבעת פינחס, איתמר, מערת הלל, קבר ראובן (+ אסתר ומרדכי, hors d'Israël).
+- Grands d'Israël : personnes inhumées en Israël (Wikidata P119), ≥ 25 Wikipédias, décès depuis 1800 ; placées sur le cimetière (« 📍 מקום הקבורה », pas la tombe exacte). Date hébraïque du décès calculée pour les tombes juives. Exclu : ברוך גולדשטיין.
 - 🟡 Testé en navigateur, pas sur un vrai téléphone.
 
 ### 2026-12-01 — Carte קברים : hiloula

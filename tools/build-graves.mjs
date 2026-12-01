@@ -111,11 +111,84 @@ if (W) {
   }
   console.log('Wikidata', items.size, 'éléments ; ajoutés', wAdded, '; religion complétée', wEnriched);
 } else console.log('::warning title=graves::Wikidata indisponible — OSM seul');
+// ---------- modèle Wikipédia « קברי צדיקים בארץ ישראל » (lu par tools/wiki-kevarim.mjs) ----------
+let tpl = null; try { tpl = JSON.parse(await readFile(new URL('../public/graves/wiki-template.json', import.meta.url), 'utf8')); } catch { console.log('wiki-template.json absent'); }
+const inBox = (lat, lon) => lat != null && lat > BOX.s && lat < BOX.n && lon > BOX.w && lon < BOX.e;
+const dist = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 94000);
+let tAdded = 0, tMatched = 0; const tSkipped = [];
+if (tpl) for (const p of tpl.pages) {
+  if (!/^(קבר|קברי|מערת|נבי|ציון|גבעת)/.test(p.title)) continue; // villes, régions, cimetières : hors sujet
+  if (!inBox(p.lat, p.lon)) { tSkipped.push(p.title); continue; }
+  const core = nk(p.title.replace(/^(קבר|קברי|מערת|ציון)\s+/, ''));
+  const o = (p.wd && out.find(x => x.wd === p.wd)) || out.find(x => dist(x, p) < 400 && [x.n.he, x.n.name].some(v => v && (nk(v).includes(core) || core.includes(nk(v).replace(/^קבר/, '')))));
+  if (o) { o.tpl = 1; if (!o.wp) o.wp = 'he:' + p.title; if (!o.wd && p.wd) o.wd = p.wd; tMatched++; continue; }
+  out.push({ id: 'p' + p.pageid, lat: +p.lat.toFixed(5), lon: +p.lon.toFixed(5), n: { he: p.title }, rel: 'jewish', relBy: 'wikipedia', wp: 'he:' + p.title, ...(p.wd ? { wd: p.wd } : {}), src: 'wikipedia', tpl: 1 }); tAdded++;
+}
+if (tpl) console.log('modèle קברי צדיקים : reconnues', tMatched, '; ajoutées', tAdded, '; sans coordonnées en Israël', tSkipped.join(', ') || '—');
+// ---------- grands d'Israël : personnes inhumées dans le pays (Wikidata P119), connues (≥ 25 Wikipédias) ----------
+const HEB = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const HMK = [[/^adar ?(ii|2)/i, 'adar2'], [/^adar ?(i|1)\b/i, 'adar1'], [/^adar/i, 'adar'], [/^t[ie]?shr/i, 'tishrei'], [/^c?hesh?v/i, 'cheshvan'], [/^kisl/i, 'kislev'], [/^tev/i, 'tevet'], [/^she?vat/i, 'shevat'], [/^nis/i, 'nisan'], [/^iy/i, 'iyar'], [/^siv/i, 'sivan'], [/^tamm?uz/i, 'tamuz'], [/^av/i, 'av'], [/^elul/i, 'elul']];
+const hebDate = iso => { const parts = HEB.formatToParts(new Date(iso)); const d = +parts.find(x => x.type === 'day').value, mn = parts.find(x => x.type === 'month').value; const m = (HMK.find(([r]) => r.test(mn)) || [])[1]; return m ? { d, m } : null; };
+const sqP = `SELECT ?p ?he ?place ?placeHe ?coord ?links ?died ?prec ?cal ?art ?rabbi ?jew ?isr WHERE {
+  SERVICE wikibase:box { ?place wdt:P625 ?coord . bd:serviceParam wikibase:cornerSouthWest "Point(34.2 29.45)"^^geo:wktLiteral . bd:serviceParam wikibase:cornerNorthEast "Point(35.92 33.36)"^^geo:wktLiteral . }
+  ?place wdt:P17 ?c . FILTER(?c IN (wd:Q801, wd:Q219060, wd:Q407199))
+  ?p wdt:P119 ?place ; wdt:P31 wd:Q5 ; wikibase:sitelinks ?links . FILTER(?links >= 25)
+  ?p rdfs:label ?he FILTER(LANG(?he) = "he")
+  OPTIONAL { ?place rdfs:label ?placeHe FILTER(LANG(?placeHe) = "he") }
+  OPTIONAL { ?p p:P570/psv:P570 [ wikibase:timeValue ?died ; wikibase:timePrecision ?prec ; wikibase:timeCalendarModel ?cal ] }
+  OPTIONAL { ?art schema:about ?p ; schema:isPartOf <https://he.wikipedia.org/> }
+  BIND(EXISTS { ?p wdt:P106 wd:Q133485 } AS ?rabbi)
+  BIND(EXISTS { ?p wdt:P27 wd:Q801 } AS ?isr)
+  BIND(EXISTS { ?p wdt:P140 wd:Q9268 } || EXISTS { ?p wdt:P172 wd:Q7325 } AS ?jew)
+}`;
+let PW = null;
+for (let i = 0; i < 3 && !PW; i++) { try { const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(sqP), { headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' } }); if (r.ok) PW = await r.json(); else { console.log('Wikidata personnes HTTP', r.status); await sleep(10000); } } catch (e) { console.log('Wikidata personnes', e.message); await sleep(10000); } }
+let gAdded = 0, gMatched = 0;
+const NICK = { 'רפאל איתן': 'רפול' }; // surnom sur la tombe OSM
+const EXCL = new Set(['ברוך גולדשטיין']); // auteur d'un massacre : pas parmi les « grands »
+const nq = v => nk(String(v || '').replace(/["'׳״]/g, '').replace(/[\u05BE\-]/g, ' ')).replace(/יי/g, 'י').replace(/וו/g, 'ו');
+if (PW) {
+  const ppl = new Map();
+  for (const b of PW.results.bindings) {
+    const qid = b.p.value.split('/').pop(); if (ppl.has(qid)) continue;
+    if (b.jew.value !== 'true' && b.isr.value !== 'true') continue;
+    if (EXCL.has(b.he.value)) continue;
+    const m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(b.coord.value); if (!m) continue;
+    ppl.set(qid, { qid, he: b.he.value, place: b.place.value.split('/').pop(), placeHe: b.placeHe?.value || '', lat: +m[2], lon: +m[1], links: +b.links.value,
+      died: b.died && b.prec?.value === '11' && /Q1985727$/.test(b.cal?.value || '') ? b.died.value : null, art: b.art ? decodeURIComponent(b.art.value.split('/wiki/').pop()).replace(/_/g, ' ') : null, rabbi: b.rabbi.value === 'true', jew: b.jew.value === 'true' });
+  }
+  const perPlace = {};
+  for (const x of [...ppl.values()].sort((a, b) => b.links - a.links)) {
+    if (!x.died || +x.died.slice(0, 4) < 1800) continue; // figures antiques : couvertes par OSM et le modèle des צדיקים (lieu P119 souvent une ville)
+    // tombe déjà sur la carte (ex. « קבר הרצל » sur le mont Herzl) : on la complète
+    const last = NICK[x.he] || x.he.split(' ').pop();
+    const o = out.find(g => (g.rel === 'jewish' || g.rel === 'unknown') && dist(g, x) < 6000 && [g.n.he, g.n.name].some(v => { if (!v) return false; const c = nq(v.replace(/^(קבר|ציון|קברי)\s+/, '')); const L = nq(last).replace(/^בן /, ''); return L.length >= 3 && (' ' + c + ' ').includes(' ' + L + ' '); }));
+    if (o) { o.who = x.qid; if (!o.wp && x.art) o.wp = 'he:' + x.art; if (!o.died && x.died) o.died = x.died.slice(0, 10); if (x.rabbi) o._rabbi = 1; gMatched++; continue; }
+    const k = perPlace[x.place] = (perPlace[x.place] || 0) + 1, a = k * 2.4, r = 0.00009 * Math.sqrt(k); // pas la vraie tombe : léger décalage autour du cimetière
+    const g = { id: 'q' + x.qid.slice(1), lat: +(x.lat + r * Math.sin(a)).toFixed(5), lon: +(x.lon + r * Math.cos(a)).toFixed(5), n: { he: 'קבר ' + x.he }, rel: x.jew ? 'jewish' : 'unknown', src: 'wikidata', who: x.qid, great: 1 };
+    if (x.jew) g.relBy = 'wikidata';
+    if (x.placeHe) g.at = x.placeHe;
+    if (x.art) g.wp = 'he:' + x.art;
+    if (x.died) g.died = x.died.slice(0, 10);
+    if (x.rabbi) g._rabbi = 1;
+    out.push(g); gAdded++;
+  }
+  console.log('grands d\'Israël :', ppl.size, 'personnes ; reconnues', gMatched, '; ajoutées', gAdded);
+} else console.log('::warning title=graves::Wikidata personnes indisponible');
+// nom hébreu pour les tombes qui n'en ont pas (tools/graves-names.json)
+const NAMES = JSON.parse(await readFile(new URL('./graves-names.json', import.meta.url), 'utf8')); delete NAMES._doc;
+for (const o of out) if (NAMES[o.id] && !/[א-ת]/.test(o.n.he || '')) o.n.he = NAMES[o.id];
+// religion vérifiée à la main (tools/graves-religion.json) pour les tombes restées « non précisée »
+const REL2 = JSON.parse(await readFile(new URL('./graves-religion.json', import.meta.url), 'utf8')); delete REL2._doc;
+for (const o of out) if (REL2[o.id] && o.rel === 'unknown') { o.rel = REL2[o.id]; o.relBy = 'check'; }
+// date hébraïque du décès, calculée (décès après 1900, date au jour près, calendrier grégorien), si pas déjà dans graves-hiloula.json
+for (const o of out) { if (!o.died || o.h || o.rel !== 'jewish') continue; const y = +o.died.slice(0, 4); if (y < 1900) continue; const hd = hebDate(o.died.slice(0, 10) + 'T12:00:00Z'); if (hd) o.hAuto = { ...hd, k: o._rabbi ? 'h' : 'y' }; }
+for (const o of out) delete o._rabbi;
 // hiloula / date de décès (calendrier hébreu) : tools/graves-hiloula.json, par id
 const HIL = JSON.parse(await readFile(new URL('./graves-hiloula.json', import.meta.url), 'utf8')); delete HIL._doc;
 const HM = { tishrei: 'תשרי', cheshvan: 'חשוון', kislev: 'כסלו', tevet: 'טבת', shevat: 'שבט', adar: 'אדר', adar1: 'אדר א׳', adar2: 'אדר ב׳', nisan: 'ניסן', iyar: 'אייר', sivan: 'סיוון', tamuz: 'תמוז', av: 'אב', elul: 'אלול' };
 const gem = n => { if (n === 15) return 'ט״ו'; if (n === 16) return 'ט״ז'; const s = (n >= 30 ? 'ל' : n >= 20 ? 'כ' : n >= 10 ? 'י' : '') + (n % 10 ? 'אבגדהוזחט'[n % 10 - 1] : ''); return s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳'; };
-for (const o of out) { const h = HIL[o.id]; if (h) o.h = { ...h, he: gem(h.d) + ' ב' + HM[h.m] }; }
+for (const o of out) { const h = HIL[o.id] || o.hAuto; delete o.hAuto; if (h) o.h = { ...h, he: gem(h.d) + ' ב' + HM[h.m], ...(HIL[o.id] ? {} : { auto: 1 }) }; }
 const lost = Object.keys(HIL).filter(id => !out.some(o => o.id === id)); if (lost.length) console.log('hiloula sans tombe (id changé ?)', lost.join(' '));
 const counts = {}; for (const o of out) counts[o.rel] = (counts[o.rel] || 0) + 1;
 await mkdir(new URL('../public/graves/', import.meta.url), { recursive: true });
