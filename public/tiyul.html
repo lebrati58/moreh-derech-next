@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/moreh-derech-next-driver.webp" type="image/webp">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="tiyul/tiyul.css?v=1">
+<link rel="stylesheet" href="tiyul/tiyul.css?v=2">
 </head>
 <body>
 <div class="shell">
@@ -22,8 +22,8 @@
   <!-- ===== הגדרות ===== -->
   <section id="setup">
     <div class="hero">
-      <div class="logo" aria-hidden="true">🗺️🫘</div>
-      <h1>טיול בארץ</h1>
+      <div class="logo" id="heroLogo" aria-hidden="true"></div>
+      <h1 class="title">טיול בארץ</h1>
       <p class="sub">משחק לוח על מפת ישראל, עם השאלות של הקורס. 2–6 שחקנים על טלפון אחד.</p>
     </div>
     <div class="card how">
@@ -86,7 +86,7 @@
 
 <!-- שאלה -->
 <div class="modal" id="qModal" hidden role="dialog" aria-modal="true" aria-labelledby="qText">
-  <div class="qbox">
+  <div class="qbox qcard" id="qBox">
     <div class="qcat" id="qCat"></div>
     <div class="qtimer" id="qTimer" hidden><i></i></div>
     <p class="qtext" id="qText"></p>
@@ -107,7 +107,7 @@
 </div>
 
 <script src="campus/campus-core.js"></script>
-<script src="tiyul/tiyul-core.js?v=1"></script>
-<script src="tiyul/tiyul-app.js?v=1"></script>
+<script src="tiyul/tiyul-core.js?v=2"></script>
+<script src="tiyul/tiyul-app.js?v=2"></script>
 </body>
 </html>
