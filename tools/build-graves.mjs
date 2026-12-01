@@ -175,6 +175,9 @@ if (PW) {
   }
   console.log('grands d\'Israël :', ppl.size, 'personnes ; reconnues', gMatched, '; ajoutées', gAdded);
 } else console.log('::warning title=graves::Wikidata personnes indisponible');
+// nom hébreu pour les tombes qui n'en ont pas (tools/graves-names.json)
+const NAMES = JSON.parse(await readFile(new URL('./graves-names.json', import.meta.url), 'utf8')); delete NAMES._doc;
+for (const o of out) if (NAMES[o.id] && !/[א-ת]/.test(o.n.he || '')) o.n.he = NAMES[o.id];
 // religion vérifiée à la main (tools/graves-religion.json) pour les tombes restées « non précisée »
 const REL2 = JSON.parse(await readFile(new URL('./graves-religion.json', import.meta.url), 'utf8')); delete REL2._doc;
 for (const o of out) if (REL2[o.id] && o.rel === 'unknown') { o.rel = REL2[o.id]; o.relBy = 'check'; }

@@ -8,6 +8,7 @@ on:
       - tools/graves-hiloula.json
       - tools/wiki-kevarim.mjs
       - tools/graves-religion.json
+      - tools/graves-names.json
 permissions:
   contents: write
 concurrency:
