@@ -299,10 +299,10 @@ body.cinema #museumChip{display:none!important}
     ['#999999','Vestiges anciens (hachures)','שרידים קדומים (הצלבה)','Old remains (hatching)','Древние остатки (штриховка)']
   ];
   const copy = {
-    fr:['Saint-Sépulcre · 1885–1898','Plan historique des propriétés','Localiser en 3D','Fermer','Tout afficher','Zoom +','Zoom −','Incliner','Plan à plat','Couleurs indicatives : sélectionnez une catégorie, puis repérez sa couleur dans le document. Les droits actuels et les étages ne sont pas établis par ce plan du rez-de-chaussée.','Image indisponible. Ouvrir le document source.','Archive','Document officiel, p. 7','Canva','Couleur sélectionnée','Agrandir le plan'],
-    he:['כנסיית הקבר · 1885–1898','מפת בעלויות היסטורית','איתור בתלת־ממד','סגירה','הצג הכול','הגדלה','הקטנה','הטיה','מבט שטוח','הצבעים להמחשה: בחרו קטגוריה ואתרו את צבעה במסמך. מפת קומת הקרקע אינה קובעת בעלות כיום או זכויות בקומות אחרות.','התמונה אינה זמינה. פתחו את מסמך המקור.','ארכיון','מסמך רשמי, עמ׳ 7','Canva','צבע נבחר','הגדלת המפה'],
-    en:['Holy Sepulchre · 1885–1898','Historical property plan','Locate in 3D','Close','Show all','Zoom +','Zoom −','Tilt','Flat view','Indicative colours: select a category and find its colour on the document. This ground-floor plan does not establish present-day rights or other floors.','Image unavailable. Open the source document.','Archive','Official document, p. 7','Canva','Selected colour','Enlarge plan'],
-    ru:['Гроб Господень · 1885–1898','Исторический план собственности','Найти в 3D','Закрыть','Показать всё','Увеличить','Уменьшить','Наклон','Плоский вид','Цвета ориентировочные: выберите категорию и найдите её цвет на плане. План первого этажа не устанавливает современные права.','Изображение недоступно. Откройте источник.','Архив','Документ, стр. 7','Canva','Выбранный цвет','Увеличить план']
+    fr:['Saint-Sépulcre · 1885–1898','Plan historique des propriétés','Localiser en 3D','Fermer','Tout afficher','Zoom +','Zoom −','Incliner','Plan à plat','Couleurs indicatives : sélectionnez une catégorie, puis repérez sa couleur dans le document. Le filtre chromatique éventuel est approximatif, pas un relevé cadastral. Les droits actuels et les étages ne sont pas établis par ce plan du rez-de-chaussée.','Image indisponible. Ouvrir le document source.','Archive','Document officiel, p. 7','Canva','Couleur sélectionnée','Agrandir le plan'],
+    he:['כנסיית הקבר · 1885–1898','מפת בעלויות היסטורית','איתור בתלת־ממד','סגירה','הצג הכול','הגדלה','הקטנה','הטיה','מבט שטוח','הצבעים להמחשה: בחרו קטגוריה ואתרו את צבעה במסמך. סינון הצבעים, אם זמין, הוא מקורב בלבד. מפת קומת הקרקע אינה קובעת בעלות כיום או זכויות בקומות אחרות.','התמונה אינה זמינה. פתחו את מסמך המקור.','ארכיון','מסמך רשמי, עמ׳ 7','Canva','צבע נבחר','הגדלת המפה'],
+    en:['Holy Sepulchre · 1885–1898','Historical property plan','Locate in 3D','Close','Show all','Zoom +','Zoom −','Tilt','Flat view','Indicative colours: select a category and find its colour on the document. Any colour filter is approximate, not a cadastral boundary. This ground-floor plan does not establish present-day rights or other floors.','Image unavailable. Open the source document.','Archive','Official document, p. 7','Canva','Selected colour','Enlarge plan'],
+    ru:['Гроб Господень · 1885–1898','Исторический план собственности','Найти в 3D','Закрыть','Показать всё','Увеличить','Уменьшить','Наклон','Плоский вид','Цвета ориентировочные: выберите категорию и найдите её цвет на плане. Цветовой фильтр приблизительный. План первого этажа не устанавливает современные права.','Изображение недоступно. Откройте источник.','Архив','Документ, стр. 7','Canva','Выбранный цвет','Увеличить план']
   };
   const lang = () => document.documentElement.lang in copy ? document.documentElement.lang : 'he';
   const t = i => copy[lang()][i];
@@ -340,11 +340,11 @@ body.cinema #museumChip{display:none!important}
   img.onerror=()=>{$('.sp-error').hidden=false;}; img.onload=()=>{$('.sp-error').hidden=true;};
   function render(){
     btn.title=t(0);btn.setAttribute('aria-label',t(0));panel.dir=lang()==='he'?'rtl':'ltr';
-    $('h2').textContent=t(0);$('.sp-title').textContent=t(1);$('.sp-note').textContent=t(8);
-    $('.sp-error').textContent=t(9);links.forEach((a,i)=>a.textContent=t(10+i));
-    for(const [a,n] of [['close',3],['focus',2],['plus',5],['minus',6],['tilt',tilted?7:7],['all',4]]) $('[data-action="'+a+'"]').textContent=t(n);
+    $('h2').textContent=t(0);$('.sp-title').textContent=t(1);$('.sp-note').textContent=t(9);
+    $('.sp-error').textContent=t(10);links.forEach((a,i)=>a.textContent=t(11+i));
+    for(const [a,n] of [['close',3],['focus',2],['plus',5],['minus',6],['tilt',tilted?8:7],['all',4]]) $('[data-action="'+a+'"]').textContent=t(n);
     $('[data-action="all"]').setAttribute('aria-pressed',String(selected<0));
-    $('.sp-selected').textContent=selected<0?'':t(13)+': '+groupName(groups[selected]);
+    $('.sp-selected').textContent=selected<0?'':t(14)+': '+groupName(groups[selected]);
     $('.sp-selected').style.borderInlineStartColor=selected<0?'transparent':groups[selected][0];
     $('.sp-legend').replaceChildren(...groups.map((g,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(i===selected));const sw=document.createElement('span');sw.className='sp-swatch';sw.style.background=i===11?'repeating-linear-gradient(135deg,#555 0 2px,#ccc 2px 5px)':g[0];b.append(sw,document.createTextNode(groupName(g)));b.onclick=()=>{selected=selected===i?-1:i;render();applyFilter();};return b;}));
   }
@@ -357,7 +357,7 @@ body.cinema #museumChip{display:none!important}
     if(a==='focus'){close();focusSite();}
     if(a==='all'){selected=-1;render();clearFilter();}
     if(a==='plus'||a==='minus'){zoom=Math.min(5,Math.max(1,zoom*(a==='plus'?1.3:1/1.3)));paper.style.width=(zoom*100)+'%';}
-    if(a==='tilt'){tilted=!tilted;paper.classList.toggle('tilt',tilted);$('[data-action="tilt"]').setAttribute('aria-pressed',String(tilted));}
+    if(a==='tilt'){tilted=!tilted;paper.classList.toggle('tilt',tilted);$('[data-action="tilt"]').setAttribute('aria-pressed',String(tilted));render();}
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close();});
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
