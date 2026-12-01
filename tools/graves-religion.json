@@ -1,5 +1,5 @@
 {
-  "_doc": "Religion vérifiée à la main pour les tombes sans religion dans OSM/Wikidata (relBy=check). Source : article Wikipédia de la personne ou du site.",
+  "_doc": "Religion vérifiée à la main (relBy=check) : complète les tombes « non précisée » et corrige les déductions par le nom erronées. Source : article Wikipédia de la personne ou du site.",
   "q133042": "jewish",
   "q188783": "jewish",
   "q28480": "jewish",
@@ -58,5 +58,8 @@
   "w625346019": "muslim",
   "q86006634": "muslim",
   "q109712600": "muslim",
-  "n14227184885": "bahai"
+  "n14227184885": "bahai",
+  "w789206469": "muslim",
+  "w1470870543": "muslim",
+  "n14373932501": "muslim"
 }
