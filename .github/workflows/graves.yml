@@ -10,6 +10,7 @@ on:
       - tools/graves-religion.json
       - tools/graves-names.json
       - tools/graves-bio.mjs
+      - tools/graves-bio-alias.json
 permissions:
   contents: write
 concurrency:

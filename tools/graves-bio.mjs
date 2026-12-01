@@ -17,6 +17,7 @@ const chunks = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) 
 const val = (e, p) => (e?.claims?.[p] || []).map(c => c.mainsnak?.datavalue?.value?.id).filter(Boolean);
 
 const d = JSON.parse(await readFile(F, 'utf8'));
+const ALIAS = JSON.parse(await readFile(new URL('./graves-bio-alias.json', import.meta.url), 'utf8')); delete ALIAS._doc;
 const J = d.places.filter(p => p.rel === 'jewish');
 const ent = {};
 const getEnt = async ids => { ids = [...new Set(ids)].filter(id => id && !ent[id]); for (const c of chunks(ids, 50)) { const j = await api(WD, { action: 'wbgetentities', ids: c.join('|'), props: 'claims|sitelinks|descriptions', sitefilter: 'hewiki', languages: 'he' }); if (j) Object.assign(ent, j.entities); } };
@@ -24,7 +25,7 @@ const isHuman = q => val(ent[q], 'P31').includes('Q5');
 const heTitle = q => ent[q]?.sitelinks?.hewiki?.title || null;
 
 // 1. articles Wikipédia connus → élément Wikidata
-const wpTitles = J.map(p => /^he:(.+)$/.exec(p.wp || '')?.[1]).filter(Boolean);
+const wpTitles = [...J.map(p => /^he:(.+)$/.exec(p.wp || '')?.[1]).filter(Boolean), ...Object.values(ALIAS)];
 const titleToQ = {};
 for (const c of chunks([...new Set(wpTitles)], 50)) {
   const j = await api(WP, { action: 'query', titles: c.join('|'), prop: 'pageprops', ppprop: 'wikibase_item', redirects: '1' }); if (!j) continue;
@@ -46,6 +47,7 @@ await getEnt([...J.map(p => p.who), ...J.map(p => p.wd), ...Object.values(titleT
 await getEnt(Object.values(ent).flatMap(e => [...val(e, 'P547'), ...val(e, 'P138')]));
 // 4. choix de la personne (ou, à défaut, de l'article sur le lieu)
 const pick = p => {
+  const al = ALIAS[p.n.he || p.n.name]; if (al && titleToQ[al] && heTitle(titleToQ[al])) return { q: titleToQ[al], kind: /^(קבר|קברי|מערת)/.test(al) ? 'site' : 'person' };
   if (p.who && heTitle(p.who)) return { q: p.who, kind: 'person' };
   for (const q of [p.wd, titleToQ[/^he:(.+)$/.exec(p.wp || '')?.[1]]].filter(Boolean)) {
     const per = [...val(ent[q], 'P547'), ...val(ent[q], 'P138')].find(x => isHuman(x) && heTitle(x)); if (per) return { q: per, kind: 'person' };
