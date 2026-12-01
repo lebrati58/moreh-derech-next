@@ -32,7 +32,7 @@ const REL = { jewish: 'jewish', muslim: 'muslim', christian: 'christian', druze:
 // déduction par le nom (seulement si le tag religion manque) : prudente, et signalée dans la fiche
 const byName = s => {
   if (/(^|\s)(St\.?|Saint|Sainte|Santa|הקדוש|הקדושה|כנסיית|Church|Chapel|Abbot|Bishop)(\s|$)/i.test(s)) return 'christian';
-  if (/מקאם|مقام|ضريح|الشيخ|الشيخة|النبي|الولي|سيدنا|الإمام|נבי |Nabi |Nebi |Sheikh|Sheik|שייח|שיח['׳]|^שיח |\| שיח |ש['׳]יח['׳]|Imam|אימאם|אל-|א־| א-[א-ת]/i.test(s)) return 'muslim';
+  if (/מקאם|مقام|ضريح|الشيخ|الشيخة|النبي|الولي|سيدنا|الإمام|נבי |Nabi |Nebi |Sheikh|Sheik|שייח|שיח['׳]|(?:^|\s)שיח |\| שיח |ש['׳]יח['׳]|Imam|אימאם|אל-|א־| א-[א-ת]/i.test(s)) return 'muslim';
   if (/القديس|القديسة|كنيسة|دير /.test(s)) return 'christian';
   if (/רבי |רבנו|הרב |ר' |צדיק|אבינו|אמנו|Rabbi|Kever|Tzadik|הנביא|Rav /i.test(s)) return 'jewish';
   // « קבר / קברי / ציון … » en hébreu, sans indice musulman ou chrétien : tombe juive (déduction signalée « לפי השם »)
@@ -180,7 +180,7 @@ const NAMES = JSON.parse(await readFile(new URL('./graves-names.json', import.me
 for (const o of out) if (NAMES[o.id] && !/[א-ת]/.test(o.n.he || '')) o.n.he = NAMES[o.id];
 // religion vérifiée à la main (tools/graves-religion.json) pour les tombes restées « non précisée »
 const REL2 = JSON.parse(await readFile(new URL('./graves-religion.json', import.meta.url), 'utf8')); delete REL2._doc;
-for (const o of out) if (REL2[o.id] && o.rel === 'unknown') { o.rel = REL2[o.id]; o.relBy = 'check'; }
+for (const o of out) if (REL2[o.id] && (o.rel === 'unknown' || o.relBy === 'name')) { o.rel = REL2[o.id]; o.relBy = 'check'; }
 // date hébraïque du décès, calculée (décès après 1900, date au jour près, calendrier grégorien), si pas déjà dans graves-hiloula.json
 for (const o of out) { if (!o.died || o.h || o.rel !== 'jewish') continue; const y = +o.died.slice(0, 4); if (y < 1900) continue; const hd = hebDate(o.died.slice(0, 10) + 'T12:00:00Z'); if (hd) o.hAuto = { ...hd, k: o._rabbi ? 'h' : 'y' }; }
 for (const o of out) delete o._rabbi;
@@ -191,6 +191,8 @@ const gem = n => { if (n === 15) return 'ט״ו'; if (n === 16) return 'ט״ז';
 for (const o of out) { const h = HIL[o.id] || o.hAuto; delete o.hAuto; if (h) o.h = { ...h, he: gem(h.d) + ' ב' + HM[h.m], ...(HIL[o.id] ? {} : { auto: 1 }) }; }
 const lost = Object.keys(HIL).filter(id => !out.some(o => o.id === id)); if (lost.length) console.log('hiloula sans tombe (id changé ?)', lost.join(' '));
 const counts = {}; for (const o of out) counts[o.rel] = (counts[o.rel] || 0) + 1;
+// sécurité : un serveur Overpass renvoie parfois une liste incomplète ; on ne remplace pas les données par bien moins
+try { const prev = JSON.parse(await readFile(new URL('../public/graves/graves.json', import.meta.url), 'utf8')); if (out.length < prev.places.length * 0.95) { console.error('::error title=graves::liste incomplète (' + out.length + ' contre ' + prev.places.length + ') : données gardées'); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
 await mkdir(new URL('../public/graves/', import.meta.url), { recursive: true });
 await writeFile(new URL('../public/graves/graves.json', import.meta.url), JSON.stringify({
   generatedAt: new Date().toISOString(), license: '© OpenStreetMap contributors, ODbL ; Wikidata CC0',

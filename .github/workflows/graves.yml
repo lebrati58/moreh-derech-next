@@ -1,7 +1,9 @@
 name: Calque קברים (OpenStreetMap)
-# Régénère public/graves/graves.json quand l'outil change (toute branche), ou à la main.
+# Régénère (aussi chaque semaine) public/graves/graves.json quand l'outil change (toute branche), ou à la main.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * 0'   # chaque dimanche (UTC) : données à jour automatiquement
   push:
     paths:
       - tools/build-graves.mjs
@@ -9,8 +11,11 @@ on:
       - tools/wiki-kevarim.mjs
       - tools/graves-religion.json
       - tools/graves-names.json
+      - tools/graves-bio.mjs
+      - tools/graves-bio-alias.json
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: graves-${{ github.ref }}
   cancel-in-progress: true
@@ -25,9 +30,11 @@ jobs:
       - run: node tools/wiki-kevarim.mjs | tee /tmp/wiki.log
         continue-on-error: true
       - run: node tools/build-graves.mjs | tee /tmp/graves.log
+      - run: node tools/graves-bio.mjs | tee -a /tmp/graves.log
+        continue-on-error: true
       - name: Résumé
         if: always()
-        run: tail -3 /tmp/graves.log | while IFS= read -r l; do echo "::notice title=graves::$l"; done
+        run: tail -4 /tmp/graves.log | while IFS= read -r l; do echo "::notice title=graves::$l"; done
       - name: Vérifier
         id: guard
         continue-on-error: true
@@ -40,3 +47,8 @@ jobs:
           git add public/graves/graves.json public/graves/wiki-template.json 2>/dev/null || git add public/graves/graves.json
           git diff --cached --quiet || git commit -m "data(graves): tombes d'Israël (OpenStreetMap)"
           git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Déployer (main)
+        if: steps.guard.outcome == 'success' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
