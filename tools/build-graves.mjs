@@ -144,6 +144,7 @@ const sqP = `SELECT ?p ?he ?place ?placeHe ?coord ?links ?died ?prec ?cal ?art ?
 let PW = null;
 for (let i = 0; i < 3 && !PW; i++) { try { const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(sqP), { headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' } }); if (r.ok) PW = await r.json(); else { console.log('Wikidata personnes HTTP', r.status); await sleep(10000); } } catch (e) { console.log('Wikidata personnes', e.message); await sleep(10000); } }
 let gAdded = 0, gMatched = 0;
+const NICK = { 'רפאל איתן': 'רפול' }; // surnom sur la tombe OSM
 const EXCL = new Set(['ברוך גולדשטיין']); // auteur d'un massacre : pas parmi les « grands »
 const nq = v => nk(String(v || '').replace(/["'׳״]/g, '').replace(/[\u05BE\-]/g, ' ')).replace(/יי/g, 'י').replace(/וו/g, 'ו');
 if (PW) {
@@ -160,7 +161,7 @@ if (PW) {
   for (const x of [...ppl.values()].sort((a, b) => b.links - a.links)) {
     if (!x.died || +x.died.slice(0, 4) < 1800) continue; // figures antiques : couvertes par OSM et le modèle des צדיקים (lieu P119 souvent une ville)
     // tombe déjà sur la carte (ex. « קבר הרצל » sur le mont Herzl) : on la complète
-    const last = x.he.split(' ').pop();
+    const last = NICK[x.he] || x.he.split(' ').pop();
     const o = out.find(g => (g.rel === 'jewish' || g.rel === 'unknown') && dist(g, x) < 6000 && [g.n.he, g.n.name].some(v => { if (!v) return false; const c = nq(v.replace(/^(קבר|ציון|קברי)\s+/, '')); const L = nq(last).replace(/^בן /, ''); return L.length >= 3 && (' ' + c + ' ').includes(' ' + L + ' '); }));
     if (o) { o.who = x.qid; if (!o.wp && x.art) o.wp = 'he:' + x.art; if (!o.died && x.died) o.died = x.died.slice(0, 10); if (x.rabbi) o._rabbi = 1; gMatched++; continue; }
     const k = perPlace[x.place] = (perPlace[x.place] || 0) + 1, a = k * 2.4, r = 0.00009 * Math.sqrt(k); // pas la vraie tombe : léger décalage autour du cimetière
