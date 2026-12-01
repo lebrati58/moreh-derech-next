@@ -54,7 +54,9 @@ const fromText = text => {
   for (const z of zones) {
     const days = Array.from({ length: 7 }, () => null); let n = 0;
     for (const line of z.split('\n').flatMap(l => l.split(/\s*[|;•]\s*/))) { const r = parseLine(line); if (!r) continue; for (const d of r[0]) if (days[d] == null) { days[d] = r[1]; n++; } }
-    if (n >= 2) { for (let d = 0; d < 7; d++) if (days[d] == null) days[d] = []; return { days }; }
+    // horaires ambigus (plus de 2 plages, plages qui se chevauchent) : on n'invente pas, on écarte
+    const bad = days.some(iv => iv && (iv.length > 2 || (iv.length === 2 && !(iv[0][1] <= iv[1][0] || iv[1][1] <= iv[0][0]))));
+    if (n >= 2 && !bad) { for (let d = 0; d < 7; d++) if (days[d] == null) days[d] = []; return { days }; }
   }
   return null;
 };
