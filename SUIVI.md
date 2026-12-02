@@ -32,6 +32,12 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-01 — Carte : calques 🏊 רחצה et ☕ עגלות קפה
+- `tools/build-swim.mjs` (robot swim.yml) : plages, lieux de baignade, toutes les sources nommées, גבים et bassins naturels, piscines publiques, parcs aquatiques (OSM). Filtre : ים, כנרת, ים המלח, מעיינות וגבים, בריכות. Fiche : מציל (חוף מוכרז), baignade confirmée ou non pour les sources, payant, רחצה נפרדת.
+- `tools/build-coffee.mjs` (robot coffee.yml) : cafés ambulants OSM (street_vendor, kiosque, nom « עגלת קפה »…). Seulement ~19 dans OSM.
+- Code commun « calques simples » (POI) dans map.html. Robots chaque dimanche.
+- 🟡 Testé en navigateur, pas sur un vrai téléphone.
+
 ### 2026-12-01 — Carte allégée
 - Groupes de repères : plus de pastille de symboles (trop chargé) ; l'anneau aux couleurs des religions/types reste.
 - « ההילולא הקרובה » : bouton rond 🕯️ dans la colonne de droite (pastille = jours restants), à la place de la longue puce dans la barre.
