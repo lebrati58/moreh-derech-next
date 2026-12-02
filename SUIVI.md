@@ -32,6 +32,10 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-01 — Carte allégée
+- Groupes de repères : plus de pastille de symboles (trop chargé) ; l'anneau aux couleurs des religions/types reste.
+- « ההילולא הקרובה » : bouton rond 🕯️ dans la colonne de droite (pastille = jours restants), à la place de la longue puce dans la barre.
+
 ### 2026-12-01 — 🫘 טיול בארץ v2 : graphismes + site séparé (Claude)
 - Graphismes : camembert façon Trivial Pursuit pour chaque joueur (6 parts qui se colorent avec les ⭐), carte avec mer, vagues, כנרת et ים המלח, dégradé du Galil vert au Negev désert, route en pointillés sur un chemin clair, תחנות מפתח en forme d'étoile, Jérusalem dorée avec halo.
 - Pions = épingles de couleur (une couleur par joueur) qui avancent case par case ; dé avec de vrais points ; carte-question aux couleurs de la catégorie (réponses א ב ג ד) ; « +1 🫘 » qui s'envole, confettis pour une ⭐ et pour la victoire. Animations coupées si le téléphone demande moins de mouvement.
