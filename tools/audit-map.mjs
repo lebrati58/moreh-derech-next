@@ -10,7 +10,7 @@
 import { readFileSync, existsSync, appendFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { HE, inBox, inGaza, region, REGIONS, eastOfBorder, distM } from './geo-zone.mjs';
+import { HE, inBox, inGaza, region, REGIONS, eastOfBorder, distM, sameSkel } from './geo-zone.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 export const LAYERS = {
@@ -109,9 +109,9 @@ function auditGraves(places, tables, err, warn) {
     if (p.bio) { if (!p.bio.t || !['person', 'site'].includes(p.bio.k) || !(p.bio.d || p.bio.x)) err('fiche', 'fiche « מי היה » mal formée : ' + tag); if (p.rel !== 'jewish') err('fiche', 'fiche sur une tombe non juive : ' + tag); if ((p.bio.x || '').length > 430) err('fiche', 'extrait trop long : ' + tag); }
     if (p.great && !p.who) err('forme', 'personnalité sans élément Wikidata : ' + tag);
   }
-  // deux tombes à moins de 60 m sous des noms différents : peut-être la même (à relire, non bloquant)
+  // deux tombes à moins de 60 m dont les noms sont deux orthographes du même nom : peut-être la même (à relire, non bloquant)
   const real = places.filter(p => !p.great);
-  for (let i = 0; i < real.length; i++) for (let j = i + 1; j < real.length; j++) if (distM(real[i], real[j]) < 60 && nk(real[i].n.he) !== nk(real[j].n.he)) warn('proches', `à ${Math.round(distM(real[i], real[j]))} m l'une de l'autre : ${nameOf(real[i])} [${real[i].id}] / ${nameOf(real[j])} [${real[j].id}]`);
+  for (let i = 0; i < real.length; i++) for (let j = i + 1; j < real.length; j++) if (distM(real[i], real[j]) < 60 && nk(real[i].n.he) !== nk(real[j].n.he) && sameSkel(real[i].n.he, real[j].n.he)) warn('proches', `même tombe sous deux noms ? à ${Math.round(distM(real[i], real[j]))} m : ${nameOf(real[i])} [${real[i].id}] / ${nameOf(real[j])} [${real[j].id}]`);
   if (!tables) return;
   const keysOf = p => [p.id, p.wd && 'q' + p.wd.slice(1), p.who && 'q' + p.who.slice(1), ...(p.alt || [])].filter(Boolean);
   const find = k => places.find(p => keysOf(p).includes(k));

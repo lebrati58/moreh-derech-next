@@ -67,3 +67,9 @@ export async function overpass(selectors, { min = 1, label = 'osm' } = {}) {
 }
 // Coordonnées d'un élément Overpass, ou null s'il est hors zone.
 export const elPos = el => { const lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon; return inZone(lat, lon) ? { lat, lon } : null; };
+
+// « Squelette » d'un nom hébreu, pour reconnaître deux orthographes du même nom (האימהות / האמהות, סמואל / שמואל, איסמעיל / איסמעיאל).
+// Sert à fusionner ou signaler deux lieux quasi au même endroit ; jamais à rapprocher des lieux éloignés.
+const nkz = v => String(v || '').replace(/[\u0591-\u05C7\u200e\u200f]/g, '').replace(/[.,;:'"׳״()\-־–—]/g, ' ').replace(/\s+/g, ' ').trim();
+export const skel = v => nkz(v).split(' ').filter(w => !/^(קבר|קברי|ציון|מקאם|נבי|הנביא|מערת|של|רבי|הרב)$/.test(w)).map(w => w.replace(/[יוא]/g, '').replace(/ס/g, 'ש').replace(/^ה/, '')).filter(Boolean);
+export const sameSkel = (a, b) => { const x = skel(a), y = skel(b); if (!x.length || !y.length) return false; const [sh, lg] = x.length <= y.length ? [x, y] : [y, x]; return sh.every(w => lg.includes(w)); };

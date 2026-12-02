@@ -5,7 +5,7 @@
 // Religion : le tag OSM « religion » ; sinon déduite du nom (mots-clés), et alors marquée relBy:'name' ; sinon « non précisée ».
 // Usage : node tools/build-graves.mjs   (Internet ; exécuté par .github/workflows/graves.yml)
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
-import { UA, sleep, BOX, HE, overpass, elPos, inZone, distM } from './geo-zone.mjs';
+import { UA, sleep, HE, overpass, elPos, inZone, distM, sameSkel } from './geo-zone.mjs';
 const NAMERX = 'קבר|מקאם|Tomb|Maqam|Kever|Qabr|مقام|قبر|ضريح';
 // noms qui désignent une tombe, quelle que soit l'étiquette OSM (beaucoup de קברי צדיקים et de maqams ne sont pas « historic=tomb »)
 const STARTRX = '^(קבר |קברי |ציון |מקאם |נבי |נבי-|Tomb of|Tombs of|Kever |Kivrei |Maqam |Nabi |Nebi |مقام |ضريح |قبر )';
@@ -98,7 +98,7 @@ if (W) {
     const o = byWd.get(it.qid);
     if (o) { if (o.rel === 'unknown' && rel) { o.rel = rel; o.relBy = 'wikidata'; wEnriched++; } if (!o.n.he && it.he) o.n.he = it.he; continue; }
     const name = it.he || it.en || it.ar; if (!name || /^Q\d+$/.test(name)) continue;
-    if (/אנדרט|^יד |הנצחה|הזיכרון|^גבעת|^מצפה|^גן |^בקעת|Memorial|Monument|نصب/i.test(name)) continue; // mémoriaux et lieux : pas des tombes
+    if (/אנדרט|^יד |הנצחה|הזיכרון|^גבעת|^מצפה|^גן |^בקעת|Memorial|Monument|نصب|בגוש \d+/i.test(name)) continue; // mémoriaux et lieux : pas des tombes
     // même tombe déjà venue d'OSM (même nom, à moins de 300 m)
     const near = out.find(x => Math.hypot((x.lat - it.lat) * 111000, (x.lon - it.lon) * 94000) < 400 && [x.n.he, x.n.en, x.n.name].some(v => v && (nk(v) === nk(it.he) || nk(v) === nk(it.en))));
     if (near) { if (!near.wd) near.wd = it.qid; if (near.rel === 'unknown' && rel) { near.rel = rel; near.relBy = 'wikidata'; wEnriched++; } continue; }
@@ -198,15 +198,21 @@ for (const o of out) { const nm = tbl(NAMES, o); if (nm && !HE.test(o.n.he || ''
 const noHe = [];
 for (const o of out) { if (!HE.test(o.n.he || '') && HE.test(o.n.name || '')) o.n.he = o.n.name.replace(/[\u200e\u200f]/g, '').trim(); if (!HE.test(o.n.he || '')) noHe.push(o); }
 if (noHe.length) { skipped.nohe = noHe.length; console.log('sans nom hébreu (écartées) :', noHe.map(o => (o.n.name || o.n.en || o.n.ar) + ' [' + o.id + ']').join(' | ')); for (const o of noHe) out.splice(out.indexOf(o), 1); }
-// doublons : même nom hébreu à moins de 500 m (ex. un point et un bâtiment pour קבר רחל) → une seule tombe, la mieux renseignée
-{ const rich = o => (o.wd ? 4 : 0) + (o.wp ? 2 : 0) + (o.who ? 2 : 0) + (o.relBy === 'tag' ? 1 : 0) + (o.src ? 0 : 1);
+// doublons : même nom hébreu à moins de 500 m (ex. un point et un bâtiment pour קבר רחל), ou deux orthographes du même nom à moins de 30 m
+// (קבר האימהות / קבר האמהות, נבי סמואל / קבר הנביא שמואל) → une seule tombe, la mieux renseignée
+{ const rich = o => (o.wd ? 4 : 0) + (o.wp ? 2 : 0) + (o.who ? 2 : 0) + (o.tpl ? 2 : 0) + (o.relBy === 'tag' ? 1 : 0) + (o.src ? 0 : 1) + (/^(קבר|קברי|מערת) /.test(o.n.he || '') ? 1 : 0);
   for (let i = 0; i < out.length; i++) for (let k = out.length - 1; k > i; k--) { const a = out[i], b = out[k];
-    if (nk(a.n.he) !== nk(b.n.he) || dist(a, b) > 500 || /^(קבר|מערת קבורה|קבר שייח|קבר שיח)$/.test(nk(a.n.he))) continue;
+    const sameName = nk(a.n.he) === nk(b.n.he) && dist(a, b) <= 500 && !/^(קבר|מערת קבורה|קבר שייח|קבר שיח)$/.test(nk(a.n.he));
+    const sameSpot = !a.great && !b.great && dist(a, b) < 30 && sameSkel(a.n.he, b.n.he);
+    if (!sameName && !sameSpot) continue;
     const [keep, drop] = rich(b) > rich(a) ? [b, a] : [a, b];
     for (const f of ['wd', 'wp', 'who', 'died', 'tomb', 'denom', 'tpl', 'at']) if (keep[f] == null && drop[f] != null) keep[f] = drop[f];
     if (keep.rel === 'unknown' && drop.rel !== 'unknown') { keep.rel = drop.rel; keep.relBy = drop.relBy; }
     keep.alt = [...new Set([...(keep.alt || []), drop.id, ...(drop.alt || [])])];
     out[i] = keep; out.splice(k, 1); skipped.dup++; } }
+// une tombe de la liste Wikipédia « קברי צדיקים בארץ ישראל » est une tombe de la tradition juive : cela prime sur une religion seulement déduite du nom
+// (ex. קבר יהושע בן נון, dont le nom arabe « مقام » faisait une tombe musulmane) ; une religion indiquée par OSM ou Wikidata n'est pas touchée
+for (const o of out) if (o.tpl && (o.rel === 'unknown' || o.relBy === 'name') && o.rel !== 'jewish') { o.rel = 'jewish'; o.relBy = 'wikipedia'; }
 // religion vérifiée à la main (tools/graves-religion.json) pour les tombes restées « non précisée »
 const REL2 = JSON.parse(await readFile(new URL('./graves-religion.json', import.meta.url), 'utf8')); delete REL2._doc;
 for (const o of out) { const r2 = tbl(REL2, o); if (r2 && (o.rel === 'unknown' || o.relBy === 'name')) { o.rel = r2; o.relBy = 'check'; } }
