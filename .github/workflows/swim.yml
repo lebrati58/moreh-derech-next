@@ -18,7 +18,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 50
     steps:
+      - name: Départ décalé (les quatre robots partent ensemble quand la zone change ; on ménage les serveurs OpenStreetMap)
+        if: github.event_name == 'push'
+        run: sleep 160
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:

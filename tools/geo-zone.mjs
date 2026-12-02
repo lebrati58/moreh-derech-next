@@ -50,9 +50,10 @@ const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.
 // Renvoie { elements, abroad } ; arrête le robot si aucun serveur ne répond correctement (les données en place sont alors gardées).
 export async function overpass(selectors, { min = 1, label = 'osm' } = {}) {
   const q = zoneQuery(selectors);
-  for (let round = 0; round < 2; round++) for (const ep of ENDPOINTS) {
+  // les serveurs Overpass publics sont souvent saturés (502, 504) : 5 tours, avec une pause qui s'allonge entre les tours
+  for (let round = 0; round < 5; round++) { if (round) { console.log('pause avant un nouveau tour', round * 45, 's'); await sleep(round * 45000); } for (const ep of ENDPOINTS) {
     try {
-      const r = await fetch(ep, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(240000) });
+      const r = await fetch(ep, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(200000) });
       if (!r.ok) { console.log('HTTP', r.status, ep); await sleep(8000); continue; }
       const t = await r.json();
       const count = (t.elements || []).find(e => e.type === 'count'), elements = (t.elements || []).filter(e => e.type !== 'count');
@@ -61,7 +62,7 @@ export async function overpass(selectors, { min = 1, label = 'osm' } = {}) {
       console.log('OK', ep, elements.length, 'éléments ; retirés (Jordanie / Liban)', abroad ?? '?');
       return { elements, abroad };
     } catch (e) { console.log(ep, e.message); await sleep(8000); }
-  }
+  } }
   console.error('::error title=' + label + '::Overpass indisponible : données gardées'); process.exit(1);
 }
 // Coordonnées d'un élément Overpass, ou null s'il est hors zone.
