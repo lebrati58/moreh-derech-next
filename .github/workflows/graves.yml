@@ -66,6 +66,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main
+      - name: Garder les données refusées pour examen
+        if: steps.build.outcome != 'success' || steps.guard.outcome != 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: graves-refuse
+          path: |
+            public/graves/
+            /tmp/graves.log
+          if-no-files-found: ignore
       - name: Données refusées (les anciennes restent en place)
         if: steps.build.outcome != 'success' || steps.guard.outcome != 'success'
         run: |

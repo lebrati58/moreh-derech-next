@@ -176,7 +176,7 @@ if (PW) {
 { const core = v => nk(String(v || '').replace(/^(קבר|מקאם|ציון)\s+/, '')); let n = 0; const names = [];
   for (const s of stops) {
     const c = core(s.he);
-    if (out.some(o => dist(o, s) < 500 || (dist(o, s) < 2000 && [o.n.he, o.n.name].some(v => v && (core(v).includes(c) || c.includes(core(v))))))) continue; // la tombe est déjà sur la carte
+    if (out.some(o => dist(o, s) < 500 || (dist(o, s) < 2000 && [o.n.he, o.n.name].some(v => { if (!v) return false; const k = core(v); return k === c || k.startsWith(c + ' ') || c.startsWith(k + ' '); })))) continue; // la tombe est déjà sur la carte
     const rel = byName(s.he);
     out.push({ id: s.id, lat: s.lat, lon: s.lon, n: { he: s.he }, rel: rel || 'unknown', ...(rel ? { relBy: 'name' } : {}), approx: 1 }); n++; names.push(s.he);
   }
