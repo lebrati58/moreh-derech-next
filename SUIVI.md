@@ -41,8 +41,17 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - ✏️ סדנה : l'atelier de Lionel porté en hébreu (tracer une parcelle, export / import JSON, 3 repères + export GeoJSON affine). Les tracés restent sur l'appareil, marqués « לא מאומת », et entrent dans la visite et le jeu.
 - ⚠️ Le scan de Commons n'a pas de légende : la correspondance couleur → communauté vient de la légende visible sur la photo du même plan fournie par Lionel, recoupée avec les mentions imprimées (« Jacobites », « Franciscan Convent », « Lutheran Church »…). Les contours sont tracés à la main par Claude. Chaque fiche l'annonce comme non vérifié ; le plan date de 1863 et ne décrit pas forcément la situation actuelle. Hauteurs 3D symboliques. Les noms « המתחם הקופטי / האתיופי / הרוסי » sont déduits de la couleur, pas d'une mention imprimée. Laissés de côté : chapelle Saint-Jacques à l'est du parvis (couleur ambiguë), couvent Saint-Charalampos, Maghsan el-Belik.
 - Faits de cours repris sans rien ajouter (rotonde et édicule, Hélène, parvis, cour couverte par les croisés) : source « סיור כנסיות ».
-- Accueil : carte « כנסיית הקבר בתלת-ממד » sous Jérusalem 3D (4 langues, tous les modes). SW v142. `tests/sepulchre.test.mjs` (6 tests), `npm run e2e:sepulchre` (15 vérifications, S24 + ordinateur).
+- Accueil : carte « כנסיית הקבר בתלת-ממד » sous Jérusalem 3D (4 langues, tous les modes). SW v144. `tests/sepulchre.test.mjs` (6 tests), `npm run e2e:sepulchre` (15 vérifications, S24 + ordinateur).
 - 🟡 Testé en navigateur (360×780 + 1280×800), pas sur un vrai téléphone.
+### 2026-12-01 — Carte : calques 🏊 רחצה et ☕ עגלות קפה
+- `tools/build-swim.mjs` (robot swim.yml) : plages, lieux de baignade, toutes les sources nommées, גבים et bassins naturels, piscines publiques, parcs aquatiques (OSM). Filtre : ים, כנרת, ים המלח, מעיינות וגבים, בריכות. Fiche : מציל (חוף מוכרז), baignade confirmée ou non pour les sources, payant, רחצה נפרדת.
+- `tools/build-coffee.mjs` (robot coffee.yml) : cafés ambulants OSM (street_vendor, kiosque, nom « עגלת קפה »…). Seulement ~19 dans OSM.
+- Code commun « calques simples » (POI) dans map.html. Robots chaque dimanche.
+- 🟡 Testé en navigateur, pas sur un vrai téléphone.
+
+### 2026-12-01 — Carte allégée
+- Groupes de repères : plus de pastille de symboles (trop chargé) ; l'anneau aux couleurs des religions/types reste.
+- « ההילולא הקרובה » : bouton rond 🕯️ dans la colonne de droite (pastille = jours restants), à la place de la longue puce dans la barre.
 
 ### 2026-12-01 — 🫘 טיול בארץ v2 : graphismes + site séparé (Claude)
 - Graphismes : camembert façon Trivial Pursuit pour chaque joueur (6 parts qui se colorent avec les ⭐), carte avec mer, vagues, כנרת et ים המלח, dégradé du Galil vert au Negev désert, route en pointillés sur un chemin clair, תחנות מפתח en forme d'étoile, Jérusalem dorée avec halo.
