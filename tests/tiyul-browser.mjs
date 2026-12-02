@@ -29,7 +29,9 @@ for (const [k, vp] of [['s24', { width: 360, height: 780 }], ['pc', { width: 128
   const to = st.moves[0], xy = await V(() => 0).then(() => pg.evaluate(t => window.MDTiyulView().screenOf(t), to));
   await pg.mouse.click(xy[0], xy[1]); await pg.waitForTimeout(350);
   const mid = await V(() => window.MDTiyulView().state());
-  ok(mid.tweens > 0 && !mid.targets.length, k + ' : toucher la case sur la carte fait partir le pion');
+  ok(mid.tweens > 0 && !mid.targets.length && mid.moving[0], k + ' : toucher la case sur la carte fait partir le bonhomme');
+  await pg.waitForTimeout(900); const fly = await V(() => window.MDTiyulView().state());
+  ok(fly.camDist < 60, k + ' : la caméra passe derrière lui et le suit de près (' + Math.round(fly.camDist) + ')');
   await pg.screenshot({ path: `${OUT}/${k}-3-trajet.png` });
   ok(await V(() => !document.getElementById('rollBtn') && /נוסעים/.test(document.getElementById('turnBody').textContent)), k + ' : pas de bouton de dé pendant le trajet');
   await pg.waitForFunction(() => !document.getElementById('qModal').hidden || document.getElementById('rollBtn'), null, { timeout: 40000 });
@@ -37,7 +39,8 @@ for (const [k, vp] of [['s24', { width: 360, height: 780 }], ['pc', { width: 128
   ok(String(end.shown[0]) === to || end.turn !== 0, k + ' : le pion est arrivé sur la case choisie (' + to + ')');
   if (await V(() => !document.getElementById('qModal').hidden)) {
     await pg.screenshot({ path: `${OUT}/${k}-4-question.png` });
-    await pg.click('#qOpts button'); await pg.click('#qNext');
+    await pg.click('#qOpts button'); await pg.click('#qNext'); await pg.waitForTimeout(150);
+    ok(await V(() => window.MDTiyulView().state().busy[0]), k + ' : après la réponse, le bonhomme réagit (content ou déçu)');
     ok(await V(() => document.getElementById('qModal').hidden && !!document.getElementById('rollBtn')), k + ' : question répondue, tour suivant');
   } else ok(true, k + ' : case « עוד הטלה », on rejoue');
   // repli : ?2d=1 garde l'ancien plateau

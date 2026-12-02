@@ -310,7 +310,7 @@
 
   // =====================================================================
   // שאלה
-  var tmr = null;
+  var tmr = null, lastMood = null;
   function openQuestion() {
     var q = G.q, p = T.current(G), c = T.CAT_BY_ID[q.cat];
     var where = q.final ? '🕍 ירושלים — שאלת הניצחון' : (q.key ? '⭐ ' : '') + T.STATIONS[q.station].he;
@@ -330,7 +330,7 @@
   function pick(i) {
     clearInterval(tmr);
     var q = G.q, p = T.current(G), res = T.answer(G, i); if (!res) return;
-    save();
+    save(); lastMood = { i: G.turn, mood: res.ok ? 'happy' : 'sad' };
     $('qOpts').querySelectorAll('button').forEach(function (b, k) { b.disabled = true; if (k === res.correct) b.classList.add('ok'); else if (k === i) b.classList.add('bad'); });
     var head;
     if (res.win) head = '🏆 נכון! ' + p.name + ' ניצח/ה!';
@@ -352,6 +352,8 @@
     if (!e.target.closest('#qNext')) return;
     $('qModal').hidden = true;
     if (G.phase === 'over') return finish();
+    if (V3 && lastMood) V3.emote(lastMood.i, lastMood.mood); // le bonhomme réagit à la réponse, une fois la carte fermée
+    lastMood = null;
     T.next(G); save(); refresh();
   });
 

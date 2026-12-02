@@ -144,27 +144,55 @@ function create(host, opt) {
   const LB = ST.map((s, i) => { const e = document.createElement('span'); e.className = 'b3-lb' + (s.key ? ' key' : ''); e.textContent = (s.kind === 'tour' ? '🧭 ' : s.kind === 'roll' ? '🎲 ' : s.gate ? '🚪 ' : s.key ? '⭐ ' : '') + s.he; e.style.setProperty('--c', catColor(s)); labels.appendChild(e); return { e, p: SP[i], pr: s.key || s.gate ? 2 : 1, w: 0 }; });
   { const e = document.createElement('span'); e.className = 'b3-lb jer'; e.textContent = '🕍 ' + T.JERUSALEM.he; labels.appendChild(e); LB.push({ e, p: JP, pr: 3, w: 0 }); }
 
-  // ----- pions -----
+  // ----- pions : un petit randonneur articulé (jambes, bras, tête, chapeau, sac à dos) -----
+  const SKIN = new THREE.MeshStandardMaterial({ color: 0xf2c9a0, roughness: 0.7 }), DARK = new THREE.MeshStandardMaterial({ color: 0x2b3358, roughness: 0.8 }), BOOT = new THREE.MeshStandardMaterial({ color: 0x5a3b22, roughness: 0.9 });
+  function limb(len, r, mat, endMat) { // membre qui pivote par le haut
+    const piv = new THREE.Group(), m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 4, 10), mat); m.position.y = -len / 2 - r * 0.4; piv.add(m);
+    if (endMat) { const e = new THREE.Mesh(new THREE.SphereGeometry(r * 1.25, 10, 8), endMat); e.position.y = -len - r * 0.9; e.scale.set(1, 0.8, 1.35); e.position.z = r * 0.3; piv.add(e); }
+    return piv;
+  }
+  const GS = 1.65; // taille du bonhomme par rapport aux jetons
   const pawns = opt.players.map((p, i) => {
-    const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.35, metalness: 0.1 });
-    const prof = [[0, 0], [0.62, 0], [0.66, 0.1], [0.5, 0.22], [0.26, 0.95], [0.34, 1.05], [0, 1.05]].map(q => new THREE.Vector2(q[0], q[1]));
-    const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 24), mat); g.add(body);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.4, 20, 14), mat); head.position.y = 1.36; g.add(head);
+    const g = new THREE.Group(), fig = new THREE.Group(); g.add(fig);
+    const shirt = new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.5 }), pack = new THREE.MeshStandardMaterial({ color: new THREE.Color(p.color).multiplyScalar(0.55), roughness: 0.8 });
+    const legL = limb(0.5, 0.15, DARK, BOOT), legR = limb(0.5, 0.15, DARK, BOOT); legL.position.set(-0.19, 0.78, 0); legR.position.set(0.19, 0.78, 0); fig.add(legL, legR);
+    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.36, 0.42, 6, 14), shirt); torso.position.y = 1.2; fig.add(torso);
+    const bag = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.56, 0.26), pack); bag.position.set(0, 1.25, -0.38); fig.add(bag);
+    const armL = limb(0.42, 0.11, shirt, SKIN), armR = limb(0.42, 0.11, shirt, SKIN); armL.position.set(-0.47, 1.52, 0); armR.position.set(0.47, 1.52, 0); armL.rotation.z = -0.12; armR.rotation.z = 0.12; fig.add(armL, armR);
+    const head = new THREE.Group(); head.position.y = 1.72; fig.add(head);
+    const skull = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 16), SKIN); skull.position.y = 0.3; head.add(skull);
+    for (const sx of [-0.13, 0.13]) { const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), DARK); eye.position.set(sx, 0.34, 0.33); head.add(eye); }
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.05, 20), shirt); brim.position.y = 0.52; head.add(brim);
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(0.34, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), shirt); crown.position.y = 0.53; head.add(crown);
     const cv = document.createElement('canvas'); cv.width = cv.height = 128; const x = cv.getContext('2d');
     x.beginPath(); x.arc(64, 64, 58, 0, 7); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 9; x.strokeStyle = p.color; x.stroke();
     x.font = '74px system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(p.avatar, 64, 70);
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false })); sp.scale.set(1.9, 1.9, 1); sp.position.y = 2.75; sp.renderOrder = 5; g.add(sp);
-    const sh = new THREE.Mesh(new THREE.CircleGeometry(0.75, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28 })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.03; g.add(sh);
-    g.scale.setScalar(1.25); scene.add(g);
-    return { g, body, head, sp, pos: null, home: new THREE.Vector3(), moving: false };
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false })); sp.scale.set(1.9, 1.9, 1); sp.position.y = 3.6; sp.renderOrder = 5; g.add(sp);
+    const sh = new THREE.Mesh(new THREE.CircleGeometry(0.7, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.3, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.04; g.add(sh);
+    g.scale.setScalar(GS); scene.add(g);
+    return { g, fig, legL, legR, armL, armR, head, sp, sh, pos: null, home: new THREE.Vector3(), moving: false, busy: false, heading: 0 };
   });
+  function pose(p, o) { // o : écrasement vertical, bras, jambes, penché, tête
+    const sy = o.sy == null ? 1 : o.sy, sxz = 1 / Math.sqrt(sy);
+    p.fig.scale.set(sxz, sy, sxz); p.fig.rotation.x = o.lean || 0;
+    p.armL.rotation.x = p.armR.rotation.x = o.arms || 0; p.armL.rotation.z = -0.12 - (o.spread || 0); p.armR.rotation.z = 0.12 + (o.spread || 0);
+    p.legL.rotation.x = o.legs || 0; p.legR.rotation.x = -(o.legs || 0) * (o.tuck ? -1 : 1);
+    p.head.rotation.x = o.nod || 0;
+  }
+  const dust = [];
+  function puff(at, big) { // petit nuage de poussière à l'atterrissage
+    if (reduced) return;
+    const m = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.16, 6, 20), new THREE.MeshBasicMaterial({ color: 0xfff3d6, transparent: true, opacity: 0.8, depthWrite: false }));
+    m.rotation.x = Math.PI / 2; m.position.copy(at); m.position.y += 0.12; scene.add(m); dust.push(m);
+    tween(big ? 520 : 380, t => { const k = 1 + t * (big ? 3.2 : 2.2); m.scale.set(k, k, 1 + t); m.material.opacity = 0.8 * (1 - t); }).then(() => { scene.remove(m); m.geometry.dispose(); dust.splice(dust.indexOf(m), 1); });
+  }
   let turn = 0, shown = [];
   const center = pos => pos === 'J' ? JP : SP[pos];
   function slot(i, list) { // plusieurs pions sur la même station : en cercle
     const pos = list[i], c0 = center(pos).clone(), same = list.map((q, j) => q === pos ? j : -1).filter(j => j >= 0);
     c0.y += pos === 'J' ? 1.05 : (ST[pos].key ? 0.58 : 0.5);
-    if (same.length > 1) { const a = same.indexOf(i) / same.length * Math.PI * 2 + 0.6; c0.x += Math.cos(a) * 1.15; c0.z += Math.sin(a) * 1.15; }
+    if (same.length > 1) { const a = same.indexOf(i) / same.length * Math.PI * 2 + 0.6; c0.x += Math.cos(a) * 1.35; c0.z += Math.sin(a) * 1.35; }
     return c0;
   }
   function setPositions(list, t) {
@@ -186,22 +214,41 @@ function create(host, opt) {
   function frame(list) { // cadre un groupe de cases (le pion et ses destinations)
     const pts = list.map(center); if (!pts.length) return;
     const box = new THREE.Box3().setFromPoints(pts), mid = box.getCenter(new THREE.Vector3()), span = Math.max(box.max.x - box.min.x, (box.max.z - box.min.z) * (portrait() ? 0.62 : 1.25), 14);
-    lookAt(mid, Math.min(230, Math.max(46, span * (portrait() ? 2.5 : 1.7))), 0.06);
+    lookAt(mid, Math.min(230, Math.max(46, span * (portrait() ? 2.5 : 1.7))), 0.06); camGoal.dir = new THREE.Vector3(-0.05, 0.86, 0.5).normalize(); // retour à la vue habituelle, nord en haut
   }
+  const turnTo = (a, b, t) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return a + d * t; };
+  // Trajet : à chaque case, le bonhomme prend son élan (il se tasse), saute en s'étirant, les bras en l'air,
+  // puis atterrit en s'écrasant dans un nuage de poussière. La caméra passe derrière lui et le suit.
   async function hop(i, path) {
-    const p = pawns[i]; p.moving = true; const list = shown.slice();
-    const d0 = camera.position.distanceTo(controls.target);
+    const p = pawns[i]; p.moving = true; const list = shown.slice(), chase = portrait() ? 44 : 36;
     for (let k = 0; k < path.length; k++) {
       const a = p.g.position.clone(); list[i] = path[k]; const last = k === path.length - 1;
       const b = last ? slot(i, list) : center(path[k]).clone().setComponent(1, center(path[k]).y + (path[k] === 'J' ? 1.05 : 0.5));
-      const dist = a.distanceTo(b), h = Math.min(7, 1.6 + dist * 0.32), ms = Math.min(620, 250 + dist * 22);
-      lookAt(b, Math.min(d0, 110), 0.085);
-      await tween(ms, t => { const e = ease(t); p.g.position.lerpVectors(a, b, e); p.g.position.y += Math.sin(Math.PI * t) * h; p.g.rotation.y = e * Math.PI * 2; const sq = 1 + Math.sin(Math.PI * t) * 0.14; p.body.scale.set(1 / sq, sq, 1 / sq); });
+      const dx = b.x - a.x, dz = b.z - a.z, dist = Math.hypot(dx, dz), h = Math.min(6.5, 1.8 + dist * 0.3), ms = Math.min(640, 300 + dist * 20);
+      const h0 = p.heading, h1 = dist > 0.01 ? Math.atan2(dx, dz) : h0;
+      if (!reduced) { camGoal.on = true; camGoal.target.copy(b).lerp(a, 0.35); camGoal.dist = chase; camGoal.k = 0.075; camGoal.dir = new THREE.Vector3(-Math.sin(h1) * 0.72, 0.62, -Math.cos(h1) * 0.72).normalize(); }
+      await tween(120, t => { p.g.rotation.y = turnTo(h0, h1, ease(t)); pose(p, { sy: 1 - 0.24 * Math.sin(Math.PI * t * 0.5), arms: 0.7 * t, legs: 0, lean: 0.12 * t }); });      // élan
+      p.heading = h1; p.g.rotation.y = h1;
+      await tween(ms, t => {
+        const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, up = Math.sin(Math.PI * t);
+        p.g.position.lerpVectors(a, b, e); p.g.position.y += up * h;
+        pose(p, { sy: 1 + 0.2 * Math.cos(Math.PI * t) * (t < 0.5 ? 1 : 0.4), arms: 0.7 - 3.4 * up, spread: 0.35 * up, legs: 0.75 * up, tuck: true, lean: 0.3 * Math.cos(Math.PI * t), nod: -0.2 * up });
+        p.sh.scale.setScalar(1 - 0.45 * up); p.sh.position.y = 0.04 - up * h / 1.15; p.sh.material.opacity = 0.3 * (1 - 0.6 * up);
+      });
+      p.g.position.copy(b); p.sh.position.y = 0.04; p.sh.scale.setScalar(1); p.sh.material.opacity = 0.3; puff(b, last);
       const tk = path[k] === 'J' ? null : tokens[path[k]];
-      await tween(110, t => { const s = 1 - Math.sin(Math.PI * t) * 0.2; p.body.scale.set(1 / s, s, 1 / s); if (tk) tk.body.position.y = tk.y0 - Math.sin(Math.PI * t) * 0.12; });
-      p.body.scale.set(1, 1, 1); p.g.rotation.y = 0;
+      await tween(last ? 260 : 130, t => { const s = Math.sin(Math.PI * t); pose(p, { sy: 1 - 0.3 * s * (1 - t * 0.5), arms: 0.5 * s, spread: 0.25 * s, lean: -0.08 * s }); if (tk) tk.body.position.y = tk.y0 - s * 0.16; });  // écrasement
+      pose(p, {});
     }
-    shown = list; p.moving = false; setPositions(shown);
+    if (!reduced) await tween(420, t => { const s = Math.sin(Math.PI * t); p.g.position.y = p.home.y + s * 0.9; pose(p, { arms: -2.9 * s, spread: 0.5 * s, sy: 1 + 0.08 * s }); p.g.rotation.y = p.heading + Math.PI * 2 * ease(t); });   // arrivée : petit saut de joie
+    pose(p, {}); p.g.rotation.y = p.heading; shown = list; p.moving = false; setPositions(shown);
+  }
+  // Humeur après la réponse : content (il saute, les bras en l'air) ou déçu (il baisse la tête).
+  async function emote(i, mood) {
+    const p = pawns[i]; if (!p || p.moving || p.busy || reduced) return; p.busy = true;
+    if (mood === 'happy') for (let n = 0; n < 2; n++) await tween(360, t => { const s = Math.sin(Math.PI * t); p.g.position.y = p.home.y + s * 1.5; pose(p, { sy: 1 + 0.12 * Math.cos(Math.PI * t), arms: -3 * s, spread: 0.55 * s, legs: 0.4 * s, tuck: true }); p.g.rotation.y = p.heading + (n ? Math.PI * 2 * ease(t) : 0); });
+    else await tween(1300, t => { const s = Math.sin(Math.PI * Math.min(1, t * 1.4) * 0.5) * (t > 0.75 ? (1 - t) * 4 : 1); pose(p, { sy: 1 - 0.1 * s, nod: 0.75 * s, arms: 0.15 * s, lean: 0.18 * s }); p.g.rotation.y = p.heading + Math.sin(t * Math.PI * 4) * 0.12 * s; });
+    pose(p, {}); p.g.rotation.y = p.heading; p.g.position.copy(p.home); p.busy = false;
   }
 
   // ----- dé -----
@@ -267,8 +314,8 @@ function create(host, opt) {
     const s = now / 1000;
     tokens.forEach((t, i) => { if (t.ring.visible) { const k = 1 + Math.sin(s * 5 + i) * 0.14; t.ring.scale.set(k, k, 1); t.body.position.y = t.y0 + Math.abs(Math.sin(s * 4 + i)) * 0.35; } else if (!pawns.some(p => p.moving)) t.body.position.y = t.y0; });
     jer.userData.halo.scale.setScalar(1 + Math.sin(s * (jer.userData.target ? 6 : 2)) * (jer.userData.target ? 0.16 : 0.06));
-    pawns.forEach((p, i) => { if (!p.moving) { p.g.position.copy(p.home); if (i === turn && !reduced) p.g.position.y += Math.abs(Math.sin(s * 3.2)) * 0.35; } });
-    { const k = Math.min(4.2, Math.max(1.9, camera.position.distanceTo(controls.target) * 0.02)); pawns.forEach(p => { p.sp.scale.set(k, k, 1); p.sp.position.y = 1.8 + k * 0.5; }); }
+    pawns.forEach((p, i) => { if (p.moving || p.busy) return; p.g.position.copy(p.home); if (i === turn && !reduced) { const b = Math.sin(s * 2.6); pose(p, { sy: 1 + b * 0.035, arms: b * 0.12, nod: Math.sin(s * 1.3) * 0.08 }); p.head.rotation.y = Math.sin(s * 0.9) * 0.35; } else { pose(p, {}); p.head.rotation.y = 0; } });
+    { const k = Math.min(4.2, Math.max(1.9, camera.position.distanceTo(controls.target) * 0.02)); pawns.forEach(p => { p.sp.scale.set(k / GS, k / GS, 1); p.sp.position.y = 2.7 + k * 0.5 / GS; }); }
     renderer.render(scene, camera);
     // étiquettes : projetées, puis triées par priorité pour éviter les chevauchements
     const W = host.clientWidth, H = host.clientHeight, kept = [], dist = camera.position.distanceTo(controls.target);
@@ -283,8 +330,8 @@ function create(host, opt) {
     }
   }
   overview(true); requestAnimationFrame(loop);
-  return { setPositions, hop, roll, hideDie, setTargets, float, frame, overview, get dieUp() { return dieUp; },
-    state: () => ({ shown: shown.slice(), targets: targets.slice(), dieVisible: die.visible, dieUp, tweens: tweens.length, triangles: renderer.info.render.triangles }),
+  return { setPositions, hop, emote, roll, hideDie, setTargets, float, frame, overview, get dieUp() { return dieUp; },
+    state: () => ({ moving: pawns.map(p => p.moving), busy: pawns.map(p => p.busy), heading: pawns.map(p => p.heading), camDist: camera.position.distanceTo(controls.target), shown: shown.slice(), targets: targets.slice(), dieVisible: die.visible, dieUp, tweens: tweens.length, triangles: renderer.info.render.triangles }),
     screenOf: to => { const p = center(to === 'J' ? 'J' : +to).clone().project(camera), r = renderer.domElement.getBoundingClientRect(); return [r.left + (p.x + 1) / 2 * r.width, r.top + (1 - p.y) / 2 * r.height]; },
     dispose() { alive = false; renderer.dispose(); host.replaceChildren(); } };
 }
