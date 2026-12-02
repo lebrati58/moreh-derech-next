@@ -173,14 +173,18 @@ if (PW) {
   console.log('grands d\'Israël :', ppl.size, 'personnes ; reconnues', gMatched, '; ajoutées', gAdded);
 } else console.log('::warning title=graves::Wikidata personnes indisponible');
 // ---------- tombes absentes d'OSM et de Wikidata, mais dont un arrêt de bus voisin porte le nom : emplacement approché, signalé dans la fiche ----------
-{ const core = v => nk(String(v || '').replace(/^(קבר|מקאם|ציון)\s+/, '')); let n = 0; const names = [];
+{ const OKSTOPS = JSON.parse(await readFile(new URL('./graves-stops.json', import.meta.url), 'utf8')); delete OKSTOPS._doc;
+  const core = v => nk(String(v || '').replace(/^(קבר|מקאם|ציון)\s+/, '')); const placed = [], known = [], cand = [];
   for (const s of stops) {
     const c = core(s.he);
-    if (out.some(o => dist(o, s) < 500 || (dist(o, s) < 2000 && [o.n.he, o.n.name].some(v => { if (!v) return false; const k = core(v); return k === c || k.startsWith(c + ' ') || c.startsWith(k + ' '); })))) continue; // la tombe est déjà sur la carte
+    // la tombe est déjà sur la carte : au même endroit (150 m), ou même nom à moins de 2 km
+    const same = out.find(o => dist(o, s) < 150 || (dist(o, s) < 2000 && [o.n.he, o.n.name].some(v => { if (!v) return false; const k = core(v); return k === c || k.startsWith(c + ' ') || c.startsWith(k + ' '); })));
+    if (same) { known.push(s.he + ' = ' + (same.n.he || same.n.name)); continue; }
+    if (!OKSTOPS[s.id]) { cand.push(s.he + ' [' + s.id + ']'); continue; } // pas dans la liste relue : seulement signalé
     const rel = byName(s.he);
-    out.push({ id: s.id, lat: s.lat, lon: s.lon, n: { he: s.he }, rel: rel || 'unknown', ...(rel ? { relBy: 'name' } : {}), approx: 1 }); n++; names.push(s.he);
+    out.push({ id: s.id, lat: s.lat, lon: s.lon, n: { he: s.he }, rel: rel || 'unknown', ...(rel ? { relBy: 'name' } : {}), approx: 1 }); placed.push(s.he);
   }
-  if (stops.length) console.log('arrêts de bus au nom d’une tombe :', stops.length, '; tombes placées ainsi (emplacement approché) :', n, names.join(' | ')); }
+  if (stops.length) console.log('arrêts de bus au nom d’une tombe :', stops.length, '; emplacement approché (liste relue) :', placed.join(' | ') || '—', '; tombe déjà sur la carte :', known.join(' | ') || '—', '; candidats à relire :', cand.join(' | ') || '—'); }
 // Les tables faites à la main sont indexées par id ; l'id d'une tombe change quand OSM et Wikidata se rejoignent (ex. קבר רחל) :
 // on cherche donc aussi par élément Wikidata (« q2424300 » ↔ wd Q2424300).
 // « alt » : ids des doublons fusionnés dans cette tombe.

@@ -15,6 +15,7 @@ on:
       - tools/graves-names.json
       - tools/graves-bio.mjs
       - tools/graves-bio-alias.json
+      - tools/graves-stops.json
 permissions:
   contents: write
   actions: write
