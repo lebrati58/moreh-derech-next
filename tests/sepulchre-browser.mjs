@@ -12,15 +12,17 @@ const ok = (c, m) => { console.log(c ? '✅' : '❌', m); if (!c) bad++; };
 for (const [k, vp] of [['s24', { width: 360, height: 780 }], ['pc', { width: 1280, height: 800 }]]) {
   const ctx = await br.newContext({ viewport: vp, deviceScaleFactor: 2, isMobile: k === 's24', hasTouch: k === 's24', locale: 'he-IL' });
   const pg = await ctx.newPage(); pg.on('pageerror', e => errs.push(k + ' ' + e.message)); pg.on('console', m => m.type() === 'error' && !/net::|favicon/.test(m.text()) && errs.push(k + ' ' + m.text()));
-  await pg.goto(base + 'sepulchre3d.html'); await pg.waitForFunction(() => window.MDSepulchreApp && document.querySelectorAll('.lb').length >= 15); await pg.waitForTimeout(1500);
+  await pg.goto(base + 'sepulchre3d.html?lite=1'); await pg.waitForFunction(() => window.MDSepulchreApp && document.querySelectorAll('.lb').length >= 15); await pg.waitForTimeout(1500);
   ok(await pg.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), k + ' : pas de débordement horizontal');
-  ok(await pg.evaluate(() => window.MDSepulchreApp.state().triangles > 100), k + ' : la scène 3D est dessinée');
+  ok(await pg.evaluate(() => window.MDSepulchreApp.state().triangles > 20000), k + ' : la scène 3D est dessinée');
   await pg.screenshot({ path: `${OUT}/${k}-1-visite.png` });
   // toucher la rotonde, au centre de son étiquette projetée (vrai clic sur le canevas)
-  const box = await pg.evaluate(() => { const l = [...document.querySelectorAll('.lb')].find(e => /רוטונדה/.test(e.textContent)).getBoundingClientRect(); return [l.x + l.width / 2, l.bottom + 14]; });
+  await pg.click('#btnTop'); await pg.waitForTimeout(2500); // vue de dessus : aucun mur ne cache le sol
+  const box = await pg.evaluate(() => window.MDSepulchreApp.screen('katholikon'));
   await pg.mouse.click(box[0], box[1]); await pg.waitForTimeout(300);
   const card = await pg.textContent('#card');
-  ok(/רוטונדה/.test(card) && /משותף לכל הכנסיות/.test(card) && /מהקורס/.test(card) && /לא מאומת/.test(card), k + ' : fiche de la rotonde (détenteur, fait du cours, avertissement)');
+  ok(/קתוליקון/.test(card) && /יוונים אורתודוקסים/.test(card) && /מהקורס/.test(card) && /לא מאומת/.test(card), k + ' : toucher le catholicon ouvre sa fiche (détenteur, fait du cours, avertissement)');
+  await pg.click('#btnTop'); await pg.waitForTimeout(1500);
   await pg.screenshot({ path: `${OUT}/${k}-2-fiche.png` });
   await pg.click('#chips button:has-text("ארמנים")'); await pg.waitForTimeout(200);
   ok(await pg.evaluate(() => [...document.querySelectorAll('.lb')].filter(e => e.style.display !== 'none').length === 1), k + ' : filtre par communauté');
