@@ -208,6 +208,8 @@ if (noHe.length) { skipped.nohe = noHe.length; console.log('sans nom hébreu (é
     const [keep, drop] = rich(b) > rich(a) ? [b, a] : [a, b];
     for (const f of ['wd', 'wp', 'who', 'died', 'tomb', 'denom', 'tpl', 'at']) if (keep[f] == null && drop[f] != null) keep[f] = drop[f];
     if (keep.rel === 'unknown' && drop.rel !== 'unknown') { keep.rel = drop.rel; keep.relBy = drop.relBy; }
+    // deux orthographes : on affiche le nom le plus complet, de préférence « קבר … »
+    if (!sameName) { const sc = v => (/^(קבר|קברי) /.test(v) ? 100 : 0) + v.length; if (sc(drop.n.he) > sc(keep.n.he)) keep.n.he = drop.n.he; }
     keep.alt = [...new Set([...(keep.alt || []), drop.id, ...(drop.alt || [])])];
     out[i] = keep; out.splice(k, 1); skipped.dup++; } }
 // une tombe de la liste Wikipédia « קברי צדיקים בארץ ישראל » est une tombe de la tradition juive : cela prime sur une religion seulement déduite du nom

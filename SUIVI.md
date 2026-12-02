@@ -32,8 +32,13 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
-### 2026-12-02 — Judée-Samarie dans tous les calques OSM
-- La zone OSM `area["ISO3166-1"="PS"]` ne renvoyait rien : קברים, מוזיאונים, רחצה et עגלות קפה n'avaient presque rien en Judée-Samarie. Chaque requête Overpass est maintenant doublée sur le cadre 31.34,34.88 → 32.56,35.56 (Gaza et la Jordanie restent hors cadre).
+### 2026-12-02 — Judée-Samarie dans tous les calques + robots de contrôle
+- **Défaut trouvé** : la zone OSM `PS` ne renvoyait rien ; la Judée-Samarie était presque vide (קברים 15, רחצה 6, מוזיאונים 10). Corrigé : `tools/geo-zone.mjs` (zone commune Israël + Judée-Samarie + Golan par coordonnées ; Jordanie et Liban retirés par Overpass ; Gaza retirée). Résultat : קברים 33, רחצה 204, מוזיאונים 16 en Judée-Samarie.
+- **Robots de contrôle** (détail : `docs/controle-carte.md`) : `tools/audit-map.mjs` + `tools/audit-rules.json` (forme, une seule langue, zone, doublons, couverture par région, sentinelles, régression, hiloulot, horaires) ; `tests/map-layers-browser.mjs` (carte dans un navigateur) ; `tests/map-audit.test.mjs` (zone, données, contrôle du contrôle) ; workflow `map-audit.yml` (dimanche + à chaque changement ; ouvre une issue en cas de défaut ; compare le site en ligne au dépôt).
+- **Robots de données** : ne publient qu'après tests + contrôle ; données refusées = anciennes gardées, robot en rouge ; plus patients avec les serveurs Overpass saturés.
+- **קברים, défauts révélés par le contrôle** : 11 « tombes » étaient des arrêts de bus ou des rues (ex. קבר רבי עקיבא = arrêt de bus ; la vraie tombe est maintenant sur la carte) ; un lieu à Gaza ; doublons (קבר דוד ×3, קבר רחל ×2…) ; noms non hébreux ; hiloula de רחל perdue quand son id a changé (les tables retrouvent maintenant une tombe par id, Wikidata ou alias). Emplacement approché signalé pour 2 tombes connues seulement par un arrêt de bus (`tools/graves-stops.json`).
+- Écartés faute de nom hébreu : 10 tombes, 63 musées, 68 lieux de baignade (noms arabes ou anglais seulement). À traduire à la main si on veut les afficher.
+- 🟡 Testé en navigateur (62 contrôles), pas sur un vrai téléphone.
 
 ### 2026-12-01 — Carte : calques 🏊 רחצה et ☕ עגלות קפה
 - `tools/build-swim.mjs` (robot swim.yml) : plages, lieux de baignade, toutes les sources nommées, גבים et bassins naturels, piscines publiques, parcs aquatiques (OSM). Filtre : ים, כנרת, ים המלח, מעיינות וגבים, בריכות. Fiche : מציל (חוף מוכרז), baignade confirmée ou non pour les sources, payant, רחצה נפרדת.

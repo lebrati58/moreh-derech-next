@@ -86,6 +86,10 @@ for (const k of ['graves', 'museums', 'swim', 'coffee']) ok(await page.locator(`
   ok(hPlace && hPlace.h && hPlace.h.k === 'h' && (await page.locator('#sheet').innerText()).includes(hPlace.h.he), `קברים : 🕯️ ouvre « ${hTitle} » avec sa date (${hPlace?.h?.he || '?'})`);
   await page.evaluate(() => { document.getElementById('closeSheet')?.click(); location.hash = ''; }); await page.waitForTimeout(250);
   for (const p of [hil, pick(P, p => region(p.lat, p.lon) === 'yesha' && p.rel === 'jewish'), pick(P, p => region(p.lat, p.lon) === 'yesha' && p.rel === 'muslim'), pick(P, p => p.great && p.bio), pick(P, p => p.rel === 'christian')].filter(Boolean)) await checkSheet('gr', p);
+  const ap = pick(P, p => p.approx);
+  if (ap) { await page.evaluate(k => { location.hash = '#p=' + encodeURIComponent(k); }, 'gr:' + ap.id); await page.waitForTimeout(900);
+    ok((await page.locator('#sheet').innerText()).includes('מיקום משוער'), `קברים : « ${ap.n.he} » est signalée « מיקום משוער » (emplacement d'après un arrêt de bus)`);
+    await page.evaluate(() => { document.getElementById('closeSheet')?.click(); location.hash = ''; }); await page.waitForTimeout(250); }
   await page.click('[data-layer="graves"]'); await page.waitForTimeout(300);
   ok(!(await page.locator('#hilBtn').isVisible()), 'קברים : calque éteint → bouton 🕯️ caché'); }
 

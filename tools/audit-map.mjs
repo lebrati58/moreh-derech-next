@@ -72,7 +72,8 @@ export function auditLayer(layer, data, { base = null, rules = RULES[layer] || {
   if (base?.places?.length) {
     const B = base.places, bIds = new Map(B.map(p => [p.id, p]));
     const same = (a, list) => list.some(b => b.id === a.id || (nk(b.n?.he) && nk(b.n?.he) === nk(a.n?.he) && distM(a, b) < 800));
-    const removed = B.filter(p => !ids.has(p.id) && !same(p, places)), added = places.filter(p => !bIds.has(p.id) && !same(p, B));
+    const alts = new Set(places.flatMap(p => p.alt || [])); // ids fusionnés dans une autre tombe : pas des retraits
+    const removed = B.filter(p => !ids.has(p.id) && !alts.has(p.id) && !same(p, places)), added = places.filter(p => !bIds.has(p.id) && !same(p, B));
     const bReg = regionCounts(B);
     diff = { before: B.length, after: places.length, removed: removed.map(p => `${nameOf(p)} [${p.id}] (${region(p.lat, p.lon)})`), added: added.map(p => `${nameOf(p)} [${p.id}] (${region(p.lat, p.lon)})`), regionsBefore: bReg };
     const maxDrop = rules.maxDrop ?? 0.05;

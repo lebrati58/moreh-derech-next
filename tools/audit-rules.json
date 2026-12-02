@@ -107,7 +107,15 @@
     "lon": 34.5953,
     "km": 3
    }
-  ]
+  ],
+  "minTotal": 280,
+  "minRegion": {
+   "north": 95,
+   "center": 50,
+   "jerusalem": 55,
+   "yesha": 24,
+   "south": 10
+  }
  },
  "museums": {
   "sentinels": [
