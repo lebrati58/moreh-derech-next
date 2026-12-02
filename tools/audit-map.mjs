@@ -77,7 +77,8 @@ export function auditLayer(layer, data, { base = null, rules = RULES[layer] || {
     diff = { before: B.length, after: places.length, removed: removed.map(p => `${nameOf(p)} [${p.id}] (${region(p.lat, p.lon)})`), added: added.map(p => `${nameOf(p)} [${p.id}] (${region(p.lat, p.lon)})`), regionsBefore: bReg };
     const maxDrop = rules.maxDrop ?? 0.05;
     if (places.length < B.length * (1 - maxDrop)) err('régression', `total ${B.length} → ${places.length} (baisse de plus de ${Math.round(maxDrop * 100)} %)`);
-    for (const r of Object.keys(REGIONS)) if (bReg[r] >= 8 && regions[r] < bReg[r] * 0.85) err('régression', `${REGIONS[r]} : ${bReg[r]} → ${regions[r]} (baisse de plus de 15 %)`);
+    // une région qui perd plus de 15 % ET au moins 5 lieux : refus (quelques retraits isolés sont seulement listés « à relire »)
+    for (const r of Object.keys(REGIONS)) if (bReg[r] >= 8 && regions[r] < bReg[r] * 0.85 && bReg[r] - regions[r] >= 5) err('régression', `${REGIONS[r]} : ${bReg[r]} → ${regions[r]} (baisse de plus de 15 %)`);
     const maxRemoved = rules.maxRemoved ?? Math.max(10, Math.round(B.length * 0.04));
     if (removed.length > maxRemoved) err('régression', `${removed.length} lieux retirés d’un coup (seuil ${maxRemoved}) — relire la liste`);
     else if (removed.length) warn('régression', `${removed.length} lieu(x) retiré(s) : ` + diff.removed.slice(0, 12).join(' ; ') + (removed.length > 12 ? ' …' : ''));
@@ -108,6 +109,9 @@ function auditGraves(places, tables, err, warn) {
     if (p.bio) { if (!p.bio.t || !['person', 'site'].includes(p.bio.k) || !(p.bio.d || p.bio.x)) err('fiche', 'fiche « מי היה » mal formée : ' + tag); if (p.rel !== 'jewish') err('fiche', 'fiche sur une tombe non juive : ' + tag); if ((p.bio.x || '').length > 430) err('fiche', 'extrait trop long : ' + tag); }
     if (p.great && !p.who) err('forme', 'personnalité sans élément Wikidata : ' + tag);
   }
+  // deux tombes à moins de 60 m sous des noms différents : peut-être la même (à relire, non bloquant)
+  const real = places.filter(p => !p.great);
+  for (let i = 0; i < real.length; i++) for (let j = i + 1; j < real.length; j++) if (distM(real[i], real[j]) < 60 && nk(real[i].n.he) !== nk(real[j].n.he)) warn('proches', `à ${Math.round(distM(real[i], real[j]))} m l'une de l'autre : ${nameOf(real[i])} [${real[i].id}] / ${nameOf(real[j])} [${real[j].id}]`);
   if (!tables) return;
   const keysOf = p => [p.id, p.wd && 'q' + p.wd.slice(1), p.who && 'q' + p.who.slice(1), ...(p.alt || [])].filter(Boolean);
   const find = k => places.find(p => keysOf(p).includes(k));
