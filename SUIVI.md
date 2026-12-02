@@ -32,6 +32,17 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-02 — ⛪ כנסיית הקבר בתלת-ממד : visite, jeu, atelier de tracé (Claude)
+- Demande de Lionel : intégrer son « atelier cartographique » du Saint-Sépulcre comme jeu 3D, puis utiliser le plan de Wikimedia Commons : [Grabeskirche Plan 1863](https://commons.wikimedia.org/wiki/File:Grabeskirche_Plan_1863.jpg) (Conrad Schick, 1863, domaine public).
+- `sepulchre3d.html` + `sepulchre/{sep-core.js, sep-app.js, zones.json, plan-1863.jpg}`. Le plan est le sol de la scène three.js ; 17 zones en prismes colorés, 9 détenteurs (Grecs, Latins, Arméniens, Coptes, Éthiopiens, Russes, Jacobites, biens musulmans, propriété allemande) + les parties communes.
+- Robot `sepulchre-plan.yml` : télécharge le plan depuis Commons (inaccessible depuis l'environnement de travail), le réduit à 1600 px et l'ajoute à la branche.
+- 🧭 סיור : toucher une zone ouvre sa fiche (détenteur, légende imprimée, faits du cours avec lien Drive). Filtre par communauté, vue de dessus, étiquettes.
+- 🎮 משחק : 8 manches alternées « איפה זה? » et « של מי זה? » (4 choix). Record gardé sur le téléphone.
+- ✏️ סדנה : l'atelier de Lionel porté en hébreu (tracer une parcelle, export / import JSON, 3 repères + export GeoJSON affine). Les tracés restent sur l'appareil, marqués « לא מאומת », et entrent dans la visite et le jeu.
+- ⚠️ Le scan de Commons n'a pas de légende : la correspondance couleur → communauté vient de la légende visible sur la photo du même plan fournie par Lionel, recoupée avec les mentions imprimées (« Jacobites », « Franciscan Convent », « Lutheran Church »…). Les contours sont tracés à la main par Claude. Chaque fiche l'annonce comme non vérifié ; le plan date de 1863 et ne décrit pas forcément la situation actuelle. Hauteurs 3D symboliques. Les noms « המתחם הקופטי / האתיופי / הרוסי » sont déduits de la couleur, pas d'une mention imprimée. Laissés de côté : chapelle Saint-Jacques à l'est du parvis (couleur ambiguë), couvent Saint-Charalampos, Maghsan el-Belik.
+- Faits de cours repris sans rien ajouter (rotonde et édicule, Hélène, parvis, cour couverte par les croisés) : source « סיור כנסיות ».
+- Accueil : carte « כנסיית הקבר בתלת-ממד » sous Jérusalem 3D (4 langues, tous les modes). SW v144. `tests/sepulchre.test.mjs` (6 tests), `npm run e2e:sepulchre` (15 vérifications, S24 + ordinateur).
+- 🟡 Testé en navigateur (360×780 + 1280×800), pas sur un vrai téléphone.
 ### 2026-12-01 — Carte : calques 🏊 רחצה et ☕ עגלות קפה
 - `tools/build-swim.mjs` (robot swim.yml) : plages, lieux de baignade, toutes les sources nommées, גבים et bassins naturels, piscines publiques, parcs aquatiques (OSM). Filtre : ים, כנרת, ים המלח, מעיינות וגבים, בריכות. Fiche : מציל (חוף מוכרז), baignade confirmée ou non pour les sources, payant, רחצה נפרדת.
 - `tools/build-coffee.mjs` (robot coffee.yml) : cafés ambulants OSM (street_vendor, kiosque, nom « עגלת קפה »…). Seulement ~19 dans OSM.
