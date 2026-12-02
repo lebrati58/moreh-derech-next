@@ -32,6 +32,17 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-02 — 🫘 טיול בארץ : plateau 3D, dé lancé sur la carte, trajets animés (Claude)
+- Demande de Lionel : « refaire bien la map (3D) et les animations de passage d'un endroit à l'autre avec le dé ».
+- `public/tiyul/tiyul-3d.js` (module three.js) : carte d'Israël en relief (Hermon, Galilée, Carmel, dorsale de Samarie et de Judée, fossé du Jourdain et mer Morte sous le niveau de la mer, Néguev), couleurs du vert au désert, Méditerranée, כנרת, ים המלח, golfe d'Eilat, frontière en liseré. Les pays voisins sont grisés.
+- 34 stations en jetons 3D à la couleur de leur catégorie (⭐ en étoile, 🚪 avec une arche dorée), chemin en pierres de gué, Jérusalem avec rempart et coupole dorée. Étiquettes en hébreu qui s'effacent quand elles se chevauchent.
+- **Dé** : un vrai dé 3D lancé sur la carte, qui rebondit et s'arrête sur la face tirée. **Trajet** : le pion saute de station en station (arc, rotation, écrasement à l'atterrissage, le jeton s'enfonce), la caméra le suit ; pas de bouton de dé pendant le trajet (« 🚗 נוסעים אל … »). Les destinations possibles clignotent et se touchent directement sur la carte ; la caméra cadre le pion et ses destinations. Bouton 🗺️ pour revoir tout le pays.
+- Les règles et les questions ne changent pas (`tiyul-core.js` intact). L'ancien plateau SVG reste : repli automatique sans WebGL, ou `tiyul.html?2d=1`. Mouvements coupés si le téléphone demande moins d'animations.
+- ⚠️ Le relief est une interpolation de ≈ 65 altitudes arrondies : un décor de jeu, pas une carte topographique (dit dans le code).
+- Site séparé `sites/tiyul` : `build.mjs` copie aussi `tiyul-3d.js` et three.js. ⏳ Le projet Vercel **tiyul-baarets** se met à jour à la fusion s'il est branché sur GitHub ; sinon il faut le redéployer.
+- Tests : `tests/tiyul.test.mjs` (8 tests), nouveau `npm run e2e:tiyul` (20 vérifications, S24 + ordinateur : dé, destinations, trajet, question, repli SVG). SW v148.
+- 🟡 Testé en navigateur avec un rendu logiciel, pas sur un vrai téléphone.
+
 ### 2026-12-02 — ⛪ כנסיית הקבר : vrais murs tirés du plan, niveaux, escaliers, rendu (Claude)
 - Demande de Lionel : « pourquoi il n'y a pas les escaliers », puis « la vision 3D au maximum de la précision et du rendu ».
 - **Murs réels** : `tools/sepulchre-walls.py` (Python + OpenCV, à lancer à la main) lit `content/sepulchre/plan-1863-2048.jpg`, aplatit le fond du papier, classe chaque pixel par couleur d'encre et écrit `public/sepulchre/walls.json` (≈ 470 polygones avec trous, 142 Ko). La scène extrude ces polygones : les blocs approximatifs ont disparu, on voit chaque mur, pilier et abside du plan, coloré par détenteur. Le noir (rotonde, édicule, parvis) = parties communes ; les lettres sont écartées par forme.
