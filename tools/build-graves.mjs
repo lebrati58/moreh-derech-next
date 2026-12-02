@@ -179,7 +179,7 @@ if (PW) {
     const c = core(s.he);
     // la tombe est déjà sur la carte : au même endroit (150 m), ou même nom à moins de 2 km
     const same = out.find(o => dist(o, s) < 150 || (dist(o, s) < 2000 && [o.n.he, o.n.name].some(v => { if (!v) return false; const k = core(v); return k === c || k.startsWith(c + ' ') || c.startsWith(k + ' '); })));
-    if (same) { known.push(s.he + ' = ' + (same.n.he || same.n.name)); continue; }
+    if (same) { known.push(s.he + ' = ' + (same.n.he || same.n.name)); (same.alt || (same.alt = [])).push(s.id); continue; } // l'id de l'arrêt reste un alias de la tombe (tables faites à la main)
     if (!OKSTOPS[s.id]) { cand.push(s.he + ' [' + s.id + ']'); continue; } // pas dans la liste relue : seulement signalé
     const rel = byName(s.he);
     out.push({ id: s.id, lat: s.lat, lon: s.lon, n: { he: s.he }, rel: rel || 'unknown', ...(rel ? { relBy: 'name' } : {}), approx: 1 }); placed.push(s.he);
