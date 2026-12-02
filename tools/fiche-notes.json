@@ -1,0 +1,12 @@
+{
+  "_doc": "Notes de guide saisies à la main, avec leur source : température de l'eau, meilleure période, conseil pratique. Clé = id du lieu ; « name » doit se retrouver dans le nom du lieu (contrôle : si l'id change, le robot le signale au lieu d'afficher la note au mauvais endroit). Champs : temp, best, tip (hébreu), src (nom de la source), url (facultatif).",
+  "swim": {
+    "n4810435888": {
+      "name": "קדם",
+      "temp": "מפושרת ועד 45 מעלות",
+      "best": "חורף",
+      "tip": "המים מלוחים: כדאי להביא מים מתוקים לשטיפה.",
+      "src": "למטייל"
+    }
+  }
+}

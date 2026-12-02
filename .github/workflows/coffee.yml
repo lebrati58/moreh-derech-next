@@ -9,6 +9,10 @@ on:
     paths:
       - tools/build-coffee.mjs
       - tools/geo-zone.mjs
+      - tools/osm-facts.mjs
+      - tools/fiche-wiki.mjs
+      - tools/fiche-notes.mjs
+      - tools/fiche-notes.json
 permissions:
   contents: write
   actions: write
@@ -32,6 +36,14 @@ jobs:
         shell: bash
         continue-on-error: true
         run: node tools/build-coffee.mjs | tee /tmp/coffee.log
+      - name: Notes de guide saisies à la main
+        shell: bash
+        continue-on-error: true
+        run: node tools/fiche-notes.mjs coffee | tee -a /tmp/coffee.log
+      - name: Fiches de guide (Wikipédia, Wikidata)
+        shell: bash
+        continue-on-error: true
+        run: node tools/fiche-wiki.mjs coffee | tee -a /tmp/coffee.log
       - name: Résumé
         if: always()
         run: tail -5 /tmp/coffee.log | while IFS= read -r l; do echo "::notice title=coffee::$l"; done

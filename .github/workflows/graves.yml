@@ -9,6 +9,10 @@ on:
     paths:
       - tools/build-graves.mjs
       - tools/geo-zone.mjs
+      - tools/osm-facts.mjs
+      - tools/fiche-wiki.mjs
+      - tools/fiche-notes.mjs
+      - tools/fiche-notes.json
       - tools/graves-hiloula.json
       - tools/wiki-kevarim.mjs
       - tools/graves-religion.json
@@ -44,6 +48,14 @@ jobs:
         shell: bash
         continue-on-error: true
         run: node tools/graves-bio.mjs | tee -a /tmp/graves.log
+      - name: Notes de guide saisies à la main
+        shell: bash
+        continue-on-error: true
+        run: node tools/fiche-notes.mjs graves | tee -a /tmp/graves.log
+      - name: Fiches de guide (Wikipédia, Wikidata)
+        shell: bash
+        continue-on-error: true
+        run: node tools/fiche-wiki.mjs graves | tee -a /tmp/graves.log
       - name: Résumé
         if: always()
         run: tail -5 /tmp/graves.log | while IFS= read -r l; do echo "::notice title=graves::$l"; done

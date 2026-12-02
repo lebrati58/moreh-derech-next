@@ -5,6 +5,7 @@
 // Usage : node tools/build-coffee.mjs   (Internet ; exécuté par .github/workflows/coffee.yml)
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { HE, overpass, elPos } from './geo-zone.mjs';
+import { osmFacts } from './osm-facts.mjs';
 const NAME = 'עגלת|עגלה|עגלות|קרוואן|טראק|קיוסק|Coffee ?Cart|Food ?Truck|Caravan|Kiosk';
 const { elements, abroad } = await overpass([
   'nwr["amenity"="cafe"]["street_vendor"="yes"]',
@@ -29,6 +30,7 @@ for (const el of j.elements) {
   const ph = telIL(t.phone || t['contact:phone'] || t['contact:mobile']); if (ph) o.phone = ph;
   const web = t.website || t['contact:website'] || t['contact:facebook'] || t['contact:instagram']; if (web && /^https?:\/\//.test(web)) o.web = web;
   if (t['diet:kosher'] === 'yes' || t.kosher === 'yes') o.kosher = 1;
+  { const f = osmFacts(t); if (f) o.f = f; }
   if (t['addr:city:he'] || HE.test(t['addr:city'] || '')) o.city = t['addr:city:he'] || t['addr:city'];
   out.push(o);
 }

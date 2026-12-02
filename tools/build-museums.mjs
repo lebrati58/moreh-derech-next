@@ -5,6 +5,7 @@
 // Usage : node tools/build-museums.mjs   (Internet ; exécuté par .github/workflows/museums.yml)
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { UA, sleep, HE, overpass, elPos, inZone, distM } from './geo-zone.mjs';
+import { osmFacts } from './osm-facts.mjs';
 const nk = v => String(v || '').replace(/[֑-ׇ]/g, '').replace(/[.,;:'"׳״()\-־–—]/g, ' ').replace(/^(ה?מוזיאון|museum|the)\s+/i, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const dist = distM;
 
@@ -71,6 +72,7 @@ for (const el of j.elements) {
   if (t.wikipedia) o.wp = t.wikipedia;
   const ph = telIL(t.phone || t['contact:phone'] || t['contact:mobile']); if (ph) o.phone = ph;
   if (t.opening_hours) { const oh = parseOH(t.opening_hours); if (oh) o.oh = oh; else o.ohx = 1; }
+  { const f = osmFacts(t, { hours: false }); if (f) o.f = f; }
   const city = t['addr:city:he'] || (HE.test(t['addr:city'] || '') ? t['addr:city'] : ''); if (city) o.city = city;
   const key = t.wikidata || nk(n.he || n.name || n.en);
   const prev = seen.get(key); if (prev && dist(prev, o) < 400) continue;
@@ -129,7 +131,7 @@ if (W) {
 // type encore inconnu : on essaie le nom ; doublons OSM / Wikidata au nom identique ; hors sujet
 for (const o of out) if (o.t === 'other') { const t = byName([o.n.he, o.n.en, o.n.name].filter(Boolean).join(' | ')); if (t) { o.t = t; o.tBy = 'name'; } }
 const ded = [];
-for (const o of out) { const k = nk(o.n.he || o.n.name || o.n.en); const d = ded.find(x => { const kx = nk(x.n.he || x.n.name || x.n.en); return k && kx && ((kx === k && dist(x, o) < 2000) || ((kx.startsWith(k + ' ') || k.startsWith(kx + ' ')) && dist(x, o) < 300)); }); if (d) { if (!d.wd && o.wd) d.wd = o.wd; if (!d.wp && o.wp) d.wp = o.wp; if (d.t === 'other' && o.t !== 'other') { d.t = o.t; d.tBy = o.tBy; } for (const f of ['web', 'phone', 'oh', 'city']) if (!d[f] && o[f]) d[f] = o[f]; if (d.oh) delete d.ohx; continue; } ded.push(o); }
+for (const o of out) { const k = nk(o.n.he || o.n.name || o.n.en); const d = ded.find(x => { const kx = nk(x.n.he || x.n.name || x.n.en); return k && kx && ((kx === k && dist(x, o) < 2000) || ((kx.startsWith(k + ' ') || k.startsWith(kx + ' ')) && dist(x, o) < 300)); }); if (d) { if (!d.wd && o.wd) d.wd = o.wd; if (!d.wp && o.wp) d.wp = o.wp; if (d.t === 'other' && o.t !== 'other') { d.t = o.t; d.tBy = o.tBy; } for (const f of ['web', 'phone', 'oh', 'city', 'f']) if (!d[f] && o[f]) d[f] = o[f]; if (d.oh) delete d.ohx; continue; } ded.push(o); }
 // la carte est en hébreu : on ne garde que les musées qui ont un nom hébreu
 const keep = ded.filter(o => HE.test(o.n.he || '') && !NOTMUS.test([o.n.he, o.n.en, o.n.name].join(' '))); noHe = out.length - keep.length;
 const counts = {}; for (const o of keep) counts[o.t] = (counts[o.t] || 0) + 1;

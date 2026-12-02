@@ -9,6 +9,10 @@ on:
     paths:
       - tools/build-museums.mjs
       - tools/geo-zone.mjs
+      - tools/osm-facts.mjs
+      - tools/fiche-wiki.mjs
+      - tools/fiche-notes.mjs
+      - tools/fiche-notes.json
       - tools/museums-web.mjs
 permissions:
   contents: write
@@ -37,6 +41,14 @@ jobs:
         shell: bash
         continue-on-error: true
         run: node tools/museums-web.mjs | tee -a /tmp/museums.log
+      - name: Notes de guide saisies à la main
+        shell: bash
+        continue-on-error: true
+        run: node tools/fiche-notes.mjs museums | tee -a /tmp/museums.log
+      - name: Fiches de guide (Wikipédia, Wikidata)
+        shell: bash
+        continue-on-error: true
+        run: node tools/fiche-wiki.mjs museums | tee -a /tmp/museums.log
       - name: Résumé
         if: always()
         run: tail -5 /tmp/museums.log | while IFS= read -r l; do echo "::notice title=museums::$l"; done

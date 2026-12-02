@@ -20,6 +20,7 @@ export const LAYERS = {
   coffee: { file: 'public/coffee/coffee.json', he: 'עגלות קפה', dupM: 100, dupError: false, generic: /^(עגלת קפה|קיוסק)$/ },
 };
 export const RULES = JSON.parse(readFileSync(new URL('tools/audit-rules.json', ROOT), 'utf8'));
+export const NOTES = JSON.parse(readFileSync(new URL('tools/fiche-notes.json', ROOT), 'utf8'));
 const AR = /[؀-ۿ]/, LAT = /[A-Za-z]/g;
 const nk = v => String(v || '').replace(/[֑-ׇ‎‏]/g, '').replace(/[.,;:'"׳״()\-־–—]/g, ' ').replace(/\s+/g, ' ').trim();
 const nameOf = p => p?.n?.he || p?.n?.name || p?.n?.en || p?.n?.ar || '?';
@@ -33,7 +34,7 @@ const regionCounts = places => { const c = Object.fromEntries(Object.keys(REGION
 
 // ---------- contrôle d'un calque ----------
 // data : contenu du fichier ; base : version précédente (ou null) ; tables : fichiers saisis à la main (graves seulement)
-export function auditLayer(layer, data, { base = null, rules = RULES[layer] || {}, tables = null } = {}) {
+export function auditLayer(layer, data, { base = null, rules = RULES[layer] || {}, tables = null, notes = NOTES } = {}) {
   const L = LAYERS[layer], E = [], W = [], err = (c, m) => E.push({ c, m }), warn = (c, m) => W.push({ c, m });
   const places = Array.isArray(data?.places) ? data.places : null;
   if (!places) { err('forme', 'fichier illisible ou sans liste « places »'); return { layer, errors: E, warnings: W, stats: { total: 0, regions: {} }, diff: null }; }
@@ -51,6 +52,17 @@ export function auditLayer(layer, data, { base = null, rules = RULES[layer] || {
     for (const [f, v] of [['city', p.city], ['at', p.at], ['bio.d', p.bio?.d]]) if (v && (AR.test(v) || !HE.test(v))) warn('langue', `champ affiché « ${f} » pas en hébreu : ${v} — ${tag}`);
     if (p.bio?.x) { const lat = (p.bio.x.match(LAT) || []).length; if (!HE.test(p.bio.x) || lat > p.bio.x.length * 0.3) warn('langue', 'extrait « מי היה » en grande partie non hébreu : ' + tag); }
     if (p.web && !/^https?:\/\/[^\s]+$/.test(p.web)) err('forme', 'adresse web invalide : ' + tag);
+    // fiche de guide : faits OSM (f), Wikipédia / Wikidata (wk), note saisie à la main (note)
+    if (p.f) { for (const k of ['op', 'addr', 'desc']) if (p.f[k] && (!HE.test(p.f[k]) || AR.test(p.f[k]))) err('langue', `fait « ${k} » pas en hébreu : ${tag}`); if (p.f.ele != null && !(p.f.ele > -450 && p.f.ele < 2900)) err('fiche', 'altitude impossible : ' + tag); if (p.f.year != null && !(p.f.year > -4000 && p.f.year <= new Date().getFullYear())) err('fiche', 'année impossible : ' + tag); if (p.f.charge != null && !(p.f.charge > 0 && p.f.charge < 1000)) err('fiche', 'prix impossible : ' + tag); }
+    if (p.wk) { const w = p.wk;
+      if (!['person', 'site'].includes(w.k)) err('fiche', 'fiche sans nature (personne / lieu) : ' + tag);
+      if (w.x && (!HE.test(w.x) || w.x.length > 950)) err('fiche', 'texte de fiche trop long ou pas en hébreu : ' + tag);
+      if (w.x && (w.x.match(LAT) || []).length > w.x.length * 0.3) warn('langue', 'texte de fiche en grande partie non hébreu : ' + tag);
+      if (w.d && !HE.test(w.d)) err('langue', 'description de fiche pas en hébreu : ' + tag);
+      if (w.img && !(/^https:\/\/upload\.wikimedia\.org\//.test(w.img.u || '') && w.img.n)) err('fiche', 'photo sans source Wikimedia : ' + tag);
+      for (const x of w.f || []) if (!Array.isArray(x) || x.length !== 2 || !HE.test(x[0]) || !/[א-ת\d]/.test(x[1]) || AR.test(x[1]) || /[A-Za-z]{3,}/.test(x[1])) err('langue', 'fait de fiche pas en hébreu : ' + JSON.stringify(x) + ' — ' + tag);
+      if ((w.x || w.img) && !w.t) err('fiche', 'texte ou photo sans article source : ' + tag); }
+    if (p.note) { for (const k of ['temp', 'best', 'tip', 'src']) if (p.note[k] && !HE.test(p.note[k])) err('langue', `note « ${k} » pas en hébreu : ${tag}`); if (!p.note.src) err('fiche', 'note de guide sans source : ' + tag); }
     if (p.phone && !/^\+?\d{7,15}$/.test(p.phone.tel || '')) err('forme', 'téléphone invalide : ' + tag);
   }
   // 2. doublons : même nom à quelques centaines de mètres
@@ -82,13 +94,16 @@ export function auditLayer(layer, data, { base = null, rules = RULES[layer] || {
     for (const r of Object.keys(REGIONS)) if (bReg[r] >= 8 && regions[r] < bReg[r] * 0.85 && bReg[r] - regions[r] >= 5) err('régression', `${REGIONS[r]} : ${bReg[r]} → ${regions[r]} (baisse de plus de 15 %)`);
     const maxRemoved = rules.maxRemoved ?? Math.max(10, Math.round(B.length * 0.04));
     if (removed.length > maxRemoved) err('régression', `${removed.length} lieux retirés d’un coup (seuil ${maxRemoved}) — relire la liste`);
-    else if (removed.length) warn('régression', `${removed.length} lieu(x) retiré(s) : ` + diff.removed.slice(0, 12).join(' ; ') + (removed.length > 12 ? ' …' : ''));
+    // les compléments (fiches, horaires, hiloulot) ne doivent pas fondre : un robot annexe en panne ne vide pas les fiches
+    for (const [k, label] of [['wk', 'fiches Wikipédia'], ['bio', 'fiches « מי היה »'], ['oh', 'horaires'], ['h', 'dates hébraïques'], ['f', 'faits OpenStreetMap']]) { const b = B.filter(p => p[k]).length, n = places.filter(p => p[k]).length; if (b >= 10 && n < b * 0.7) err('régression', `${label} : ${b} → ${n} (baisse de plus de 30 %)`); }
+    if (removed.length > maxRemoved) {} else if (removed.length) warn('régression', `${removed.length} lieu(x) retiré(s) : ` + diff.removed.slice(0, 12).join(' ; ') + (removed.length > 12 ? ' …' : ''));
   }
   // 6. contrôles propres à chaque calque
   if (layer === 'graves') auditGraves(places, tables, err, warn);
   if (layer === 'museums') auditMuseums(places, err, warn);
   if (layer === 'swim') auditSwim(places, data, err, warn);
-  const stats = { total: places.length, regions };
+  const stats = { total: places.length, regions, 'fiche Wikipédia': places.filter(p => p.wk?.x).length, photo: places.filter(p => p.wk?.img).length, 'faits (OSM ou Wikidata)': places.filter(p => p.f || p.wk?.f).length };
+  { const T = notes?.[layer] || {}; for (const id of Object.keys(T)) if (!places.some(p => (p.id === id || (p.alt || []).includes(id)) && p.note)) err('fiche', 'note de guide saisie à la main absente de la carte : ' + id + ' (' + T[id].name + ')'); }
   if (layer === 'graves') Object.assign(stats, { juives: places.filter(p => p.rel === 'jewish').length, dates: places.filter(p => p.h).length, fiches: places.filter(p => p.bio).length, 'emplacement approché': places.filter(p => p.approx).length });
   if (layer === 'museums') Object.assign(stats, { horaires: places.filter(p => p.oh).length, téléphone: places.filter(p => p.phone).length, site: places.filter(p => p.web).length });
   if (layer === 'swim') Object.assign(stats, { sources: places.filter(p => p.t === 'spring').length, 'baignade confirmée': places.filter(p => p.bath === 1).length, 'avec מציל': places.filter(p => p.guard === 1).length });
@@ -201,6 +216,17 @@ export async function auditLive(baseUrl, { tries = 4, wait = 60000 } = {}) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const arg = k => (process.argv.find(a => a.startsWith('--' + k + '=')) || '').split('=').slice(1).join('=') || null;
+  if (process.argv.includes('--weather')) {
+    const q = 'latitude=32.08&longitude=34.76&timezone=Asia%2FJerusalem', bad = [];
+    const get = async u => { try { const r = await fetch(u, { signal: AbortSignal.timeout(30000) }); return r.ok ? await r.json() : { _http: r.status }; } catch (e) { return { _err: e.message }; } };
+    const w = await get('https://api.open-meteo.com/v1/forecast?' + q + '&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=3');
+    const m = await get('https://marine-api.open-meteo.com/v1/marine?' + q + '&current=sea_surface_temperature,wave_height');
+    if (typeof w?.current?.temperature_2m !== 'number' || !Array.isArray(w?.daily?.temperature_2m_max) || !w?.daily?.sunset?.[0]) bad.push('prévision : ' + JSON.stringify(w).slice(0, 200));
+    if (typeof m?.current?.sea_surface_temperature !== 'number') bad.push('mer : ' + JSON.stringify(m).slice(0, 200));
+    for (const b of bad) console.log('❌ météo — ' + b);
+    console.log(bad.length ? '❌ météo : le service ne répond pas comme la carte l’attend' : `✅ météo : Tel Aviv ${w.current.temperature_2m}° ; mer ${m.current.sea_surface_temperature}° ; coucher du soleil ${w.daily.sunset[0].slice(11, 16)}`);
+    process.exit(bad.length ? 1 : 0);
+  }
   if (arg('live')) {
     const { files, bad } = await auditLive(arg('live'));
     for (const b of bad) console.log('❌ ' + b);

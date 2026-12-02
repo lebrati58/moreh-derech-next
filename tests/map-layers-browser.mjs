@@ -45,12 +45,14 @@ const num = async rx => { const m = rx.exec(await pill()); return m ? +m[1] : -1
 const waitNum = async (rx, want) => { try { await page.waitForFunction(([s, w]) => { const m = new RegExp(s).exec(document.getElementById('countPill').textContent); return m && +m[1] === w; }, [rx.source, want], { timeout: 8000 }); } catch {} return num(rx); };
 
 // Une seule langue à l'écran : mots latins tolérés = marques et licences ; tout le reste doit être en hébreu.
-const LATIN_OK = /^(OpenStreetMap|ODbL|CC|BY|SA|CC0|Leaflet|Wikidata|Google|Maps)$/;
+const LATIN_OK = /^(OpenStreetMap|ODbL|CC|BY|SA|CC0|Leaflet|Wikidata|Google|Maps|Waze|Open|Meteo)$/;
 const checkSheet = async (label, place, { title = place.n.he } = {}) => {
   await page.evaluate(k => { location.hash = '#p=' + encodeURIComponent(k); }, label + ':' + place.id);
   try { await page.waitForFunction(t => (document.getElementById('sheetTitle')?.textContent || '') === t, title, { timeout: 6000 }); } catch {}
   const got = await page.locator('#sheetTitle').innerText().catch(() => '');
   ok(got === title, `${label} : la fiche de « ${title} » s'ouvre (${region(place.lat, place.lon)})`);
+  const body = await page.locator('#sheet').innerText();
+  ok(body.includes('עובדות למורה הדרך') && body.includes('נקודת ציון') && body.includes('Waze'), `${label} : fiche de guide (faits, coordonnées, navigation) pour « ${title} »`);
   // texte fixe de la fiche (sans le titre, l'extrait Wikipédia ni les noms propres venus des données)
   const txt = await page.evaluate(() => { const s = document.getElementById('sheet').cloneNode(true); s.querySelectorAll('#sheetTitle, bdi').forEach(e => e.remove()); return s.innerText; });
   const data = [place.n.he, place.bio?.x, place.bio?.d, place.bio?.t, place.city, place.at].filter(Boolean).join(' ');
@@ -116,6 +118,24 @@ for (const k of ['graves', 'museums', 'swim', 'coffee']) ok(await page.locator(`
   await shot('swim');
   for (const p of [pick(P, p => p.t === 'sea' && p.guard === 1), pick(P, p => p.t === 'spring' && p.bath === 1 && region(p.lat, p.lon) === 'yesha'), pick(P, p => p.t === 'spring' && p.bath === 0), pick(P, p => p.t === 'deadsea'), pick(P, p => p.t === 'pool')].filter(Boolean)) await checkSheet('swim', p);
   await page.click('[data-layer="swim"]'); await page.waitForTimeout(300); }
+
+// ---------- fiche de guide : note saisie à la main, alentours ----------
+{ const kedem = D.swim.places.find(p => p.note);
+  if (kedem) { await page.evaluate(k => { location.hash = '#p=' + encodeURIComponent(k); }, 'swim:' + kedem.id); await page.waitForTimeout(900);
+    const t = await page.locator('#sheet').innerText();
+    ok(t.includes('טמפרטורת המים') && t.includes(kedem.note.temp) && t.includes(kedem.note.src), `רחצה : « ${kedem.n.he} » affiche la température de l'eau et sa source`);
+    await page.evaluate(() => { document.getElementById('closeSheet')?.click(); location.hash = ''; }); await page.waitForTimeout(250); }
+  const mus = D.museums.places.find(p => /מוזיאון ישראל/.test(p.n.he));
+  await page.evaluate(k => { location.hash = '#p=' + encodeURIComponent(k); }, 'mu:' + mus.id);
+  try { await page.waitForSelector('#nearBox [data-near]', { timeout: 8000 }); } catch {}
+  const nb = await page.locator('#nearBox [data-near]').count();
+  ok(nb >= 3, `fiche de guide : « בסביבה » propose ${nb} lieux près de ${mus.n.he}`);
+  if (nb) { const name = await page.locator('#nearBox [data-near] b').first().innerText(); await page.locator('#nearBox [data-near]').first().click();
+    try { await page.waitForFunction(t => (document.getElementById('sheetTitle')?.textContent || '') === t, name, { timeout: 8000 }); } catch {}
+    ok((await page.locator('#sheetTitle').innerText()) === name, `fiche de guide : un lieu de « בסביבה » s'ouvre (${name})`); }
+  await page.evaluate(() => { document.getElementById('closeSheet')?.click(); location.hash = ''; }); await page.waitForTimeout(250);
+  for (const k of ['graves', 'museums', 'swim', 'rtg']) if (await page.locator(`#layers [data-layer="${k}"][aria-pressed="true"]`).count()) await page.click(`#layers [data-layer="${k}"]`);
+  await page.waitForTimeout(300); }
 
 // ---------- עגלות קפה ----------
 { const P = D.coffee.places, rx = /(\d+) עגלות קפה/;

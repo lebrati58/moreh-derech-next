@@ -6,6 +6,7 @@
 // Usage : node tools/build-swim.mjs   (Internet ; exécuté par .github/workflows/swim.yml)
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { HE, overpass, elPos } from './geo-zone.mjs';
+import { osmFacts } from './osm-facts.mjs';
 const { elements, abroad } = await overpass([
   'nwr["natural"="beach"]["name"]',
   'nwr["leisure"="beach_resort"]',
@@ -49,6 +50,7 @@ for (const el of j.elements) {
   if (t.dog === 'yes') o.dog = 1;
   const ph = telIL(t.phone || t['contact:phone']); if (ph) o.phone = ph;
   const web = t.website || t['contact:website']; if (web && /^https?:\/\//.test(web)) o.web = web;
+  { const f = osmFacts(t); if (f) o.f = f; }
   if (t.wikidata) o.wd = t.wikidata;
   if (t.wikipedia) o.wp = t.wikipedia;
   // une même plage est souvent une surface + un point : même nom à moins de 600 m → un seul

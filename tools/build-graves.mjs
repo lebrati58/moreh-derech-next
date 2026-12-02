@@ -6,6 +6,7 @@
 // Usage : node tools/build-graves.mjs   (Internet ; exécuté par .github/workflows/graves.yml)
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { UA, sleep, HE, overpass, elPos, inZone, distM, sameSkel } from './geo-zone.mjs';
+import { osmFacts } from './osm-facts.mjs';
 const NAMERX = 'קבר|מקאם|Tomb|Maqam|Kever|Qabr|مقام|قبر|ضريح';
 // noms qui désignent une tombe, quelle que soit l'étiquette OSM (beaucoup de קברי צדיקים et de maqams ne sont pas « historic=tomb »)
 const STARTRX = '^(קבר |קברי |ציון |מקאם |נבי |נבי-|Tomb of|Tombs of|Kever |Kivrei |Maqam |Nabi |Nebi |مقام |ضريح |قبر )';
@@ -59,6 +60,7 @@ for (const el of j.elements) {
   if (t.denomination) o.denom = t.denomination;
   if (t.wikidata) o.wd = t.wikidata;
   if (t.wikipedia) o.wp = t.wikipedia;
+  { const f = osmFacts(t); if (f) o.f = f; }
   seen.set(key, o); out.push(o);
 }
 if (notTombLog.length) console.log('écartés car ce ne sont pas des tombes (rue, village, commerce…) :', notTombLog.join(' | '));
@@ -206,7 +208,7 @@ if (noHe.length) { skipped.nohe = noHe.length; console.log('sans nom hébreu (é
     const sameSpot = !a.great && !b.great && dist(a, b) < 30 && sameSkel(a.n.he, b.n.he);
     if (!sameName && !sameSpot) continue;
     const [keep, drop] = rich(b) > rich(a) ? [b, a] : [a, b];
-    for (const f of ['wd', 'wp', 'who', 'died', 'tomb', 'denom', 'tpl', 'at']) if (keep[f] == null && drop[f] != null) keep[f] = drop[f];
+    for (const f of ['wd', 'wp', 'who', 'died', 'tomb', 'denom', 'tpl', 'at', 'f']) if (keep[f] == null && drop[f] != null) keep[f] = drop[f];
     if (keep.rel === 'unknown' && drop.rel !== 'unknown') { keep.rel = drop.rel; keep.relBy = drop.relBy; }
     // deux orthographes : on affiche le nom le plus complet, de préférence « קבר … »
     if (!sameName) { const sc = v => (/^(קבר|קברי) /.test(v) ? 100 : 0) + v.length; if (sc(drop.n.he) > sc(keep.n.he)) keep.n.he = drop.n.he; }

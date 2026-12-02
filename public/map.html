@@ -184,6 +184,8 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 .sc-tabs button{border-color:#5f6fc0;background:#152150f2;color:#e3e9ff}
 /* ordinateur : textes plus grands et plus nets */
 @media(min-width:900px){.lyr{height:40px;padding:0 14px;font-size:15.5px}.tk-bar{gap:8px;margin-top:8px}.tk-bar .lbl{font-size:14.5px}.tk-bar button{height:36px;padding:0 14px;font-size:15px}.count-pill{font-size:15px;padding:10px 16px}}
+.fimg{margin:8px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0f1840}.fimg img{display:block;width:100%;max-height:230px;object-fit:cover}.fimg figcaption{font-size:11.5px;padding:4px 10px;color:var(--muted)}
+.ftab{width:100%;border-collapse:collapse;margin-top:4px;font-size:14px}.ftab th{text-align:start;font-weight:700;color:var(--muted);padding:3px 0;padding-inline-end:12px;white-space:nowrap;vertical-align:top;width:1%}.ftab td{padding:3px 0}
 .tk-ref{margin-top:8px;padding:10px 12px;border-radius:12px;background:#0f1840;border:1px solid var(--line);border-inline-start:4px solid #e8c27a}
 .tk-ref b{display:block;color:#f2d995;font-size:13px}.tk-ref p{margin:3px 0 0;font-size:14.5px;line-height:1.45}
 .tk-ref details{margin-top:5px}.tk-ref summary{cursor:pointer;color:var(--muted);font-size:12.5px;font-weight:800}.tk-ref q{display:block;margin-top:4px;font-family:'Frank Ruhl Libre','David Libre',serif;font-size:17px;line-height:1.7;quotes:none;color:#fff3d6}
@@ -304,20 +306,88 @@ function buildPoi(k){var P=POI[k],b=$('poiBar_'+k);if(!P.T||!b)return syncPoi();
   syncPoi();}
 function syncPoi(){POIK.forEach(function(k){var b=$('poiBar_'+k);if(!b)return;var h=!(on(k)&&poiD[k]);if(b.hidden!==h){b.hidden=h;syncTop();}});}
 function poiAll(){var a=[];POIK.forEach(function(k){a=a.concat(poiP[k]||[]);});return a;}
+/* ----- fiche de guide : photo, texte, faits, alentours (communs à קברים, מוזיאונים, רחצה, עגלות קפה) ----- */
+var F_SURF={sand:'חול',pebbles:'חלוקי אבן',shingle:'חלוקי אבן',rock:'סלע',gravel:'חצץ',grass:'דשא',concrete:'בטון'};
+function fImg(o){var im=o.wk&&o.wk.img;if(!im)return '';return '<figure class="fimg"><img loading="lazy" decoding="async" src="'+esc(im.u)+'" alt=""><figcaption><a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(im.n)+'" target="_blank" rel="noopener">תמונה: ויקישיתוף ↗</a></figcaption></figure>';}
+function fText(o,c,title){var w=o.wk;if(!w||(!w.x&&!w.d))return '';
+  return '<div class="tk-ref" style="border-inline-start-color:'+c+'"><b>📖 '+title+'</b>'+(w.d?'<p style="font-weight:700">'+esc(w.d)+'</p>':'')+(w.x?'<p style="font-size:14px;line-height:1.6">'+esc(w.x)+'</p>':'')+(w.t?'<p style="font-size:12px;color:var(--muted)">'+(w.by==='name'?'הערך נמצא לפי השם והמיקום — כדאי לוודא. ':'')+'מתוך <a href="https://he.wikipedia.org/wiki/'+encodeURIComponent(w.t)+'" target="_blank" rel="noopener">הערך „'+esc(w.t)+'” בוויקיפדיה ↗</a> (CC BY-SA).</p>':'')+'</div>';}
+function fFacts(o,c){var R=[],f=o.f||{},has=function(k){return R.some(function(x){return x[0]===k;});},add=function(k,v){if(v!==''&&v!=null&&!has(k))R.push([k,v]);};
+  ((o.wk&&o.wk.f)||[]).forEach(function(x){R.push([esc(x[0]),esc(x[1])]);});
+  var nt=o.note||{};if(nt.temp)add('טמפרטורת המים',esc(nt.temp));if(nt.best)add('מתי כדאי לבקר',esc(nt.best));if(nt.tip)add('טיפ',esc(nt.tip));
+  if(f.year&&!has('הוקם'))add('שנת הקמה',f.year<0?(-f.year)+' לפנה״ס':f.year);
+  if(f.charge)add('כניסה','בתשלום: '+f.charge+' ₪');else if(f.fee===1)add('כניסה','בתשלום');else if(f.fee===0)add('כניסה','ללא תשלום');
+  if(f.access)add('גישה',{'private':'שטח פרטי — אין כניסה חופשית','no':'אין כניסה','customers':'ללקוחות בלבד','permissive':'הכניסה ברשות בעל המקום'}[f.access]);
+  if(f.wc!=null)add('נגישות',['לא נגיש לכיסא גלגלים','נגיש לכיסא גלגלים','נגיש חלקית לכיסא גלגלים'][f.wc]);
+  if(f.toilets!=null)add('שירותים',f.toilets?'יש':'אין');
+  if(f.water!=null)add('מי שתייה',f.water?'יש':'אין');
+  if(f.shower!=null)add('מקלחות',f.shower?'יש':'אין');
+  if(f.season)add('עונתיות','נובע רק בחלק מהשנה');
+  if(f.hot)add('מעיין חם','כן');
+  if(f.surface)add('סוג החוף',F_SURF[f.surface]);
+  if(f.dog!=null)add('כלבים',['אסור','מותר','מותר ברצועה'][f.dog]);
+  if(f.nudism)add('רחצה בעירום','מותרת');
+  if(f.ele!=null)add('גובה',Math.abs(f.ele)+' מ׳ '+(f.ele<0?'מתחת לפני הים':'מעל פני הים'));
+  if(f.heritage)add('מורשת','אתר מורשת רשום');
+  if(f.op)add('מפעיל',esc(f.op));
+  if(f.addr)add('כתובת',esc(f.addr));
+  if(f.wifi)add('אינטרנט אלחוטי','יש');
+  if(f.seats!=null)add('ישיבה בחוץ',f.seats?'יש':'אין');
+  if(f.takeaway!=null)add('לקחת',f.takeaway?'אפשר':'אין');
+  if(f.email)add('דוא״ל','<a href="mailto:'+esc(f.email)+'"><bdi dir="ltr">'+esc(f.email)+'</bdi></a>');
+  add('נקודת ציון','<bdi dir="ltr">'+(+o.lat).toFixed(5)+', '+(+o.lon).toFixed(5)+'</bdi>');
+  return '<div class="tk-ref" style="border-inline-start-color:'+c+'"><b>🧭 עובדות למורה הדרך</b><table class="ftab">'+R.map(function(x){return '<tr><th>'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</table>'+(f.desc?'<p style="font-size:13.5px;line-height:1.5">'+esc(f.desc)+'</p>':'')+'<p style="font-size:12px;color:var(--muted)">'+(nt.src?'טמפרטורה וטיפים: לפי '+esc(nt.src)+'. ':'')+(o.wk&&o.wk.f?'שאר הפרטים: לפי ויקינתונים ו־OpenStreetMap.':'לפי OpenStreetMap.')+'</p></div><div id="wxBox"></div>';}
+function fNav(o){return '<a href="https://waze.com/ul?ll='+o.lat+','+o.lon+'&navigate=yes" target="_blank" rel="noopener">Waze ↗</a> · <a href="https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lon+'" target="_blank" rel="noopener">ניווט בגוגל מפות ↗</a>';}
+/* météo en direct au lieu (Open-Meteo) : air, pluie, coucher du soleil ; mer : température de l'eau et vagues. Hors ligne : la case n'apparaît pas. */
+var WX_T={0:'בהיר',1:'בהיר ברובו',2:'מעונן חלקית',3:'מעונן',45:'ערפל',48:'ערפל',51:'טפטוף',53:'טפטוף',55:'טפטוף',56:'טפטוף',57:'טפטוף',61:'גשם קל',63:'גשם',65:'גשם חזק',66:'גשם',67:'גשם חזק',71:'שלג',73:'שלג',75:'שלג',77:'שלג',80:'ממטרים',81:'ממטרים',82:'ממטרים חזקים',85:'שלג',86:'שלג',95:'סופת רעמים',96:'סופת רעמים',99:'סופת רעמים'};
+var wxC={};
+function wxGet(u){if(wxC[u])return wxC[u];return wxC[u]=fetch(u).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+function wxFill(p,o,c,sea){if(!$('wxBox'))return;var q='latitude='+(+o.lat).toFixed(3)+'&longitude='+(+o.lon).toFixed(3)+'&timezone=Asia%2FJerusalem';
+  Promise.all([wxGet('https://api.open-meteo.com/v1/forecast?'+q+'&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=3'),
+    sea?wxGet('https://marine-api.open-meteo.com/v1/marine?'+q+'&current=sea_surface_temperature,wave_height'):null]).then(function(a){
+    var box=$('wxBox'),w=a[0],m=a[1];if(!box||!current||current.id!==p.id||!w||!w.current||!w.daily)return;
+    var num=function(v){return typeof v==='number'&&isFinite(v);},D=w.daily,cur=w.current,R=[],hm=function(t){return String(t||'').slice(11,16);};
+    if(num(cur.temperature_2m))R.push(['עכשיו','<bdi dir="ltr">'+Math.round(cur.temperature_2m)+'°</bdi>'+(WX_T[cur.weather_code]?' · '+WX_T[cur.weather_code]:'')+(num(cur.wind_speed_10m)&&cur.wind_speed_10m>=25?' · רוח חזקה':'')]);
+    ['היום','מחר','מחרתיים'].forEach(function(lbl,i){if(D.temperature_2m_max&&num(D.temperature_2m_max[i]))R.push([lbl,'<bdi dir="ltr">'+Math.round(D.temperature_2m_min[i])+'°–'+Math.round(D.temperature_2m_max[i])+'°</bdi>'+(D.precipitation_probability_max&&num(D.precipitation_probability_max[i])&&D.precipitation_probability_max[i]>=20?' · סיכוי לגשם <bdi dir="ltr">'+D.precipitation_probability_max[i]+'%</bdi>':'')]);});
+    if(D.sunrise&&D.sunset&&D.sunset[0])R.push(['זריחה ושקיעה','<bdi dir="ltr">'+hm(D.sunrise[0])+'</bdi> · <bdi dir="ltr">'+hm(D.sunset[0])+'</bdi>']);
+    if(m&&m.current){if(num(m.current.sea_surface_temperature))R.push(['טמפרטורת הים','<bdi dir="ltr">'+Math.round(m.current.sea_surface_temperature)+'°</bdi>']);if(num(m.current.wave_height))R.push(['גובה הגלים','<bdi dir="ltr">'+m.current.wave_height.toFixed(1)+'</bdi> מ׳']);}
+    if(!R.length)return;
+    // conseil du jour, tiré seulement de la prévision affichée
+    var tip='',mx=D.temperature_2m_max&&D.temperature_2m_max[0],rain=D.precipitation_probability_max&&D.precipitation_probability_max[0];
+    if(num(rain)&&rain>=60)tip='היום צפוי גשם. בזמן גשם יש סכנת שיטפונות בנחלים ובמדבר.';
+    else if(num(mx)&&mx>=34)tip='חם מאוד היום: עדיף לבקר בבוקר מוקדם או לקראת ערב, ולקחת הרבה מים.';
+    else if(num(mx)&&mx<14)tip='קר היום: כדאי להתלבש חם.';
+    else if(num(mx)&&mx>=18&&mx<=30&&(!num(rain)||rain<30))tip='מזג אוויר נוח לביקור היום.';
+    box.innerHTML='<div class="tk-ref" style="border-inline-start-color:'+c+'"><b>🌤️ מזג האוויר במקום</b><table class="ftab">'+R.map(function(x){return '<tr><th>'+x[0]+'</th><td>'+x[1]+'</td></tr>';}).join('')+'</table>'+(tip?'<p style="font-size:13.5px;font-weight:700">'+tip+'</p>':'')+'<p style="font-size:12px;color:var(--muted)">תחזית חיה: Open-Meteo.</p></div>';});}
+/* alentours : les lieux des autres calques à moins de 5 km (chargés une fois, à la première fiche ouverte) */
+var nearP=null;
+function nearLoad(){if(nearP)return nearP;var J=function(f){return MDTours.getJSON(f).catch(function(){return null;});};
+  nearP=Promise.all([J('graves/graves.json'),J('museums/museums.json'),J('swim/swim.json'),J('coffee/coffee.json'),J('rtg/places.json')]).then(function(a){var L=[],put=function(j,layer,pre,icon){((j&&j.places)||[]).forEach(function(o){L.push({l:layer,id:pre+o.id,t:o.n.he||o.n.name,lat:o.lat,lon:o.lon,i:icon});});};
+    put(a[0],'graves','gr:','🪦');put(a[1],'museums','mu:','🖼️');put(a[2],'swim','swim:','🏊');put(a[3],'coffee','coffee:','☕');
+    ((a[4]&&a[4].places)||[]).forEach(function(q){if(Number.isFinite(q.lat)&&Number.isFinite(q.lon))L.push({l:'rtg',id:q.key,t:q.short||q.he,lat:q.lat,lon:q.lon,i:'🌿'});});return L;});return nearP;}
+function nearFill(p){if(!$('nearBox'))return;nearLoad().then(function(L){var box=$('nearBox');if(!box||!current||current.id!==p.id)return;
+  var N=L.filter(function(x){return x.id!==p.id&&x.id!==p.key;}).map(function(x){return {x:x,d:Math.hypot((x.lat-p.lat)*111000,(x.lon-p.lon)*94000)};}).filter(function(y){return y.d<=5000&&y.d>15;}).sort(function(a,b){return a.d-b.d;});
+  var cnt={},out=[];N.forEach(function(y){if(out.length>=10)return;cnt[y.x.l]=(cnt[y.x.l]||0)+1;if(cnt[y.x.l]<=4)out.push(y);});
+  if(!out.length){box.remove();return;}
+  box.innerHTML='<div class="sec-title">📍 בסביבה</div>'+out.map(function(y){return '<button type="button" class="tcard" data-near="'+esc(y.x.id)+'" data-nl="'+y.x.l+'"><span class="tnum" style="--c:#9fb4ff">'+y.x.i+'</span><span class="tbody"><b>'+esc(y.x.t)+'</b><small>'+(y.d<950?Math.round(y.d/10)*10+' מ׳ מכאן':(y.d/1000).toFixed(1)+' ק״מ מכאן')+'</small></span></button>';}).join('');});}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-near]');if(!b)return;var l=b.dataset.nl,btn=document.querySelector('#layers [data-layer="'+l+'"]');if(btn&&!on(l))btn.click();openPlaceKey(b.dataset.near);});
 function renderPoiSheet(p){
   var k=p.layer,o=p.p,P=POI[k],t=poiT(k,o),box=function(title,body){return '<div class="tk-ref" style="border-inline-start-color:'+t.c+'"><b>'+title+'</b>'+body+'</div>';},h='';
   $('sheetHead').innerHTML='<span class="tnum" style="--c:'+t.c+'">'+t.i+'</span><div style="min-width:0"><div class="sub">'+esc(P.he)+(P.T?' · '+esc(t.he):'')+'</div><h2 id="sheetTitle">'+esc(o.n.he)+'</h2>'+(o.city?'<div class="sub">'+esc(o.city)+'</div>':'')+'</div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
+  h+=fImg(o)+fText(o,t.c,'על המקום');
   if(k==='swim'){
     if(o.t==='spring')h+=box('💧 רחצה',o.bath?'<p>אפשר לטבול כאן (לפי OpenStreetMap).</p><p style="font-size:12.5px;color:var(--muted)">כדאי לבדוק את השילוט במקום: לפעמים הרחצה נאסרת (זיהום, יובש, שמורה).</p>':'<p>לא ידוע אם אפשר לרחוץ במעיין הזה.</p><p style="font-size:12.5px;color:var(--muted)">בדקו לפני: בחלק מהמעיינות אין מים או שהרחצה אסורה.</p>');
     else if(o.t!=='pool')h+=box('🛟 מציל',o.guard===1?'<p>חוף מוכרז / יש מציל.</p><p style="font-size:12.5px;color:var(--muted)">רוחצים רק בשעות ההצלה ובתחום החוף המוכרז.</p>':o.guard===0?'<p style="font-weight:800;color:#ff9d9d">אין מציל — הרחצה מסוכנת.</p>':'<p>לא ידוע אם יש מציל.</p><p style="font-size:12.5px;color:var(--muted)">רוחצים רק בחוף מוכרז ובשעות ההצלה.</p>');
     var ex=[];if(o.fee===1)ex.push('בתשלום');if(o.fee===0)ex.push('ללא תשלום');if(o.sep)ex.push('רחצה נפרדת');if(o.dog)ex.push('מותר עם כלבים');if(ex.length)h+=box('ℹ️ פרטים','<p>'+ex.join(' · ')+'</p>');}
   if(k==='coffee'&&o.kosher)h+=box('✡️ כשרות','<p>כשר (לפי OpenStreetMap).</p>');
+  if(o.f&&o.f.oh)h+=muHours({oh:o.f.oh},t.c);
+  h+=fFacts(o,t.c);
   var gm='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.n.he+(o.city?' '+o.city:''));
   h+=box('📇 פרטים ויצירת קשר',(o.phone?'<p>📞 <a href="tel:'+esc(o.phone.tel)+'"><bdi dir="ltr">'+esc(o.phone.show)+'</bdi></a></p>':'')+(o.web?'<p>🌐 <a href="'+esc(o.web)+'" target="_blank" rel="noopener">אתר ↗</a></p>':'')+'<p>📍 <a href="'+gm+'" target="_blank" rel="noopener">שעות, טלפון ותמונות בגוגל מפות ↗</a></p>');
   var wp=o.wp&&/^(\w+):(.+)$/.exec(o.wp);
-  h+='<div class="sec-title">🔗 קישורים</div><p class="notice">'+(wp?'<a href="https://'+esc(wp[1])+'.wikipedia.org/wiki/'+encodeURIComponent(wp[2])+'" target="_blank" rel="noopener">ויקיפדיה ↗</a> · ':'')+'<a href="https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[o.id[0]]+'/'+o.id.slice(1)+'" target="_blank" rel="noopener">OpenStreetMap ↗</a> · <a href="https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lon+'" target="_blank" rel="noopener">ניווט ↗</a></p>';
+  h+='<div class="sec-title">🔗 קישורים</div><p class="notice">'+(wp?'<a href="https://'+esc(wp[1])+'.wikipedia.org/wiki/'+encodeURIComponent(wp[2])+'" target="_blank" rel="noopener">ויקיפדיה ↗</a> · ':'')+'<a href="https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[o.id[0]]+'/'+o.id.slice(1)+'" target="_blank" rel="noopener">OpenStreetMap ↗</a> · '+fNav(o)+'</p>';
+  h='<div>'+h.replace('<div class="sec-title">🔗 קישורים</div>','<div id="nearBox"></div><div class="sec-title">🔗 קישורים</div>')+'</div>';
   h+='<p class="foot">מיקום ושם: © תורמי OpenStreetMap (ODbL).</p>';
-  $('sheetBody').innerHTML=h;$('closeSheet').addEventListener('click',function(){closeSheet();});}
+  $('sheetBody').innerHTML=h;$('closeSheet').addEventListener('click',function(){closeSheet();});nearFill(p);wxFill(p,o,t.c,k==='swim'&&o.t==='sea');}
 var MU_T={history:{he:'היסטוריה ומורשת',i:'🏺',c:'#e8c27a'},archaeology:{he:'ארכאולוגיה',i:'⛏️',c:'#d9a066'},art:{he:'אמנות',i:'🎨',c:'#ff9dc8'},military:{he:'צבא וביטחון',i:'🎖️',c:'#9bc27a'},holocaust:{he:'שואה',i:'🕯️',c:'#b0b6c8'},science:{he:'מדע וטכנולוגיה',i:'🔬',c:'#7fd6ff'},nature:{he:'טבע',i:'🦋',c:'#5fd18b'},children:{he:'ילדים',i:'🧸',c:'#ffd24d'},transport:{he:'תחבורה',i:'🚂',c:'#ffb36b'},religion:{he:'דת ומקרא',i:'📜',c:'#c9a7ff'},other:{he:'אחר',i:'🖼️',c:'#c9c9c9'}};
 var MU_ORDER=['history','archaeology','art','military','holocaust','science','nature','children','transport','religion','other'];
 var mu=null,muPlaces=null,muLoading=null,muOn={};try{muOn=JSON.parse(store.get('mdl_map_museums_t')||'null')||{};}catch(e){muOn={};}
@@ -460,18 +530,19 @@ function muHours(o,c){
 function renderMuSheet(p){
   var o=p.p,t=MU_T[o.t]||MU_T.other;
   $('sheetHead').innerHTML='<span class="tnum" style="--c:'+t.c+'">'+t.i+'</span><div style="min-width:0"><div class="sub">מוזיאונים · '+esc(t.he)+'</div><h2 id="sheetTitle">'+esc(o.n.he)+'</h2>'+(o.city?'<div class="sub">'+esc(o.city)+'</div>':'')+'</div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
-  var h='<div class="tk-ref" style="border-inline-start-color:'+t.c+'"><b>סוג המוזיאון</b><p>'+t.i+' '+esc(t.he)+'</p><p style="font-size:12.5px;color:var(--muted)">'+(o.t==='other'?'הסוג לא צוין במקורות ולא עולה מהשם.':o.tBy==='name'?'הסוג נקבע לפי השם — כדאי לבדוק.':o.tBy==='wikidata'?'לפי ויקינתונים.':'לפי הנתון במפה (OpenStreetMap).')+'</p></div>';
+  var h=fImg(o)+fText(o,t.c,'על המוזיאון')+'<div class="tk-ref" style="border-inline-start-color:'+t.c+'"><b>סוג המוזיאון</b><p>'+t.i+' '+esc(t.he)+'</p><p style="font-size:12.5px;color:var(--muted)">'+(o.t==='other'?'הסוג לא צוין במקורות ולא עולה מהשם.':o.tBy==='name'?'הסוג נקבע לפי השם — כדאי לבדוק.':o.tBy==='wikidata'?'לפי ויקינתונים.':'לפי הנתון במפה (OpenStreetMap).')+'</p></div>';
   h+=muHours(o,t.c);
   var gm='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.n.he+(o.city?' '+o.city:''));
   h+='<div class="tk-ref" style="border-inline-start-color:'+t.c+'"><b>📇 יצירת קשר</b>'+(o.phone?'<p>📞 <a href="tel:'+esc(o.phone.tel)+'"><bdi dir="ltr">'+esc(o.phone.show)+'</bdi></a></p>':'')+(o.web?'<p>🌐 <a href="'+esc(o.web)+'" target="_blank" rel="noopener">אתר המוזיאון ↗</a></p>':'')+(!o.oh||!o.phone?'<p>📍 <a href="'+gm+'" target="_blank" rel="noopener">שעות פתיחה וטלפון בגוגל מפות ↗</a></p>':'')+'</div>';
+  h+=fFacts(o,t.c)+'<div id="nearBox"></div>';
   var lk=[];
   var wp=o.wp&&/^(\w+):(.+)$/.exec(o.wp);if(wp)lk.push('<a href="https://'+esc(wp[1])+'.wikipedia.org/wiki/'+encodeURIComponent(wp[2])+'" target="_blank" rel="noopener">ויקיפדיה ↗</a>');
   if(!o.src)lk.push('<a href="https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[o.id[0]]+'/'+o.id.slice(1)+'" target="_blank" rel="noopener">OpenStreetMap ↗</a>');
   if(o.wd)lk.push('<a href="https://www.wikidata.org/wiki/'+esc(o.wd)+'" target="_blank" rel="noopener">ויקינתונים ↗</a>');
-  lk.push('<a href="https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lon+'" target="_blank" rel="noopener">ניווט ↗</a>');
+  lk.push(fNav(o));
   h+='<div class="sec-title">🔗 קישורים</div><p class="notice">'+lk.join(' · ')+'</p>';
   h+='<p class="foot">מיקום ושם: '+(o.src==='wikidata'?'ויקינתונים (CC0)':'© תורמי OpenStreetMap (ODbL)')+'. שעות פתיחה ומחירים: באתר המוזיאון.</p>';
-  $('sheetBody').innerHTML=h;$('closeSheet').addEventListener('click',function(){closeSheet();});}
+  $('sheetBody').innerHTML=h;$('closeSheet').addEventListener('click',function(){closeSheet();});nearFill(p);wxFill(p,o,t.c,false);}
 /* fiche d'un résultat de recherche (monument 3D…) : contenu fourni par place-search.js */
 function renderInfoSheet(p){
   $('sheetHead').innerHTML='<span class="tnum" style="--c:#ffd98a">'+esc(p.icon||'🏛️')+'</span><div style="min-width:0"><div class="sub">'+esc(p.sub||'')+'</div><h2 id="sheetTitle">'+esc(p.title)+'</h2>'+(p.sub2?'<div class="sub">'+esc(p.sub2)+'</div>':'')+'</div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
@@ -481,13 +552,15 @@ function renderGrSheet(p){
   $('sheetHead').innerHTML='<span class="tnum" style="--c:'+r.c+'">🪦</span><div style="min-width:0"><div class="sub">קברים · '+r.i+' '+esc(r.he)+'</div><h2 id="sheetTitle">'+esc(grName(o))+'</h2>'+(/[א-ת]/.test(grName(o))?'':'<div class="sub">'+esc([o.n.en,o.n.ar].filter(function(v){return v&&v!==grName(o);}).join(' · '))+'</div>')+'</div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
   var h='<div class="tk-ref" style="border-inline-start-color:'+r.c+'"><b>דת</b><p>'+r.i+' '+esc(r.he)+(o.denom?' ('+esc(o.denom)+')':'')+'</p><p style="font-size:12.5px;color:var(--muted)">'+(o.rel==='unknown'?(o.great?'הדת לא צוינה בוויקינתונים.':'הדת לא צוינה במפה ולא עולה מהשם.'):o.relBy==='name'?'הדת לא צוינה במקור; נקבעה לפי השם — כדאי לבדוק.':o.relBy==='check'?'נבדק לפי הערך בוויקיפדיה.':o.relBy==='wikipedia'?'מופיע בתבנית „קברי צדיקים בארץ ישראל” בוויקיפדיה.':o.relBy==='wikidata'?'לפי ויקינתונים.':'לפי הנתון במפה (OpenStreetMap).')+'</p></div>';
   var bio=o.bio?'<div class="tk-ref" style="border-inline-start-color:'+r.c+'"><b>📖 '+(o.bio.k==='person'?'מי היה':'על המקום')+'</b>'+(o.bio.d?'<p style="font-weight:700">'+esc(o.bio.d)+'</p>':'')+(o.bio.x?'<p style="font-size:14px;line-height:1.55">'+esc(o.bio.x)+'</p>':'')+'<p style="font-size:12px;color:var(--muted)">'+(o.bio.byName?'הערך נמצא לפי השם — כדאי לוודא שמדובר באותו אדם. ':'')+'מתוך <a href="https://he.wikipedia.org/wiki/'+encodeURIComponent(o.bio.t)+'" target="_blank" rel="noopener">הערך „'+esc(o.bio.t)+'” בוויקיפדיה ↗</a> (CC BY-SA).</p></div>':'';
-  h=grHilHtml(o,r.c)+bio+(o.approx?'<div class="tk-ref" style="border-inline-start-color:'+r.c+'"><b>📍 מיקום משוער</b><p style="font-size:13.5px">הסימון במפה הוא לפי תחנת אוטובוס שנקראת על שם הקבר (OpenStreetMap). הקבר עצמו נמצא בקרבת מקום.</p></div>':'')+(o.at?'<div class="tk-ref" style="border-inline-start-color:'+r.c+'"><b>📍 מקום הקבורה</b><p>'+esc(o.at)+'</p><p style="font-size:12px;color:var(--muted)">הסימון במפה הוא בבית הקברות, לא במקום המדויק של הקבר.</p></div>':'')+h;
+  h=fImg(o)+grHilHtml(o,r.c)+(o.wk&&o.wk.x?fText(o,r.c,o.wk.k==='person'?'מי היה':'על המקום'):bio)+(o.approx?'<div class="tk-ref" style="border-inline-start-color:'+r.c+'"><b>📍 מיקום משוער</b><p style="font-size:13.5px">הסימון במפה הוא לפי תחנת אוטובוס שנקראת על שם הקבר (OpenStreetMap). הקבר עצמו נמצא בקרבת מקום.</p></div>':'')+(o.at?'<div class="tk-ref" style="border-inline-start-color:'+r.c+'"><b>📍 מקום הקבורה</b><p>'+esc(o.at)+'</p><p style="font-size:12px;color:var(--muted)">הסימון במפה הוא בבית הקברות, לא במקום המדויק של הקבר.</p></div>':'')+fFacts(o,r.c)+h;
+  if(o.f&&o.f.oh)h+=muHours({oh:o.f.oh},r.c);
   if(o.tomb)h+='<div class="tk-ref" style="border-inline-start-color:'+r.c+'"><b>סוג הקבר</b><p>'+esc(GR_TOMB[o.tomb]||o.tomb)+'</p></div>';
   var osm='https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[o.id[0]]+'/'+o.id.slice(1),wp=o.wp&&/^(\w+):(.+)$/.exec(o.wp);
   var lk=[];if(!o.src)lk.push('<a href="'+osm+'" target="_blank" rel="noopener">OpenStreetMap ↗</a>');if(wp)lk.push('<a href="https://'+esc(wp[1])+'.wikipedia.org/wiki/'+encodeURIComponent(wp[2])+'" target="_blank" rel="noopener">ויקיפדיה ↗</a>');if(o.wd)lk.push('<a href="https://www.wikidata.org/wiki/'+esc(o.wd)+'" target="_blank" rel="noopener">ויקינתונים ↗</a>');else if(o.who)lk.push('<a href="https://www.wikidata.org/wiki/'+esc(o.who)+'" target="_blank" rel="noopener">ויקינתונים ↗</a>');
-  h+='<div class="sec-title">🔗 מקורות</div><p class="notice">'+lk.join(' · ')+'</p>';
+  lk.push(fNav(o));
+  h+='<div id="nearBox"></div><div class="sec-title">🔗 מקורות וניווט</div><p class="notice">'+lk.join(' · ')+'</p>';
   h+='<p class="foot">מיקום, שם ודת: '+(o.src==='wikidata'?'ויקינתונים (CC0)':o.src==='wikipedia'?'ויקיפדיה (CC BY-SA)':'© תורמי OpenStreetMap (ODbL)')+'. זיהוי קברים קדומים הוא לרוב מסורת, לא ממצא ארכאולוגי.</p>';
-  $('sheetBody').innerHTML=h;$('closeSheet').addEventListener('click',function(){closeSheet();});
+  $('sheetBody').innerHTML=h;$('closeSheet').addEventListener('click',function(){closeSheet();});nearFill(p);wxFill(p,o,r.c,false);
 }
 /* ----- calques des textes : filtre par livre, un parcours à la fois ----- */
 function scLoad(s){if(!on(s.id)||s.places||s.loading)return;
@@ -719,7 +792,7 @@ function focusTour(t,stop){
   if(pts.length)map.flyToBounds(L.latLngBounds(pts),pad);
 }
 /* ----- fiche d'un site du מבחן ou d'un site רט״ג ----- */
-function openPlaceKey(key,opt){var p=findPlace(key);if(p)openPlace(p,opt);else{var w=function(){var q=findPlace(key);if(q)openPlace(q,opt);};(examLoading||Promise.resolve()).then(function(){return rtgLoading;}).then(function(){return Promise.all(SCK.map(function(k){return SC[k].loading;}).concat([grLoading]));}).then(w);}}
+function openPlaceKey(key,opt){var p=findPlace(key);if(p)openPlace(p,opt);else{var w=function(){var q=findPlace(key);if(q)openPlace(q,opt);};(examLoading||Promise.resolve()).then(function(){return rtgLoading;}).then(function(){return Promise.all(SCK.map(function(k){return SC[k].loading;}).concat([grLoading,muLoading]).concat(POIK.map(function(k){return poiL[k];})));}).then(w);}}
 function openPlace(p,opt){
   opt=opt||{};var first=!current;current=p;openStop=null;
   renderPlaceSheet(p);measure();setSheet(window.innerWidth>=900?'full':'peek');

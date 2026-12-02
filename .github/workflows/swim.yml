@@ -9,6 +9,10 @@ on:
     paths:
       - tools/build-swim.mjs
       - tools/geo-zone.mjs
+      - tools/osm-facts.mjs
+      - tools/fiche-wiki.mjs
+      - tools/fiche-notes.mjs
+      - tools/fiche-notes.json
 permissions:
   contents: write
   actions: write
@@ -32,6 +36,14 @@ jobs:
         shell: bash
         continue-on-error: true
         run: node tools/build-swim.mjs | tee /tmp/swim.log
+      - name: Notes de guide saisies à la main
+        shell: bash
+        continue-on-error: true
+        run: node tools/fiche-notes.mjs swim | tee -a /tmp/swim.log
+      - name: Fiches de guide (Wikipédia, Wikidata)
+        shell: bash
+        continue-on-error: true
+        run: node tools/fiche-wiki.mjs swim | tee -a /tmp/swim.log
       - name: Résumé
         if: always()
         run: tail -5 /tmp/swim.log | while IFS= read -r l; do echo "::notice title=swim::$l"; done

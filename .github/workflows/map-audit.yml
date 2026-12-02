@@ -19,7 +19,9 @@ on:
       - tools/audit-rules.json
       - tools/geo-zone.mjs
       - tools/graves-*.json
+      - tools/fiche-notes.json
       - tests/map-audit.test.mjs
+      - tests/fiche.test.mjs
       - tests/map-layers-browser.mjs
       - .github/workflows/map-audit.yml
 permissions:
@@ -44,7 +46,7 @@ jobs:
         shell: bash
         continue-on-error: true
         run: |
-          node --test tests/map-audit.test.mjs tests/graves.test.mjs tests/museums.test.mjs tests/swim.test.mjs tests/coffee.test.mjs 2>&1 | tee /tmp/tests.log
+          node --test tests/map-audit.test.mjs tests/fiche.test.mjs tests/graves.test.mjs tests/museums.test.mjs tests/swim.test.mjs tests/coffee.test.mjs 2>&1 | tee /tmp/tests.log
           node tools/audit-map.mjs ${{ github.event_name == 'push' && '--base=HEAD~1' || '' }} --out=/tmp/audit.md
       - name: 2. À l'écran (navigateur, téléphone simulé)
         id: screen
@@ -57,6 +59,10 @@ jobs:
         shell: bash
         continue-on-error: true
         run: node tools/audit-map.mjs --live=https://lebrati58.github.io/moreh-derech-next/ --live-only 2>&1 | tee /tmp/live.log
+      - name: 4. Météo en direct (le service répond comme la carte l'attend ; non bloquant)
+        shell: bash
+        continue-on-error: true
+        run: node tools/audit-map.mjs --weather
       - uses: actions/upload-artifact@v4
         if: always()
         with:
