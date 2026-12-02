@@ -38,6 +38,25 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - Code commun « calques simples » (POI) dans map.html. Robots chaque dimanche.
 - 🟡 Testé en navigateur, pas sur un vrai téléphone.
 
+### 2026-12-01 — Carte allégée
+- Groupes de repères : plus de pastille de symboles (trop chargé) ; l'anneau aux couleurs des religions/types reste.
+- « ההילולא הקרובה » : bouton rond 🕯️ dans la colonne de droite (pastille = jours restants), à la place de la longue puce dans la barre.
+
+### 2026-12-01 — 🫘 טיול בארץ v2 : graphismes + site séparé (Claude)
+- Graphismes : camembert façon Trivial Pursuit pour chaque joueur (6 parts qui se colorent avec les ⭐), carte avec mer, vagues, כנרת et ים המלח, dégradé du Galil vert au Negev désert, route en pointillés sur un chemin clair, תחנות מפתח en forme d'étoile, Jérusalem dorée avec halo.
+- Pions = épingles de couleur (une couleur par joueur) qui avancent case par case ; dé avec de vrais points ; carte-question aux couleurs de la catégorie (réponses א ב ג ד) ; « +1 🫘 » qui s'envole, confettis pour une ⭐ et pour la victoire. Animations coupées si le téléphone demande moins de mouvement.
+- Site séparé : `sites/tiyul/` (build.mjs copie le jeu et la banque depuis `public/`, source unique). Projet Vercel **tiyul-baarets**, Root Directory `sites/tiyul`. Icônes et manifeste propres (installable comme une appli).
+- SW v141, fichiers en ?v=2. `tests/tiyul.test.mjs` : 7 tests. 🟡 Testé en navigateur (360×780), pas sur un vrai téléphone.
+
+### 2026-12-01 — 🫘 טיול בארץ : jeu de plateau façon Trivial Pursuit / Tiyoul (Claude)
+- Demande de Lionel : un jeu « comme tiyoul.fr » (plateau sur la carte d’Israël, pois chiches, victoire à Jérusalem), mais façon Trivial Pursuit avec les questions du jeu.
+- `tiyul.html` + `tiyul/{tiyul-core.js, tiyul-app.js, tiyul.css}`. 2 à 6 joueurs sur un seul téléphone. Boucle de 34 sites réels (de Tel Dan à Eilat), Jérusalem au centre, reliée par 2 שערים (יריחו, שער הגיא).
+- 6 catégories en couleur (comme les camemberts) : טבע וגאוגרפיה, פרהיסטוריה וכנען, מקרא ובית ראשון, בית שני (+ architecture), ביזנטים וימי הביניים, דתות, עדות ומורשת. Cases spéciales : ⭐ תחנת מפתח (question plus dure, 2 🫘 + l’étoile de la catégorie), 🧭 שאלת סיור (questions des 22 סיורים, 2 🫘), 🎲 עוד הטלה.
+- Bonne réponse = 🫘 + on rejoue (3 tours de suite au plus). Avec assez de 🫘 et de ⭐ (קצר 8/2, בינוני 14/4, ארוך 20/6), on entre à Jérusalem par un שער : les autres choisissent la catégorie de la question finale (niveau 3).
+- Questions : la banque d’אלוף הקורס (`MDCampus.buildBank`), donc uniquement des questions déjà sourcées (Drive / סיורים), avec le lien « 📄 למסמך בדרייב ». Aucune question nouvelle.
+- Options : niveau קל / מעורב / קשה, chrono 30 s facultatif. Partie sauvegardée sur le téléphone (reprise possible).
+- Accueil : carte « טיול בארץ » sous אלוף הקורס (4 langues, visible dans tous les modes). SW v140. `tests/tiyul.test.mjs` (6 tests).
+- 🟡 Testé en navigateur (S24 360×780 + ordinateur), pas encore sur un vrai téléphone. ⏳ Mode en ligne (chacun sur son téléphone, comme אלוף הקורס) : prochaine étape possible.
 ### 2026-12-01 — Mise à jour automatique
 - Robots `graves.yml` et `museums.yml` : aussi chaque dimanche (cron), puis relance du déploiement Pages quand ils écrivent sur `main` (un push du robot ne le déclenche pas). Sécurité : une liste Overpass incomplète (< 95 % de la précédente) ne remplace jamais les données.
 - Calque קברים : bouton « 🕯️ ההילולא הקרובה » (ouvre la tombe) et section « הילולות קרובות » (6 prochaines) dans la liste, calculés à l'ouverture.

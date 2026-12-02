@@ -67,6 +67,9 @@ a{color:inherit}
 /* mode clair : la carte OpenStreetMap dans ses vraies couleurs (le choix est mémorisé) */
 body.map-light #map,body.map-light .leaflet-container{background:#f2efe9}body.map-light .osm-dark{filter:none}
 .map-fab.light-fab{bottom:calc(var(--sheet-gap,0px) + 74px + var(--safe-b))}
+.map-fab.hil-fab{bottom:calc(var(--sheet-gap,0px) + 132px + var(--safe-b))}
+body.itl-on .map-fab.hil-fab{bottom:calc(var(--itl-h,0px) + 128px + var(--safe-b,0px))}
+.fab-badge{position:absolute;top:-7px;inset-inline-end:-7px;min-width:22px;height:20px;padding:0 5px;border-radius:999px;background:#ffd24d;color:#141c45;font:900 11px/20px system-ui,sans-serif;box-shadow:0 2px 0 #050a1f}
 body.itl-on .map-fab.light-fab{bottom:calc(var(--itl-h,0px) + 70px + var(--safe-b,0px))}
 .leaflet-control-attribution{font-size:10px;background:#0b1433cc!important;color:#c0cbea}
 .leaflet-control-attribution a{color:#9fe9da}
@@ -233,6 +236,7 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 <div id="map" role="application" aria-label="מפת ישראל עם אתרי הסיורים" dir="ltr"></div>
 <section id="list" aria-label="רשימת הסיורים"><div class="cards" id="cards"></div></section>
 <button type="button" class="map-fab" id="fit" aria-label="כל הארץ" title="כל הארץ">🇮🇱</button>
+<button type="button" class="map-fab hil-fab" id="hilBtn" hidden aria-label="ההילולא הקרובה" title="ההילולא הקרובה">🕯️<b class="fab-badge" id="hilDays"></b></button>
 <button type="button" class="map-fab light-fab" id="lightBtn" aria-pressed="false" aria-label="מפה בהירה" title="מפה בהירה">☀️</button>
 <div class="count-pill" id="countPill" aria-live="polite"></div>
 
@@ -427,10 +431,12 @@ function grShort(t){return t.replace(/^(ציון קבר|קבר|ציון|קברי
 function grWhen(d){return d===0?'היום':grDays(d);}
 function buildGr(){var order=['jewish','muslim','christian','druze','samaritan','bahai','other','unknown'].filter(function(k){return gr.counts[k];});
   var up=grUpcoming(1)[0];
-  $('grBar').innerHTML=(up?'<button type="button" data-grnext="'+esc(up.p.id)+'" aria-pressed="true" style="--c:#ffd24d">🕯️ ההילולא הקרובה: '+esc(grShort(up.p.title))+' · '+grWhen(up.nx.days)+'</button>':'')+'<span class="lbl">🪦 דת:</span>'+order.map(function(k){var r=GR_REL[k];return '<button type="button" data-grr="'+k+'" aria-pressed="'+(grOn[k]!==false)+'" style="--c:'+r.c+'">'+r.i+' '+esc(r.he)+' · '+gr.counts[k]+'</button>';}).join('');
-  $('grBar').addEventListener('click',function(e){var nb=e.target.closest('[data-grnext]');if(nb)return openPlaceKey(nb.dataset.grnext);var b=e.target.closest('[data-grr]');if(!b)return;var k=b.dataset.grr;grOn[k]=grOn[k]===false;b.setAttribute('aria-pressed',String(grOn[k]!==false));store.set('mdl_map_graves_rel',JSON.stringify(grOn));render(false);});
+  if(up){var hb=$('hilBtn');hb.dataset.place=up.p.id;$('hilDays').textContent=up.nx.days===0?'היום':up.nx.days;hb.title=hb.ariaLabel='ההילולא הקרובה: '+grShort(up.p.title)+' · '+grWhen(up.nx.days);
+    if(!hb._w){hb._w=1;hb.addEventListener('click',function(){openPlaceKey(hb.dataset.place);});}}
+  $('grBar').innerHTML='<span class="lbl">🪦 דת:</span>'+order.map(function(k){var r=GR_REL[k];return '<button type="button" data-grr="'+k+'" aria-pressed="'+(grOn[k]!==false)+'" style="--c:'+r.c+'">'+r.i+' '+esc(r.he)+' · '+gr.counts[k]+'</button>';}).join('');
+  $('grBar').addEventListener('click',function(e){var b=e.target.closest('[data-grr]');if(!b)return;var k=b.dataset.grr;grOn[k]=grOn[k]===false;b.setAttribute('aria-pressed',String(grOn[k]!==false));store.set('mdl_map_graves_rel',JSON.stringify(grOn));render(false);});
   syncGr();}
-function syncGr(){var b=$('grBar');if(!b)return;var h=!(on('graves')&&gr);if(b.hidden!==h){b.hidden=h;syncTop();}}
+function syncGr(){var b=$('grBar');if(!b)return;var h=!(on('graves')&&gr);var hb=$('hilBtn');if(hb)hb.hidden=h||!hb.dataset.place;if(b.hidden!==h){b.hidden=h;syncTop();}}
 function visMu(){return on('museums')&&muPlaces?muPlaces.filter(function(s){return muOn[s.p.t]!==false&&(!filter.q||s.search.indexOf(filter.q)>=0);}):[];}
 function buildMu(){var order=MU_ORDER.filter(function(k){return mu.counts[k];});
   $('muBar').innerHTML='<span class="lbl">🖼️ סוג:</span><button type="button" data-mua="1">הכול</button>'+order.map(function(k){var t=MU_T[k];return '<button type="button" data-mut="'+k+'" aria-pressed="'+(muOn[k]!==false)+'" style="--c:'+t.c+'">'+t.i+' '+esc(t.he)+' · '+mu.counts[k]+'</button>';}).join('');
@@ -571,7 +577,7 @@ function initMap(){
       var top=Object.keys(sy).sort(function(a,b){return sy[b]-sy[a];}),st='',bd='';
       if(ns){var acc=0,stops=top.map(function(k){var a0=acc;acc+=sy[k]/ns*360;return col[k]+' '+a0.toFixed(1)+'deg '+acc.toFixed(1)+'deg';});
         st=' style="background:radial-gradient(circle,#ffffff 0 42%,transparent 43%),conic-gradient('+stops.join(',')+')"';
-        bd='<b class="pbadge sym">'+top.slice(0,3).join('')+'</b>';}
+}
       return L.divIcon({html:'<div class="pinwrap" style="width:46px;height:46px"><div class="cluster'+(g?' has-gold':'')+'"'+st+'>'+c.getChildCount()+'</div>'+bd+(g?'<b class="pbadge g">👑'+(g>1?g:'')+'</b>':'')+'</div>',className:'',iconSize:[46,46]});}});
   map.addLayer(cluster);focusLayer=L.layerGroup().addTo(map);
   addJerusalem3dSign();

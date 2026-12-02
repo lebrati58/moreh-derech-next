@@ -1,0 +1,9 @@
+{
+  "buildCommand": "node build.mjs",
+  "installCommand": "echo pas de dépendances",
+  "outputDirectory": "dist",
+  "framework": null,
+  "headers": [
+    { "source": "/(.*)\\.json", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
+  ]
+}
