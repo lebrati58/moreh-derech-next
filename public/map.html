@@ -163,7 +163,18 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 .loading div{text-align:center;font-weight:900;color:#cfd8ff}
 .loading img{width:96px;height:96px;border-radius:24px;background:#fff;animation:bob 1.4s ease-in-out infinite;display:block;margin:0 auto 14px}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
-@media(min-width:900px){.sheet{inset-inline-start:16px;inset-inline-end:auto;margin:0;width:420px;bottom:16px;border-radius:26px;border-bottom:1px solid #5f6fc0;max-height:calc(100dvh - 190px)}.sheet.peek{transform:translateY(calc(100% + 16px - var(--peek,250px)))}}
+@media(min-width:900px){.sheet{inset-inline-start:16px;inset-inline-end:auto;margin:0;width:420px;bottom:16px;border-radius:26px;border-bottom:1px solid #5f6fc0;max-height:calc(100dvh - 190px)}.sheet.peek{transform:translateY(calc(100% + 16px - var(--peek,250px)))}.sheet:not(.peek):not(.full){transform:translateY(calc(100% + 28px))}}
+@media(min-width:1100px){
+/* Ordinateur : colonne de commandes à côté de la carte (au lieu de bandeaux qui la recouvrent).
+   La page est toujours en RTL : la colonne est à droite. Propriétés physiques, car la carte Leaflet est en LTR. */
+.top{top:0;bottom:0;right:0;left:auto;width:440px;overflow-y:auto;padding-bottom:calc(var(--sheet-gap,0px) + 24px);background:#081027;border-left:1px solid var(--line);box-shadow:0 0 24px #0008}
+.top .layers,.top .tk-bar{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
+#map,#list{right:440px;left:0}
+body .itl,body .kgm{right:440px;left:0}
+body .itl-open{right:calc(440px + 72px);left:auto}
+.map-fab{right:calc(440px + 12px);left:auto}
+.sheet{width:408px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 .layers{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px;padding-bottom:2px}.layers::-webkit-scrollbar{display:none}
 .lyr{flex:none;display:flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:30px;border:1px solid #4a5a9c;background:#152150f0;font-size:13px;font-weight:800;white-space:nowrap;color:#e3e9ff}
@@ -255,9 +266,9 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 <script src="tour-data.js"></script>
 <script src="progress.js"></script>
 <script src="kingdoms.js?v=3"></script>
-<script src="kingdoms-map.js?v=1"></script>
+<script src="kingdoms-map.js?v=2"></script>
 <script src="place-search.js?v=4"></script>
-<script type="module" src="israel-timeline.js?v=7"></script>
+<script type="module" src="israel-timeline.js?v=8"></script>
 <script>
 (function(){
 'use strict';
@@ -281,9 +292,10 @@ var LEVELS=[{n:1,icon:'🌱',label:'קל'},{n:2,icon:'⭐',label:'בינוני'}
 
 var catalog,places,counts,road,tours=[],filter={q:'',region:'all',theme:'all'},current=null,openStop=null,map,cluster,focusLayer,markers=[],roadLayer=null;
 /* ----- calques : une seule carte, on coche ce qu'on veut voir (le choix est mémorisé) ----- */
-var LAYERS=[{id:'quiz',icon:'🎯',label:'חידונים',c:'#ffd878'},{id:'exam',icon:'📝',label:'מבחן',c:'#9be3ff'},{id:'rtg',icon:'🌿',label:'רט״ג',c:'#5fd18b'},{id:'tanakh',icon:'📖',label:'תנ״ך',c:'#e8c27a'},{id:'quran',icon:'🕌',label:'קוראן',c:'#7fd6b0'},{id:'graves',icon:'🪦',label:'קברים',c:'#c9a7ff'},{id:'museums',icon:'🖼️',label:'מוזיאונים',c:'#ffb36b'},{id:'swim',icon:'🏊',label:'רחצה',c:'#4fc3f7'},{id:'coffee',icon:'☕',label:'עגלות קפה',c:'#c8915f'},{id:'nt',icon:'✝️',label:'ברית חדשה',c:'#b9a6ff'},{id:'d3',icon:'🏛️',label:'3D',c:'#f0b44c'},{id:'road',icon:'🛣️',label:'67',c:'#ffffff'}];
+var LAYERS=[{id:'quiz',icon:'🎯',label:'חידונים',c:'#ffd878'},{id:'exam',icon:'📝',label:'מבחן',c:'#9be3ff'},{id:'rtg',icon:'🌿',label:'רט״ג',c:'#5fd18b'},{id:'tanakh',icon:'📖',label:'תנ״ך',c:'#e8c27a'},{id:'quran',icon:'🕌',label:'קוראן',c:'#7fd6b0'},{id:'nt',icon:'✝️',label:'ברית חדשה',c:'#b9a6ff'},{id:'graves',icon:'🪦',label:'קברים',c:'#c9a7ff'},{id:'museums',icon:'🖼️',label:'מוזיאונים',c:'#ffb36b'},{id:'swim',icon:'🏊',label:'רחצה',c:'#4fc3f7'},{id:'coffee',icon:'☕',label:'עגלות קפה',c:'#c8915f'},{id:'d3',icon:'🏛️',label:'3D',c:'#f0b44c'},{id:'road',icon:'🛣️',label:'67',c:'#ffffff',off:true}]; // off : calque masqué pour l'instant (demande de Lionel, 2026-12-02) — le code de la route 67 reste en place
 var layers={};try{(JSON.parse(store.get('mdl_map_layers')||'null')||['quiz']).forEach(function(k){layers[k]=true;});}catch(e){layers={quiz:true};}
 if(params.get('layers'))params.get('layers').split(',').forEach(function(k){layers[k]=true;});
+LAYERS.forEach(function(l){if(l.off)delete layers[l.id];});
 var examSites=null,rtgPlaces=null,examLoading=null,rtgLoading=null,signs=[];
 /* ----- calque קברים (OpenStreetMap) : la religion est précisée pour chaque tombe ----- */
 var GR_REL={jewish:{he:'יהודי',i:'✡️',c:'#7fb3ff'},muslim:{he:'מוסלמי',i:'☪️',c:'#5fd18b'},christian:{he:'נוצרי',i:'✝️',c:'#ff9d9d'},druze:{he:'דרוזי',i:'⭐',c:'#ffd24d'},samaritan:{he:'שומרוני',i:'📜',c:'#e8c27a'},bahai:{he:'בהאי',i:'✴️',c:'#ffb36b'},other:{he:'אחר',i:'◆',c:'#c9c9c9'},unknown:{he:'לא צוין',i:'❔',c:'#9aa3bf'}};
@@ -377,7 +389,7 @@ function find(id){for(var i=0;i<tours.length;i++)if(tours[i].id===id)return tour
 
 /* ----- calques ----- */
 function buildLayers(){
-  $('layers').innerHTML=LAYERS.map(function(l){return '<button type="button" class="lyr" data-layer="'+l.id+'" aria-pressed="'+on(l.id)+'" style="--c:'+l.c+'">'+l.icon+' '+l.label+'</button>';}).join('');
+  $('layers').innerHTML=LAYERS.filter(function(l){return !l.off;}).map(function(l){return '<button type="button" class="lyr" data-layer="'+l.id+'" aria-pressed="'+on(l.id)+'" style="--c:'+l.c+'">'+l.icon+' '+l.label+'</button>';}).join('');
   $('layers').addEventListener('click',function(e){var b=e.target.closest('[data-layer]');if(!b)return;var k=b.dataset.layer;layers[k]=!layers[k];if(SC[k]&&layers[k])scFocus=k;
     b.setAttribute('aria-pressed',String(!!layers[k]));store.set('mdl_map_layers',JSON.stringify(Object.keys(layers).filter(on)));
     if(current&&current.kind&&!on(current.kind))closeSheet();
@@ -561,7 +573,9 @@ function visible(){return tours.filter(function(t){
 /* ----- carte ----- */
 var ISRAEL=[[29.45,34.25],[33.35,35.9]];
 // marge haute = hauteur réelle du bandeau, pour que le pays ne soit pas caché dessous
-function viewPad(extra){return Object.assign({paddingTopLeft:[12,($('top').offsetHeight||140)+12],paddingBottomRight:[12,56]},extra||{});}
+// Ordinateur (fenêtre large) : les commandes sont dans une colonne à côté de la carte, plus au-dessus d'elle.
+var DESK=window.matchMedia('(min-width:1100px)');function topPad(){return DESK.matches?12:($('top').offsetHeight||140);}window.mdTopPad=topPad;
+function viewPad(extra){return Object.assign({paddingTopLeft:[12,topPad()+12],paddingBottomRight:[12,56]},extra||{});}
 function initMap(){
   map=L.map('map',{zoomControl:false,attributionControl:true,minZoom:5,maxZoom:18,maxBounds:[[24,26],[40,46]],maxBoundsViscosity:0.6,bounceAtZoomLimits:false,tap:true});
   window.MDMap=map; // pour les tests
@@ -713,7 +727,7 @@ function openTour(id,opt){
 function focusTour(t,stop){
   if(!map||document.body.classList.contains('list-view')||t.kind)return;
   var gapPx=Math.min(sheet.offsetHeight,peekHeight());
-  var pad={paddingTopLeft:[30,($('top').offsetHeight||140)+10],paddingBottomRight:[30,(window.innerWidth>=900?30:gapPx+30)],maxZoom:13,duration:.6};
+  var pad={paddingTopLeft:[30,topPad()+10],paddingBottomRight:[30,(window.innerWidth>=900?30:gapPx+30)],maxZoom:13,duration:.6};
   if(stop){var s=t.placed.filter(function(x){return x.name===stop;})[0];if(s){map.flyToBounds(L.latLngBounds([[s.lat,s.lon],[s.lat,s.lon]]).pad(.02),Object.assign({},pad,{maxZoom:14}));return;}}
   var pts=t.road?road.geometry:t.placed.map(function(s){return [s.lat,s.lon];});
   if(pts.length)map.flyToBounds(L.latLngBounds(pts),pad);
@@ -726,7 +740,7 @@ function openPlace(p,opt){
   var h='#p='+encodeURIComponent(p.id);if(location.hash!==h){if(opt.replace||!first)history.replaceState({place:p.id},'',h);else history.pushState({place:p.id},'',h);}
   if(document.body.classList.contains('list-view'))setSheet('full');
   restyle();
-  if(map&&!document.body.classList.contains('list-view'))map.flyToBounds(L.latLngBounds([[p.lat,p.lon],[p.lat,p.lon]]).pad(.02),{paddingTopLeft:[30,($('top').offsetHeight||140)+10],paddingBottomRight:[30,(window.innerWidth>=900?30:Math.min(sheet.offsetHeight,peekHeight())+30)],maxZoom:14,duration:.6});
+  if(map&&!document.body.classList.contains('list-view'))map.flyToBounds(L.latLngBounds([[p.lat,p.lon],[p.lat,p.lon]]).pad(.02),{paddingTopLeft:[30,topPad()+10],paddingBottomRight:[30,(window.innerWidth>=900?30:Math.min(sheet.offsetHeight,peekHeight())+30)],maxZoom:14,duration:.6});
 }
 function docLink(d){return '<a class="'+(d.ty==='guide'?'g':'')+'" href="rtg.html#/d/'+esc(d.id)+'">'+(d.ty==='guide'?'📗':'📄')+' '+esc(d.t)+'<small>'+esc({guide:'מדריך למדריך',brochure:'עלון',map:'מפה',activity:'פעילות',article:'מאמר',other:'מסמך'}[d.ty]||'מסמך')+(d.pages?' · עמ׳ '+d.pages.join(', '):'')+(d.fx?' · ✔ נוסחה כרטיסייה וחידון':'')+'</small></a>';}
 function renderPlaceSheet(p){
@@ -889,7 +903,8 @@ $('modeChip').addEventListener('click',function(){
   measure();setSheet('full');
 });
 
-function syncTop(){document.documentElement.style.setProperty('--top-h',$('top').offsetHeight+'px');}
+function syncTop(){document.documentElement.style.setProperty('--top-h',(DESK.matches?10:$('top').offsetHeight)+'px');}
+DESK.addEventListener('change',function(){syncTop();if(map)setTimeout(function(){map.invalidateSize();},60);});
 window.addEventListener('pageshow',function(e){if(e.persisted&&tours)render(false);});
 window.MDMapLayers=function(){return Object.keys(layers).filter(on);}; // pour les tests
 window.addEventListener('resize',function(){syncTop();if(current){measure();setSheet(sheetState);}});

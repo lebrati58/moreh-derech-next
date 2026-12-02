@@ -32,6 +32,15 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-02 — 🗺️ Carte sur ordinateur : colonne de commandes à côté de la carte (Claude)
+- Signalé par Lionel avec une capture (« sur l'ordi c'est coupé, refais bien ») : dans une fenêtre large mais basse (≈ 1288 × 560), l'en-tête, la recherche et les trois rangées de calques couvraient 265 px en haut, la frise 160 px en bas : il restait ≈ 130 px de carte et Israël était caché dessous. La fiche fermée dépassait aussi de 10 px en bas.
+- À partir de 1100 px de large, `map.html` passe en deux zones : une colonne de 440 px à droite (en-tête, recherche, calques, livres, voyages, sur plusieurs lignes) et la carte sur tout le reste, de haut en bas. La frise et les royaumes restent sous la carte. La fiche d'un lieu s'ouvre dans la colonne. En dessous de 1100 px, rien ne change.
+- `topPad()` / `window.mdTopPad` : sur ordinateur, les cadrages de la carte ne réservent plus la hauteur de l'en-tête (`map.html`, `israel-timeline.js` v8, `kingdoms-map.js` v2).
+- La fiche fermée est maintenant entièrement hors écran à partir de 900 px.
+- Calques (demande de Lionel) : le bouton 🛣️ 67 est masqué « pour l'instant » (`off:true` dans `LAYERS`, le code de la route reste, le lien du mode guide aussi) ; ✝️ ברית חדשה passe juste après 🕌 קוראן.
+- Tests : nouveau `npm run e2e:map-desktop` (19 vérifications à 1288×560, 1920×950, 1000×700). `e2e:map` : le test du nombre de calques attendait 9 calques au lieu de 12 depuis l'ajout de רחצה, עגלות קפה et מוזיאונים ; corrigé. SW v147.
+- 🟡 Testé en navigateur sans fond de carte (les tuiles OpenStreetMap sont bloquées ici), pas sur l'ordinateur de Lionel.
+
 ### 2026-12-02 — ⛪ כנסיית הקבר : vrais murs tirés du plan, niveaux, escaliers, rendu (Claude)
 - Demande de Lionel : « pourquoi il n'y a pas les escaliers », puis « la vision 3D au maximum de la précision et du rendu ».
 - **Murs réels** : `tools/sepulchre-walls.py` (Python + OpenCV, à lancer à la main) lit `content/sepulchre/plan-1863-2048.jpg`, aplatit le fond du papier, classe chaque pixel par couleur d'encre et écrit `public/sepulchre/walls.json` (≈ 470 polygones avec trous, 142 Ko). La scène extrude ces polygones : les blocs approximatifs ont disparu, on voit chaque mur, pilier et abside du plan, coloré par détenteur. Le noir (rotonde, édicule, parvis) = parties communes ; les lettres sont écartées par forme.

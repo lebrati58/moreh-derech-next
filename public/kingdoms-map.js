@@ -65,7 +65,7 @@ body.kgm-on .leaflet-marker-pane .pinwrap,body.kgm-on .leaflet-marker-pane .clus
   }
   const more = () => ({ he: 'עוד', fr: 'Plus', en: 'More', ru: 'Ещё' })[K().LANG] || 'עוד';
   const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
-  const padB = () => (root && !root.hidden ? root.offsetHeight : 0) + 12, padT = () => (document.getElementById('top')?.offsetHeight || 120) + 10;
+  const padB = () => (root && !root.hidden ? root.offsetHeight : 0) + 12, padT = () => (window.mdTopPad ? window.mdTopPad() : (document.getElementById('top')?.offsetHeight || 120)) + 10;
   function draw(state) { // state : { view, pol, routes, caps, era, focus }
     const tx = K().tx, R = D.regions; layer.clearLayers();
     state.pol.forEach(p => {
