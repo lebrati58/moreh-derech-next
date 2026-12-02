@@ -81,6 +81,9 @@
   // =====================================================================
   // הלוח
   var G = null, W = 300, PTS = [], JP = null;
+  // Plateau 3D (tiyul-3d.js) si WebGL est là ; sinon l'ancien plateau SVG. « ?2d=1 » force le SVG.
+  var V3 = null, REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function want3D() { return !/[?&]2d=1/.test(location.search) && window.MDTiyul3D && window.MDTiyul3D.supported(); }
   function save() { store(SAVE, G); }
   function catColor(id) { return (T.CAT_BY_ID[id] || {}).color || '#888'; }
   function stationCat(s) { return s.kind === 'tour' ? 'T' : s.cat; }
@@ -162,8 +165,8 @@
     return { x: c.x + off, y: c.y - 13 - (same > 3 && idx >= 3 ? 9 : 0) };
   }
   function drawPawns() {
-    var g = $('pawns'); if (!g) return;
-    if (g.childNodes.length !== G.players.length) {
+    var g = $('pawns'); if (!g && !V3) return;
+    if (!V3 && g.childNodes.length !== G.players.length) {
       g.innerHTML = G.players.map(function (p, i) {
         return '<g class="pawn" data-p="' + i + '" filter="url(#tok)"><g class="pin"><path d="M0 9L-4.2 3.2A8 8 0 1 1 4.2 3.2Z" fill="' + pcol(i) + '" stroke="#fff" stroke-width="1.6"/>' +
           '<circle cy="-2" r="5.6" fill="#fff"/><text y="1.6" text-anchor="middle" font-size="8.5">' + p.avatar + '</text></g></g>';
@@ -171,6 +174,7 @@
     }
     var finalHere = G.phase === 'final-choose' || (G.q && G.q.final && G.phase !== 'over');
     G.players.forEach(function (p, i) { if (shownPos[i] == null) shownPos[i] = p.pos; if (finalHere && i === G.turn) shownPos[i] = 'J'; else if (!anim) shownPos[i] = p.pos; });
+    if (V3) { V3.setPositions(G.players.map(function (p, i) { return shownPos[i]; }), G.turn); return; }
     G.players.forEach(function (p, i) {
       var el = g.querySelector('[data-p="' + i + '"]'), xy = pawnXY(i, shownPos[i]);
       el.style.transform = 'translate(' + f(xy.x) + 'px,' + f(xy.y) + 'px)';
@@ -181,6 +185,7 @@
   var anim = false;
   function hop(path, done) {
     anim = true; var i = G.turn, k = 0;
+    if (V3) { V3.hop(i, path).then(function () { shownPos[i] = path[path.length - 1]; anim = false; drawPawns(); if (done) done(); }); return; }
     (function step() {
       if (k >= path.length) { anim = false; drawPawns(); return done && done(); }
       shownPos[i] = path[k++]; drawPawns();
@@ -189,6 +194,7 @@
     })();
   }
   function floatFx(txt, pos) {
+    if (V3) return V3.float(txt, pos);
     var c = pos === 'J' ? JP : PTS[pos]; if (!c) return;
     var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     t.setAttribute('x', f(c.x)); t.setAttribute('y', f(c.y - 22)); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'float'); t.textContent = txt;
@@ -219,11 +225,25 @@
   }
   function markTargets() {
     var targets = (G.phase === 'move' && G.moves) ? G.moves.map(function (m) { return String(m.to); }) : [];
+    if (V3) { V3.setTargets(targets); if (targets.length) V3.frame([T.current(G).pos].concat(G.moves.map(function (m) { return m.to; }))); return; }
     $('board').querySelectorAll('[data-to]').forEach(function (el) { el.classList.toggle('target', targets.indexOf(el.dataset.to) >= 0); });
   }
   function toast(msg, ms) { var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(function () { t.hidden = true; }, ms || 2200); }
-  function startBoard() { show('game'); shownPos = {}; buildBoard(); drawLegend(); refresh(); }
-  function refresh() { drawPlayersBar(); drawPawns(); markTargets(); renderTurn(); }
+  function startBoard() {
+    show('game'); shownPos = {};
+    if (V3) { V3.dispose(); V3 = null; }
+    var use3 = want3D(); $('board').toggleAttribute('hidden', use3); $('board3d').hidden = !use3; $('viewAll').hidden = !use3; // <svg> n'a pas de propriété .hidden
+    if (use3) {
+      try { V3 = window.MDTiyul3D.create($('board3d'), { T: T, reduced: REDUCED, players: G.players.map(function (p, i) { return { avatar: p.avatar, color: pcol(i) }; }), onPick: pickStation }); }
+      catch (e) { V3 = null; $('board').removeAttribute('hidden'); $('board3d').hidden = true; $('viewAll').hidden = true; }
+    }
+    if (!V3) buildBoard();
+    drawLegend(); refresh();
+    if (V3 && G.phase === 'roll') V3.frame([T.current(G).pos]);
+  }
+  window.MDTiyulView = function () { return V3; }; // pour les tests navigateur
+  $('viewAll').addEventListener('click', function () { if (V3) V3.overview(); });
+  function refresh() { drawPlayersBar(); drawPawns(); markTargets(); renderTurn(); if (V3 && G.phase === 'roll' && !anim) V3.frame([T.current(G).pos]); }
 
   function renderTurn() {
     var p = T.current(G), body = '', can = T.canEnterJerusalem(G, p);
@@ -252,13 +272,22 @@
   });
   $('board').addEventListener('click', function (e) {
     var g = e.target.closest('[data-to]'); if (!g) return;
-    if (g.classList.contains('target')) return doMove(g.dataset.to);
-    var to = g.dataset.to; if (to === 'J') return toast('🕍 ירושלים — נכנסים דרך שער (🚪) עם מספיק 🫘 ו־⭐');
+    pickStation(g.dataset.to);
+  });
+  function pickStation(to) {
+    if (anim) return;
+    if (G.phase === 'move' && (G.moves || []).some(function (m) { return String(m.to) === String(to); })) return doMove(to);
+    if (to === 'J') return toast('🕍 ירושלים — נכנסים דרך שער (🚪) עם מספיק 🫘 ו־⭐');
     var s = T.STATIONS[+to], c = T.CAT_BY_ID[stationCat(s)];
     toast(s.he + ' · ' + (s.kind === 'roll' ? '🎲 עוד הטלה' : (s.key ? '⭐ תחנת מפתח · ' : '') + c.emoji + ' ' + c.he) + (s.gate ? ' · 🚪 שער לירושלים' : ''));
-  });
+  }
   function doRoll(btn) {
     btn.disabled = true; var d = btn.querySelector('.dice'); d.classList.add('tumble');
+    if (V3) { // le dé est lancé sur la carte ; le bouton attend qu'il s'arrête
+      T.roll(G); save();
+      V3.roll(G.die).then(function () { markTargets(); renderTurn(); });
+      return;
+    }
     var k = 0, iv = setInterval(function () { d.outerHTML = dieFace(1 + (k++ % 6)); d = btn.querySelector('.dice'); d.classList.add('tumble'); }, 90);
     setTimeout(function () { clearInterval(iv); T.roll(G); save(); markTargets(); renderTurn(); }, 700);
   }
@@ -266,6 +295,7 @@
     var from = T.current(G).pos, mv = (G.moves || []).filter(function (m) { return String(m.to) === String(to); })[0], die = G.die;
     var r = T.move(G, BY, to === 'J' ? 'J' : +to); if (!r) return;
     save(); markTargets(); renderTurn();
+    if (V3) { V3.hideDie(); $('turnBody').innerHTML = '<div class="rolled"><b>🚗 נוסעים אל ' + esc(to === 'J' ? T.JERUSALEM.he : T.STATIONS[+to].he) + '…</b></div>'; } // pas de bouton pendant le trajet
     var N = T.STATIONS.length, path = [];
     if (mv && mv.dir) for (var k = 1; k <= die; k++) { var q = (from + mv.dir * k + N * 10) % N; path.push(q); if (to === 'J' && T.STATIONS[q].gate) break; }
     if (to === 'J') path.push('J');
@@ -280,7 +310,7 @@
 
   // =====================================================================
   // שאלה
-  var tmr = null;
+  var tmr = null, lastMood = null;
   function openQuestion() {
     var q = G.q, p = T.current(G), c = T.CAT_BY_ID[q.cat];
     var where = q.final ? '🕍 ירושלים — שאלת הניצחון' : (q.key ? '⭐ ' : '') + T.STATIONS[q.station].he;
@@ -300,7 +330,7 @@
   function pick(i) {
     clearInterval(tmr);
     var q = G.q, p = T.current(G), res = T.answer(G, i); if (!res) return;
-    save();
+    save(); lastMood = { i: G.turn, mood: res.ok ? 'happy' : 'sad' };
     $('qOpts').querySelectorAll('button').forEach(function (b, k) { b.disabled = true; if (k === res.correct) b.classList.add('ok'); else if (k === i) b.classList.add('bad'); });
     var head;
     if (res.win) head = '🏆 נכון! ' + p.name + ' ניצח/ה!';
@@ -322,6 +352,8 @@
     if (!e.target.closest('#qNext')) return;
     $('qModal').hidden = true;
     if (G.phase === 'over') return finish();
+    if (V3 && lastMood) V3.emote(lastMood.i, lastMood.mood); // le bonhomme réagit à la réponse, une fois la carte fermée
+    lastMood = null;
     T.next(G); save(); refresh();
   });
 

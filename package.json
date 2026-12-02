@@ -10,6 +10,7 @@
     "test:sepulchre": "node --test tests/sepulchre.test.mjs",
     "e2e:sepulchre": "node tests/sepulchre-browser.mjs",
     "test:tiyul": "node --test tests/tiyul.test.mjs",
+    "e2e:tiyul": "node tests/tiyul-browser.mjs screens-tiyul",
     "dev": "node tests/dev-server.mjs 8787 mdl_dev",
     "scenario": "node tests/scenario.mjs",
     "screens": "node tests/screens.mjs",

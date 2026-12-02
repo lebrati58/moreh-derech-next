@@ -88,6 +88,15 @@ test('🎲 עוד הטלה : pas de question, on relance', () => {
   assert.equal(T.move(g, BY, 4).type, 'roll-again'); assert.equal(g.phase, 'roll'); assert.equal(g.turn, 0);
 });
 
+test('plateau 3D : chargé par la page, dans le cache hors-ligne et dans le site séparé ; repli SVG gardé', async () => {
+  const html = await read('public/tiyul.html'), sw = await read('public/sw.js'), app = await read('public/tiyul/tiyul-app.js'), d3 = await read('public/tiyul/tiyul-3d.js'), build = await read('sites/tiyul/build.mjs');
+  assert.ok(html.includes('type="importmap"') && html.includes('tiyul/tiyul-3d.js?v=1') && html.includes('id="board3d"') && html.includes('<svg id="board"'));
+  for (const f of ['./tiyul/tiyul-3d.js?v=1', './tiyul/tiyul-app.js?v=3', './tiyul/tiyul.css?v=3', './vendor/three/three.module.min.js']) assert.ok(sw.includes("'" + f + "'"), f);
+  for (const f of ['tiyul/tiyul-3d.js', 'vendor/three/three.module.min.js', 'vendor/three/jsm/controls/OrbitControls.js']) assert.ok(build.includes("'" + f + "'"), f);
+  assert.ok(app.includes('function buildBoard()') && app.includes('want3D()') && /2d=1/.test(app), 'ancien plateau SVG conservé comme repli');
+  assert.ok(/décor de jeu, pas une carte topographique/.test(d3));
+});
+
 test('site séparé (Vercel tiyul-baarets) : le build fabrique index.html + manifeste', async () => {
   const { execFileSync } = await import('node:child_process');
   execFileSync(process.execPath, [new URL('../sites/tiyul/build.mjs', import.meta.url).pathname], { stdio: 'pipe' });

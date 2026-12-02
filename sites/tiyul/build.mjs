@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), PUB = join(HERE, '../../public'), OUT = join(HERE, 'dist');
 const MD = 'https://lebrati58.github.io/moreh-derech-next/';
-const COPY = ['tiyul/tiyul.css', 'tiyul/tiyul-core.js', 'tiyul/tiyul-app.js', 'campus/campus-core.js', 'comfort.js',
+const COPY = ['tiyul/tiyul.css', 'tiyul/tiyul-core.js', 'tiyul/tiyul-app.js', 'tiyul/tiyul-3d.js', 'vendor/three/three.module.min.js', 'vendor/three/jsm/controls/OrbitControls.js', 'campus/campus-core.js', 'comfort.js',
   'campus/lessons.json', 'guided-quiz.json', 'architecture/data.json', 'siyurim-catalog.json', 'assets/moreh-derech-next-driver.webp'];
 
 await rm(OUT, { recursive: true, force: true });
