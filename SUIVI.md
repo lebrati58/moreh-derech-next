@@ -32,6 +32,14 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-02 — 💻 Version ordinateur : installeur Windows (.exe) (Claude)
+- Demande de Lionel : avoir le jeu sur ordinateur « en .exe ».
+- `desktop/` (Electron) : `main.js` ouvre le site publié (GitHub Pages) dans sa propre fenêtre → toujours à jour, rien à refaire à chaque changement du jeu. Sans Internet, chaque fichier est servi depuis la copie de `public/` embarquée dans l'installeur, **sous la même adresse** : la progression reste la même en ligne et hors ligne. Liens externes (Drive, WhatsApp…) ouverts dans le navigateur de l'ordinateur. F11 plein écran, F5 recharger.
+- Robot `desktop.yml` (Windows) : construit `MorehDerechNEXT-Setup.exe` ; sur `main`, chaque dimanche et à la demande, il le publie dans la release « desktop ». Lien fixe : https://github.com/lebrati58/moreh-derech-next/releases/download/desktop/MorehDerechNEXT-Setup.exe
+- `install.html` : carte « 🪟 תוכנה ל-Windows » avec le bouton de téléchargement, affichée seulement sur Windows. SW v145.
+- ⚠️ L'installeur n'est pas signé : Windows affiche l'écran bleu SmartScreen (« מידע נוסף » → « הפעל בכל זאת »). Une signature coûte un certificat payant.
+- 🟡 Testé : la fenêtre Electron sous Linux, sans réseau (accueil, modules JS, JSON et carte servis depuis la copie embarquée). **Pas encore lancé sur un vrai Windows.** Micro et GPS non vérifiés dans la fenêtre ordinateur.
+
 ### 2026-12-02 — ⛪ כנסיית הקבר בתלת-ממד : visite, jeu, atelier de tracé (Claude)
 - Demande de Lionel : intégrer son « atelier cartographique » du Saint-Sépulcre comme jeu 3D, puis utiliser le plan de Wikimedia Commons : [Grabeskirche Plan 1863](https://commons.wikimedia.org/wiki/File:Grabeskirche_Plan_1863.jpg) (Conrad Schick, 1863, domaine public).
 - `sepulchre3d.html` + `sepulchre/{sep-core.js, sep-app.js, zones.json, plan-1863.jpg}`. Le plan est le sol de la scène three.js ; 17 zones en prismes colorés, 9 détenteurs (Grecs, Latins, Arméniens, Coptes, Éthiopiens, Russes, Jacobites, biens musulmans, propriété allemande) + les parties communes.

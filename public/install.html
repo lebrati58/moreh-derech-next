@@ -85,6 +85,12 @@ small.note{display:block;color:#8f9fca;font-size:12.5px;line-height:1.5;margin-t
     <p id="pcFirefox" hidden>Firefox לא יודע להתקין אפליקציות כאלה. פותחים את הקישור ב-<b>Chrome</b> או ב-<b>Edge</b> ומתקינים משם.</p>
     <small class="note" id="pcMore">לא רואים את הסמל? בתפריט הדפדפן מחפשים „התקנה” או „Install”.</small>
   </section>
+  <!-- Windows : תוכנה למחשב (‎.exe) -->
+  <section class="card" id="sWin" hidden>
+    <h2>🪟 תוכנה ל-Windows</h2>
+    <a class="big" id="bExe" href="https://github.com/lebrati58/moreh-derech-next/releases/download/desktop/MorehDerechNEXT-Setup.exe">⬇️ להוריד את קובץ ההתקנה (‎.exe)</a>
+    <small class="note">פותחים את הקובץ שירד — והאפליקציה מותקנת עם אייקון על שולחן העבודה. אם Windows מציג חלון כחול, לוחצים <b>„מידע נוסף”</b> ואז <b>„הפעל בכל זאת”</b>.</small>
+  </section>
   <section class="card" id="sDesk" hidden>
     <h2>📱 גם בטלפון</h2>
     <div class="qr"><canvas id="qr" width="132" height="132" aria-label="קוד QR להתקנה"></canvas>
@@ -117,6 +123,7 @@ small.note{display:block;color:#8f9fca;font-size:12.5px;line-height:1.5;margin-t
   $('bChrome').href = chromeIntent; $('bChrome2').href = chromeIntent;
 
   if (!ios && !android && !inApp) $('okTxt').textContent = '✅ האפליקציה כבר מותקנת במחשב הזה';
+  if (/Windows/i.test(ua) && !/Electron/i.test(ua) && !inApp) show('sWin'); // ordinateur Windows : installeur .exe
   if (standalone) { show('sDone'); $('bOpen').hidden = true; }
   else if (inApp) { show('sInApp'); if (android) $('bChrome').hidden = false; }
   else if (ios) show('sIos');

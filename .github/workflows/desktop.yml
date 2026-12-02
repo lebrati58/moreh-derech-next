@@ -1,0 +1,51 @@
+name: Version ordinateur (.exe Windows)
+# Fabrique l'installeur Windows de Moreh Derech NEXT (dossier desktop/, Electron).
+# - sur une PR qui touche desktop/ : construit seulement (l'installeur est joint au run, pour vérifier) ;
+# - sur main (desktop/ modifié), chaque dimanche et à la demande : construit et publie dans la release « desktop ».
+# Lien fixe : https://github.com/lebrati58/moreh-derech-next/releases/download/desktop/MorehDerechNEXT-Setup.exe
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
+  pull_request:
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
+  schedule:
+    - cron: '17 3 * * 0'   # la copie hors ligne embarquée est rafraîchie chaque dimanche
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Dépendances
+        working-directory: desktop
+        run: npm ci
+      - name: Construire l'installeur
+        working-directory: desktop
+        run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MorehDerechNEXT-Setup
+          path: desktop/dist/MorehDerechNEXT-Setup.exe
+          if-no-files-found: error
+      - name: Publier dans la release « desktop »
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view desktop >/dev/null 2>&1 || gh release create desktop --target "$GITHUB_SHA" --latest=false \
+            --title "Moreh Derech NEXT — version ordinateur (Windows)" \
+            --notes "Installeur Windows de Moreh Derech NEXT. Télécharge MorehDerechNEXT-Setup.exe puis ouvre-le. L'appli se met à jour toute seule (elle affiche le site publié) et garde une copie pour jouer sans Internet."
+          gh release upload desktop desktop/dist/MorehDerechNEXT-Setup.exe --clobber
