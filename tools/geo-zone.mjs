@@ -36,7 +36,7 @@ export const distM = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.l
 
 // Requête Overpass : chaque sélecteur (ex. nwr["tourism"="museum"]) est demandé dans la zone Israël, en Judée-Samarie et sur le Golan ;
 // ce qui tombe en Jordanie ou au Liban (les cadres débordent un peu) est retiré, et compté.
-export const zoneQuery = (selectors, timeout = 300) => `[out:json][timeout:${timeout}];
+export const zoneQuery = (selectors, timeout = 180) => `[out:json][timeout:${timeout}];
 area["ISO3166-1"="IL"][admin_level=2]->.il;
 (
 ${selectors.map(s => ` ${s}(area.il);\n ${s}(${ZONES.yesha});\n ${s}(${ZONES.golan});`).join('\n')}
@@ -50,9 +50,9 @@ const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.
 // Renvoie { elements, abroad } ; arrête le robot si aucun serveur ne répond correctement (les données en place sont alors gardées).
 export async function overpass(selectors, { min = 1, label = 'osm' } = {}) {
   const q = zoneQuery(selectors);
-  for (let round = 0; round < 4; round++) for (const ep of ENDPOINTS) {
+  for (let round = 0; round < 2; round++) for (const ep of ENDPOINTS) {
     try {
-      const r = await fetch(ep, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
+      const r = await fetch(ep, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(240000) });
       if (!r.ok) { console.log('HTTP', r.status, ep); await sleep(8000); continue; }
       const t = await r.json();
       const count = (t.elements || []).find(e => e.type === 'count'), elements = (t.elements || []).filter(e => e.type !== 'count');

@@ -32,7 +32,7 @@ const byName = s => {
 const nk = v => String(v || '').replace(/[\u0591-\u05C7]/g, '').replace(/[.,;:'"׳״()\-־–—]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 const seen = new Map(), out = [], skipped = { noname: 0, cemetery: 0, dup: 0, box: 0, notTomb: 0, nohe: 0, abroad: abroad ?? 0 };
 // un nom qui commence par « נבי / מקאם / קבר » peut être une rue, un village, un commerce : seules les vraies tombes passent
-const notTomb = t => (t.highway || t.office || t.shop || t.place || t.boundary || t.railway || t.public_transport || t.waterway || /^(peak|spring|wood|valley)$/.test(t.natural || '')) && t.historic !== 'tomb';
+const notTomb = t => (t.highway || t.office || t.shop || /^(city|town|village|hamlet|suburb|neighbourhood|quarter|isolated_dwelling)$/.test(t.place || '') || t.boundary || t.railway || t.public_transport || t.waterway || /^(peak|spring|wood|valley)$/.test(t.natural || '')) && t.historic !== 'tomb';
 for (const el of j.elements) {
   const t = el.tags || {}, pos = elPos(el);
   if (!pos) { skipped.box++; continue; }

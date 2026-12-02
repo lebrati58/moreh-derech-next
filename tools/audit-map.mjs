@@ -175,8 +175,34 @@ export function auditAll({ layers = Object.keys(LAYERS), base = null } = {}) {
     return auditLayer(k, readJson(f), { base: base ? readBase(base, f) : null, tables: k === 'graves' ? gravesTables() : null }); });
 }
 
+// ---------- site en ligne : ce qui est publié est-il bien ce qui est dans le dépôt ? ----------
+export async function auditLive(baseUrl, { tries = 4, wait = 60000 } = {}) {
+  const { createHash } = await import('node:crypto');
+  const sha = b => createHash('sha256').update(b).digest('hex').slice(0, 12);
+  const files = [...Object.values(LAYERS).map(l => l.file.replace(/^public\//, '')), 'map.html', 'sw.js'];
+  let bad = [];
+  for (let t = 0; t < tries; t++) {
+    bad = [];
+    for (const f of files) {
+      const local = readFileSync(new URL('public/' + f, ROOT));
+      try { const r = await fetch(baseUrl.replace(/\/?$/, '/') + f + '?audit=' + Date.now(), { headers: { 'Cache-Control': 'no-cache' } }); if (!r.ok) { bad.push(`${f} : HTTP ${r.status}`); continue; } const live = Buffer.from(await r.arrayBuffer()); if (sha(live) !== sha(local)) bad.push(`${f} : le site en ligne n'a pas la dernière version (${live.length} octets en ligne, ${local.length} dans le dépôt)`); }
+      catch (e) { bad.push(`${f} : ${e.message}`); }
+    }
+    if (!bad.length) break;
+    if (t < tries - 1) await new Promise(r => setTimeout(r, wait));
+  }
+  return { files, bad };
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const arg = k => (process.argv.find(a => a.startsWith('--' + k + '=')) || '').split('=').slice(1).join('=') || null;
+  if (arg('live')) {
+    const { files, bad } = await auditLive(arg('live'));
+    for (const b of bad) console.log('❌ ' + b);
+    console.log(bad.length ? `❌ site en ligne : ${bad.length} fichier(s) pas à jour` : `✅ site en ligne à jour (${files.length} fichiers comparés)`);
+    if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n### Site en ligne\n\n${bad.length ? bad.map(b => '- ❌ ' + b).join('\n') : '✅ à jour'}\n`);
+    if (process.argv.includes('--live-only')) process.exit(bad.length ? 1 : 0);
+  }
   const layer = arg('layer'), results = auditAll({ layers: layer ? [layer] : undefined, base: arg('base') }), md = report(results);
   console.log(md);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
