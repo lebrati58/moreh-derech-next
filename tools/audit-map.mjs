@@ -1,0 +1,188 @@
+// Robot de contrôle des calques de la carte : קברים, מוזיאונים, רחצה, עגלות קפה.
+// Il relit les fichiers produits par les robots de données et vérifie, sans rien modifier :
+//   1. la forme (ids uniques, coordonnées dans la zone, pas à Gaza, noms en hébreu : jamais deux langues sur un écran) ;
+//   2. la couverture : nombre de lieux par région (Golan, Nord, Centre, Jérusalem, Judée-Samarie, Sud) contre des planchers ;
+//   3. les « sentinelles » : des lieux connus qui doivent toujours être là (tools/audit-rules.json) ;
+//   4. la régression : rien ne disparaît en masse par rapport à la version précédente (git) ;
+//   5. la cohérence : hiloulot saisies à la main toutes présentes, dates hébraïques recalculées, horaires bien formés…
+// Erreur = le robot de données ne publie pas ; avertissement = à relire. Rapport en Markdown.
+// Usage : node tools/audit-map.mjs [--layer=graves|museums|swim|coffee] [--base=<réf git>] [--out=rapport.md]
+import { readFileSync, existsSync, appendFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { HE, inBox, inGaza, region, REGIONS, eastOfBorder, distM } from './geo-zone.mjs';
+
+const ROOT = new URL('../', import.meta.url);
+export const LAYERS = {
+  graves: { file: 'public/graves/graves.json', he: 'קברים', dupM: 300, dupError: true, generic: /^(קבר|קבר שייח|קבר שיח|מערת קבורה|קברים|מקאם)$/ },
+  museums: { file: 'public/museums/museums.json', he: 'מוזיאונים', dupM: 300, dupError: true, generic: /^(מוזיאון|המוזיאון)$/ },
+  swim: { file: 'public/swim/swim.json', he: 'רחצה', dupM: 300, dupError: false, generic: /^(בריכה|בריכת שחייה|בריכת השחייה|חוף|מעיין|בריכת שחיה)$/ },
+  coffee: { file: 'public/coffee/coffee.json', he: 'עגלות קפה', dupM: 100, dupError: false, generic: /^(עגלת קפה|קיוסק)$/ },
+};
+export const RULES = JSON.parse(readFileSync(new URL('tools/audit-rules.json', ROOT), 'utf8'));
+const AR = /[؀-ۿ]/, LAT = /[A-Za-z]/g;
+const nk = v => String(v || '').replace(/[֑-ׇ‎‏]/g, '').replace(/[.,;:'"׳״()\-־–—]/g, ' ').replace(/\s+/g, ' ').trim();
+const nameOf = p => p?.n?.he || p?.n?.name || p?.n?.en || p?.n?.ar || '?';
+const HM = ['tishrei', 'cheshvan', 'kislev', 'tevet', 'shevat', 'adar', 'adar1', 'adar2', 'nisan', 'iyar', 'sivan', 'tamuz', 'av', 'elul'];
+const HMK = [[/^adar ?(ii|2)/i, 'adar2'], [/^adar ?(i|1)\b/i, 'adar1'], [/^adar/i, 'adar'], [/^t[ie]?shr/i, 'tishrei'], [/^c?hesh?v/i, 'cheshvan'], [/^kisl/i, 'kislev'], [/^tev/i, 'tevet'], [/^she?vat/i, 'shevat'], [/^nis/i, 'nisan'], [/^iy/i, 'iyar'], [/^siv/i, 'sivan'], [/^tamm?uz/i, 'tamuz'], [/^av/i, 'av'], [/^elul/i, 'elul']];
+const HEB = new Intl.DateTimeFormat('en-u-ca-hebrew', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const hebDate = iso => { const ps = HEB.formatToParts(new Date(iso + 'T12:00:00Z')); const d = +ps.find(x => x.type === 'day').value, mn = ps.find(x => x.type === 'month').value; return { d, m: (HMK.find(([r]) => r.test(mn)) || [])[1] }; };
+const readJson = rel => JSON.parse(readFileSync(new URL(rel, ROOT), 'utf8'));
+export const readBase = (ref, rel) => { try { return JSON.parse(execFileSync('git', ['show', ref + ':' + rel], { cwd: fileURLToPath(ROOT), maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }).toString()); } catch { return null; } };
+const regionCounts = places => { const c = Object.fromEntries(Object.keys(REGIONS).map(k => [k, 0])); for (const p of places) c[region(p.lat, p.lon)]++; return c; };
+
+// ---------- contrôle d'un calque ----------
+// data : contenu du fichier ; base : version précédente (ou null) ; tables : fichiers saisis à la main (graves seulement)
+export function auditLayer(layer, data, { base = null, rules = RULES[layer] || {}, tables = null } = {}) {
+  const L = LAYERS[layer], E = [], W = [], err = (c, m) => E.push({ c, m }), warn = (c, m) => W.push({ c, m });
+  const places = Array.isArray(data?.places) ? data.places : null;
+  if (!places) { err('forme', 'fichier illisible ou sans liste « places »'); return { layer, errors: E, warnings: W, stats: { total: 0, regions: {} }, diff: null }; }
+  if (!/OpenStreetMap/.test(data.license || '')) err('forme', 'licence OpenStreetMap absente');
+  // 1. forme
+  const ids = new Set();
+  for (const p of places) {
+    const tag = `${nameOf(p)} [${p.id}]`;
+    if (!p.id || ids.has(p.id)) err('id', 'id absent ou en double : ' + tag); ids.add(p.id);
+    if (!HE.test(p.n?.he || '')) err('langue', 'pas de nom en hébreu : ' + tag);
+    else if (AR.test(p.n.he)) err('langue', 'lettres arabes dans le nom hébreu : ' + tag);
+    if (!inBox(p.lat, p.lon)) err('zone', 'coordonnées hors du cadre : ' + tag);
+    else if (inGaza(p.lat, p.lon)) err('zone', 'dans la bande de Gaza : ' + tag);
+    else if (eastOfBorder(p.lat, p.lon)) warn('zone', 'à l’est du Jourdain ? à vérifier : ' + tag + ' ' + p.lat + ',' + p.lon);
+    for (const [f, v] of [['city', p.city], ['at', p.at], ['bio.d', p.bio?.d]]) if (v && (AR.test(v) || !HE.test(v))) warn('langue', `champ affiché « ${f} » pas en hébreu : ${v} — ${tag}`);
+    if (p.bio?.x) { const lat = (p.bio.x.match(LAT) || []).length; if (!HE.test(p.bio.x) || lat > p.bio.x.length * 0.3) warn('langue', 'extrait « מי היה » en grande partie non hébreu : ' + tag); }
+    if (p.web && !/^https?:\/\/[^\s]+$/.test(p.web)) err('forme', 'adresse web invalide : ' + tag);
+    if (p.phone && !/^\+?\d{7,15}$/.test(p.phone.tel || '')) err('forme', 'téléphone invalide : ' + tag);
+  }
+  // 2. doublons : même nom à quelques centaines de mètres
+  const byName = new Map();
+  for (const p of places) { const k = nk(p.n?.he); if (!k || L.generic.test(k)) continue; (byName.get(k) || byName.set(k, []).get(k)).push(p); }
+  for (const [k, g] of byName) for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) if (distM(g[i], g[j]) < L.dupM) (L.dupError ? err : warn)('doublon', `« ${k} » deux fois à ${Math.round(distM(g[i], g[j]))} m : ${g[i].id} et ${g[j].id}`);
+  // 3. couverture
+  const regions = regionCounts(places);
+  if (rules.minTotal && places.length < rules.minTotal) err('couverture', `${places.length} lieux, plancher ${rules.minTotal}`);
+  for (const [r, min] of Object.entries(rules.minRegion || {})) if (regions[r] < min) err('couverture', `${REGIONS[r]} : ${regions[r]} lieux, plancher ${min}`);
+  // 4. sentinelles
+  for (const s of rules.sentinels || []) {
+    const rx = new RegExp(s.rx), hit = places.find(p => rx.test(p.n?.he || '') && distM(p, s) <= (s.km || 2) * 1000 && (!s.t || p.t === s.t));
+    if (!hit) (s.warn ? warn : err)('sentinelle', `lieu attendu absent : ${s.name} (${region(s.lat, s.lon)})`);
+  }
+  for (const s of rules.minType || []) { const n = places.filter(p => p.t === s.t && (!s.region || region(p.lat, p.lon) === s.region)).length; if (n < s.min) err('couverture', `type ${s.t}${s.region ? ' en ' + REGIONS[s.region] : ''} : ${n}, plancher ${s.min}`); }
+  // 5. régression contre la version précédente
+  let diff = null;
+  if (base?.places?.length) {
+    const B = base.places, bIds = new Map(B.map(p => [p.id, p]));
+    const same = (a, list) => list.some(b => b.id === a.id || (nk(b.n?.he) && nk(b.n?.he) === nk(a.n?.he) && distM(a, b) < 800));
+    const removed = B.filter(p => !ids.has(p.id) && !same(p, places)), added = places.filter(p => !bIds.has(p.id) && !same(p, B));
+    const bReg = regionCounts(B);
+    diff = { before: B.length, after: places.length, removed: removed.map(p => `${nameOf(p)} [${p.id}] (${region(p.lat, p.lon)})`), added: added.map(p => `${nameOf(p)} [${p.id}] (${region(p.lat, p.lon)})`), regionsBefore: bReg };
+    const maxDrop = rules.maxDrop ?? 0.05;
+    if (places.length < B.length * (1 - maxDrop)) err('régression', `total ${B.length} → ${places.length} (baisse de plus de ${Math.round(maxDrop * 100)} %)`);
+    for (const r of Object.keys(REGIONS)) if (bReg[r] >= 8 && regions[r] < bReg[r] * 0.85) err('régression', `${REGIONS[r]} : ${bReg[r]} → ${regions[r]} (baisse de plus de 15 %)`);
+    const maxRemoved = rules.maxRemoved ?? Math.max(10, Math.round(B.length * 0.04));
+    if (removed.length > maxRemoved) err('régression', `${removed.length} lieux retirés d’un coup (seuil ${maxRemoved}) — relire la liste`);
+    else if (removed.length) warn('régression', `${removed.length} lieu(x) retiré(s) : ` + diff.removed.slice(0, 12).join(' ; ') + (removed.length > 12 ? ' …' : ''));
+  }
+  // 6. contrôles propres à chaque calque
+  if (layer === 'graves') auditGraves(places, tables, err, warn);
+  if (layer === 'museums') auditMuseums(places, err, warn);
+  if (layer === 'swim') auditSwim(places, data, err, warn);
+  const stats = { total: places.length, regions };
+  if (layer === 'graves') Object.assign(stats, { juives: places.filter(p => p.rel === 'jewish').length, dates: places.filter(p => p.h).length, fiches: places.filter(p => p.bio).length });
+  if (layer === 'museums') Object.assign(stats, { horaires: places.filter(p => p.oh).length, téléphone: places.filter(p => p.phone).length, site: places.filter(p => p.web).length });
+  if (layer === 'swim') Object.assign(stats, { sources: places.filter(p => p.t === 'spring').length, 'baignade confirmée': places.filter(p => p.bath === 1).length, 'avec מציל': places.filter(p => p.guard === 1).length });
+  return { layer, errors: E, warnings: W, stats, diff };
+}
+
+function auditGraves(places, tables, err, warn) {
+  const RELS = ['jewish', 'muslim', 'christian', 'druze', 'bahai', 'samaritan', 'other', 'unknown'];
+  for (const p of places) {
+    const tag = `${nameOf(p)} [${p.id}]`;
+    if (!RELS.includes(p.rel)) err('religion', 'religion inconnue « ' + p.rel + ' » : ' + tag);
+    if (p.rel !== 'unknown' && !['tag', 'name', 'wikidata', 'wikipedia', 'check'].includes(p.relBy)) err('religion', 'origine de la religion absente : ' + tag);
+    if (p.h) {
+      if (p.rel !== 'jewish') err('hiloula', 'date hébraïque sur une tombe non juive : ' + tag);
+      if (!Number.isInteger(p.h.d) || p.h.d < 1 || p.h.d > 30 || !HM.includes(p.h.m) || !['h', 'y'].includes(p.h.k) || !/^[א-ת׳״]+ ב[א-ת]/.test(p.h.he || '')) err('hiloula', 'date mal formée : ' + tag);
+      // date calculée par le robot : on la recalcule à partir de la date civile du décès
+      if (p.h.auto) { if (!/^\d{4}-\d\d-\d\d$/.test(p.died || '')) err('hiloula', 'date calculée sans date de décès : ' + tag); else { const hd = hebDate(p.died); if (hd.d !== p.h.d || hd.m !== p.h.m) err('hiloula', `date calculée fausse (${p.died} → ${hd.d} ${hd.m}, fichier ${p.h.d} ${p.h.m}) : ${tag}`); } }
+    }
+    if (p.bio) { if (!p.bio.t || !['person', 'site'].includes(p.bio.k) || !(p.bio.d || p.bio.x)) err('fiche', 'fiche « מי היה » mal formée : ' + tag); if (p.rel !== 'jewish') err('fiche', 'fiche sur une tombe non juive : ' + tag); if ((p.bio.x || '').length > 430) err('fiche', 'extrait trop long : ' + tag); }
+    if (p.great && !p.who) err('forme', 'personnalité sans élément Wikidata : ' + tag);
+  }
+  if (!tables) return;
+  const keysOf = p => [p.id, p.wd && 'q' + p.wd.slice(1), p.who && 'q' + p.who.slice(1), ...(p.alt || [])].filter(Boolean);
+  const find = k => places.find(p => keysOf(p).includes(k));
+  // toute hiloula saisie à la main doit être sur la carte, avec exactement la date saisie
+  for (const [k, h] of Object.entries(tables.hiloula || {})) { const p = find(k); if (!p) err('hiloula', 'hiloula saisie à la main sans tombe sur la carte : ' + k); else if (!p.h || p.h.d !== h.d || p.h.m !== h.m || p.h.k !== h.k) err('hiloula', `date différente de la table (${h.d} ${h.m}) : ${nameOf(p)} [${p.id}]`); }
+  for (const [name, T] of [['religion', tables.religion], ['noms', tables.names]]) { const lost = Object.keys(T || {}).filter(k => !find(k)); if (lost.length) warn('tables', `table « ${name} » : ${lost.length} entrée(s) sans tombe (${lost.slice(0, 8).join(' ')}${lost.length > 8 ? ' …' : ''})`); }
+  // la même date traditionnelle pour deux tombes du même tsadik est normale ; deux hiloulot différentes au même endroit ne l'est pas
+  const hs = places.filter(p => p.h && !p.h.auto);
+  for (let i = 0; i < hs.length; i++) for (let j = i + 1; j < hs.length; j++) if (nk(hs[i].n.he) === nk(hs[j].n.he) && (hs[i].h.d !== hs[j].h.d || hs[i].h.m !== hs[j].h.m)) warn('hiloula', `même nom, deux dates : ${nameOf(hs[i])} (${hs[i].h.he} / ${hs[j].h.he})`);
+}
+
+function auditMuseums(places, err, warn) {
+  const TYPES = ['history', 'archaeology', 'art', 'military', 'holocaust', 'science', 'nature', 'children', 'transport', 'religion', 'other'];
+  for (const p of places) {
+    const tag = `${nameOf(p)} [${p.id}]`;
+    if (!TYPES.includes(p.t)) err('type', 'type inconnu « ' + p.t + ' » : ' + tag);
+    if (p.t !== 'other' && !['tag', 'name', 'wikidata'].includes(p.tBy)) err('type', 'origine du type absente : ' + tag);
+    if (p.oh) {
+      const D = p.oh.days;
+      if (!Array.isArray(D) || D.length !== 7) { err('horaires', 'horaires sans 7 jours : ' + tag); continue; }
+      let open = 0;
+      for (const iv of D) { let last = '';
+        for (const x of iv) { if (!Array.isArray(x) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(x[0]) || !/^(([01]\d|2[0-3]):[0-5]\d|24:00)$/.test(x[1]) || x[0] >= x[1]) { err('horaires', 'plage horaire invalide ' + JSON.stringify(x) + ' : ' + tag); continue; }
+          if (x[0] < last) err('horaires', 'plages qui se chevauchent : ' + tag); last = x[1]; open++; } }
+      if (!open) warn('horaires', 'fermé les 7 jours ? à vérifier : ' + tag);
+      if (p.ohBy === 'web' && (!/^https?:\/\//.test(p.ohUrl || '') || !/^\d{4}-\d\d-\d\d$/.test(p.ohDate || ''))) err('horaires', 'horaires lus sur le site sans lien ni date : ' + tag);
+      // un musée ouvert avant 6 h, ou plus de 16 h d'affilée, est presque toujours une erreur de lecture
+      if (D.some(iv => iv.some(x => x[0] < '06:00' || (+x[1].slice(0, 2) - +x[0].slice(0, 2)) > 16)) && !D.every(iv => iv.length === 1 && iv[0][0] === '00:00')) warn('horaires', 'horaires inhabituels, à vérifier : ' + tag);
+    }
+  }
+}
+
+function auditSwim(places, data, err, warn) {
+  const TYPES = ['sea', 'kinneret', 'deadsea', 'spring', 'pool', 'other'];
+  const c = {};
+  for (const p of places) {
+    const tag = `${nameOf(p)} [${p.id}]`; c[p.t] = (c[p.t] || 0) + 1;
+    if (!TYPES.includes(p.t)) err('type', 'type inconnu « ' + p.t + ' » : ' + tag);
+    if (p.t === 'spring' && ![0, 1].includes(p.bath)) err('forme', 'source sans indication de baignade : ' + tag);
+    if (p.t === 'sea' && p.lon > 35.02 && p.lat > 29.7) err('type', 'classé « ים » loin de la mer : ' + tag);
+    if (p.t === 'kinneret' && distM(p, { lat: 32.82, lon: 35.59 }) > 16000) err('type', 'classé « כנרת » loin du lac : ' + tag);
+    if (p.t === 'deadsea' && (p.lat > 31.80 || p.lat < 30.9 || p.lon < 35.3)) err('type', 'classé « ים המלח » loin de la mer Morte : ' + tag);
+    if (p.guard != null && ![0, 1].includes(p.guard)) err('forme', 'champ מציל invalide : ' + tag);
+  }
+  for (const [t, n] of Object.entries(data.counts || {})) if (c[t] !== n) err('forme', `compteur « ${t} » faux : ${n} annoncés, ${c[t] || 0} réels`);
+}
+
+// ---------- rapport ----------
+export function report(results) {
+  const R = Object.keys(REGIONS), L = [];
+  L.push('## 🔎 Contrôle des calques de la carte', '');
+  L.push('| Calque | Total | ' + R.map(r => REGIONS[r].split(' ')[0]).join(' | ') + ' | Erreurs | À relire |', '|---|---|' + R.map(() => '---').join('|') + '|---|---|');
+  for (const x of results) { const b = x.diff; L.push(`| ${LAYERS[x.layer].he} | ${x.stats.total}${b ? ` (avant ${b.before})` : ''} | ` + R.map(r => x.stats.regions[r] ?? 0).map((n, i) => b && b.regionsBefore[R[i]] !== n ? `${n} (${n - b.regionsBefore[R[i]] > 0 ? '+' : ''}${n - b.regionsBefore[R[i]]})` : n).join(' | ') + ` | ${x.errors.length ? '❌ ' + x.errors.length : '✅ 0'} | ${x.warnings.length} |`); }
+  for (const x of results) {
+    L.push('', `### ${LAYERS[x.layer].he}`, '', Object.entries(x.stats).filter(([k]) => !['total', 'regions'].includes(k)).map(([k, v]) => `${k} : ${v}`).join(' · '));
+    if (x.diff) { if (x.diff.added.length) L.push('', `**Ajoutés (${x.diff.added.length})** : ` + x.diff.added.slice(0, 60).join(' ; ') + (x.diff.added.length > 60 ? ' …' : '')); if (x.diff.removed.length) L.push('', `**Retirés (${x.diff.removed.length})** : ` + x.diff.removed.slice(0, 60).join(' ; ') + (x.diff.removed.length > 60 ? ' …' : '')); }
+    if (x.errors.length) L.push('', '**❌ Erreurs**', '', ...x.errors.slice(0, 60).map(e => `- [${e.c}] ${e.m}`), ...(x.errors.length > 60 ? [`- … et ${x.errors.length - 60} autres`] : []));
+    if (x.warnings.length) L.push('', '**⚠️ À relire**', '', ...x.warnings.slice(0, 40).map(e => `- [${e.c}] ${e.m}`), ...(x.warnings.length > 40 ? [`- … et ${x.warnings.length - 40} autres`] : []));
+  }
+  return L.join('\n') + '\n';
+}
+export const gravesTables = () => { const t = f => { const j = readJson('tools/' + f); delete j._doc; return j; }; return { hiloula: t('graves-hiloula.json'), religion: t('graves-religion.json'), names: t('graves-names.json') }; };
+export function auditAll({ layers = Object.keys(LAYERS), base = null } = {}) {
+  return layers.map(k => { const f = LAYERS[k].file; if (!existsSync(new URL(f, ROOT))) return { layer: k, errors: [{ c: 'forme', m: 'fichier absent : ' + f }], warnings: [], stats: { total: 0, regions: {} }, diff: null };
+    return auditLayer(k, readJson(f), { base: base ? readBase(base, f) : null, tables: k === 'graves' ? gravesTables() : null }); });
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const arg = k => (process.argv.find(a => a.startsWith('--' + k + '=')) || '').split('=').slice(1).join('=') || null;
+  const layer = arg('layer'), results = auditAll({ layers: layer ? [layer] : undefined, base: arg('base') }), md = report(results);
+  console.log(md);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
+  if (arg('out')) writeFileSync(arg('out'), md);
+  for (const x of results) for (const e of x.errors.slice(0, 10)) console.log(`::error title=contrôle ${x.layer}::[${e.c}] ${e.m}`);
+  const nE = results.reduce((s, x) => s + x.errors.length, 0);
+  console.log(nE ? `❌ ${nE} erreur(s)` : '✅ aucun défaut bloquant');
+  process.exit(nE ? 1 : 0);
+}

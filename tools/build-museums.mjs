@@ -1,15 +1,12 @@
 // Construit public/museums/museums.json : calque « מוזיאונים » de la carte.
 // Sources : OpenStreetMap (ODbL) — tourism=museum ; Wikidata (CC0) — musées (Q33506 et sous-classes) avec coordonnées.
-// Zone : Israël, Judée-Samarie, Golan. Seuls les musées qui ont un nom en hébreu sont gardés (la carte est en hébreu).
+// Zone : Israël, Judée-Samarie, Golan ; hors zone : Gaza, Jordanie, Liban (tools/geo-zone.mjs). Seuls les musées qui ont un nom en hébreu sont gardés (la carte est en hébreu).
 // Type (filtre) : étiquette OSM « museum= », sinon déduit du nom (marqué tBy:'name'), sinon « אחר ».
 // Usage : node tools/build-museums.mjs   (Internet ; exécuté par .github/workflows/museums.yml)
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
-const UA = 'MorehDerechNext/1.0 (https://github.com/lebrati58/moreh-derech-next)';
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const BOX = { s: 29.45, n: 33.36, w: 34.2, e: 35.92 };
-const HE = /[א-ת]/;
+import { UA, sleep, HE, overpass, elPos, inZone, distM } from './geo-zone.mjs';
 const nk = v => String(v || '').replace(/[֑-ׇ]/g, '').replace(/[.,;:'"׳״()\-־–—]/g, ' ').replace(/^(ה?מוזיאון|museum|the)\s+/i, '').replace(/\s+/g, ' ').trim().toLowerCase();
-const dist = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 94000);
+const dist = distM;
 
 // ---------- heures d'ouverture : syntaxe OSM simple → par jour (0 = dimanche … 6 = samedi) ----------
 // Renvoie { days: [[[ouverture, fermeture]…] | [] (fermé)] ×7, ph } ou null si la règle est trop complexe (dates, mois, semaines…).
@@ -38,21 +35,8 @@ const parseOH = raw => {
 const telIL = v => { const d = String(v || '').split(/[;,]/)[0].replace(/[^\d+]/g, ''); if (d.length < 7) return null; const loc = d.startsWith('+972') ? '0' + d.slice(4) : d.startsWith('972') ? '0' + d.slice(3) : d; return { tel: d.startsWith('0') ? '+972' + d.slice(1) : d, show: loc.replace(/^(0(?:5\d|7\d))(\d{3})(\d{4})$/, '$1-$2-$3').replace(/^(0[2-489])(\d{3})(\d{4})$/, '$1-$2-$3').replace(/^(1[57]00)(\d{3})(\d{3})$/, '$1-$2-$3') }; };
 
 // ---------- OpenStreetMap ----------
-// Judée-Samarie : demandée aussi par ses coordonnées (31.34,34.88,32.56,35.56), car la zone OSM « PS » ne renvoie rien.
-const q = `[out:json][timeout:240];
-(area["ISO3166-1"="IL"][admin_level=2];area["ISO3166-1"="PS"][admin_level=2];)->.a;
-(nwr["tourism"="museum"](area.a);nwr["tourism"="museum"](31.34,34.88,32.56,35.56);nwr["tourism"="museum"](32.55,35.58,33.35,35.92););
-out center tags;`;
-let j = null;
-for (let round = 0; round < 4 && !j; round++) for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']) {
-  try {
-    const r = await fetch(ep, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
-    if (!r.ok) { console.log('HTTP', r.status, ep); await sleep(8000); continue; }
-    const t = await r.json(); if ((t.elements || []).length > 50) { j = t; console.log('OK', ep, t.elements.length); break; }
-    console.log('trop peu', ep, (t.elements || []).length, t.remark || '');
-  } catch (e) { console.log(ep, e.message); await sleep(8000); }
-}
-if (!j) { console.error('Overpass indisponible'); process.exit(1); }
+const { elements, abroad } = await overpass(['nwr["tourism"="museum"]'], { min: 50, label: 'museums' });
+const j = { elements };
 
 // type : étiquette OSM museum=* → catégorie du filtre
 const OSMT = { history: 'history', local: 'history', heritage: 'history', archaeological: 'archaeology', art: 'art', military: 'military', war: 'military', science: 'science', technology: 'science', natural_history: 'nature', nature: 'nature', children: 'children', railway: 'transport', transport: 'transport', aviation: 'transport', maritime: 'transport', holocaust: 'holocaust', religion: 'religion', ethnography: 'history', open_air: 'history' };
@@ -74,8 +58,8 @@ const byName = s => {
 const NOTMUS = /סינמטק|ארכיון|ספרי[יה] לקולנוע|שירות הסרטים|מדיטק|cinematheque|archive/i;
 const seen = new Map(), out = []; let noHe = 0;
 for (const el of j.elements) {
-  const t = el.tags || {}, lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
-  if (lat == null || lat < BOX.s || lat > BOX.n || lon < BOX.w || lon > BOX.e) continue;
+  const t = el.tags || {}, pos = elPos(el); if (!pos) continue;
+  const { lat, lon } = pos;
   const n = { he: t['name:he'] || (HE.test(t.name || '') ? t.name : ''), en: t['name:en'] || '', name: t.name || '' };
   const all = [n.he, n.en, n.name].filter(Boolean).join(' | ');
   if (!all) continue;
@@ -114,7 +98,7 @@ let wAdded = 0, wEnriched = 0;
 if (W) {
   const items = new Map();
   for (const b of W.results.bindings) {
-    const qid = b.item.value.split('/').pop(), m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(b.coord.value); if (!m) continue;
+    const qid = b.item.value.split('/').pop(), m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(b.coord.value); if (!m || !inZone(+m[2], +m[1])) continue;
     const it = items.get(qid) || { qid, lat: +m[2], lon: +m[1], he: b.he?.value || '', en: b.en?.value || '', art: b.art ? decodeURIComponent(b.art.value.split('/wiki/').pop()).replace(/_/g, ' ') : '', types: new Set() };
     if (b.type) it.types.add(b.type.value.split('/').pop()); if (b.web && !it.web) it.web = b.web.value; if (b.tel && !it.tel) it.tel = b.tel.value; items.set(qid, it);
   }

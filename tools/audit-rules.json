@@ -1,0 +1,7 @@
+{
+  "_doc": "Règles du robot de contrôle (tools/audit-map.mjs). minTotal / minRegion : planchers (environ 75 % de ce qui a été constaté). sentinels : lieux connus qui doivent toujours être présents (rx = expression cherchée dans le nom hébreu, à moins de km kilomètres du point). warn:true = signalé sans bloquer.",
+  "graves": {},
+  "museums": {},
+  "swim": {},
+  "coffee": {}
+}

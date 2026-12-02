@@ -1,33 +1,22 @@
 // Construit public/graves/graves.json : calque « קברים » de la carte (tombes et tombeaux de saints, toutes religions).
 // Source : OpenStreetMap (ODbL) — historic=tomb, et lieux de culte dont le nom dit « tombe » / « maqam ».
-// Zone : Israël, territoires palestiniens (Judée-Samarie, où sont Rachel, Makhpéla, Joseph…) et plateau du Golan.
+// Zone : Israël, Judée-Samarie (où sont Rachel, Makhpéla, Joseph…) et Golan ; hors zone : Gaza, Jordanie, Liban (tools/geo-zone.mjs).
+// Seules les tombes qui ont un nom en hébreu sont gardées (la carte est en hébreu) ; les autres sont comptées et listées dans le journal.
 // Religion : le tag OSM « religion » ; sinon déduite du nom (mots-clés), et alors marquée relBy:'name' ; sinon « non précisée ».
 // Usage : node tools/build-graves.mjs   (Internet ; exécuté par .github/workflows/graves.yml)
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
-const UA = 'MorehDerechNext/1.0 (https://github.com/lebrati58/moreh-derech-next)';
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+import { UA, sleep, BOX, HE, overpass, elPos, inZone, distM } from './geo-zone.mjs';
 const NAMERX = 'קבר|מקאם|Tomb|Maqam|Kever|Qabr|مقام|قبر|ضريح';
 // noms qui désignent une tombe, quelle que soit l'étiquette OSM (beaucoup de קברי צדיקים et de maqams ne sont pas « historic=tomb »)
 const STARTRX = '^(קבר |קברי |ציון |מקאם |נבי |נבי-|Tomb of|Tombs of|Kever |Kivrei |Maqam |Nabi |Nebi |مقام |ضريح |قبر )';
-// Judée-Samarie : demandée aussi par ses coordonnées (31.34,34.88,32.56,35.56), car la zone OSM « PS » ne renvoie rien.
-const q = `[out:json][timeout:240];
-(area["ISO3166-1"="IL"][admin_level=2];area["ISO3166-1"="PS"][admin_level=2];)->.a;
-(nwr["historic"="tomb"](area.a);nwr["historic"="tomb"](31.34,34.88,32.56,35.56);nwr["historic"="tomb"](32.55,35.58,33.35,35.92);
- nwr["amenity"="place_of_worship"]["name"~"${NAMERX}"](area.a);nwr["amenity"="place_of_worship"]["name"~"${NAMERX}"](31.34,34.88,32.56,35.56);nwr["amenity"="place_of_worship"]["name"~"${NAMERX}"](32.55,35.58,33.35,35.92);
- nwr["historic"~"^(memorial|archaeological_site)$"]["name"~"קבר |^Tomb of|Kever |مقام"](area.a);nwr["historic"~"^(memorial|archaeological_site)$"]["name"~"קבר |^Tomb of|Kever |مقام"](31.34,34.88,32.56,35.56);
-nwr["name"~"${STARTRX}"](area.a);nwr["name"~"${STARTRX}"](31.34,34.88,32.56,35.56);nwr["name:he"~"^(קבר |קברי |ציון |מקאם |נבי )"](area.a);nwr["name:he"~"^(קבר |קברי |ציון |מקאם |נבי )"](31.34,34.88,32.56,35.56);nwr["name"~"${STARTRX}"](32.55,35.58,33.35,35.92);
-);
-out center tags;`;
-let j = null;
-for (let round = 0; round < 4 && !j; round++) for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']) {
-  try {
-    const r = await fetch(ep, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
-    if (!r.ok) { console.log('HTTP', r.status, ep); await sleep(8000); continue; }
-    const t = await r.json(); if ((t.elements || []).length > 50) { j = t; console.log('OK', ep, t.elements.length); break; }
-    console.log('trop peu', ep, (t.elements || []).length, t.remark || '');
-  } catch (e) { console.log(ep, e.message); await sleep(8000); }
-}
-if (!j) { console.error('Overpass indisponible'); process.exit(1); }
+const { elements, abroad } = await overpass([
+  'nwr["historic"="tomb"]',
+  `nwr["amenity"="place_of_worship"]["name"~"${NAMERX}"]`,
+  'nwr["historic"~"^(memorial|archaeological_site)$"]["name"~"קבר |^Tomb of|Kever |مقام"]',
+  `nwr["name"~"${STARTRX}"]`,
+  'nwr["name:he"~"^(קבר |קברי |ציון |מקאם |נבי )"]',
+], { min: 50, label: 'graves' });
+const j = { elements };
 
 const REL = { jewish: 'jewish', muslim: 'muslim', christian: 'christian', druze: 'druze', bahai: 'bahai', samaritan: 'samaritan' };
 // déduction par le nom (seulement si le tag religion manque) : prudente, et signalée dans la fiche
@@ -40,12 +29,15 @@ const byName = s => {
   if (/(^|\| )(קבר|קברי|ציון|ציונו של|מערת קבורת) [א-ת]/.test(s)) return 'jewish';
   return null;
 };
-const BOX = { s: 29.45, n: 33.36, w: 34.2, e: 35.92 };
 const nk = v => String(v || '').replace(/[\u0591-\u05C7]/g, '').replace(/[.,;:'"׳״()\-־–—]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
-const seen = new Map(), out = [], skipped = { noname: 0, cemetery: 0, dup: 0, box: 0 };
+const seen = new Map(), out = [], skipped = { noname: 0, cemetery: 0, dup: 0, box: 0, notTomb: 0, nohe: 0, abroad: abroad ?? 0 };
+// un nom qui commence par « נבי / מקאם / קבר » peut être une rue, un village, un commerce : seules les vraies tombes passent
+const notTomb = t => (t.highway || t.office || t.shop || t.place || t.boundary || t.railway || t.public_transport || t.waterway || /^(peak|spring|wood|valley)$/.test(t.natural || '')) && t.historic !== 'tomb';
 for (const el of j.elements) {
-  const t = el.tags || {}, lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
-  if (lat == null || lat < BOX.s || lat > BOX.n || lon < BOX.w || lon > BOX.e) { skipped.box++; continue; }
+  const t = el.tags || {}, pos = elPos(el);
+  if (!pos) { skipped.box++; continue; }
+  const { lat, lon } = pos;
+  if (notTomb(t)) { skipped.notTomb++; continue; }
   const n = { he: t['name:he'] || '', en: t['name:en'] || '', ar: t['name:ar'] || '', fr: t['name:fr'] || '', ru: t['name:ru'] || '', name: t.name || '' };
   if (!n.he && !n.en && !n.name && !n.ar) { skipped.noname++; continue; }
   if (t.landuse === 'cemetery' || t.amenity === 'grave_yard') { skipped.cemetery++; continue; }
@@ -57,7 +49,7 @@ for (const el of j.elements) {
   if (!rel) { rel = byName(all); relBy = rel ? 'name' : null; }
   const key = t.wikidata || nk(n.he || n.name || n.en || n.ar);
   const prev = seen.get(key);
-  if (prev && Math.hypot((prev.lat - lat) * 111000, (prev.lon - lon) * 94000) < 300) { skipped.dup++; if (!prev.rel && rel) { prev.rel = rel; prev.relBy = relBy; } continue; }
+  if (prev && Math.hypot((prev.lat - lat) * 111000, (prev.lon - lon) * 94000) < 300) { skipped.dup++; (prev.alt || (prev.alt = [])).push(el.type[0] + el.id); if (prev.rel === 'unknown' && rel) { prev.rel = rel; prev.relBy = relBy; } continue; }
   const o = { id: el.type[0] + el.id, lat: +lat.toFixed(5), lon: +lon.toFixed(5), n: Object.fromEntries(Object.entries(n).filter(([, v]) => v)), rel: rel || 'unknown' };
   if (relBy) o.relBy = relBy;
   if (t.tomb) o.tomb = t.tomb;
@@ -88,6 +80,7 @@ if (W) {
   for (const b of W.results.bindings) {
     const qid = b.item.value.split('/').pop(), m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(b.coord.value); if (!m) continue;
     const lon = +m[1], lat = +m[2];
+    if (!inZone(lat, lon)) continue; // hors cadre ou Gaza
     // Syrie (Q858) : seulement le Golan
     const it = items.get(qid) || { qid, lat, lon, he: '', en: '', ar: '', rels: new Set() };
     if (b.he) it.he = b.he.value; if (b.en) it.en = b.en.value; if (b.ar) it.ar = b.ar.value;
@@ -114,8 +107,7 @@ if (W) {
 } else console.log('::warning title=graves::Wikidata indisponible — OSM seul');
 // ---------- modèle Wikipédia « קברי צדיקים בארץ ישראל » (lu par tools/wiki-kevarim.mjs) ----------
 let tpl = null; try { tpl = JSON.parse(await readFile(new URL('../public/graves/wiki-template.json', import.meta.url), 'utf8')); } catch { console.log('wiki-template.json absent'); }
-const inBox = (lat, lon) => lat != null && lat > BOX.s && lat < BOX.n && lon > BOX.w && lon < BOX.e;
-const dist = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 94000);
+const inBox = inZone, dist = distM;
 let tAdded = 0, tMatched = 0; const tSkipped = [];
 if (tpl) for (const p of tpl.pages) {
   if (!/^(קבר|קברי|מערת|נבי|ציון|גבעת)/.test(p.title)) continue; // villes, régions, cimetières : hors sujet
@@ -154,7 +146,7 @@ if (PW) {
     const qid = b.p.value.split('/').pop(); if (ppl.has(qid)) continue;
     if (b.jew.value !== 'true' && b.isr.value !== 'true') continue;
     if (EXCL.has(b.he.value)) continue;
-    const m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(b.coord.value); if (!m) continue;
+    const m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(b.coord.value); if (!m || !inZone(+m[2], +m[1])) continue;
     ppl.set(qid, { qid, he: b.he.value, place: b.place.value.split('/').pop(), placeHe: b.placeHe?.value || '', lat: +m[2], lon: +m[1], links: +b.links.value,
       died: b.died && b.prec?.value === '11' && /Q1985727$/.test(b.cal?.value || '') ? b.died.value : null, art: b.art ? decodeURIComponent(b.art.value.split('/wiki/').pop()).replace(/_/g, ' ') : null, rabbi: b.rabbi.value === 'true', jew: b.jew.value === 'true' });
   }
@@ -176,12 +168,31 @@ if (PW) {
   }
   console.log('grands d\'Israël :', ppl.size, 'personnes ; reconnues', gMatched, '; ajoutées', gAdded);
 } else console.log('::warning title=graves::Wikidata personnes indisponible');
+// Les tables faites à la main sont indexées par id ; l'id d'une tombe change quand OSM et Wikidata se rejoignent (ex. קבר רחל) :
+// on cherche donc aussi par élément Wikidata (« q2424300 » ↔ wd Q2424300).
+// « alt » : ids des doublons fusionnés dans cette tombe.
+const keysOf = o => [o.id, o.wd && 'q' + o.wd.slice(1), o.who && 'q' + o.who.slice(1), ...(o.alt || [])].filter(Boolean);
+const tbl = (T, o) => { for (const k of keysOf(o)) if (T[k] !== undefined) return T[k]; };
+const used = new Set(), tblUse = (T, o) => { let v; for (const k of keysOf(o)) if (T[k] !== undefined) { used.add(k); if (v === undefined) v = T[k]; } return v; };
 // nom hébreu pour les tombes qui n'en ont pas (tools/graves-names.json)
 const NAMES = JSON.parse(await readFile(new URL('./graves-names.json', import.meta.url), 'utf8')); delete NAMES._doc;
-for (const o of out) if (NAMES[o.id] && !/[א-ת]/.test(o.n.he || '')) o.n.he = NAMES[o.id];
+for (const o of out) { const nm = tbl(NAMES, o); if (nm && !HE.test(o.n.he || '')) o.n.he = nm; }
+// le nom affiché est toujours en hébreu : « name » s'il est en hébreu, sinon la tombe est écartée (comptée et listée)
+const noHe = [];
+for (const o of out) { if (!HE.test(o.n.he || '') && HE.test(o.n.name || '')) o.n.he = o.n.name.replace(/[\u200e\u200f]/g, '').trim(); if (!HE.test(o.n.he || '')) noHe.push(o); }
+if (noHe.length) { skipped.nohe = noHe.length; console.log('sans nom hébreu (écartées) :', noHe.map(o => (o.n.name || o.n.en || o.n.ar) + ' [' + o.id + ']').join(' | ')); for (const o of noHe) out.splice(out.indexOf(o), 1); }
+// doublons : même nom hébreu à moins de 500 m (ex. un point et un bâtiment pour קבר רחל) → une seule tombe, la mieux renseignée
+{ const rich = o => (o.wd ? 4 : 0) + (o.wp ? 2 : 0) + (o.who ? 2 : 0) + (o.relBy === 'tag' ? 1 : 0) + (o.src ? 0 : 1);
+  for (let i = 0; i < out.length; i++) for (let k = out.length - 1; k > i; k--) { const a = out[i], b = out[k];
+    if (nk(a.n.he) !== nk(b.n.he) || dist(a, b) > 500 || /^(קבר|מערת קבורה|קבר שייח|קבר שיח)$/.test(nk(a.n.he))) continue;
+    const [keep, drop] = rich(b) > rich(a) ? [b, a] : [a, b];
+    for (const f of ['wd', 'wp', 'who', 'died', 'tomb', 'denom', 'tpl', 'at']) if (keep[f] == null && drop[f] != null) keep[f] = drop[f];
+    if (keep.rel === 'unknown' && drop.rel !== 'unknown') { keep.rel = drop.rel; keep.relBy = drop.relBy; }
+    keep.alt = [...new Set([...(keep.alt || []), drop.id, ...(drop.alt || [])])];
+    out[i] = keep; out.splice(k, 1); skipped.dup++; } }
 // religion vérifiée à la main (tools/graves-religion.json) pour les tombes restées « non précisée »
 const REL2 = JSON.parse(await readFile(new URL('./graves-religion.json', import.meta.url), 'utf8')); delete REL2._doc;
-for (const o of out) if (REL2[o.id] && (o.rel === 'unknown' || o.relBy === 'name')) { o.rel = REL2[o.id]; o.relBy = 'check'; }
+for (const o of out) { const r2 = tbl(REL2, o); if (r2 && (o.rel === 'unknown' || o.relBy === 'name')) { o.rel = r2; o.relBy = 'check'; } }
 // date hébraïque du décès, calculée (décès après 1900, date au jour près, calendrier grégorien), si pas déjà dans graves-hiloula.json
 for (const o of out) { if (!o.died || o.h || o.rel !== 'jewish') continue; const y = +o.died.slice(0, 4); if (y < 1900) continue; const hd = hebDate(o.died.slice(0, 10) + 'T12:00:00Z'); if (hd) o.hAuto = { ...hd, k: o._rabbi ? 'h' : 'y' }; }
 for (const o of out) delete o._rabbi;
@@ -189,8 +200,10 @@ for (const o of out) delete o._rabbi;
 const HIL = JSON.parse(await readFile(new URL('./graves-hiloula.json', import.meta.url), 'utf8')); delete HIL._doc;
 const HM = { tishrei: 'תשרי', cheshvan: 'חשוון', kislev: 'כסלו', tevet: 'טבת', shevat: 'שבט', adar: 'אדר', adar1: 'אדר א׳', adar2: 'אדר ב׳', nisan: 'ניסן', iyar: 'אייר', sivan: 'סיוון', tamuz: 'תמוז', av: 'אב', elul: 'אלול' };
 const gem = n => { if (n === 15) return 'ט״ו'; if (n === 16) return 'ט״ז'; const s = (n >= 30 ? 'ל' : n >= 20 ? 'כ' : n >= 10 ? 'י' : '') + (n % 10 ? 'אבגדהוזחט'[n % 10 - 1] : ''); return s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳'; };
-for (const o of out) { const h = HIL[o.id] || o.hAuto; delete o.hAuto; if (h) o.h = { ...h, he: gem(h.d) + ' ב' + HM[h.m], ...(HIL[o.id] ? {} : { auto: 1 }) }; }
-const lost = Object.keys(HIL).filter(id => !out.some(o => o.id === id)); if (lost.length) console.log('hiloula sans tombe (id changé ?)', lost.join(' '));
+for (const o of out) { const hm = tblUse(HIL, o), h = hm || o.hAuto; delete o.hAuto; if (h) o.h = { ...h, he: gem(h.d) + ' ב' + HM[h.m], ...(hm ? {} : { auto: 1 }) }; }
+// une date de hiloula saisie à la main ne doit jamais se perdre : si sa tombe a disparu, le robot s'arrête et les données en place sont gardées
+const lost = Object.keys(HIL).filter(id => !used.has(id));
+if (lost.length) { console.error('::error title=graves::hiloula sans tombe (id changé ?) : ' + lost.join(' ') + ' — données gardées'); process.exit(1); }
 const counts = {}; for (const o of out) counts[o.rel] = (counts[o.rel] || 0) + 1;
 // sécurité : un serveur Overpass renvoie parfois une liste incomplète ; on ne remplace pas les données par bien moins
 try { const prev = JSON.parse(await readFile(new URL('../public/graves/graves.json', import.meta.url), 'utf8')); if (out.length < prev.places.length * 0.95) { console.error('::error title=graves::liste incomplète (' + out.length + ' contre ' + prev.places.length + ') : données gardées'); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
