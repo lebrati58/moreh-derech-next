@@ -30,7 +30,7 @@ const byName = s => {
   return null;
 };
 const nk = v => String(v || '').replace(/[\u0591-\u05C7]/g, '').replace(/[.,;:'"׳״()\-־–—]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
-const notTombLog = [];
+const notTombLog = [], stops = [];
 const seen = new Map(), out = [], skipped = { noname: 0, cemetery: 0, dup: 0, box: 0, notTomb: 0, nohe: 0, abroad: abroad ?? 0 };
 // un nom qui commence par « נבי / מקאם / קבר » peut être une rue, un village, un commerce : seules les vraies tombes passent
 const notTomb = t => (t.highway || t.office || t.shop || /^(city|town|village|hamlet|suburb|neighbourhood|quarter|isolated_dwelling)$/.test(t.place || '') || t.boundary || t.railway || t.public_transport || t.waterway || /^(peak|spring|wood|valley)$/.test(t.natural || '')) && t.historic !== 'tomb';
@@ -38,6 +38,8 @@ for (const el of j.elements) {
   const t = el.tags || {}, pos = elPos(el);
   if (!pos) { skipped.box++; continue; }
   const { lat, lon } = pos;
+  // arrêt de bus nommé d'après une tombe (« קבר רבי עקיבא ») : gardé de côté ; il servira d'emplacement approché si la tombe elle-même n'est pas dans OSM
+  if (notTomb(t) && (t.highway === 'bus_stop' || t.public_transport) && /^(קבר|מקאם) [א-ת]/.test(t['name:he'] || t.name || '')) { stops.push({ id: el.type[0] + el.id, lat: +lat.toFixed(5), lon: +lon.toFixed(5), he: (t['name:he'] || t.name).trim() }); continue; }
   if (notTomb(t)) { skipped.notTomb++; notTombLog.push((t['name:he'] || t.name) + ' [' + el.type[0] + el.id + ' ' + ['highway', 'office', 'shop', 'place', 'boundary', 'railway', 'public_transport', 'waterway', 'natural'].filter(k => t[k]).map(k => k + '=' + t[k]).join(',') + ']'); continue; }
   const n = { he: t['name:he'] || '', en: t['name:en'] || '', ar: t['name:ar'] || '', fr: t['name:fr'] || '', ru: t['name:ru'] || '', name: t.name || '' };
   if (!n.he && !n.en && !n.name && !n.ar) { skipped.noname++; continue; }
@@ -170,6 +172,15 @@ if (PW) {
   }
   console.log('grands d\'Israël :', ppl.size, 'personnes ; reconnues', gMatched, '; ajoutées', gAdded);
 } else console.log('::warning title=graves::Wikidata personnes indisponible');
+// ---------- tombes absentes d'OSM et de Wikidata, mais dont un arrêt de bus voisin porte le nom : emplacement approché, signalé dans la fiche ----------
+{ const core = v => nk(String(v || '').replace(/^(קבר|מקאם|ציון)\s+/, '')); let n = 0; const names = [];
+  for (const s of stops) {
+    const c = core(s.he);
+    if (out.some(o => dist(o, s) < 500 || (dist(o, s) < 2000 && [o.n.he, o.n.name].some(v => v && (core(v).includes(c) || c.includes(core(v))))))) continue; // la tombe est déjà sur la carte
+    const rel = byName(s.he);
+    out.push({ id: s.id, lat: s.lat, lon: s.lon, n: { he: s.he }, rel: rel || 'unknown', ...(rel ? { relBy: 'name' } : {}), approx: 1 }); n++; names.push(s.he);
+  }
+  if (stops.length) console.log('arrêts de bus au nom d’une tombe :', stops.length, '; tombes placées ainsi (emplacement approché) :', n, names.join(' | ')); }
 // Les tables faites à la main sont indexées par id ; l'id d'une tombe change quand OSM et Wikidata se rejoignent (ex. קבר רחל) :
 // on cherche donc aussi par élément Wikidata (« q2424300 » ↔ wd Q2424300).
 // « alt » : ids des doublons fusionnés dans cette tombe.

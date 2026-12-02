@@ -87,7 +87,7 @@ export function auditLayer(layer, data, { base = null, rules = RULES[layer] || {
   if (layer === 'museums') auditMuseums(places, err, warn);
   if (layer === 'swim') auditSwim(places, data, err, warn);
   const stats = { total: places.length, regions };
-  if (layer === 'graves') Object.assign(stats, { juives: places.filter(p => p.rel === 'jewish').length, dates: places.filter(p => p.h).length, fiches: places.filter(p => p.bio).length });
+  if (layer === 'graves') Object.assign(stats, { juives: places.filter(p => p.rel === 'jewish').length, dates: places.filter(p => p.h).length, fiches: places.filter(p => p.bio).length, 'emplacement approché': places.filter(p => p.approx).length });
   if (layer === 'museums') Object.assign(stats, { horaires: places.filter(p => p.oh).length, téléphone: places.filter(p => p.phone).length, site: places.filter(p => p.web).length });
   if (layer === 'swim') Object.assign(stats, { sources: places.filter(p => p.t === 'spring').length, 'baignade confirmée': places.filter(p => p.bath === 1).length, 'avec מציל': places.filter(p => p.guard === 1).length });
   return { layer, errors: E, warnings: W, stats, diff };
