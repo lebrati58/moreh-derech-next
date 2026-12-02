@@ -32,6 +32,9 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-02 — Judée-Samarie dans tous les calques OSM
+- La zone OSM `area["ISO3166-1"="PS"]` ne renvoyait rien : קברים, מוזיאונים, רחצה et עגלות קפה n'avaient presque rien en Judée-Samarie. Chaque requête Overpass est maintenant doublée sur le cadre 31.34,34.88 → 32.56,35.56 (Gaza et la Jordanie restent hors cadre).
+
 ### 2026-12-01 — Carte : calques 🏊 רחצה et ☕ עגלות קפה
 - `tools/build-swim.mjs` (robot swim.yml) : plages, lieux de baignade, toutes les sources nommées, גבים et bassins naturels, piscines publiques, parcs aquatiques (OSM). Filtre : ים, כנרת, ים המלח, מעיינות וגבים, בריכות. Fiche : מציל (חוף מוכרז), baignade confirmée ou non pour les sources, payant, רחצה נפרדת.
 - `tools/build-coffee.mjs` (robot coffee.yml) : cafés ambulants OSM (street_vendor, kiosque, nom « עגלת קפה »…). Seulement ~19 dans OSM.

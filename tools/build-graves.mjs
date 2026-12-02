@@ -9,12 +9,13 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const NAMERX = 'קבר|מקאם|Tomb|Maqam|Kever|Qabr|مقام|قبر|ضريح';
 // noms qui désignent une tombe, quelle que soit l'étiquette OSM (beaucoup de קברי צדיקים et de maqams ne sont pas « historic=tomb »)
 const STARTRX = '^(קבר |קברי |ציון |מקאם |נבי |נבי-|Tomb of|Tombs of|Kever |Kivrei |Maqam |Nabi |Nebi |مقام |ضريح |قبر )';
+// Judée-Samarie : demandée aussi par ses coordonnées (31.34,34.88,32.56,35.56), car la zone OSM « PS » ne renvoie rien.
 const q = `[out:json][timeout:240];
 (area["ISO3166-1"="IL"][admin_level=2];area["ISO3166-1"="PS"][admin_level=2];)->.a;
-(nwr["historic"="tomb"](area.a);nwr["historic"="tomb"](32.55,35.58,33.35,35.92);
- nwr["amenity"="place_of_worship"]["name"~"${NAMERX}"](area.a);nwr["amenity"="place_of_worship"]["name"~"${NAMERX}"](32.55,35.58,33.35,35.92);
- nwr["historic"~"^(memorial|archaeological_site)$"]["name"~"קבר |^Tomb of|Kever |مقام"](area.a);
-nwr["name"~"${STARTRX}"](area.a);nwr["name:he"~"^(קבר |קברי |ציון |מקאם |נבי )"](area.a);nwr["name"~"${STARTRX}"](32.55,35.58,33.35,35.92);
+(nwr["historic"="tomb"](area.a);nwr["historic"="tomb"](31.34,34.88,32.56,35.56);nwr["historic"="tomb"](32.55,35.58,33.35,35.92);
+ nwr["amenity"="place_of_worship"]["name"~"${NAMERX}"](area.a);nwr["amenity"="place_of_worship"]["name"~"${NAMERX}"](31.34,34.88,32.56,35.56);nwr["amenity"="place_of_worship"]["name"~"${NAMERX}"](32.55,35.58,33.35,35.92);
+ nwr["historic"~"^(memorial|archaeological_site)$"]["name"~"קבר |^Tomb of|Kever |مقام"](area.a);nwr["historic"~"^(memorial|archaeological_site)$"]["name"~"קבר |^Tomb of|Kever |مقام"](31.34,34.88,32.56,35.56);
+nwr["name"~"${STARTRX}"](area.a);nwr["name"~"${STARTRX}"](31.34,34.88,32.56,35.56);nwr["name:he"~"^(קבר |קברי |ציון |מקאם |נבי )"](area.a);nwr["name:he"~"^(קבר |קברי |ציון |מקאם |נבי )"](31.34,34.88,32.56,35.56);nwr["name"~"${STARTRX}"](32.55,35.58,33.35,35.92);
 );
 out center tags;`;
 let j = null;

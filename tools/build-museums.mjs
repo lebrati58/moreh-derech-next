@@ -38,9 +38,10 @@ const parseOH = raw => {
 const telIL = v => { const d = String(v || '').split(/[;,]/)[0].replace(/[^\d+]/g, ''); if (d.length < 7) return null; const loc = d.startsWith('+972') ? '0' + d.slice(4) : d.startsWith('972') ? '0' + d.slice(3) : d; return { tel: d.startsWith('0') ? '+972' + d.slice(1) : d, show: loc.replace(/^(0(?:5\d|7\d))(\d{3})(\d{4})$/, '$1-$2-$3').replace(/^(0[2-489])(\d{3})(\d{4})$/, '$1-$2-$3').replace(/^(1[57]00)(\d{3})(\d{3})$/, '$1-$2-$3') }; };
 
 // ---------- OpenStreetMap ----------
+// Judée-Samarie : demandée aussi par ses coordonnées (31.34,34.88,32.56,35.56), car la zone OSM « PS » ne renvoie rien.
 const q = `[out:json][timeout:240];
 (area["ISO3166-1"="IL"][admin_level=2];area["ISO3166-1"="PS"][admin_level=2];)->.a;
-(nwr["tourism"="museum"](area.a);nwr["tourism"="museum"](32.55,35.58,33.35,35.92););
+(nwr["tourism"="museum"](area.a);nwr["tourism"="museum"](31.34,34.88,32.56,35.56);nwr["tourism"="museum"](32.55,35.58,33.35,35.92););
 out center tags;`;
 let j = null;
 for (let round = 0; round < 4 && !j; round++) for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']) {
