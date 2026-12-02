@@ -36,9 +36,19 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - Demande de Lionel : avoir le jeu sur ordinateur « en .exe ».
 - `desktop/` (Electron) : `main.js` ouvre le site publié (GitHub Pages) dans sa propre fenêtre → toujours à jour, rien à refaire à chaque changement du jeu. Sans Internet, chaque fichier est servi depuis la copie de `public/` embarquée dans l'installeur, **sous la même adresse** : la progression reste la même en ligne et hors ligne. Liens externes (Drive, WhatsApp…) ouverts dans le navigateur de l'ordinateur. F11 plein écran, F5 recharger.
 - Robot `desktop.yml` (Windows) : construit `MorehDerechNEXT-Setup.exe` ; sur `main`, chaque dimanche et à la demande, il le publie dans la release « desktop ». Lien fixe : https://github.com/lebrati58/moreh-derech-next/releases/download/desktop/MorehDerechNEXT-Setup.exe
-- `install.html` : carte « 🪟 תוכנה ל-Windows » avec le bouton de téléchargement, affichée seulement sur Windows. SW v145.
+- `install.html` : carte « 🪟 תוכנה ל-Windows » avec le bouton de téléchargement, affichée seulement sur Windows. SW v146.
 - ⚠️ L'installeur n'est pas signé : Windows affiche l'écran bleu SmartScreen (« מידע נוסף » → « הפעל בכל זאת »). Une signature coûte un certificat payant.
 - 🟡 Testé : la fenêtre Electron sous Linux, sans réseau (accueil, modules JS, JSON et carte servis depuis la copie embarquée). **Pas encore lancé sur un vrai Windows.** Micro et GPS non vérifiés dans la fenêtre ordinateur.
+### 2026-12-02 — ⛪ כנסיית הקבר : vrais murs tirés du plan, niveaux, escaliers, rendu (Claude)
+- Demande de Lionel : « pourquoi il n'y a pas les escaliers », puis « la vision 3D au maximum de la précision et du rendu ».
+- **Murs réels** : `tools/sepulchre-walls.py` (Python + OpenCV, à lancer à la main) lit `content/sepulchre/plan-1863-2048.jpg`, aplatit le fond du papier, classe chaque pixel par couleur d'encre et écrit `public/sepulchre/walls.json` (≈ 470 polygones avec trous, 142 Ko). La scène extrude ces polygones : les blocs approximatifs ont disparu, on voit chaque mur, pilier et abside du plan, coloré par détenteur. Le noir (rotonde, édicule, parvis) = parties communes ; les lettres sont écartées par forme.
+- **Niveaux** : la chapelle d'Hélène est creusée à 747 m et celle de l'Invention de la Croix à 744 m, contre 752,40 m dans la rotonde (altitudes imprimées sur le plan). Le sol du plan est percé et recollé au fond.
+- **Escaliers** : deux volées modelées là où le plan les dessine (vers Hélène, puis vers la Croix). Le nombre de marches est calculé (18 cm par marche), pas relevé.
+- **Rendu** : ombres portées douces, ton ACES, ciel en dégradé, coupole de la rotonde ouverte au sommet et translucide. Bouton 🪨 pour voir tout en pierre. Rendu allégé automatique si l'appareil est lent (`?lite=1` pour le forcer, utilisé par les tests ; `?hq=1` pour l'interdire).
+- Les zones sont maintenant un voile coloré au sol (toucher, filtre, jeu). Pendant le jeu, les murs passent en pierre pour ne pas donner la réponse.
+- ⚠️ Approximatif et dit dans ℹ️ : l'échelle (14,8 px/m, calée sur le diamètre de la rotonde, ~20,5 m, valeur non tirée du plan), la hauteur des murs (4,5 m partout) et de la coupole. L'encre des Coptes et celle des Éthiopiens sont proches : départagées par vote local. L'église luthérienne et la chapelle des Jacobites sont attribuées par emplacement. Le plan porte une église luthérienne et un terrain russe : il est sans doute postérieur à 1863, date donnée par Wikimedia Commons.
+- Tests : `tests/sepulchre.test.mjs` (8 tests), `npm run e2e:sepulchre` (15 vérifications, rendu allégé). SW v145.
+- 🟡 Testé en navigateur (rendu logiciel), pas sur un vrai téléphone : la fluidité réelle sur mobile reste à vérifier.
 
 ### 2026-12-02 — ⛪ כנסיית הקבר בתלת-ממד : visite, jeu, atelier de tracé (Claude)
 - Demande de Lionel : intégrer son « atelier cartographique » du Saint-Sépulcre comme jeu 3D, puis utiliser le plan de Wikimedia Commons : [Grabeskirche Plan 1863](https://commons.wikimedia.org/wiki/File:Grabeskirche_Plan_1863.jpg) (Conrad Schick, 1863, domaine public).
