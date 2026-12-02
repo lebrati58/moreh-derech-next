@@ -19,6 +19,7 @@
     "e2e:solo": "node tests/solo-browser.mjs screens-solo",
     "test:map": "node --test tests/map.test.mjs",
     "e2e:map": "node tests/map-browser.mjs screens-map",
+    "e2e:map-desktop": "node tests/map-desktop-browser.mjs screens-map-desktop",
     "e2e:journey": "node tests/journey-browser.mjs screens-journey",
     "e2e:jerusalem3d": "node tests/jerusalem3d-browser.mjs screens-jerusalem3d",
     "e2e:sites3d": "node tests/sites3d-browser.mjs screens-sites3d",
