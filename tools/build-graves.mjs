@@ -30,6 +30,7 @@ const byName = s => {
   return null;
 };
 const nk = v => String(v || '').replace(/[\u0591-\u05C7]/g, '').replace(/[.,;:'"׳״()\-־–—]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+const notTombLog = [];
 const seen = new Map(), out = [], skipped = { noname: 0, cemetery: 0, dup: 0, box: 0, notTomb: 0, nohe: 0, abroad: abroad ?? 0 };
 // un nom qui commence par « נבי / מקאם / קבר » peut être une rue, un village, un commerce : seules les vraies tombes passent
 const notTomb = t => (t.highway || t.office || t.shop || /^(city|town|village|hamlet|suburb|neighbourhood|quarter|isolated_dwelling)$/.test(t.place || '') || t.boundary || t.railway || t.public_transport || t.waterway || /^(peak|spring|wood|valley)$/.test(t.natural || '')) && t.historic !== 'tomb';
@@ -37,7 +38,7 @@ for (const el of j.elements) {
   const t = el.tags || {}, pos = elPos(el);
   if (!pos) { skipped.box++; continue; }
   const { lat, lon } = pos;
-  if (notTomb(t)) { skipped.notTomb++; continue; }
+  if (notTomb(t)) { skipped.notTomb++; notTombLog.push((t['name:he'] || t.name) + ' [' + el.type[0] + el.id + ' ' + ['highway', 'office', 'shop', 'place', 'boundary', 'railway', 'public_transport', 'waterway', 'natural'].filter(k => t[k]).map(k => k + '=' + t[k]).join(',') + ']'); continue; }
   const n = { he: t['name:he'] || '', en: t['name:en'] || '', ar: t['name:ar'] || '', fr: t['name:fr'] || '', ru: t['name:ru'] || '', name: t.name || '' };
   if (!n.he && !n.en && !n.name && !n.ar) { skipped.noname++; continue; }
   if (t.landuse === 'cemetery' || t.amenity === 'grave_yard') { skipped.cemetery++; continue; }
@@ -58,6 +59,7 @@ for (const el of j.elements) {
   if (t.wikipedia) o.wp = t.wikipedia;
   seen.set(key, o); out.push(o);
 }
+if (notTombLog.length) console.log('écartés car ce ne sont pas des tombes (rue, village, commerce…) :', notTombLog.join(' | '));
 // ---------- complément Wikidata : tombeaux, mausolées, maqams ----------
 const WREL = { Q9268: 'jewish', Q432: 'muslim', Q483654: 'muslim', Q9585: 'muslim', Q5043: 'christian', Q9592: 'christian', Q1841: 'christian', Q35032: 'christian', Q101849: 'christian', Q178169: 'druze', Q211077: 'druze', Q1424: 'samaritan', Q205418: 'samaritan', Q81050: 'bahai' };
 const sparql = `SELECT ?item ?coord ?rel ?prel ?he ?en ?ar WHERE {
