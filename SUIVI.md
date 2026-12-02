@@ -32,6 +32,12 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-02 — Fiches de guide (קברים, מוזיאונים, רחצה, עגלות קפה)
+- Chaque lieu a une fiche : photo libre (Wikimedia), texte Wikipédia hébreu, « 🧭 עובדות למורה הדרך » (Wikidata : naissance, décès, fonction, maîtres, élèves, fondation, architecte… ; OpenStreetMap : entrée, accessibilité, toilettes, eau, saison, altitude, adresse, description), « 🌤️ מזג האוויר במקום » en direct (Open-Meteo : air, pluie, lever / coucher du soleil, température de la mer et vagues pour les plages, conseil du jour), « 📍 בסביבה » (lieux des autres calques à moins de 5 km, cliquables), Waze.
+- Outils : `tools/osm-facts.mjs`, `tools/fiche-wiki.mjs` (robots de données), `tools/fiche-notes.json` + `.mjs` (notes saisies à la main avec source : température de l'eau, meilleure période, conseil). Tests `tests/fiche.test.mjs` ; contrôle étendu (forme et langue des fiches, compléments qui ne fondent pas, service météo).
+- Couverture au 2026-12-02 : קברים 211 / 316 avec Wikipédia ou Wikidata ; רחצה 347 / 1057 (+ 398 descriptions OSM) ; עגלות קפה 0 (rien dans les sources).
+- 🟡 Testé en navigateur (81 contrôles), pas sur un vrai téléphone. La météo n'a été vue qu'avec des réponses simulées ; le service réel est vérifié par le robot de contrôle.
+
 ### 2026-12-02 — Judée-Samarie dans tous les calques + robots de contrôle
 - **Défaut trouvé** : la zone OSM `PS` ne renvoyait rien ; la Judée-Samarie était presque vide (קברים 15, רחצה 6, מוזיאונים 10). Corrigé : `tools/geo-zone.mjs` (zone commune Israël + Judée-Samarie + Golan par coordonnées ; Jordanie et Liban retirés par Overpass ; Gaza retirée). Résultat : קברים 33, רחצה 204, מוזיאונים 16 en Judée-Samarie.
 - **Robots de contrôle** (détail : `docs/controle-carte.md`) : `tools/audit-map.mjs` + `tools/audit-rules.json` (forme, une seule langue, zone, doublons, couverture par région, sentinelles, régression, hiloulot, horaires) ; `tests/map-layers-browser.mjs` (carte dans un navigateur) ; `tests/map-audit.test.mjs` (zone, données, contrôle du contrôle) ; workflow `map-audit.yml` (dimanche + à chaque changement ; ouvre une issue en cas de défaut ; compare le site en ligne au dépôt).

@@ -39,7 +39,7 @@ export function osmFacts(t, { hours = true } = {}) {
   set('op', heOnly(t['operator:he'] || t.operator));
   { const street = heOnly(t['addr:street:he'] || t['addr:street']), city = heOnly(t['addr:city:he'] || t['addr:city']), num = /^\d+[א-ת]?$/.test(t['addr:housenumber'] || '') ? t['addr:housenumber'] : '';
     set('addr', [street && (street + (num ? ' ' + num : '')), city].filter(Boolean).join(', ')); }
-  { const d = heOnly(t['description:he'] || t.description); if (d) set('desc', d.length > 400 ? d.slice(0, 400).replace(/\s+\S*$/, '') + '…' : d); }
+  { const d = heOnly(t['description:he'] || t.description); if (d) { let x = d; if (x.length > 450) { const cut = x.slice(0, 450), i = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('.\n')); x = i > 150 ? cut.slice(0, i + 1) : cut.replace(/\s+\S*$/, '') + '…'; } set('desc', x); } }
   { const y = /^(-?\d{3,4})/.exec(t.start_date || ''); if (y) set('year', +y[1]); }
   { const e = parseFloat(t.ele); if (Number.isFinite(e) && e > -450 && e < 2900) set('ele', Math.round(e)); }
   if (/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(t.email || t['contact:email'] || '')) set('email', t.email || t['contact:email']);

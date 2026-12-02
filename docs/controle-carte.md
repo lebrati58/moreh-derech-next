@@ -64,6 +64,10 @@ node tests/map-layers-browser.mjs captures/   # contrôle à l'écran (CHROME=�
 
 Les clés sont des ids ; une tombe est aussi retrouvée par son élément Wikidata ou par l'id d'un doublon fusionné (`alt`).
 
+## Fiches de guide
+
+Chaque lieu porte, quand les sources l'ont : `f` (faits OpenStreetMap, `tools/osm-facts.mjs`), `wk` (article Wikipédia hébreu, photo libre, faits Wikidata rédigés en hébreu, `tools/fiche-wiki.mjs`), `note` (notes saisies à la main avec leur source, `tools/fiche-notes.json`). La carte y ajoute la météo en direct (Open-Meteo) et les lieux voisins des autres calques. Rien n'est déduit ni inventé : une information absente des sources n'apparaît pas.
+
 ## Ce qui est écarté, et pourquoi
 
 - lieux **sans nom en hébreu** (la carte est en hébreu) : comptés et listés dans le journal du robot ;
