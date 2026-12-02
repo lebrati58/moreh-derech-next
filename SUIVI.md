@@ -37,7 +37,8 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - À partir de 1100 px de large, `map.html` passe en deux zones : une colonne de 440 px à droite (en-tête, recherche, calques, livres, voyages, sur plusieurs lignes) et la carte sur tout le reste, de haut en bas. La frise et les royaumes restent sous la carte. La fiche d'un lieu s'ouvre dans la colonne. En dessous de 1100 px, rien ne change.
 - `topPad()` / `window.mdTopPad` : sur ordinateur, les cadrages de la carte ne réservent plus la hauteur de l'en-tête (`map.html`, `israel-timeline.js` v8, `kingdoms-map.js` v2).
 - La fiche fermée est maintenant entièrement hors écran à partir de 900 px.
-- Tests : nouveau `npm run e2e:map-desktop` (19 vérifications à 1288×560, 1920×950, 1000×700). `e2e:map` : le test du nombre de calques attendait 9 calques au lieu de 12 depuis l'ajout de רחצה, עגלות קפה et מוזיאונים ; corrigé. SW v146.
+- Calques (demande de Lionel) : le bouton 🛣️ 67 est masqué « pour l'instant » (`off:true` dans `LAYERS`, le code de la route reste, le lien du mode guide aussi) ; ✝️ ברית חדשה passe juste après 🕌 קוראן.
+- Tests : nouveau `npm run e2e:map-desktop` (19 vérifications à 1288×560, 1920×950, 1000×700). `e2e:map` : le test du nombre de calques attendait 9 calques au lieu de 12 depuis l'ajout de רחצה, עגלות קפה et מוזיאונים ; corrigé. SW v147.
 - 🟡 Testé en navigateur sans fond de carte (les tuiles OpenStreetMap sont bloquées ici), pas sur l'ordinateur de Lionel.
 
 ### 2026-12-02 — ⛪ כנסיית הקבר : vrais murs tirés du plan, niveaux, escaliers, rendu (Claude)
