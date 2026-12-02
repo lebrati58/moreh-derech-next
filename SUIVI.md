@@ -32,6 +32,17 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-02 — ⛪ כנסיית הקבר בתלת-ממד : visite, jeu, atelier de tracé (Claude)
+- Demande de Lionel : intégrer son « atelier cartographique » du Saint-Sépulcre (fichier HTML, photo d'un plan historique, planche 46 Schick / Mommert) comme jeu 3D dans Moreh Derech.
+- `sepulchre3d.html` + `sepulchre/{sep-core.js, sep-app.js, zones.json, plan.jpg}`. La photo du plan est le sol de la scène three.js ; 8 zones en prismes colorés (rotonde, catholicon, couvent franciscain, chapelle Sainte-Hélène, parvis, chapelles à l'ouest du parvis, couvent de Gethsémani, khanqah).
+- 🧭 סיור : toucher une zone ouvre sa fiche (détenteur lu sur les couleurs du plan, légende imprimée, faits du cours avec lien Drive). Filtre par communauté, vue de dessus, étiquettes.
+- 🎮 משחק : 8 manches alternées « איפה זה? » (toucher le lieu) et « של מי זה? » (4 choix). Record gardé sur le téléphone.
+- ✏️ סדנה : l'atelier de Lionel porté en hébreu (tracer une parcelle, communauté, nom, export / import JSON, 3 repères + export GeoJSON affine). Les tracés restent sur l'appareil, marqués « לא מאומת », et entrent dans la visite et le jeu.
+- ⚠️ Les 8 contours ont été tracés à la main par Claude sur une photo basse définition (556 × 394, pli central, perspective) et le détenteur est lu sur les couleurs : c'est une lecture approximative, annoncée comme non vérifiée dans chaque fiche. Le plan est historique et ne décrit pas forcément la situation actuelle. Les hauteurs 3D sont symboliques. Zones laissées de côté faute de couleur lisible : Éthiopiens / Coptes au nord-est, Russes, propriété allemande, chapelle jacobite.
+- Faits de cours repris sans rien ajouter (rotonde et édicule, Hélène, parvis, cour couverte par les croisés) : source « סיור כנסיות ».
+- Accueil : carte « כנסיית הקבר בתלת-ממד » sous Jérusalem 3D (4 langues, tous les modes). SW v142. `tests/sepulchre.test.mjs` (6 tests), `npm run e2e:sepulchre` (15 vérifications, S24 + ordinateur).
+- 🟡 Testé en navigateur (360×780 + 1280×800), pas sur un vrai téléphone. ⏳ Une photo nette du plan permettrait de tracer les autres communautés ; Lionel peut aussi les tracer dans la סדנה et envoyer l'export.
+
 ### 2026-12-01 — 🫘 טיול בארץ v2 : graphismes + site séparé (Claude)
 - Graphismes : camembert façon Trivial Pursuit pour chaque joueur (6 parts qui se colorent avec les ⭐), carte avec mer, vagues, כנרת et ים המלח, dégradé du Galil vert au Negev désert, route en pointillés sur un chemin clair, תחנות מפתח en forme d'étoile, Jérusalem dorée avec halo.
 - Pions = épingles de couleur (une couleur par joueur) qui avancent case par case ; dé avec de vrais points ; carte-question aux couleurs de la catégorie (réponses א ב ג ד) ; « +1 🫘 » qui s'envole, confettis pour une ⭐ et pour la victoire. Animations coupées si le téléphone demande moins de mouvement.
