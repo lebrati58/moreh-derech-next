@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="מורה דרך">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1230">
-<meta name="description" content="כנסיית הקבר בתלת-ממד — מי מחזיק במה לפי מפה היסטורית, משחק זיהוי וסדנת שרטוט">
+<meta name="description" content="כנסיית הקבר בתלת-ממד — מי מחזיק במה לפי מפת קונרד שיק משנת 1863, משחק זיהוי וסדנת שרטוט">
 <title>כנסיית הקבר בתלת-ממד — מורה דרך</title>
 <link rel="icon" href="assets/moreh-derech-next-driver.webp" type="image/webp">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/jsm/"}}</script>
@@ -58,10 +58,10 @@ body.ws #workshop{display:flex}body.ws #stage,body.ws #labels,body.ws #chips,bod
 #workshop .bar{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px}
 #workshop button,#workshop select,#workshop input{background:#24365f;border:1px solid #647aa5;border-radius:9px;padding:8px 10px;font-size:13px;font-weight:700}
 #workshop button:disabled{opacity:.45}#workshop button[aria-pressed=true]{outline:2px solid var(--gold)}
-#wsView{flex:1;min-height:160px;overflow:auto;background:#080e20;margin:0 10px;border-radius:12px;direction:ltr}
+#wsView{flex:1;min-height:46vh;overflow:auto;background:#080e20;margin:0 10px;border-radius:12px;direction:ltr}
 #wsMap{width:100%}#wsSvg{display:block;width:100%;touch-action:manipulation;background:#e0cda8}
 #wsSvg polygon{cursor:pointer;vector-effect:non-scaling-stroke}
-#wsSide{max-height:34vh;overflow:auto;padding:4px 10px}
+#wsSide{max-height:26vh;overflow:auto;padding:4px 10px}
 #wsSide p{margin:6px 0;font-size:13px;line-height:1.45;color:var(--soft)}
 #wsSide h3{margin:10px 0 4px;font-size:14px}
 #wsList button{margin:3px;font-size:12px}
@@ -74,7 +74,7 @@ body.ws #workshop{display:flex}body.ws #stage,body.ws #labels,body.ws #chips,bod
 <div id="labels"></div>
 <header class="top">
   <a href="index.html" aria-label="חזרה לדף הבית">→ בית</a>
-  <h1>כנסיית הקבר בתלת-ממד<small id="sub">מי מחזיק במה — לפי מפה היסטורית</small></h1>
+  <h1>כנסיית הקבר בתלת-ממד<small id="sub">מי מחזיק במה — לפי מפת קונרד שיק, 1863</small></h1>
 </header>
 <div id="chips" aria-label="סינון לפי עדה"></div>
 <div class="tools">
@@ -96,10 +96,10 @@ body.ws #workshop{display:flex}body.ws #stage,body.ws #labels,body.ws #chips,bod
     <select id="wsCat" aria-label="עדה"></select>
     <input id="wsName" type="text" maxlength="40" placeholder="שם המקום" aria-label="שם המקום">
   </div>
-  <div id="wsView"><div id="wsMap"><svg id="wsSvg" viewBox="0 0 556 394"><image width="556" height="394" href="sepulchre/plan.jpg"/><g id="wsBase"/><g id="wsPolys"/><g id="wsDraft"/><g id="wsRefs"/></svg></div></div>
+  <div id="wsView"><div id="wsMap"><svg id="wsSvg" viewBox="0 0 2048 2613"><image width="2048" height="2613" href="sepulchre/plan-1863.jpg"/><g id="wsBase"/><g id="wsPolys"/><g id="wsDraft"/><g id="wsRefs"/></svg></div></div>
   <div id="wsSide">
-    <p id="wsStatus" role="status">בחרו עדה, כתבו שם, ושרטטו את קו המתאר מעל התצלום.</p>
-    <p class="warn">הקפל באמצע התצלום והפרספקטיבה מגבילים את הדיוק. שרטוט שלכם נשמר בטלפון הזה בלבד ומסומן כלא מאומת.</p>
+    <p id="wsStatus" role="status">בחרו עדה, כתבו שם, ושרטטו את קו המתאר מעל המפה.</p>
+    <p class="warn">שרטוט שלכם נשמר בטלפון הזה בלבד ומסומן כלא מאומת.</p>
     <div id="wsList"></div>
     <div class="bar" style="padding:6px 0">
       <button id="wsExport" type="button">ייצוא השרטוטים</button>
@@ -120,8 +120,8 @@ body.ws #workshop{display:flex}body.ws #stage,body.ws #labels,body.ws #chips,bod
   <button id="tabWs" type="button" aria-pressed="false">✏️ סדנה</button>
 </nav>
 <script src="comfort.js"></script>
-<script src="sepulchre/sep-core.js?v=1"></script>
-<script type="module" src="sepulchre/sep-app.js?v=1"></script>
+<script src="sepulchre/sep-core.js?v=2"></script>
+<script type="module" src="sepulchre/sep-app.js?v=2"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
 </body>
 </html>

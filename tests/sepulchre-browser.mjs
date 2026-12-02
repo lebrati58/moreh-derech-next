@@ -12,7 +12,7 @@ const ok = (c, m) => { console.log(c ? '✅' : '❌', m); if (!c) bad++; };
 for (const [k, vp] of [['s24', { width: 360, height: 780 }], ['pc', { width: 1280, height: 800 }]]) {
   const ctx = await br.newContext({ viewport: vp, deviceScaleFactor: 2, isMobile: k === 's24', hasTouch: k === 's24', locale: 'he-IL' });
   const pg = await ctx.newPage(); pg.on('pageerror', e => errs.push(k + ' ' + e.message)); pg.on('console', m => m.type() === 'error' && !/net::|favicon/.test(m.text()) && errs.push(k + ' ' + m.text()));
-  await pg.goto(base + 'sepulchre3d.html'); await pg.waitForFunction(() => window.MDSepulchreApp && document.querySelectorAll('.lb').length >= 8); await pg.waitForTimeout(1500);
+  await pg.goto(base + 'sepulchre3d.html'); await pg.waitForFunction(() => window.MDSepulchreApp && document.querySelectorAll('.lb').length >= 15); await pg.waitForTimeout(1500);
   ok(await pg.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), k + ' : pas de débordement horizontal');
   ok(await pg.evaluate(() => window.MDSepulchreApp.state().triangles > 100), k + ' : la scène 3D est dessinée');
   await pg.screenshot({ path: `${OUT}/${k}-1-visite.png` });
@@ -39,9 +39,9 @@ for (const [k, vp] of [['s24', { width: 360, height: 780 }], ['pc', { width: 128
   // atelier : tracer un triangle, l'enregistrer, le retrouver dans la visite
   await pg.click('#tabWs'); await pg.fill('#wsName', 'בדיקה'); await pg.selectOption('#wsCat', 'cop'); await pg.click('#wsDraw');
   const sv = await (await pg.$('#wsSvg')).boundingBox();
-  for (const [fx, fy] of [[0.7, 0.3], [0.8, 0.3], [0.75, 0.45]]) await pg.mouse.click(sv.x + sv.width * fx, sv.y + sv.height * fy);
+  for (const [fx, fy] of [[0.7, 0.05], [0.9, 0.05], [0.8, 0.12]]) await pg.mouse.click(sv.x + sv.width * fx, sv.y + sv.height * fy);
   await pg.click('#wsFinish'); await pg.screenshot({ path: `${OUT}/${k}-5-atelier.png` });
-  ok(/נשמרה/.test(await pg.textContent('#wsStatus')) && await pg.evaluate(() => JSON.parse(localStorage.getItem('md.sepulchre.mine')).length === 1), k + ' : tracé enregistré sur l’appareil');
+  ok(/נשמרה/.test(await pg.textContent('#wsStatus')) && await pg.evaluate(() => JSON.parse(localStorage.getItem('md.sepulchre.mine.v2')).length === 1), k + ' : tracé enregistré sur l’appareil');
   await pg.click('#tabTour'); await pg.waitForTimeout(300);
   ok(await pg.evaluate(() => [...document.querySelectorAll('.lb.mine')].some(e => /בדיקה/.test(e.textContent)) && [...document.querySelectorAll('#chips button')].some(b => /קופטים/.test(b.textContent))), k + ' : le tracé apparaît dans la visite 3D');
   await ctx.close();

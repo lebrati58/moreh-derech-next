@@ -48,7 +48,7 @@
     if (coords.some(function (c) { return !isFinite(c[0]) || !isFinite(c[1]) || Math.abs(c[0]) > 180 || Math.abs(c[1]) > 90; })) return null;
     const a = refs[0][0], b = refs[0][1], c = refs[1][0], d = refs[1][1], e = refs[2][0], f = refs[2][1];
     const det = (c - a) * (f - b) - (e - a) * (d - b);
-    if (Math.abs(det) < 10) return null;
+    if (Math.abs(det) < 1e-6 * (Math.abs((c - a) * (f - b)) + Math.abs((e - a) * (d - b))) || det === 0) return null;
     return function (p) {
       const u = ((p[0] - a) * (f - b) - (p[1] - b) * (e - a)) / det, w = ((c - a) * (p[1] - b) - (d - b) * (p[0] - a)) / det;
       return [0, 1].map(function (k) { return coords[0][k] + u * (coords[1][k] - coords[0][k]) + w * (coords[2][k] - coords[0][k]); });

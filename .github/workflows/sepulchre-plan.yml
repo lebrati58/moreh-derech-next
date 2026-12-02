@@ -19,7 +19,7 @@ jobs:
           curl -fsSL -A "MorehDerechNext/1.0 (https://github.com/lebrati58/moreh-derech-next)" -o /tmp/plan.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Grabeskirche_Plan_1863.jpg"
           identify /tmp/plan.jpg
           mkdir -p public/sepulchre
-          convert /tmp/plan.jpg -resize 2048x -quality 82 -strip public/sepulchre/plan-1863.jpg
+          convert /tmp/plan.jpg -resize 1600x -quality 72 -strip public/sepulchre/plan-1863.jpg
           identify public/sepulchre/plan-1863.jpg; ls -l public/sepulchre
       - name: Ajouter à la branche
         run: |

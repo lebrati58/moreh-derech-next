@@ -10,11 +10,13 @@ vm.runInContext(await read('public/sepulchre/sep-core.js'), ctx);
 const S = ctx.MDSepulchre, D = JSON.parse(await read('public/sepulchre/zones.json'));
 
 test('zones : valides, dans le cadre de la photo, noms et identifiants uniques', () => {
-  assert.ok(D.zones.length >= 8);
+  assert.ok(D.zones.length >= 15);
+  assert.ok(new Set(D.zones.map(z => z.holder)).size >= 9, 'au moins 9 détenteurs');
+  assert.ok(/^https:\/\/commons\.wikimedia\.org\//.test(D.source.url));
   assert.equal(new Set(D.zones.map(z => z.id)).size, D.zones.length);
   assert.equal(new Set(D.zones.map(z => z.he)).size, D.zones.length);
   for (const z of D.zones) assert.ok(S.validZone(z, D.size, D.holders), z.id);
-  assert.equal(S.validZone({ he: 'x', holder: 'grk', pts: [[0, 0], [900, 0], [5, 5]] }, D.size, D.holders), false);
+  assert.equal(S.validZone({ he: 'x', holder: 'grk', pts: [[0, 0], [9000, 0], [5, 5]] }, D.size, D.holders), false);
   assert.equal(S.validZone({ he: 'x', holder: 'nope', pts: [[0, 0], [9, 0], [5, 5]] }, D.size, D.holders), false);
 });
 
@@ -55,11 +57,11 @@ test('géoréférencement : affine exacte sur les repères, refus si alignés ou
 
 test('intégration : page en hébreu, carte d’accueil en 4 langues, fichiers dans le cache hors-ligne', async () => {
   const html = await read('public/sepulchre3d.html');
-  assert.ok(html.includes('lang="he" dir="rtl"') && html.includes('sepulchre/sep-app.js?v=1'));
+  assert.ok(html.includes('lang="he" dir="rtl"') && html.includes('sepulchre/sep-app.js?v=2'));
   const visible = html.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<[^>]+>/g, ' ');
   assert.equal(/[A-Za-zÀ-ÿ]{3,}/.test(visible), false, 'une seule langue par écran');
   const idx = await read('public/index.html');
   assert.ok(idx.includes('href="sepulchre3d.html"') && (idx.match(/sepTitle:/g) || []).length === 4);
   const sw = await read('public/sw.js');
-  for (const f of ['./sepulchre3d.html', './sepulchre/sep-core.js?v=1', './sepulchre/sep-app.js?v=1', './sepulchre/zones.json', './sepulchre/plan.jpg']) assert.ok(sw.includes("'" + f + "'"), f);
+  for (const f of ['./sepulchre3d.html', './sepulchre/sep-core.js?v=2', './sepulchre/sep-app.js?v=2', './sepulchre/zones.json', './sepulchre/plan-1863.jpg']) assert.ok(sw.includes("'" + f + "'"), f);
 });

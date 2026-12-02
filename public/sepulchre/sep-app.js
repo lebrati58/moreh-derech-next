@@ -5,9 +5,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const S = window.MDSepulchre, $ = id => document.getElementById(id);
 const DATA = await (await fetch('sepulchre/zones.json')).json();
-const [W, H] = DATA.size, K = 10; // 10 px de la photo = 1 unité 3D
+const [W, H] = DATA.size, K = W / 55.6, U = W / 556; // K : pixels du plan par unité 3D ; U : épaisseur des traits de l'atelier
 const holder = id => DATA.holders.find(h => h.id === id) || DATA.holders[0];
-const MINE_KEY = 'md.sepulchre.mine', BEST_KEY = 'md.sepulchre.best';
+const MINE_KEY = 'md.sepulchre.mine.v2', BEST_KEY = 'md.sepulchre.best';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function loadMine() {
@@ -29,11 +29,11 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0b1230);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.5, 400);
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.47; controls.minDistance = 6; controls.maxDistance = 90;
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.47; controls.minDistance = 6; controls.maxDistance = 170;
 scene.add(new THREE.HemisphereLight(0xffffff, 0x554433, 1.5));
 const sun = new THREE.DirectionalLight(0xfff2d6, 1.6); sun.position.set(-20, 40, 25); scene.add(sun);
 
-const tex = new THREE.TextureLoader().load('sepulchre/plan.jpg');
+const tex = new THREE.TextureLoader().load('sepulchre/plan-1863.jpg');
 tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(W / K, H / K), new THREE.MeshBasicMaterial({ map: tex }));
 ground.rotation.x = -Math.PI / 2; scene.add(ground);
@@ -92,9 +92,9 @@ function renderChips() {
 }
 
 /* ---------- caméra ---------- */
-const HOME = { pos: new THREE.Vector3(-10, 26, 30), target: new THREE.Vector3(-11, 0, 1) };
+const HOME = { pos: new THREE.Vector3(-1, 40, 24), target: new THREE.Vector3(0, 0, -8) };
 const PORTRAIT = innerWidth < innerHeight;
-if (PORTRAIT) HOME.pos.sub(HOME.target).multiplyScalar(1.9).add(HOME.target); // téléphone en portrait : on recule pour voir toute l'église
+if (PORTRAIT) HOME.pos.sub(HOME.target).multiplyScalar(2.5).add(HOME.target); // téléphone en portrait : on recule pour voir toute l'église
 let goal = null;
 function fly(pos, target) { goal = { pos: pos.clone(), target: target.clone() }; }
 function flyTo(z) { const m = meshes.find(x => x.zone.id === z.id); if (!m) return; const k = PORTRAIT ? 2 : 1, dz = PORTRAIT ? 5 : 0; // en portrait : plus loin, et la zone au-dessus de la fiche
@@ -143,14 +143,14 @@ function showCard(z) {
     '<p>' + (z.mine ? 'לפי השרטוט שלך: ' : 'לפי צבעי המפה: ') + holderChip(z.holder) + '</p>' +
     (z.plan ? '<p>הכיתוב במפה: <bdi dir="ltr">' + esc(z.plan) + '</bdi></p>' : '') +
     (z.facts || []).map(f => '<div class="fact"><p>' + esc(f.he) + '</p><a href="' + esc(f.url) + '" target="_blank" rel="noopener">📄 מהקורס: ' + esc(f.doc) + '</a></div>').join('') +
-    '<p class="warn">' + (z.mine ? 'שרטוט אישי, לא מאומת.' : 'קריאה משוערת של מפה היסטורית, לא מאומתת. אינה מתארת בהכרח את המצב היום.') + '</p>';
+    '<p class="warn">' + (z.mine ? 'שרטוט אישי, לא מאומת.' : 'קריאה לא מאומתת של מפה משנת 1863. אינה מתארת בהכרח את המצב היום.') + '</p>';
   $('card').hidden = false;
   $('card').querySelector('.x').onclick = () => pick(null);
 }
 function showInfo() {
   selected = null; paint();
   $('card').innerHTML = '<button class="x" type="button" aria-label="סגירה">✕</button><h2>על המפה</h2><p>' + esc(DATA.source.he) + '</p>' +
-    '<p class="warn">' + esc(DATA.source.warning) + '</p><p>גובה הגושים בתלת-ממד סמלי בלבד: זו הדמיה של המפה, לא מדידה של המבנים.</p>' +
+    '<p><a href="' + esc(DATA.source.url) + '" target="_blank" rel="noopener" style="color:var(--mint);font-weight:800">🔗 המפה בוויקישיתוף</a></p><p class="warn">' + esc(DATA.source.warning) + '</p><p>גובה הגושים בתלת-ממד סמלי בלבד: זו הדמיה של המפה, לא מדידה של המבנים.</p>' +
     '<p>העובדות המסומנות «מהקורס» לקוחות ממסמכי הקורס, עם קישור למסמך.</p>';
   $('card').hidden = false; $('card').querySelector('.x').onclick = () => { $('card').hidden = true; };
 }
@@ -200,7 +200,7 @@ function endGame() {
   game.done = true; let best = 0;
   try { best = Number(localStorage.getItem(BEST_KEY)) || 0; if (game.score > best) { best = game.score; localStorage.setItem(BEST_KEY, String(best)); } } catch (e) {}
   $('game').innerHTML = '<h2>' + (game.score === ROUNDS ? '🏆 מושלם!' : 'סיימתם!') + '</h2><p>' + game.score + ' מתוך ' + ROUNDS + ' · השיא שלכם: ' + best + '</p>' +
-    '<p class="warn">התשובות לפי מפה היסטורית, בקריאה משוערת ולא מאומתת.</p><button type="button" class="big">שחקו שוב</button>';
+    '<p class="warn">התשובות לפי מפה משנת 1863, בקריאה לא מאומתת.</p><button type="button" class="big">שחקו שוב</button>';
   $('game').querySelector('.big').onclick = startGame; fly(HOME.pos, HOME.target); paint();
 }
 
@@ -215,7 +215,7 @@ function setMode(m) {
 }
 $('tabTour').onclick = () => setMode('tour'); $('tabGame').onclick = () => setMode('game'); $('tabWs').onclick = () => setMode('ws');
 let topView = false;
-$('btnTop').onclick = () => { topView = !topView; $('btnTop').setAttribute('aria-pressed', String(topView)); topView ? fly(new THREE.Vector3(-8, 52, 2.5), new THREE.Vector3(-8, 0, 2)) : fly(HOME.pos, HOME.target); };
+$('btnTop').onclick = () => { topView = !topView; $('btnTop').setAttribute('aria-pressed', String(topView)); topView ? fly(new THREE.Vector3(0, PORTRAIT ? 150 : 92, 0.5), new THREE.Vector3(0, 0, 0)) : fly(HOME.pos, HOME.target); };
 $('btnLabels').onclick = () => { showLabels = !showLabels; $('btnLabels').setAttribute('aria-pressed', String(showLabels)); };
 $('btnInfo').onclick = showInfo;
 
@@ -235,8 +235,8 @@ function wsRender() {
     return n;
   }));
   $('wsDraft').replaceChildren();
-  if (draft.length) { $('wsDraft').append(el('polyline', { points: draft.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#fff', 'stroke-width': 2 })); draft.forEach(p => $('wsDraft').append(el('circle', { cx: p[0], cy: p[1], r: 2.8, fill: '#fff' }))); }
-  $('wsRefs').replaceChildren(...refs.map((p, i) => { const g = el('g', {}), t = el('text', { x: p[0] + 7, y: p[1] - 5, fill: '#fff', 'font-size': 12, stroke: '#111', 'stroke-width': 0.3 }); t.textContent = i + 1; g.append(el('circle', { cx: p[0], cy: p[1], r: 5, fill: '#e23955', stroke: '#fff' }), t); return g; }));
+  if (draft.length) { $('wsDraft').append(el('polyline', { points: draft.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#fff', 'stroke-width': 2 * U })); draft.forEach(p => $('wsDraft').append(el('circle', { cx: p[0], cy: p[1], r: 2.8 * U, fill: '#fff' }))); }
+  $('wsRefs').replaceChildren(...refs.map((p, i) => { const g = el('g', {}), t = el('text', { x: p[0] + 7 * U, y: p[1] - 5 * U, fill: '#fff', 'font-size': 12 * U, stroke: '#111', 'stroke-width': 0.3 * U }); t.textContent = i + 1; g.append(el('circle', { cx: p[0], cy: p[1], r: 5 * U, fill: '#e23955', stroke: '#fff', 'stroke-width': U }), t); return g; }));
   $('wsFinish').disabled = wsMode !== 'draw' || draft.length < 3; $('wsUndo').disabled = !draft.length;
   $('wsDraw').setAttribute('aria-pressed', String(wsMode === 'draw')); $('wsCal').setAttribute('aria-pressed', String(wsMode === 'cal'));
   $('wsList').replaceChildren(...mine.map((z, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = (i + 1) + ' · ' + z.he + ' · ' + holder(z.holder).he; b.onclick = () => { wsSel = i; wsRender(); }; return b; }));
@@ -247,7 +247,7 @@ $('wsSvg').onclick = e => {
   if (!wsMode) return;
   const pt = $('wsSvg').createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform($('wsSvg').getScreenCTM().inverse());
   if (q.x < 0 || q.x > W || q.y < 0 || q.y > H) return;
-  const p = [Math.round(q.x * 10) / 10, Math.round(q.y * 10) / 10];
+  const p = [Math.round(q.x), Math.round(q.y)];
   if (wsMode === 'draw') draft.push(p); else { refs.push(p); if (refs.length === 3) { wsMode = ''; say('הקלידו את הקואורדינטות של שלוש הנקודות.'); } }
   wsRender();
 };
@@ -263,7 +263,7 @@ $('wsZoomOut').onclick = () => { zoom = Math.max(1, zoom / 1.25); $('wsMap').sty
 $('wsCal').onclick = () => { wsMode = 'cal'; draft = []; refs = []; wsRender(); say('הקישו על שלוש נקודות ציון שאינן על קו אחד.'); };
 function download(name, data) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
 const coords = () => [0, 1, 2].map(i => ['wsLon', 'wsLat'].map(k => $(k + i).value === '' ? NaN : Number($(k + i).value)));
-$('wsExport').onclick = () => download('sepulchre-traces.json', { source: 'photo du plan, planche 46', width: W, height: H, verified: false, zones: mine.map(z => ({ he: z.he, holder: z.holder, pts: z.pts })), controlPoints: refs, coordinates: coords() });
+$('wsExport').onclick = () => download('sepulchre-traces.json', { source: DATA.source.url, width: W, height: H, verified: false, zones: mine.map(z => ({ he: z.he, holder: z.holder, pts: z.pts })), controlPoints: refs, coordinates: coords() });
 $('wsImport').onclick = () => $('wsFile').click();
 $('wsFile').onchange = async () => {
   const f = $('wsFile').files[0]; if (!f) return;
