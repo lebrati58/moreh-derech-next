@@ -1,0 +1,31 @@
+name: Saint-Sépulcre — plan de Conrad Schick (Wikimedia Commons)
+# Télécharge le plan de 1863 (domaine public) depuis Wikimedia Commons, le réduit pour le téléphone,
+# puis l'ajoute à la branche. L'environnement de travail n'a pas accès à Wikimedia.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/sepulchre-plan.yml
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger et réduire
+        run: |
+          sudo apt-get install -y -qq imagemagick >/dev/null
+          curl -fsSL -A "MorehDerechNext/1.0 (https://github.com/lebrati58/moreh-derech-next)" -o /tmp/plan.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Grabeskirche_Plan_1863.jpg"
+          identify /tmp/plan.jpg
+          mkdir -p public/sepulchre
+          convert /tmp/plan.jpg -resize 2048x -quality 82 -strip public/sepulchre/plan-1863.jpg
+          identify public/sepulchre/plan-1863.jpg; ls -l public/sepulchre
+      - name: Ajouter à la branche
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add public/sepulchre/plan-1863.jpg
+          git diff --cached --quiet && echo "rien de nouveau" && exit 0
+          git commit -m "assets(sepulchre): plan de Conrad Schick, 1863 (Wikimedia Commons, domaine public)"
+          git push origin HEAD:${GITHUB_REF_NAME}
