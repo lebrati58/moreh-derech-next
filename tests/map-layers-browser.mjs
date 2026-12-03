@@ -28,7 +28,7 @@ await new Promise(r => server.listen(0, r));
 const base = `http://127.0.0.1:${server.address().port}/`;
 if (OUT) await mkdir(OUT, { recursive: true });
 const json = async f => JSON.parse(await readFile(join(ROOT, f), 'utf8'));
-const D = { graves: await json('graves/graves.json'), museums: await json('museums/museums.json'), swim: await json('swim/swim.json'), coffee: await json('coffee/coffee.json') };
+const D = { graves: await json('graves/graves.json'), museums: await json('museums/museums.json'), swim: await json('swim/swim.json'), coffee: await json('coffee/coffee.json'), memorials: await json('memorials/memorials.json') };
 
 const browser = await chromium.launch({ executablePath: exe });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'he-IL', timezoneId: 'Asia/Jerusalem' });
@@ -55,7 +55,7 @@ const checkSheet = async (label, place, { title = place.n.he } = {}) => {
   ok(body.includes('עובדות למורה הדרך') && body.includes('נקודת ציון') && body.includes('Waze'), `${label} : fiche de guide (faits, coordonnées, navigation) pour « ${title} »`);
   // texte fixe de la fiche (sans le titre, l'extrait Wikipédia ni les noms propres venus des données)
   const txt = await page.evaluate(() => { const s = document.getElementById('sheet').cloneNode(true); s.querySelectorAll('#sheetTitle, bdi').forEach(e => e.remove()); return s.innerText; });
-  const data = [place.n.he, place.bio?.x, place.bio?.d, place.bio?.t, place.city, place.at].filter(Boolean).join(' ');
+  const data = [place.n.he, place.bio?.x, place.bio?.d, place.bio?.t, place.city, place.at, place.ins, place.artist].filter(Boolean).join(' ');
   const latin = (txt.match(/[A-Za-z]{3,}/g) || []).filter(w => !LATIN_OK.test(w) && !data.includes(w));
   ok(!latin.length, `${label} : fiche de « ${title} » en hébreu seulement` + (latin.length ? ' — mots latins : ' + [...new Set(latin)].slice(0, 6).join(', ') : ''));
   ok(!/[؀-ۿ]/.test(txt.replace(data, '')), `${label} : pas de texte arabe dans la fiche de « ${title} »`);
@@ -67,7 +67,7 @@ const pick = (places, pred) => places.find(pred) || null;
 await page.goto(base + 'map.html?mode=guided');
 await page.waitForSelector('#loading.gone');
 await page.waitForTimeout(600);
-for (const k of ['graves', 'museums', 'swim', 'coffee']) ok(await page.locator(`#layers [data-layer="${k}"]`).count() === 1, `barre des calques : bouton ${k}`);
+for (const k of ['graves', 'museums', 'swim', 'coffee', 'memorials']) ok(await page.locator(`#layers [data-layer="${k}"]`).count() === 1, `barre des calques : bouton ${k}`);
 
 // ---------- קברים ----------
 { const P = D.graves.places, rx = /(\d+) קברים/;
@@ -80,12 +80,19 @@ for (const k of ['graves', 'museums', 'swim', 'coffee']) ok(await page.locator(`
   await page.click('#grBar [data-grr="jewish"]'); await waitNum(rx, P.length);
   await shot('graves');
   const hil = P.find(p => p.h && p.h.k === 'h');
-  ok(await page.locator('#hilBtn').isVisible(), 'קברים : bouton 🕯️ « ההילולא הקרובה » visible');
-  ok(/^(\d+|היום)$/.test((await page.locator('#hilDays').innerText()).trim()), 'קברים : le bouton 🕯️ indique le nombre de jours');
-  await page.click('#hilBtn'); await page.waitForTimeout(900);
+  // bandeau des prochaines hiloulot : qui, date hébraïque, dans combien de jours
+  ok(await page.locator('#hilBar').isVisible(), 'קברים : bandeau 🕯️ des prochaines hiloulot visible');
+  const first = page.locator('#hilBar button').first(), fTxt = (await first.innerText()).replace(/\s+/g, ' ');
+  ok(/ההילולא הקרובה · (היום|מחר|בעוד יומיים|בעוד \d+ ימים)/.test(fTxt), `קברים : le bandeau dit quand a lieu la prochaine hiloula (« ${fTxt.slice(0, 70)} »)`);
+  const hName = (await first.locator('.hn').innerText()).trim(), hDate = (await first.locator('.hd').innerText()).trim();
+  ok(P.some(p => p.h && p.h.k === 'h' && p.n.he.includes(hName) && hDate.startsWith(p.h.he)), `קברים : le bandeau dit de qui (« ${hName} ») et la date hébraïque (« ${hDate} »)`);
+  { const days = await page.$$eval('#hilBar .hw', a => a.map(e => { const t = e.textContent; return /היום/.test(t) ? 0 : /מחר/.test(t) ? 1 : /יומיים/.test(t) ? 2 : +(/(\d+)/.exec(t) || [])[1]; }));
+    ok(days.length >= 3 && days.every((d, i) => Number.isFinite(d) && (!i || d >= days[i - 1])), `קברים : ${days.length} hiloulot à venir, dans l'ordre (${days.join(', ')} jours)`); }
+  await shot('hiloulot');
+  await first.click(); await page.waitForTimeout(900);
   const hTitle = await page.locator('#sheetTitle').innerText().catch(() => '');
   const hPlace = P.find(p => p.n.he === hTitle);
-  ok(hPlace && hPlace.h && hPlace.h.k === 'h' && (await page.locator('#sheet').innerText()).includes(hPlace.h.he), `קברים : 🕯️ ouvre « ${hTitle} » avec sa date (${hPlace?.h?.he || '?'})`);
+  ok(hPlace && hPlace.h && hPlace.h.k === 'h' && (await page.locator('#sheet').innerText()).includes(hPlace.h.he), `קברים : le bandeau ouvre « ${hTitle} » avec sa date (${hPlace?.h?.he || '?'})`);
   await page.evaluate(() => { document.getElementById('closeSheet')?.click(); location.hash = ''; }); await page.waitForTimeout(250);
   for (const p of [hil, pick(P, p => region(p.lat, p.lon) === 'yesha' && p.rel === 'jewish'), pick(P, p => region(p.lat, p.lon) === 'yesha' && p.rel === 'muslim'), pick(P, p => p.great && p.bio), pick(P, p => p.rel === 'christian')].filter(Boolean)) await checkSheet('gr', p);
   const ap = pick(P, p => p.approx);
@@ -93,7 +100,7 @@ for (const k of ['graves', 'museums', 'swim', 'coffee']) ok(await page.locator(`
     ok((await page.locator('#sheet').innerText()).includes('מיקום משוער'), `קברים : « ${ap.n.he} » est signalée « מיקום משוער » (emplacement d'après un arrêt de bus)`);
     await page.evaluate(() => { document.getElementById('closeSheet')?.click(); location.hash = ''; }); await page.waitForTimeout(250); }
   await page.click('[data-layer="graves"]'); await page.waitForTimeout(300);
-  ok(!(await page.locator('#hilBtn').isVisible()), 'קברים : calque éteint → bouton 🕯️ caché'); }
+  ok(!(await page.locator('#hilBar').isVisible()), 'קברים : calque éteint → bandeau 🕯️ caché'); }
 
 // ---------- מוזיאונים ----------
 { const P = D.museums.places, rx = /(\d+) מוזיאונים/;
@@ -143,6 +150,29 @@ for (const k of ['graves', 'museums', 'swim', 'coffee']) ok(await page.locator(`
   ok(await waitNum(rx, P.length) === P.length, `עגלות קפה : compteur ${await num(rx)} = ${P.length} lieux du fichier`);
   await checkSheet('coffee', P[0]);
   await page.click('[data-layer="coffee"]'); }
+
+// ---------- אנדרטאות ----------
+{ const P = D.memorials.places, rx = /(\d+) אנדרטאות/;
+  await page.locator('[data-layer="memorials"]').scrollIntoViewIfNeeded(); await page.click('[data-layer="memorials"]');
+  ok(await waitNum(rx, P.length) === P.length, `אנדרטאות : compteur ${await num(rx)} = ${P.length} lieux du fichier`);
+  const types = Object.keys(D.memorials.counts);
+  ok(await page.locator('#poiBar_memorials [data-pt]').count() === types.length, `אנדרטאות : ${types.length} filtres par type`);
+  await page.click('#poiBar_memorials [data-pt="war"]');
+  ok(await waitNum(rx, P.length - D.memorials.counts.war) === P.length - D.memorials.counts.war, 'אנדרטאות : filtre « נופלים ומלחמות » éteint → le compteur baisse d’autant');
+  await page.click('#poiBar_memorials [data-pt="war"]'); await waitNum(rx, P.length);
+  await shot('memorials');
+  const ins = pick(P, p => p.ins && p.wk?.x) || pick(P, p => p.ins);
+  for (const p of [ins, pick(P, p => p.wk?.x && !p.ins), pick(P, p => region(p.lat, p.lon) === 'yesha'), pick(P, p => p.id[0] === 'q'), pick(P, p => !p.ins && !p.wk && !p.f?.desc)].filter(Boolean)) await checkSheet('memorials', p);
+  if (ins) { await page.evaluate(k => { location.hash = '#p=' + encodeURIComponent(k); }, 'memorials:' + ins.id); await page.waitForTimeout(900);
+    const body = await page.locator('#sheet').innerText();
+    ok(body.includes('הכתוב על האנדרטה') && body.includes(ins.ins.split('\n')[0].slice(0, 20)), `אנדרטאות : la fiche de « ${ins.n.he} » montre l'inscription relevée sur place`);
+    await shot('memorial-fiche');
+    await page.evaluate(() => { document.getElementById('closeSheet')?.click(); location.hash = ''; }); await page.waitForTimeout(250); }
+  const bare = pick(P, p => !p.ins && !p.wk && !p.f?.desc);
+  if (bare) { await page.evaluate(k => { location.hash = '#p=' + encodeURIComponent(k); }, 'memorials:' + bare.id); await page.waitForTimeout(900);
+    ok((await page.locator('#sheet').innerText()).includes('אין עדיין הסבר'), `אנדרטאות : « ${bare.n.he} » sans source → la fiche le dit, rien n'est inventé`);
+    await page.evaluate(() => { document.getElementById('closeSheet')?.click(); location.hash = ''; }); await page.waitForTimeout(250); }
+  await page.click('[data-layer="memorials"]'); }
 
 await browser.close(); server.close();
 const fails = errors.filter(e => e.startsWith('ASSERT')), js = errors.filter(e => !e.startsWith('ASSERT'));
