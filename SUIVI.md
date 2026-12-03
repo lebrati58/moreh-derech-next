@@ -38,6 +38,7 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - `tools/build-geology.mjs` + robot `geology.yml` : coordonnées lues sur Wikipédia en hébreu (jamais à la main) → `public/geology/geology.json`. Un lieu sans coordonnées n'est pas placé et apparaît dans `unplaced`.
 - `map.html` : bouton 🪨 גיאולוגיה, barre de filtre par type, fiche « 📚 מה לומדים בקורס » + lien vers le document du Drive, Wikipédia, navigation. Même mécanisme que רחצה / עגלות קפה. SW v147.
 - ✅ `tests/geology.test.mjs` (dans `npm test`). ✅ Testé en navigateur, téléphone 390×844 et ordinateur, **avec des coordonnées d'essai** (Wikipédia n'est pas joignable d'ici) : bouton, 7 filtres, fiche, lien Drive, aucun débordement, aucune erreur. 🟡 Pas vu sur un vrai téléphone.
+- Résultat du robot : **34 lieux placés sur 39**. Non placés faute de coordonnées sur Wikipédia : נחל ארדון, בקעת באר שבע, נחל פרצים, רמת דלתון, נחל סער (⏳ trouver un article avec coordonnées). « תל חזקה » est placé sur l'article « הר חוזק » (redirection de Wikipédia).
 - ⚠️ Limites : un seul point par lieu, même pour une région entière (הרי יהודה…). Un seul document du Drive est exploité pour l'instant ; les autres cours de géologie (leçons 10–13, סיור כרמל) restent à ajouter.
 
 ### 2026-12-02 — 💻 Version ordinateur : installeur Windows (.exe) (Claude)

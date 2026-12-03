@@ -37,7 +37,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/geology/geology.json
-          git diff --cached --quiet || git commit -m "data(swim): גיאולוגיה (cours + Wikipédia)"
+          git diff --cached --quiet || git commit -m "data(geology): גיאולוגיה"
           git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
       - name: Déployer (main)
         if: steps.guard.outcome == 'success' && github.ref_name == 'main'
