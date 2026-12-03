@@ -7,6 +7,7 @@
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { HE, overpass, elPos } from './geo-zone.mjs';
 import { osmFacts } from './osm-facts.mjs';
+import { loadHot, resolveHot, mergeHot, countsOf, hotCount } from './swim-hot.mjs';
 const { elements, abroad } = await overpass([
   'nwr["natural"="beach"]["name"]',
   'nwr["leisure"="beach_resort"]',
@@ -57,9 +58,12 @@ for (const el of j.elements) {
   if (out.some(x => nk(x.n.he) === nk(he) && Math.hypot((x.lat - o.lat) * 111000, (x.lon - o.lon) * 94000) < 600)) continue;
   out.push(o);
 }
-const counts = {}; for (const o of out) counts[o.t] = (counts[o.t] || 0) + 1;
+// sources chaudes (♨️) : fiches écrites à la main dans content/swim-hot.json, fusionnées ici à chaque régénération
+const hot = await resolveHot(await loadHot());
+const merged = mergeHot(out, hot); out.length = 0; out.push(...merged);
+const counts = countsOf(out);
 try { const prev = JSON.parse(await readFile(new URL('../public/swim/swim.json', import.meta.url), 'utf8')); if (out.length < prev.places.length * 0.93) { console.error('::error title=swim::liste incomplète (' + out.length + ' contre ' + prev.places.length + ')'); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
 await mkdir(new URL('../public/swim/', import.meta.url), { recursive: true });
-await writeFile(new URL('../public/swim/swim.json', import.meta.url), JSON.stringify({ generatedAt: new Date().toISOString(), license: '© OpenStreetMap contributors, ODbL', method: 'OpenStreetMap : plages, lieux de baignade, sources (swimming/bathing=yes), piscines publiques, parcs aquatiques. Type d’après l’étiquette et la position. Seulement avec un nom hébreu.', counts, places: out }) + '\n');
+await writeFile(new URL('../public/swim/swim.json', import.meta.url), JSON.stringify({ generatedAt: new Date().toISOString(), hotChecked: hot.checked, hotCount: hotCount(out), license: '© OpenStreetMap contributors, ODbL', method: 'OpenStreetMap : plages, lieux de baignade, sources (swimming/bathing=yes), piscines publiques, parcs aquatiques. Type d’après l’étiquette et la position. Seulement avec un nom hébreu. Sources chaudes (♨️) : fiches écrites à la main, content/swim-hot.json.', counts, places: out }) + '\n');
 console.log('רחצה', out.length, JSON.stringify(counts), '; sans nom hébreu', noHe, '; avec מציל', out.filter(o => o.guard === 1).length, '; sources où la baignade est confirmée', out.filter(o => o.bath === 1).length, '/', out.filter(o => o.t === 'spring').length);
 console.log('exemples', out.filter(o => o.t !== 'pool').slice(0, 25).map(o => o.n.he).join(' | '));
