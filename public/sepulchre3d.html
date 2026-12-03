@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="מורה דרך">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1230">
+<meta name="description" content="כנסיית הקבר בתלת-ממד — מי מחזיק במה לפי מפת קונרד שיק משנת 1863, משחק זיהוי וסדנת שרטוט">
+<title>כנסיית הקבר בתלת-ממד — מורה דרך</title>
+<link rel="icon" href="assets/moreh-derech-next-driver.webp" type="image/webp">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/jsm/"}}</script>
+<style>
+:root{--bg:#0b1230;--panel:#121b45f5;--line:#4a5c99;--ink:#eef3ff;--soft:#b5c3ee;--gold:#ffd878;--mint:#6ee9cf;--ok:#3fbf8a;--bad:#e0607e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI','Arial Hebrew',Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+#stage{position:fixed;inset:0;touch-action:none}#stage canvas{display:block}
+.top{position:fixed;top:0;inset-inline:0;z-index:29;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;background:linear-gradient(#0b1230f0,#0b123000)}
+.top a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:13px;padding:9px 11px;border-radius:12px;background:#1d2a56e6;border:1px solid var(--line)}
+.top h1{flex:1;min-width:0;margin:0;font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1 small{display:block;font-size:11.5px;font-weight:700;color:var(--soft);overflow:hidden;text-overflow:ellipsis}
+.tools{position:fixed;z-index:20;inset-inline-end:10px;top:calc(108px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:7px}
+.tools button{width:46px;height:46px;border-radius:14px;background:#1d2a56e6;border:1px solid var(--line);font-size:19px;display:grid;place-items:center}
+.tools button[aria-pressed=true]{background:var(--gold);color:#1c1f45;border-color:#fff0a4}
+#chips{position:fixed;z-index:15;inset-inline:0;top:calc(60px + env(safe-area-inset-top,0px));display:flex;gap:6px;overflow-x:auto;padding:2px 10px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+#chips button{flex:none;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:#0b1230d9;font-size:12.5px;font-weight:800}
+#chips button i{width:12px;height:12px;border-radius:4px;border:1px solid #fff8}
+#chips button[aria-pressed=true]{background:var(--gold);color:#1c1f45}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:10}
+.lb{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:12px;font-weight:800;padding:4px 8px;border-radius:9px;background:#0b1230d9;border:1.5px solid var(--c,#fff);color:#fff}
+.lb.mine{border-style:dashed}
+.tabs{position:fixed;z-index:30;inset-inline:0;bottom:0;display:flex;gap:6px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));padding-inline-end:74px;background:linear-gradient(#0b123000,#0b1230f5 40%)}
+.tabs button{flex:1;padding:11px 6px;border-radius:14px;border:1px solid var(--line);background:#16224a;font-size:13.5px;font-weight:900}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#1c1f45;border-color:#fff0a4}
+.sheet{position:fixed;z-index:25;inset-inline:8px;bottom:calc(66px + env(safe-area-inset-bottom,0px));max-width:560px;margin-inline:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;max-height:52vh;overflow:auto;box-shadow:0 10px 30px #0008}
+.sheet[hidden]{display:none}
+.sheet h2{margin:0 0 6px;font-size:17px}.sheet p{margin:6px 0;line-height:1.5;font-size:14px;color:var(--soft)}
+.sheet .x{float:left;border:0;background:#24365f;border-radius:10px;width:34px;height:34px;font-size:16px}
+.holder{display:inline-flex;align-items:center;gap:7px;font-weight:900;color:var(--ink);background:#1d2a56;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13.5px}
+.holder i{width:13px;height:13px;border-radius:4px;border:1px solid #fff8}
+.fact{border-inline-start:3px solid var(--mint);padding-inline-start:10px;margin:10px 0}.fact p{color:var(--ink)}
+.fact a{color:var(--mint);font-size:12.5px;font-weight:800}
+.warn{color:var(--gold)!important;font-size:12.5px!important}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.opts button,.big{padding:12px 8px;border-radius:13px;border:1px solid var(--line);background:#24365f;font-weight:900;font-size:14px}
+.opts button.ok{background:var(--ok);color:#06231a}.opts button.bad{background:var(--bad)}
+.big{width:100%;margin-top:10px;background:var(--gold);color:#1c1f45;border-color:#fff0a4}
+.score{float:left;font-weight:900;color:var(--gold);font-size:13px}
+/* סדנת שרטוט */
+#workshop{position:fixed;inset:0;z-index:28;background:var(--bg);display:none;flex-direction:column;padding-top:calc(58px + env(safe-area-inset-top,0px));padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+body.ws #workshop{display:flex}body.ws #stage,body.ws #labels,body.ws #chips,body.ws .tools{display:none}
+#workshop .bar{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px}
+#workshop button,#workshop select,#workshop input{background:#24365f;border:1px solid #647aa5;border-radius:9px;padding:8px 10px;font-size:13px;font-weight:700}
+#workshop button:disabled{opacity:.45}#workshop button[aria-pressed=true]{outline:2px solid var(--gold)}
+#wsView{flex:1;min-height:46vh;overflow:auto;background:#080e20;margin:0 10px;border-radius:12px;direction:ltr}
+#wsMap{width:100%}#wsSvg{display:block;width:100%;touch-action:manipulation;background:#e0cda8}
+#wsSvg polygon{cursor:pointer;vector-effect:non-scaling-stroke}
+#wsSide{max-height:26vh;overflow:auto;padding:4px 10px}
+#wsSide p{margin:6px 0;font-size:13px;line-height:1.45;color:var(--soft)}
+#wsSide h3{margin:10px 0 4px;font-size:14px}
+#wsList button{margin:3px;font-size:12px}
+.cal{display:grid;grid-template-columns:auto 1fr 1fr;gap:5px;align-items:center;font-size:12px}.cal input{width:100%;min-width:0;direction:ltr}
+@media(min-width:900px){#workshop{flex-direction:row;flex-wrap:wrap}#workshop .bar{width:100%}#wsView{flex:1}#wsSide{width:340px;max-height:none}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels"></div>
+<header class="top">
+  <a href="index.html" aria-label="חזרה לדף הבית">→ בית</a>
+  <h1>כנסיית הקבר בתלת-ממד<small id="sub">מי מחזיק במה — לפי מפת קונרד שיק, 1863</small></h1>
+</header>
+<div id="chips" aria-label="סינון לפי עדה"></div>
+<div class="tools">
+  <button id="btnTop" type="button" aria-pressed="false" aria-label="מבט מלמעלה" title="מבט מלמעלה">🗺️</button>
+  <button id="btnLabels" type="button" aria-pressed="true" aria-label="שמות המקומות" title="שמות המקומות">🏷️</button>
+  <button id="btnStone" type="button" aria-pressed="false" aria-label="מראה אבן, בלי צבעי העדות" title="מראה אבן, בלי צבעי העדות">🪨</button>
+  <button id="btnInfo" type="button" aria-label="על המפה והמקורות" title="על המפה והמקורות">ℹ️</button>
+</div>
+
+<section class="sheet" id="card" hidden aria-live="polite"></section>
+<section class="sheet" id="game" hidden aria-live="polite"></section>
+
+<section id="workshop" aria-label="סדנת שרטוט">
+  <div class="bar">
+    <button id="wsDraw" type="button" aria-pressed="false">✏️ שרטוט חלקה</button>
+    <button id="wsFinish" type="button" disabled>סיום</button>
+    <button id="wsUndo" type="button" disabled>ביטול נקודה</button>
+    <button id="wsZoomIn" type="button" aria-label="הגדלה">＋</button>
+    <button id="wsZoomOut" type="button" aria-label="הקטנה">－</button>
+    <select id="wsCat" aria-label="עדה"></select>
+    <input id="wsName" type="text" maxlength="40" placeholder="שם המקום" aria-label="שם המקום">
+  </div>
+  <div id="wsView"><div id="wsMap"><svg id="wsSvg" viewBox="0 0 2048 2613"><image width="2048" height="2613" href="sepulchre/plan-1863.jpg"/><g id="wsBase"/><g id="wsPolys"/><g id="wsDraft"/><g id="wsRefs"/></svg></div></div>
+  <div id="wsSide">
+    <p id="wsStatus" role="status">בחרו עדה, כתבו שם, ושרטטו את קו המתאר מעל המפה.</p>
+    <p class="warn">שרטוט שלכם נשמר בטלפון הזה בלבד ומסומן כלא מאומת.</p>
+    <div id="wsList"></div>
+    <div class="bar" style="padding:6px 0">
+      <button id="wsExport" type="button">ייצוא השרטוטים</button>
+      <button id="wsImport" type="button">ייבוא</button>
+      <button id="wsClear" type="button">מחיקת כל השרטוטים שלי</button>
+      <input id="wsFile" type="file" accept="application/json,.json" hidden>
+    </div>
+    <h3>עיגון גאוגרפי</h3>
+    <p>סמנו שלוש נקודות ציון שאינן על קו אחד, והקלידו את הקואורדינטות המאומתות שלהן. הייצוא מחשב התמרה משוערת.</p>
+    <div class="bar" style="padding:6px 0"><button id="wsCal" type="button" aria-pressed="false">סימון 3 נקודות ציון</button><button id="wsGeo" type="button">ייצוא גאוגרפי</button></div>
+    <div id="wsCoords"></div>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="מצבים">
+  <button id="tabTour" type="button" aria-pressed="true">🧭 סיור</button>
+  <button id="tabGame" type="button" aria-pressed="false">🎮 משחק</button>
+  <button id="tabWs" type="button" aria-pressed="false">✏️ סדנה</button>
+</nav>
+<script src="comfort.js"></script>
+<script src="sepulchre/sep-core.js?v=3"></script>
+<script type="module" src="sepulchre/sep-app.js?v=3"></script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
+</body>
+</html>

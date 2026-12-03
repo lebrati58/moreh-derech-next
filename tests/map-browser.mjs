@@ -54,11 +54,11 @@ await page.waitForTimeout(900);
 const places = JSON.parse(await readFile(join(ROOT, 'places.json'), 'utf8'));
 ok(places.stats.placed > 50, `places.json : ${places.stats.placed}/${places.stats.stops} étapes placées`);
 ok(await page.locator('.cluster, .pin').count() > 5, 'carte : pins/regroupements affichés');
-ok((await page.locator('#countPill').textContent()).startsWith('22 סיורים'), 'carte : calque חידונים seul par défaut → 22 סיורים (מסלול 67 dans son calque)');
-ok(await page.locator('.j3d-sign').count() === 0 && await page.locator('.road-label').count() === 0, 'carte lisible : ni panneaux 3D ni route 67 tant que leurs calques sont décochés');
+ok((await page.locator('#countPill').textContent()).startsWith('22 סיורים'), 'carte : calque חידונים seul par défaut → 22 סיורים (מסלול 67 n’est pas compté)');
+ok(await page.locator('.j3d-sign').count() === 0 && await page.locator('.road-label').count() === 0, 'carte lisible : ni panneaux 3D ni tracé de la route 67 tant que rien n’est ouvert');
 await shot('02-map');
 // Calques : une seule carte, on coche ce qu'on veut voir
-ok(await page.locator('#layers [data-layer]').count() === 13, 'barre des calques : חידונים, מבחן, רט״ג, תנ״ך, ברית חדשה, קוראן, קברים, אנדרטאות, מוזיאונים, רחצה, עגלות קפה, ברית חדשה, 3D, 67');
+ok(await page.locator('#layers [data-layer]').count() === 13 && await page.locator('#layers [data-layer="road"]').count() === 0, 'barre des calques : חידונים, מבחן, רט״ג, תנ״ך, ברית חדשה, קוראן, קברים, אנדרטאות, מוזיאונים, רחצה, עגלות קפה, גיאולוגיה, 3D ; plus de bouton 67');
 await page.click('[data-layer="exam"]'); await page.waitForFunction(() => /אתרי מבחן/.test(document.getElementById('countPill').textContent) && !/0 אתרי מבחן/.test(document.getElementById('countPill').textContent));
 const nEx = Number((await page.locator('#countPill').textContent()).match(/(\d+) אתרי מבחן/)[1]);
 ok(nEx >= 40, `calque מבחן : ${nEx} sites de l'examen (13 régions) ajoutés`);
@@ -67,8 +67,11 @@ const rtgPlaces = JSON.parse(await readFile(join(ROOT, 'rtg/places.json'), 'utf8
 ok((await page.locator('#countPill').textContent()).includes(rtgPlaces.length + ' אתרי רט״ג'), `calque רט״ג : ${rtgPlaces.length} sites avec documents officiels`);
 await page.click('[data-layer="d3"]'); await page.waitForTimeout(600);
 ok(await page.locator('.j3d-sign').count() >= 10, 'calque 3D : panneaux « 3D » visibles même en vue pays');
-await page.click('[data-layer="road"]'); await page.waitForTimeout(300);
-ok(await page.locator('.road-label').count() === 1 && (await page.locator('#countPill').textContent()).startsWith('22 סיורים'), 'calque 67 : la route apparaît, sans gonfler le compteur des סיורים');
+// מסלול 67 : plus de bouton ; son tracé n'apparaît que quand sa fiche est ouverte
+await page.evaluate(() => { location.hash = '#t=road67'; }); await page.waitForSelector('#sheet.peek, #sheet.full'); await page.waitForTimeout(300);
+ok(await page.locator('.road-label').count() === 1 && (await page.locator('#countPill').textContent()).startsWith('22 סיורים'), 'מסלול 67 : fiche ouverte → le tracé apparaît, sans gonfler le compteur des סיורים');
+await page.keyboard.press('Escape'); await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+ok(await page.locator('.road-label').count() === 0, 'מסלול 67 : fiche fermée → le tracé disparaît');
 await shot('02a-layers');
 // fiche d'un site de l'examen : lien vers le cartel + documents רט״ג + quiz
 const lak = rtgPlaces.find(p => p.key === 'exam:shfela:lachish') || rtgPlaces.find(p => p.kind === 'exam' && p.docs.some(d => d.fx));
@@ -79,11 +82,11 @@ ok(/אתגר המבחן/.test(sheetTxt) && await page.locator('#sheet a[href^="e
 ok(await page.locator('#sheet a[href^="rtg.html#/q/"]').count() === 1 && await page.locator('#sheet .doclist a').count() >= 1, 'fiche מבחן : חידון רט״ג + documents officiels du site');
 await shot('02c-fiche-exam');
 await page.evaluate(() => history.back()); await page.waitForTimeout(300);
-ok(JSON.parse(await page.evaluate(() => localStorage.getItem('mdl_map_layers'))).length === 5, 'calques mémorisés');
+ok(JSON.parse(await page.evaluate(() => localStorage.getItem('mdl_map_layers'))).length === 4, 'calques mémorisés');
 await page.reload(); await page.waitForSelector('#loading.gone'); await page.waitForTimeout(600);
-ok(await page.locator('#layers [aria-pressed="true"]').count() === 5, 'après rechargement : les calques cochés restent cochés');
+ok(await page.locator('#layers [aria-pressed="true"]').count() === 4, 'après rechargement : les calques cochés restent cochés');
 // retour à la vue par défaut pour la suite du parcours
-for (const k of ['exam', 'rtg', 'd3', 'road']) await page.click(`[data-layer="${k}"]`);
+for (const k of ['exam', 'rtg', 'd3']) await page.click(`[data-layer="${k}"]`);
 await page.waitForTimeout(300);
 
 // 3. Recherche → ouverture d'un סיור

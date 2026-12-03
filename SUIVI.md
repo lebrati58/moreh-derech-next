@@ -39,8 +39,9 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
   - Thème d'après le nom quand il le dit (נופלים ומלחמות, שואה, נפגעי טרור) : la fiche l'indique par « לפי השם ».
   - Contrôle : `auditMemorials` dans `tools/audit-map.mjs`, planchers par région et 10 sentinelles dans `tools/audit-rules.json`, `tests/memorials.test.mjs`, contrôles à l'écran dans `tests/map-layers-browser.mjs`.
 - Ordre des calques : תנ״ך · ברית חדשה · קוראן côte à côte.
-- Le calque « 🛣️ 67 » est toujours là : Lionel a demandé pourquoi, il n'a pas encore dit s'il faut l'enlever de la barre. **Ne pas le retirer sans sa réponse.**
-- ⏳ Demandé le 2026-12-02, pas commencé (attend la réponse de Lionel) : lecture à voix haute partout (Mode Confort étendu aux 28 pages qui ne l'ont pas) et compatibilité lecteurs d'écran. ElevenReader ne lit pas l'hébreu.
+- **Bouton « 🛣️ 67 » retiré de la barre des calques** (validé par Lionel le 2026-12-03 : « enlève 67 »). Rien d'autre n'est supprimé : מסלול 67 reste dans la liste et la recherche des סיורים, avec ses modes LIVE / solo / simulation ; son tracé n'est dessiné que quand sa fiche est ouverte.
+- Fusion de `main` dans la branche (calque 🪨 גיאולוגיה de la PR #144, כנסיית הקבר) : les deux travaux sont gardés, גיאולוגיה est placé après עגלות קפה.
+- ⏳ Demandé le 2026-12-02, accord de Lionel le 2026-12-03 (« commence »), sur sa propre branche : lecture à voix haute partout (Mode Confort étendu aux 28 pages qui ne l'ont pas) et compatibilité lecteurs d'écran. ElevenReader ne lit pas l'hébreu.
 - Testé en navigateur seulement, pas sur un vrai téléphone.
 
 ### 2026-12-02 — Fiches de guide (קברים, מוזיאונים, רחצה, עגלות קפה)
@@ -57,6 +58,45 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - Écartés faute de nom hébreu : 10 tombes, 63 musées, 68 lieux de baignade (noms arabes ou anglais seulement). À traduire à la main si on veut les afficher.
 - 🟡 Testé en navigateur (62 contrôles), pas sur un vrai téléphone.
 
+
+### 2026-12-03 — 🪨 Carte : calque גיאולוגיה, d'après le cours (Claude)
+- Demande de Lionel : ajouter un filtre géologie comme l'appli Geoformation (https://yoavnegev.github.io/geoformation/), puis « en plus simple, juste avec ce qu'on a dans le Drive ». La carte géologique du GSI (polygones) n'est donc **pas** reprise.
+- `content/geology/places.src.json` : 39 lieux cités dans le document du cours « גאולוגיה וגאומורפולוגיה של ארץ ישראל » (מוטי זיק, résumé d'אפרת נקש), avec pour chacun les phrases du cours et le lien Drive. 7 types : געש וסלעים מגמתיים, סלעי משקע, סלעים מותמרים, קימוט ושבירה, קארסט, קרקע, מישור החוף. Judée-Samarie et Golan compris (הרי יהודה, הרי שומרון, מדבר יהודה, בקעת הירדן, רמת הגולן…).
+- `tools/build-geology.mjs` + robot `geology.yml` : coordonnées lues sur Wikipédia en hébreu (jamais à la main) → `public/geology/geology.json`. Un lieu sans coordonnées n'est pas placé et apparaît dans `unplaced`.
+- `map.html` : bouton 🪨 גיאולוגיה, barre de filtre par type, fiche « 📚 מה לומדים בקורס » + lien vers le document du Drive, Wikipédia, navigation. Même mécanisme que רחצה / עגלות קפה. SW v147.
+- ✅ `tests/geology.test.mjs` (dans `npm test`). ✅ Testé en navigateur, téléphone 390×844 et ordinateur, **avec des coordonnées d'essai** (Wikipédia n'est pas joignable d'ici) : bouton, 7 filtres, fiche, lien Drive, aucun débordement, aucune erreur. 🟡 Pas vu sur un vrai téléphone.
+- Résultat du robot : **34 lieux placés sur 39**. Non placés faute de coordonnées sur Wikipédia : נחל ארדון, בקעת באר שבע, נחל פרצים, רמת דלתון, נחל סער (⏳ trouver un article avec coordonnées). « תל חזקה » est placé sur l'article « הר חוזק » (redirection de Wikipédia).
+- ⚠️ Limites : un seul point par lieu, même pour une région entière (הרי יהודה…). Un seul document du Drive est exploité pour l'instant ; les autres cours de géologie (leçons 10–13, סיור כרמל) restent à ajouter.
+
+### 2026-12-02 — 💻 Version ordinateur : installeur Windows (.exe) (Claude)
+- Demande de Lionel : avoir le jeu sur ordinateur « en .exe ».
+- `desktop/` (Electron) : `main.js` ouvre le site publié (GitHub Pages) dans sa propre fenêtre → toujours à jour, rien à refaire à chaque changement du jeu. Sans Internet, chaque fichier est servi depuis la copie de `public/` embarquée dans l'installeur, **sous la même adresse** : la progression reste la même en ligne et hors ligne. Liens externes (Drive, WhatsApp…) ouverts dans le navigateur de l'ordinateur. F11 plein écran, F5 recharger.
+- Robot `desktop.yml` (Windows) : construit `MorehDerechNEXT-Setup.exe` ; sur `main`, chaque dimanche et à la demande, il le publie dans la release « desktop ». Lien fixe : https://github.com/lebrati58/moreh-derech-next/releases/download/desktop/MorehDerechNEXT-Setup.exe
+- `install.html` : carte « 🪟 תוכנה ל-Windows » avec le bouton de téléchargement, affichée seulement sur Windows. SW v146.
+- ⚠️ L'installeur n'est pas signé : Windows affiche l'écran bleu SmartScreen (« מידע נוסף » → « הפעל בכל זאת »). Une signature coûte un certificat payant.
+- 🟡 Testé : la fenêtre Electron sous Linux, sans réseau (accueil, modules JS, JSON et carte servis depuis la copie embarquée). **Pas encore lancé sur un vrai Windows.** Micro et GPS non vérifiés dans la fenêtre ordinateur.
+### 2026-12-02 — ⛪ כנסיית הקבר : vrais murs tirés du plan, niveaux, escaliers, rendu (Claude)
+- Demande de Lionel : « pourquoi il n'y a pas les escaliers », puis « la vision 3D au maximum de la précision et du rendu ».
+- **Murs réels** : `tools/sepulchre-walls.py` (Python + OpenCV, à lancer à la main) lit `content/sepulchre/plan-1863-2048.jpg`, aplatit le fond du papier, classe chaque pixel par couleur d'encre et écrit `public/sepulchre/walls.json` (≈ 470 polygones avec trous, 142 Ko). La scène extrude ces polygones : les blocs approximatifs ont disparu, on voit chaque mur, pilier et abside du plan, coloré par détenteur. Le noir (rotonde, édicule, parvis) = parties communes ; les lettres sont écartées par forme.
+- **Niveaux** : la chapelle d'Hélène est creusée à 747 m et celle de l'Invention de la Croix à 744 m, contre 752,40 m dans la rotonde (altitudes imprimées sur le plan). Le sol du plan est percé et recollé au fond.
+- **Escaliers** : deux volées modelées là où le plan les dessine (vers Hélène, puis vers la Croix). Le nombre de marches est calculé (18 cm par marche), pas relevé.
+- **Rendu** : ombres portées douces, ton ACES, ciel en dégradé, coupole de la rotonde ouverte au sommet et translucide. Bouton 🪨 pour voir tout en pierre. Rendu allégé automatique si l'appareil est lent (`?lite=1` pour le forcer, utilisé par les tests ; `?hq=1` pour l'interdire).
+- Les zones sont maintenant un voile coloré au sol (toucher, filtre, jeu). Pendant le jeu, les murs passent en pierre pour ne pas donner la réponse.
+- ⚠️ Approximatif et dit dans ℹ️ : l'échelle (14,8 px/m, calée sur le diamètre de la rotonde, ~20,5 m, valeur non tirée du plan), la hauteur des murs (4,5 m partout) et de la coupole. L'encre des Coptes et celle des Éthiopiens sont proches : départagées par vote local. L'église luthérienne et la chapelle des Jacobites sont attribuées par emplacement. Le plan porte une église luthérienne et un terrain russe : il est sans doute postérieur à 1863, date donnée par Wikimedia Commons.
+- Tests : `tests/sepulchre.test.mjs` (8 tests), `npm run e2e:sepulchre` (15 vérifications, rendu allégé). SW v145.
+- 🟡 Testé en navigateur (rendu logiciel), pas sur un vrai téléphone : la fluidité réelle sur mobile reste à vérifier.
+
+### 2026-12-02 — ⛪ כנסיית הקבר בתלת-ממד : visite, jeu, atelier de tracé (Claude)
+- Demande de Lionel : intégrer son « atelier cartographique » du Saint-Sépulcre comme jeu 3D, puis utiliser le plan de Wikimedia Commons : [Grabeskirche Plan 1863](https://commons.wikimedia.org/wiki/File:Grabeskirche_Plan_1863.jpg) (Conrad Schick, 1863, domaine public).
+- `sepulchre3d.html` + `sepulchre/{sep-core.js, sep-app.js, zones.json, plan-1863.jpg}`. Le plan est le sol de la scène three.js ; 17 zones en prismes colorés, 9 détenteurs (Grecs, Latins, Arméniens, Coptes, Éthiopiens, Russes, Jacobites, biens musulmans, propriété allemande) + les parties communes.
+- Robot `sepulchre-plan.yml` : télécharge le plan depuis Commons (inaccessible depuis l'environnement de travail), le réduit à 1600 px et l'ajoute à la branche.
+- 🧭 סיור : toucher une zone ouvre sa fiche (détenteur, légende imprimée, faits du cours avec lien Drive). Filtre par communauté, vue de dessus, étiquettes.
+- 🎮 משחק : 8 manches alternées « איפה זה? » et « של מי זה? » (4 choix). Record gardé sur le téléphone.
+- ✏️ סדנה : l'atelier de Lionel porté en hébreu (tracer une parcelle, export / import JSON, 3 repères + export GeoJSON affine). Les tracés restent sur l'appareil, marqués « לא מאומת », et entrent dans la visite et le jeu.
+- ⚠️ Le scan de Commons n'a pas de légende : la correspondance couleur → communauté vient de la légende visible sur la photo du même plan fournie par Lionel, recoupée avec les mentions imprimées (« Jacobites », « Franciscan Convent », « Lutheran Church »…). Les contours sont tracés à la main par Claude. Chaque fiche l'annonce comme non vérifié ; le plan date de 1863 et ne décrit pas forcément la situation actuelle. Hauteurs 3D symboliques. Les noms « המתחם הקופטי / האתיופי / הרוסי » sont déduits de la couleur, pas d'une mention imprimée. Laissés de côté : chapelle Saint-Jacques à l'est du parvis (couleur ambiguë), couvent Saint-Charalampos, Maghsan el-Belik.
+- Faits de cours repris sans rien ajouter (rotonde et édicule, Hélène, parvis, cour couverte par les croisés) : source « סיור כנסיות ».
+- Accueil : carte « כנסיית הקבר בתלת-ממד » sous Jérusalem 3D (4 langues, tous les modes). SW v144. `tests/sepulchre.test.mjs` (6 tests), `npm run e2e:sepulchre` (15 vérifications, S24 + ordinateur).
+- 🟡 Testé en navigateur (360×780 + 1280×800), pas sur un vrai téléphone.
 ### 2026-12-01 — Carte : calques 🏊 רחצה et ☕ עגלות קפה
 - `tools/build-swim.mjs` (robot swim.yml) : plages, lieux de baignade, toutes les sources nommées, גבים et bassins naturels, piscines publiques, parcs aquatiques (OSM). Filtre : ים, כנרת, ים המלח, מעיינות וגבים, בריכות. Fiche : מציל (חוף מוכרז), baignade confirmée ou non pour les sources, payant, רחצה נפרדת.
 - `tools/build-coffee.mjs` (robot coffee.yml) : cafés ambulants OSM (street_vendor, kiosque, nom « עגלת קפה »…). Seulement ~19 dans OSM.
