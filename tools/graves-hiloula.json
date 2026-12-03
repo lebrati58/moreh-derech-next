@@ -1,7 +1,6 @@
 {
   "_doc": "Dates de hiloula (k=h, tsadikim : date traditionnelle) et de décès (k=y, personnalités modernes : calculée depuis la date civile du décès) des tombes du calque קברים, par id de graves.json. m : tishrei cheshvan kislev tevet shevat adar adar1 adar2 nisan iyar sivan tamuz av elul. 'adar' et 'adar2' tombent en Adar II les années embolismiques, 'adar1' en Adar I.",
   "n278477621": {"d": 14, "m": "iyar", "k": "h", "note": "פסח שני"},
-  "n1803077700": {"d": 14, "m": "iyar", "k": "h", "note": "פסח שני"},
   "n2404045955": {"d": 20, "m": "tevet", "k": "h"},
   "n4005341555": {"d": 15, "m": "kislev", "k": "h"},
   "w745362514": {"d": 15, "m": "kislev", "k": "h"},
