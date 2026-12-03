@@ -107,3 +107,4 @@ await writeFile(new URL('../public/memorials/memorials.json', import.meta.url), 
 console.log('exemples', kept.filter(o => o.ins).slice(0, 12).map(o => o.n.he).join(' | '));
 console.log('ajoutés depuis Wikidata :', wdNames.slice(0, 40).join(' | '));
 console.log('אנדרטאות', kept.length, JSON.stringify(counts), '; OpenStreetMap', fromOsm, '; Wikidata : ajoutés', wdAdded, ', reliés', wdLinked, '; doublons fusionnés', dup, '; sans nom hébreu', noHe, '; nom vague', generic, '; bancs/arbres', small, '; avec inscription', kept.filter(o => o.ins).length, '; avec article', kept.filter(o => o.wp || o.wd).length, '; sujet Wikidata', kept.filter(o => o.sub).length);
+// (robot : .github/workflows/memorials.yml)
