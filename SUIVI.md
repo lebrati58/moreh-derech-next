@@ -32,6 +32,15 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-03 — 🪨 Carte : calque גיאולוגיה, d'après le cours (Claude)
+- Demande de Lionel : ajouter un filtre géologie comme l'appli Geoformation (https://yoavnegev.github.io/geoformation/), puis « en plus simple, juste avec ce qu'on a dans le Drive ». La carte géologique du GSI (polygones) n'est donc **pas** reprise.
+- `content/geology/places.src.json` : 39 lieux cités dans le document du cours « גאולוגיה וגאומורפולוגיה של ארץ ישראל » (מוטי זיק, résumé d'אפרת נקש), avec pour chacun les phrases du cours et le lien Drive. 7 types : געש וסלעים מגמתיים, סלעי משקע, סלעים מותמרים, קימוט ושבירה, קארסט, קרקע, מישור החוף. Judée-Samarie et Golan compris (הרי יהודה, הרי שומרון, מדבר יהודה, בקעת הירדן, רמת הגולן…).
+- `tools/build-geology.mjs` + robot `geology.yml` : coordonnées lues sur Wikipédia en hébreu (jamais à la main) → `public/geology/geology.json`. Un lieu sans coordonnées n'est pas placé et apparaît dans `unplaced`.
+- `map.html` : bouton 🪨 גיאולוגיה, barre de filtre par type, fiche « 📚 מה לומדים בקורס » + lien vers le document du Drive, Wikipédia, navigation. Même mécanisme que רחצה / עגלות קפה. SW v147.
+- ✅ `tests/geology.test.mjs` (dans `npm test`). ✅ Testé en navigateur, téléphone 390×844 et ordinateur, **avec des coordonnées d'essai** (Wikipédia n'est pas joignable d'ici) : bouton, 7 filtres, fiche, lien Drive, aucun débordement, aucune erreur. 🟡 Pas vu sur un vrai téléphone.
+- Résultat du robot : **34 lieux placés sur 39**. Non placés faute de coordonnées sur Wikipédia : נחל ארדון, בקעת באר שבע, נחל פרצים, רמת דלתון, נחל סער (⏳ trouver un article avec coordonnées). « תל חזקה » est placé sur l'article « הר חוזק » (redirection de Wikipédia).
+- ⚠️ Limites : un seul point par lieu, même pour une région entière (הרי יהודה…). Un seul document du Drive est exploité pour l'instant ; les autres cours de géologie (leçons 10–13, סיור כרמל) restent à ajouter.
+
 ### 2026-12-02 — 💻 Version ordinateur : installeur Windows (.exe) (Claude)
 - Demande de Lionel : avoir le jeu sur ordinateur « en .exe ».
 - `desktop/` (Electron) : `main.js` ouvre le site publié (GitHub Pages) dans sa propre fenêtre → toujours à jour, rien à refaire à chaque changement du jeu. Sans Internet, chaque fichier est servi depuis la copie de `public/` embarquée dans l'installeur, **sous la même adresse** : la progression reste la même en ligne et hors ligne. Liens externes (Drive, WhatsApp…) ouverts dans le navigateur de l'ordinateur. F11 plein écran, F5 recharger.

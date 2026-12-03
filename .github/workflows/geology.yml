@@ -1,0 +1,46 @@
+name: Calque גיאולוגיה (cours + Wikipédia)
+# Régénère (aussi chaque mois) public/geology/geology.json quand l'outil change (toute branche), ou à la main.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 3 2 * *'   # le 2 du mois (UTC) : données à jour automatiquement
+  push:
+    paths:
+      - tools/build-geology.mjs
+      - content/geology/places.src.json
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: geology-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build-geology.mjs | tee /tmp/geology.log
+        continue-on-error: true
+      - name: Résumé
+        if: always()
+        run: tail -4 /tmp/geology.log | while IFS= read -r l; do echo "::notice title=geology::$l"; done
+      - name: Vérifier
+        id: guard
+        continue-on-error: true
+        run: node --test tests/geology.test.mjs
+      - name: Commit
+        if: steps.guard.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/geology/geology.json
+          git diff --cached --quiet || git commit -m "data(geology): גיאולוגיה"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Déployer (main)
+        if: steps.guard.outcome == 'success' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
