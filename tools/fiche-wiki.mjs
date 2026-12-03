@@ -8,12 +8,12 @@
 // Aucun fait n'est inventé : tout vient de l'article ou de l'élément Wikidata du lieu (ou de la personne inhumée).
 // Un article trouvé seulement par le nom n'est accepté que si ses coordonnées sont à moins de 2,5 km du lieu.
 // Une valeur sans libellé hébreu dans Wikidata est laissée de côté (la carte est en hébreu).
-// Usage : node tools/fiche-wiki.mjs [graves] [museums] [swim] [coffee]   (Internet ; lancé par les robots de données après la construction)
+// Usage : node tools/fiche-wiki.mjs [graves] [museums] [swim] [coffee] [memorials]   (Internet ; lancé par les robots de données après la construction)
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { UA, sleep, HE, distM } from './geo-zone.mjs';
 
-const FILES = { graves: 'public/graves/graves.json', museums: 'public/museums/museums.json', swim: 'public/swim/swim.json', coffee: 'public/coffee/coffee.json' };
+const FILES = { graves: 'public/graves/graves.json', museums: 'public/museums/museums.json', swim: 'public/swim/swim.json', coffee: 'public/coffee/coffee.json', memorials: 'public/memorials/memorials.json' };
 const WP = 'https://he.wikipedia.org/w/api.php', WD = 'https://www.wikidata.org/w/api.php';
 const chunks = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 const api = async (base, params) => {
@@ -103,10 +103,13 @@ async function enrich(layer) {
       else if (o.bio?.k === 'person') plan.set(o.id, { qid: page[o.bio.t]?.qid, title: o.bio.t, k: 'person', by: o.bio.byName ? 'name' : undefined });
       else if (o.wd || t) plan.set(o.id, { qid: o.wd || page[t]?.qid, title: t ? page[t]?.title || t : null, k: 'site' });
     } else if (o.wd || t) plan.set(o.id, { qid: o.wd || page[t]?.qid, title: t ? page[t]?.title || t : null, k: 'site' });
-    else { const g = page[o.n?.he?.replace(/\s+/g, ' ').trim()]; if (g && !g.disamb && g.lat != null && distM(o, g) < 2500) plan.set(o.id, { qid: g.qid, title: g.title, k: 'site', by: 'name' }); }
+    else { const g = page[o.n?.he?.replace(/\s+/g, ' ').trim()]; if (g && !g.disamb && g.lat != null && distM(o, g) < 2500) plan.set(o.id, { qid: g.qid, title: g.title, k: 'site', by: 'name' });
+      // אנדרטה sans article à elle : on présente ce qu'elle commémore (subject:wikidata relevé dans OpenStreetMap)
+      else if (/^Q\d+$/.test(o.sub || '')) plan.set(o.id, { qid: o.sub, title: null, k: 'site', by: 'subject' }); }
   }
   await getEnt([...plan.values()].map(x => x.qid), 'claims|labels|descriptions|sitelinks');
   for (const x of plan.values()) if (!x.title && x.qid) x.title = ent[x.qid]?.sitelinks?.hewiki?.title || null;
+  for (const x of plan.values()) if (x.by === 'subject' && (ent[x.qid]?.claims?.P31 || []).some(c => c.mainsnak?.datavalue?.value?.id === 'Q5')) x.k = 'person';
   const L = {};
   { const ids = [...new Set([...plan.values()].flatMap(x => refIds(ent[x.qid])))]; for (const c of chunks(ids, 50)) { const j = await api(WD, { action: 'wbgetentities', ids: c.join('|'), props: 'labels', languages: 'he' }); for (const [q, e] of Object.entries(j?.entities || {})) if (e.labels?.he?.value) L[q] = e.labels.he.value; } }
   // 3. début des articles et photo libre

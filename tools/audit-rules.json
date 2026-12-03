@@ -317,5 +317,8 @@
  },
  "coffee": {
   "minTotal": 10
+ },
+ "memorials": {
+  "minTotal": 150
  }
 }
