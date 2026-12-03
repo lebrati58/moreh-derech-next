@@ -32,6 +32,17 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-03 — Calque 🎗️ אנדרטאות, bandeau des hiloulot, ordre des calques (Claude)
+- **Bandeau 🕯️ dans le calque קברים** (demande de Lionel : « mieux voir quand est la prochaine hiloula et de qui ») : la prochaine en jaune (qui, date hébraïque, jour civil, dans combien de jours), puis les suivantes à faire défiler. Il remplace le petit bouton rond 🕯️. Calculé par le téléphone, donc toujours à jour.
+- **Nouveau calque אנדרטאות** (« il y a des andarta sur la route, ajoute des explications ») : `tools/build-memorials.mjs` + robot `memorials.yml` (dimanche, et quand l'outil change). Sources : OpenStreetMap (`historic=memorial` / `monument` avec un nom hébreu, sans bancs ni arbres) et Wikidata (lieux de mémoire ayant un article en hébreu ; les tombes, mausolées et cimetières classés « lieu de mémoire » sont écartés, la liste écartée est dans le journal du robot).
+  - Explications, toutes sourcées : inscription relevée sur place (OSM), description OSM, début de l'article Wikipédia du monument, ou de ce qu'il commémore (`subject:wikidata`), faits Wikidata. **Sans source, la fiche dit « אין עדיין הסבר »** : rien n'est écrit à la main.
+  - Thème d'après le nom quand il le dit (נופלים ומלחמות, שואה, נפגעי טרור) : la fiche l'indique par « לפי השם ».
+  - Contrôle : `auditMemorials` dans `tools/audit-map.mjs`, planchers par région et 10 sentinelles dans `tools/audit-rules.json`, `tests/memorials.test.mjs`, contrôles à l'écran dans `tests/map-layers-browser.mjs`.
+- Ordre des calques : תנ״ך · ברית חדשה · קוראן côte à côte.
+- Le calque « 🛣️ 67 » est toujours là : Lionel a demandé pourquoi, il n'a pas encore dit s'il faut l'enlever de la barre. **Ne pas le retirer sans sa réponse.**
+- ⏳ Demandé le 2026-12-02, pas commencé (attend la réponse de Lionel) : lecture à voix haute partout (Mode Confort étendu aux 28 pages qui ne l'ont pas) et compatibilité lecteurs d'écran. ElevenReader ne lit pas l'hébreu.
+- Testé en navigateur seulement, pas sur un vrai téléphone.
+
 ### 2026-12-02 — Fiches de guide (קברים, מוזיאונים, רחצה, עגלות קפה)
 - Chaque lieu a une fiche : photo libre (Wikimedia), texte Wikipédia hébreu, « 🧭 עובדות למורה הדרך » (Wikidata : naissance, décès, fonction, maîtres, élèves, fondation, architecte… ; OpenStreetMap : entrée, accessibilité, toilettes, eau, saison, altitude, adresse, description), « 🌤️ מזג האוויר במקום » en direct (Open-Meteo : air, pluie, lever / coucher du soleil, température de la mer et vagues pour les plages, conseil du jour), « 📍 בסביבה » (lieux des autres calques à moins de 5 km, cliquables), Waze.
 - Outils : `tools/osm-facts.mjs`, `tools/fiche-wiki.mjs` (robots de données), `tools/fiche-notes.json` + `.mjs` (notes saisies à la main avec source : température de l'eau, meilleure période, conseil). Tests `tests/fiche.test.mjs` ; contrôle étendu (forme et langue des fiches, compléments qui ne fondent pas, service météo).

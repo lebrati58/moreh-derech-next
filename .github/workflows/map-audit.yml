@@ -14,6 +14,7 @@ on:
       - public/museums/**
       - public/swim/**
       - public/coffee/**
+      - public/memorials/**
       - public/map.html
       - tools/audit-map.mjs
       - tools/audit-rules.json
@@ -46,7 +47,7 @@ jobs:
         shell: bash
         continue-on-error: true
         run: |
-          node --test tests/map-audit.test.mjs tests/fiche.test.mjs tests/graves.test.mjs tests/museums.test.mjs tests/swim.test.mjs tests/coffee.test.mjs 2>&1 | tee /tmp/tests.log
+          node --test tests/map-audit.test.mjs tests/fiche.test.mjs tests/graves.test.mjs tests/museums.test.mjs tests/swim.test.mjs tests/coffee.test.mjs tests/memorials.test.mjs 2>&1 | tee /tmp/tests.log
           node tools/audit-map.mjs ${{ github.event_name == 'push' && '--base=HEAD~1' || '' }} --out=/tmp/audit.md
       - name: 2. À l'écran (navigateur, téléphone simulé)
         id: screen

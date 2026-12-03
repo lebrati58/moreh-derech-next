@@ -91,10 +91,12 @@ else {
     const lat = +(+m[2]).toFixed(5), lon = +(+m[1]).toFixed(5), he = b.he.value.replace(/\s+/g, ' ').trim();
     if (!inZone(lat, lon) || !HE.test(he)) continue;
     const title = decodeURIComponent(b.art.value.split('/wiki/')[1] || '').replace(/_/g, ' ');
-    let o = byQ.get(q) || out.find(x => !x.wd && distM(x, { lat, lon }) < 300 && (nk(x.n.he) === nk(he) || sameSkel(x.n.he, he)));
+    const bare = v => nk(String(v).replace(/\([^)]*\)/g, ' ')), hb = bare(he);
+    let o = byQ.get(q) || out.find(x => { if (x.wd) return false; const d = distM(x, { lat, lon }), xb = bare(x.n.he); return (d < 300 && (xb === hb || sameSkel(xb, hb))) || (d < 150 && xb.length >= 6 && hb.length >= 6 && (xb.includes(hb) || hb.includes(xb))); });
     if (o) { if (!o.wd) { o.wd = q; wdLinked++; } if (!o.wp && title) o.wp = 'he:' + title; continue; }
     const tl = [...(types[q] || [])].join(', ');
-    if (WD_NO_NAME.test(he) || WD_NO_TYPE.test(tl) || !(WD_YES.test(he) || WD_YES.test(tl))) { wdNo.push(he + (tl ? ' (' + tl + ')' : '')); continue; }
+    // le nom qui dit « אנדרטה / הנצחה / זיכרון » suffit ; sinon il faut que la nature le dise, sans être une tombe ou un cimetière
+    if (WD_NO_NAME.test(he) || !(WD_YES.test(he) || (WD_YES.test(tl) && !WD_NO_TYPE.test(tl)))) { wdNo.push(he + (tl ? ' (' + tl + ')' : '')); continue; }
     o = { id: 'q' + q.slice(1), lat, lon, n: { he }, ...kind({}, he), wd: q, ...(title ? { wp: 'he:' + title } : {}) };
     out.push(o); wdAdded++; wdNames.push(he);
   }
