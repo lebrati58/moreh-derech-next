@@ -47,14 +47,15 @@ export function mergeHot(places, hot) {
   }
   return out;
 }
-export const countsOf = places => { const c = {}; for (const o of places) c[o.t] = (c[o.t] || 0) + 1; c.hot = places.filter(o => o.hot).length; return c; };
+export const countsOf = places => { const c = {}; for (const o of places) c[o.t] = (c[o.t] || 0) + 1; return c; };
+export const hotCount = places => places.filter(o => o.hot).length;
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const F = new URL('../public/swim/swim.json', import.meta.url);
   const d = JSON.parse(await readFile(F, 'utf8'));
   let hot = await loadHot();
   if (process.argv.includes('--resolve')) hot = await resolveHot(hot);
-  d.places = mergeHot(d.places, hot); d.counts = countsOf(d.places); d.hotChecked = hot.checked;
+  d.places = mergeHot(d.places, hot); d.counts = countsOf(d.places); d.hotCount = hotCount(d.places); d.hotChecked = hot.checked;
   await writeFile(F, JSON.stringify(d) + '\n');
-  console.log('♨️', d.counts.hot, 'lieux chauds sur', d.places.length);
+  console.log('♨️', d.hotCount, 'lieux chauds sur', d.places.length);
 }

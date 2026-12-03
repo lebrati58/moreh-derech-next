@@ -32,6 +32,33 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-03 — Calque 🎗️ אנדרטאות, bandeau des hiloulot, ordre des calques (Claude)
+- **Bandeau 🕯️ dans le calque קברים** (demande de Lionel : « mieux voir quand est la prochaine hiloula et de qui ») : la prochaine en jaune (qui, date hébraïque, jour civil, dans combien de jours), puis les suivantes à faire défiler. Il remplace le petit bouton rond 🕯️. Calculé par le téléphone, donc toujours à jour.
+- **Nouveau calque אנדרטאות** (« il y a des andarta sur la route, ajoute des explications ») : `tools/build-memorials.mjs` + robot `memorials.yml` (dimanche, et quand l'outil change). Sources : OpenStreetMap (`historic=memorial` / `monument` avec un nom hébreu, sans bancs ni arbres) et Wikidata (lieux de mémoire ayant un article en hébreu ; les tombes, mausolées et cimetières classés « lieu de mémoire » sont écartés, la liste écartée est dans le journal du robot).
+  - Explications, toutes sourcées : inscription relevée sur place (OSM), description OSM, début de l'article Wikipédia du monument, ou de ce qu'il commémore (`subject:wikidata`), faits Wikidata. **Sans source, la fiche dit « אין עדיין הסבר »** : rien n'est écrit à la main.
+  - Thème d'après le nom quand il le dit (נופלים ומלחמות, שואה, נפגעי טרור) : la fiche l'indique par « לפי השם ».
+  - Contrôle : `auditMemorials` dans `tools/audit-map.mjs`, planchers par région et 10 sentinelles dans `tools/audit-rules.json`, `tests/memorials.test.mjs`, contrôles à l'écran dans `tests/map-layers-browser.mjs`.
+- Ordre des calques : תנ״ך · ברית חדשה · קוראן côte à côte.
+- **Bouton « 🛣️ 67 » retiré de la barre des calques** (validé par Lionel le 2026-12-03 : « enlève 67 »). Rien d'autre n'est supprimé : מסלול 67 reste dans la liste et la recherche des סיורים, avec ses modes LIVE / solo / simulation ; son tracé n'est dessiné que quand sa fiche est ouverte.
+- Fusion de `main` dans la branche (calque 🪨 גיאולוגיה de la PR #144, כנסיית הקבר) : les deux travaux sont gardés, גיאולוגיה est placé après עגלות קפה.
+- ⏳ Demandé le 2026-12-02, accord de Lionel le 2026-12-03 (« commence »), sur sa propre branche : lecture à voix haute partout (Mode Confort étendu aux 28 pages qui ne l'ont pas) et compatibilité lecteurs d'écran. ElevenReader ne lit pas l'hébreu.
+- Testé en navigateur seulement, pas sur un vrai téléphone.
+
+### 2026-12-02 — Fiches de guide (קברים, מוזיאונים, רחצה, עגלות קפה)
+- Chaque lieu a une fiche : photo libre (Wikimedia), texte Wikipédia hébreu, « 🧭 עובדות למורה הדרך » (Wikidata : naissance, décès, fonction, maîtres, élèves, fondation, architecte… ; OpenStreetMap : entrée, accessibilité, toilettes, eau, saison, altitude, adresse, description), « 🌤️ מזג האוויר במקום » en direct (Open-Meteo : air, pluie, lever / coucher du soleil, température de la mer et vagues pour les plages, conseil du jour), « 📍 בסביבה » (lieux des autres calques à moins de 5 km, cliquables), Waze.
+- Outils : `tools/osm-facts.mjs`, `tools/fiche-wiki.mjs` (robots de données), `tools/fiche-notes.json` + `.mjs` (notes saisies à la main avec source : température de l'eau, meilleure période, conseil). Tests `tests/fiche.test.mjs` ; contrôle étendu (forme et langue des fiches, compléments qui ne fondent pas, service météo).
+- Couverture au 2026-12-02 : קברים 211 / 316 avec Wikipédia ou Wikidata ; רחצה 347 / 1057 (+ 398 descriptions OSM) ; עגלות קפה 0 (rien dans les sources).
+- 🟡 Testé en navigateur (81 contrôles), pas sur un vrai téléphone. La météo n'a été vue qu'avec des réponses simulées ; le service réel est vérifié par le robot de contrôle.
+
+### 2026-12-02 — Judée-Samarie dans tous les calques + robots de contrôle
+- **Défaut trouvé** : la zone OSM `PS` ne renvoyait rien ; la Judée-Samarie était presque vide (קברים 15, רחצה 6, מוזיאונים 10). Corrigé : `tools/geo-zone.mjs` (zone commune Israël + Judée-Samarie + Golan par coordonnées ; Jordanie et Liban retirés par Overpass ; Gaza retirée). Résultat : קברים 33, רחצה 204, מוזיאונים 16 en Judée-Samarie.
+- **Robots de contrôle** (détail : `docs/controle-carte.md`) : `tools/audit-map.mjs` + `tools/audit-rules.json` (forme, une seule langue, zone, doublons, couverture par région, sentinelles, régression, hiloulot, horaires) ; `tests/map-layers-browser.mjs` (carte dans un navigateur) ; `tests/map-audit.test.mjs` (zone, données, contrôle du contrôle) ; workflow `map-audit.yml` (dimanche + à chaque changement ; ouvre une issue en cas de défaut ; compare le site en ligne au dépôt).
+- **Robots de données** : ne publient qu'après tests + contrôle ; données refusées = anciennes gardées, robot en rouge ; plus patients avec les serveurs Overpass saturés.
+- **קברים, défauts révélés par le contrôle** : 11 « tombes » étaient des arrêts de bus ou des rues (ex. קבר רבי עקיבא = arrêt de bus ; la vraie tombe est maintenant sur la carte) ; un lieu à Gaza ; doublons (קבר דוד ×3, קבר רחל ×2…) ; noms non hébreux ; hiloula de רחל perdue quand son id a changé (les tables retrouvent maintenant une tombe par id, Wikidata ou alias). Emplacement approché signalé pour 2 tombes connues seulement par un arrêt de bus (`tools/graves-stops.json`).
+- Écartés faute de nom hébreu : 10 tombes, 63 musées, 68 lieux de baignade (noms arabes ou anglais seulement). À traduire à la main si on veut les afficher.
+- 🟡 Testé en navigateur (62 contrôles), pas sur un vrai téléphone.
+
+
 ### 2026-12-03 — 🪨 Carte : calque גיאולוגיה, d'après le cours (Claude)
 - Demande de Lionel : ajouter un filtre géologie comme l'appli Geoformation (https://yoavnegev.github.io/geoformation/), puis « en plus simple, juste avec ce qu'on a dans le Drive ». La carte géologique du GSI (polygones) n'est donc **pas** reprise.
 - `content/geology/places.src.json` : 39 lieux cités dans le document du cours « גאולוגיה וגאומורפולוגיה של ארץ ישראל » (מוטי זיק, résumé d'אפרת נקש), avec pour chacun les phrases du cours et le lien Drive. 7 types : געש וסלעים מגמתיים, סלעי משקע, סלעים מותמרים, קימוט ושבירה, קארסט, קרקע, מישור החוף. Judée-Samarie et Golan compris (הרי יהודה, הרי שומרון, מדבר יהודה, בקעת הירדן, רמת הגולן…).
@@ -74,7 +101,7 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - Demande de Lionel (capture d'un post Facebook « מעיינות חמים ») : ajouter ces lieux avec la mention « chaud ».
 - `content/swim-hot.json` : 12 fiches écrites à la main (מאגר בנטל, מאגר עורבים, עין גופרה, גן לאומי חמת טבריה, חמי טבריה, חמת גדר, חמי געש, גן השלושה, נחל הקיבוצים, גב גבר, עינות קדם, חמאם צאלים). Chaque fait vient d'une source listée dans la fiche. Le post Facebook n'est pas une source : il a seulement donné la liste.
 - `tools/swim-hot.mjs` fusionne les fiches dans `swim.json` ; `build-swim.mjs` l'appelle, donc la mention survit à la régénération du dimanche. Le robot précise les positions marquées `approx` avec Nominatim (inaccessible depuis l'environnement de travail).
-- `map.html` : repère et pastille ♨️, « מים חמים » (chaud) ou « מים חמימים » (tiède, température constante), bouton de filtre « ♨️ רק מים חמים », recherche « חם ». Fiche de guide : טמפרטורה, מקור המים, זהירות, מתי לבוא, כניסה ושעות, איך מגיעים, טוב לדעת למדריך, מקורות. SW v148.
+- `map.html` : repère et pastille ♨️, « מים חמים » (chaud) ou « מים חמימים » (tiède, température constante), bouton de filtre « ♨️ רק מים חמים », recherche « חם ». Fiche de guide : טמפרטורה, מקור המים, זהירות, מתי לבוא, כניסה ושעות, איך מגיעים, טוב לדעת למדריך, מקורות. SW v149. Refait par-dessus la PR #139 (nouveau `build-swim.mjs` et fiches de guide), sans rien y changer d'autre.
 - ⚠️ Écarts avec le post, tranchés par les sources : נחל הקיבוצים est à 24° (pas 28°) ; חמאם צאלים est un spa payant du kibboutz (37°), pas une source libre ; prix de גן השלושה non affiché (39, 40 ou 46 ₪ selon la source) ; גב גבר : « חמימים » sans chiffre. מאגר בנטל et עינות קדם portent un avertissement (noyade ; בולענים).
 - Positions : 6 précisées par le robot (Nominatim) et recopiées dans `content/swim-hot.json`. ⚠️ נחל הקיבוצים et עינות קדם restent approximatives (OSM ne donne que le milieu du cours d'eau) ; leur fiche l'indique (« המיקום על המפה משוער »).
 - `tests/swim.test.mjs` : +1 test. 🟡 Testé en navigateur (360×780 + 1280×800), pas sur un vrai téléphone.

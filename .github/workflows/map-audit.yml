@@ -1,0 +1,94 @@
+name: 🔎 Contrôle des calques de la carte
+# Robot de contrôle. Il ne modifie jamais les données : il les relit et alerte.
+#   1. contrôle des données (tools/audit-map.mjs) : forme, langue, zone, doublons, couverture par région, sentinelles, hiloulot, horaires ;
+#   2. contrôle à l'écran (tests/map-layers-browser.mjs) : la vraie carte dans un navigateur, compteurs, filtres, fiches, une seule langue ;
+#   3. contrôle du site en ligne (chaque dimanche) : les données publiées sont bien les dernières.
+# En cas de défaut sur main : une « issue » GitHub est ouverte (ou complétée) avec le rapport ; elle est fermée quand tout redevient correct.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 5 * * 0'   # chaque dimanche (UTC), après les robots de données (2 h – 3 h 30)
+  push:
+    paths:
+      - public/graves/**
+      - public/museums/**
+      - public/swim/**
+      - public/coffee/**
+      - public/memorials/**
+      - public/map.html
+      - tools/audit-map.mjs
+      - tools/audit-rules.json
+      - tools/geo-zone.mjs
+      - tools/graves-*.json
+      - tools/fiche-notes.json
+      - tests/map-audit.test.mjs
+      - tests/fiche.test.mjs
+      - tests/map-layers-browser.mjs
+      - .github/workflows/map-audit.yml
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: map-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: 1. Données (forme, langue, zone, couverture, sentinelles, hiloulot, horaires)
+        id: data
+        shell: bash
+        continue-on-error: true
+        run: |
+          node --test tests/map-audit.test.mjs tests/fiche.test.mjs tests/graves.test.mjs tests/museums.test.mjs tests/swim.test.mjs tests/coffee.test.mjs tests/memorials.test.mjs 2>&1 | tee /tmp/tests.log
+          node tools/audit-map.mjs ${{ github.event_name == 'push' && '--base=HEAD~1' || '' }} --out=/tmp/audit.md
+      - name: 2. À l'écran (navigateur, téléphone simulé)
+        id: screen
+        shell: bash
+        continue-on-error: true
+        run: CHROME="$(which google-chrome || which chromium-browser || which chromium)" node tests/map-layers-browser.mjs /tmp/screens 2>&1 | tee /tmp/screen.log
+      - name: 3. Site en ligne (les données publiées sont les dernières)
+        id: live
+        if: github.ref_name == 'main' && github.event_name != 'push'
+        shell: bash
+        continue-on-error: true
+        run: node tools/audit-map.mjs --live=https://lebrati58.github.io/moreh-derech-next/ --live-only 2>&1 | tee /tmp/live.log
+      - name: 4. Météo en direct (le service répond comme la carte l'attend ; non bloquant)
+        shell: bash
+        continue-on-error: true
+        run: node tools/audit-map.mjs --weather
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: controle-carte
+          path: |
+            /tmp/audit.md
+            /tmp/screen.log
+            /tmp/screens
+          if-no-files-found: ignore
+      - name: Alerte (issue GitHub) ou fin d'alerte
+        if: github.ref_name == 'main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BAD: ${{ steps.data.outcome != 'success' || steps.screen.outcome != 'success' || steps.live.outcome == 'failure' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          n=$(gh issue list --state open --search '"Contrôle de la carte" in:title' --json number --jq '.[0].number // empty')
+          if [ "$BAD" = "true" ]; then
+            { echo "Le robot de contrôle a trouvé un défaut dans les calques de la carte (קברים, מוזיאונים, רחצה, עגלות קפה)."; echo; echo "- Données : ${{ steps.data.outcome }}"; echo "- À l'écran : ${{ steps.screen.outcome }}"; echo "- Site en ligne : ${{ steps.live.outcome }}"; echo "- Détail : $RUN_URL"; echo;
+              [ -f /tmp/audit.md ] && head -c 20000 /tmp/audit.md; echo; echo '```'; grep '❌' /tmp/screen.log /tmp/live.log 2>/dev/null | head -30; grep -E '^not ok|^# fail' /tmp/tests.log 2>/dev/null | head -20; echo '```'; } > /tmp/alert.md
+            if [ -n "$n" ]; then gh issue comment "$n" -F /tmp/alert.md; else gh issue create -t "🔎 Contrôle de la carte : défaut détecté" -F /tmp/alert.md; fi
+          elif [ -n "$n" ]; then gh issue close "$n" -c "Tout est redevenu correct ($RUN_URL)."; fi
+      - name: Résultat
+        if: steps.data.outcome != 'success' || steps.screen.outcome != 'success' || steps.live.outcome == 'failure'
+        run: |
+          echo "::error title=contrôle de la carte::données : ${{ steps.data.outcome }} ; écran : ${{ steps.screen.outcome }} ; site en ligne : ${{ steps.live.outcome }}"
+          exit 1

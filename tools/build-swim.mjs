@@ -2,41 +2,25 @@
 // Source : OpenStreetMap (ODbL) : plages (natural=beach, leisure=beach_resort), lieux de baignade (leisure=bathing_place),
 // toutes les sources nommées (baignade confirmée ou non : champ bath), vasques et bassins naturels nommés (natural=water « בריכת / גב… »), piscines ouvertes au public et parcs aquatiques.
 // Type (filtre) : ים (Méditerranée, mer Rouge), כנרת, ים המלח, מעיינות, בריכות ; d'après l'étiquette et la position.
-// Seulement les lieux qui ont un nom hébreu. Zone : Israël, Judée-Samarie, Golan.
+// Seulement les lieux qui ont un nom hébreu. Zone : Israël, Judée-Samarie, Golan ; hors zone : Gaza, Jordanie, Liban (tools/geo-zone.mjs).
 // Usage : node tools/build-swim.mjs   (Internet ; exécuté par .github/workflows/swim.yml)
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
-import { loadHot, resolveHot, mergeHot, countsOf } from './swim-hot.mjs';
-const UA = 'MorehDerechNext/1.0 (https://github.com/lebrati58/moreh-derech-next)';
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const BOX = { s: 29.45, n: 33.36, w: 34.2, e: 35.92 };
-const HE = /[א-ת]/;
-const q = `[out:json][timeout:240];
-(area["ISO3166-1"="IL"][admin_level=2];area["ISO3166-1"="PS"][admin_level=2];)->.a;
-(nwr["natural"="beach"]["name"](area.a);
- nwr["leisure"="beach_resort"](area.a);
- nwr["leisure"="bathing_place"](area.a);
- nwr["natural"="spring"]["swimming"="yes"](area.a);
- nwr["natural"="spring"]["bathing"="yes"](area.a);
- nwr["natural"="spring"]["name"](area.a);
- nwr["natural"="water"]["name"~"בריכת|בריכה|גב |גבי |גבים|גב$|מקווה|טבילה"](area.a);
- nwr["natural"="spring"]["name"](32.55,35.58,33.35,35.92);
- nwr["leisure"="water_park"](area.a);
- nwr["leisure"="swimming_pool"]["access"~"^(yes|public|customers|permissive)$"]["name"](area.a);
- nwr["leisure"="sports_centre"]["sport"~"swimming"]["name"](area.a);
- nwr["natural"="beach"]["name"](32.55,35.58,33.35,35.92);
- nwr["leisure"="bathing_place"](32.55,35.58,33.35,35.92);
- nwr["natural"="spring"]["swimming"="yes"](32.55,35.58,33.35,35.92););
-out center tags;`;
-let j = null;
-for (let round = 0; round < 4 && !j; round++) for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']) {
-  try {
-    const r = await fetch(ep, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
-    if (!r.ok) { console.log('HTTP', r.status, ep); await sleep(8000); continue; }
-    const t = await r.json(); if (!t.remark && (t.elements || []).length > 30) { j = t; console.log('OK', ep, t.elements.length); break; }
-    console.log('trop peu / remarque', ep, (t.elements || []).length, t.remark || '');
-  } catch (e) { console.log(ep, e.message); await sleep(8000); }
-}
-if (!j) { console.error('Overpass indisponible'); process.exit(1); }
+import { HE, overpass, elPos } from './geo-zone.mjs';
+import { osmFacts } from './osm-facts.mjs';
+import { loadHot, resolveHot, mergeHot, countsOf, hotCount } from './swim-hot.mjs';
+const { elements, abroad } = await overpass([
+  'nwr["natural"="beach"]["name"]',
+  'nwr["leisure"="beach_resort"]',
+  'nwr["leisure"="bathing_place"]',
+  'nwr["natural"="spring"]["swimming"="yes"]',
+  'nwr["natural"="spring"]["bathing"="yes"]',
+  'nwr["natural"="spring"]["name"]',
+  'nwr["natural"="water"]["name"~"בריכת|בריכה|גב |גבי |גבים|גב$|מקווה|טבילה"]',
+  'nwr["leisure"="water_park"]',
+  'nwr["leisure"="swimming_pool"]["access"~"^(yes|public|customers|permissive)$"]["name"]',
+  'nwr["leisure"="sports_centre"]["sport"~"swimming"]["name"]',
+], { min: 30, label: 'swim' });
+const j = { elements };
 const inB = (lat, lon, s, n, w, e) => lat >= s && lat <= n && lon >= w && lon <= e;
 const kind = (t, lat, lon) => {
   if (t.leisure === 'swimming_pool' || t.leisure === 'water_park' || t.leisure === 'sports_centre') return 'pool';
@@ -51,8 +35,8 @@ const telIL = v => { const d = String(v || '').split(/[;,]/)[0].replace(/[^\d+]/
 const nk = v => String(v || '').replace(/["'׳״\-־]/g, ' ').replace(/\s+/g, ' ').trim();
 const out = [], seen = new Set(); let noHe = 0;
 for (const el of j.elements) {
-  const t = el.tags || {}, lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
-  if (lat == null || lat < BOX.s || lat > BOX.n || lon < BOX.w || lon > BOX.e) continue;
+  const t = el.tags || {}, pos = elPos(el); if (!pos) continue;
+  const { lat, lon } = pos;
   const id = el.type[0] + el.id; if (seen.has(id)) continue; seen.add(id);
   const he = t['name:he'] || (HE.test(t.name || '') ? t.name : '');
   if (!he) { noHe++; continue; }
@@ -67,6 +51,7 @@ for (const el of j.elements) {
   if (t.dog === 'yes') o.dog = 1;
   const ph = telIL(t.phone || t['contact:phone']); if (ph) o.phone = ph;
   const web = t.website || t['contact:website']; if (web && /^https?:\/\//.test(web)) o.web = web;
+  { const f = osmFacts(t); if (f) o.f = f; }
   if (t.wikidata) o.wd = t.wikidata;
   if (t.wikipedia) o.wp = t.wikipedia;
   // une même plage est souvent une surface + un point : même nom à moins de 600 m → un seul
@@ -79,6 +64,6 @@ const merged = mergeHot(out, hot); out.length = 0; out.push(...merged);
 const counts = countsOf(out);
 try { const prev = JSON.parse(await readFile(new URL('../public/swim/swim.json', import.meta.url), 'utf8')); if (out.length < prev.places.length * 0.93) { console.error('::error title=swim::liste incomplète (' + out.length + ' contre ' + prev.places.length + ')'); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
 await mkdir(new URL('../public/swim/', import.meta.url), { recursive: true });
-await writeFile(new URL('../public/swim/swim.json', import.meta.url), JSON.stringify({ generatedAt: new Date().toISOString(), hotChecked: hot.checked, license: '© OpenStreetMap contributors, ODbL', method: 'OpenStreetMap : plages, lieux de baignade, sources (swimming/bathing=yes), piscines publiques, parcs aquatiques. Type d’après l’étiquette et la position. Seulement avec un nom hébreu. Sources chaudes (♨️) : fiches écrites à la main, content/swim-hot.json.', counts, places: out }) + '\n');
+await writeFile(new URL('../public/swim/swim.json', import.meta.url), JSON.stringify({ generatedAt: new Date().toISOString(), hotChecked: hot.checked, hotCount: hotCount(out), license: '© OpenStreetMap contributors, ODbL', method: 'OpenStreetMap : plages, lieux de baignade, sources (swimming/bathing=yes), piscines publiques, parcs aquatiques. Type d’après l’étiquette et la position. Seulement avec un nom hébreu. Sources chaudes (♨️) : fiches écrites à la main, content/swim-hot.json.', counts, places: out }) + '\n');
 console.log('רחצה', out.length, JSON.stringify(counts), '; sans nom hébreu', noHe, '; avec מציל', out.filter(o => o.guard === 1).length, '; sources où la baignade est confirmée', out.filter(o => o.bath === 1).length, '/', out.filter(o => o.t === 'spring').length);
 console.log('exemples', out.filter(o => o.t !== 'pool').slice(0, 25).map(o => o.n.he).join(' | '));

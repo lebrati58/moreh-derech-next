@@ -20,7 +20,7 @@ test('swim.json : sources chaudes (♨️) fusionnées depuis content/swim-hot.j
   const hot = JSON.parse(readFileSync(new URL('../content/swim-hot.json', import.meta.url), 'utf8'));
   const got = d.places.filter(p => p.hot);
   assert.equal(got.length, hot.places.length, 'toutes les fiches chaudes sont dans le calque');
-  assert.equal(d.counts.hot, got.length);
+  assert.equal(d.hotCount, got.length);
   for (const h of hot.places) {
     const p = d.places.find(x => x.id === (h.osm || h.id)) || d.places.find(x => x.id === h.id);
     assert.ok(p && p.hot === h.hot, h.id);
