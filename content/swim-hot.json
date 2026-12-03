@@ -13,8 +13,8 @@
       "warn": "במקום שלטים שמזהירים מפני כניסה למים בגלל סכנת טביעה, והקרקע סביב בוצית. הרחצה באחריות הרוחץ בלבד.",
       "src": [
         { "t": "למטייל (טיולי) – מאגר בנטל", "u": "https://www.tiuli.com/points-of-interest/858/%D7%9E%D7%90%D7%92%D7%A8-%D7%91%D7%A0%D7%98%D7%9C-%D7%9E%D7%A2%D7%99%D7%99%D7%9F-%D7%97%D7%9D-%D7%91%D7%92%D7%95%D7%9C%D7%9F" },
-        { "t": "ynet – המעיין החם במאגר בנטל", "u": "https://www.ynet.co.il/vacation/israeltrips/article/sy1r9dmnk" },
-        { "t": "N12 – מעיינות חמים ברמת הגולן", "u": "https://www.mako.co.il/news-tip12/travel/Article-35f85e7ac9efc71026.htm" },
+        { "t": "ווינט – המעיין החם במאגר בנטל", "u": "https://www.ynet.co.il/vacation/israeltrips/article/sy1r9dmnk" },
+        { "t": "חדשות 12 – מעיינות חמים ברמת הגולן", "u": "https://www.mako.co.il/news-tip12/travel/Article-35f85e7ac9efc71026.htm" },
         { "t": "עמוד ענן – מאגר בנטל (מיקום)", "u": "https://amudanan.co.il/w/P437976" }
       ]
     },
@@ -29,7 +29,7 @@
       "warn": "מאגר חקלאי פתוח, בלי מציל ובלי שירותים. הרחצה באחריות הרוחץ בלבד.",
       "src": [
         { "t": "למטייל (טיולי) – מאגר עורבים", "u": "https://www.tiuli.com/points-of-interest/705/%D7%9E%D7%90%D7%92%D7%A8-%D7%A2%D7%95%D7%A8%D7%91%D7%99%D7%9D" },
-        { "t": "N12 – מעיינות חמים ברמת הגולן", "u": "https://www.mako.co.il/news-tip12/travel/Article-35f85e7ac9efc71026.htm" },
+        { "t": "חדשות 12 – מעיינות חמים ברמת הגולן", "u": "https://www.mako.co.il/news-tip12/travel/Article-35f85e7ac9efc71026.htm" },
         { "t": "למטייל – מעיינות חמים בגולן", "u": "https://www.lametayel.co.il/posts/m1o9qj" }
       ]
     },
@@ -62,7 +62,7 @@
       "web": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%97%D7%9E%D7%AA-%D7%98%D7%91%D7%A8%D7%99%D7%94/",
       "src": [
         { "t": "רשות הטבע והגנים – גן לאומי חמת טבריה", "u": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%97%D7%9E%D7%AA-%D7%98%D7%91%D7%A8%D7%99%D7%94/" },
-        { "t": "ynet – טבילה בגן לאומי חמת טבריה", "u": "https://www.ynet.co.il/vacation/israeltrips/article/h1k5yuiyq" }
+        { "t": "ווינט – טבילה בגן לאומי חמת טבריה", "u": "https://www.ynet.co.il/vacation/israeltrips/article/h1k5yuiyq" }
       ]
     },
     {
@@ -77,7 +77,7 @@
       "phone": "04-6123600",
       "src": [
         { "t": "ויקיפדיה – חמי טבריה", "u": "https://he.wikipedia.org/wiki/%D7%97%D7%9E%D7%99_%D7%98%D7%91%D7%A8%D7%99%D7%94" },
-        { "t": "ynet – גן לאומי חמת טבריה", "u": "https://www.ynet.co.il/vacation/israeltrips/article/h1k5yuiyq" },
+        { "t": "ווינט – גן לאומי חמת טבריה", "u": "https://www.ynet.co.il/vacation/israeltrips/article/h1k5yuiyq" },
         { "t": "צ׳ופרים פלוס – מעיינות חמי טבריה", "u": "https://www.chuparimplus.co.il/vendor/%D7%9B%D7%A8%D7%98%D7%99%D7%A1%D7%99%D7%9D-%D7%9E%D7%95%D7%96%D7%9C%D7%99%D7%9D-%D7%9C%D7%97%D7%9E%D7%99-%D7%98%D7%91%D7%A8%D7%99%D7%94/" }
       ]
     },
@@ -124,7 +124,7 @@
       "access": "כביש 669. בוויז: ״גן לאומי גן השלושה״.",
       "src": [
         { "t": "למטייל (טיולי) – גן לאומי גן השלושה", "u": "https://www.tiuli.com/points-of-interest/704/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%92%D7%9F-%D7%94%D7%A9%D7%9C%D7%95%D7%A9%D7%94-%D7%94%D7%A1%D7%97%D7%A0%D7%94" },
-        { "t": "mako – הסחנה באביב", "u": "https://www.mako.co.il/travel-israel/tracks/Article-f8dd7e434028d31006.htm" }
+        { "t": "מאקו – הסחנה באביב", "u": "https://www.mako.co.il/travel-israel/tracks/Article-f8dd7e434028d31006.htm" }
       ]
     },
     {
@@ -139,7 +139,7 @@
       "src": [
         { "t": "ישראל היום – פארק המעיינות", "u": "https://www.israelhayom.co.il/article/493483" },
         { "t": "בחדרי חרדים – נחל הקיבוצים", "u": "https://www.bhol.co.il//news/1517805" },
-        { "t": "N12 – מסלולי מים", "u": "https://www.mako.co.il/news-tip12/travel/Article-496072e442b0b71026.htm" }
+        { "t": "חדשות 12 – מסלולי מים", "u": "https://www.mako.co.il/news-tip12/travel/Article-496072e442b0b71026.htm" }
       ]
     },
     {
@@ -155,7 +155,7 @@
       "src": [
         { "t": "מסלולים בישראל – מעיין רתמים (גב גבר)", "u": "https://www.maslulim-israel.co.il/tracks/%D7%9E%D7%A2%D7%99%D7%99%D7%9F-%D7%A8%D7%AA%D7%9E%D7%99%D7%9D-%D7%92%D7%91-%D7%92%D7%91%D7%A8/" },
         { "t": "נלך – גב גבר ברתמים", "u": "https://nelech.co.il/2025/08/20/gev-gever-retamim/" },
-        { "t": "N12 – המקומות היפים בדרום", "u": "https://www.mako.co.il/news-tip12/2026_q1/Article-ee496e0badc6c91026.htm" },
+        { "t": "חדשות 12 – המקומות היפים בדרום", "u": "https://www.mako.co.il/news-tip12/2026_q1/Article-ee496e0badc6c91026.htm" },
         { "t": "עמוד ענן – גב גבר (מיקום)", "u": "https://amudanan.co.il/w/P555465" }
       ]
     },
@@ -170,7 +170,7 @@
       "warn": "אזור של אזהרת בולענים: הקרקע עלולה לקרוס, ואין שביל מסודר. המים חמים מאוד ולא מתאימים לכל אחד. אין מציל ואין מקלחות – מביאים מים מתוקים לשטיפה.",
       "src": [
         { "t": "למטייל (טיולי) – עין קדם", "u": "https://www.tiuli.com/points-of-interest/87/%D7%A2%D7%99%D7%9F-%D7%A7%D7%93%D7%9D-%D7%9E%D7%A2%D7%99%D7%99%D7%A0%D7%95%D7%AA-%D7%97%D7%9E%D7%99%D7%9D-%D7%91%D7%99%D7%9D-%D7%94%D7%9E%D7%9C%D7%97" },
-        { "t": "ynet – עינות קדם", "u": "https://www.ynet.co.il/vacation/israeltrips/article/s19adfvop" },
+        { "t": "ווינט – עינות קדם", "u": "https://www.ynet.co.il/vacation/israeltrips/article/s19adfvop" },
         { "t": "ישראל היום – החוף המבודד בעין קדם", "u": "https://www.israelhayom.co.il/travel/travel-in-israel/article/17717392" }
       ]
     },

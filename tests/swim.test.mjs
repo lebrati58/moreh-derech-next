@@ -29,6 +29,7 @@ test('swim.json : sources chaudes (♨️) fusionnées depuis content/swim-hot.j
     assert.match(p.water || '', /[א-ת]/, h.id + ' eau');
     assert.ok(p.src.length >= 2, h.id + ' au moins 2 sources');
     for (const s of p.src) assert.match(s.u, /^https:\/\//, h.id);
+    for (const s of p.src) assert.doesNotMatch(s.t, /[a-zA-Z]{3,}/, h.id + ' source en hébreu');
     for (const k of ['temp', 'water', 'know', 'best', 'cost', 'hours', 'access', 'warn', 'city']) if (p[k]) assert.doesNotMatch(p[k], /[a-zA-Z]{3,}/, h.id + ' ' + k + ' : hébreu seulement');
   }
 });
