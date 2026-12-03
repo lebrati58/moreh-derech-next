@@ -10,7 +10,9 @@
   var KEY = 'mdl_comfort_v1';
   var DEF = { on: false, size: 125, wide: true, contrast: true, voice: true, auto: true, rate: 1, noTimer: false };
   var SIZES = [100, 125, 150];
-  var me = document.currentScript, HOME = !!(me && me.dataset.scope === 'home');
+  // Portée : « home » = l'accueil (il a son propre bouton de réglages) ; « read » = page non prévue pour le zoom (carte, 3D…) :
+  // on n'y applique ni gros caractères ni contraste, seulement le bouton 🔊 qui lit la page à voix haute.
+  var me = document.currentScript, SCOPE = (me && me.dataset.scope) || '', HOME = SCOPE === 'home', READ = SCOPE === 'read';
   var html = document.documentElement;
 
   function load() {
@@ -26,7 +28,7 @@
 
   // ---------- 1. Classes sur <html> (avant l'affichage) ----------
   function apply() {
-    var on = S.on;
+    var on = S.on && !READ;
     html.classList.toggle('cf-on', on);
     html.classList.toggle('cf-big', on && S.size > 100);
     html.classList.toggle('cf-wide', on && S.wide);
@@ -40,7 +42,7 @@
     html.style.setProperty('--cf-text', String(Math.round(want / layout * 100) / 100));
   }
   apply();
-  window.addEventListener('resize', function () { if (S.on) apply(); });
+  window.addEventListener('resize', function () { if (S.on) apply(); if (typeof avoid === 'function') avoid(true); });
 
   var Y = '#ffe14d';
   var css =
@@ -97,16 +99,17 @@
     '.cf-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}.cf-btn.main{background:' + Y + ';color:#000;border-color:' + Y + '}' +
     '.cf-note{margin:8px 0 0;font-size:13.5px;color:#c9d5f5}' +
     '.cf-panel :focus-visible{outline:3px solid #fff;outline-offset:2px}' +
-    '.cf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}';
+    '.cf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
+    '.cf-toast{position:fixed;z-index:2400;inset-inline:12px;bottom:calc(84px + env(safe-area-inset-bottom));margin:auto;max-width:460px;padding:12px 14px;border-radius:14px;border:2px solid ' + Y + ';background:#101a3d;color:#fff;font:700 15px/1.45 system-ui,Arial,sans-serif;text-align:center;box-shadow:0 6px 20px #000a}';
   var st = document.createElement('style'); st.id = 'cf-style'; st.textContent = css;
   (document.head || html).appendChild(st);
 
   // ---------- 2. Textes (4 langues) ----------
   var TX = {
-    he: { title: '♿ מצב נוחות', sub: 'לא תלוי ברמה שבחרתם. ההגדרות נשמרות רק בטלפון הזה.', master: 'להפעיל מצב נוחות', size: 'אותיות גדולות', wide: 'כפתורים רחבים', wideS: 'תשובה אחת בכל שורה', contrast: 'ניגודיות גבוהה', contrastS: 'שחור, לבן וצהוב', voice: 'הקראה של השאלות והתשובות', voiceS: 'בקול של הטלפון', auto: 'להקריא אוטומטית כל שאלה חדשה', rate: 'מהירות הקראה', test: '🔊 ניסיון', noTimer: 'בלי שעון', noTimerS: 'בחידוני אימון (מבחן חלק א׳, ציר הזמן, אדריכלות). מבחן, סימולציה ומשחק הכיתה החי נשארים עם שעון.', done: 'סיום', reset: 'איפוס', fab: 'מצב נוחות', read: 'להקריא את השאלה', stop: 'עצירת ההקראה', answer: 'תשובה', sample: 'שלום! זו דוגמה למהירות ההקראה.', noVoice: 'לא נמצא בטלפון קול בשפה הזו. אפשר להוסיף אותו בהגדרות ההקראה של הטלפון.', noSpeech: 'הדפדפן הזה לא תומך בהקראה.' },
-    fr: { title: '♿ Mode Confort', sub: 'Indépendant du niveau choisi. Réglages gardés uniquement sur ce téléphone.', master: 'Activer le mode Confort', size: 'Gros caractères', wide: 'Boutons élargis', wideS: 'une réponse par ligne', contrast: 'Contraste élevé', contrastS: 'noir, blanc et jaune', voice: 'Lecture vocale des questions et réponses', voiceS: 'avec la voix du téléphone', auto: 'Lire automatiquement chaque nouvelle question', rate: 'Vitesse de lecture', test: '🔊 Essayer', noTimer: 'Sans chronomètre', noTimerS: 'dans les quiz d’entraînement (examen partie A, frise, architecture). L’examen, la simulation et le jeu de classe en direct restent chronométrés.', done: 'Terminé', reset: 'Réinitialiser', fab: 'Mode Confort', read: 'Lire la question', stop: 'Arrêter la lecture', answer: 'Réponse', sample: 'Bonjour ! Voici la vitesse de lecture.', noVoice: 'Aucune voix dans cette langue sur le téléphone. Vous pouvez l’ajouter dans les réglages de synthèse vocale.', noSpeech: 'Ce navigateur ne permet pas la lecture vocale.' },
-    en: { title: '♿ Comfort mode', sub: 'Independent of the level you chose. Settings stay on this phone only.', master: 'Turn on comfort mode', size: 'Large text', wide: 'Wide buttons', wideS: 'one answer per row', contrast: 'High contrast', contrastS: 'black, white and yellow', voice: 'Read questions and answers aloud', voiceS: 'using the phone’s voice', auto: 'Read each new question automatically', rate: 'Reading speed', test: '🔊 Try', noTimer: 'No timer', noTimerS: 'in practice quizzes (Part A exam, timeline, architecture). The exam, the simulation and the live class game keep their timer.', done: 'Done', reset: 'Reset', fab: 'Comfort mode', read: 'Read the question', stop: 'Stop reading', answer: 'Answer', sample: 'Hello! This is the reading speed.', noVoice: 'No voice for this language on this phone. You can add one in the phone’s text-to-speech settings.', noSpeech: 'This browser cannot read aloud.' },
-    ru: { title: '♿ Режим комфорта', sub: 'Не зависит от выбранного уровня. Настройки хранятся только на этом телефоне.', master: 'Включить режим комфорта', size: 'Крупный шрифт', wide: 'Широкие кнопки', wideS: 'один ответ в строке', contrast: 'Высокий контраст', contrastS: 'чёрный, белый и жёлтый', voice: 'Озвучивать вопросы и ответы', voiceS: 'голосом телефона', auto: 'Автоматически читать каждый новый вопрос', rate: 'Скорость чтения', test: '🔊 Проверить', noTimer: 'Без таймера', noTimerS: 'в тренировочных тестах (экзамен часть А, хронология, архитектура). Экзамен, симуляция и живая игра класса остаются с таймером.', done: 'Готово', reset: 'Сбросить', fab: 'Режим комфорта', read: 'Прочитать вопрос', stop: 'Остановить чтение', answer: 'Ответ', sample: 'Здравствуйте! Это скорость чтения.', noVoice: 'На телефоне нет голоса для этого языка. Его можно добавить в настройках синтеза речи.', noSpeech: 'Этот браузер не умеет читать вслух.' }
+    he: { listen: 'הקראת הדף', title: '♿ מצב נוחות', sub: 'לא תלוי ברמה שבחרתם. ההגדרות נשמרות רק בטלפון הזה.', master: 'להפעיל מצב נוחות', size: 'אותיות גדולות', wide: 'כפתורים רחבים', wideS: 'תשובה אחת בכל שורה', contrast: 'ניגודיות גבוהה', contrastS: 'שחור, לבן וצהוב', voice: 'הקראה של השאלות והתשובות', voiceS: 'בקול של הטלפון', auto: 'להקריא אוטומטית כל שאלה חדשה', rate: 'מהירות הקראה', test: '🔊 ניסיון', noTimer: 'בלי שעון', noTimerS: 'בחידוני אימון (מבחן חלק א׳, ציר הזמן, אדריכלות). מבחן, סימולציה ומשחק הכיתה החי נשארים עם שעון.', done: 'סיום', reset: 'איפוס', fab: 'מצב נוחות', read: 'להקריא את השאלה', stop: 'עצירת ההקראה', answer: 'תשובה', sample: 'שלום! זו דוגמה למהירות ההקראה.', noVoice: 'לא נמצא בטלפון קול בשפה הזו. אפשר להוסיף אותו בהגדרות ההקראה של הטלפון.', noSpeech: 'הדפדפן הזה לא תומך בהקראה.' },
+    fr: { listen: 'Écouter la page', title: '♿ Mode Confort', sub: 'Indépendant du niveau choisi. Réglages gardés uniquement sur ce téléphone.', master: 'Activer le mode Confort', size: 'Gros caractères', wide: 'Boutons élargis', wideS: 'une réponse par ligne', contrast: 'Contraste élevé', contrastS: 'noir, blanc et jaune', voice: 'Lecture vocale des questions et réponses', voiceS: 'avec la voix du téléphone', auto: 'Lire automatiquement chaque nouvelle question', rate: 'Vitesse de lecture', test: '🔊 Essayer', noTimer: 'Sans chronomètre', noTimerS: 'dans les quiz d’entraînement (examen partie A, frise, architecture). L’examen, la simulation et le jeu de classe en direct restent chronométrés.', done: 'Terminé', reset: 'Réinitialiser', fab: 'Mode Confort', read: 'Lire la question', stop: 'Arrêter la lecture', answer: 'Réponse', sample: 'Bonjour ! Voici la vitesse de lecture.', noVoice: 'Aucune voix dans cette langue sur le téléphone. Vous pouvez l’ajouter dans les réglages de synthèse vocale.', noSpeech: 'Ce navigateur ne permet pas la lecture vocale.' },
+    en: { listen: 'Listen to this page', title: '♿ Comfort mode', sub: 'Independent of the level you chose. Settings stay on this phone only.', master: 'Turn on comfort mode', size: 'Large text', wide: 'Wide buttons', wideS: 'one answer per row', contrast: 'High contrast', contrastS: 'black, white and yellow', voice: 'Read questions and answers aloud', voiceS: 'using the phone’s voice', auto: 'Read each new question automatically', rate: 'Reading speed', test: '🔊 Try', noTimer: 'No timer', noTimerS: 'in practice quizzes (Part A exam, timeline, architecture). The exam, the simulation and the live class game keep their timer.', done: 'Done', reset: 'Reset', fab: 'Comfort mode', read: 'Read the question', stop: 'Stop reading', answer: 'Answer', sample: 'Hello! This is the reading speed.', noVoice: 'No voice for this language on this phone. You can add one in the phone’s text-to-speech settings.', noSpeech: 'This browser cannot read aloud.' },
+    ru: { listen: 'Прослушать страницу', title: '♿ Режим комфорта', sub: 'Не зависит от выбранного уровня. Настройки хранятся только на этом телефоне.', master: 'Включить режим комфорта', size: 'Крупный шрифт', wide: 'Широкие кнопки', wideS: 'один ответ в строке', contrast: 'Высокий контраст', contrastS: 'чёрный, белый и жёлтый', voice: 'Озвучивать вопросы и ответы', voiceS: 'голосом телефона', auto: 'Автоматически читать каждый новый вопрос', rate: 'Скорость чтения', test: '🔊 Проверить', noTimer: 'Без таймера', noTimerS: 'в тренировочных тестах (экзамен часть А, хронология, архитектура). Экзамен, симуляция и живая игра класса остаются с таймером.', done: 'Готово', reset: 'Сбросить', fab: 'Режим комфорта', read: 'Прочитать вопрос', stop: 'Остановить чтение', answer: 'Ответ', sample: 'Здравствуйте! Это скорость чтения.', noVoice: 'На телефоне нет голоса для этого языка. Его можно добавить в настройках синтеза речи.', noSpeech: 'Этот браузер не умеет читать вслух.' }
   };
   function uiLang() {
     var l = '';
@@ -137,7 +140,7 @@
   var lastWarn = 0;
   function speak(parts, opts) {
     opts = opts || {};
-    if (!synth || !Utter) { if (opts.user) announce(t().noSpeech); return false; }
+    if (!synth || !Utter) { if (opts.user) toast(t().noSpeech); return false; }
     synth.cancel();
     if (typeof parts === 'string') parts = [parts];
     var list = parts.map(clean).filter(Boolean);
@@ -150,7 +153,7 @@
       u.onend = u.onerror = function () { setTimeout(syncFab, 30); };
       synth.speak(u);
     });
-    if (missing && opts.user && Date.now() - lastWarn > 8000) { lastWarn = Date.now(); announce(t().noVoice); }
+    if (missing && opts.user && Date.now() - lastWarn > 8000) { lastWarn = Date.now(); toast(t().noVoice); }
     syncFab(true);
     return true;
   }
@@ -178,6 +181,53 @@
     return speak(parts, { user: user });
   }
 
+  // ---------- 3 bis. Lecture de toute la page (ou de la fiche ouverte) ----------
+  // Ce qui est lu, dans l'ordre : ce que la page fournit elle-même (window.MDComfortPage), sinon la fiche ou la fenêtre ouverte,
+  // sinon le contenu principal. On lit les titres et les textes, pas les boutons ni les menus.
+  var PANEL = '[data-comfort-read], #sheet.peek, #sheet.full, dialog[open], [role="dialog"][aria-modal="true"]';
+  var SKIP = 'script,style,noscript,template,svg,canvas,video,audio,iframe,select,textarea,input,nav,button,[role="button"],[hidden],[aria-hidden="true"],[data-comfort-skip],.cf-keep,.leaflet-container,.foot';
+  function blockOf(el, root) {
+    while (el && el !== root) { var d = getComputedStyle(el).display; if (d && d.indexOf('inline') !== 0 && d !== 'contents') return el; el = el.parentNode; }
+    return root;
+  }
+  function chunks(text) {
+    // phrases courtes : certains téléphones coupent une lecture trop longue d'un seul tenant
+    var out = [], parts = text.replace(/([.!?…:;])\s+/g, '$1\n').split(/\n+/), cur = '';
+    parts.forEach(function (p) { p = p.trim(); if (!p) return; if ((cur + ' ' + p).length > 220 && cur) { out.push(cur); cur = p; } else cur = cur ? cur + ' ' + p : p; });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function pageText(withButtons) {
+    var own = null;
+    try { if (typeof window.MDComfortPage === 'function') own = window.MDComfortPage(); } catch (e) { own = null; }
+    if (own && own.length) return [].concat(own);
+    var root = Array.prototype.filter.call(document.querySelectorAll(PANEL), function (el) { return shown(el) && !el.closest('.cf-keep'); })[0] ||
+      document.querySelector('main') || document.body;
+    var skip = withButtons ? SKIP.replace('nav,button,[role="button"],', '') : SKIP;
+    var blocks = [], by = [], plain = [], total = 0, WORD = /[A-Za-z0-9\u0590-\u05FF\u0400-\u04FF\u00C0-\u024F]{2}/;
+    var w = document.createTreeWalker(root, 5 /* éléments + texte */, { acceptNode: function (n) {
+      if (n.nodeType === 1) { if (n.matches(skip)) return 2; /* rejeté avec ses enfants */ if (getComputedStyle(n).display === 'contents') return 3; return !shown(n) ? 2 : (n.tagName === 'IMG' ? 1 : 3); }
+      return /\S/.test(n.nodeValue) ? 1 : 2;
+    } });
+    for (var n = w.nextNode(); n && total < 6000; n = w.nextNode()) {
+      var txt = n.nodeType === 1 ? (n.getAttribute('alt') || '') : n.nodeValue, host = blockOf(n.nodeType === 1 ? n : n.parentNode, root), i = by.indexOf(host);
+      txt = clean(txt); if (!txt) continue;
+      if (i === -1) { i = by.length; by.push(host); blocks.push(txt); plain.push(false); } else blocks[i] += ' ' + txt;
+      // une ligne faite seulement de liens qui sortent du site (« ויקיפדיה ↗ · Waze ») est un menu, pas un texte à écouter
+      if (WORD.test(txt) && !(n.nodeType === 3 && n.parentNode.closest && n.parentNode.closest('a[target="_blank"]'))) plain[i] = true;
+      total += txt.length;
+    }
+    var out = []; blocks.forEach(function (b, k) { if (plain[k]) chunks(b).forEach(function (c) { out.push(c); }); });
+    // page faite seulement de boutons (menu, vue 3D) : on lit leurs noms plutôt que de rester muet
+    if (!out.length && !withButtons) return pageText(true);
+    return out;
+  }
+  function readPage() {
+    var parts = pageText();
+    if (!parts.length) { toast(t().listen + ' — ' + (document.title || '')); return false; }
+    return speak(parts, { user: true });
+  }
+
   // Lecture automatique : à chaque nouvelle question (pas quand la même question se met à jour après la réponse).
   var lastQ = '', debounce = null;
   function watch() {
@@ -192,28 +242,81 @@
 
   // ---------- 4. Boutons flottants (pages de jeu) et panneau ----------
   var fab = null, live = null;
+  var toastEl = null, toastT = 0;
+  function toast(msg) {
+    announce(msg);
+    if (!document.body) return;
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'cf-toast cf-keep'; toastEl.setAttribute('aria-hidden', 'true'); toastEl.dir = uiLang() === 'he' ? 'rtl' : 'ltr'; }
+    toastEl.textContent = msg; document.body.appendChild(toastEl);
+    clearTimeout(toastT); toastT = setTimeout(function () { if (toastEl) toastEl.remove(); }, 6000);
+  }
   function announce(msg) {
     if (!live) { live = document.createElement('div'); live.className = 'cf-sr cf-keep'; live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite'); document.body.appendChild(live); }
     live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 50);
     if (fab) { var b = fab.querySelector('.cf-read'); if (b) b.title = msg; }
   }
   function buildFab() {
-    if (fab || HOME || !document.body) return;
+    if (fab || !document.body) return;
     fab = document.createElement('div'); fab.className = 'cf-fab cf-keep';
-    fab.innerHTML = '<button type="button" class="cf-read" hidden></button><button type="button" class="cf-open">Aa</button>';
-    fab.querySelector('.cf-open').addEventListener('click', function () { open(this); });
-    fab.querySelector('.cf-read').addEventListener('click', function () { if (speaking()) stop(); else readCurrent(true); });
+    // le bouton « Aa » (réglages) n'est pas répété sur l'accueil, qui a le sien, ni sur les pages en lecture seule
+    fab.innerHTML = '<button type="button" class="cf-read" hidden></button>' + (HOME || READ ? '' : '<button type="button" class="cf-open">Aa</button>');
+    if (fab.querySelector('.cf-open')) fab.querySelector('.cf-open').addEventListener('click', function () { open(this); });
+    // 🔊 : la question affichée s'il y en a une, sinon toute la page (ou la fiche ouverte)
+    fab.querySelector('.cf-read').addEventListener('click', function () { if (speaking()) stop(); else if (!readCurrent(true)) readPage(); });
     document.body.appendChild(fab);
     syncFab();
+  }
+  // Le bouton ne doit cacher aucune commande qui reste fixe à l'écran (bouton « 💡 רעיון / בעיה », barre d'une page 3D, zoom d'une carte…) :
+  // on le remonte par crans jusqu'à trouver une place libre. Ce qui défile avec la page ne compte pas : il suffit de faire défiler.
+  var CTRL = 'button, a[href], input, select, textarea, [role="button"], summary, label';
+  function pinned(el) {
+    if (document.documentElement.scrollHeight <= window.innerHeight + 4) return true; // page sans défilement : tout est fixe
+    for (; el && el.nodeType === 1; el = el.parentNode) { var p = getComputedStyle(el).position; if (p === 'fixed' || p === 'sticky') return true; }
+    return false;
+  }
+  function obstacle() {
+    var r = fab.getBoundingClientRect(), pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 5, r.top + 5], [r.right - 5, r.top + 5], [r.left + 5, r.bottom - 5], [r.right - 5, r.bottom - 5]];
+    if (!r.width || r.top < 0) return null;
+    fab.style.visibility = 'hidden';
+    var hit = null;
+    for (var i = 0; i < pts.length && !hit; i++) { var el = document.elementFromPoint(pts[i][0], pts[i][1]), c = el && el.closest && el.closest(CTRL); if (c && !c.closest('.cf-keep') && pinned(c)) hit = c; }
+    fab.style.visibility = '';
+    return hit;
+  }
+  // Le bouton ne redescend jamais tout seul et ne monte qu'après avoir vu deux fois de suite la même commande sous lui :
+  // il ne saute donc pas quand quelque chose ne fait que passer (étiquettes d'une vue 3D), mais s'écarte d'une fenêtre qui s'ouvre.
+  // Au chargement et quand l'écran change de taille (fresh), tout est recalculé d'un coup.
+  var padSet = false, padOrig = '', lifted = 0, seen = null, seenT = 0, recheck = null;
+  function place() { fab.style.bottom = ''; if (lifted) fab.style.bottom = ((parseFloat(getComputedStyle(fab).bottom) || 16) + lifted * 58) + 'px'; }
+  function avoid(fresh) {
+    if (!fab || !document.elementFromPoint) return;
+    if (fresh === true) {
+      lifted = 0; seen = null;
+      // page qui défile : un peu de place en plus en bas, pour que la dernière commande puisse toujours passer au-dessus du bouton
+      if (padSet) { document.body.style.paddingBottom = padOrig; padSet = false; }
+      if (html.scrollHeight > window.innerHeight + 4) { padOrig = document.body.style.paddingBottom; document.body.style.paddingBottom = ((parseFloat(getComputedStyle(document.body).paddingBottom) || 0) + 84) + 'px'; padSet = true; }
+    }
+    place();
+    var hit = obstacle();
+    if (!hit) { seen = null; return; }
+    if (fresh !== true && (hit !== seen || Date.now() - seenT < 300)) {
+      if (hit !== seen) { seen = hit; seenT = Date.now(); }
+      clearTimeout(recheck); recheck = setTimeout(avoid, 380); return;
+    }
+    while (lifted < 8 && obstacle()) { lifted++; place(); }
+    if (obstacle()) { lifted = 0; place(); }
+    seen = null;
   }
   function syncFab(force) {
     if (!fab) return;
     fab.classList.toggle('tabbar', !!document.getElementById('mdTabbar'));
     var o = fab.querySelector('.cf-open'), r = fab.querySelector('.cf-read'), T = t();
-    o.classList.toggle('on', S.on); o.setAttribute('aria-pressed', String(S.on)); o.setAttribute('aria-label', T.fab); o.title = T.fab;
-    var can = S.on && S.voice && !!current(), talk = force === true || (force !== false && speaking());
+    if (o) { o.classList.toggle('on', S.on); o.setAttribute('aria-pressed', String(S.on)); o.setAttribute('aria-label', T.fab); o.title = T.fab; }
+    // 🔊 est proposé sur toutes les pages, mode Confort allumé ou non, tant que le téléphone sait parler et que la voix n'a pas été coupée dans les réglages
+    var can = !!(synth && Utter) && S.voice, talk = force === true || (force !== false && speaking()), lab = talk ? T.stop : (current() ? T.read : T.listen);
     r.hidden = !can; r.textContent = talk ? '⏹' : '🔊'; r.classList.toggle('on', talk);
-    r.setAttribute('aria-label', talk ? T.stop : T.read); r.title = talk ? T.stop : T.read;
+    r.setAttribute('aria-label', lab); r.title = lab;
+    avoid();
   }
 
   var veil = null, opener = null;
@@ -286,6 +389,8 @@
 
   window.MDComfort = {
     get: get, set: set, open: open, close: close, stop: stop, readCurrent: function () { return readCurrent(true); },
+    /** Lit toute la page, ou la fiche ouverte. */
+    readPage: readPage, pageText: pageText,
     speak: function (s) { return speak(s, { user: true }); },
     /** Les quiz d'entraînement demandent ici s'ils doivent lancer leur chronomètre. */
     noTimer: function () { return !!(S.on && S.noTimer); }
@@ -304,6 +409,7 @@
       for (var i = 0; i < recs.length; i++) { var n = recs[i].target; n = n.nodeType === 1 ? n : n.parentNode; if (!(n && n.closest && n.closest('.cf-keep'))) { watch(); return; } }
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
     watch();
+    [700, 2000, 4500].forEach(function (ms) { setTimeout(function () { avoid(true); }, ms); }); // les autres boutons flottants et le contenu arrivent parfois après nous
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
