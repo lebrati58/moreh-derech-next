@@ -1,5 +1,5 @@
 {
-  "about": "Sources chaudes et tièdes du calque רחצה (mention ♨️). Fiches écrites à la main : chaque fait vient d'une des sources listées dans la fiche. Fusionné dans public/swim/swim.json par tools/swim-hot.mjs (appelé par tools/build-swim.mjs). hot : 2 = מים חמים, 1 = מים חמימים (tiède, température constante). osm : identifiant OpenStreetMap d'un lieu déjà présent dans le calque (la fiche l'enrichit). q : nom cherché dans OpenStreetMap par le robot pour préciser la position ; sans résultat, la position reste marquée approx.",
+  "about": "Sources chaudes et tièdes du calque רחצה (mention ♨️). Fiches écrites à la main : chaque fait vient d'une des sources listées dans la fiche. Fusionné dans public/swim/swim.json par tools/swim-hot.mjs (appelé par tools/build-swim.mjs). hot : 2 = מים חמים, 1 = מים חמימים (tiède, température constante). osm : identifiant OpenStreetMap d'un lieu déjà présent dans le calque (la fiche l'enrichit). approx : position approximative (la fiche le dit) ; q (facultatif) : nom que le robot cherche dans OpenStreetMap pour la préciser. Les positions sans approx ont été trouvées par le robot le 2026-12-03 (Nominatim) ou viennent d'OpenStreetMap / עמוד ענן. נחל הקיבוצים et עינות קדם restent approx : OpenStreetMap ne donne que le milieu du cours d'eau, pas le point de baignade.",
   "checked": "2026-12-03",
   "places": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "id": "hot-orvim", "n": { "he": "מאגר עורבים – צינור המים החמים" }, "t": "spring", "hot": 2, "fee": 0,
-      "lat": 33.158, "lon": 35.741, "approx": 1, "q": ["מאגר אורבים", "מאגר עורבים"],
+      "lat": 33.1434, "lon": 35.73234,
       "city": "צפונית לצומת וואסט, צפון רמת הגולן",
       "temp": "35–42 מעלות במקור המים. יש ימים שהמים רק פושרים.",
       "water": "מים חמים מקידוח ליד קיבוץ שמיר, שחברת ״מי גולן״ מזרימה בצינור אל מאגר של מי גשמים. אותו קו מים כמו במאגר בנטל.",
@@ -50,7 +50,7 @@
     },
     {
       "id": "hot-hamat-tveria", "n": { "he": "גן לאומי חמת טבריה" }, "t": "pool", "hot": 2, "fee": 1,
-      "lat": 32.7663, "lon": 35.551, "approx": 1, "q": ["גן לאומי חמת טבריה", "חמת טבריה"],
+      "lat": 32.76632, "lon": 35.55065,
       "city": "טבריה, מול הכנרת",
       "temp": "שלוש בריכות חמות, עד כ-40 מעלות. במקור המים נובעים בכ-60 מעלות.",
       "water": "17 מעיינות תרמו-מינרליים, כ-36.5 גרם מלחים בליטר. רוב המים מועברים בתעלות תת-קרקעיות למרחצאות חמי טבריה שמעבר לכביש.",
@@ -67,7 +67,7 @@
     },
     {
       "id": "hot-hamei-tveria", "n": { "he": "מעיינות חמי טבריה" }, "t": "pool", "hot": 2, "fee": 1, "sep": 1,
-      "lat": 32.7672, "lon": 35.5497, "approx": 1, "q": ["חמי טבריה"],
+      "lat": 32.76814, "lon": 35.55022,
       "city": "שדרות אליעזר קפלן, טבריה",
       "temp": "בריכות תרמו-מינרליות חמות, פנימית וחיצונית.",
       "water": "המים מגיעים מ-17 המעיינות של חמת טבריה, בתעלות תת-קרקעיות.",
@@ -83,7 +83,7 @@
     },
     {
       "id": "hot-hamat-gader", "n": { "he": "חמת גדר" }, "t": "pool", "hot": 2, "fee": 1,
-      "lat": 32.6839, "lon": 35.6647, "approx": 1, "q": ["חמת גדר"],
+      "lat": 32.68522, "lon": 35.66975,
       "city": "עמק הירמוך, דרום רמת הגולן",
       "temp": "כ-39–40 מעלות בבריכות.",
       "water": "ארבעה מעיינות חמים. ״עין בלזם״ מספק את רוב המים לבריכות, בכ-40 מעלות. ״עין אל-מקלה״ נובע ב-52 מעלות וזורם לירמוך.",
@@ -97,7 +97,7 @@
     },
     {
       "id": "hot-hamei-gaash", "n": { "he": "חמי געש" }, "t": "pool", "hot": 2, "fee": 1,
-      "lat": 32.229, "lon": 34.824, "approx": 1, "q": ["חמי געש", "מרחצאות געש"],
+      "lat": 32.23128, "lon": 34.82694,
       "city": "קיבוץ געש, בין נתניה להרצליה",
       "temp": "ארבע בריכות תרמו-מינרליות חמות.",
       "water": "המים נובעים משתי בארות בעומק 1,200–1,700 מטר, ועשירים במינרלים, במלחים ובגופרית.",
@@ -129,7 +129,7 @@
     },
     {
       "id": "hot-nahal-hakibbutzim", "n": { "he": "נחל הקיבוצים" }, "t": "spring", "hot": 1, "fee": 0,
-      "lat": 32.501, "lon": 35.456, "approx": 1, "q": ["נחל הקיבוצים"],
+      "lat": 32.501, "lon": 35.456, "approx": 1,
       "city": "פארק המעיינות, ליד ניר דוד",
       "temp": "24 מעלות, קבוע כל השנה.",
       "water": "נחל איתן באורך כקילומטר וחצי, שמקבל את מימיו מהמעיינות עין מגדל ועין חומה. אלה לא מים חמים של קידוח: הטמפרטורה קבועה.",
@@ -161,7 +161,7 @@
     },
     {
       "id": "hot-einot-kedem", "n": { "he": "עינות קדם (עין קדם) – ים המלח" }, "t": "deadsea", "hot": 2, "fee": 0, "guard": 0,
-      "lat": 31.518, "lon": 35.396, "approx": 1, "q": ["נחל קדם", "עין קדם"],
+      "lat": 31.518, "lon": 35.396, "approx": 1,
       "city": "חוף ים המלח, דרומית למצפה שלם",
       "temp": "כ-42–45 מעלות בחלק מהבריכות, ויש נביעות חמות עוד יותר.",
       "water": "כמה מעיינות חמים ועשירים במינרלים שנובעים ממש על קו החוף, ליד שפך נחל קדם, וממלאים בריכות קטנות. נקראים גם ״עין סדק״.",
@@ -176,7 +176,7 @@
     },
     {
       "id": "hot-hammam-tzeelim", "n": { "he": "חמאם צאלים" }, "t": "pool", "hot": 2, "fee": 1,
-      "lat": 31.201, "lon": 34.533, "approx": 1, "q": ["חמאם צאלים", "צאלים"],
+      "lat": 31.20366, "lon": 34.53384,
       "city": "קיבוץ צאלים, מערב הנגב",
       "temp": "37 מעלות.",
       "water": "מים תרמו-מינרליים מקידוח בעומק 500 מטר. בריכת ישיבה וג׳קוזי, ולצדם סאונה יבשה.",

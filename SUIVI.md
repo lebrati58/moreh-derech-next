@@ -76,7 +76,7 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - `tools/swim-hot.mjs` fusionne les fiches dans `swim.json` ; `build-swim.mjs` l'appelle, donc la mention survit à la régénération du dimanche. Le robot précise les positions marquées `approx` avec Nominatim (inaccessible depuis l'environnement de travail).
 - `map.html` : repère et pastille ♨️, « מים חמים » (chaud) ou « מים חמימים » (tiède, température constante), bouton de filtre « ♨️ רק מים חמים », recherche « חם ». Fiche de guide : טמפרטורה, מקור המים, זהירות, מתי לבוא, כניסה ושעות, איך מגיעים, טוב לדעת למדריך, מקורות. SW v148.
 - ⚠️ Écarts avec le post, tranchés par les sources : נחל הקיבוצים est à 24° (pas 28°) ; חמאם צאלים est un spa payant du kibboutz (37°), pas une source libre ; prix de גן השלושה non affiché (39, 40 ou 46 ₪ selon la source) ; גב גבר : « חמימים » sans chiffre. מאגר בנטל et עינות קדם portent un avertissement (noyade ; בולענים).
-- ⚠️ 8 positions sont approximatives tant que le robot ne les a pas précisées ; la fiche l'indique (« המיקום על המפה משוער »).
+- Positions : 6 précisées par le robot (Nominatim) et recopiées dans `content/swim-hot.json`. ⚠️ נחל הקיבוצים et עינות קדם restent approximatives (OSM ne donne que le milieu du cours d'eau) ; leur fiche l'indique (« המיקום על המפה משוער »).
 - `tests/swim.test.mjs` : +1 test. 🟡 Testé en navigateur (360×780 + 1280×800), pas sur un vrai téléphone.
 
 ### 2026-12-01 — Carte : calques 🏊 רחצה et ☕ עגלות קפה
