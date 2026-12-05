@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 21,
+    "groups": 22,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 34,
-    "sourceCheckedCoordinates": 21,
+    "associatedDocuments": 35,
+    "sourceCheckedCoordinates": 22,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 20,
+    "selectedPassagesChecked": 21,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 21,
+      "brochure": 22,
       "map": 3
     },
     "priorityDocumentsTotal": 100,
@@ -92,10 +92,10 @@
       {
         "id": "coast",
         "label": "מישור החוף",
-        "groups": 4,
-        "sourceCheckedCoordinates": 4,
+        "groups": 5,
+        "sourceCheckedCoordinates": 5,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 4
+        "selectedPassagesChecked": 5
       },
       {
         "id": "valleys",
@@ -147,11 +147,11 @@
       }
     ]
   },
-  "catalogBuilt": "2026-11-10",
+  "catalogBuilt": "2026-12-05",
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 30,
+    "documentsWithStructuredContent": 31,
     "documentsLinkedToGame": 197,
     "registryEntries": 46,
     "auditedSiteEntries": 0,
@@ -171,7 +171,7 @@
     },
     "coast": {
       "entries": 5,
-      "entriesWithProcessedDocuments": 2
+      "entriesWithProcessedDocuments": 3
     },
     "upper_galilee": {
       "entries": 5,
@@ -251,9 +251,9 @@
       "region": "coast",
       "regionLabel": "מישור החוף",
       "sourceDocumentIds": [
+        "7a7765facbe1",
         "56fe96942b3a",
         "bcc6e6a0ee55",
-        "7a7765facbe1",
         "c4bede814958",
         "9b9a3de57dd1",
         "29b5d48a36d1",
@@ -267,9 +267,11 @@
         "cee702d2c815",
         "35709938064a"
       ],
-      "processedDocumentIds": [],
-      "extractedItemsInLinkedDocuments": 0,
-      "questionsInLinkedDocuments": 0,
+      "processedDocumentIds": [
+        "7a7765facbe1"
+      ],
+      "extractedItemsInLinkedDocuments": 6,
+      "questionsInLinkedDocuments": 3,
       "coordinates": {
         "lat": 32.5475,
         "lon": 34.915,
@@ -1858,7 +1860,7 @@
       "id": "7a7765facbe1",
       "title": "דפדפת שמורת הטבע נחל תנינים",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/04/nachal-Taninim.pdf",
       "reviewStatus": "not_audited"
     },

@@ -1308,6 +1308,72 @@
         "source": "https://www.parks.org.il/reserve-park/%d7%a4%d7%90%d7%a8%d7%a7-%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%94%d7%a8%d7%95%d7%93%d7%99%d7%95%d7%9f/",
         "checkedAt": "2026-11-10"
       }
+    },
+    {
+      "id": "nahal-taninim",
+      "name": "שמורת טבע נחל תנינים",
+      "region": "coast",
+      "regionLabel": "מישור החוף",
+      "regionStatus": "source_checked",
+      "primaryDocumentId": "7a7765facbe1",
+      "sources": [
+        {
+          "id": "7a7765facbe1",
+          "role": "primary_document",
+          "associationStatus": "source_identity_checked",
+          "evidence": {
+            "method": "pdf_title_and_visual_page_checked",
+            "page": 1,
+            "checkedAt": "2026-12-05",
+            "source": "https://static.parks.org.il/wp-content/uploads/2025/04/nachal-Taninim.pdf",
+            "pdfSha256": "7a7765facbe1d039ac3e29cc96bccd9a49a2e7f38ed47165f563e0388543c7af",
+            "retrieval": "drive_library_copy_with_inventory_sha256_match",
+            "retrievalNote": "האתר parks.org.il לא היה נגיש מסביבת העבודה ב־5.12.2026. נקרא עותק העלון שבספריית רט״ג בדרייב; טביעת ה־SHA-256 שלו זהה לזו שנרשמה בייבוא הספרייה למסמך הרשמי הזה."
+          },
+          "driveComparison": {
+            "status": "file_hash_identity_with_inventory",
+            "checkedAt": "2026-12-05",
+            "scope": "library_copy_sha256_equals_inventory_record"
+          }
+        }
+      ],
+      "contentStatus": "selected_passages_checked",
+      "fullyAudited": false,
+      "contentReview": {
+        "scope": "five_facts_one_tip_three_stations_three_answers_only",
+        "method": "manual_read_of_rendered_official_pdf",
+        "checkedAt": "2026-12-05",
+        "pages": [
+          1,
+          2
+        ],
+        "pageNumbering": "pdf_file_pages",
+        "note": "נבדקו חמש נקודות ידע, עצת הדרכה אחת, שלוש תחנות ושלושה תרגילי חזרה שנוסחו לפי עמודי PDF 1–2 של העלון. אלה תרגילים חדשים המבוססים על המסמך, לא שאלות מבחן מקוריות. שני מסמכי הקורס על נחל תנינים נקראו להשוואה: הם תואמים את אורך הסכר, את טחנות הגלגל האנכי ואת צינורות החרס של קובלנוב. שני פרטים הושמטו כי המסמכים חלוקים עליהם: מי בנה את הסכר ומתי (רומאים או ביזנטים), ושנות ייבוש הביצות. יתר העלון ותנאי הביקור לא נבדקו במלואם."
+      },
+      "coordinate": {
+        "lat": 32.5475,
+        "lon": 34.915,
+        "status": "published_source_checked",
+        "source": "https://en.wikipedia.org/wiki/Nahal_Taninim",
+        "evidence": "32.54750; 34.91500",
+        "checkedAt": "2026-12-05",
+        "purpose": "site_reference_not_entrance",
+        "label": "נחל תנינים — נקודת ייחוס כללית",
+        "referenceKind": "site",
+        "identitySource": "https://www.parks.org.il/reserve-park/%d7%a9%d7%9e%d7%95%d7%a8%d7%aa-%d7%98%d7%91%d7%a2-%d7%a0%d7%97%d7%9c-%d7%aa%d7%a0%d7%99%d7%a0%d7%99%d7%9d/",
+        "identityDocument": {
+          "id": "7a7765facbe1",
+          "page": 2,
+          "section": "מפת השמורה ומסלולי הטיול"
+        },
+        "identityEvidence": "זהות המקום נבדקה מול העלון הרשמי ועמוד רט״ג; המקור אינו מציין לאיזו נקודה בנחל מתייחסות הקואורדינטות. אין אימות כניסה, חניה או מסלול."
+      },
+      "officialSite": "https://www.parks.org.il/reserve-park/%d7%a9%d7%9e%d7%95%d7%a8%d7%aa-%d7%98%d7%91%d7%a2-%d7%a0%d7%97%d7%9c-%d7%aa%d7%a0%d7%99%d7%a0%d7%99%d7%9d/",
+      "practicalNotice": {
+        "text": "הסמן הוא נקודת ייחוס כללית של נחל תנינים, לא שער הכניסה ולא החניון. בעלון נכתב שאין להיכנס למים בשמורה; נכון לבדיקה מ־5.12.2026, עמוד רט״ג מציין שמותר לשכשך רק במי אמת המים. שעות, מחירים ותיאום ביקור אינם נלקחים מהעלון: יש לבדוק אותם בעמוד הרשמי לפני היציאה.",
+        "source": "https://www.parks.org.il/reserve-park/%d7%a9%d7%9e%d7%95%d7%a8%d7%aa-%d7%98%d7%91%d7%a2-%d7%a0%d7%97%d7%9c-%d7%aa%d7%a0%d7%99%d7%a0%d7%99%d7%9d/",
+        "checkedAt": "2026-12-05"
+      }
     }
   ]
 }
