@@ -534,6 +534,27 @@
      "mission": "js1"
     }
    ]
+  },
+  "7a7765facbe1": {
+   "site": "שמורת טבע נחל תנינים",
+   "links": [
+    {
+     "kind": "exam",
+     "region": "coast",
+     "id": "taninim",
+     "he": "גן לאומי נחל תנינים — מערכות מים, טחנות ויבוש הביצות",
+     "mission": "co1"
+    }
+   ],
+   "linksNote": "שיוך ידני למקום שהעלון עוסק בו; אזכור מקומות אחרים אינו מקור ראשי להם.",
+   "regionVerified": "מישור החוף",
+   "regionEvidence": {
+    "source": "https://static.parks.org.il/wp-content/uploads/2025/04/nachal-Taninim.pdf",
+    "page": 1,
+    "scope": "region_only",
+    "checkedAt": "2026-12-05",
+    "note": "נמצאת במישור חוף הכרמל"
+   }
   }
  }
 }
