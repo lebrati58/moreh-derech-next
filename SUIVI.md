@@ -633,8 +633,12 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - ⏳ Écarté, à trancher par Lionel : qui a construit le barrage (Romains selon la brochure, Byzantins selon le cours) et les dates de l'assèchement des marais (1922 ou début des années 1930).
 - Couverture du module : 22 lieux, 21 sélections partielles, 0 audit intégral ; 35/100 sources prioritaires. Carte : 18 lieux faits sur 46, 28 restent.
 - Tests רט״ג : 42/42. `npm test` : 231 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL dans la session). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
-### 6 décembre 2026 — 🌿 Fiche רט״ג du jour : aucune (נבי סמואל, source illisible) (Claude, branche `claude/rtg-quotidien`)
-- ⏳ La brochure officielle de נבי סמואל existe (`68a01dbb8966`, nebi-samuel.pdf), mais elle n'a pas pu être lue : parks.org.il inaccessible depuis la session, artefact `rtg-text` expiré, et dans Drive elle n'est que dans un zip de 62 Mo (limite de téléchargement : 10 Mo). Aucune fiche écrite, aucune donnée modifiée. Trois façons de débloquer dans [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+### 6 décembre 2026 — 🌿 Fiche רט״ג du jour : נבי סמואל (Claude, branche `claude/rtg-quotidien`, PR non fusionnée)
+- 🔧 `rtg-text-out.yml` réparé avec l'accord de Lionel : quand l'artefact `rtg-text` a expiré, il télécharge le PDF officiel depuis parks.org.il et le refuse si son SHA-256 diffère de l'inventaire.
+- ✅ פארק (גן לאומי) נבי סמואל : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages). Lue sur le **texte extrait** du PDF (pages non vues en image). Document `68a01dbb8966` reclassé « brochure » (101 documents prioritaires).
+- ⏳ Écarté, à trancher par Lionel : l'altitude (885 m selon la brochure, 908 m selon le cours).
+- Couverture du module : 23 lieux, 22 sélections partielles, 0 audit intégral ; 36/101 sources prioritaires. Carte : 19 lieux faits sur 46, 27 restent.
+- Tests רט״ג : 43/43. `npm test` : 231 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
 ## 3. À faire / idées (par priorité)
 

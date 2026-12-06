@@ -4,21 +4,21 @@
   "scope": "Ten initial guide sites and explicitly associated brochure groups. Not an exhaustive inventory of Israel.",
   "coordinatePolicy": "Published coordinates checked against the named source, not surveyed entrances or safe navigation routes.",
   "coverage": {
-    "groups": 22,
+    "groups": 23,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 35,
-    "sourceCheckedCoordinates": 22,
+    "associatedDocuments": 36,
+    "sourceCheckedCoordinates": 23,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 21,
+    "selectedPassagesChecked": 22,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 22,
+      "brochure": 23,
       "map": 3
     },
-    "priorityDocumentsTotal": 100,
+    "priorityDocumentsTotal": 101,
     "regions": [
       {
         "id": "golan_south",
@@ -63,10 +63,10 @@
       {
         "id": "jerusalem_hills",
         "label": "הרי ירושלים וסובב ירושלים",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "judean_desert",
@@ -1740,6 +1740,78 @@
         "text": "הסמן הוא נקודת ייחוס כללית של נחל תנינים, לא שער הכניסה ולא החניון. בעלון נכתב שאין להיכנס למים בשמורה; נכון לבדיקה מ־5.12.2026, עמוד רט״ג מציין שמותר לשכשך רק במי אמת המים. שעות, מחירים ותיאום ביקור אינם נלקחים מהעלון: יש לבדוק אותם בעמוד הרשמי לפני היציאה.",
         "source": "https://www.parks.org.il/reserve-park/%d7%a9%d7%9e%d7%95%d7%a8%d7%aa-%d7%98%d7%91%d7%a2-%d7%a0%d7%97%d7%9c-%d7%aa%d7%a0%d7%99%d7%a0%d7%99%d7%9d/",
         "checkedAt": "2026-12-05"
+      }
+    },
+    {
+      "id": "nebi-samuel",
+      "name": "פארק (גן לאומי) נבי סמואל",
+      "region": "jerusalem_hills",
+      "regionLabel": "הרי ירושלים וסובב ירושלים",
+      "regionStatus": "source_checked",
+      "primaryDocumentId": "68a01dbb8966",
+      "sources": [
+        {
+          "id": "68a01dbb8966",
+          "role": "primary_document",
+          "associationStatus": "source_identity_checked",
+          "evidence": {
+            "method": "pdf_title_and_extracted_text_checked",
+            "page": 1,
+            "checkedAt": "2026-12-06",
+            "source": "https://static.parks.org.il/wp-content/uploads/2025/04/nebi-samuel.pdf",
+            "pdfSha256": "68a01dbb89661ee09de5983ca2ca45fac256f9391c4d72897b333033079eb530",
+            "retrieval": "official_pdf_downloaded_by_github_workflow_with_inventory_sha256_match",
+            "retrievalNote": "הקובץ הורד מ־parks.org.il ב־6.12.2026 בריצת GitHub Actions (rtg-text-out, ריצה 47621188550); טביעת ה־SHA-256 שלו זהה לזו שנרשמה בייבוא הספרייה. מסביבת העבודה נקרא רק הטקסט שחולץ מהקובץ; העמודים לא הוצגו כתמונה."
+          },
+          "driveComparison": {
+            "status": "not_compared_brochure_only_inside_library_zip",
+            "checkedAt": "2026-12-06",
+            "scope": "course_documents_read_for_contradictions_only"
+          },
+          "title": "דפדפת פארק (גן לאומי) נבי סמואל",
+          "type": "brochure",
+          "language": "he",
+          "pages": 2,
+          "url": "https://static.parks.org.il/wp-content/uploads/2025/04/nebi-samuel.pdf",
+          "structured": true
+        }
+      ],
+      "contentStatus": "selected_passages_checked",
+      "fullyAudited": false,
+      "contentReview": {
+        "scope": "five_facts_one_tip_three_stations_three_answers_only",
+        "method": "manual_read_of_extracted_official_pdf_text",
+        "checkedAt": "2026-12-06",
+        "pages": [
+          1,
+          2
+        ],
+        "pageNumbering": "pdf_file_pages",
+        "note": "נבדקו חמש נקודות ידע, עצת הדרכה אחת, שלוש תחנות ושלושה תרגילי חזרה שנוסחו לפי עמודי PDF 1–2 של העלון. הבדיקה נעשתה מול הטקסט שחולץ מהקובץ הרשמי, לא מול העמודים המעוצבים; שמות התחנות לקוחים ממקרא המפה שבעמוד 2. אלה תרגילים חדשים המבוססים על המסמך, לא שאלות מבחן מקוריות. שני מסמכי הקורס על נבי סמואל נקראו להשוואה: הם תואמים את הזיהוי עם מצפה ועם רמה, את טביעות ״יהד״, את השם ״הר השמחה״ משנת 1099 ואת המחצבה ששימשה גם חפיר. גובה ההר הושמט כי המסמכים חלוקים עליו (885 מ׳ בעלון, 908 מ׳ בקורס). שעות הפתיחה שבעלון לא נלקחו. יתר העלון לא נבדק במלואו."
+      },
+      "coordinate": {
+        "lat": 31.83298,
+        "lon": 35.18163,
+        "status": "published_source_checked",
+        "source": "https://en.wikipedia.org/wiki/Tomb_of_Samuel",
+        "evidence": "31.832978; 35.181633",
+        "checkedAt": "2026-12-06",
+        "purpose": "site_reference_not_entrance",
+        "label": "קבר שמואל (נבי סמואל) — נקודת ייחוס כללית",
+        "referenceKind": "site",
+        "identitySource": "https://www.parks.org.il/reserve-park/%d7%a4%d7%90%d7%a8%d7%a7-%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%a0%d7%91%d7%99-%d7%a1%d7%9e%d7%95%d7%90%d7%9c/",
+        "identityDocument": {
+          "id": "68a01dbb8966",
+          "page": 2,
+          "section": "מפת האתר: מבנה הקבר, מסגד/בית כנסת"
+        },
+        "identityEvidence": "זהות המקום נבדקה מול העלון הרשמי ועמוד רט״ג; הקואורדינטות הן של מבנה הקבר לפי המקור. אין אימות כניסה, חניה או מסלול."
+      },
+      "officialSite": "https://www.parks.org.il/reserve-park/%d7%a4%d7%90%d7%a8%d7%a7-%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%a0%d7%91%d7%99-%d7%a1%d7%9e%d7%95%d7%90%d7%9c/",
+      "practicalNotice": {
+        "text": "הסמן הוא נקודת ייחוס כללית של מבנה הקבר, לא שער הכניסה ולא החניון. נכון לבדיקה מ־6.12.2026, עמוד רט״ג מציין שבימים גשומים התצפית מגג המבנה סגורה לקהל, ושאין מעלית אל ציון הקבר התת־קרקעי. שעות הפתיחה אינן נלקחות מהעלון: יש לבדוק אותן בעמוד הרשמי לפני היציאה.",
+        "source": "https://www.parks.org.il/reserve-park/%d7%a4%d7%90%d7%a8%d7%a7-%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%a0%d7%91%d7%99-%d7%a1%d7%9e%d7%95%d7%90%d7%9c/",
+        "checkedAt": "2026-12-06"
       }
     }
   ]

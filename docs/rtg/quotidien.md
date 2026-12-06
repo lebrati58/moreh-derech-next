@@ -11,6 +11,7 @@ Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la 
 | Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
 | --- | --- | --- | --- | --- | --- |
 | 5 décembre 2026 | שמורת טבע נחל תנינים (carte : `exam:coast:taninim`) | `rtg-sites.html#/s/nahal-taninim` · `content/rtg/facts/7a7765facbe1.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/04/nachal-Taninim.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%a9%d7%9e%d7%95%d7%a8%d7%aa-%d7%98%d7%91%d7%a2-%d7%a0%d7%97%d7%9c-%d7%aa%d7%a0%d7%99%d7%a0%d7%99%d7%9d/) | 1 et 2 (PDF de 2 pages) | `7a7765facbe1d039ac3e29cc96bccd9a49a2e7f38ed47165f563e0388543c7af` (1 135 484 octets) |
+| 6 décembre 2026 | פארק (גן לאומי) נבי סמואל (carte : `exam:jerusalem_hills:nebi_samuel`) | `rtg-sites.html#/s/nebi-samuel` · `content/rtg/facts/68a01dbb8966.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/04/nebi-samuel.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%a4%d7%90%d7%a8%d7%a7-%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%a0%d7%91%d7%99-%d7%a1%d7%9e%d7%95%d7%90%d7%9c/) | 1 et 2 (PDF de 2 pages) | `68a01dbb89661ee09de5983ca2ca45fac256f9391c4d72897b333033079eb530` (431 831 octets) |
 
 ## 5 décembre 2026 — נחל תנינים
 
@@ -62,25 +63,53 @@ Non repris non plus : les « 3 000 sources » et la légende des deux frères (a
 
 Sélection partielle : le reste de la brochure (faune, flore, sentier du ruisseau, consignes) n'est pas contrôlé. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
 
-## 6 décembre 2026 — נבי סמואל : aucune fiche écrite (source illisible aujourd'hui)
+## 6 décembre 2026 — נבי סמואל
 
-Lieu du jour : נבי סמואל (carte : `exam:jerusalem_hills:nebi_samuel`), premier lieu non fait de la liste.
+### Comment la source a été lue
 
-- Le lieu **a** une brochure officielle : « דפדפת נבי סמואל », rangée sous « דפדפות יוש » sur la [page des brochures de רט״ג](https://www.parks.org.il/files/%D7%93%D7%A4%D7%93%D7%A4%D7%95%D7%AA/) (lien vérifié le 6 décembre 2026) : [nebi-samuel.pdf](https://static.parks.org.il/wp-content/uploads/2025/04/nebi-samuel.pdf), 2 pages. Dans le catalogue c'est le document `68a01dbb8966`, classé par erreur « other » et « מישור החוף » (titre automatique « דפדפות יוש — ברוכים הבאים סיור באתר »). Il faudra corriger son type en « brochure » dans `content/rtg/corrections.json` le jour où la fiche sera écrite.
-- **Le PDF n'a pas pu être lu aujourd'hui**, par aucun des moyens :
-  - `static.parks.org.il` : refusé par le proxy de la session (403) ; l'outil de lecture web demande une autorisation que personne ne peut donner pendant une exécution automatique ;
-  - `rtg-text-out.yml` : toujours inutilisable, il n'y a plus aucun artefact `rtg-text` (expiré) ;
-  - Drive : cette brochure n'existe pas en fichier séparé dans la bibliothèque RTG. Elle est seulement dans `RTG_Partie_13_sur_14.zip` (62 Mo), et le connecteur Drive refuse les téléchargements de plus de 10 Mo.
-- Conformément à la règle (« si aucune source officielle n'est lisible : aucune fiche »), **rien n'a été écrit** : aucun fait, aucune fiche, aucun fichier de données modifié. Le lieu n'est pas écarté : il reste le prochain.
-- Non utilisés à la place de la brochure : « נבי סמואל - חוברת מאמרים » (`a8138087f1cf`, recueil d'articles de 74 pages, type « article », présent dans Drive) et la brochure anglaise de 2018. Ce ne sont pas la brochure de visite du catalogue ; à Lionel de dire s'il veut qu'on s'en serve.
+- Le matin (exécution automatique), la brochure était illisible : `static.parks.org.il` refusé par le proxy de la session, plus aucun artefact `rtg-text` (expiré), et dans Drive la brochure n'est que dans `RTG_Partie_13_sur_14.zip` (62 Mo ; le connecteur Drive refuse au-delà de 10 Mo). Aucune fiche n'avait été écrite.
+- Lionel a ensuite autorisé (« Oui », dans la session) la **réparation de `rtg-text-out.yml`** : si l'artefact `rtg-text` a expiré, `tools/rtg/text_out.py fetch` télécharge le PDF officiel (lien `officialUrl` de l'inventaire, parks.org.il seulement) et **refuse le fichier si son SHA-256 n'est pas celui de l'inventaire**. Usage inchangé : mettre les identifiants dans `tools/rtg/text_out_ids.txt` et pousser.
+- [Exécution 47621188550](https://github.com/lebrati58/moreh-derech-next/actions/runs/47621188550) : PDF téléchargé depuis parks.org.il le 6 décembre 2026, 431 831 octets, 2 pages, SHA-256 identique à l'inventaire.
+- **Limite de lecture :** seul le texte extrait (PyMuPDF) est arrivé dans la session ; l'artefact contenant le PDF n'est pas téléchargeable d'ici. Les pages n'ont donc **pas été vues en image** (contrairement à נחל תנינים). Méthode notée `manual_read_of_extracted_official_pdf_text`. Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans le texte de leur page.
+- Le document `68a01dbb8966` était classé « other » / « מישור החוף » avec un titre automatique. Corrigé dans `content/rtg/corrections.json` : type « brochure » (la [page des brochures de רט״ג](https://www.parks.org.il/files/%D7%93%D7%A4%D7%93%D7%A4%D7%95%D7%AA/) le liste comme « דפדפת נבי סמואל », sous « דפדפות יוש »), titre, lieu, région. Conséquence : 101 documents prioritaires au lieu de 100 (78 brochures).
 
-**Pour débloquer (au choix de Lionel) :**
+### Sélection publiée
 
-1. déposer `nebi-samuel.pdf` en fichier séparé dans le dossier Drive de la bibliothèque RTG (le plus simple) ; ou
-2. autoriser la réparation de `rtg-text-out.yml` pour qu'il télécharge lui-même un PDF officiel quand l'artefact a expiré (changement d'un workflow, donc à valider) ; ou
-3. relancer l'import complet `rtg-import.yml` (long, recrée l'artefact pour 14 jours).
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Identifié à מצפה d'après la Bible ; **selon la tradition** à רמה, lieu de sépulture de Samuel ; tombe dans la grotte sous la forteresse | 1 | « לפי המסורת מזוהה נבי סמואל עם רמה, מקום קבורתו של » |
+| Quartier d'habitation et rue centrale de l'époque du Second Temple, avec un canal d'évacuation des eaux de pluie ; maisons à deux étages | 1 | « ורחוב מרכזי שמתחתיו תעלה לניקוז מי גשמים » |
+| Époque perse : probable centre administratif de la province de Yehud, d'après les empreintes « יהד » sur des anses de jarres | 1 | « היה כאן כנראה מרכז מינהלי של פחוות יהודה » |
+| 1099 : les Croisés voient Jérusalem d'ici, d'où « הר השמחה » ; forteresse du XIIe siècle qui domine la route de la Shéphéla à Jérusalem | 1 | « זו, החולשת על הדרך מהשפלה לירושלים » |
+| La carrière croisée est aussi un fossé de défense ; pierres taillées sur place pour la forteresse et l'église | 1 | « בהמשך המסלול נראית המחצבה שהיא גם חפיר » |
+| Conseil : commencer au panneau d'explication de l'entrée, puis continuer vers l'ouest jusqu'au mur croisé | 1 | « הסיור מתחיל משלט ההסבר הכללי בכניסה » |
 
-Le même blocage reviendra pour tous les documents qui ne sont que dans les fichiers zip de la bibliothèque.
+Stations (noms de la légende de la carte, page 2) : שרידי יישוב מתקופת בית שני ; החומה הצלבנית ושער הכניסה למבצר ; מחצבה צלבנית. Les trois exercices s'appuient sur les repères 4, 3 et 5.
+
+### Comparaison avec le cours (Drive)
+
+Deux documents du cours ont été lus : `20260813 סיור 14 סובב ירושלים נבי סמואל.docx` et `נבי סמואל.docx`. Ils concordent sur les identifications (מצפה / רמה), les empreintes « יהד », 1099 et « הר השמחה », la carrière qui sert aussi de fossé, la rue avec son canal. Leurs textes ne sont pas versionnés.
+
+**Fait écarté parce que les documents se contredisent :** l'altitude (885 m dans la brochure, 908 m dans les deux documents du cours). **À trancher par Lionel.**
+
+Non repris non plus : les horaires (la brochure, le cours et la page du site ne disent pas la même chose), les dimensions de la tranchée de carrière, le fondateur séleucide de l'agglomération, 1187, 1730 et 1917 (brochure seule, non recoupés).
+
+### Carte et conditions pratiques
+
+- Point de référence : 31.83298, 35.18163 — [Tomb of Samuel](https://en.wikipedia.org/wiki/Tomb_of_Samuel) (lu le 6 décembre 2026 sur une copie de la page datée du 9 novembre 2026). C'est le bâtiment de la tombe, ni l'entrée ni le parking. La carte du jeu garde son propre point (31.8327, 35.1801), à environ 150 m.
+- Région : הרי ירושלים וסובב ירושלים. La brochure dit du lieu « שהוא הגבוה ביותר בהרי ירושלים » (p. 1).
+- Page RTG consultée le 6 décembre 2026 (outil de lecture web, pas un navigateur) : point de vue du toit fermé les jours de pluie ; pas d'ascenseur vers la tombe souterraine. La fiche renvoie à la page officielle pour les horaires.
+
+### Vérifications
+
+- Tests רט״ג : 43 sur 43, dont un nouveau test pour ce lieu. Compteurs : 23 lieux, 36 documents associés, 32 fichiers de faits, 241 exercices, 101 documents prioritaires.
+- `npm test` : 231 réussis, 53 en échec. Les 53 demandent PostgreSQL, absent de la session : **non exécutés ici**.
+- Navigateur (Chromium, 390×844) : fiche du lieu et page du document dans la bibliothèque. Pas de défilement horizontal, aucune erreur JavaScript (seuls des chargements réseau externes échouent dans la session). `tests/rtg-browser.mjs` n'a pas été relancé. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur le texte extrait et non sur les pages mises en page. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
 
 ## Lieux sans source officielle
 
@@ -88,4 +117,4 @@ Aucun lieu écarté pour l'instant. (Le 5 décembre, le premier lieu non fait de
 
 ## Suite
 
-18 lieux de la carte sur 46 ont une fiche, 28 restent à examiner dans l'ordre de la liste. Le prochain est toujours נבי סמואל : sa brochure officielle existe (`68a01dbb8966`), mais il faut d'abord pouvoir la lire (voir le 6 décembre).
+19 lieux de la carte sur 46 ont une fiche, 27 restent à examiner dans l'ordre de la liste. Le prochain est כנסיית הקבר : son seul document lié est un article sur קאסר אל יהוד, il faudra vérifier s'il existe une source officielle (sinon, lieu à écarter). Pour lire un PDF officiel : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (réparé le 6 décembre).

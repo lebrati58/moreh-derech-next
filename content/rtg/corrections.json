@@ -555,6 +555,30 @@
     "checkedAt": "2026-12-05",
     "note": "נמצאת במישור חוף הכרמל"
    }
+  },
+  "68a01dbb8966": {
+   "title": "דפדפת פארק (גן לאומי) נבי סמואל",
+   "type": "brochure",
+   "typeNote": "המסמך מופיע בעמוד ״דפדפות״ של רט״ג בשם ״דפדפת נבי סמואל״ (תחת ״דפדפות יוש״); הסיווג האוטומטי ״other״ שגוי. נבדק ב־6.12.2026.",
+   "site": "פארק (גן לאומי) נבי סמואל",
+   "links": [
+    {
+     "kind": "exam",
+     "region": "jerusalem_hills",
+     "id": "nebi_samuel",
+     "he": "נבי סמואל — קבר שמואל, המבצר הצלבני והתצפית",
+     "mission": "jh2"
+    }
+   ],
+   "linksNote": "שיוך ידני למקום שהעלון עוסק בו; אזכור מקומות אחרים אינו מקור ראשי להם.",
+   "regionVerified": "הרי ירושלים וסובב ירושלים",
+   "regionEvidence": {
+    "source": "https://static.parks.org.il/wp-content/uploads/2025/04/nebi-samuel.pdf",
+    "page": 1,
+    "scope": "region_only",
+    "checkedAt": "2026-12-06",
+    "note": "שהוא הגבוה ביותר בהרי ירושלים"
+   }
   }
  }
 }

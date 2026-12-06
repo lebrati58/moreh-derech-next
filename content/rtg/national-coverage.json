@@ -1,21 +1,21 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 22,
+    "groups": 23,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 35,
-    "sourceCheckedCoordinates": 22,
+    "associatedDocuments": 36,
+    "sourceCheckedCoordinates": 23,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 21,
+    "selectedPassagesChecked": 22,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 22,
+      "brochure": 23,
       "map": 3
     },
-    "priorityDocumentsTotal": 100,
+    "priorityDocumentsTotal": 101,
     "regions": [
       {
         "id": "golan_south",
@@ -60,10 +60,10 @@
       {
         "id": "jerusalem_hills",
         "label": "הרי ירושלים וסובב ירושלים",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "judean_desert",
@@ -147,21 +147,21 @@
       }
     ]
   },
-  "catalogBuilt": "2026-12-05",
+  "catalogBuilt": "2026-12-06",
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 31,
+    "documentsWithStructuredContent": 32,
     "documentsLinkedToGame": 197,
     "registryEntries": 46,
     "auditedSiteEntries": 0,
     "documentsByType": {
       "guide": 10,
-      "brochure": 77,
+      "brochure": 78,
       "map": 13,
       "activity": 49,
       "article": 293,
-      "other": 285
+      "other": 284
     }
   },
   "regions": {
@@ -179,7 +179,7 @@
     },
     "jerusalem_hills": {
       "entries": 3,
-      "entriesWithProcessedDocuments": 0
+      "entriesWithProcessedDocuments": 1
     },
     "jerusalem": {
       "entries": 6,
@@ -325,16 +325,18 @@
       "region": "jerusalem_hills",
       "regionLabel": "הרי ירושלים וסובב ירושלים",
       "sourceDocumentIds": [
+        "68a01dbb8966",
         "8362e2930888",
         "460488f7b373",
         "a8138087f1cf",
         "f22c7f5e1898",
-        "b2e219bc3764",
+        "b2e219bc3764"
+      ],
+      "processedDocumentIds": [
         "68a01dbb8966"
       ],
-      "processedDocumentIds": [],
-      "extractedItemsInLinkedDocuments": 0,
-      "questionsInLinkedDocuments": 0,
+      "extractedItemsInLinkedDocuments": 6,
+      "questionsInLinkedDocuments": 3,
       "coordinates": {
         "lat": 31.8327,
         "lon": 35.1801,
@@ -1790,6 +1792,14 @@
       "type": "brochure",
       "structured": false,
       "source": "https://static.parks.org.il/wp-content/uploads/2020/06/דפדפת-עין-פרת-אנגלית.pdf",
+      "reviewStatus": "not_audited"
+    },
+    {
+      "id": "68a01dbb8966",
+      "title": "דפדפת פארק (גן לאומי) נבי סמואל",
+      "type": "brochure",
+      "structured": true,
+      "source": "https://static.parks.org.il/wp-content/uploads/2025/04/nebi-samuel.pdf",
       "reviewStatus": "not_audited"
     },
     {
