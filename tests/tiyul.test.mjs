@@ -95,6 +95,30 @@ test('site séparé (Vercel tiyul-baarets) : le build fabrique index.html + mani
   assert.ok(html.includes('tiyul/tiyul-app.js') && html.includes('icon.svg') && !html.includes('href="index.html"'));
   const man = await json('sites/tiyul/dist/manifest.webmanifest');
   assert.equal(man.name, 'טיול בארץ');
-  for (const f of ['campus/lessons.json', 'guided-quiz.json', 'architecture/data.json', 'siyurim-catalog.json', 'campus/campus-core.js'])
+  for (const f of ['campus/lessons.json', 'guided-quiz.json', 'architecture/data.json', 'siyurim-catalog.json', 'campus/campus-core.js', 'campus/campus-net.js', 'config.js', 'vendor/supabase/supabase.js', 'vendor/qrcode.js'])
     assert.ok((await read('sites/tiyul/dist/' + f)).length > 100, f);
+});
+
+test('en ligne : actions, droits et vue sans la bonne réponse', () => {
+  const g = T.newGame({ players: [{ name: 'א', uid: 'u1' }, { name: 'ב', uid: 'u2' }], seed: 's5' });
+  assert.ok(T.allowed(g, 'u1', { type: 'roll' }));
+  assert.ok(!T.allowed(g, 'u2', { type: 'roll' }));
+  assert.ok(T.allowed(g, 'u2', { type: 'skip' }, true) && !T.allowed(g, 'u2', { type: 'skip' }, false));
+  assert.ok(T.apply(g, BY, { type: 'roll' }));
+  const to = g.moves[0].to;
+  assert.ok(T.apply(g, BY, { type: 'move', v: to }));
+  assert.equal(g.lastMove.path.length, g.die); assert.equal(g.lastMove.path[g.die - 1], to);
+  if (g.phase === 'question') {
+    const v = T.view(g);
+    assert.equal(v.q.correct, undefined); assert.equal(v.used, undefined);
+    assert.ok(T.apply(g, BY, { type: 'answer', v: g.q.correct }));
+    assert.equal(T.view(g).q.correct, g.q.correct);
+    assert.ok(T.apply(g, BY, { type: 'next' }));
+  }
+  // catégorie finale : choisie par un autre joueur
+  g.phase = 'final-choose'; g.turn = 0;
+  assert.ok(T.allowed(g, 'u2', { type: 'final' }) && !T.allowed(g, 'u1', { type: 'final' }));
+  assert.ok(T.apply(g, BY, { type: 'skip' })); assert.equal(g.turn, 1);
+  assert.deepEqual([...T.movePath(33, -1, 3, 'J')], [32, 'J']);
+  assert.deepEqual([...T.movePath(30, 1, 4, 'J')], [31, 32, 'J']);
 });
