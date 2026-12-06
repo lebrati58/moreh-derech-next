@@ -1,5 +1,6 @@
 name: ספריית רט״ג — texte de documents choisis (annotations)
 # Déclenché en modifiant tools/rtg/text_out_ids.txt (identifiants séparés par des virgules).
+# Si l'artefact rtg-text de l'import a expiré, les PDF demandés sont retéléchargés depuis parks.org.il (text_out.py fetch).
 on:
   push:
     paths: ['tools/rtg/text_out_ids.txt']
@@ -11,10 +12,17 @@ jobs:
     outputs: { matrix: '${{ steps.p.outputs.matrix }}' }
     steps:
       - uses: actions/checkout@v4
-      - env: { GH_TOKEN: '${{ github.token }}' }
+      - name: Texte du dernier import (artefact gardé 14 jours ; peut avoir expiré)
+        continue-on-error: true
+        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=rtg-text&per_page=1" --jq '.artifacts[0].id')
-          gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > t.zip && mkdir -p rtg-text && unzip -q t.zip -d rtg-text
+          mkdir -p rtg-text
+          id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=rtg-text&per_page=1" --jq '.artifacts[0] | select(.expired | not) | .id // empty')
+          if [ -n "$id" ]; then gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > t.zip && unzip -q -o t.zip -d rtg-text; else echo "pas d'artefact rtg-text utilisable"; fi
+      - name: Secours — PDF officiels manquants, téléchargés depuis parks.org.il (SHA-256 contrôlé)
+        run: pip install -q pymupdf && mkdir -p rtg-text rtg-pdf && python3 tools/rtg/text_out.py fetch "$(tr -d ' \n' < tools/rtg/text_out_ids.txt)"
+      - uses: actions/upload-artifact@v4
+        with: { name: rtg-pdf, path: rtg-pdf/, retention-days: 1, if-no-files-found: ignore }
       - id: p
         run: echo "matrix=$(python3 tools/rtg/text_out.py plan "$(tr -d ' \n' < tools/rtg/text_out_ids.txt)")" >> $GITHUB_OUTPUT
       - uses: actions/upload-artifact@v4
