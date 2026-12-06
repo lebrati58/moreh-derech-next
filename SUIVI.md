@@ -32,6 +32,13 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-06 — 🫘 טיול בארץ v3 : déplacement lent et visible (Claude)
+- Demande de Lionel : quand le pion passe de ville en ville, ça doit aller plus lentement et se voir.
+- Le pion glisse en sautant d'une ville à l'autre (≈ 0,6 à 1,1 s par saut selon la distance), en grand. La caméra zoome sur lui (×2) et le suit, puis revient à la carte entière.
+- Chaque ville traversée s'allume (onde blanche, dorée à l'arrivée) avec le numéro du pas, et son nom s'affiche en haut. Marge ajoutée en haut et en bas de la carte pour que le pion ne passe jamais sous un bandeau.
+- Mouvement coupé si le téléphone demande moins d'animations. SW v151, fichiers en ?v=3. 🟡 Testé en navigateur (360×780).
+- Site Vercel séparé en ligne : https://tiyul-baarets.vercel.app (projet tiyul-baarets, Root Directory sites/tiyul, redéployé à chaque push sur main).
+
 ### 2026-12-03 — Calque 🎗️ אנדרטאות, bandeau des hiloulot, ordre des calques (Claude)
 - **Bandeau 🕯️ dans le calque קברים** (demande de Lionel : « mieux voir quand est la prochaine hiloula et de qui ») : la prochaine en jaune (qui, date hébraïque, jour civil, dans combien de jours), puis les suivantes à faire défiler. Il remplace le petit bouton rond 🕯️. Calculé par le téléphone, donc toujours à jour.
 - **Nouveau calque אנדרטאות** (« il y a des andarta sur la route, ajoute des explications ») : `tools/build-memorials.mjs` + robot `memorials.yml` (dimanche, et quand l'outil change). Sources : OpenStreetMap (`historic=memorial` / `monument` avec un nom hébreu, sans bancs ni arbres) et Wikidata (lieux de mémoire ayant un article en hébreu ; les tombes, mausolées et cimetières classés « lieu de mémoire » sont écartés, la liste écartée est dans le journal du robot).

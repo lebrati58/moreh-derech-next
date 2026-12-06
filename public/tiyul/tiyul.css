@@ -194,3 +194,14 @@ h1.title{font-size:40px;letter-spacing:.5px;background:linear-gradient(90deg,#69
 .confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===================== v3 : déplacement lent et visible ===================== */
+#board .pawn.moving{filter:url(#tok) drop-shadow(0 0 4px #fff)}
+#board .pawn.moving .pin{animation:none}
+#board .ripple{fill:none;stroke:#fff;stroke-width:2.2;transform-box:fill-box;transform-origin:center;animation:ripple .9s ease-out forwards}
+#board .ripple.last{stroke:#ffd878;stroke-width:3}
+@keyframes ripple{to{transform:scale(3.2);opacity:0}}
+#board .stepn circle{fill:#0b1230;stroke:#ffd878;stroke-width:1.2}
+#board .stepn text{font-size:7px;font-weight:1000;fill:#ffd878}
+#board .stepn{animation:popin .25s ease-out}
+@keyframes popin{from{opacity:0;transform:translateY(3px)}}
