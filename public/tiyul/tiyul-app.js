@@ -149,7 +149,7 @@
         '<text class="nm" x="' + f(tx) + '" y="' + f(ly) + '" text-anchor="' + (east ? 'start' : 'end') + '" direction="ltr">' + esc(s.he) + '</text></g>';
     });
     svg += '<g id="pawns"></g><g id="fx"></g>';
-    var b = $('board'); b.setAttribute('viewBox', (-pad) + ' ' + (-pad) + ' ' + (W + 2 * pad) + ' ' + (H + 2 * pad)); b.innerHTML = svg;
+    var b = $('board'); b.innerHTML = svg; setVB(fullVB());
   }
   // Remarque : direction="ltr" sur les étiquettes pour que text-anchor garde son sens géométrique (la page est en RTL).
 
@@ -178,15 +178,58 @@
     });
     var cur = g.querySelector('.now'); if (cur) g.appendChild(cur);
   }
-  var anim = false;
+  var anim = false, VB = null, HOP_MS = 620, PAUSE_MS = 170;
+  function reduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  // Caméra : on zoome sur le pion pendant le trajet, puis on revient à la carte entière.
+  function setVB(v) { VB = v; $('board').setAttribute('viewBox', f(v.x) + ' ' + f(v.y) + ' ' + f(v.w) + ' ' + f(v.h)); }
+  function fullVB() { var H = P(35, 31).H, pad = 6; return { x: -pad, y: -30, w: W + 2 * pad, h: H + 30 + 34 }; } // marge haut/bas : le pion reste visible sous le bandeau et au-dessus du panneau du tour
+  function camTo(target, ms, done) {
+    var from = VB || fullVB(), t0 = performance.now();
+    (function fr(now) {
+      var t = Math.min(1, (now - t0) / ms), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      setVB({ x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e, w: from.w + (target.w - from.w) * e, h: from.h + (target.h - from.h) * e });
+      if (t < 1) requestAnimationFrame(fr); else if (done) done();
+    })(t0);
+  }
+  function zoomAround(c, k) { var full = fullVB(), w = full.w * k, h = full.h * k; return { x: Math.max(full.x, Math.min(full.x + full.w - w, c.x - w / 2)), y: Math.max(full.y, Math.min(full.y + full.h - h, c.y - h / 2)), w: w, h: h }; }
+  function ptOf(pos) { return pos === 'J' ? JP : PTS[pos]; }
+  // Le pion glisse de ville en ville en sautant, la caméra le suit, chaque ville traversée s'allume avec son numéro.
   function hop(path, done) {
-    anim = true; var i = G.turn, k = 0;
-    (function step() {
-      if (k >= path.length) { anim = false; drawPawns(); return done && done(); }
-      shownPos[i] = path[k++]; drawPawns();
-      var el = $('pawns').querySelector('[data-p="' + i + '"]'); if (el) { el.classList.remove('jump'); void el.getBBox(); el.classList.add('jump'); }
-      setTimeout(step, 190);
-    })();
+    var i = G.turn, el = $('pawns').querySelector('[data-p="' + i + '"]');
+    if (!el || !path.length || reduced()) { anim = true; shownPos[i] = path[path.length - 1]; anim = false; drawPawns(); return done && done(); }
+    anim = true; el.classList.add('moving'); el.style.transition = 'none'; $('pawns').appendChild(el);
+    var k = 0, start = pawnXY(i, shownPos[i]);
+    function follow(xy) { var z = zoomAround({ x: xy.x, y: xy.y + 13 }, 0.5); setVB({ x: VB.x + (z.x - VB.x) * 0.12, y: VB.y + (z.y - VB.y) * 0.12, w: z.w, h: z.h }); }
+    camTo(zoomAround({ x: start.x, y: start.y + 13 }, 0.5), 450, next);
+    function next() {
+      if (k >= path.length) {
+        el.classList.remove('moving'); el.style.transition = ''; anim = false; drawPawns();
+        return setTimeout(function () { camTo(fullVB(), 550, function () { if (done) done(); }); }, 450);
+      }
+      var to = path[k], a = pawnXY(i, shownPos[i]), last = k === path.length - 1;
+      shownPos[i] = to; var b = pawnXY(i, to), t0 = performance.now(), dist = Math.hypot(b.x - a.x, b.y - a.y), ms = Math.max(HOP_MS, Math.min(1100, dist * 9));
+      if (!last) { b = { x: ptOf(to).x, y: ptOf(to).y - 13 }; }
+      (function fr(now) {
+        var t = Math.min(1, (now - t0) / ms), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        var x = a.x + (b.x - a.x) * e, y = a.y + (b.y - a.y) * e - Math.sin(Math.PI * t) * Math.min(18, 6 + dist * 0.25);
+        el.style.transform = 'translate(' + f(x) + 'px,' + f(y) + 'px) scale(' + f(1.45 + Math.sin(Math.PI * t) * 0.15) + ')';
+        follow({ x: x, y: y });
+        if (t < 1) return requestAnimationFrame(fr);
+        k++; arrive(to, k, last);
+        setTimeout(next, last ? 250 : PAUSE_MS);
+      })(t0);
+    }
+  }
+  // Effet d'arrivée sur une ville : cercle qui s'élargit + numéro du pas + nom de la ville.
+  function arrive(pos, n, last) {
+    var c = ptOf(pos), fx = $('fx'); if (!c || !fx) return;
+    var ns = 'http://www.w3.org/2000/svg', ring = document.createElementNS(ns, 'circle');
+    ring.setAttribute('cx', f(c.x)); ring.setAttribute('cy', f(c.y)); ring.setAttribute('r', '7'); ring.setAttribute('class', 'ripple' + (last ? ' last' : ''));
+    fx.appendChild(ring); setTimeout(function () { ring.remove(); }, 900);
+    var g = document.createElementNS(ns, 'g'); g.setAttribute('class', 'stepn');
+    g.innerHTML = '<circle cx="' + f(c.x + 9) + '" cy="' + f(c.y + 9) + '" r="5.5"/><text x="' + f(c.x + 9) + '" y="' + f(c.y + 11.3) + '" text-anchor="middle">' + n + '</text>';
+    fx.appendChild(g); setTimeout(function () { g.remove(); }, last ? 1300 : 900);
+    var st = pos === 'J' ? null : T.STATIONS[pos]; toast((last ? '📍 ' : '🚌 ') + (st ? st.he : 'ירושלים'), last ? 1600 : 700);
   }
   function floatFx(txt, pos) {
     var c = pos === 'J' ? JP : PTS[pos]; if (!c) return;
