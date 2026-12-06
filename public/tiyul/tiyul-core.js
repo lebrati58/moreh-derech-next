@@ -103,13 +103,13 @@
     opts = opts || {};
     var len = LENGTHS[opts.length] ? opts.length : 'medium', lv = LEVELS[opts.level] ? opts.level : 'mixed';
     var players = (opts.players || []).slice(0, 6).map(function (p, i) {
-      return { id: 'p' + i, name: clean(p.name).slice(0, 16) || ('שחקן ' + (i + 1)), avatar: p.avatar || '🙂', pos: 0, beans: 0, stars: {}, correct: 0, asked: 0 };
+      return { id: 'p' + i, uid: p.uid || null, name: clean(p.name).slice(0, 16) || ('שחקן ' + (i + 1)), avatar: p.avatar || '🙂', pos: 0, beans: 0, stars: {}, correct: 0, asked: 0 };
     });
     if (players.length < 1) throw new Error('players');
     return {
       v: 1, seed: opts.seed || String(Date.now()), length: len, level: lv, timer: !!opts.timer,
       goal: { beans: LENGTHS[len].beans, stars: LENGTHS[len].stars },
-      players: players, turn: 0, extra: 0, rolls: 0, used: {}, phase: 'roll', die: null, moves: null, q: null, winner: null, log: []
+      players: players, turn: 0, extra: 0, rolls: 0, used: {}, phase: 'roll', die: null, moves: null, q: null, winner: null, log: [], seq: 0, lastMove: null, last: null
     };
   }
   function current(g) { return g.players[g.turn]; }
@@ -135,7 +135,7 @@
 
   function roll(g, rnd) {
     if (g.phase !== 'roll') return null;
-    g.die = rollDie(g, rnd); g.moves = destinations(g, g.die); g.phase = 'move';
+    g.die = rollDie(g, rnd); g.moves = destinations(g, g.die); g.phase = 'move'; g.lastRoll = ++g.seq;
     return g.die;
   }
 
@@ -159,7 +159,8 @@
   // Le joueur choisit sa destination. Retourne ce qui se passe : { type: 'question' | 'roll-again' | 'final-choose' }.
   function move(g, by, to) {
     if (g.phase !== 'move' || !g.moves || !g.moves.some(function (m) { return m.to === to; })) return null;
-    var p = current(g);
+    var p = current(g), mv = g.moves.filter(function (m) { return m.to === to; })[0];
+    g.lastMove = { seq: ++g.seq, p: g.turn, path: movePath(p.pos, mv.dir, g.die, to) };
     if (to === 'J') { g.phase = 'final-choose'; g.moves = null; return { type: 'final-choose' }; }
     p.pos = to; g.moves = null;
     var st = STATIONS[to];
@@ -170,6 +171,15 @@
     q.key = !!st.key; q.station = to;
     g.q = q; g.phase = 'question';
     return { type: 'question', q: q };
+  }
+
+  // Les villes traversées une à une (pour l'animation) ; vers Jérusalem : jusqu'au שער, puis Jérusalem.
+  function movePath(from, dir, die, to) {
+    var path = [];
+    if (dir) for (var k = 1; k <= die; k++) { var q = (from + dir * k + N * 10) % N; path.push(q); if (to === 'J' && STATIONS[q].gate) break; }
+    if (to === 'J') path.push('J');
+    if (!path.length) path.push(to);
+    return path;
   }
 
   // Question finale à Jérusalem : la catégorie est choisie par les autres joueurs, niveau difficile.
@@ -194,7 +204,7 @@
       if (q.key && !p.stars[q.cat]) { p.stars[q.cat] = 1; res.star = q.cat; }
     }
     g.log.push({ p: p.id, q: q.id, ok: ok, final: !!q.final });
-    g.last = res; g.q = q; if (g.phase !== 'over') g.phase = 'answered';
+    res.choice = choice; res.seq = ++g.seq; g.last = res; g.q = q; if (g.phase !== 'over') g.phase = 'answered';
     res.again = ok && !q.final && g.extra < MAX_EXTRA_TURNS - 1;
     return res;
   }
@@ -211,6 +221,37 @@
     if (again) { g.extra++; g.phase = 'roll'; } else endTurn(g);
   }
   function endTurn(g) { g.extra = 0; g.q = null; g.die = null; g.moves = null; g.turn = (g.turn + 1) % g.players.length; g.phase = 'roll'; }
+
+  // ---------- actions (un seul téléphone ou en ligne : l'hôte applique, les autres envoient) ----------
+  // act = { type: 'roll' | 'move' | 'final' | 'answer' | 'next' | 'skip', v }
+  function apply(g, by, act, rnd) {
+    if (!act || g.phase === 'over') return false;
+    switch (act.type) {
+      case 'roll': return roll(g, rnd) != null;
+      case 'move': return !!move(g, by, act.v === 'J' ? 'J' : +act.v);
+      case 'final': return !!finalQuestion(g, by, act.v);
+      case 'answer': return !!answer(g, +act.v);
+      case 'next': if (g.phase !== 'answered') return false; next(g); return true;
+      case 'skip': endTurn(g); g.seq++; return true;
+    }
+    return false;
+  }
+  // Qui a le droit : le joueur dont c'est le tour ; pour la catégorie finale, un autre joueur ; l'hôte peut toujours passer le tour.
+  function allowed(g, uid, act, isHost) {
+    if (!act) return false;
+    if (act.type === 'skip') return !!isHost;
+    var cur = current(g);
+    if (act.type === 'final') return cur.uid !== uid && g.players.some(function (p) { return p.uid === uid; });
+    if (act.type === 'next' && isHost) return true;
+    return cur.uid === uid;
+  }
+  // Ce que voient les autres téléphones : sans la bonne réponse tant que la question est ouverte, sans l'historique.
+  function view(g) {
+    var v = JSON.parse(JSON.stringify(g));
+    delete v.used; delete v.log;
+    if (v.q && v.phase === 'question') { delete v.q.correct; delete v.q.explanation; delete v.q.sourceUrl; }
+    return v;
+  }
 
   function ranking(g) {
     return g.players.slice().sort(function (a, b) {
@@ -230,6 +271,6 @@
     CATS: CATS, TOUR_CAT: TOUR_CAT, CAT_BY_ID: CAT_BY_ID, STATIONS: STATIONS, JERUSALEM: JERUSALEM, OUTLINE: OUTLINE, LENGTHS: LENGTHS, LEVELS: LEVELS, MAX_EXTRA_TURNS: MAX_EXTRA_TURNS,
     catOf: catOf, splitBank: splitBank, newGame: newGame, current: current, starCount: starCount, canEnterJerusalem: canEnterJerusalem,
     destinations: destinations, roll: roll, move: move, pickQuestion: pickQuestion, finalQuestion: finalQuestion, answer: answer, next: next, endTurn: endTurn,
-    ranking: ranking, project: project, rng: rng, hash: hash
+    ranking: ranking, project: project, rng: rng, hash: hash, movePath: movePath, apply: apply, allowed: allowed, view: view
   };
 })(typeof window !== 'undefined' ? window : globalThis);

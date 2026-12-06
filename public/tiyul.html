@@ -10,13 +10,13 @@
 <link rel="icon" href="assets/moreh-derech-next-driver.webp" type="image/webp">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="tiyul/tiyul.css?v=3">
+<link rel="stylesheet" href="tiyul/tiyul.css?v=4">
 </head>
 <body>
 <div class="shell">
   <header class="top">
     <a class="brand" href="index.html"><img src="assets/moreh-derech-next-driver.webp" alt=""><span>מורה דרך NEXT</span></a>
-    <button class="pill" id="menuBtn" type="button" hidden>☰ תפריט</button>
+    <span class="topr"><span class="netb" id="netBadge" hidden></span><button class="pill" id="menuBtn" type="button" hidden>☰ תפריט</button></span>
   </header>
 
   <!-- ===== הגדרות ===== -->
@@ -38,9 +38,23 @@
       <div class="row"><button class="btn" id="resumeBtn" type="button">▶ להמשיך</button><button class="btn ghost" id="dropBtn" type="button">משחק חדש</button></div>
     </div>
     <div class="card">
-      <h2>השחקנים</h2>
-      <div id="playersList"></div>
-      <button class="btn ghost small" id="addPlayer" type="button">➕ להוסיף שחקן</button>
+      <div class="seg mode" id="modeSeg" role="radiogroup">
+        <button type="button" data-v="local">📱 טלפון אחד<small>מעבירים את הטלפון</small></button><button type="button" data-v="online">🌐 כל אחד בטלפון שלו<small>חדר עם קוד</small></button>
+      </div>
+      <div id="localBox">
+        <h2 class="mt">השחקנים</h2>
+        <div id="playersList"></div>
+        <button class="btn ghost small" id="addPlayer" type="button">➕ להוסיף שחקן</button>
+      </div>
+      <div id="onlineBox" hidden>
+        <h2 class="mt">השם שלי</h2>
+        <div class="prow"><button type="button" class="av" id="meAv" aria-label="להחליף סמל"></button><input type="text" id="meName" maxlength="16" placeholder="השם שלך" autocomplete="nickname"></div>
+        <h2 class="mt">להצטרף לחדר של חבר</h2>
+        <div class="prow"><input type="text" id="pinIn" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="קוד החדר (5 ספרות)" dir="ltr"><button class="btn small" id="joinBtn" type="button">🔑 להצטרף</button></div>
+        <div class="or">או</div>
+        <button class="btn ghost" id="hostBtn" type="button">🏠 לפתוח חדר חדש</button>
+        <p class="sub small">מי שפותח את החדר בוחר את אורך המשחק ואת הרמה (למטה), ומתחיל כשכולם בפנים.</p>
+      </div>
       <h2 class="mt">אורך המשחק</h2>
       <div class="seg" id="lenSeg" role="radiogroup"></div>
       <h2 class="mt">רמת השאלות</h2>
@@ -62,6 +76,24 @@
         <li>בירושלים שאר השחקנים בוחרים את הנושא לשאלה הקשה האחרונה. תשובה נכונה — ניצחון! טעות — חוזרים לשער.</li>
       </ul>
     </details>
+  </section>
+
+  <!-- ===== חדר ===== -->
+  <section id="lobby" hidden>
+    <div class="hero"><h1 class="title">חדר משחק</h1><p class="sub" id="lobbySub"></p></div>
+    <div class="card center">
+      <div class="pinlab">קוד החדר</div>
+      <div class="pin" id="pinBig" dir="ltr"></div>
+      <div class="qr" id="qr"></div>
+      <div class="row"><button class="btn ghost small" id="shareBtn" type="button">📤 לשלוח ב־WhatsApp</button><button class="btn ghost small" id="copyBtn" type="button">🔗 להעתיק קישור</button></div>
+    </div>
+    <div class="card">
+      <h2>השחקנים בחדר</h2>
+      <div id="lobbyList"></div>
+      <p class="sub" id="lobbyWait"></p>
+      <button class="btn" id="lobbyStart" type="button" hidden>🎲 יוצאים לטיול!</button>
+      <button class="btn ghost" id="lobbyLeave" type="button">🚪 לצאת מהחדר</button>
+    </div>
   </section>
 
   <!-- ===== הלוח ===== -->
@@ -90,6 +122,7 @@
     <div class="qcat" id="qCat"></div>
     <div class="qtimer" id="qTimer" hidden><i></i></div>
     <p class="qtext" id="qText"></p>
+    <p class="qwait" id="qWait" hidden></p>
     <div class="opts" id="qOpts"></div>
     <div class="qres" id="qRes" hidden></div>
   </div>
@@ -101,13 +134,18 @@
     <h2>תפריט</h2>
     <button class="btn ghost" id="mRules" type="button">📖 החוקים</button>
     <div class="rules" id="mRulesBox" hidden></div>
+    <button class="btn ghost" id="mSkip" type="button" hidden>⏭ לדלג על התור (שחקן לא מגיב)</button>
     <button class="btn ghost" id="mEnd" type="button">🏁 לסיים את המשחק עכשיו</button>
     <button class="btn" id="mClose" type="button">חזרה למשחק</button>
   </div>
 </div>
 
+<script src="config.js"></script>
+<script src="vendor/supabase/supabase.js"></script>
+<script src="vendor/qrcode.js"></script>
 <script src="campus/campus-core.js"></script>
-<script src="tiyul/tiyul-core.js?v=2"></script>
-<script src="tiyul/tiyul-app.js?v=3"></script>
+<script src="campus/campus-net.js"></script>
+<script src="tiyul/tiyul-core.js?v=4"></script>
+<script src="tiyul/tiyul-app.js?v=4"></script>
 </body>
 </html>

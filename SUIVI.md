@@ -32,6 +32,15 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-06 — 🫘 טיול בארץ v4 : chacun sur son téléphone (Claude)
+- Nouveau choix à l'accueil du jeu : « 📱 טלפון אחד » (comme avant) ou « 🌐 כל אחד בטלפון שלו ».
+- En ligne : un joueur ouvre un חדר (code à 5 chiffres + QR + lien WhatsApp `?room=12345`), les autres entrent le code, jusqu'à 6. L'hôte choisit la longueur et le niveau, et lance la partie.
+- L'hôte tient la partie (dé, questions, points) et envoie l'état à tous toutes les 2 s ; les autres envoient leurs actions. Seul le joueur dont c'est le tour peut lancer le dé, choisir la ville et répondre ; les autres voient le pion avancer et la question en direct (« 👀 X עונה עכשיו… »), sans la bonne réponse avant qu'il réponde. La catégorie finale est choisie par un autre joueur. « 🎯 התור שלך! » + vibration.
+- Si un joueur ne répond plus : menu de l'hôte → « ⏭ לדלג על התור ». Si l'hôte recharge, il reprend la partie dans le même חדר ; un invité qui recharge revient avec « להמשיך ».
+- Transport : `campus/campus-net.js` (Supabase Realtime Broadcast, canal éphémère, aucune table, **aucun SQL**). `?net=local` pour tester entre onglets.
+- Core : `apply` / `allowed` / `view` / `movePath`, `uid` des joueurs, `lastMove` / `last` numérotés. 8 tests. Site séparé : config.js, supabase.js, qrcode.js et campus-net.js ajoutés au build.
+- 🟡 Testé en navigateur : partie à 3 « téléphones » simulés (40 actions, mêmes scores partout), 70 actions sur un seul téléphone, victoire à Jérusalem. Pas encore testé sur de vrais téléphones ni par Internet (seulement en mode local entre onglets).
+
 ### 2026-12-06 — 🫘 טיול בארץ v3 : déplacement lent et visible (Claude)
 - Demande de Lionel : quand le pion passe de ville en ville, ça doit aller plus lentement et se voir.
 - Le pion glisse en sautant d'une ville à l'autre (≈ 0,6 à 1,1 s par saut selon la distance), en grand. La caméra zoome sur lui (×2) et le suit, puis revient à la carte entière.
