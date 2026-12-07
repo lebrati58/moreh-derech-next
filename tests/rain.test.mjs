@@ -1,4 +1,4 @@
-// Calque 💧 « לאן הולך הגשם » : le modèle d'écoulement sur des reliefs fabriqués (sans réseau), puis le vrai fichier quand le robot l'a construit.
+// Calque 💧 « לאן זורם הגשם » : le modèle d'écoulement sur des reliefs fabriqués (sans réseau), puis le vrai fichier quand le robot l'a construit.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';

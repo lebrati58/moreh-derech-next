@@ -499,7 +499,7 @@ function renderRainSheet(p){
   h+=box('💧 לאן מגיעה הטיפה',(d.end==='X'
       ?'<p>לפי המודל, מי הגשם שיורדים בנקודה הזאת זורמים <span style="font-weight:800;color:#fff">'+RAIN_SIDE[d.side]+'</span> ויוצאים מגבולות המפה שחושבה.</p><p'+small+'>לא חישבנו לאיזה ים הם מגיעים משם, ולכן איננו מנחשים.</p>'
       :'<p>לפי המודל, טיפת גשם שיורדת בנקודה הזאת זורמת <span style="font-weight:800;color:#fff">'+esc(E.to)+'</span>.</p>')
-    +'<table class="ftab"><tr><th>אורך המסלול</th><td>'+rainKm(d.km)+'</td></tr><tr><th>נקודת ההתחלה</th><td><bdi dir="ltr">'+p.lat.toFixed(5)+', '+p.lon.toFixed(5)+'</bdi></td></tr></table>');
+    +'<table class="ftab"><tr><th>אורך המסלול</th><td>'+rainKm(d.km)+'</td></tr><tr><th>נקודת ההתחלה</th><td><bdi dir="ltr">'+p.lat.toFixed(5)+', '+p.lon.toFixed(5)+'</bdi></td></tr></table><p'+small+'>האורך נמדד לאורך משבצות המודל. פיתולי הנחל אינם נמדדים, ולכן המסלול האמיתי ארוך יותר.</p>');
   h+=box('🏞️ הנחלים בדרך',names.length
       ?'<p style="font-weight:700;line-height:1.7">'+arrow+'</p><p'+small+'>לפי סדר הזרימה, מהנקודה שבחרתם ועד סוף המסלול. השמות לפי OpenStreetMap; קטע שאין לו שם בעברית אינו מופיע.</p>'
       :'<p>במסלול הזה לא נמצא נחל שיש לו שם בעברית ב-OpenStreetMap.</p>');

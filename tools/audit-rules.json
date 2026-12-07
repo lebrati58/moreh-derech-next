@@ -355,7 +355,7 @@
   ]
  },
  "rain": {
-  "_doc": "Calque 💧 « לאן הולך הגשם » : modèle calculé (tools/build-rain.mjs). sentinels : gouttes dont on connaît la mer d'arrivée (to : M = הים התיכון, D = ים המלח, R = ים סוף ; via : nom de cours d'eau que le trajet doit suivre). inside / outside : points qui doivent être dans la zone couverte, ou en dehors (règle de zone du projet). minShare / maxShare : part de la zone par arrivée. km2 : surface couverte attendue. maxChange : part des cases qui peuvent changer de mer d'une version à l'autre.",
+  "_doc": "Calque 💧 « לאן זורם הגשם » : modèle calculé (tools/build-rain.mjs). sentinels : gouttes dont on connaît la mer d'arrivée (to : M = הים התיכון, D = ים המלח, R = ים סוף ; via : nom de cours d'eau que le trajet doit suivre). inside / outside : points qui doivent être dans la zone couverte, ou en dehors (règle de zone du projet). minShare / maxShare : part de la zone par arrivée. km2 : surface couverte attendue. maxChange : part des cases qui peuvent changer de mer d'une version à l'autre.",
   "km2": [24000, 31000],
   "minShare": {"M": 0.3, "D": 0.3, "R": 0.005},
   "maxShare": {"X": 0.2},

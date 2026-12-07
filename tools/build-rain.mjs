@@ -1,4 +1,4 @@
-// Construit public/rain/rain.json : calque 💧 « לאן הולך הגשם » de la carte.
+// Construit public/rain/rain.json : calque 💧 « לאן זורם הגשם » de la carte.
 // On touche un point : la carte montre par où l'eau de pluie s'écoule, jusqu'à הים התיכון, ים המלח ou ים סוף, et la ligne de partage des eaux.
 // C'est UN MODÈLE CALCULÉ (direction d'écoulement d'après le relief), pas une mesure et pas une donnée vérifiée : le fichier et la fiche le disent.
 // Idée reprise de la page « לאן הולך הגשם שלכם? » (yonatanback.com/streams) ; aucune de ses données n'est copiée (pas de licence indiquée) : tout est recalculé ici.
@@ -105,7 +105,7 @@ const gz = gzipSync(text).length;
 console.log(`public/rain/rain.json : ${(text.length / 1024).toFixed(0)} Ko, ${(gz / 1024).toFixed(0)} Ko compressé`);
 const check = auditRain(JSON.parse(text)), md = reportRain(check);
 console.log(md);
-if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## 💧 לאן הולך הגשם — construction\n\n```\n' + preview.filter(Boolean).join('\n') + '\n```\n' + md);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, '## 💧 לאן זורם הגשם — construction\n\n```\n' + preview.filter(Boolean).join('\n') + '\n```\n' + md);
 if (openRain(JSON.parse(text)).bad) fail('trajets en boucle dans le fichier produit');
 if (check.errors.length) { for (const e of check.errors.slice(0, 12)) console.error(`::error title=rain::[${e.c}] ${e.m}`); process.exit(1); }
 console.log(`✅ rain : zone ${check.stats['surface couverte (km²)']} km² · הים התיכון ${check.stats['הים התיכון']} · ים המלח ${check.stats['ים המלח']} · ים סוף ${check.stats['ים סוף']} · sortie ${check.stats['sortie du cadre']} · ${gz >> 10} Ko compressé`);

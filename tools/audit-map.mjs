@@ -7,7 +7,7 @@
 //   5. la cohérence : hiloulot saisies à la main toutes présentes, dates hébraïques recalculées, horaires bien formés…
 // Erreur = le robot de données ne publie pas ; avertissement = à relire. Rapport en Markdown.
 // Usage : node tools/audit-map.mjs [--layer=graves|museums|swim|coffee|memorials|antiq|rain] [--base=<réf git>] [--out=rapport.md]
-// Le calque 💧 « לאן הולך הגשם » (rain) n'est pas une liste de lieux mais un modèle calculé : il a son propre contrôle, auditRain.
+// Le calque 💧 « לאן זורם הגשם » (rain) n'est pas une liste de lieux mais un modèle calculé : il a son propre contrôle, auditRain.
 import { readFileSync, existsSync, appendFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -211,7 +211,7 @@ function auditSwim(places, data, err, warn) {
   for (const [t, n] of Object.entries(data.counts || {})) if (c[t] !== n) err('forme', `compteur « ${t} » faux : ${n} annoncés, ${c[t] || 0} réels`);
 }
 
-// ---------- calque 💧 « לאן הולך הגשם » : un modèle calculé (relief + cours d'eau), pas une liste de lieux ----------
+// ---------- calque 💧 « לאן זורם הגשם » : un modèle calculé (relief + cours d'eau), pas une liste de lieux ----------
 // Le contrôle relit le fichier avec le même module que la carte (public/rain/rain-core.js) et rejoue des gouttes connues :
 // une goutte à תל אביב doit arriver à la Méditerranée, à עין גדי ou יריחו à la mer Morte, à אילת à la mer Rouge, et le כנרת doit passer par le ירדן.
 export const RAIN_FILE = 'public/rain/rain.json';
@@ -277,7 +277,7 @@ export function auditRain(data, { base = null, rules = RULES.rain || {} } = {}) 
     'case (m)': `${Math.round(km[0] * 1000)} × ${Math.round(km[1] * 1000)}`, ...(changed != null ? { 'cases changées': (changed * 100).toFixed(2) + ' %' } : {}), drops });
 }
 export function reportRain(x) {
-  const L = ['', '### 💧 לאן הולך הגשם (modèle calculé)', '', Object.entries(x.stats).filter(([k]) => k !== 'drops').map(([k, v]) => `${k} : ${v}`).join(' · ')];
+  const L = ['', '### 💧 לאן זורם הגשם (modèle calculé)', '', Object.entries(x.stats).filter(([k]) => k !== 'drops').map(([k, v]) => `${k} : ${v}`).join(' · ')];
   if (x.stats.drops?.length) L.push('', '**Gouttes de contrôle**', '', ...x.stats.drops.map(d => '- ' + d));
   L.push('', x.errors.length ? '**❌ Erreurs**' : '✅ aucun défaut', '', ...x.errors.slice(0, 60).map(e => `- [${e.c}] ${e.m}`));
   if (x.warnings.length) L.push('', '**⚠️ À relire**', '', ...x.warnings.slice(0, 40).map(e => `- [${e.c}] ${e.m}`));

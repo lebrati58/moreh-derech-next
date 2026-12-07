@@ -1,4 +1,4 @@
-// Modèle d'écoulement du calque 💧 « לאן הולך הגשם » — calcul pur, sans réseau (testé par tests/rain.test.mjs).
+// Modèle d'écoulement du calque 💧 « לאן זורם הגשם » — calcul pur, sans réseau (testé par tests/rain.test.mjs).
 // Entrée : un relief sur une grille régulière, des cours d'eau (OpenStreetMap), une zone couverte.
 // Sortie : pour chaque case, la direction d'écoulement (D8) et la mer d'arrivée ; la ligne de partage des eaux ; les נחלים nommés.
 // Méthode :

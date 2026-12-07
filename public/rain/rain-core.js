@@ -1,4 +1,4 @@
-// Calque 💧 « לאן הולך הגשם » : lecture du modèle d'écoulement (public/rain/rain.json).
+// Calque 💧 « לאן זורם הגשם » : lecture du modèle d'écoulement (public/rain/rain.json).
 // Module commun au navigateur (map.html), au robot (tools/build-rain.mjs), au contrôle (tools/audit-map.mjs) et aux tests.
 // Aucune donnée ici : seulement la grille, le décodage, le suivi d'une goutte et les noms des נחלים rencontrés.
 //
