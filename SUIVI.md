@@ -38,6 +38,7 @@ Suite de la PR #154 (fusionnée, en ligne). Demande élargie par Lionel le même
 - **Sources** : livret BAS du Drive du cours (Netzer, Gill, Magness, Ben-Yehuda), Josèphe, WiBiLex, Jewish Virtual Library (texte du ministère des Affaires étrangères), BYU Studies (מקוואות), résumé de l'étude sur l'« אוצר ». Ce qui est une hypothèse d'auteur est dit comme tel. **Écartés car les sources se contredisent** : longueur de la muraille (1 300 / 1 400 m → on garde le chiffre déjà en fiche, sans en ajouter), nombre de magasins (12 / 18).
 - **Reste « בהכנה »** : הבור הדרומי — aucune source sûre trouvée ; ne rien écrire tant qu'il n'y en a pas.
 - **Tests** : total des minutes de chaque déroulé = durée de la station ; hébreu sans mot d'une autre langue ; chaque station ouvre sa fiche (navigateur). **Testé dans un navigateur (téléphone simulé), pas sur un vrai téléphone.**
+- **Lien direct vers une fiche** : `site3d.html?site=<site>&open=<id>` ouvre la fiche et se place à une époque où le lieu existe (Lionel ne trouvait pas la synagogue : la page était restée sur l'époque d'Hérode). Exemple : `?site=masada&open=masada_synagogue`.
 - ⚠️ **À trancher par Lionel** : sous le titre d'une fiche en hébreu, le moteur 3D affiche depuis toujours le nom en français (`altname`), sur les 23 sites. C'est contraire à « une seule langue par écran » ; non retiré sans son accord.
 - **Chantier « tous les sites 3D »** : 21 sites restants (≈ 164 fiches), un site par PR. Ordre prévu : בית שאן, מגידו, נצרת, puis les autres.
 

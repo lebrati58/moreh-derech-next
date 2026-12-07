@@ -108,6 +108,11 @@ if (!ONLY || ONLY.includes('masada')) {
     const r = await page.evaluate(() => { const e = document.querySelector('.box.guide'); return e ? { n: e.querySelectorAll('li').length, lat: /[A-Za-zÀ-ÿА-я]{2,}/.test(e.textContent), over: document.documentElement.scrollWidth - innerWidth } : null; });
     if (!r || r.n < 5 || r.lat || r.over > 0) bad.push(id + ' ' + JSON.stringify(r)); }
   ok(!bad.length, `masada : ${stops.length} fiches de station avec déroulé en hébreu${bad.length ? ' — ' + bad.join(' ; ') : ''}`);
+  // lien direct ?open=<id> : même si la page était restée sur une époque où le lieu n'existe pas encore
+  await page.goto(base + 'site3d.html?site=masada&period=2&open=masada_synagogue');
+  await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 400000 }); await page.waitForTimeout(600);
+  ok(await page.evaluate(() => document.getElementById('sheet').classList.contains('open') && /בית הכנסת/.test(document.getElementById('sTitle').textContent) && window.MDSite3D.placed().includes('masada_synagogue')), 'masada : le lien direct ouvre la fiche de la synagogue à la bonne époque');
+  await shot('masada-lien-direct');
   await page.evaluate(() => window.MDSite3D.openSheet('masada_geology')); await page.waitForTimeout(300); await shot('masada-guide-geologie');
 }
 
