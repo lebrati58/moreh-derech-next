@@ -600,6 +600,27 @@
     "checkedAt": "2026-12-07",
     "note": "ממוקם ממזרח לעיר באר שבע; בקעת באר שבע מזוהה בעלון עם ״נגב יהודה״ המקראי"
    }
+  },
+  "d5f1465bbdfb": {
+   "site": "שמורת טבע עין גדי",
+   "links": [
+    {
+     "kind": "exam",
+     "region": "judean_desert",
+     "id": "ein_gedi_synagogue",
+     "he": "עין גדי — בית הכנסת העתיק ותולדות היישוב",
+     "mission": "jd1"
+    }
+   ],
+   "linksNote": "שיוך ידני למקום שהעלון עוסק בו; אזכור מקומות אחרים אינו מקור ראשי להם.",
+   "regionVerified": "מדבר יהודה וים המלח",
+   "regionEvidence": {
+    "source": "https://static.parks.org.il/wp-content/uploads/2022/01/en-gedi-heb.pdf",
+    "page": 1,
+    "scope": "region_only",
+    "checkedAt": "2026-12-07",
+    "note": "נמצאת בשוליו המזרחיים של מדבר יהודה, על חוף ים המלח"
+   }
   }
  }
 }

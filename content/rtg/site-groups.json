@@ -1506,6 +1506,72 @@
         "source": "https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%aa%d7%9c-%d7%91%d7%90%d7%a8-%d7%a9%d7%91%d7%a2/",
         "checkedAt": "2026-12-07"
       }
+    },
+    {
+      "id": "ein-gedi",
+      "name": "שמורת טבע עין גדי",
+      "region": "judean_desert",
+      "regionLabel": "מדבר יהודה וים המלח",
+      "regionStatus": "source_checked",
+      "primaryDocumentId": "d5f1465bbdfb",
+      "sources": [
+        {
+          "id": "d5f1465bbdfb",
+          "role": "primary_document",
+          "associationStatus": "source_identity_checked",
+          "evidence": {
+            "method": "pdf_title_and_extracted_text_checked",
+            "page": 1,
+            "checkedAt": "2026-12-07",
+            "source": "https://static.parks.org.il/wp-content/uploads/2022/01/en-gedi-heb.pdf",
+            "pdfSha256": "d5f1465bbdfbc716681554a4abf7884300f433f23b8a5e81330fe1e5ac7c1bec",
+            "retrieval": "official_pdf_downloaded_by_github_workflow_with_inventory_sha256_match",
+            "retrievalNote": "הקובץ הורד מ־parks.org.il ב־6.12.2026 בריצת GitHub Actions (rtg-text-out, ריצה 47622530250); טביעת ה־SHA-256 שלו זהה לזו שנרשמה בייבוא הספרייה. מסביבת העבודה נקרא רק הטקסט שחולץ מהקובץ; העמודים לא הוצגו כתמונה."
+          },
+          "driveComparison": {
+            "status": "not_compared_brochure_only_inside_library_zip",
+            "checkedAt": "2026-12-07",
+            "scope": "course_documents_read_for_contradictions_only"
+          }
+        }
+      ],
+      "contentStatus": "selected_passages_checked",
+      "fullyAudited": false,
+      "contentReview": {
+        "scope": "five_facts_one_tip_three_stations_three_answers_only",
+        "method": "manual_read_of_extracted_official_pdf_text",
+        "checkedAt": "2026-12-07",
+        "pages": [
+          1,
+          2
+        ],
+        "pageNumbering": "pdf_file_pages",
+        "note": "נבדקו חמש נקודות ידע, עצת הדרכה אחת, שלוש תחנות ושלושה תרגילי חזרה שנוסחו לפי עמודי PDF 1–2 של העלון. הבדיקה נעשתה מול הטקסט שחולץ מהקובץ הרשמי, לא מול העמודים המעוצבים; בעלון טורים רבים וציר זמן, ולכן נבחרו רק משפטים שסדרם בטקסט ברור. הכתיב ״כלכוליתית״ הוא כתיב העלון. אלה תרגילים חדשים המבוססים על המסמך, לא שאלות מבחן מקוריות. שני מסמכי קורס על עין גדי נקראו להשוואה: הם תואמים את המקדש והקשר האפשרי למטמון נחל משמר, את מחבוא דוד, את התמרים והאפרסמון, את בית הכנסת, את כתובותיו ואת ״סוד הקריה״. פרטים שהמסמכים חלוקים עליהם הושמטו: מתי חרב היישוב היהודי וניטש, ומתי החל היישוב בתל גורן. מספרים ותאריכים אחרים שבעלון (חוץ מ־1965) לא נלקחו, כי בטקסט המחולץ מקומם אינו בטוח. שעות הפתיחה שבעלון לא נלקחו. יתר העלון (טבע, מסלולים, כללי התנהגות) לא נבדק."
+      },
+      "coordinate": {
+        "lat": 31.46667,
+        "lon": 35.39389,
+        "status": "published_source_checked",
+        "source": "https://en.wikipedia.org/wiki/Ein_Gedi_Nature_Reserve",
+        "evidence": "31°28′0″N 35°23′38″E (31.46667; 35.39389)",
+        "checkedAt": "2026-12-07",
+        "purpose": "site_reference_not_entrance",
+        "label": "שמורת טבע עין גדי — נקודת ייחוס כללית",
+        "referenceKind": "site",
+        "identitySource": "https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A2%D7%99%D7%9F-%D7%92%D7%93%D7%99/",
+        "identityDocument": {
+          "id": "d5f1465bbdfb",
+          "page": 2,
+          "section": "אפיון המסלולים וטבלת מסלולי הטיול בשמורה"
+        },
+        "identityEvidence": "זהות המקום נבדקה מול העלון הרשמי ועמוד רט״ג; המקור אינו מציין לאיזו נקודה בשמורה מתייחסות הקואורדינטות. זו אינה נקודת בית הכנסת העתיק. אין אימות כניסה, חניה או מסלול."
+      },
+      "officialSite": "https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A2%D7%99%D7%9F-%D7%92%D7%93%D7%99/",
+      "practicalNotice": {
+        "text": "הסמן הוא נקודת ייחוס כללית של השמורה, לא בית הכנסת העתיק, לא שער הכניסה ולא החניון. בית הכנסת נמצא בגן לאומי עתיקות עין גדי. נכון לבדיקה מ־7.12.2026, עמוד רט״ג של עתיקות עין גדי מציין שהכניסה בהרשמה מראש בלבד, לכל אחד מהאתרים בנפרד, ושיש שביל בטון מהכניסה אל בית הכנסת. עמוד השמורה מציין שהיא עדיין בשיקום ושלא כל חלקיה פתוחים. שעות, מחירים ומסלולים פתוחים אינם נלקחים מהעלון: יש לבדוק אותם בעמודים הרשמיים לפני היציאה.",
+        "source": "https://www.parks.org.il/reserve-park/engedi/",
+        "checkedAt": "2026-12-07"
+      }
     }
   ]
 }

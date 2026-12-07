@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 24,
+    "groups": 25,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 37,
-    "sourceCheckedCoordinates": 24,
+    "associatedDocuments": 38,
+    "sourceCheckedCoordinates": 25,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 23,
+    "selectedPassagesChecked": 24,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 24,
+      "brochure": 25,
       "map": 3
     },
     "priorityDocumentsTotal": 101,
@@ -68,10 +68,10 @@
       {
         "id": "judean_desert",
         "label": "מדבר יהודה וים המלח",
-        "groups": 0,
-        "sourceCheckedCoordinates": 0,
+        "groups": 1,
+        "sourceCheckedCoordinates": 1,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 0
+        "selectedPassagesChecked": 1
       },
       {
         "id": "negev",
@@ -151,7 +151,7 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 33,
+    "documentsWithStructuredContent": 34,
     "documentsLinkedToGame": 197,
     "registryEntries": 46,
     "auditedSiteEntries": 0,
@@ -195,7 +195,7 @@
     },
     "judean_desert": {
       "entries": 2,
-      "entriesWithProcessedDocuments": 1
+      "entriesWithProcessedDocuments": 2
     },
     "unassigned": {
       "entries": 3,
@@ -548,9 +548,11 @@
         "82dba6ee9f44",
         "30b36b393391"
       ],
-      "processedDocumentIds": [],
-      "extractedItemsInLinkedDocuments": 0,
-      "questionsInLinkedDocuments": 0,
+      "processedDocumentIds": [
+        "d5f1465bbdfb"
+      ],
+      "extractedItemsInLinkedDocuments": 6,
+      "questionsInLinkedDocuments": 3,
       "coordinates": {
         "lat": 31.46147,
         "lon": 35.3925,
@@ -1968,7 +1970,7 @@
       "id": "d5f1465bbdfb",
       "title": "דפדפת שמורת טבע עין גדי",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2022/01/en-gedi-heb.pdf",
       "reviewStatus": "not_audited"
     },

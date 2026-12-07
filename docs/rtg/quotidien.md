@@ -1,12 +1,18 @@
 # Fiches רט״ג quotidiennes — journal
 
-Règle fixée par Lionel le 4 décembre 2026 : **une fiche רט״ג par jour**, jamais plusieurs. Une seule branche (`claude/rtg-quotidien`) et une seule PR qui s'allonge ; Lionel la met en ligne en disant « yallah ».
+Règle fixée par Lionel le 4 décembre 2026 (« une fiche רט״ג par jour »), accélérée par lui le 7 décembre 2026 : **six passages par jour, une seule fiche de lieu par passage**. Le niveau de preuve ne change pas. Une seule branche (`claude/rtg-quotidien`) et une seule PR qui s'allonge ; Lionel la met en ligne en disant « yallah ».
 
 Même format et même niveau de preuve que le lot 14 ([Mamshit et Hérodion](mamshit-herodium-brochures.md)) : cinq repères, un conseil, trois stations, trois exercices ouverts (niveaux 1, 2, 3). Chaque fait porte la page physique du PDF et une citation exacte. Seule la sélection publiée est contrôlée : aucun audit intégral du document (`fullyAudited: false`).
 
 Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la carte). Un lieu est « fait » quand un de ses documents porte `"fx": true`.
 
 ## Lieux en attente dans la PR
+
+| Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
+| --- | --- | --- | --- | --- | --- |
+| 7 décembre 2026 (2e passage) | שמורת טבע עין גדי (carte : `exam:judean_desert:ein_gedi_synagogue`) | `rtg-sites.html#/s/ein-gedi` · `content/rtg/facts/d5f1465bbdfb.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2022/01/en-gedi-heb.pdf) · [page de la réserve](https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A2%D7%99%D7%9F-%D7%92%D7%93%D7%99/) · [page des antiquités](https://www.parks.org.il/reserve-park/engedi/) | 1 et 2 (PDF de 2 pages) | `d5f1465bbdfbc716681554a4abf7884300f433f23b8a5e81330fe1e5ac7c1bec` (1 384 425 octets) |
+
+## Lieux déjà en ligne (PR #148, fusionnée le 7 décembre 2026)
 
 | Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
 | --- | --- | --- | --- | --- | --- |
@@ -169,12 +175,72 @@ Non repris non plus : le barrage sur le נחל חברון (cours seul), la profo
 
 Sélection partielle : l'histoire des couches, les autres stations du parcours et les consignes ne sont pas contrôlées. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
 
+## 7 décembre 2026, 2e passage — עין גדי
+
+Passage automatique du 7 décembre 2026, vers 9 h UTC (11 h en Israël). La PR #148 ayant été fusionnée, la branche `claude/rtg-quotidien` a été recréée depuis `main`.
+
+### Choix du lieu
+
+- Le premier lieu non fait de la liste était **ראש פינה** : écarté (voir « Lieux sans source officielle »).
+- Le suivant, **עין גדי — בית הכנסת העתיק ותולדות היישוב**, a une brochure officielle dont עין גדי est le sujet (`d5f1465bbdfb`, « דפדפת שמורת טבע עין גדי »). Elle traite l'histoire du site, la synagogue antique et ses inscriptions. Les autres documents rattachés automatiquement (articles de magazine, rapport, livret de 16 pages « יוצאים לטיול ») n'ont pas été utilisés et leurs liens n'ont pas été touchés.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session (essai du jour : 403). La brochure n'est pas dans le Drive en fichier séparé (seulement dans `RTG_Partie_11_sur_14.zip`).
+- Le texte lu est celui sorti par `rtg-text-out` le 6 décembre 2026 ([exécution 47622530250](https://github.com/lebrati58/moreh-derech-next/actions/runs/47622530250)) : PDF téléchargé depuis parks.org.il, 1 384 425 octets, 2 pages, SHA-256 identique à l'inventaire. Le texte a été repris aujourd'hui dans les annotations de cette exécution.
+- **Limite de lecture :** seul le texte extrait a été lu ; les pages n'ont **pas été vues en image** (méthode `manual_read_of_extracted_official_pdf_text`, comme נבי סמואל). Cette brochure a beaucoup de colonnes et une frise : dans le texte extrait, les lignes de blocs voisins se mélangent et les chiffres sont parfois déplacés. Seules des phrases dont l'ordre est clair ont été retenues, et aucun nombre sauf 1965.
+- Un script a vérifié que chaque citation, chaque nom de station et chaque détail des repères figure dans le texte de sa page. Les espaces doubles et les retours à la ligne du texte extrait sont ramenés à un seul espace avant la comparaison ; rien d'autre n'est modifié.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Vestiges les plus anciens : temple de l'époque chalcolithique au-dessus de la source de עין גדי ; culte probablement lié à l'eau ; objets de la grotte du trésor de נחל משמר probablement liés au temple, exposés au Musée d'Israël | 1 | « המקדש הוקם מעל מעיין עין גדי, על כתף » |
+| **Selon le récit biblique**, David s'y cache en fuyant Saül ; la brochure précise qu'aucune trouvaille archéologique ne le confirme | 1 | « אך אין כל ממצא ארכאולוגי המאשר זאת » |
+| Les rois hasmonéens en font une ville centrale et un domaine royal ; tour-forteresse au sommet de תל גורן ; agriculture irriguée (terrasses, bassins, aqueducs) | 1 | « מתקופה זו נמצאו בפסגת תל גורן שרידים של מצודת מגדל שנועדה להגן על האחוזה » |
+| Dattes, mais surtout plantes à parfum et médicinales ; l'identité de l'אפרסמון n'est pas établie avec certitude ; parfum tiré de la résine | 1 | « אך המוניטין המיוחד שלה היה בגידול צמחי בושם ומרפא » |
+| IIIe siècle : le village juif est rebâti, synagogue au centre, agrandie au fil du temps ; 1965 : mosaïque découverte lors d'un labour ; inscriptions (générations d'Adam à Japhet, mois et zodiaque, donateurs, malédictions contre qui révèle le secret de « הקריה ») ; le secret est **peut-être** la culture de l'אפרסמון | 1 | « ייתכן שהסוד היה גידול האפרסמון » |
+| Conseil : la visite de la synagogue se place au début ou à la fin de n'importe quel autre parcours de la réserve | 2 | « יכול להשתלב בראשיתו או בסופו של כל מסלול אחר בשמורה » |
+
+Stations (noms de la brochure) : בית הכנסת העתיק (p. 2) ; המקדש הכלכוליתי (p. 2) ; תל גורן (p. 1). Les trois exercices s'appuient sur les repères 5, 4 et 5. L'orthographe « כלכוליתית » est celle de la brochure ; le jeu écrit ailleurs « כלקוליתית ».
+
+### Comparaison avec le cours (Drive)
+
+Deux documents ont été lus : `שמורת טבע עין גדי ובית הכנסת העתיק.docx` (résumé de guidage, dossier « סיור 21- עין גדי וסדום ») et `20261019 בית כנסת עתיק עין גדי.docx` (exercice d'un élève). Ils concordent sur le temple et le lien possible avec le trésor de נחל משמר, David, les dattes et l'אפרסמון, la synagogue, ses inscriptions et le « סוד הקריה ». Leurs textes ne sont pas versionnés.
+
+**Faits écartés parce que les documents se contredisent :**
+
+- **Fin du village juif.** Brochure : incendié et abandonné vers le milieu du VIe siècle. Résumé du cours : probablement lié à l'invasion perse de 614. Rien n'est publié. **À trancher par Lionel.**
+- **Début de l'habitat à תל גורן.** Brochure : habitat permanent à partir du VIIe siècle av. J.-C. Cours : IXe–VIIe siècles. Non publié. La brochure parle aussi d'un habitat « continu » de plus de mille ans alors que sa propre frise montre des interruptions : non publié.
+- **Référence du verset sur David.** Brochure : שמואל א כ״ג ; cours : כ״ד (numérotation différente du même passage). La fiche ne donne pas de numéro de chapitre.
+
+Non repris non plus : la langue des inscriptions (hébreu et araméen dans la brochure, araméen dans le cours), les 429 objets de נחל משמר, le raid de l'an 68, Antoine, Cléopâtre et Hérode, les lettres de Bar Kokhba, 1949 (brochure seule, chiffres mal placés dans le texte extrait), toute la partie nature, le tableau des parcours, les horaires. À noter : la page RTG des antiquités date la synagogue du VIe siècle ; la fiche suit la brochure (village rebâti au IIIe siècle, synagogue modifiée au fil du temps).
+
+### Carte et conditions pratiques
+
+- Point de référence : 31.46667, 35.39389 — [Ein Gedi Nature Reserve](https://en.wikipedia.org/wiki/Ein_Gedi_Nature_Reserve) (lu le 7 décembre 2026 sur une copie de la page datée du 4 septembre 2026). La source ne dit pas à quel endroit de la réserve correspond ce point : ce n'est ni la synagogue, ni l'entrée, ni le parking. La carte du jeu garde son propre point (31.46147, 35.3925).
+- Région : מדבר יהודה וים המלח. La brochure situe la réserve « בשוליו המזרחיים של מדבר יהודה, על חוף ים המלח » (p. 1). Le classement automatique « גליל וגולן » est corrigé dans `content/rtg/corrections.json`. C'est le premier lieu de cette région dans la vue des fiches.
+- Pages RTG consultées le 7 décembre 2026 (outil de lecture web, pas un navigateur) : pour les antiquités, entrée sur inscription à l'avance, pour chaque site séparément, et chemin en béton de l'entrée à la synagogue ; la réserve est encore en cours de remise en état. La fiche renvoie aux pages officielles pour les horaires, les tarifs et les parcours ouverts.
+
+### Vérifications
+
+- Tests רט״ג : 45 sur 45, dont un nouveau test pour ce lieu. Compteurs : 25 lieux, 38 documents associés, 34 fichiers de faits, 247 exercices ; une seule région reste sans lieu (ירושלים).
+- `npm test` : 232 réussis, 53 en échec. Les 53 demandent PostgreSQL, absent de la session : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : 24 contrôles réussis, 2 en échec (« lien officiel » et « nouvel onglet » sur la fiche d'un guide), les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu (onglet résumé) et page du document. Pas de défilement horizontal, aucune erreur JavaScript. Les onglets guide et entraînement n'ont pas été ouverts à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur le texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout les repères 3 et 5. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
 | --- | --- | --- |
 | 7 décembre 2026 | כנסיית הקבר וכנסיית אלכסנדר נבסקי (`exam:jerusalem:holy_sepulchre`) | Ce n'est pas un site de רשות הטבע והגנים. Le seul document rattaché est un article de magazine sur קאסר אל יהוד (`3ece7cdf5366`), sans rapport avec le lieu ; ni brochure ni guide dans le catalogue. Rien n'a été écrit. |
+| 7 décembre 2026 | ראש פינה — מושבת העלייה הראשונה (`exam:upper_galilee:rosh_pina`) | La moshava n'est pas un site de רשות הטבע והגנים. Ses trois documents : la brochure de כורזים (autre lieu), une recommandation d'une page (גיליון 75) et un article de magazine, « פינה יפה בגליל » (גיליון 60, `a4e274aabeaf`), lu dans le Drive : c'est une promenade dans la réserve de נחל ראש פינה, pas une brochure ni un guide, et son texte extrait est en hébreu inversé. Rien n'a été écrit. Si Lionel veut une fiche sur la réserve de נחל ראש פינה à partir de cet article, il faut qu'il le dise. |
 
 ## Suite
 
-20 lieux de la carte sur 46 ont une fiche, 1 est écarté, 25 restent à examiner dans l'ordre de la liste. Le prochain est ראש פינה : ses documents sont la brochure de כורזים et deux articles de magazine, il faudra vérifier s'il existe une source officielle sur le lieu (sinon, lieu à écarter). Les textes des brochures de קיסריה, נמרוד et עין גדי ont déjà été sortis par `rtg-text-out` le 6 décembre (annotations de l'exécution 47622530250). Pour lire un autre PDF officiel : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml`.
+21 lieux de la carte sur 46 ont une fiche, 2 sont écartés, 23 restent à examiner dans l'ordre de la liste. Le prochain est אגמון החולה : ses documents sont des articles de magazine et des rapports, il faudra vérifier s'il existe une source officielle sur le lieu (sinon, lieu à écarter) ; viennent ensuite שמורת המסרק, « עולים על כביש 6 », הר גריזים. Les textes des brochures de קיסריה (`56fe96942b3a`) et נמרוד ont déjà été sortis par `rtg-text-out` le 6 décembre (annotations de l'exécution 47622530250). Pour lire un autre PDF officiel : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml`.
