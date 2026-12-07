@@ -782,13 +782,21 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Lieux écartés sans fiche (aucun document officiel de רט״ג dont ils sont le sujet) : אגמון החולה, שמורת המסרק, « עולים על כביש 6 », הר גריזים, דליית אל-כרמל, ראש הנקרה.
 - Couverture du module : 26 lieux, 25 sélections partielles, 0 audit intégral ; 39/101 sources prioritaires. Carte : 23 lieux faits sur 46, 8 écartés, 15 restent.
 - Tests רט״ג : 46/46. `npm test` : 232 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
-### 7 décembre 2026 (4e passage) — 🌿 Fiche רט״ג : מבצר נמרוד (Claude, branche `claude/rtg-quotidien`, PR #156 non fusionnée)
+### 7 décembre 2026 (4e passage) — 🌿 Fiche רט״ג : מבצר נמרוד (Claude, branche `claude/rtg-quotidien`, PR #156 fusionnée le 7 décembre)
 - La PR #152 étant fusionnée, la branche repart de `main`.
 - ✅ גן לאומי מבצר נמרוד : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 6 décembre, SHA-256 de l'inventaire). **Lu sur le texte extrait seulement, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
 - ⏳ Écarté, à trancher par Lionel : qui a fait bâtir la forteresse et quand (אל-מועט'ם en 1227 selon la brochure, אל-כאמל en 1228 selon un exercice d'élève), et si elle a été attaquée puis détruite par les Mongols (brochure) ou jamais attaquée et détruite par les séismes (exercices d'élèves).
 - Lieux écartés sans fiche (ni brochure ni guide de רט״ג dont ils sont le sujet) : חניון גבעתי, חורבת קיאפה, עין קשתות, בת שלמה.
 - Couverture du module : 27 lieux, 26 sélections partielles, 0 audit intégral ; 40/102 sources prioritaires. Carte : 24 lieux faits sur 46, 12 écartés, 10 restent.
 - Tests רט״ג : 47/47. `npm test` : 233 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 7 décembre 2026 (5e passage) — 🌿 Fiche רט״ג : תל חברון (Claude, branche `claude/rtg-quotidien`, PR non fusionnée)
+- La PR #156 étant fusionnée, la branche repart de `main`.
+- **La carte רט״ג est épuisée** : les dix derniers lieux ont été examinés ; aucun n'a de brochure ou de guide de רט״ג dont il est le sujet (היכל הספר, מערת המכפלה, שער שכם, החומה הרחבה, טיילת ארמון הנציב, רמת רחל, סטלה מאריס, סוסיתא, זכרון יעקב, מעלה לבונה). Les passages suivants prennent les brochures en hébreu de `national-coverage.json`, dans l'ordre.
+- ✅ אתר ארכיאולוגי תל חברון (תל רומיידה) : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, copie Drive au SHA-256 de l'inventaire, **pages vues en image**). Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- ⏳ À trancher par Lionel : qui a bâti l'édifice de מערת המכפלה (Hérode selon la brochure ; « אין ידיעות ממשיות » selon le cours) — rien n'est publié ; et si la fiche de תל חברון doit rester visible sous le marqueur מערת המכפלה de la carte (lien automatique non modifié).
+- ⚠️ Le point de la carte (31.52509, 35.10222) vient de Wikidata, déjà dans le dépôt depuis le 25 novembre ; il n'a pas pu être relu aujourd'hui (Wikipédia en hébreu inaccessible). Jours d'ouverture non publiés : la brochure et la page officielle ne disent pas la même chose.
+- Couverture du module : 28 lieux, 27 sélections partielles, 0 audit intégral ; 41/102 sources prioritaires. Carte : 24 lieux avec leur propre fiche, 22 écartés, 0 restant.
+- Tests רט״ג : 48/48. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
 ## 3. À faire / idées (par priorité)
 

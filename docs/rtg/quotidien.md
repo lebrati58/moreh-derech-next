@@ -4,9 +4,15 @@ Règle fixée par Lionel le 4 décembre 2026 (« une fiche רט״ג par jour »)
 
 Même format et même niveau de preuve que le lot 14 ([Mamshit et Hérodion](mamshit-herodium-brochures.md)) : cinq repères, un conseil, trois stations, trois exercices ouverts (niveaux 1, 2, 3). Chaque fait porte la page physique du PDF et une citation exacte. Seule la sélection publiée est contrôlée : aucun audit intégral du document (`fullyAudited: false`).
 
-Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la carte). Un lieu est « fait » quand un de ses documents porte `"fx": true`.
+Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la carte). Un lieu est « fait » quand un de ses documents porte `"fx": true`. Depuis le 5e passage du 7 décembre 2026, la carte est épuisée : on continue avec les brochures en hébreu de `content/rtg/national-coverage.json` (voir « Suite »).
 
 ## Lieux en attente dans la PR
+
+| Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
+| --- | --- | --- | --- | --- | --- |
+| 7 décembre 2026 (5e passage) | אתר ארכיאולוגי תל חברון (תל רומיידה) (pas de lieu propre sur la carte ; la fiche apparaît sous `exam:judea_samaria:machpela` par un lien automatique) | `rtg-sites.html#/s/tel-hebron` · `content/rtg/facts/0be4807f5402.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/03/tel-hebron.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%aa%d7%9c-%d7%97%d7%91%d7%a8%d7%95%d7%9f/) | 1 et 2 (PDF de 2 pages) | `0be4807f54028f0b4e58dc09513d045d8bd492a457fe9d08d5030698dea779b1` (495 266 octets) |
+
+## Lieux déjà en ligne (PR #156, fusionnée le 7 décembre 2026)
 
 | Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
 | --- | --- | --- | --- | --- | --- |
@@ -364,6 +370,68 @@ Non repris non plus : l'idée, centrale dans les exercices, que la forteresse a 
 
 Sélection partielle, lue sur le texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout le repère 4 (Baybars et ביליכ). Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
 
+## 7 décembre 2026, 5e passage — תל חברון (תל רומיידה)
+
+Passage automatique du 7 décembre 2026, vers 20 h 40 UTC. La PR #156 ayant été fusionnée, la branche `claude/rtg-quotidien` a été recréée depuis `main` et une nouvelle PR est ouverte.
+
+### Choix du lieu
+
+- Les dix derniers lieux de la carte ont été examinés dans l'ordre. Neuf sont écartés (voir « Lieux sans source officielle ») : היכל הספר, שער שכם, החומה הרחבה, טיילת ארמון הנציב, רמת רחל, סטלה מאריס, סוסיתא, זכרון יעקב, מעלה לבונה.
+- **מערת המכפלה** : son seul document est la brochure « תל חברון » (`0be4807f5402`). Elle a été lue en entier : son sujet est le tell (תל רומיידה), à l'ouest de la ville ; la grotte n'y est citée que trois fois, en passant. **Aucune fiche n'est écrite sur מערת המכפלה.**
+- **La carte est donc épuisée.** Comme prévu par la règle, le passage continue avec une brochure en hébreu de `content/rtg/national-coverage.json`. La brochure de תל חברון venait d'être lue et vérifiée (SHA-256, pages vues en image) : c'est elle qui est traitée, comme fiche du **site de תל חברון**, pas de la grotte. Ce n'est pas la première de la liste (voir « Suite » pour l'ordre des passages suivants).
+- Le jeu n'a pas de lieu « תל חברון ». Les liens automatiques de la brochure vers מערת המכפלה et הרודיון (simples mentions, marqués `auto`) n'ont pas été touchés : les retirer aurait vidé le marqueur מערת המכפלה de la carte. Conséquence visible : sous ce marqueur, la carte propose maintenant la fiche « תל חברון ». **À dire par Lionel si ce lien doit être retiré.**
+
+### Comment la source a été lue
+
+- PDF lu : la **copie de la brochure officielle rangée dans la bibliothèque RTG du Drive** (`דפדפת תל חברון_0be480.pdf`, 495 266 octets). Son SHA-256 est identique à celui de l'inventaire. Le fichier n'a pas été retéléchargé depuis parks.org.il aujourd'hui (`static.parks.org.il` reste inaccessible depuis la session).
+- Les deux pages ont été rendues en images et **lues à l'écran**. Le texte a aussi été extrait (`pdftotext`) et un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans le texte de leur page (caractères de direction invisibles retirés, espaces ramenés à un seul).
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Nom (sans doute de la racine חב״ר), autres noms bibliques (קריית ארבע, אלוני ממרא) ; **« לפי המסורת המקראית »**, séjour d'Abraham et sépulture des Patriarches ; source מעיין אברהם au pied du tell | 2 | « לפי המסורת המקראית חברון הייתה מקום מושבו של אברהם » |
+| Muraille cananéenne (Bronze moyen), dégagée sur environ 70 m, pierres brutes posées sur le rocher, environ 10 m de haut ; « חומת הענקים » : **peut-être**, selon la brochure, celle du récit des explorateurs | 2 | « שהונחו על סלע האם ופולסו בעזרת אבנים קטנות » |
+| David : première capitale, sacré à Hébron, sept ans jusqu'à la prise de Jérusalem ; révolte d'Absalom ; ville fortifiée par Roboam | 2 | « דוד קבע בחברון את בירתו הראשונה והומלך בה » |
+| Deux bains rituels qui n'ont pas servi en même temps : celui de l'est jusqu'à la Grande Révolte (66–70), l'autre jusqu'à la révolte de Bar Kokhba (132–135) ; ensuite citernes des habitants païens | 2 | « פעלו בעת ובעונה אחת » |
+| « החדר השרוף » : réserve de vaisselle d'une maison romaine ; la clé restée dans la serrure, retrouvée au sol après l'incendie de 69 | 1 | « והמפתח נמצא על הרצפה » |
+| Conseil : dans la rue en escalier, montrer le canal qui passait sous le dallage et menait l'eau de pluie aux citernes | 2 | « שעברה תחת ריצוף הרחוב » |
+
+Stations (noms de la légende du plan, page 2) : החומה הכנענית (1) ; מקווה מזרחי (5) ; החדר השרוף (13). Les trois exercices s'appuient sur les repères 3, 4 et 5.
+
+### Comparaison avec le cours (Drive)
+
+Le cours n'a pas de document sur le tell lui-même. Deux documents du dossier « סיור 06- סוסיא-חברון-הרודיון » ont été lus : `20260618 סיור 6 הר חברון מערת המכפלה.docx` et `מערת המכפלה-חורחה.docx`. Ils concordent sur l'identification du tell avec l'Hébron biblique, sur les sept ans de règne de David à Hébron et sur la conversion des Édomites par Jean Hyrcan. Leurs textes ne sont pas versionnés.
+
+**Fait écarté parce que les documents se contredisent :**
+
+- **Qui a bâti l'édifice autour de מערת המכפלה.** Brochure : bâti sous le règne d'Hérode. Notes du cours : « אין ידיעות ממשיות מי בנה » (Flavius Josèphe n'en parle pas) ; l'autre document l'attribue à Hérode « ככל הנראה ». Rien n'est publié. **À trancher par Lionel.**
+
+Non repris non plus :
+
+- **Jours d'ouverture.** La brochure dit « ouvert le jeudi et le vendredi seulement » ; la page officielle (7 décembre 2026) dit du dimanche au vendredi. Aucun jour ni horaire n'est publié ; la fiche renvoie à la page officielle.
+- Les années du Bronze moyen (2000–1500 av. J.-C. dans la brochure) : non recoupées avec le cours, seule l'époque est publiée.
+- Les numéros 7 à 9 des stations : la légende du plan (« 7-8 משטחי גת ובורות אגירה », « 9 בית בד ») et les titres du texte (« 7 משטחי גת », « 9-8 בית בד ובורות אגירה ») ne concordent pas.
+- Les dimensions et volumes des bains, la date de la rue en escalier, la tablette cunéiforme, la tradition médiévale de la tombe de Ruth et de Jessé, Judas Maccabée, Siméon Bar-Giora et Vespasien, l'histoire des fouilles (brochure seule, non recoupés).
+
+### Carte et conditions pratiques
+
+- Point de référence : 31.52509, 35.10222 — [תל רומיידה](https://he.wikipedia.org/wiki/%D7%AA%D7%9C_%D7%A8%D7%95%D7%9E%D7%99%D7%99%D7%93%D7%94) (Wikidata Q13577875). **Ce point n'a pas été relu aujourd'hui** : Wikipédia en hébreu n'était pas accessible depuis la session, et la page anglaise « Tel Rumeida » n'affiche pas de coordonnées. La valeur est celle que le dépôt a déjà récupérée le 25 novembre 2026 pour le calque תנ״ך (`public/tanakh/places.json`, lieu « חברון ») ; la fiche porte cette date et le dit. Ce n'est ni l'entrée ni le parking.
+- Région : הר חברון והשומרון, classement **provisoire** (`regionStatus: provisional`), comme pour הרודיון. Le classement automatique du document (« ירושלים והרי יהודה ») n'est ni confirmé ni corrigé.
+- [Page RTG](https://www.parks.org.il/reserve-park/%d7%aa%d7%9c-%d7%97%d7%91%d7%a8%d7%95%d7%9f/) consultée le 7 décembre 2026 (outil de lecture web, pas un navigateur) : site ouvert, sans droit d'entrée ; l'entrée ferme une heure avant la fermeture ; visites guidées sans réservation. La fiche renvoie à la page officielle pour les jours et les horaires.
+
+### Vérifications
+
+- Tests רט״ג : 48 sur 48, dont un nouveau test pour ce lieu. Compteurs : 28 lieux, 41 documents associés, 37 fichiers de faits, 256 exercices, 102 documents prioritaires ; 2 sélections dans הר חברון והשומרון.
+- `npm test` : 249 réussis, 53 en échec. Les 53 demandent PostgreSQL, absent de la session (`connect ENOENT /var/tmp/.s.PGSQL.5433`) : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu (onglets résumé et guide), écran d'entraînement et page du document. Pas de défilement horizontal, aucune erreur JavaScript (des chargements réseau externes échouent dans la session, et un fichier introuvable, non identifié, est signalé par la console). **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle : les pressoirs, l'huilerie, l'atelier de potier, la muraille israélite et l'histoire des fouilles ne sont pas contrôlés. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Le point de la carte n'a pas été relu à sa source aujourd'hui.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
@@ -380,7 +448,19 @@ Sélection partielle, lue sur le texte extrait et non sur les pages mises en pag
 | 7 décembre 2026 | חורבת קיאפה (`exam:shfela:qeiyafa`) | Deux documents : un article de magazine de promenades (גיליון 72) et un rapport annuel. Ni brochure ni guide dans le catalogue. Rien n'a été écrit. |
 | 7 décembre 2026 | עין קשתות (אום אל-קנאטיר) (`exam:golan_south:ein_keshatot`) | Deux documents : la brochure de כורזים (autre lieu, simple mention) et un article de magazine sur שביל הגולן (גיליון 72). Ni brochure ni guide de רט״ג sur ce lieu. Rien n'a été écrit. |
 | 7 décembre 2026 | בת שלמה (`tour:road67:s3`) | Étape de trajet, pas un site de רשות הטבע והגנים. Ses deux documents (le mot du directeur, גיליון 74 ; un permis général) n'ont pas ce lieu pour sujet. Rien n'a été écrit. |
+| 7 décembre 2026 | היכל הספר — מגילות קומראן וכתר ארם צובא (`exam:jerusalem:shrine_of_book`) | Musée, pas un site de רשות הטבע והגנים. Seul document : la brochure de קומראן (`a5740160b045`), qui porte sur un autre lieu. Rien n'a été écrit. |
+| 7 décembre 2026 | מערת המכפלה (`exam:judea_samaria:machpela`) | Seul document : la brochure « תל חברון » (`0be4807f5402`), lue en entier. Son sujet est le tell ; la grotte n'y est que mentionnée. Aucune fiche sur la grotte. La brochure a servi à la fiche du site de תל חברון (5e passage), qui apparaît sous ce marqueur par un lien automatique non modifié. |
+| 7 décembre 2026 | שער שכם (`exam:jerusalem:damascus_gate`) | Seul document : un numéro de « חדשות בעתיקות » (août 2020), qui le mentionne en page 3. Ni brochure ni guide. Rien n'a été écrit. |
+| 7 décembre 2026 | החומה הרחבה ברובע היהודי (`exam:jerusalem:broad_wall`) | Seul document : un numéro de « חדשות בעתיקות » (mars 2024), mention en page 13. Ni brochure ni guide. Rien n'a été écrit. |
+| 7 décembre 2026 | טיילת ארמון הנציב (`exam:jerusalem:haas_promenade`) | Seul document : un numéro de « חדשות בעתיקות » (septembre 2020). Ni brochure ni guide. Rien n'a été écrit. |
+| 7 décembre 2026 | רמת רחל — הקיבוץ והתל (`exam:jerusalem_hills:ramat_rachel`) | Seul document : le même numéro de « חדשות בעתיקות » (septembre 2020), mention en page 2. Ni brochure ni guide. Rien n'a été écrit. |
+| 7 décembre 2026 | סטלה מאריס — מנזר הכרמליתים (`exam:haifa_carmel:stella_maris`) | Le monastère n'est pas un site de רט״ג. Seul document : « חוברת ראש כרמל » (38 pages, sur la réserve marine ראש כרמל), qui le mentionne en page 7. Rien n'a été écrit. |
+| 7 décembre 2026 | סוסיתא (היפוס) (`exam:golan_south:hippos`) | Le parc est un site de רט״ג, mais la bibliothèque n'a ni brochure ni guide à son sujet. La carte illustrée (`c57830c6b701`, plus de 10 Mo, non téléchargeable par le connecteur Drive) a été lue par l'aperçu texte du Drive : elle ne contient que des noms de lieux (פורום, בזיליקה, אודאון, קתדרלה…), aucune phrase dont tirer un fait. L'autre document (recueil d'études) ne fait que mentionner le lieu. Rien n'a été écrit. Si Lionel a la brochure de סוסיתא, il suffit de l'ajouter à la bibliothèque. |
+| 7 décembre 2026 | זכרון יעקב (`tour:road67:s11`) | Étape de trajet, pas un site de רט״ג. Seul document : un plan de cours sur la biodiversité, mention en page 9. Rien n'a été écrit. |
+| 7 décembre 2026 | תצפית מעלה לבונה (`exam:judea_samaria:maale_levona`) | Pas un site de רט״ג. Seul document : le recueil d'articles sur נבי סמואל, mention en page 51. Rien n'a été écrit. |
 
 ## Suite
 
-24 lieux de la carte sur 46 ont une fiche, 12 sont écartés, 10 restent à examiner dans l'ordre de la liste. Le prochain est היכל הספר (seul document : la brochure de קומראן, autre lieu : sans doute à écarter) ; viennent ensuite מערת המכפלה (brochure « תל חברון » : vérifier si le lieu en est le sujet), שער שכם, החומה הרחבה, טיילת האס, רמת רחל, סטלה מאריס (« חוברת ראש כרמל »), סוסיתא (carte illustrée `c57830c6b701`, dont le texte extrait est vide : il faudra la voir en image), puis deux étapes de trajet. Pour lire un autre PDF officiel : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml`.
+**La carte est épuisée** : sur 46 lieux, 24 ont leur propre fiche, 22 sont écartés (dont מערת המכפלה, sous lequel la carte affiche la fiche de תל חברון). Aucun ne reste à examiner.
+
+Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Dans l'ordre : בטיחה (פלאייר, `523e7810c433` : vérifier d'abord que c'est bien une brochure de lieu), בית שערים (`45c1e3f33344`), אשכול – פארק הבשור (`413d75c28ab3`), בית אלפא (`5b4c68359f9f`), ארבל (`87008ee28bf6`), חורשת טל, ירקון (`4168d3fc3933` : le lieu מקורות הירקון a déjà une fiche, vérifier si c'est le même), כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement).

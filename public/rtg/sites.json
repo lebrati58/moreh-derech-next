@@ -4,18 +4,18 @@
   "scope": "Ten initial guide sites and explicitly associated brochure groups. Not an exhaustive inventory of Israel.",
   "coordinatePolicy": "Published coordinates checked against the named source, not surveyed entrances or safe navigation routes.",
   "coverage": {
-    "groups": 27,
+    "groups": 28,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 40,
-    "sourceCheckedCoordinates": 27,
+    "associatedDocuments": 41,
+    "sourceCheckedCoordinates": 28,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 26,
+    "selectedPassagesChecked": 27,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 27,
+      "brochure": 28,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -87,10 +87,10 @@
       {
         "id": "judea_samaria",
         "label": "הר חברון והשומרון",
-        "groups": 1,
-        "sourceCheckedCoordinates": 1,
+        "groups": 2,
+        "sourceCheckedCoordinates": 2,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 1
+        "selectedPassagesChecked": 2
       },
       {
         "id": "coast",
@@ -2099,6 +2099,78 @@
       "practicalNotice": {
         "text": "הסמן הוא נקודת ייחוס כללית של המבצר, לא שער הכניסה ולא החניון. נכון לבדיקה מ־7.12.2026, עמוד רט״ג מציין שרישום מראש במערכת תיאום הביקור מבטיח מקום, שהכניסה לגן נסגרת שעה לפני שעת הסגירה, ושהונגשו חניה, בתי שימוש, פינת פיקניק מוצללת ומאחזי יד לצד מדרגות; שביל הגישה הקיים מפותל ותלול. שעות ומחירים אינם נלקחים מהעלון: יש לבדוק אותם בעמוד הרשמי לפני היציאה.",
         "source": "https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%9e%d7%91%d7%a6%d7%a8-%d7%a0%d7%9e%d7%a8%d7%95%d7%93-%d7%a7%d7%9c%d7%a2%d7%aa-%d7%a0%d7%9e%d7%a8%d7%95%d7%93/",
+        "checkedAt": "2026-12-07"
+      }
+    },
+    {
+      "id": "tel-hebron",
+      "name": "אתר ארכיאולוגי תל חברון (תל רומיידה)",
+      "region": "judea_samaria",
+      "regionLabel": "הר חברון והשומרון",
+      "regionStatus": "provisional",
+      "primaryDocumentId": "0be4807f5402",
+      "sources": [
+        {
+          "id": "0be4807f5402",
+          "role": "primary_document",
+          "associationStatus": "source_identity_checked",
+          "evidence": {
+            "method": "pdf_title_and_visual_page_checked",
+            "page": 1,
+            "checkedAt": "2026-12-07",
+            "source": "https://static.parks.org.il/wp-content/uploads/2025/03/tel-hebron.pdf",
+            "pdfSha256": "0be4807f54028f0b4e58dc09513d045d8bd492a457fe9d08d5030698dea779b1",
+            "retrieval": "drive_library_copy_with_inventory_sha256_match",
+            "retrievalNote": "האתר static.parks.org.il אינו נגיש מסביבת העבודה. נקרא עותק העלון שבספריית רט״ג בדרייב (495,266 בתים); טביעת ה־SHA-256 שלו זהה לזו שנרשמה בייבוא הספרייה למסמך הרשמי הזה. הקובץ לא הורד מחדש מ־parks.org.il ב־7.12.2026."
+          },
+          "driveComparison": {
+            "status": "file_hash_identity_with_inventory",
+            "checkedAt": "2026-12-07",
+            "scope": "library_copy_sha256_equals_inventory_record"
+          },
+          "title": "דפדפת תל חברון",
+          "type": "brochure",
+          "language": "he",
+          "pages": 2,
+          "url": "https://static.parks.org.il/wp-content/uploads/2025/03/tel-hebron.pdf",
+          "structured": true
+        }
+      ],
+      "contentStatus": "selected_passages_checked",
+      "fullyAudited": false,
+      "contentReview": {
+        "scope": "five_facts_one_tip_three_stations_three_answers_only",
+        "method": "manual_read_of_rendered_official_pdf",
+        "checkedAt": "2026-12-07",
+        "pages": [
+          1,
+          2
+        ],
+        "pageNumbering": "pdf_file_pages",
+        "note": "נבדקו חמש נקודות ידע, עצת הדרכה אחת, שלוש תחנות ושלושה תרגילי חזרה שנוסחו לפי עמודי PDF 1–2 של העלון. שני העמודים הוצגו כתמונה ונקראו על המסך; שמות התחנות לקוחים ממקרא מפת האתר שבעמוד 2. אלה תרגילים חדשים המבוססים על המסמך, לא שאלות מבחן מקוריות. בקורס אין מסמך על התל עצמו; שני מסמכי הקורס על מערת המכפלה וחברון נקראו להשוואה: הם תואמים את זיהוי התל עם חברון המקראית ואת שבע שנות מלכותו של דוד בחברון. פרט שהמסמכים חלוקים עליו הושמט: מי בנה את המבנה שסביב מערת המכפלה (לפי העלון הוא נבנה בשנות שלטונו של הורדוס; לפי סיכום הקורס אין ידיעות ממשיות מי בנה אותו). תיארוך תקופת הברונזה התיכונה בשנים הושמט, כי לא נבדק מול חומר הקורס. מספור התחנות 7–9 הושמט, כי במקרא המפה ובכותרות הטקסט שבעלון הוא אינו זהה. ימי הפתיחה ושעות הביקור שבעלון לא נלקחו: הם שונים מאלה שבעמוד הרשמי. השיוך למודול הר חברון והשומרון הוא ראשוני ואינו בדיקת גבול גיאוגרפי. יתר העלון לא נבדק במלואו."
+      },
+      "coordinate": {
+        "lat": 31.52509,
+        "lon": 35.10222,
+        "status": "published_source_checked",
+        "source": "https://he.wikipedia.org/wiki/%D7%AA%D7%9C_%D7%A8%D7%95%D7%9E%D7%99%D7%99%D7%93%D7%94",
+        "evidence": "31.52509; 35.10222 — ויקינתונים Q13577875 (P625), הערך ״תל רומיידה״; הנתון נשלף ב־25.11.2026 לשכבת התנ״ך של המשחק (public/tanakh/places.json)",
+        "checkedAt": "2026-11-25",
+        "purpose": "site_reference_not_entrance",
+        "label": "תל חברון — נקודת ייחוס כללית",
+        "referenceKind": "site",
+        "identitySource": "https://www.parks.org.il/reserve-park/%d7%aa%d7%9c-%d7%97%d7%91%d7%a8%d7%95%d7%9f/",
+        "identityDocument": {
+          "id": "0be4807f5402",
+          "page": 2,
+          "section": "מפת האתר ומוקדי העניין במסלול הסיור"
+        },
+        "identityEvidence": "זהות המקום נבדקה מול העלון הרשמי ועמוד רט״ג. הקואורדינטות הן אלה שכבר נשמרו במשחק מוויקינתונים ב־25.11.2026; עמוד ויקיפדיה לא נפתח מחדש ב־7.12.2026 (לא היה נגיש מסביבת העבודה). המקור אינו מציין לאיזו נקודה בתל מתייחסות הקואורדינטות. אין אימות כניסה, חניה או מסלול."
+      },
+      "officialSite": "https://www.parks.org.il/reserve-park/%d7%aa%d7%9c-%d7%97%d7%91%d7%a8%d7%95%d7%9f/",
+      "practicalNotice": {
+        "text": "הסמן הוא נקודת ייחוס כללית של התל, לא שער הכניסה ולא החניון. נכון לבדיקה מ־7.12.2026, עמוד רט״ג מציין שזהו אתר פתוח, ללא תשלום דמי כניסה, שהכניסה אליו נסגרת שעה לפני שעת הסגירה, ושהסיורים המודרכים במקום אינם דורשים תיאום. ימי הפתיחה שבעלון אינם זהים לאלה שבעמוד הרשמי, ולכן ימים ושעות אינם מובאים כאן: יש לבדוק אותם בעמוד הרשמי לפני היציאה. לפי העלון, הקרקע באתר אינה מפולסת, ויש להצטייד במי שתייה, בנעלי הליכה ובכובע.",
+        "source": "https://www.parks.org.il/reserve-park/%d7%aa%d7%9c-%d7%97%d7%91%d7%a8%d7%95%d7%9f/",
         "checkedAt": "2026-12-07"
       }
     }
