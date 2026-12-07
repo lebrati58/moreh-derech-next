@@ -20,6 +20,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
 const QS = new URLSearchParams(location.search);
 const SITE = (QS.get('site') || 'masada').replace(/[^a-z]/g, '');
+const OPEN_ID = (QS.get('open') || '').replace(/[^a-z0-9_]/g, '');
 
 const UI = {
   he: { tour: 'הדרכות הכיתה', guide: 'להדרכה במקום', min: 'דק׳', soon: 'בהכנה', ready: 'מערך מוכן', map: 'מפה', sub: 'שחזור לפי מקורות — לא אתר דמיוני', sites: 'אתרים', all: 'כל האתרים בתקופה', old: 'שרידים מתקופה קודמת', period: 'תקופה', sources: 'מקורות', drive: 'מסמך קורס', primary: 'מקור קדום', online: 'מקור מקוון', show: '📍 הראו בסצנה', dims: 'ממדים מתועדים', remains: 'מה נשאר היום', debate: 'מחלוקת', other: 'מקורות אחרים', note: 'על הסימון בסצנה', function: 'תפקיד', events: 'אירועים', builtBy: 'נבנה בידי', schem: 'מידות לפי המקורות; פרטים משוחזרים', noPos: 'ללא מיקום בסצנה', home: 'חזרה למבט הכללי', list: 'רשימת האתרים', tools: 'כלים', colors: 'צבעים לפי ודאות / חומרים מציאותיים', quality: 'איכות תצוגה: גבוהה / חסכונית', preparing: 'מכין את התלת-ממד…', loadErr: 'לא ניתן לטעון את הנתונים. נסו שוב עם חיבור.', geoMissing: 'נתוני המפה של האתר עוד לא נוצרו.', noWebgl: 'הטלפון לא תומך בתלת-ממד.', prevP: 'התקופה הקודמת', nextP: 'התקופה הבאה', pickP: 'בחירת תקופה', exag: 'תבליט אמיתי (SRTM 30 מ׳)', attr: 'מיקומים: ויקינתונים · תוואים: © תורמי OpenStreetMap · גבהים: ', otherSites: 'אתרים נוספים בתלת-ממד' },
@@ -119,7 +120,7 @@ function openSheet(id) {
   const sec = (k, v, cls) => v ? (cls ? `<div class="box ${cls}"><b>${esc(t(k))}:</b> ${esc(tx(v))}</div>` : `<div class="k">${esc(t(k))}</div><p>${esc(tx(v))}</p>`) : '';
   const alt = lang === 'he' ? m.name.fr : m.name.he;
   $('sBody').innerHTML = `<h2 id="sTitle">${esc(tx(m.name))}</h2><div class="altname" lang="${lang === 'he' ? 'fr' : 'he'}" dir="${lang === 'he' ? 'ltr' : 'rtl'}">${esc(alt)}</div>
-    <div class="badges"><span class="badge c" style="--c:${C.color}">${esc(tx(C.name))}</span><span class="badge">${esc(t('period'))}: ${esc(tx(p.name))} · ${esc(tx(p.dates))}</span></div>
+    ${m.context ? '' : `<div class="badges"><span class="badge c" style="--c:${C.color}">${esc(tx(C.name))}</span><span class="badge">${esc(t('period'))}: ${esc(tx(p.name))} · ${esc(tx(p.dates))}</span></div>`}
     ${m.builder ? `<div class="box built">🏗️ <b>${esc(t('builtBy'))}:</b> ${esc(tx(m.builder))}</div>` : ''}<p>${esc(tx(m.text))}</p>${sec('function', m.function)}${sec('events', m.events)}${sec('dims', m.dims)}${sec('remains', m.remains)}${sec('debate', m.debate, 'debate')}${sec('other', m.otherView, 'other')}${m.guide && m.guide[lang] ? `<div class="box guide"><b>🎒 ${esc(t('guide'))}${m.guide.min ? ` · ${m.guide.min} ${esc(t('min'))}` : ''}</b><ol>${m.guide[lang].map(([h, x]) => `<li><b>${esc(h)}</b> ${esc(x)}</li>`).join('')}</ol></div>` : ''}${sec('note', m.placementNote, 'note')}${m.schematic ? `<div class="box note">📐 ${esc(t('schem'))}</div>` : ''}
     <div class="k">${esc(t('sources'))}</div><ul>${m.sources.map(s => `<li>${srcIcon(s.kind)} <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a> <small style="color:var(--soft)">(${esc(t(s.kind))})</small></li>`).join('')}</ul>
     ${placed.has(id) ? `<div class="acts"><button type="button" id="sShow">${esc(t('show'))}</button></div>` : `<div class="box note">${esc(t('noPos'))}</div>`}`;
@@ -441,7 +442,8 @@ function loop(now) {
       const w = el.offsetWidth || 90, h = el.offsetHeight || 24, bx = [o.x - w / 2, o.y - h, o.x + w / 2, o.y];
       if (boxes.some(b => bx[0] < b[2] && bx[2] > b[0] && bx[1] < b[3] && bx[3] > b[1]) && o.l.id !== selected) { el.style.display = 'none'; return; }
       boxes.push(bx); el.style.display = ''; el.style.left = o.x + 'px'; el.style.top = o.y + 'px'; });
-  if (!document.body.dataset.ready) { document.body.dataset.ready = '1'; $('msg').style.display = 'none'; }
+  if (!document.body.dataset.ready) { document.body.dataset.ready = '1'; $('msg').style.display = 'none';
+    if (OPEN_ID && DATA.monuments.some(m => m.id === OPEN_ID)) setTimeout(() => { flyTo(OPEN_ID); openSheet(OPEN_ID); }, 60); } // lien direct vers une fiche : ?open=<id>
 }
 
 window.MDSite3D = {
@@ -464,6 +466,7 @@ window.MDSite3D = {
     fetch(`sites3d/${SITE}/context.json`).then(r => r.ok ? r.json() : null).then(c => { CTX = c; syncContext(); }).catch(() => {});
   } catch (e) { $('msg').textContent = t('loadErr'); return; }
   period = Number(QS.get('period') || store.get('mdl_s3d_period_' + SITE, DATA.defaultPeriod || DATA.periods[0].n)); if (!DATA.periods.some(p => p.n === period)) period = DATA.defaultPeriod || DATA.periods[0].n;
+  { const om = OPEN_ID && DATA.monuments.find(m => m.id === OPEN_ID); if (om && (period < om.from || period > om.to)) period = om.from; } // lien direct : on se place à une époque où le lieu existe
   if (!GEO || !GEO.dem) { applyUI(); $('msg').textContent = t('geoMissing'); return; }
   LAT0 = (GEO.box.s + GEO.box.n) / 2; LON0 = (GEO.box.w + GEO.box.e) / 2; KX = 111320 * Math.cos(LAT0 * Math.PI / 180);
   demH = GEO.dem.heights.slice(); const valid = demH.filter(v => v != null);

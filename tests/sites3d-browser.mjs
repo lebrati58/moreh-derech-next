@@ -99,8 +99,21 @@ if (!ONLY || ONLY.includes('masada')) {
   await shot('masada-guide-synagogue');
   await page.evaluate(() => document.getElementById('bList').click()); await page.waitForTimeout(400);
   const st = await page.evaluate(() => [...document.querySelectorAll('.list button')].map(x => ({ t: x.textContent, off: x.disabled })));
-  ok(st.filter(x => /^\s*\d+\./.test(x.t)).length === 15 && st.filter(x => x.off).length === 3, 'masada : 15 stations de la classe, 3 encore en préparation');
+  ok(st.filter(x => /^\s*\d+\./.test(x.t)).length === 15 && st.filter(x => x.off).length === 1 && st.filter(x => /מערך מוכן/.test(x.t)).length === 14, 'masada : 15 stations de la classe, 14 déroulés prêts, 1 en préparation');
   await shot('masada-stations');
+  // chaque station ouvre sa fiche avec un déroulé, sans mot d'une autre langue et sans débordement
+  const stops = await page.evaluate(() => fetch('sites3d/masada/site.json').then(r => r.json()).then(d => d.tour.stops.filter(s => s.id).map(s => s.id)));
+  const bad = [];
+  for (const id of stops) { await page.evaluate(i => window.MDSite3D.openSheet(i), id); await page.waitForTimeout(120);
+    const r = await page.evaluate(() => { const e = document.querySelector('.box.guide'); return e ? { n: e.querySelectorAll('li').length, lat: /[A-Za-zÀ-ÿА-я]{2,}/.test(e.textContent), over: document.documentElement.scrollWidth - innerWidth } : null; });
+    if (!r || r.n < 5 || r.lat || r.over > 0) bad.push(id + ' ' + JSON.stringify(r)); }
+  ok(!bad.length, `masada : ${stops.length} fiches de station avec déroulé en hébreu${bad.length ? ' — ' + bad.join(' ; ') : ''}`);
+  // lien direct ?open=<id> : même si la page était restée sur une époque où le lieu n'existe pas encore
+  await page.goto(base + 'site3d.html?site=masada&period=2&open=masada_synagogue');
+  await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 400000 }); await page.waitForTimeout(600);
+  ok(await page.evaluate(() => document.getElementById('sheet').classList.contains('open') && /בית הכנסת/.test(document.getElementById('sTitle').textContent) && window.MDSite3D.placed().includes('masada_synagogue')), 'masada : le lien direct ouvre la fiche de la synagogue à la bonne époque');
+  await shot('masada-lien-direct');
+  await page.evaluate(() => window.MDSite3D.openSheet('masada_geology')); await page.waitForTimeout(300); await shot('masada-guide-geologie');
 }
 
 console.log(errors.length ? '\n' + errors.join('\n') : '\n✅ Sites 3D OK — captures dans ' + OUT);

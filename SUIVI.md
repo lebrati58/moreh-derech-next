@@ -32,6 +32,16 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-07 — 🎒 מצדה : les 14 stations de la classe ont leur déroulé (Claude) — branche `claude/masada-stations`
+Suite de la PR #154 (fusionnée, en ligne). Demande élargie par Lionel le même jour : **« la même chose pour tous les sites 3D de la carte, sauf Jérusalem et Césarée »**.
+- **מצדה** : déroulé « להדרכה במקום » (hébreu + français, étapes minutées = durée du tableau du cours) pour הסוללה, מערכת המים, הכנסייה הביזנטית, הארמון המערבי, הקולומבריום, החומה, המקוואות, המחסנים, בית המרחץ, הארמון הצפוני, הדייק ומחנות המצור. Deux fiches de contexte nouvelles, sans objet dans la scène : `masada_history` (רקע היסטורי) et `masada_geology` (רקע גיאולוגי) — champ `context: true`, la fiche n'affiche alors ni période ni niveau de certitude.
+- **Sources** : livret BAS du Drive du cours (Netzer, Gill, Magness, Ben-Yehuda), Josèphe, WiBiLex, Jewish Virtual Library (texte du ministère des Affaires étrangères), BYU Studies (מקוואות), résumé de l'étude sur l'« אוצר ». Ce qui est une hypothèse d'auteur est dit comme tel. **Écartés car les sources se contredisent** : longueur de la muraille (1 300 / 1 400 m → on garde le chiffre déjà en fiche, sans en ajouter), nombre de magasins (12 / 18).
+- **Reste « בהכנה »** : הבור הדרומי — aucune source sûre trouvée ; ne rien écrire tant qu'il n'y en a pas.
+- **Tests** : total des minutes de chaque déroulé = durée de la station ; hébreu sans mot d'une autre langue ; chaque station ouvre sa fiche (navigateur). **Testé dans un navigateur (téléphone simulé), pas sur un vrai téléphone.**
+- **Lien direct vers une fiche** : `site3d.html?site=<site>&open=<id>` ouvre la fiche et se place à une époque où le lieu existe (Lionel ne trouvait pas la synagogue : la page était restée sur l'époque d'Hérode). Exemple : `?site=masada&open=masada_synagogue`.
+- ⚠️ **À trancher par Lionel** : sous le titre d'une fiche en hébreu, le moteur 3D affiche depuis toujours le nom en français (`altname`), sur les 23 sites. C'est contraire à « une seule langue par écran » ; non retiré sans son accord.
+- **Chantier « tous les sites 3D »** : 21 sites restants (≈ 164 fiches), un site par PR. Ordre prévu : בית שאן, מגידו, נצרת, puis les autres.
+
 ### 2026-12-07 — 🎒 מצדה : guide de la classe, étape 1 = בית הכנסת (Claude) — branche `claude/masada-guide`
 Demande de Lionel : toute la classe guide à מצדה le 31.12.2026 (lui : בית הכנסת, 15 min) ; « refais chaque endroit en ultra précis, sois guide ».
 - **Moteur** (`public/sites3d/app.js`, `models.js`) : nouvelle forme `synagogue` (salle à ciel ouvert, 4 gradins de bancs enduits, 2 rangées de colonnes, pièce du fond — nombre de colonnes et taille de la pièce **schématiques**, c'est écrit dans la fiche) ; bloc « 🎒 להדרכה במקום » dans une fiche quand elle a un `guide` dans la langue affichée ; liste « תחנות ההדרכה של הכיתה » (champ `tour` du site) en tête de la liste 📋.
