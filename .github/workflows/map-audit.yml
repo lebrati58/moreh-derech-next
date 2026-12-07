@@ -16,6 +16,7 @@ on:
       - public/coffee/**
       - public/memorials/**
       - public/antiq/**
+      - public/rain/**
       - public/comfort.js
       - tests/voice-browser.mjs
       - public/map.html
@@ -27,6 +28,8 @@ on:
       - tests/map-audit.test.mjs
       - tests/fiche.test.mjs
       - tests/map-layers-browser.mjs
+      - tests/map-rain-browser.mjs
+      - tests/rain.test.mjs
       - .github/workflows/map-audit.yml
 permissions:
   contents: read
@@ -50,7 +53,7 @@ jobs:
         shell: bash
         continue-on-error: true
         run: |
-          node --test tests/map-audit.test.mjs tests/fiche.test.mjs tests/graves.test.mjs tests/museums.test.mjs tests/swim.test.mjs tests/coffee.test.mjs tests/memorials.test.mjs tests/antiq.test.mjs 2>&1 | tee /tmp/tests.log
+          node --test tests/map-audit.test.mjs tests/fiche.test.mjs tests/graves.test.mjs tests/museums.test.mjs tests/swim.test.mjs tests/coffee.test.mjs tests/memorials.test.mjs tests/antiq.test.mjs tests/rain.test.mjs 2>&1 | tee /tmp/tests.log
           node tools/audit-map.mjs ${{ github.event_name == 'push' && '--base=HEAD~1' || '' }} --out=/tmp/audit.md
       - name: 2. À l'écran (navigateur, téléphone simulé)
         id: screen
@@ -59,6 +62,8 @@ jobs:
         run: |
           export CHROME="$(which google-chrome || which chromium-browser || which chromium)"; rc=0
           node tests/map-layers-browser.mjs /tmp/screens 2>&1 | tee /tmp/screen.log || rc=1
+          # calque 💧 לאן זורם הגשם : zones, trajet d'une goutte, fiche, une seule langue
+          node tests/map-rain-browser.mjs /tmp/screens 2>&1 | tee -a /tmp/screen.log || rc=1
           # lecture à voix haute : bouton 🔊 sur chaque page, texte lu, rien de caché dessous
           node tests/voice-browser.mjs /tmp/screens 2>&1 | tee -a /tmp/screen.log || rc=1
           exit $rc

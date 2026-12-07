@@ -202,6 +202,13 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 .tk-ref .src{display:inline-block;margin-top:4px;font-size:12px;color:var(--muted)}
 .j3d-sign{display:flex;align-items:center;justify-content:center;width:34px;height:20px;border-radius:999px;background:linear-gradient(135deg,#ffd878,#f0b44c);color:#1c1f45;text-decoration:none;border:1.5px solid #fff6c9;box-shadow:0 2px 6px #0008;font-family:inherit;opacity:.95}
 .j3d-sign b{color:#1c1f45!important;font-size:11px;font-weight:900;line-height:1}
+/* calque 💧 לאן זורם הגשם : légende, goutte, arrivée */
+.rain-key{flex:none;display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:30px;border:1px solid #4a5a9c;background:#152150f2;color:#e3e9ff;font-size:12.5px;font-weight:800;white-space:nowrap}
+.rain-key i{flex:none;width:12px;height:12px;border-radius:4px;background:var(--c);box-shadow:0 0 0 2px #0006}.rain-key.line i{width:20px;height:3px;border-radius:2px;background:#fff;box-shadow:0 0 0 1.5px #06102b}
+.rain-drop{width:28px;height:28px;font-size:21px;line-height:28px;text-align:center;filter:drop-shadow(0 2px 2px #000b)}
+.rain-end{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--c);border:2.5px solid #fff;box-shadow:0 3px 0 #050a1f;font-size:16px}
+.rain-names{margin:0;font-size:14.5px;font-weight:800;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:900px){.rain-key{height:36px;padding:0 14px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -244,6 +251,7 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
   <div class="tk-bar" id="poiBar_memorials" role="group" aria-label="אנדרטאות: סינון לפי סוג" style="--sc:#ff9d9d" hidden></div>
   <div class="tk-bar" id="poiBar_antiq" role="group" aria-label="עתיקות: סינון לפי סוג" style="--sc:#e0b072" hidden></div>
   <div class="tk-bar" id="poiBar_geo" role="group" aria-label="גיאולוגיה: סינון לפי סוג" style="--sc:#d9a066" hidden></div>
+  <div class="tk-bar" id="rainBar" role="group" aria-label="לאן זורם הגשם: מקרא" style="--sc:#6fc3ff" hidden></div>
   <div class="tk-bar" id="muBar" role="group" aria-label="מוזיאונים: סינון לפי סוג" style="--sc:#ffb36b" hidden></div>
 </header>
 
@@ -295,10 +303,11 @@ var LEVELS=[{n:1,icon:'🌱',label:'קל'},{n:2,icon:'⭐',label:'בינוני'}
 
 var catalog,places,counts,road,tours=[],filter={q:'',region:'all',theme:'all'},current=null,openStop=null,map,cluster,focusLayer,markers=[],roadLayer=null;
 /* ----- calques : une seule carte, on coche ce qu'on veut voir (le choix est mémorisé) ----- */
-var LAYERS=[{id:'quiz',icon:'🎯',label:'חידונים',c:'#ffd878'},{id:'exam',icon:'📝',label:'מבחן',c:'#9be3ff'},{id:'rtg',icon:'🌿',label:'רט״ג',c:'#5fd18b'},{id:'tanakh',icon:'📖',label:'תנ״ך',c:'#e8c27a'},{id:'nt',icon:'✝️',label:'ברית חדשה',c:'#b9a6ff'},{id:'quran',icon:'🕌',label:'קוראן',c:'#7fd6b0'},{id:'graves',icon:'🪦',label:'קברים',c:'#c9a7ff'},{id:'memorials',icon:'🎗️',label:'אנדרטאות',c:'#ff9d9d'},{id:'antiq',icon:'🏺',label:'עתיקות',c:'#e0b072'},{id:'museums',icon:'🖼️',label:'מוזיאונים',c:'#ffb36b'},{id:'swim',icon:'🏊',label:'רחצה',c:'#4fc3f7'},{id:'coffee',icon:'☕',label:'עגלות קפה',c:'#c8915f'},{id:'geo',icon:'🪨',label:'גיאולוגיה',c:'#d9a066'},{id:'d3',icon:'🏛️',label:'3D',c:'#f0b44c'}];
+var LAYERS=[{id:'quiz',icon:'🎯',label:'חידונים',c:'#ffd878'},{id:'exam',icon:'📝',label:'מבחן',c:'#9be3ff'},{id:'rtg',icon:'🌿',label:'רט״ג',c:'#5fd18b'},{id:'tanakh',icon:'📖',label:'תנ״ך',c:'#e8c27a'},{id:'nt',icon:'✝️',label:'ברית חדשה',c:'#b9a6ff'},{id:'quran',icon:'🕌',label:'קוראן',c:'#7fd6b0'},{id:'graves',icon:'🪦',label:'קברים',c:'#c9a7ff'},{id:'memorials',icon:'🎗️',label:'אנדרטאות',c:'#ff9d9d'},{id:'antiq',icon:'🏺',label:'עתיקות',c:'#e0b072'},{id:'museums',icon:'🖼️',label:'מוזיאונים',c:'#ffb36b'},{id:'swim',icon:'🏊',label:'רחצה',c:'#4fc3f7'},{id:'coffee',icon:'☕',label:'עגלות קפה',c:'#c8915f'},{id:'geo',icon:'🪨',label:'גיאולוגיה',c:'#d9a066'},{id:'rain',icon:'💧',label:'לאן זורם הגשם',c:'#6fc3ff'},{id:'d3',icon:'🏛️',label:'3D',c:'#f0b44c'}];
 /* מסלול 67 : plus de bouton dans la barre (demande de Lionel, 2026-12-03). Le parcours reste dans la liste et la recherche des סיורים ; son tracé n'est dessiné que quand sa fiche est ouverte. */
 var layers={};try{(JSON.parse(store.get('mdl_map_layers')||'null')||['quiz']).forEach(function(k){layers[k]=true;});}catch(e){layers={quiz:true};}
 if(params.get('layers'))params.get('layers').split(',').forEach(function(k){layers[k]=true;});
+if(/p=rain(:|%3A)/i.test(location.hash))layers.rain=true; // lien direct vers un trajet de goutte : le calque 💧 s'allume
 var examSites=null,rtgPlaces=null,examLoading=null,rtgLoading=null,signs=[];
 /* ----- calque קברים (OpenStreetMap) : la religion est précisée pour chaque tombe ----- */
 var GR_REL={jewish:{he:'יהודי',i:'✡️',c:'#7fb3ff'},muslim:{he:'מוסלמי',i:'☪️',c:'#5fd18b'},christian:{he:'נוצרי',i:'✝️',c:'#ff9d9d'},druze:{he:'דרוזי',i:'⭐',c:'#ffd24d'},samaritan:{he:'שומרוני',i:'📜',c:'#e8c27a'},bahai:{he:'בהאי',i:'✴️',c:'#ffb36b'},other:{he:'אחר',i:'◆',c:'#c9c9c9'},unknown:{he:'לא צוין',i:'❔',c:'#9aa3bf'}};
@@ -437,6 +446,70 @@ var SC={tanakh:{p:'tk',file:'tanakh/places.json',icon:'📖',c:'#e8c27a',name:'�
   quran:{p:'qr',file:'quran/places.json',icon:'🕌',c:'#7fd6b0',name:'קוראן',bookLbl:'🕌 סורה:',count:'מקומות בקוראן ובתולדות האסלאם'},
   nt:{p:'nt',file:'nt/places.json',icon:'✝️',c:'#b9a6ff',name:'הברית החדשה',bookLbl:'✝️ ספר:',count:'מקומות בברית החדשה ובתולדות הנצרות'}};
 var SCK=Object.keys(SC),scFocus=null;SCK.forEach(function(k){var s=SC[k];s.id=k;s.d=null;s.places=null;s.loading=null;s.book='all';s.journey=null;s.layer=null;});
+/* ----- calque 💧 « לאן זורם הגשם » : modèle calculé par tools/build-rain.mjs (relief SRTM + נחלים d'OpenStreetMap), lu par rain/rain-core.js.
+   On touche un point de la carte : le trajet de la goutte se dessine jusqu'à son arrivée. Ce n'est pas une donnée vérifiée : la fiche le dit. ----- */
+var RAIN_END={M:{he:'הים התיכון',to:'אל הים התיכון',c:'#4f9dff',rgb:[79,157,255],i:'🌊'},D:{he:'ים המלח',to:'אל ים המלח',c:'#ffb84d',rgb:[255,184,77],i:'🧂'},R:{he:'ים סוף',to:'אל ים סוף',c:'#ff6f91',rgb:[255,111,145],i:'🐠'},X:{he:'יוצא מגבולות המפה',to:'יוצא מגבולות המפה',c:'#aab3cc',rgb:[170,179,204],i:'🧭'}};
+var RAIN_SIDE={n:'צפונה',s:'דרומה',e:'מזרחה',w:'מערבה'};
+var rain=null,rainLoading=null,rainErr=false,rainLayer=null,rainPath=null,rainSeq=0;
+function loadRain(){if(!on('rain')||rain||rainLoading)return;rainErr=false;
+  // module chargé seulement quand le calque s'allume (écrit ainsi pour qu'un vieux navigateur ne bute pas sur le mot « import »)
+  var imp;try{imp=(new Function('u','return import(u)'))(new URL('rain/rain-core.js?v=1',document.baseURI).href);}catch(e){imp=Promise.reject(e);}
+  rainLoading=Promise.all([imp,MDTours.getJSON('rain/rain.json')]).then(function(a){rain={C:a[0],d:a[1],R:a[0].openRain(a[1])};a[1].flow=a[1].zone=null;buildRain();syncRain();render(false);})
+    .catch(function(){rain=null;rainErr=true;rainLoading=null;render(false);});}
+function buildRain(){var R=rain.R,g=R.g,W=g.cols,H=g.rows,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  var ctx=cv.getContext('2d'),im=ctx.createImageData(W,H),px=im.data;
+  // la carte est en projection de Mercator, la grille en degrés réguliers : chaque ligne de l'image va chercher la bonne ligne de la grille
+  var my=function(la){return Math.log(Math.tan(Math.PI/4+la*Math.PI/360));},y1=my(g.n),y0=my(g.s);
+  for(var y=0;y<H;y++){var la=(2*Math.atan(Math.exp(y1-(y+.5)*(y1-y0)/H))-Math.PI/2)*180/Math.PI,r=Math.min(H-1,Math.max(0,Math.floor((g.n-la)/g.dLat)));
+    for(var x=0;x<W;x++){var i=r*W+x;if(!R.zone[i])continue;var E=RAIN_END[rain.C.endLetter(R.label[i])];if(!E)continue;var o=(y*W+x)*4;px[o]=E.rgb[0];px[o+1]=E.rgb[1];px[o+2]=E.rgb[2];px[o+3]=255;}}
+  ctx.putImageData(im,0,0);
+  if(!map.getPane('rainPane')){var pn=map.createPane('rainPane');pn.style.zIndex=350;pn.style.pointerEvents='none';}
+  var parts=[L.imageOverlay(cv.toDataURL('image/png'),[[g.s,g.w],[g.n,g.e]],{opacity:.45,interactive:false,pane:'rainPane',attribution:'גבהים: SRTM (USGS) · Mapzen'})];
+  (rain.d.divide||[]).forEach(function(l){parts.push(L.polyline(l,{color:'#06102b',weight:5.5,opacity:.6,interactive:false,pane:'rainPane'}),L.polyline(l,{color:'#ffffff',weight:2.2,opacity:.95,interactive:false,pane:'rainPane'}));});
+  rainLayer=L.layerGroup(parts);
+  $('rainBar').innerHTML='<span class="lbl">💧 לאן זורמים המים:</span>'+['M','D','R','X'].map(function(k){return '<span class="rain-key" style="--c:'+RAIN_END[k].c+'"><i></i>'+esc(RAIN_END[k].he)+'</span>';}).join('')+'<span class="rain-key line"><i></i>קו פרשת המים</span>';}
+function syncRain(){var b=$('rainBar'),h=!(on('rain')&&rain);if(b&&b.hidden!==h){b.hidden=h;syncTop();}
+  if(!map)return;
+  if(rainLayer){if(on('rain')&&!map.hasLayer(rainLayer))rainLayer.addTo(map);if(!on('rain')&&map.hasLayer(rainLayer))map.removeLayer(rainLayer);}
+  if(rainPath&&!(current&&current.kind==='rain')){rainSeq++;map.removeLayer(rainPath);rainPath=null;}}
+function rainKm(km){return km<1?'פחות מקילומטר':'כ-'+(km<20?Math.round(km):km<100?Math.round(km/5)*5:Math.round(km/10)*10)+' ק״מ';}
+function rainPlace(lat,lon){if(!rain)return null;lat=+(+lat).toFixed(5);lon=+(+lon).toFixed(5);var d=rain.C.dropAt(rain.R,lat,lon);if(!d)return null;var k='rain:'+lat.toFixed(5)+','+lon.toFixed(5);
+  return {kind:'rain',key:k,id:k,title:RAIN_END[d.end].to,lat:lat,lon:lon,drop:d,placed:[{name:RAIN_END[d.end].to,lat:lat,lon:lon}]};}
+function rainKey(key){var m=/^rain:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(key);return m?rainPlace(m[1],m[2]):null;}
+// le trajet de la goutte : la ligne avance du point touché jusqu'à l'arrivée (sans animation si le téléphone demande moins de mouvement)
+function drawRain(p){if(!map||document.body.classList.contains('list-view'))return;var d=p.drop,E=RAIN_END[d.end],pts=d.pts,n=pts.length,seq=++rainSeq;
+  if(rainPath)map.removeLayer(rainPath);
+  var st={interactive:false,lineCap:'round',lineJoin:'round'},halo=L.polyline([pts[0]],Object.assign({color:'#06102b',weight:9,opacity:.7},st)),line=L.polyline([pts[0]],Object.assign({color:'#3fd0ff',weight:4.5,opacity:1},st)),
+    ico=function(html,sz){return L.divIcon({className:'',html:html,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]});},
+    from=L.circleMarker(pts[0],{radius:6,color:'#ffffff',weight:2.5,fillColor:'#3fd0ff',fillOpacity:1,interactive:false}),
+    drop=L.marker(pts[0],{icon:ico('<div class="rain-drop">💧</div>',28),interactive:false,keyboard:false,zIndexOffset:1200}),
+    end=L.marker(pts[n-1],{icon:ico('<div class="rain-end" style="--c:'+E.c+'">'+E.i+'</div>',32),interactive:false,keyboard:false,zIndexOffset:1100});
+  var grp=rainPath=L.layerGroup([halo,line,from,drop]).addTo(map);grp._n=n;
+  map.flyToBounds(L.latLngBounds(pts).pad(.08),{paddingTopLeft:[30,($('top').offsetHeight||140)+10],paddingBottomRight:[30,(window.innerWidth>=900?30:Math.min(sheet.offsetHeight,peekHeight())+30)],maxZoom:13,duration:.6});
+  var done=function(){line.setLatLngs(pts);halo.setLatLngs(pts);grp.removeLayer(drop);grp.addLayer(end);grp._done=1;};
+  if(n<3||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){done();return;}
+  var T=Math.max(1100,Math.min(2600,700+n*2.5)),t0=0,step=function(t){if(seq!==rainSeq)return;if(!t0)t0=t;var u=Math.min(1,(t-t0)/T),k=Math.max(1,Math.round(u*u*(3-2*u)*(n-1))),part=pts.slice(0,k+1);
+    line.setLatLngs(part);halo.setLatLngs(part);drop.setLatLng(pts[k]);if(u<1)requestAnimationFrame(step);else done();};
+  setTimeout(function(){if(seq===rainSeq)requestAnimationFrame(step);},650);}
+function renderRainSheet(p){
+  var d=p.drop,E=RAIN_END[d.end],D=rain.d,names=d.names,box=function(title,body,c){return '<div class="tk-ref" style="border-inline-start-color:'+(c||E.c)+'"><b>'+title+'</b>'+body+'</div>';},small=' style="font-size:12.5px;color:var(--muted)"';
+  var cm=D.grid.cellM?Math.round((D.grid.cellM[0]+D.grid.cellM[1])/20)*10:280,dt=/^(\d{4})-(\d\d)-(\d\d)$/.exec(D.generated||''),arrow=names.map(esc).join(' ← ');
+  $('sheetHead').innerHTML='<span class="tnum" style="--c:'+E.c+'">💧</span><div style="min-width:0"><div class="sub">לאן זורם הגשם · מודל מחושב</div><h2 id="sheetTitle">'+esc(E.to)+'</h2><div class="sub">אורך המסלול: '+rainKm(d.km)+'</div></div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
+  var h='<div class="cta-zone"><p class="rain-names">'+(names.length?'🏞️ '+arrow:'🏞️ אין במסלול נחל בעל שם')+'</p></div>';
+  if(D.fixture)h+='<div class="notice warn">🧪 נתוני ניסוי בלבד: זה אינו המודל האמיתי של הארץ.</div>';
+  h+=box('💧 לאן מגיעה הטיפה',(d.end==='X'
+      ?'<p>לפי המודל, מי הגשם שיורדים בנקודה הזאת זורמים <span style="font-weight:800;color:#fff">'+RAIN_SIDE[d.side]+'</span> ויוצאים מגבולות המפה שחושבה.</p><p'+small+'>לא חישבנו לאיזה ים הם מגיעים משם, ולכן איננו מנחשים.</p>'
+      :'<p>לפי המודל, טיפת גשם שיורדת בנקודה הזאת זורמת <span style="font-weight:800;color:#fff">'+esc(E.to)+'</span>.</p>')
+    +'<table class="ftab"><tr><th>אורך המסלול</th><td>'+rainKm(d.km)+'</td></tr><tr><th>נקודת ההתחלה</th><td><bdi dir="ltr">'+p.lat.toFixed(5)+', '+p.lon.toFixed(5)+'</bdi></td></tr></table><p'+small+'>האורך נמדד לאורך משבצות המודל. פיתולי הנחל אינם נמדדים, ולכן המסלול האמיתי ארוך יותר.</p>');
+  h+=box('🏞️ הנחלים בדרך',names.length
+      ?'<p style="font-weight:700;line-height:1.7">'+arrow+'</p><p'+small+'>לפי סדר הזרימה, מהנקודה שבחרתם ועד סוף המסלול. השמות לפי OpenStreetMap; קטע שאין לו שם בעברית אינו מופיע.</p>'
+      :'<p>במסלול הזה לא נמצא נחל שיש לו שם בעברית ב-OpenStreetMap.</p>');
+  h+=box('⚠️ מודל מחושב – לא מידע בדוק','<p>המסלול חושב באופן אוטומטי: כיוון הזרימה נקבע לפי מודל גבהים (SRTM), ותוואי הנחלים ושמותיהם נלקחו מ-OpenStreetMap. איש לא בדק אותו בשטח.</p>'
+    +'<p>המודל מראה <span style="font-weight:800;color:#fff">לאן</span> המים זורמים על פני השטח, ולא <span style="font-weight:800;color:#fff">כמה</span> מים זורמים: רוב הנחלים בארץ יבשים כמעט כל השנה.</p>'
+    +'<p>כל משבצת במודל היא כ-'+cm+' מטר, ולכן ייתכנו טעויות – בעיקר בשטח מישורי, בתוך ערים וסמוך לקו פרשת המים. המודל אינו מתחשב בסכרים, במאגרים, בתעלות ובחלחול למי התהום.</p>','#ffcf5a');
+  h+='<p class="foot">נחלים ושמות: © תורמי OpenStreetMap (ODbL). גבהים: SRTM, באדיבות המכון הגאולוגי של ארצות הברית (USGS); קרקעית הים: ETOPO1 (NOAA); אריחי הגבהים: Mapzen.'+(dt?' המודל חושב בתאריך <bdi dir="ltr">'+(+dt[3])+'.'+(+dt[2])+'.'+dt[1]+'</bdi>.':'')+'</p>';
+  $('sheetBody').innerHTML=h;$('closeSheet').addEventListener('click',function(){closeSheet();});}
+window.MDRain=function(){return {on:on('rain'),ready:!!rain,failed:rainErr,path:rainPath?{n:rainPath._n,done:!!rainPath._done}:null};}; // pour les tests
 function on(k){return !!layers[k];}
 
 function regionColor(r){return 'var(--r-'+(r||'road')+')';}
@@ -511,8 +584,8 @@ function ensureLayers(){
   if(on('museums')&&!muPlaces&&!muLoading){muLoading=MDTours.getJSON('museums/museums.json').then(function(j){mu=j;
     muPlaces=(j.places||[]).map(function(o){return {kind:'museums',key:'mu:'+o.id,id:'mu:'+o.id,p:o,title:o.n.he,lat:o.lat,lon:o.lon,placed:[{name:o.n.he,lat:o.lat,lon:o.lon}],search:norm([o.n.he,o.n.en,o.n.name,o.city,'מוזיאון',(MU_T[o.t]||{}).he].filter(Boolean).join(' '))};});
     buildMu();render(false);}).catch(function(){muPlaces=[];});}
-  loadPoi();
-  syncSc();syncGr();syncMu();syncPoi();
+  loadPoi();loadRain();
+  syncSc();syncGr();syncMu();syncPoi();syncRain();
 }
 function grName(o){return o.n.he||o.n.name||o.n.en||o.n.ar;}
 /* hiloula : date hébraïque fixe → prochaine date civile (calendrier hébreu du navigateur, Intl) */
@@ -643,7 +716,7 @@ function scIcon(p){return ((p.sc.d.kinds||{})[p.p.kind]||{}).icon||p.sc.icon;}
 function visExam(){return on('exam')&&examSites?examSites.filter(function(s){return !filter.q||s.search.indexOf(filter.q)>=0;}):[];}
 function visRtg(){return on('rtg')&&rtgPlaces?rtgPlaces.filter(function(s){return !filter.q||s.search.indexOf(filter.q)>=0;}):[];}
 function findRtg(key){return (rtgPlaces||[]).filter(function(x){return x.key===key;})[0]||null;}
-function findPlace(key){var all=(examSites||[]).concat(rtgPlaces||[]).concat(scAll()).concat(grPlaces||[]).concat(muPlaces||[]).concat(poiAll());for(var i=0;i<all.length;i++)if(all[i].key===key||all[i].id===key)return all[i];return null;}
+function findPlace(key){if(String(key).indexOf('rain:')===0)return rainKey(key);var all=(examSites||[]).concat(rtgPlaces||[]).concat(scAll()).concat(grPlaces||[]).concat(muPlaces||[]).concat(poiAll());for(var i=0;i<all.length;i++)if(all[i].key===key||all[i].id===key)return all[i];return null;}
 
 /* ----- filtres ----- */
 function buildChips(){
@@ -705,7 +778,10 @@ function initMap(){
   setLight(store.get('mdl_map_light')==='1');
   $('lightBtn').addEventListener('click',function(){setLight(!document.body.classList.contains('map-light'));});
   $('fit').addEventListener('click',function(){closeSheet();map.flyToBounds(ISRAEL,viewPad({duration:.6}));});
-  map.on('click',function(){if(current)setSheet('peek');else if(sheetState!=='closed')setSheet('closed');});
+  map.on('click',function(e){
+    // calque 💧 allumé : toucher un point de la zone dessine le trajet de la goutte
+    if(on('rain')&&rain&&e&&e.latlng){var rp=rainPlace(e.latlng.lat,e.latlng.lng);if(rp){openPlace(rp);return;}}
+    if(current)setSheet('peek');else if(sheetState!=='closed')setSheet('closed');});
 }
 function drawMarkers(fit){
   cluster.clearLayers();focusLayer.clearLayers();markers=[];
@@ -750,6 +826,7 @@ function drawMarkers(fit){
   syncRoad();
   var placedStops=vis.reduce(function(n,t){return n+t.placed.length;},0);
   var parts=[];if(on('quiz'))parts.push(vis.filter(function(t){return !t.road;}).length+' סיורים · '+placedStops+' נקודות');if(on('exam'))parts.push(ex.length+' אתרי מבחן');if(on('rtg'))parts.push(rtAll+' אתרי רט״ג');SCK.forEach(function(k){if(on(k))parts.push(SC[k].icon+' '+scN[k]);});if(on('graves'))parts.push('🪦 '+grv.length+' קברים');if(on('museums'))parts.push('🖼️ '+muv.length+' מוזיאונים');POIK.forEach(function(k){if(on(k))parts.push(POI[k].icon+' '+poiN[k]+' '+POI[k].unit);});
+  if(on('rain'))parts.push(rain?'💧 נגעו בנקודה במפה':rainErr?'💧 המודל לא נטען':'💧 טוען…');
   $('countPill').textContent=parts.join(' · ')||'בחרו שכבה למעלה';
   if(fit&&pts.length&&!current&&!anyJourney())map.flyToBounds(L.latLngBounds(pts).pad(.08),viewPad({maxZoom:12,duration:.5}));
 }
@@ -759,7 +836,7 @@ function pinIcon(t,s){var g=prog(t),cls='pin'+(current?(current.id===t.id?' on':
   var badge=g.stars?'<b class="pbadge'+(g.stars===3?' g':'')+'">'+(g.stars===3?'👑':'★'+g.stars)+'</b>':'';
   return L.divIcon({className:'',html:'<div class="pinwrap"><div class="'+cls+'" style="--c:'+(g.stars===3?'#ffd24a':regionColor(t.region))+'"><span>'+(t.community?'＋':(t.road?'67':Number(t.id)))+'</span></div>'+badge+'</div>',iconSize:[38,38],iconAnchor:[19,36]});}
 function syncRoad(){if(!roadLayer||!map)return;if(current&&current.road)roadLayer.addTo(map);else map.removeLayer(roadLayer);}
-function restyle(){syncRoad();if(map)drawMarkers(false);}
+function restyle(){syncRoad();syncRain();if(map)drawMarkers(false);}
 
 /* ----- liste ----- */
 // Panneau « ירושלים בתלת-ממד » posé sur le mont du Temple (coordonnée Wikidata lue dans jerusalem3d/geo.json, jamais saisie à la main).
@@ -798,13 +875,14 @@ function render(fit){
   var muv=visMu();
   if(muv.length)h+='<div class="sec-title">🖼️ מוזיאונים</div>'+muv.slice(0,400).map(function(p){var t=MU_T[p.p.t]||MU_T.other;return '<button type="button" class="tcard" data-place="'+esc(p.id)+'"><span class="tnum" style="--c:'+t.c+'">'+t.i+'</span><span class="tbody"><b>'+esc(p.title)+'</b><small>'+esc(t.he)+(p.p.city?' · '+esc(p.p.city):'')+'</small></span></button>';}).join('')+(muv.length>400?'<p class="notice">מוצגים 400 הראשונים מתוך '+muv.length+'. אפשר לחפש לפי שם.</p>':'');
   var poiTot=0;POIK.forEach(function(k){var pv=visPoi(k);poiTot+=pv.length;if(pv.length)h+='<div class="sec-title">'+POI[k].icon+' '+esc(POI[k].he)+'</div>'+pv.slice(0,400).map(function(p){var t=poiT(k,p.p);return '<button type="button" class="tcard" data-place="'+esc(p.id)+'"><span class="tnum" style="--c:'+t.c+'">'+t.i+'</span><span class="tbody"><b>'+esc(p.title)+'</b><small>'+(POI[k].T?esc(t.he):'')+(p.p.city?(POI[k].T?' · ':'')+esc(p.p.city):'')+(k==='swim'&&p.p.guard===1?' · 🛟 מציל':'')+(k==='swim'&&p.p.t==='spring'&&p.p.bath&&!p.p.hot?' · אפשר לטבול':'')+'</small></span></button>';}).join('')+(pv.length>400?'<p class="notice">מוצגים 400 הראשונים מתוך '+pv.length+'. אפשר לחפש לפי שם.</p>':'');});
+  if(on('rain'))h+='<div class="sec-title">💧 לאן זורם הגשם</div><p class="notice">עוברים לתצוגת המפה 🗺️ ונוגעים בנקודה: המפה מראה לאן זורמים משם מי הגשם, ודרך אילו נחלים.</p>';
   $('cards').insertAdjacentHTML('beforeend',h);
-  if(!vis.length&&!ex.length&&!rt.length&&!scTot&&!grv.length&&!muv.length&&!poiTot)$('cards').innerHTML='<p class="empty">'+(Object.keys(layers).some(on)?'לא נמצא דבר. נסו מילה אחרת או בטלו את הסינון.':'בחרו למעלה מה להציג: חידונים, מבחן, רט״ג…')+'</p>';
+  if(!vis.length&&!ex.length&&!rt.length&&!scTot&&!grv.length&&!muv.length&&!poiTot&&!on('rain'))$('cards').innerHTML='<p class="empty">'+(Object.keys(layers).some(on)?'לא נמצא דבר. נסו מילה אחרת או בטלו את הסינון.':'בחרו למעלה מה להציג: חידונים, מבחן, רט״ג…')+'</p>';
   if(map)drawMarkers(fit);
 }
 $('cards').addEventListener('click',function(e){var b=e.target.closest('[data-tour]');if(b)return openTour(b.dataset.tour);var p=e.target.closest('[data-place]');if(p)openPlaceKey(p.dataset.place);});
 document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view);});});
-function setView(v){document.body.classList.toggle('list-view',v==='list');document.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.view===v));});store.set('mdl_map_view',v);if(v==='map'&&map)setTimeout(function(){map.invalidateSize();},50);}
+function setView(v){document.body.classList.toggle('list-view',v==='list');document.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.view===v));});store.set('mdl_map_view',v);if(v==='map'&&map)setTimeout(function(){map.invalidateSize();if(current&&current.kind==='rain')drawRain(current);},50);}
 if(store.get('mdl_map_view')==='list')setView('list');
 
 /* ----- fiche coulissante ----- */
@@ -844,13 +922,14 @@ function focusTour(t,stop){
   if(pts.length)map.flyToBounds(L.latLngBounds(pts),pad);
 }
 /* ----- fiche d'un site du מבחן ou d'un site רט״ג ----- */
-function openPlaceKey(key,opt){var p=findPlace(key);if(p)openPlace(p,opt);else{var w=function(){var q=findPlace(key);if(q)openPlace(q,opt);};(examLoading||Promise.resolve()).then(function(){return rtgLoading;}).then(function(){return Promise.all(SCK.map(function(k){return SC[k].loading;}).concat([grLoading,muLoading]).concat(POIK.map(function(k){return poiL[k];})));}).then(w);}}
+function openPlaceKey(key,opt){var p=findPlace(key);if(p)openPlace(p,opt);else{var w=function(){var q=findPlace(key);if(q)openPlace(q,opt);};(examLoading||Promise.resolve()).then(function(){return rtgLoading;}).then(function(){return Promise.all(SCK.map(function(k){return SC[k].loading;}).concat([grLoading,muLoading,rainLoading]).concat(POIK.map(function(k){return poiL[k];})));}).then(w);}}
 function openPlace(p,opt){
   opt=opt||{};var first=!current;current=p;openStop=null;
-  renderPlaceSheet(p);measure();setSheet(window.innerWidth>=900?'full':'peek');
+  renderPlaceSheet(p);measure();setSheet(window.innerWidth>=900&&p.kind!=='rain'?'full':'peek');
   var h='#p='+encodeURIComponent(p.id);if(location.hash!==h){if(opt.replace||!first)history.replaceState({place:p.id},'',h);else history.pushState({place:p.id},'',h);}
   if(document.body.classList.contains('list-view'))setSheet('full');
   restyle();
+  if(p.kind==='rain'){drawRain(p);return;}
   if(map&&!document.body.classList.contains('list-view'))map.flyToBounds(L.latLngBounds([[p.lat,p.lon],[p.lat,p.lon]]).pad(.02),{paddingTopLeft:[30,($('top').offsetHeight||140)+10],paddingBottomRight:[30,(window.innerWidth>=900?30:Math.min(sheet.offsetHeight,peekHeight())+30)],maxZoom:14,duration:.6});
 }
 function docLink(d){return '<a class="'+(d.ty==='guide'?'g':'')+'" href="rtg.html#/d/'+esc(d.id)+'">'+(d.ty==='guide'?'📗':'📄')+' '+esc(d.t)+'<small>'+esc({guide:'מדריך למדריך',brochure:'עלון',map:'מפה',activity:'פעילות',article:'מאמר',other:'מסמך'}[d.ty]||'מסמך')+(d.pages?' · עמ׳ '+d.pages.join(', '):'')+(d.fx?' · ✔ נוסחה כרטיסייה וחידון':'')+'</small></a>';}
@@ -860,6 +939,7 @@ function renderPlaceSheet(p){
   if(p.kind==='museums')return renderMuSheet(p);
   if(p.kind==='poi')return renderPoiSheet(p);
   if(p.kind==='info')return renderInfoSheet(p);
+  if(p.kind==='rain')return renderRainSheet(p);
   var isEx=p.kind==='exam',color=isEx?'#9be3ff':'#5fd18b';
   $('sheetHead').innerHTML='<span class="tnum" style="--c:'+color+'">'+(isEx?'📝':'🌿')+'</span><div style="min-width:0"><div class="sub">'+(isEx?'אתגר המבחן · '+esc(p.regionHe):(p.p.regionHe?'רט״ג · '+esc(p.p.regionHe):'רט״ג · '+esc(p.p.tourHe||'')))+'</div><h2 id="sheetTitle">'+esc(isEx?p.site.he:p.p.he)+'</h2></div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
   var h='<div class="cta-zone">';

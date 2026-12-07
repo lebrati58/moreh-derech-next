@@ -68,7 +68,8 @@ const pick = (places, pred) => places.find(pred) || null;
 await page.goto(base + 'map.html?mode=guided');
 await page.waitForSelector('#loading.gone');
 await page.waitForTimeout(600);
-for (const k of ['graves', 'museums', 'swim', 'coffee', 'memorials', 'antiq']) ok(await page.locator(`#layers [data-layer="${k}"]`).count() === 1, `barre des calques : bouton ${k}`);
+for (const k of ['graves', 'museums', 'swim', 'coffee', 'memorials', 'antiq', 'rain']) ok(await page.locator(`#layers [data-layer="${k}"]`).count() === 1, `barre des calques : bouton ${k}`);
+// le calque 💧 « לאן זורם הגשם » (modèle calculé, pas une liste de lieux) a son propre contrôle à l'écran : tests/map-rain-browser.mjs
 
 // ---------- קברים ----------
 { const P = D.graves.places, rx = /(\d+) קברים/;

@@ -6,11 +6,14 @@
 //   4. la régression : rien ne disparaît en masse par rapport à la version précédente (git) ;
 //   5. la cohérence : hiloulot saisies à la main toutes présentes, dates hébraïques recalculées, horaires bien formés…
 // Erreur = le robot de données ne publie pas ; avertissement = à relire. Rapport en Markdown.
-// Usage : node tools/audit-map.mjs [--layer=graves|museums|swim|coffee|memorials|antiq] [--base=<réf git>] [--out=rapport.md]
+// Usage : node tools/audit-map.mjs [--layer=graves|museums|swim|coffee|memorials|antiq|rain] [--base=<réf git>] [--out=rapport.md]
+// Le calque 💧 « לאן זורם הגשם » (rain) n'est pas une liste de lieux mais un modèle calculé : il a son propre contrôle, auditRain.
 import { readFileSync, existsSync, appendFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { HE, inBox, inGaza, region, REGIONS, eastOfBorder, distM, sameSkel } from './geo-zone.mjs';
+import { gzipSync } from 'node:zlib';
+import { openRain, dropAt, cellAt, centerOf, cellKm, MED, DEAD, RED, OUT } from '../public/rain/rain-core.js';
 
 const ROOT = new URL('../', import.meta.url);
 export const LAYERS = {
@@ -208,6 +211,84 @@ function auditSwim(places, data, err, warn) {
   for (const [t, n] of Object.entries(data.counts || {})) if (c[t] !== n) err('forme', `compteur « ${t} » faux : ${n} annoncés, ${c[t] || 0} réels`);
 }
 
+// ---------- calque 💧 « לאן זורם הגשם » : un modèle calculé (relief + cours d'eau), pas une liste de lieux ----------
+// Le contrôle relit le fichier avec le même module que la carte (public/rain/rain-core.js) et rejoue des gouttes connues :
+// une goutte à תל אביב doit arriver à la Méditerranée, à עין גדי ou יריחו à la mer Morte, à אילת à la mer Rouge, et le כנרת doit passer par le ירדן.
+export const RAIN_FILE = 'public/rain/rain.json';
+const RAIN_END = { M: 'הים התיכון', D: 'ים המלח', R: 'ים סוף', X: 'sortie du cadre' };
+export function auditRain(data, { base = null, rules = RULES.rain || {} } = {}) {
+  const E = [], W = [], err = (c, m) => E.push({ c, m }), warn = (c, m) => W.push({ c, m }), out = stats => ({ layer: 'rain', errors: E, warnings: W, stats });
+  if (!data || typeof data !== 'object') { err('forme', 'fichier illisible'); return out({}); }
+  if (data.model !== 'computed' || data.verified !== false) err('forme', 'le fichier doit se dire « modèle calculé, non vérifié » (model: "computed", verified: false)');
+  if (!/OpenStreetMap/.test(data.license || '') || !/ODbL/.test(data.license || '')) err('forme', 'licence OpenStreetMap (ODbL) absente');
+  if (!(data.attribution || []).some(a => /U\.S\. Geological Survey/.test(a))) err('forme', 'attribution du relief (SRTM, U.S. Geological Survey) absente');
+  if (!(data.sources || []).length || data.sources.some(x => !/^https:\/\//.test(x.url || ''))) err('forme', 'sources absentes ou sans adresse');
+  if (!/^\d{4}-\d\d-\d\d$/.test(data.generated || '')) err('forme', 'date de calcul absente');
+  let R; try { R = openRain(data); } catch (e) { err('forme', 'grille illisible : ' + e.message); return out({}); }
+  const g = R.g, km = cellKm(g, g.rows >> 1);
+  if (/[^0-7.MDRX]/.test(data.flow)) err('forme', 'caractère inattendu dans la grille des directions');
+  if (!(km[0] > 0.15 && km[0] < 0.45 && km[1] > 0.15 && km[1] < 0.45)) err('forme', `taille de case inattendue : ${Math.round(km[0] * 1000)} × ${Math.round(km[1] * 1000)} m`);
+  if (R.bad) err('écoulement', `${R.bad} case(s) dont le trajet tourne en rond ou se perd`);
+  // zone : chaque case de la zone a une arrivée ; rien à Gaza ; rien hors du cadre du projet
+  const key = { [MED]: 'M', [DEAD]: 'D', [RED]: 'R', [OUT]: 'X' }, km2 = { M: 0, D: 0, R: 0, X: 0 }; let zoneCells = 0, lost = 0, gaza = 0, outBox = 0;
+  for (let r = 0; r < g.rows; r++) { const k = cellKm(g, r), a = k[0] * k[1]; for (let c = 0; c < g.cols; c++) { const i = r * g.cols + c; if (!R.zone[i]) continue; zoneCells++;
+    const [la, lo] = centerOf(g, i); if (inGaza(la, lo)) gaza++; if (!inBox(la, lo)) outBox++;
+    const l = key[R.label[i]]; if (!l) { lost++; continue; } km2[l] += a; } }
+  const total = km2.M + km2.D + km2.R + km2.X;
+  if (!zoneCells) err('zone', 'zone couverte vide');
+  if (lost) err('écoulement', `${lost} case(s) de la zone sans arrivée`);
+  if (gaza) err('zone', `${gaza} case(s) de la zone dans la bande de Gaza`);
+  if (outBox) err('zone', `${outBox} case(s) de la zone hors du cadre du projet`);
+  if (rules.km2 && (total < rules.km2[0] || total > rules.km2[1])) err('zone', `surface couverte ${Math.round(total)} km², attendu entre ${rules.km2[0]} et ${rules.km2[1]}`);
+  for (const p of rules.inside || []) { const i = cellAt(g, p.lat, p.lon); if (i < 0 || !R.zone[i]) err('zone', `${p.name} devrait être dans la zone couverte`); }
+  for (const p of rules.outside || []) { const i = cellAt(g, p.lat, p.lon); if (i >= 0 && R.zone[i]) err('zone', `${p.name} ne devrait pas être dans la zone couverte`); }
+  for (const [k, min] of Object.entries(rules.minShare || {})) if (total && km2[k] / total < min) err('couverture', `${RAIN_END[k]} : ${(km2[k] / total * 100).toFixed(1)} % de la zone, plancher ${min * 100} %`);
+  for (const [k, max] of Object.entries(rules.maxShare || {})) if (total && km2[k] / total > max) err('couverture', `${RAIN_END[k]} : ${(km2[k] / total * 100).toFixed(1)} % de la zone, plafond ${max * 100} %`);
+  // sentinelles : des gouttes dont on connaît l'arrivée
+  const drops = [];
+  for (const s of rules.sentinels || []) {
+    const d = dropAt(R, s.lat, s.lon);
+    if (!d) { err('sentinelle', `${s.name} : hors de la zone couverte ou trajet perdu`); continue; }
+    drops.push(`${s.name} → ${RAIN_END[d.end]} (${Math.round(d.km)} km${d.names.length ? ' ; ' + d.names.join(' ← ') : ''})`);
+    if (d.end !== s.to) err('sentinelle', `${s.name} : la goutte arrive à « ${RAIN_END[d.end]} », attendu « ${RAIN_END[s.to]} »`);
+    else if (s.via && !d.names.some(n => new RegExp(s.via).test(n))) err('sentinelle', `${s.name} : le trajet devrait passer par « ${s.via} » (noms trouvés : ${d.names.join(', ') || 'aucun'})`);
+    if (s.maxKm && d.km > s.maxKm) warn('sentinelle', `${s.name} : trajet de ${Math.round(d.km)} km, plus long qu'attendu (${s.maxKm} km)`);
+  }
+  // נחלים : noms en hébreu seulement (la carte est en hébreu)
+  const st = data.streams || [];
+  for (const x of st) { if (!HE.test(x.n || '') || AR.test(x.n) || /[A-Za-z]/.test(x.n) || x.n.length > 60) err('langue', 'nom de נחל pas en hébreu : ' + JSON.stringify(x.n));
+    if (!Array.isArray(x.r) || x.r.some(run => !Number.isInteger(run[0]) || run[0] < 0 || run[0] >= g.size || /[^0-7]/.test(run[1] || ''))) err('forme', 'tracé de נחל mal formé : ' + x.n); }
+  if (new Set(st.map(x => x.n)).size !== st.length) err('forme', 'nom de נחל en double');
+  if (rules.minStreams && st.length < rules.minStreams) err('couverture', `${st.length} נחלים nommés, plancher ${rules.minStreams}`);
+  // ligne de partage des eaux
+  let divKm = 0; for (const line of data.divide || []) for (let k = 1; k < line.length; k++) { const a = line[k - 1], b = line[k]; if (cellAt(g, b[0], b[1]) < 0 && !(b[0] >= g.s && b[0] <= g.n && b[1] >= g.w && b[1] <= g.e)) err('forme', 'ligne de partage hors de la grille'); divKm += distM({ lat: a[0], lon: a[1] }, { lat: b[0], lon: b[1] }) / 1000; }
+  if (rules.minDivideKm && divKm < rules.minDivideKm) err('couverture', `ligne de partage des eaux : ${Math.round(divKm)} km, plancher ${rules.minDivideKm}`);
+  // poids livré au téléphone
+  const gz = Math.round(gzipSync(JSON.stringify(data)).length / 1024);
+  if (rules.maxGzipKb && gz > rules.maxGzipKb) err('poids', `fichier trop lourd : ${gz} Ko compressé, plafond ${rules.maxGzipKb}`);
+  // régression : la mer d'arrivée ne doit pas changer en masse d'une version à l'autre
+  let changed = null;
+  if (base?.flow && base?.grid) { try { const B = openRain(base);
+    if (B.g.rows === g.rows && B.g.cols === g.cols && B.g.s === g.s && B.g.w === g.w) { let n = 0, both = 0; for (let i = 0; i < g.size; i++) if (R.zone[i] && B.zone[i]) { both++; if (R.label[i] !== B.label[i]) n++; }
+      changed = both ? n / both : 0; if (changed > (rules.maxChange ?? 0.03)) err('régression', `${(changed * 100).toFixed(1)} % des cases changent de mer d'arrivée (seuil ${(rules.maxChange ?? 0.03) * 100} %)`); else if (changed > 0.005) warn('régression', `${(changed * 100).toFixed(1)} % des cases changent de mer d'arrivée`); }
+    else warn('régression', 'grille différente de la version précédente : pas de comparaison'); } catch { warn('régression', 'version précédente illisible'); } }
+  const pct = k => total ? (km2[k] / total * 100).toFixed(1) + ' %' : '?';
+  return out({ 'surface couverte (km²)': Math.round(total), 'הים התיכון': pct('M'), 'ים המלח': pct('D'), 'ים סוף': pct('R'), 'sortie du cadre': pct('X'), 'נחלים nommés': st.length, 'ligne de partage (km)': Math.round(divKm), 'poids compressé (Ko)': gz,
+    'case (m)': `${Math.round(km[0] * 1000)} × ${Math.round(km[1] * 1000)}`, ...(changed != null ? { 'cases changées': (changed * 100).toFixed(2) + ' %' } : {}), drops });
+}
+export function reportRain(x) {
+  const L = ['', '### 💧 לאן זורם הגשם (modèle calculé)', '', Object.entries(x.stats).filter(([k]) => k !== 'drops').map(([k, v]) => `${k} : ${v}`).join(' · ')];
+  if (x.stats.drops?.length) L.push('', '**Gouttes de contrôle**', '', ...x.stats.drops.map(d => '- ' + d));
+  L.push('', x.errors.length ? '**❌ Erreurs**' : '✅ aucun défaut', '', ...x.errors.slice(0, 60).map(e => `- [${e.c}] ${e.m}`));
+  if (x.warnings.length) L.push('', '**⚠️ À relire**', '', ...x.warnings.slice(0, 40).map(e => `- [${e.c}] ${e.m}`));
+  return L.join('\n') + '\n';
+}
+// null = pas encore construit (seulement quand on ne demande pas ce calque en particulier)
+export function auditRainFile({ base = null, required = false } = {}) {
+  if (!existsSync(new URL(RAIN_FILE, ROOT))) return required ? { layer: 'rain', errors: [{ c: 'forme', m: 'fichier absent : ' + RAIN_FILE }], warnings: [], stats: {} } : null;
+  return auditRain(readJson(RAIN_FILE), { base: base ? readBase(base, RAIN_FILE) : null });
+}
+
 // ---------- rapport ----------
 export function report(results) {
   const R = Object.keys(REGIONS), L = [];
@@ -232,7 +313,7 @@ export function auditAll({ layers = Object.keys(LAYERS), base = null } = {}) {
 export async function auditLive(baseUrl, { tries = 4, wait = 60000 } = {}) {
   const { createHash } = await import('node:crypto');
   const sha = b => createHash('sha256').update(b).digest('hex').slice(0, 12);
-  const files = [...Object.values(LAYERS).map(l => l.file.replace(/^public\//, '')), 'map.html', 'sw.js'];
+  const files = [...Object.values(LAYERS).map(l => l.file.replace(/^public\//, '')), ...(existsSync(new URL(RAIN_FILE, ROOT)) ? ['rain/rain.json', 'rain/rain-core.js'] : []), 'map.html', 'sw.js'];
   let bad = [];
   for (let t = 0; t < tries; t++) {
     bad = [];
@@ -267,7 +348,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n### Site en ligne\n\n${bad.length ? bad.map(b => '- ❌ ' + b).join('\n') : '✅ à jour'}\n`);
     if (process.argv.includes('--live-only')) process.exit(bad.length ? 1 : 0);
   }
-  const layer = arg('layer'), results = auditAll({ layers: layer ? [layer] : undefined, base: arg('base') }), md = report(results);
+  const layer = arg('layer'), results = layer === 'rain' ? [] : auditAll({ layers: layer ? [layer] : undefined, base: arg('base') });
+  const rain = !layer || layer === 'rain' ? auditRainFile({ base: arg('base'), required: layer === 'rain' }) : null;
+  const md = (results.length ? report(results) : '') + (rain ? reportRain(rain) : '');
+  if (rain) results.push(rain);
   console.log(md);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
   if (arg('out')) writeFileSync(arg('out'), md);
