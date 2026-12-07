@@ -1,0 +1,34 @@
+name: Sonde des fonds de carte (temporaire)
+on:
+  push:
+    branches: [claude/fond-carte]
+    paths: [.github/workflows/tile-probe.yml]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p probe && cd probe
+          R="Referer: https://lebrati58.github.io/moreh-derech-next/map.html"
+          UA="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"
+          g(){ code=$(curl -s -m 30 -A "$UA" -H "$R" -o "$1" -w '%{http_code} %{content_type} %{size_download}' "$2"); echo "$1 $code $2" | tee -a report.txt; }
+          E=https://server.arcgisonline.com/ArcGIS/rest/services
+          g lightgray-11.png "$E/Canvas/World_Light_Gray_Base/MapServer/tile/11/835/1223"
+          g lightgray-15.png "$E/Canvas/World_Light_Gray_Base/MapServer/tile/15/13361/19578"
+          g lightgray-8.png "$E/Canvas/World_Light_Gray_Base/MapServer/tile/8/104/152"
+          g darkgray-11.png "$E/Canvas/World_Dark_Gray_Base/MapServer/tile/11/835/1223"
+          g imagery-11.jpg "$E/World_Imagery/MapServer/tile/11/835/1223"
+          g terrain-11.jpg "$E/World_Terrain_Base/MapServer/tile/11/835/1223"
+          g relief-11.jpg "$E/World_Shaded_Relief/MapServer/tile/11/835/1223"
+          g topo-11.jpg "$E/World_Topo_Map/MapServer/tile/11/835/1223"
+          g street-11.jpg "$E/World_Street_Map/MapServer/tile/11/835/1223"
+          g carto-11.png "https://a.basemaps.cartocdn.com/rastertiles/voyager_nolabels/11/1223/835.png"
+          g carto-light-11.png "https://a.basemaps.cartocdn.com/light_nolabels/11/1223/835.png"
+          g ofm-style.json "https://tiles.openfreemap.org/styles/liberty"
+          g ofm-tilejson.json "https://tiles.openfreemap.org/planet"
+          g osm-11.png "https://tile.openstreetmap.org/11/1223/835.png"
+          cd .. && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe && git commit -qm "sonde des fonds" && git push origin HEAD:claude/fond-carte
