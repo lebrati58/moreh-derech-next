@@ -8,8 +8,10 @@
   var HERE = (document.currentScript && document.currentScript.src) || '';
   var BASE = HERE.replace(/[^/]*$/, '');
   var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/';
-  var TILES = ESRI + '{z}/{y}/{x}'; // attention : ordre z/y/x chez Esri ; niveau natif maximal 16
-  var ATTR = '© <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, HERE, Garmin · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+  // Essai demandé par Lionel (2026-12-08) : vue satellite (Esri « World Imagery », sans clé, sans aucun nom). Le fond gris reste disponible par tileUrl().
+  var SAT = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/';
+  var TILES = SAT + '{z}/{y}/{x}'; // attention : ordre z/y/x chez Esri
+  var ATTR = '© <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, Maxar, Earthstar Geographics · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
   // rang → [zoom mini, zoom maxi] ; 0 pays · 1 grande ville · 2 ville · 3 petite ville · 4 village · 5 quartier, hameau
   var ZOOM = { 0: [5, 7], 1: [7, 22], 2: [8, 22], 3: [10, 22], 4: [12, 22], 5: [14, 22] };
   var SIZE = { 0: 15, 1: 15, 2: 14, 3: 13, 4: 12, 5: 11 };
@@ -23,7 +25,9 @@
       'text-shadow:0 0 3px #050a1f,0 0 3px #050a1f,0 0 5px #050a1f,0 1px 2px #050a1f}' +
       '.md-hl.r0{letter-spacing:.14em;font-weight:800;color:#c9d2f5;opacity:.9}.md-hl.r4,.md-hl.r5{font-weight:600;color:#d3daf5}' +
       'body.map-light .md-hl,.md-hl-light .md-hl{color:#1b2440;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 1px 2px #fff}' +
-      'body.map-light .md-hl.r0,.md-hl-light .md-hl.r0{color:#4a5270}';
+      'body.map-light .md-hl.r0,.md-hl-light .md-hl.r0{color:#4a5270}' +
+      // photo satellite : jamais d'inversion des couleurs (le mode nuit des pages inverse le fond) ; juste un peu assombrie la nuit pour garder les noms lisibles
+      '.leaflet-container .md-sat{filter:brightness(.74) saturate(.9)!important}body.map-light .leaflet-container .md-sat,.md-hl-light .md-sat{filter:none!important}';
     document.head.appendChild(s);
   }
   function load() {
@@ -71,7 +75,7 @@
   // Fond + noms. opts : maxZoom, className (ex. « osm-dark »), extra (suite du texte des sources), light (page claire), labels:false pour le fond seul.
   function base(map, opts) {
     opts = opts || {};
-    var t = L.tileLayer(TILES, { maxZoom: opts.maxZoom || 19, maxNativeZoom: 16, className: opts.className || '', attribution: ATTR + (opts.extra ? ' · ' + opts.extra : '') }).addTo(map);
+    css(); var t = L.tileLayer(TILES, { maxZoom: opts.maxZoom || 19, maxNativeZoom: 17, className: ((opts.className || '') + ' md-sat').trim(), attribution: ATTR + (opts.extra ? ' · ' + opts.extra : '') }).addTo(map);
     if (opts.labels !== false) t.mdLabels = labels(map, opts);
     return t;
   }
