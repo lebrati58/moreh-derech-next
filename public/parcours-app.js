@@ -83,7 +83,7 @@
     if (!window.L || !GP) { if (map) { map.remove(); map = null; } return; }
     if (map) { map.remove(); map = null; }
     map = L.map('map', { zoomControl: true, attributionControl: true, tap: true });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'osm-dark', attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Wikidata' }).addTo(map);
+    MDHeMap.base(map, { maxZoom: 18, className: 'osm-dark', extra: 'Wikidata' }); // fond sans noms + noms en hébreu seulement
     layers = L.layerGroup().addTo(map);
     const line = L.polyline(T.route.geometry, { color: '#ffd878', weight: 5, opacity: .9, dashArray: T.route.status === 'verified' ? null : '10 8' }).addTo(layers);
     markers = T.stops.map((s, i) => s.coord ? L.marker([s.coord.lat, s.coord.lon], { icon: pin(i, ''), keyboard: false, title: s.name }).addTo(layers).on('click', () => { if (parse().sub === 'study') go(`#/t/${T.id}/study/${i}`); }) : null);

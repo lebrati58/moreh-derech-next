@@ -143,7 +143,7 @@
     if (!window.L) return;
     const L = window.L;
     map = L.map('map', { zoomControl: true, attributionControl: true });
-    if (!window.MDH_NOTILES) L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'osm-dark', attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · OSRM · Wikidata' }).addTo(map);
+    if (!window.MDH_NOTILES) MDHeMap.base(map, { maxZoom: 18, className: 'osm-dark', extra: 'OSRM · Wikidata' });
     const line = L.polyline(R.route.geometry, { color: '#ffd878', weight: 5, opacity: .85 }).addTo(map);
     map.fitBounds(line.getBounds(), { padding: [18, 18] });
     lay = { pins: {}, trg: L.layerGroup().addTo(map) };

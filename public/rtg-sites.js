@@ -50,7 +50,7 @@
  fetch('rtg/sites.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(d=>{
   data=d;const c=d.coverage;$('totals').textContent=`${c.groups} קבוצות · ${c.associatedDocuments} מקורות משויכים · ${c.sourceCheckedCoordinates} נקודות מפורסמות שנבדקו · תוכן מאומת במלואו: ${c.fullyAuditedContent}`;
   for(const r of c.regions){const o=document.createElement('option');o.value=r.id;o.textContent=r.label+' ('+r.groups+')';$('region').append(o);}
-  if(typeof L!=='undefined'){map=L.map('map',{scrollWheelZoom:false}).setView([31.6,35],7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:18}).addTo(map);markers=L.layerGroup().addTo(map);}
+  if(typeof L!=='undefined'){map=L.map('map',{scrollWheelZoom:false}).setView([31.6,35],7);MDHeMap.base(map,{maxZoom:18,light:true});markers=L.layerGroup().addTo(map);}
   $('search').oninput=draw;$('region').onchange=draw;window.addEventListener('hashchange',route);
   const doc=new URLSearchParams(location.search).get('doc');if(doc&&!location.hash){const s=data.sites.find(s=>s.sources.some(d=>d.id===doc));if(s){location.hash='/s/'+s.id;return;}}
   route();
