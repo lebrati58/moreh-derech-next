@@ -372,7 +372,7 @@ Sélection partielle, lue sur le texte extrait et non sur les pages mises en pag
 
 ## 7 décembre 2026, 5e passage — תל חברון (תל רומיידה)
 
-Passage automatique du 7 décembre 2026, vers 20 h 40 UTC. La PR #156 ayant été fusionnée, la branche `claude/rtg-quotidien` a été recréée depuis `main` et une nouvelle PR est ouverte.
+Passage automatique du 7 décembre 2026, vers 20 h 40 UTC. La PR #156 ayant été fusionnée, la branche `claude/rtg-quotidien` a été recréée depuis `main` et une nouvelle PR est ouverte (#165).
 
 ### Choix du lieu
 
