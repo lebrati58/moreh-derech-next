@@ -28,7 +28,7 @@ await new Promise(r => server.listen(0, r));
 const base = `http://127.0.0.1:${server.address().port}/`;
 if (OUT) await mkdir(OUT, { recursive: true });
 const json = async f => JSON.parse(await readFile(join(ROOT, f), 'utf8'));
-const D = { graves: await json('graves/graves.json'), museums: await json('museums/museums.json'), swim: await json('swim/swim.json'), coffee: await json('coffee/coffee.json'), memorials: await json('memorials/memorials.json') };
+const D = { graves: await json('graves/graves.json'), museums: await json('museums/museums.json'), swim: await json('swim/swim.json'), coffee: await json('coffee/coffee.json'), memorials: await json('memorials/memorials.json'), antiq: await json('antiq/antiq.json') };
 
 const browser = await chromium.launch({ executablePath: exe });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'he-IL', timezoneId: 'Asia/Jerusalem' });
@@ -67,7 +67,7 @@ const pick = (places, pred) => places.find(pred) || null;
 await page.goto(base + 'map.html?mode=guided');
 await page.waitForSelector('#loading.gone');
 await page.waitForTimeout(600);
-for (const k of ['graves', 'museums', 'swim', 'coffee', 'memorials']) ok(await page.locator(`#layers [data-layer="${k}"]`).count() === 1, `barre des calques : bouton ${k}`);
+for (const k of ['graves', 'museums', 'swim', 'coffee', 'memorials', 'antiq']) ok(await page.locator(`#layers [data-layer="${k}"]`).count() === 1, `barre des calques : bouton ${k}`);
 
 // ---------- קברים ----------
 { const P = D.graves.places, rx = /(\d+) קברים/;
@@ -173,6 +173,34 @@ for (const k of ['graves', 'museums', 'swim', 'coffee', 'memorials']) ok(await p
     ok((await page.locator('#sheet').innerText()).includes('אין עדיין הסבר'), `אנדרטאות : « ${bare.n.he} » sans source → la fiche le dit, rien n'est inventé`);
     await page.evaluate(() => { document.getElementById('closeSheet')?.click(); location.hash = ''; }); await page.waitForTimeout(250); }
   await page.click('[data-layer="memorials"]'); }
+
+// ---------- עתיקות ----------
+{ const P = D.antiq.places, rx = /(\d+) אתרי עתיקות/;
+  await page.locator('[data-layer="antiq"]').scrollIntoViewIfNeeded(); await page.click('[data-layer="antiq"]');
+  ok(await waitNum(rx, P.length) === P.length, `עתיקות : compteur ${await num(rx)} = ${P.length} lieux du fichier`);
+  const types = Object.keys(D.antiq.counts);
+  ok(await page.locator('#poiBar_antiq [data-pt]').count() === types.length, `עתיקות : ${types.length} filtres par nature`);
+  const big = types.sort((a, b) => D.antiq.counts[b] - D.antiq.counts[a])[0];
+  await page.click(`#poiBar_antiq [data-pt="${big}"]`);
+  ok(await waitNum(rx, P.length - D.antiq.counts[big]) === P.length - D.antiq.counts[big], `עתיקות : filtre « ${big} » éteint → le compteur baisse d’autant`);
+  await page.click(`#poiBar_antiq [data-pt="${big}"]`); await waitNum(rx, P.length);
+  await shot('antiq');
+  const rich = pick(P, p => p.wk?.x && p.wk?.img) || pick(P, p => p.wk?.x);
+  for (const p of [rich, pick(P, p => p.per), pick(P, p => region(p.lat, p.lon) === 'yesha'), pick(P, p => region(p.lat, p.lon) === 'golan'), pick(P, p => p.id[0] === 'q'), pick(P, p => !p.wk && !p.f?.desc)].filter(Boolean)) await checkSheet('antiq', p);
+  if (rich) { await page.evaluate(k => { location.hash = '#p=' + encodeURIComponent(k); }, 'antiq:' + rich.id); await page.waitForTimeout(900);
+    const body = await page.locator('#sheet').innerText();
+    ok(body.includes('דוחות חפירה') && body.includes('חדשות ארכיאולוגיות'), `עתיקות : la fiche de « ${rich.n.he} » renvoie vers les rapports de fouille de רשות העתיקות`);
+    await shot('antiq-fiche');
+    await page.evaluate(() => { document.getElementById('closeSheet')?.click(); location.hash = ''; }); await page.waitForTimeout(250); }
+  const per = pick(P, p => p.per);
+  if (per) { await page.evaluate(k => { location.hash = '#p=' + encodeURIComponent(k); }, 'antiq:' + per.id); await page.waitForTimeout(900);
+    ok((await page.locator('#sheet').innerText()).includes(per.per[0]), `עתיקות : « ${per.n.he} » affiche sa période (${per.per.join(', ')})`);
+    await page.evaluate(() => { document.getElementById('closeSheet')?.click(); location.hash = ''; }); await page.waitForTimeout(250); }
+  const bare = pick(P, p => !p.wk && !p.f?.desc);
+  if (bare) { await page.evaluate(k => { location.hash = '#p=' + encodeURIComponent(k); }, 'antiq:' + bare.id); await page.waitForTimeout(900);
+    ok((await page.locator('#sheet').innerText()).includes('אין עדיין הסבר'), `עתיקות : « ${bare.n.he} » sans source → la fiche le dit, rien n'est inventé`);
+    await page.evaluate(() => { document.getElementById('closeSheet')?.click(); location.hash = ''; }); await page.waitForTimeout(250); }
+  await page.click('[data-layer="antiq"]'); }
 
 await browser.close(); server.close();
 const fails = errors.filter(e => e.startsWith('ASSERT')), js = errors.filter(e => !e.startsWith('ASSERT'));
