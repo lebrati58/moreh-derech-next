@@ -97,6 +97,13 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - Faits de cours repris sans rien ajouter (rotonde et édicule, Hélène, parvis, cour couverte par les croisés) : source « סיור כנסיות ».
 - Accueil : carte « כנסיית הקבר בתלת-ממד » sous Jérusalem 3D (4 langues, tous les modes). SW v144. `tests/sepulchre.test.mjs` (6 tests), `npm run e2e:sepulchre` (15 vérifications, S24 + ordinateur).
 - 🟡 Testé en navigateur (360×780 + 1280×800), pas sur un vrai téléphone.
+### 2026-12-06 — ♨️ Sources chaudes : עין ג'ונס et עין אל-מקלה (Claude) — branche `claude/eaux-chaudes-golan`
+Lionel a envoyé une liste de 7 points d'eau chaude (capture Instagram @israelin360) : « sûr qu'il y a tout ? ». Vérification sur la version en ligne : 4 avaient déjà leur fiche ♨️ (מאגר עורבים, מאגר בנטל, גב גבר, חמת טבריה) ; 2 étaient sur la carte comme sources ordinaires, sans mention d'eau chaude ; 1 n'a pas de point à elle.
+- Ajoutés dans `content/swim-hot.json`, rattachés à leur point OpenStreetMap : **עין ג'ונס (עין א-ריח)**, avec l'avertissement « fermé pour travaux depuis le 31.8.2026 », et **עין אל-מקלה (״המחבת״)**, 52°, marquée « pas un lieu de baignade ». Chaque fait vient des sources listées dans la fiche (למטייל, מאקו, חדשות 12, ישראל היום, המכלול). 14 fiches chaudes.
+- `tools/swim-hot.mjs` : `"bath": 0` dans une fiche = on ne s'y baigne pas ; le lieu reste sur la carte pour le guide.
+- **Pas ajouté : « הנחל החם » au sud de עינות קדם.** Seule source : la publication Instagram, pour un accès à pied dans une zone de dolines. La carte a déjà עינות קדם avec sa fiche et l'avertissement. À ajouter seulement avec une source publiée.
+- Les détails pratiques de la publication non confirmés ailleurs (horaires du tuyau de מאגר בנטל, date de réouverture de עין ג'ונס) ne sont pas repris.
+
 ### 2026-12-03 — Carte : ♨️ sources chaudes dans le calque רחצה (Claude)
 - Demande de Lionel (capture d'un post Facebook « מעיינות חמים ») : ajouter ces lieux avec la mention « chaud ».
 - `content/swim-hot.json` : 12 fiches écrites à la main (מאגר בנטל, מאגר עורבים, עין גופרה, גן לאומי חמת טבריה, חמי טבריה, חמת גדר, חמי געש, גן השלושה, נחל הקיבוצים, גב גבר, עינות קדם, חמאם צאלים). Chaque fait vient d'une source listée dans la fiche. Le post Facebook n'est pas une source : il a seulement donné la liste.
