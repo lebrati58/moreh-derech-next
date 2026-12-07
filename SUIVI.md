@@ -32,6 +32,12 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-08 — 🛰️ Fond de carte : essai en vue satellite (Claude) — branche `claude/fond-satellite`
+Lionel n'aime pas le fond gris Esri posé en réparation (PR #164) et demande d'essayer le satellite ; il pense avoir un compte Google Cloud (piste Google Maps à instruire ensuite : clé limitée au site, plafond de quota, vérifier noms et frontières sur de vraies tuiles).
+- `public/he-labels.js` (`?v=3`) : fond **Esri « World Imagery »** (photo satellite, sans clé, sans aucun nom), niveau natif maximal 17. La classe `md-sat` empêche l'inversion des couleurs du mode nuit (les pages inversent le fond) : photo seulement un peu assombrie la nuit, intacte en mode jour. Les noms en hébreu ne changent pas. La carte drapée de Jérusalem 3D reste sur le fond gris.
+- Même réserve que pour le fond gris : Esri ne garantit pas par écrit l'accès sans clé.
+- Tests : `tests/labels.test.mjs`, `tests/map-layers-browser.mjs` (141 contrôles) verts ; filtre contrôlé dans le navigateur (`brightness`, pas `invert`). **Tuiles réelles non vues d'ici : à regarder sur un vrai téléphone.**
+
 ### 2026-12-07 — 🈯 Fiches 3D en hébreu : plus de nom en français sous le titre (Claude) — branche `claude/fiche-3d-une-langue`
 Décision de Lionel (« oui enlève ») : règle « une seule langue par écran ».
 - `public/sites3d/app.js` et `public/jerusalem3d/app.js` : en hébreu, la ligne `altname` (nom français sous le titre) n'est plus affichée. Dans les trois autres langues, le nom hébreu reste sous le titre (non demandé, non retiré).

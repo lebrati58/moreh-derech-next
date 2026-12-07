@@ -14,7 +14,8 @@ test('chaque page à carte charge he-labels.js', () => {
 });
 test('le fond choisi est un fond sans noms', () => {
   const src = readFileSync('public/he-labels.js', 'utf8');
-  assert.match(src, /World_Light_Gray_Base/);
+  assert.match(src, /World_Imagery|World_Light_Gray_Base/);
+  assert.match(src, /md-sat\{filter:brightness/, 'la photo satellite ne doit jamais être inversée en mode nuit');
   // CARTO exige une clé depuis le 25/09/2026 : sans clé, chaque tuile est marquée « API KEY REQUIRED »
   for (const f of ['public/he-labels.js', 'public/jerusalem3d/app.js']) assert.ok(!/basemaps\.cartocdn\.com/.test(readFileSync(f, 'utf8')), f + ' charge encore le fond CARTO sans clé');
 });
