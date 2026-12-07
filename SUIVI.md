@@ -32,6 +32,17 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-08 — 🌍 Fond Google Maps au choix sur la carte (Claude) — branche `claude/google-maps`
+Demande de Lionel : « mettre Google Maps dans la carte ». Il garde la clé pour lui : elle est dans le secret GitHub `GOOGLE_MAPS_API_KEY`, jamais dans le dépôt.
+- `public/gmaps-base.js` + bouton 🌍 « מפת גוגל » dans `map.html`, à côté du ☀️ : remplace le fond Esri par Google Maps (plan), et un second appui revient au fond habituel. Choix mémorisé (`mdl_map_google`). Éteint par défaut : aucun appel à Google, donc aucun coût, tant que l'élève n'allume pas le bouton.
+- **Aucun texte de Google n'est affiché** (style `labels: off`) : la règle « aucun mot en arabe sur la carte » reste tenue, les noms sont toujours ceux de `he-labels.js`.
+- Clé : `public/gmaps-key.js` est vide dans le dépôt ; `tools/write-gmaps-key.mjs` l'écrit au déploiement (`pages.yml`, job `deploy`). Sans secret, le bouton reste caché et rien ne change.
+- Clé refusée ou Google injoignable : retour automatique au fond habituel.
+- Bibliothèque copiée en local : `public/vendor/googlemutant/` (Leaflet.GoogleMutant 0.16.0). Le script de Google lui-même vient forcément de `maps.googleapis.com`.
+- Tests : `npm run test:gmaps` (5) et `npm run e2e:gmaps` (20 contrôles, téléphone simulé) verts. 🟡 **Le vrai rendu Google n'a pas été vu** : Google est injoignable depuis l'environnement de travail et je n'ai pas la clé ; les tests navigateur utilisent des doublures. À regarder sur un vrai téléphone (mode nuit et mode clair, zone de חברון).
+- ⛔ Côté Google Cloud (Lionel) : restriction « Websites » `https://lebrati58.github.io/moreh-derech-next/*`, API limitée à Maps JavaScript API, plafond de quota conseillé. Seule la carte `map.html` a le bouton ; les autres cartes (parcours, רט״ג, hadracha) gardent le fond habituel.
+- Ne touche pas à `he-labels.js` (la PR #166 « fond satellite » le modifie). Service worker : v164.
+
 ### 2026-12-07 — 🈯 Fiches 3D en hébreu : plus de nom en français sous le titre (Claude) — branche `claude/fiche-3d-une-langue`
 Décision de Lionel (« oui enlève ») : règle « une seule langue par écran ».
 - `public/sites3d/app.js` et `public/jerusalem3d/app.js` : en hébreu, la ligne `altname` (nom français sous le titre) n'est plus affichée. Dans les trois autres langues, le nom hébreu reste sous le titre (non demandé, non retiré).

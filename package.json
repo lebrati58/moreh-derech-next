@@ -19,6 +19,8 @@
     "e2e:solo": "node tests/solo-browser.mjs screens-solo",
     "test:map": "node --test tests/map.test.mjs",
     "test:labels": "node --test tests/labels.test.mjs",
+    "test:gmaps": "node --test tests/gmaps.test.mjs",
+    "e2e:gmaps": "node tests/gmaps-browser.mjs screens-gmaps",
     "build:labels": "node tools/build-labels.mjs",
     "e2e:map": "node tests/map-browser.mjs screens-map",
     "e2e:journey": "node tests/journey-browser.mjs screens-journey",
