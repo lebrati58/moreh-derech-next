@@ -1,12 +1,19 @@
 # Fiches רט״ג quotidiennes — journal
 
-Règle fixée par Lionel le 4 décembre 2026 : **une fiche רט״ג par jour**, jamais plusieurs. Une seule branche (`claude/rtg-quotidien`) et une seule PR qui s'allonge ; Lionel la met en ligne en disant « yallah ».
+Règle fixée par Lionel le 4 décembre 2026 (« une fiche רט״ג par jour »), accélérée par lui le 7 décembre 2026 : **six passages par jour, une seule fiche de lieu par passage**. Le niveau de preuve ne change pas. Une seule branche (`claude/rtg-quotidien`) et une seule PR qui s'allonge ; Lionel la met en ligne en disant « yallah ».
 
 Même format et même niveau de preuve que le lot 14 ([Mamshit et Hérodion](mamshit-herodium-brochures.md)) : cinq repères, un conseil, trois stations, trois exercices ouverts (niveaux 1, 2, 3). Chaque fait porte la page physique du PDF et une citation exacte. Seule la sélection publiée est contrôlée : aucun audit intégral du document (`fullyAudited: false`).
 
 Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la carte). Un lieu est « fait » quand un de ses documents porte `"fx": true`.
 
 ## Lieux en attente dans la PR
+
+| Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
+| --- | --- | --- | --- | --- | --- |
+| 7 décembre 2026 (2e passage) | שמורת טבע עין גדי (carte : `exam:judean_desert:ein_gedi_synagogue`) | `rtg-sites.html#/s/ein-gedi` · `content/rtg/facts/d5f1465bbdfb.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2022/01/en-gedi-heb.pdf) · [page de la réserve](https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A2%D7%99%D7%9F-%D7%92%D7%93%D7%99/) · [page des antiquités](https://www.parks.org.il/reserve-park/engedi/) | 1 et 2 (PDF de 2 pages) | `d5f1465bbdfbc716681554a4abf7884300f433f23b8a5e81330fe1e5ac7c1bec` (1 384 425 octets) |
+| 7 décembre 2026 (3e passage) | גן לאומי קיסריה (carte : `exam:coast:caesarea_herod` et `exam:coast:caesarea_palace`) | `rtg-sites.html#/s/caesarea` · `content/rtg/facts/56fe96942b3a.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/09/Caesarea.pdf) · [page du site](https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%A7%D7%99%D7%A1%D7%A8%D7%99%D7%94/) | 1 et 2 (PDF de 2 pages) | `56fe96942b3aecfdd5b5d8661598e8e79be9f86b8943ed62199b1778434e33e9` (3 987 936 octets) |
+
+## Lieux déjà en ligne (PR #148, fusionnée le 7 décembre 2026)
 
 | Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
 | --- | --- | --- | --- | --- | --- |
@@ -169,12 +176,141 @@ Non repris non plus : le barrage sur le נחל חברון (cours seul), la profo
 
 Sélection partielle : l'histoire des couches, les autres stations du parcours et les consignes ne sont pas contrôlées. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
 
+## 7 décembre 2026, 2e passage — עין גדי
+
+Passage automatique du 7 décembre 2026, vers 9 h UTC (11 h en Israël). La PR #148 ayant été fusionnée, la branche `claude/rtg-quotidien` a été recréée depuis `main`.
+
+### Choix du lieu
+
+- Le premier lieu non fait de la liste était **ראש פינה** : écarté (voir « Lieux sans source officielle »).
+- Le suivant, **עין גדי — בית הכנסת העתיק ותולדות היישוב**, a une brochure officielle dont עין גדי est le sujet (`d5f1465bbdfb`, « דפדפת שמורת טבע עין גדי »). Elle traite l'histoire du site, la synagogue antique et ses inscriptions. Les autres documents rattachés automatiquement (articles de magazine, rapport, livret de 16 pages « יוצאים לטיול ») n'ont pas été utilisés et leurs liens n'ont pas été touchés.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session (essai du jour : 403). La brochure n'est pas dans le Drive en fichier séparé (seulement dans `RTG_Partie_11_sur_14.zip`).
+- Le texte lu est celui sorti par `rtg-text-out` le 6 décembre 2026 ([exécution 47622530250](https://github.com/lebrati58/moreh-derech-next/actions/runs/47622530250)) : PDF téléchargé depuis parks.org.il, 1 384 425 octets, 2 pages, SHA-256 identique à l'inventaire. Le texte a été repris aujourd'hui dans les annotations de cette exécution.
+- **Limite de lecture :** seul le texte extrait a été lu ; les pages n'ont **pas été vues en image** (méthode `manual_read_of_extracted_official_pdf_text`, comme נבי סמואל). Cette brochure a beaucoup de colonnes et une frise : dans le texte extrait, les lignes de blocs voisins se mélangent et les chiffres sont parfois déplacés. Seules des phrases dont l'ordre est clair ont été retenues, et aucun nombre sauf 1965.
+- Un script a vérifié que chaque citation, chaque nom de station et chaque détail des repères figure dans le texte de sa page. Les espaces doubles et les retours à la ligne du texte extrait sont ramenés à un seul espace avant la comparaison ; rien d'autre n'est modifié.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Vestiges les plus anciens : temple de l'époque chalcolithique au-dessus de la source de עין גדי ; culte probablement lié à l'eau ; objets de la grotte du trésor de נחל משמר probablement liés au temple, exposés au Musée d'Israël | 1 | « המקדש הוקם מעל מעיין עין גדי, על כתף » |
+| **Selon le récit biblique**, David s'y cache en fuyant Saül ; la brochure précise qu'aucune trouvaille archéologique ne le confirme | 1 | « אך אין כל ממצא ארכאולוגי המאשר זאת » |
+| Les rois hasmonéens en font une ville centrale et un domaine royal ; tour-forteresse au sommet de תל גורן ; agriculture irriguée (terrasses, bassins, aqueducs) | 1 | « מתקופה זו נמצאו בפסגת תל גורן שרידים של מצודת מגדל שנועדה להגן על האחוזה » |
+| Dattes, mais surtout plantes à parfum et médicinales ; l'identité de l'אפרסמון n'est pas établie avec certitude ; parfum tiré de la résine | 1 | « אך המוניטין המיוחד שלה היה בגידול צמחי בושם ומרפא » |
+| IIIe siècle : le village juif est rebâti, synagogue au centre, agrandie au fil du temps ; 1965 : mosaïque découverte lors d'un labour ; inscriptions (générations d'Adam à Japhet, mois et zodiaque, donateurs, malédictions contre qui révèle le secret de « הקריה ») ; le secret est **peut-être** la culture de l'אפרסמון | 1 | « ייתכן שהסוד היה גידול האפרסמון » |
+| Conseil : la visite de la synagogue se place au début ou à la fin de n'importe quel autre parcours de la réserve | 2 | « יכול להשתלב בראשיתו או בסופו של כל מסלול אחר בשמורה » |
+
+Stations (noms de la brochure) : בית הכנסת העתיק (p. 2) ; המקדש הכלכוליתי (p. 2) ; תל גורן (p. 1). Les trois exercices s'appuient sur les repères 5, 4 et 5. L'orthographe « כלכוליתית » est celle de la brochure ; le jeu écrit ailleurs « כלקוליתית ».
+
+### Comparaison avec le cours (Drive)
+
+Deux documents ont été lus : `שמורת טבע עין גדי ובית הכנסת העתיק.docx` (résumé de guidage, dossier « סיור 21- עין גדי וסדום ») et `20261019 בית כנסת עתיק עין גדי.docx` (exercice d'un élève). Ils concordent sur le temple et le lien possible avec le trésor de נחל משמר, David, les dattes et l'אפרסמון, la synagogue, ses inscriptions et le « סוד הקריה ». Leurs textes ne sont pas versionnés.
+
+**Faits écartés parce que les documents se contredisent :**
+
+- **Fin du village juif.** Brochure : incendié et abandonné vers le milieu du VIe siècle. Résumé du cours : probablement lié à l'invasion perse de 614. Rien n'est publié. **À trancher par Lionel.**
+- **Début de l'habitat à תל גורן.** Brochure : habitat permanent à partir du VIIe siècle av. J.-C. Cours : IXe–VIIe siècles. Non publié. La brochure parle aussi d'un habitat « continu » de plus de mille ans alors que sa propre frise montre des interruptions : non publié.
+- **Référence du verset sur David.** Brochure : שמואל א כ״ג ; cours : כ״ד (numérotation différente du même passage). La fiche ne donne pas de numéro de chapitre.
+
+Non repris non plus : la langue des inscriptions (hébreu et araméen dans la brochure, araméen dans le cours), les 429 objets de נחל משמר, le raid de l'an 68, Antoine, Cléopâtre et Hérode, les lettres de Bar Kokhba, 1949 (brochure seule, chiffres mal placés dans le texte extrait), toute la partie nature, le tableau des parcours, les horaires. À noter : la page RTG des antiquités date la synagogue du VIe siècle ; la fiche suit la brochure (village rebâti au IIIe siècle, synagogue modifiée au fil du temps).
+
+### Carte et conditions pratiques
+
+- Point de référence : 31.46667, 35.39389 — [Ein Gedi Nature Reserve](https://en.wikipedia.org/wiki/Ein_Gedi_Nature_Reserve) (lu le 7 décembre 2026 sur une copie de la page datée du 4 septembre 2026). La source ne dit pas à quel endroit de la réserve correspond ce point : ce n'est ni la synagogue, ni l'entrée, ni le parking. La carte du jeu garde son propre point (31.46147, 35.3925).
+- Région : מדבר יהודה וים המלח. La brochure situe la réserve « בשוליו המזרחיים של מדבר יהודה, על חוף ים המלח » (p. 1). Le classement automatique « גליל וגולן » est corrigé dans `content/rtg/corrections.json`. C'est le premier lieu de cette région dans la vue des fiches.
+- Pages RTG consultées le 7 décembre 2026 (outil de lecture web, pas un navigateur) : pour les antiquités, entrée sur inscription à l'avance, pour chaque site séparément, et chemin en béton de l'entrée à la synagogue ; la réserve est encore en cours de remise en état. La fiche renvoie aux pages officielles pour les horaires, les tarifs et les parcours ouverts.
+
+### Vérifications
+
+- Tests רט״ג : 45 sur 45, dont un nouveau test pour ce lieu. Compteurs : 25 lieux, 38 documents associés, 34 fichiers de faits, 247 exercices ; une seule région reste sans lieu (ירושלים).
+- `npm test` : 232 réussis, 53 en échec. Les 53 demandent PostgreSQL, absent de la session : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : 24 contrôles réussis, 2 en échec (« lien officiel » et « nouvel onglet » sur la fiche d'un guide), les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu (onglet résumé) et page du document. Pas de défilement horizontal, aucune erreur JavaScript. Les onglets guide et entraînement n'ont pas été ouverts à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur le texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout les repères 3 et 5. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
+## 7 décembre 2026, 3e passage — קיסריה
+
+Passage automatique du 7 décembre 2026, vers 12:36 UTC. La PR #152 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- Six lieux de la liste ont d'abord été écartés, faute de document officiel de רט״ג dont ils sont le sujet : אגמון החולה, שמורת המסרק, « עולים על כביש 6 », הר גריזים, דליית אל-כרמל, ראש הנקרה (voir « Lieux sans source officielle »).
+- Le suivant, **קיסריה של הורדוס**, a une brochure officielle dont קיסריה est le sujet (`56fe96942b3a`, « דפדפת גן לאומי קיסריה »).
+- **Une fiche, deux lieux de la carte.** La carte a deux entrées pour le même parc : « קיסריה של הורדוס — תכנון העיר, הנמל ומקדש אוגוסטוס » et « ארמון השונית וההיפוסטדיום בקיסריה ». La même brochure traite les deux, et un document ne peut appartenir qu'à une fiche. La fiche unique « גן לאומי קיסריה » est donc reliée aux deux entrées (comme ציפורי, une fiche pour trois entrées) ; ses repères couvrent le port, l'esplanade du temple, le palais du récif et l'hippodrome. **À confirmer par Lionel** ; s'il préfère deux fiches, il faut le dire.
+- Le lien automatique de cette brochure vers נחל תנינים (simple mention) disparaît : la fiche de נחל תנינים garde sa propre brochure.
+
+### Comment la source a été lue
+
+- PDF lu : la **copie de la brochure officielle rangée dans la bibliothèque RTG du Drive** (`דפדפת גן לאומי קיסריה_56fe96.pdf`, 3 987 936 octets). Son SHA-256 est identique à celui de l'inventaire. Il n'a pas été retéléchargé depuis parks.org.il aujourd'hui (`static.parks.org.il` reste inaccessible depuis la session).
+- Les deux pages ont été rendues en images et **lues à l'écran** (vue d'ensemble, puis agrandissements des passages retenus). Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans le texte extrait de leur page.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Hérode a besoin d'un port ; il le bâtit à l'emplacement de la petite station sidonienne מגדל שרשן (סטרטון) ; 12 ans de travaux, inauguration en 10 av. J.-C. ; port nommé סבסטוס, ville nommée קיסריה en signe de fidélité à l'empereur | 2 | « לנמל הוא קרא סבסטוס » |
+| Le port : la pelouse marque une partie du bassin intérieur, creusé dans la terre ferme (bassin d'ancrage, quai, entrepôts) ; deuxième bassin dans une brèche de la crête de kourkar ; troisième bassin en pleine mer (brise-lames, jetées) ; ensablé au début de l'époque islamique ; la partie ouest a sombré, aujourd'hui parc archéologique sous-marin | 2 | « האגן נחפר ביבשה והיו בו בריכת עגינה » |
+| Esplanade du temple : colline artificielle visible de la mer ; temple en l'honneur d'Auguste, statue et autels ; lieu de culte pendant environ 1 400 ans (église octogonale à la fin du Ve siècle, mosquée à l'époque abbasside, église après la conquête croisée de 1101, trois absides encore visibles) | 2 | « בראש הגבעה נבנה מקדש מפואר לכבודו של הקיסר אוגוסטוס » |
+| Palais du récif : palais et bains sur le récif face au théâtre, bassin d'eau douce taillé au centre ; terrasse basse, **« נראה כי »** résidence des gouverneurs romains ; terrasse haute autour d'une cour, aile publique, salle basilicale servant de tribunal (פרטוריום) ; Paul y est amené puis envoyé à Rome | 1 | « המדרגה העליונה של ארמון השונית נבנתה סביב חצר פנימית » |
+| Hippodrome (« ou amphithéâtre ») d'Hérode : courses de chevaux, compétitions sportives, combats de gladiateurs ; environ 10 000 places ; jeux internationaux à l'époque d'Hérode | 1 | « למגוון אירועי בידור כגון מירוצי סוסים » |
+| Conseil : le parcours conseillé part de la porte du théâtre romain (n° 1 du plan) ; les numéros des sites sont ceux du plan ; le théâtre d'Hérode est, selon la brochure, le premier construit en Terre d'Israël | 1 | « המומלץ נמצאת בשער התיאטרון הרומי » |
+
+Stations (noms de la liste numérotée de la brochure, page 1) : ארמון השונית (5) ; היפודרום (7) ; במת המקדש (12). Les trois exercices s'appuient sur les repères 1, 3 et 4.
+
+### Comparaison avec le cours (Drive)
+
+Deux documents du dossier « סיור 15- קיסריה, נחל תנינים, אפולוניה » ont été lus : `20260820 סיור 15 קיסריה.docx` (notes du cours) et `קיסריה-חורחה.docx` (transcription mise en forme). Ils concordent sur le port artificiel nommé סבסטוס, מגדל שרשן, le temple d'Auguste devenu église, mosquée puis église, les deux niveaux du palais du récif, le prétoire et Paul, les usages multiples de l'hippodrome, la pelouse qui recouvre le port ensablé. Leurs textes ne sont pas versionnés.
+
+**Faits écartés parce que les documents se contredisent :**
+
+- **Langue du nom « סבסטוס ».** Brochure : surnom d'Auguste « en latin ». Transcription du cours : traduction grecque du nom Auguste. La fiche dit seulement « כינויו של הקיסר אוגוסטוס ». **À trancher par Lionel.**
+- **Fin de la ville croisée.** Brochure : prise par Baybars en 1265. Transcription du cours : détruite définitivement en 1291. Non publié. **À trancher par Lionel.**
+- **Profondeur du port englouti.** Brochure : environ 5 m. Cours : 6 m. Aucun chiffre publié.
+- **Hippodrome, côté ouest.** Brochure : pas de gradins à l'ouest, la mer sert de décor. Notes du cours : des sièges « des deux côtés ». Non publié.
+- **Aqueduc haut.** Brochure : sources de שוני. Transcription du cours : sources de צברין et עין צור. Les aqueducs ne sont pas dans la fiche.
+- **Temple de Mithra.** Brochure : dans une voûte du palais du gouverneur byzantin. Transcription du cours : dans les voûtes du podium, face au port. Non publié.
+- **Places du théâtre.** Brochure : 3 700 aujourd'hui. Cours : environ 7 000 à l'époque d'Hérode. Aucun chiffre publié.
+
+À noter : la brochure appelle le monument « היפודרום, או אמפיתיאטרון » ; le cours et la carte du jeu disent « היפוסטדיום ». La fiche garde le nom de la brochure. Non repris non plus : Rabbi Akiva (la brochure dit « לפי התלמוד » et « נראה כי »), 66 et la révolte, les dates de Paul, les 40 000 habitants byzantins, 640, les Bosniaques, toute la ville croisée, la synagogue, le centre des visiteurs, les horaires.
+
+### Carte et conditions pratiques
+
+- Point de référence : 32.5, 34.89167 — [Caesarea Maritima](https://en.wikipedia.org/wiki/Caesarea_Maritima) (lu le 7 décembre 2026 sur une copie de la page datée du 2 novembre 2026 ; identique au point déjà utilisé par la carte du jeu). La source ne dit pas à quel endroit du site correspond ce point : ce n'est ni l'entrée ni le parking.
+- Région : מישור החוף, classement **provisoire** (`regionStatus: provisional`) : la brochure ne nomme pas la région ; le jeu range déjà le lieu sur la côte. Le classement automatique du document (« חיפה והכרמל ») n'est ni confirmé ni corrigé.
+- Page RTG consultée le 7 décembre 2026 (outil de lecture web, pas un navigateur) : deux entrées et trois ensembles ; l'inscription à l'avance garantit une place ; centre des visiteurs du port selon les places libres ; l'entrée ferme une heure avant la fermeture. La fiche renvoie à la page officielle pour les horaires et les tarifs.
+
+### Vérifications
+
+- Tests רט״ג : 46 sur 46, dont un nouveau test pour ce lieu. Compteurs : 26 lieux, 39 documents associés, 35 fichiers de faits, 250 exercices ; 6 lieux sur la côte.
+- `npm test` : 232 réussis, 53 en échec, comme avant ce changement. Les 53 demandent PostgreSQL, absent de la session : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu (onglets résumé, guide et entraînement) et page du document. Pas de défilement horizontal, aucune erreur JavaScript (des chargements réseau externes échouent dans la session, et un fichier introuvable, non identifié, est signalé par la console). **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle : les aqueducs, la ville croisée, la synagogue, les bains, le palais du gouverneur byzantin et le centre des visiteurs ne sont pas contrôlés. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
 | --- | --- | --- |
 | 7 décembre 2026 | כנסיית הקבר וכנסיית אלכסנדר נבסקי (`exam:jerusalem:holy_sepulchre`) | Ce n'est pas un site de רשות הטבע והגנים. Le seul document rattaché est un article de magazine sur קאסר אל יהוד (`3ece7cdf5366`), sans rapport avec le lieu ; ni brochure ni guide dans le catalogue. Rien n'a été écrit. |
+| 7 décembre 2026 | ראש פינה — מושבת העלייה הראשונה (`exam:upper_galilee:rosh_pina`) | La moshava n'est pas un site de רשות הטבע והגנים. Ses trois documents : la brochure de כורזים (autre lieu), une recommandation d'une page (גיליון 75) et un article de magazine, « פינה יפה בגליל » (גיליון 60, `a4e274aabeaf`), lu dans le Drive : c'est une promenade dans la réserve de נחל ראש פינה, pas une brochure ni un guide, et son texte extrait est en hébreu inversé. Rien n'a été écrit. Si Lionel veut une fiche sur la réserve de נחל ראש פינה à partir de cet article, il faut qu'il le dise. |
+| 7 décembre 2026 | אגמון החולה — העגורים והציפורים (`exam:upper_galilee:agamon`) | Ses six documents sont des articles de magazine, des bulletins de recherche et un rapport qui ne font que mentionner la Houla ; ni brochure ni guide sur l'אגמון dans le catalogue. La brochure « שמורת החולה » porte sur la réserve voisine, qui a déjà sa fiche. Rien n'a été écrit. |
+| 7 décembre 2026 | שמורת המסרק — יער אורנים טבעי וקבר שייח (`exam:jerusalem_hills:mesrek`) | Un seul document : un article de magazine (גיליון 62) qui mentionne la réserve en page 3. Ni brochure ni guide dans le catalogue. Rien n'a été écrit. |
+| 7 décembre 2026 | עולים על כביש 6 (`tour:road67:s13`) | Étape de trajet, pas un site de רשות הטבע והגנים. Ses trois documents (article, texte sur חוף בית ינאי, recueil d'études) n'ont pas ce lieu pour sujet. Rien n'a été écrit. |
+| 7 décembre 2026 | הר גריזים — השומרונים והמקדש השומרוני (`exam:judea_samaria:gerizim`) | Le parc est un site de רט״ג, mais la bibliothèque n'a ni brochure ni guide à son sujet : seulement des articles et des rapports qui le mentionnent. Rien n'a été écrit. Si Lionel a la brochure de הר גריזים, il suffit de l'ajouter à la bibliothèque. |
+| 7 décembre 2026 | הדרוזים בדליית אל-כרמל — בית יד לבנים (`exam:haifa_carmel:daliyat`) | Ce n'est pas un site de רשות הטבע והגנים. Seul document : un article de magazine (גיליון 65). Rien n'a été écrit. |
+| 7 décembre 2026 | ראש הנקרה — הנקרות, המנהרות והגבול (`exam:upper_galilee:rosh_hanikra`) | Les grottes ne sont pas un site de רט״ג. Les documents rattachés portent sur autre chose : la brochure de אכזיב (`f3b3b03d491d`), les réserves marines du nord, le règlement de la réserve marine ראש הנקרה–אכזיב, des articles. Aucun n'a les grottes, les tunnels ou la frontière pour sujet. Rien n'a été écrit. |
 
 ## Suite
 
-20 lieux de la carte sur 46 ont une fiche, 1 est écarté, 25 restent à examiner dans l'ordre de la liste. Le prochain est ראש פינה : ses documents sont la brochure de כורזים et deux articles de magazine, il faudra vérifier s'il existe une source officielle sur le lieu (sinon, lieu à écarter). Les textes des brochures de קיסריה, נמרוד et עין גדי ont déjà été sortis par `rtg-text-out` le 6 décembre (annotations de l'exécution 47622530250). Pour lire un autre PDF officiel : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml`.
+23 lieux de la carte sur 46 ont une fiche, 8 sont écartés, 15 restent à examiner dans l'ordre de la liste. Le prochain est חניון גבעתי (un article et un numéro de « חדשות בעתיקות » : à vérifier, sans doute à écarter) ; viennent ensuite חורבת קיאפה, עין קשתות, בת שלמה, puis מבצר נמרוד, dont le texte de la brochure (`28662b2bb5c6`) a déjà été sorti par `rtg-text-out` le 6 décembre (annotations de l'exécution 47622530250 ; fichier seulement dans un zip du Drive, donc lecture sur texte extrait). Pour lire un autre PDF officiel : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml`.

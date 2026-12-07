@@ -680,6 +680,19 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Lieu écarté sans fiche : כנסיית הקבר (pas un site de רט״ג, aucun document officiel sur le lieu).
 - Couverture du module : 24 lieux, 23 sélections partielles, 0 audit intégral ; 37/101 sources prioritaires. Carte : 20 lieux faits sur 46, 1 écarté, 25 restent.
 - Tests רט״ג : 44/44. `npm test` : 231 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 7 décembre 2026 (2e passage) — 🌿 Fiche רט״ג : עין גדי (Claude, branche `claude/rtg-quotidien`, PR non fusionnée)
+- Nouvelle cadence fixée par Lionel le 7 décembre : six passages par jour, une fiche par passage. La PR #148 étant fusionnée, la branche repart de `main`.
+- ✅ שמורת טבע עין גדי (lieu de la carte : בית הכנסת העתיק ותולדות היישוב) : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 6 décembre, SHA-256 de l'inventaire). **Lu sur le texte extrait seulement, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- ⏳ Écarté, à trancher par Lionel : la fin du village juif (milieu du VIe siècle selon la brochure, 614 selon le cours) et le début de l'habitat à תל גורן (VIIe siècle av. J.-C. selon la brochure, IXe–VIIe selon le cours).
+- Lieu écarté sans fiche : ראש פינה (la moshava n'est pas un site de רט״ג ; seul un article de magazine sur la réserve de נחל ראש פינה existe).
+- Couverture du module : 25 lieux, 24 sélections partielles, 0 audit intégral ; 38/101 sources prioritaires. Carte : 21 lieux faits sur 46, 2 écartés, 23 restent.
+- Tests רט״ג : 45/45. `npm test` : 232 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 7 décembre 2026 (3e passage) — 🌿 Fiche רט״ג : קיסריה (Claude, branche `claude/rtg-quotidien`, PR #152 non fusionnée)
+- ✅ גן לאומי קיסריה : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, copie de la bibliothèque RTG du Drive, SHA-256 de l'inventaire, **pages vues en image**). Une seule fiche pour les deux entrées de la carte (קיסריה של הורדוס ; ארמון השונית וההיפוסטדיום) : à confirmer par Lionel. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- ⏳ Écarté, à trancher par Lionel : la langue du nom « סבסטוס » (latin selon la brochure, grec selon le cours) et la fin de la ville croisée (1265 selon la brochure, 1291 selon le cours).
+- Lieux écartés sans fiche (aucun document officiel de רט״ג dont ils sont le sujet) : אגמון החולה, שמורת המסרק, « עולים על כביש 6 », הר גריזים, דליית אל-כרמל, ראש הנקרה.
+- Couverture du module : 26 lieux, 25 sélections partielles, 0 audit intégral ; 39/101 sources prioritaires. Carte : 23 lieux faits sur 46, 8 écartés, 15 restent.
+- Tests רט״ג : 46/46. `npm test` : 232 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
 ## 3. À faire / idées (par priorité)
 
