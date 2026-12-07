@@ -1,0 +1,4 @@
+{
+  "_": "Noms hébreux saisis à la main pour les lieux qu'OpenStreetMap et Wikidata ne nomment pas en hébreu. Clé : « node/<id OSM> ». Chaque nom doit avoir sa source (page, document du cours). Aucun nom inventé ni translittéré au jugé.",
+  "names": {}
+}

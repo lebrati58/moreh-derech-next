@@ -1,0 +1,79 @@
+// Fond de carte SANS aucun nom (CARTO « voyager_nolabels », données OpenStreetMap) + noms de lieux en hébreu seulement.
+// Règle de Lionel (2026-12-07) : aucun mot en arabe (ni dans une autre langue) sur la carte, y compris pour les localités palestiniennes.
+// Les noms viennent de public/labels/labels.json (robot tools/build-labels.mjs : étiquette « name:he » d'OpenStreetMap, sinon libellé hébreu de Wikidata).
+// Un lieu sans nom hébreu connu n'est pas écrit du tout. Les noms de rues ne sont plus affichés (le fond n'en a pas).
+(function () {
+  'use strict';
+  var HERE = (document.currentScript && document.currentScript.src) || '';
+  var BASE = HERE.replace(/[^/]*$/, '');
+  var TILES = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png';
+  var ATTR = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
+  // rang → [zoom mini, zoom maxi] ; 0 pays · 1 grande ville · 2 ville · 3 petite ville · 4 village · 5 quartier, hameau
+  var ZOOM = { 0: [5, 7], 1: [7, 22], 2: [8, 22], 3: [10, 22], 4: [12, 22], 5: [14, 22] };
+  var SIZE = { 0: 15, 1: 15, 2: 14, 3: 13, 4: 12, 5: 11 };
+  var MAX = 70;
+  var data = null, loading = null;
+
+  function css() {
+    if (document.getElementById('mdHeLabelsCss')) return;
+    var s = document.createElement('style'); s.id = 'mdHeLabelsCss';
+    s.textContent = '.md-hl{pointer-events:none!important;white-space:nowrap;direction:rtl;text-align:center;font-family:"Heebo","Rubik","Noto Sans Hebrew",Arial,sans-serif;font-weight:700;line-height:1;color:#eef2ff;' +
+      'text-shadow:0 0 3px #050a1f,0 0 3px #050a1f,0 0 5px #050a1f,0 1px 2px #050a1f}' +
+      '.md-hl.r0{letter-spacing:.14em;font-weight:800;color:#c9d2f5;opacity:.9}.md-hl.r4,.md-hl.r5{font-weight:600;color:#d3daf5}' +
+      'body.map-light .md-hl,.md-hl-light .md-hl{color:#1b2440;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 1px 2px #fff}' +
+      'body.map-light .md-hl.r0,.md-hl-light .md-hl.r0{color:#4a5270}';
+    document.head.appendChild(s);
+  }
+  function load() {
+    if (data) return Promise.resolve(data);
+    if (!loading) loading = fetch(BASE + 'labels/labels.json?v=1').then(function (r) { if (!r.ok) throw new Error('labels ' + r.status); return r.json(); })
+      .then(function (j) { data = (j.places || []).filter(function (p) { return /^[א-ת0-9 '"׳״()\-־.]+$/.test(p[2]); }); return data; })
+      .catch(function () { data = []; return data; });
+    return loading;
+  }
+  // Choix des noms à écrire : d'abord les plus importants ; un nom qui en recouvrirait un autre est laissé de côté.
+  function pick(map, places) {
+    var z = Math.round(map.getZoom()), b = map.getBounds().pad(0.05), out = [], boxes = [];
+    for (var i = 0; i < places.length && out.length < MAX; i++) {
+      var p = places[i], zr = ZOOM[p[3]] || ZOOM[5];
+      if (z < zr[0] || z > zr[1] || !b.contains([p[0], p[1]])) continue;
+      var pt = map.latLngToContainerPoint([p[0], p[1]]), fs = SIZE[p[3]] || 11, w = p[2].length * fs * 0.62 + 10, h = fs + 8;
+      var bx = [pt.x - w / 2, pt.y - h / 2, pt.x + w / 2, pt.y + h / 2], hit = false;
+      for (var k = 0; k < boxes.length; k++) { var o = boxes[k]; if (bx[0] < o[2] && bx[2] > o[0] && bx[1] < o[3] && bx[3] > o[1]) { hit = true; break; } }
+      if (hit) continue;
+      boxes.push(bx); out.push({ p: p, w: Math.ceil(w), h: h, fs: fs });
+    }
+    return out;
+  }
+  function labels(map, opts) {
+    css();
+    if (!map.getPane('mdHeLabels')) { var pane = map.createPane('mdHeLabels'); pane.style.zIndex = 450; pane.style.pointerEvents = 'none'; }
+    if (opts && opts.light) map.getContainer().classList.add('md-hl-light');
+    var group = L.layerGroup().addTo(map), shown = {};
+    function draw() {
+      if (!data || !map._loaded) return;
+      var want = pick(map, data), keep = {};
+      want.forEach(function (x) {
+        var id = x.p[0] + ',' + x.p[1] + ',' + x.fs; keep[id] = 1;
+        if (shown[id]) return;
+        var el = document.createElement('div'); el.className = 'md-hl r' + x.p[3]; el.style.fontSize = x.fs + 'px'; el.style.width = x.w + 'px'; el.style.paddingTop = '4px'; el.textContent = x.p[2];
+        shown[id] = L.marker([x.p[0], x.p[1]], { pane: 'mdHeLabels', interactive: false, keyboard: false, icon: L.divIcon({ html: el.outerHTML, className: '', iconSize: [x.w, x.h] }) }).addTo(group);
+      });
+      Object.keys(shown).forEach(function (id) { if (!keep[id]) { group.removeLayer(shown[id]); delete shown[id]; } });
+    }
+    map.on('moveend zoomend', draw);
+    load().then(function () { map.whenReady(draw); });
+    group.redraw = draw;
+    return group;
+  }
+  // Fond + noms. opts : maxZoom, className (ex. « osm-dark »), extra (suite du texte des sources), light (page claire), labels:false pour le fond seul.
+  function base(map, opts) {
+    opts = opts || {};
+    var t = L.tileLayer(TILES, { subdomains: 'abcd', maxZoom: opts.maxZoom || 19, maxNativeZoom: 20, className: opts.className || '', attribution: ATTR + (opts.extra ? ' · ' + opts.extra : '') }).addTo(map);
+    if (opts.labels !== false) t.mdLabels = labels(map, opts);
+    return t;
+  }
+  // Adresse d'une tuile du même fond sans noms (pour les pages qui dessinent le fond elles-mêmes, comme ירושלים 3D).
+  function tileUrl(z, x, y) { return 'https://' + 'abcd'[(x + y) % 4] + '.basemaps.cartocdn.com/rastertiles/voyager_nolabels/' + z + '/' + x + '/' + y + '.png'; }
+  window.MDHeMap = { base: base, labels: labels, tileUrl: tileUrl, pick: pick, load: load, TILES: TILES };
+})();

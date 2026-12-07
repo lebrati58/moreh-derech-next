@@ -4,21 +4,21 @@
   "scope": "Ten initial guide sites and explicitly associated brochure groups. Not an exhaustive inventory of Israel.",
   "coordinatePolicy": "Published coordinates checked against the named source, not surveyed entrances or safe navigation routes.",
   "coverage": {
-    "groups": 26,
+    "groups": 27,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 39,
-    "sourceCheckedCoordinates": 26,
+    "associatedDocuments": 40,
+    "sourceCheckedCoordinates": 27,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 25,
+    "selectedPassagesChecked": 26,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 26,
+      "brochure": 27,
       "map": 3
     },
-    "priorityDocumentsTotal": 101,
+    "priorityDocumentsTotal": 102,
     "regions": [
       {
         "id": "golan_south",
@@ -31,10 +31,10 @@
       {
         "id": "golan_north",
         "label": "מרכז וצפון הגולן והחרמון",
-        "groups": 1,
-        "sourceCheckedCoordinates": 1,
+        "groups": 2,
+        "sourceCheckedCoordinates": 2,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 1
+        "selectedPassagesChecked": 2
       },
       {
         "id": "shfela",
@@ -2027,6 +2027,78 @@
       "practicalNotice": {
         "text": "הסמן הוא נקודת ייחוס כללית של קיסריה העתיקה, לא שער הכניסה ולא החניון. נכון לבדיקה מ־7.12.2026, עמוד רט״ג מציין שיש לגן שתי כניסות ושלושה מתחמים עיקריים, שרישום מראש במערכת תיאום הביקור מבטיח מקום, שהביקור במרכז המבקרים בנמל הוא על בסיס מקום פנוי, ושהכניסה לגן נסגרת שעה לפני שעת הסגירה. שעות ומחירים אינם נלקחים מהעלון: יש לבדוק אותם בעמוד הרשמי לפני היציאה.",
         "source": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%A7%D7%99%D7%A1%D7%A8%D7%99%D7%94/",
+        "checkedAt": "2026-12-07"
+      }
+    },
+    {
+      "id": "nimrod",
+      "name": "גן לאומי מבצר נמרוד",
+      "region": "golan_north",
+      "regionLabel": "מרכז וצפון הגולן והחרמון",
+      "regionStatus": "source_checked",
+      "primaryDocumentId": "28662b2bb5c6",
+      "sources": [
+        {
+          "id": "28662b2bb5c6",
+          "role": "primary_document",
+          "associationStatus": "source_identity_checked",
+          "evidence": {
+            "method": "pdf_title_and_extracted_text_checked",
+            "page": 1,
+            "checkedAt": "2026-12-07",
+            "source": "https://static.parks.org.il/wp-content/uploads/2025/03/nimrod.pdf",
+            "pdfSha256": "28662b2bb5c68b83f5fc51ed045a91a6277e3a655f7c10c9a7385aef59b346e0",
+            "retrieval": "official_pdf_downloaded_by_github_workflow_with_inventory_sha256_match",
+            "retrievalNote": "הקובץ הורד מ־parks.org.il ב־6.12.2026 בריצת GitHub Actions (rtg-text-out, ריצה 47622530250); טביעת ה־SHA-256 שלו זהה לזו שנרשמה בייבוא הספרייה. מסביבת העבודה נקרא רק הטקסט שחולץ מהקובץ; העמודים לא הוצגו כתמונה."
+          },
+          "driveComparison": {
+            "status": "not_compared_brochure_only_inside_library_zip",
+            "checkedAt": "2026-12-07",
+            "scope": "course_documents_read_for_contradictions_only"
+          },
+          "title": "דפדפת גן לאומי מבצר נמרוד",
+          "type": "brochure",
+          "language": "he",
+          "pages": 2,
+          "url": "https://static.parks.org.il/wp-content/uploads/2025/03/nimrod.pdf",
+          "structured": true
+        }
+      ],
+      "contentStatus": "selected_passages_checked",
+      "fullyAudited": false,
+      "contentReview": {
+        "scope": "five_facts_one_tip_three_stations_three_answers_only",
+        "method": "manual_read_of_extracted_official_pdf_text",
+        "checkedAt": "2026-12-07",
+        "pages": [
+          1,
+          2
+        ],
+        "pageNumbering": "pdf_file_pages",
+        "note": "נבדקו חמש נקודות ידע, עצת הדרכה אחת, שלוש תחנות ושלושה תרגילי חזרה שנוסחו לפי עמודי PDF 1–2 של העלון. הבדיקה נעשתה מול הטקסט שחולץ מהקובץ הרשמי, לא מול העמודים המעוצבים; שמות התחנות לקוחים מרשימת התחנות הממוספרת שבעמוד 2. השמות ביברס וביליכ מנוקדים בעלון ונכתבו כאן בלי ניקוד. אלה תרגילים חדשים המבוססים על המסמך, לא שאלות מבחן מקוריות. שני תרגילי כתיבה של תלמידי הקורס על מבצר נמרוד נקראו להשוואה: הם תואמים את הרחבת המבצר בימי ביברס, את הכתובת הגדולה המפארת אותו ואת המבצר הפנימי (הדונז׳ון). פרטים שהמסמכים חלוקים עליהם הושמטו: מי יזם את בניית המבצר ובאיזו שנה, מה שייך לשנת 1230, האם ניסו אי־פעם לכבוש את המבצר, ומה גרם להריסתו. מידות המבצר, המאגר והבריכה לא נלקחו, כי בטקסט המחולץ סדר המספרים אינו בטוח. שמו הערבי הנוסף של המבצר לא נלקח, כי הכתיב המנוקד שלו משובש בטקסט המחולץ. שעות הפתיחה שבעלון לא נלקחו. יתר העלון לא נבדק במלואו."
+      },
+      "coordinate": {
+        "lat": 33.25278,
+        "lon": 35.71472,
+        "status": "published_source_checked",
+        "source": "https://en.wikipedia.org/wiki/Nimrod_Fortress",
+        "evidence": "33°15′10″N 35°42′53″E (33.252778; 35.714722)",
+        "checkedAt": "2026-12-07",
+        "purpose": "site_reference_not_entrance",
+        "label": "מבצר נמרוד — נקודת ייחוס כללית",
+        "referenceKind": "site",
+        "identitySource": "https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%9e%d7%91%d7%a6%d7%a8-%d7%a0%d7%9e%d7%a8%d7%95%d7%93-%d7%a7%d7%9c%d7%a2%d7%aa-%d7%a0%d7%9e%d7%a8%d7%95%d7%93/",
+        "identityDocument": {
+          "id": "28662b2bb5c6",
+          "page": 2,
+          "section": "תיאור הגן הלאומי ורשימת התחנות הממוספרת"
+        },
+        "identityEvidence": "זהות המקום נבדקה מול העלון הרשמי ועמוד רט״ג; המקור אינו מציין לאיזו נקודה במבצר מתייחסות הקואורדינטות. אין אימות כניסה, חניה או מסלול."
+      },
+      "officialSite": "https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%9e%d7%91%d7%a6%d7%a8-%d7%a0%d7%9e%d7%a8%d7%95%d7%93-%d7%a7%d7%9c%d7%a2%d7%aa-%d7%a0%d7%9e%d7%a8%d7%95%d7%93/",
+      "practicalNotice": {
+        "text": "הסמן הוא נקודת ייחוס כללית של המבצר, לא שער הכניסה ולא החניון. נכון לבדיקה מ־7.12.2026, עמוד רט״ג מציין שרישום מראש במערכת תיאום הביקור מבטיח מקום, שהכניסה לגן נסגרת שעה לפני שעת הסגירה, ושהונגשו חניה, בתי שימוש, פינת פיקניק מוצללת ומאחזי יד לצד מדרגות; שביל הגישה הקיים מפותל ותלול. שעות ומחירים אינם נלקחים מהעלון: יש לבדוק אותם בעמוד הרשמי לפני היציאה.",
+        "source": "https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%9e%d7%91%d7%a6%d7%a8-%d7%a0%d7%9e%d7%a8%d7%95%d7%93-%d7%a7%d7%9c%d7%a2%d7%aa-%d7%a0%d7%9e%d7%a8%d7%95%d7%93/",
         "checkedAt": "2026-12-07"
       }
     }
