@@ -32,6 +32,13 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-07 — 🗺️ Fond de carte : CARTO affiche « API KEY REQUIRED » → fond Esri sans clé, en attendant mieux (Claude) — branche `claude/fond-sans-cle`
+**Panne vue par Lionel sur son téléphone** : depuis la fusion de `claude/carte-hebreu` (PR #157, autre session), la carte est blanche avec « API KEY REQUIRED » sur chaque tuile. Cause : CARTO n'envoie plus ses fonds sans clé depuis le 25/09/2026 (voir https://docs.carto.com/faqs/carto-basemaps). La session précédente n'avait pas pu voir les vraies tuiles.
+- **Correctif provisoire** (signalé : c'est une modification du travail de l'autre session, limitée à l'adresse des tuiles) : `public/he-labels.js` et la carte drapée de `public/jerusalem3d/app.js` prennent le fond **Esri « World Light Gray Base »** (sans noms, sans clé, niveau natif maximal 16, ordre `z/y/x`). Les noms en hébreu de `he-labels.js` ne changent pas. `he-labels.js?v=2`.
+- **Limites, dites à Lionel** : Esri ne garantit pas par écrit l'accès sans clé (même risque qu'avec CARTO) ; le fond est gris ; il dessine ses propres frontières. **Le vrai fond n'a pas pu être vu d'ici (pas d'accès réseau aux tuiles) : à regarder sur un vrai téléphone.**
+- **Recherche demandée par Lionel (« une meilleure carte qui répond à mes critères »)** — critères : hébreu seulement, aucun mot en arabe, Judée-Samarie comme le reste du pays, gratuit, durable. Options comparées : (A) Esri sans clé = ce correctif ; (B) CARTO avec clé gratuite (enseignement, 5 M de requêtes/mois, clé à demander par e-mail par Lionel) ; (C) Israel Hiking Map (hébreu, sentiers, CC BY-NC-SA, mais ancien service image plus maintenu) ; **(D) fond hébergé par nous** : extrait Protomaps (PMTiles) de la région, dessiné par la page, style à nous (pas de ligne de frontière, noms hébreux seulement), aucune clé ni service tiers. **Recommandation : D**, à faire sur sa propre branche après accord (audit de poids du fichier et de la vitesse sur téléphone à faire d'abord).
+- Tests : `tests/labels.test.mjs` (plus aucune adresse CARTO), `tests/map-layers-browser.mjs` (141 contrôles) verts. **Testé dans un navigateur (téléphone simulé, tuiles bloquées), pas sur un vrai téléphone.**
+
 ### 2026-12-07 — 💧 Carte : calque « לאן זורם הגשם » (Claude) — branche `claude/calque-pluie`
 Lionel a envoyé https://yonatanback.com/streams/ (« לאן הולך הגשם שלכם? ») : « J'aimerais avoir ce filtre aussi sur la map ».
 - **Rien n'est copié de cette page** (aucune licence n'y est indiquée) : ni données, ni fichiers, ni textes. Seule l'idée est reprise ; le calcul est refait ici avec des sources ouvertes.
