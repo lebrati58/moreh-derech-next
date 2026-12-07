@@ -32,6 +32,16 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-07 — 🗺️ Carte : aucun mot en arabe, tous les noms en hébreu (Claude) — branche `claude/carte-hebreu`
+Demande de Lionel : « il est interdit qu'il y ait de l'arabe sur la carte, même pour les villes palestiniennes » — « en hébreu c'est mieux ».
+- **Cause** : les tuiles OpenStreetMap standard écrivent chaque nom dans la langue locale (arabe à חברון, יטא, דורא…). On ne peut pas changer la langue d'une image.
+- **Solution** : `public/he-labels.js` = fond **sans aucun nom** (CARTO « voyager_nolabels », données OpenStreetMap, gratuit, sans clé) + noms de lieux **en hébreu seulement**, écrits par la page. Branché sur `map.html`, `parcours`, `hadracha`, `mamilla`, `rtg-sites` (+ `-before`) ; ירושלים 3D prend le même fond sans noms pour sa carte drapée.
+- **Données** : robot `labels.yml` → `tools/build-labels.mjs` → `public/labels/labels.json` (4 090 noms : `name:he` d'OpenStreetMap 3 974, libellé hébreu de Wikidata 117). **Aucune translittération par le robot** : un lieu sans nom hébreu connu n'est pas écrit (820 petits lieux, dont 19 villes, toutes en Jordanie ou au Liban). Pour en ajouter un à la main, avec sa source : `tools/labels-names.json`.
+- **Affichage** : pays (zoom 5–7), grandes villes dès 7, villes 8, petites villes 10, villages 12, quartiers 14 ; un nom qui en recouvrirait un autre est laissé de côté ; les pins restent au-dessus des noms.
+- ⚠️ **Perdu, à savoir** : les **noms de rues** (zoom fort) ne sont plus écrits, ni les noms de parcs, wadis, sommets : le fond n'a plus aucun texte. Les remettre en hébreu = passer à une carte vectorielle (chantier à part, à décider).
+- ⚠️ **Reste** : la carte 3D de `exam` (MapLibre + OpenFreeMap « liberty ») écrit encore les noms locaux ; non touchée ici (il faut le module d'écriture de droite à gauche pour l'hébreu, à tester avec le réseau).
+- **Tests** : `tests/labels.test.mjs` (plus de tuile OSM standard, hébreu seulement dans labels.json, grandes villes présentes) ; navigateur (téléphone simulé) : noms hébreux affichés sur les 5 pages, 0 nom hors hébreu, `e2e:map` vert. **Le vrai fond CARTO n'a pas pu être vu ici (pas d'accès réseau aux tuiles) : aspect jour / nuit à regarder sur un vrai téléphone.**
+
 ### 2026-12-07 — 🎒 מצדה : les 14 stations de la classe ont leur déroulé (Claude) — branche `claude/masada-stations`
 Suite de la PR #154 (fusionnée, en ligne). Demande élargie par Lionel le même jour : **« la même chose pour tous les sites 3D de la carte, sauf Jérusalem et Césarée »**.
 - **מצדה** : déroulé « להדרכה במקום » (hébreu + français, étapes minutées = durée du tableau du cours) pour הסוללה, מערכת המים, הכנסייה הביזנטית, הארמון המערבי, הקולומבריום, החומה, המקוואות, המחסנים, בית המרחץ, הארמון הצפוני, הדייק ומחנות המצור. Deux fiches de contexte nouvelles, sans objet dans la scène : `masada_history` (רקע היסטורי) et `masada_geology` (רקע גיאולוגי) — champ `context: true`, la fiche n'affiche alors ni période ni niveau de certitude.
