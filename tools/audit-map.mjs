@@ -6,7 +6,7 @@
 //   4. la régression : rien ne disparaît en masse par rapport à la version précédente (git) ;
 //   5. la cohérence : hiloulot saisies à la main toutes présentes, dates hébraïques recalculées, horaires bien formés…
 // Erreur = le robot de données ne publie pas ; avertissement = à relire. Rapport en Markdown.
-// Usage : node tools/audit-map.mjs [--layer=graves|museums|swim|coffee|memorials] [--base=<réf git>] [--out=rapport.md]
+// Usage : node tools/audit-map.mjs [--layer=graves|museums|swim|coffee|memorials|antiq] [--base=<réf git>] [--out=rapport.md]
 import { readFileSync, existsSync, appendFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -19,6 +19,7 @@ export const LAYERS = {
   swim: { file: 'public/swim/swim.json', he: 'רחצה', dupM: 300, dupError: false, generic: /^(בריכה|בריכת שחייה|בריכת השחייה|חוף|מעיין|בריכת שחיה)$/ },
   coffee: { file: 'public/coffee/coffee.json', he: 'עגלות קפה', dupM: 100, dupError: false, generic: /^(עגלת קפה|קיוסק)$/ },
   memorials: { file: 'public/memorials/memorials.json', he: 'אנדרטאות', dupM: 100, dupError: true, generic: /^(ה?אנדרטה|גלעד|יד זיכרון|לוח זיכרון|אבן זיכרון|פסל)$/ },
+  antiq: { file: 'public/antiq/antiq.json', he: 'עתיקות', dupM: 150, dupError: true, generic: /^(אתר ארכיאולוגי|אתר עתיקות|חורבה|חורבות|בור מים|גת|מערה|דולמן|שרידים)$/ },
 };
 export const RULES = JSON.parse(readFileSync(new URL('tools/audit-rules.json', ROOT), 'utf8'));
 export const NOTES = JSON.parse(readFileSync(new URL('tools/fiche-notes.json', ROOT), 'utf8'));
@@ -104,10 +105,12 @@ export function auditLayer(layer, data, { base = null, rules = RULES[layer] || {
   if (layer === 'museums') auditMuseums(places, err, warn);
   if (layer === 'swim') auditSwim(places, data, err, warn);
   if (layer === 'memorials') auditMemorials(places, data, err, warn);
+  if (layer === 'antiq') auditAntiq(places, data, err, warn);
   const stats = { total: places.length, regions, 'fiche Wikipédia': places.filter(p => p.wk?.x).length, photo: places.filter(p => p.wk?.img).length, 'faits (OSM ou Wikidata)': places.filter(p => p.f || p.wk?.f).length };
   { const T = notes?.[layer] || {}; for (const id of Object.keys(T)) if (!places.some(p => (p.id === id || (p.alt || []).includes(id)) && p.note)) err('fiche', 'note de guide saisie à la main absente de la carte : ' + id + ' (' + T[id].name + ')'); }
   if (layer === 'graves') Object.assign(stats, { juives: places.filter(p => p.rel === 'jewish').length, dates: places.filter(p => p.h).length, fiches: places.filter(p => p.bio).length, 'emplacement approché': places.filter(p => p.approx).length });
   if (layer === 'museums') Object.assign(stats, { horaires: places.filter(p => p.oh).length, téléphone: places.filter(p => p.phone).length, site: places.filter(p => p.web).length });
+  if (layer === 'antiq') Object.assign(stats, { 'avec période': places.filter(p => p.per).length, 'avec article ou fiche': places.filter(p => p.wk).length, 'nature d’après le nom': places.filter(p => p.tn).length });
   if (layer === 'memorials') Object.assign(stats, { 'avec inscription': places.filter(p => p.ins).length, 'avec article ou fiche': places.filter(p => p.wk).length, 'thème d’après le nom': places.filter(p => p.tn).length });
   if (layer === 'swim') Object.assign(stats, { sources: places.filter(p => p.t === 'spring').length, 'baignade confirmée': places.filter(p => p.bath === 1).length, 'avec מציל': places.filter(p => p.guard === 1).length });
   return { layer, errors: E, warnings: W, stats, diff };
@@ -163,6 +166,19 @@ function auditMuseums(places, err, warn) {
   }
 }
 
+export const ANTIQ_TYPES = ['tell', 'ruin', 'city', 'fort', 'worship', 'tomb', 'cave', 'water', 'install', 'road', 'other'];
+function auditAntiq(places, data, err, warn) {
+  const c = {};
+  for (const p of places) { const tag = `${nameOf(p)} [${p.id}]`;
+    if (!ANTIQ_TYPES.includes(p.t)) err('type', 'type inconnu « ' + p.t + ' » : ' + tag); c[p.t] = (c[p.t] || 0) + 1;
+    if (!/^[nwrq]\d+$/.test(p.id)) err('id', 'identifiant inattendu : ' + tag);
+    if (p.per != null && (!Array.isArray(p.per) || !p.per.length || p.per.some(x => typeof x !== 'string' || !HE.test(x) || AR.test(x) || x.length > 40))) err('fiche', 'période invalide ou pas en hébreu : ' + tag);
+    if (p.wk?.by && p.wk.by !== 'name') err('fiche', 'origine de fiche inconnue : ' + tag);
+    if (eastOfBorder(p.lat, p.lon)) err('zone', 'à l’est de la frontière (Jordanie) : ' + tag + ' ' + p.lat + ',' + p.lon);
+    if (/[A-Za-z]{3,}/.test(p.n.he)) warn('langue', 'lettres latines dans le nom : ' + tag); }
+  for (const [k, n] of Object.entries(data.counts || {})) if (c[k] !== n) err('forme', `compteur « ${k} » : ${n} annoncé, ${c[k] || 0} dans la liste`);
+  for (const k of Object.keys(c)) if (!(k in (data.counts || {}))) err('forme', 'compteur absent pour le type ' + k);
+}
 export const MEMORIAL_TYPES = ['war', 'shoah', 'terror', 'statue', 'stone', 'plaque', 'monument', 'other'];
 function auditMemorials(places, data, err, warn) {
   const c = {};

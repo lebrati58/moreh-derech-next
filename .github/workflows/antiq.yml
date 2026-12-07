@@ -1,0 +1,86 @@
+name: Calque עתיקות (OpenStreetMap, Wikidata)
+# Robot de données : régénère public/antiq/antiq.json chaque dimanche, quand un de ses outils change (toute branche), ou à la main.
+# Rien n'est publié sans contrôle : tests + robot de contrôle (tools/audit-map.mjs). Données refusées = anciennes données gardées, robot en rouge.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '52 3 * * 0'   # chaque dimanche (UTC)
+  push:
+    paths:
+      - tools/build-antiq.mjs
+      - tools/geo-zone.mjs
+      - tools/osm-facts.mjs
+      - tools/fiche-wiki.mjs
+      - tools/fiche-notes.mjs
+      - tools/fiche-notes.json
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: antiq-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Départ décalé si un outil commun a changé (les cinq robots partent alors ensemble ; on ménage les serveurs OpenStreetMap)
+        if: github.event_name == 'push'
+        run: |
+          if git diff --name-only HEAD~1 HEAD | grep -qE 'tools/(geo-zone|osm-facts|fiche-wiki|fiche-notes)'; then sleep 330; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Construire
+        id: build
+        shell: bash
+        continue-on-error: true
+        run: node tools/build-antiq.mjs | tee /tmp/antiq.log
+      - name: Notes de guide saisies à la main
+        shell: bash
+        continue-on-error: true
+        run: node tools/fiche-notes.mjs antiq | tee -a /tmp/antiq.log
+      - name: Fiches de guide (Wikipédia, Wikidata)
+        shell: bash
+        continue-on-error: true
+        run: node tools/fiche-wiki.mjs antiq | tee -a /tmp/antiq.log
+      - name: Résumé
+        if: always()
+        run: tail -5 /tmp/antiq.log | while IFS= read -r l; do echo "::notice title=antiq::$l"; done
+      - name: Contrôle (tests + robot de contrôle, contre la version en place)
+        id: guard
+        shell: bash
+        continue-on-error: true
+        run: |
+          node --test tests/antiq.test.mjs
+          node tools/audit-map.mjs --layer=antiq --base=HEAD
+      - name: Commit
+        if: steps.build.outcome == 'success' && steps.guard.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/antiq/antiq.json
+          git diff --cached --quiet || git commit -m "data(antiq): עתיקות (OpenStreetMap, Wikidata)"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Déployer (main)
+        if: steps.build.outcome == 'success' && steps.guard.outcome == 'success' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+      - name: Garder les données refusées pour examen
+        if: steps.build.outcome != 'success' || steps.guard.outcome != 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: antiq-refuse
+          path: |
+            public/antiq/
+            /tmp/antiq.log
+          if-no-files-found: ignore
+      - name: Données refusées (les anciennes restent en place)
+        if: steps.build.outcome != 'success' || steps.guard.outcome != 'success'
+        run: |
+          echo "::error title=antiq::Nouvelles données refusées par le contrôle : rien n'a été publié. Voir le rapport dans le résumé du robot."
+          exit 1
