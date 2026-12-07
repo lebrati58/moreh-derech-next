@@ -32,6 +32,11 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-07 (soir) — 🗺️ Carte : fond réparé (Claude) — branche `claude/fond-carte`
+- **Panne** : après la fusion de la PR #157, la carte en ligne était blanche avec « API KEY REQUIRED » : le fond CARTO exige désormais une clé. Erreur de ma part : je l'avais branché sans pouvoir le voir.
+- **Réparation** : fond **Esri « World Light Gray Base »** (sans aucun nom, routes et reliefs discrets, gratuit, sans clé), détail jusqu'au zoom 16 puis agrandi. Cette fois les fonds candidats ont été **téléchargés depuis GitHub et regardés** avant de choisir (sonde temporaire, retirée).
+- **Piste pour la suite (à décider)** : carte vectorielle OpenFreeMap (déjà utilisée dans `exam`) : ses données ont bien le champ `name:he` → rues, parcs, wadis en hébreu, et plus de détail que le fond gris.
+
 ### 2026-12-07 — 🗺️ Carte : aucun mot en arabe, tous les noms en hébreu (Claude) — branche `claude/carte-hebreu`
 Demande de Lionel : « il est interdit qu'il y ait de l'arabe sur la carte, même pour les villes palestiniennes » — « en hébreu c'est mieux ».
 - **Cause** : les tuiles OpenStreetMap standard écrivent chaque nom dans la langue locale (arabe à חברון, יטא, דורא…). On ne peut pas changer la langue d'une image.

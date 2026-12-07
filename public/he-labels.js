@@ -1,4 +1,5 @@
-// Fond de carte SANS aucun nom (CARTO « voyager_nolabels », données OpenStreetMap) + noms de lieux en hébreu seulement.
+// Fond de carte SANS aucun nom (Esri « World Light Gray Base », gratuit, sans clé) + noms de lieux en hébreu seulement.
+// (Le fond CARTO essayé d'abord exige maintenant une clé : il affichait « API KEY REQUIRED ».)
 // Règle de Lionel (2026-12-07) : aucun mot en arabe (ni dans une autre langue) sur la carte, y compris pour les localités palestiniennes.
 // Les noms viennent de public/labels/labels.json (robot tools/build-labels.mjs : étiquette « name:he » d'OpenStreetMap, sinon libellé hébreu de Wikidata).
 // Un lieu sans nom hébreu connu n'est pas écrit du tout. Les noms de rues ne sont plus affichés (le fond n'en a pas).
@@ -6,8 +7,8 @@
   'use strict';
   var HERE = (document.currentScript && document.currentScript.src) || '';
   var BASE = HERE.replace(/[^/]*$/, '');
-  var TILES = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png';
-  var ATTR = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
+  var TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
+  var ATTR = 'Esri, HERE, Garmin · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
   // rang → [zoom mini, zoom maxi] ; 0 pays · 1 grande ville · 2 ville · 3 petite ville · 4 village · 5 quartier, hameau
   var ZOOM = { 0: [5, 7], 1: [7, 22], 2: [8, 22], 3: [10, 22], 4: [12, 22], 5: [14, 22] };
   var SIZE = { 0: 15, 1: 15, 2: 14, 3: 13, 4: 12, 5: 11 };
@@ -69,11 +70,11 @@
   // Fond + noms. opts : maxZoom, className (ex. « osm-dark »), extra (suite du texte des sources), light (page claire), labels:false pour le fond seul.
   function base(map, opts) {
     opts = opts || {};
-    var t = L.tileLayer(TILES, { subdomains: 'abcd', maxZoom: opts.maxZoom || 19, maxNativeZoom: 20, className: opts.className || '', attribution: ATTR + (opts.extra ? ' · ' + opts.extra : '') }).addTo(map);
+    var t = L.tileLayer(TILES, { maxZoom: opts.maxZoom || 19, maxNativeZoom: 16, className: opts.className || '', attribution: ATTR + (opts.extra ? ' · ' + opts.extra : '') }).addTo(map);
     if (opts.labels !== false) t.mdLabels = labels(map, opts);
     return t;
   }
   // Adresse d'une tuile du même fond sans noms (pour les pages qui dessinent le fond elles-mêmes, comme ירושלים 3D).
-  function tileUrl(z, x, y) { return 'https://' + 'abcd'[(x + y) % 4] + '.basemaps.cartocdn.com/rastertiles/voyager_nolabels/' + z + '/' + x + '/' + y + '.png'; }
+  function tileUrl(z, x, y) { return TILES.replace('{z}', z).replace('{y}', y).replace('{x}', x); }
   window.MDHeMap = { base: base, labels: labels, tileUrl: tileUrl, pick: pick, load: load, TILES: TILES };
 })();

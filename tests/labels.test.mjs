@@ -13,7 +13,9 @@ test('chaque page à carte charge he-labels.js', () => {
   for (const f of PAGES) assert.match(readFileSync(f, 'utf8'), /he-labels\.js\?v=\d+/, f);
 });
 test('le fond choisi est un fond sans noms', () => {
-  assert.match(readFileSync('public/he-labels.js', 'utf8'), /voyager_nolabels/);
+  const s = readFileSync('public/he-labels.js', 'utf8');
+  assert.match(s, /World_Light_Gray_Base/);
+  assert.ok(!/cartocdn/.test(s), 'CARTO exige une clé (« API KEY REQUIRED »)');
 });
 test('labels.json : hébreu seulement, grandes villes présentes, rangs valides', { skip: !existsSync('public/labels/labels.json') && 'labels.json pas encore construit (robot labels.yml)' }, () => {
   const j = JSON.parse(readFileSync('public/labels/labels.json', 'utf8'));
