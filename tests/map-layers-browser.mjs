@@ -45,7 +45,8 @@ const num = async rx => { const m = rx.exec(await pill()); return m ? +m[1] : -1
 const waitNum = async (rx, want) => { try { await page.waitForFunction(([s, w]) => { const m = new RegExp(s).exec(document.getElementById('countPill').textContent); return m && +m[1] === w; }, [rx.source, want], { timeout: 8000 }); } catch {} return num(rx); };
 
 // Une seule langue à l'écran : mots latins tolérés = marques et licences ; tout le reste doit être en hébreu.
-const LATIN_OK = /^(OpenStreetMap|ODbL|CC|BY|SA|CC0|Leaflet|Wikidata|Google|Maps|Waze|Open|Meteo)$/;
+// chiffres romains des périodes archéologiques (« הברונזה הקדומה IIIB ») : tolérés, ce ne sont pas des mots d'une autre langue
+const LATIN_OK = /^(OpenStreetMap|ODbL|CC|BY|SA|CC0|Leaflet|Wikidata|Google|Maps|Waze|Open|Meteo|[IVX]{1,5}[A-Ca-c]?)$/;
 const checkSheet = async (label, place, { title = place.n.he } = {}) => {
   await page.evaluate(k => { location.hash = '#p=' + encodeURIComponent(k); }, label + ':' + place.id);
   try { await page.waitForFunction(t => (document.getElementById('sheetTitle')?.textContent || '') === t, title, { timeout: 6000 }); } catch {}

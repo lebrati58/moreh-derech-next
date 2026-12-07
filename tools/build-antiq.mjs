@@ -81,7 +81,7 @@ for (const el of elements) {
 const fromOsm = out.length;
 
 // Wikidata : sites archéologiques qui ont un article en hébreu
-// Le cadre déborde sur la Jordanie, le Liban et la Syrie : on lit le pays (P17) de chaque élément et on ne garde que ce qui est dans la zone du jeu.
+// Le cadre déborde sur la Jordanie, le Liban, la Syrie et l'Égypte : on lit le pays (P17) de chaque élément et on ne garde que ce qui est dans la zone du jeu.
 const IL = 'Q801', PS = ['Q219060', 'Q407199', 'Q23792'], SY = 'Q858';
 const sparql = `SELECT ?item ?coord ?he ?art ?tl ?c WHERE {
   SERVICE wikibase:box { ?item wdt:P625 ?coord . bd:serviceParam wikibase:cornerSouthWest "Point(34.2 29.45)"^^geo:wktLiteral . bd:serviceParam wikibase:cornerNorthEast "Point(35.92 33.36)"^^geo:wktLiteral . }
@@ -98,7 +98,16 @@ if (!W) console.log('::warning title=antiq::Wikidata injoignable : seulement Ope
 else {
   const byQ = new Map(out.filter(o => o.wd).map(o => [o.wd, o])), done = new Set(), types = {}, lands = {};
   for (const b of W.results.bindings) { const q = b.item.value.split('/').pop(); if (b.tl) (types[q] || (types[q] = new Set())).add(b.tl.value); if (b.c) (lands[q] || (lands[q] = new Set())).add(b.c.value.split('/').pop()); }
-  const inGame = (q, lat, lon) => { if (eastOfBorder(lat, lon)) return false; const c = lands[q]; if (!c || c.has(IL) || PS.some(x => c.has(x))) return lat < 33.3; return c.size === 1 && c.has(SY) && lat > 32.7 && lat < 33.3 && lon > 35.6 && lon < 35.86; /* Golan */ };
+  // Beaucoup de sites portent pour « pays » un royaume antique : on n'écarte donc que ce qui est déclaré en Jordanie, au Liban ou en Égypte sans l'être en Israël,
+  // ce qui est à l'est du Jourdain, et ce qui est au nord de la frontière du Liban (au-delà de 33,11° à l'ouest du doigt de Galilée).
+  const OUT = ['Q810', 'Q822', 'Q79'];
+  const inGame = (q, lat, lon) => {
+    if (eastOfBorder(lat, lon) || lat >= 33.3 || (lat > 33.11 && lon < 35.5)) return false;
+    const c = lands[q] || new Set();
+    if (c.has(IL) || PS.some(x => c.has(x))) return true;
+    if (OUT.some(x => c.has(x))) return false;
+    if (c.has(SY)) return lat > 32.7 && lon > 35.6 && lon < 35.86; /* Golan */
+    return true; };
   for (const b of W.results.bindings) {
     const q = b.item.value.split('/').pop(); if (done.has(q)) continue; done.add(q);
     const m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(b.coord.value); if (!m) continue;
