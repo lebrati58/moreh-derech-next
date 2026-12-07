@@ -339,7 +339,7 @@ function applyBasemap() {
   const tX = lon => (lon + 180) / 360 * 2 ** z, tY = lat => (1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * 2 ** z;
   const x0 = Math.floor(tX(d.west)), x1 = Math.floor(tX(E)), y0 = Math.floor(tY(d.north)), y1 = Math.floor(tY(Sth));
   const cv = document.createElement('canvas'); cv.width = (x1 - x0 + 1) * 256; cv.height = (y1 - y0 + 1) * 256; const g = cv.getContext('2d'), jobs = [];
-  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) jobs.push(new Promise(res => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { g.drawImage(im, (x - x0) * 256, (y - y0) * 256); res(true); }; im.onerror = () => res(false); im.src = `https://tile.openstreetmap.org/${z}/${x}/${y}.png`; }));
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) jobs.push(new Promise(res => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { g.drawImage(im, (x - x0) * 256, (y - y0) * 256); res(true); }; im.onerror = () => res(false); im.src = `https://${'abcd'[(x + y) % 4]}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/${z}/${x}/${y}.png`; /* fond sans noms : aucun mot en arabe */ }));
   Promise.all(jobs).then(ok => {
     baseLoading = false; if (!ok.some(Boolean)) { basemap = false; $('bBase').setAttribute('aria-pressed', 'false'); return; }
     const px = lon => (tX(lon) - x0) * 256, py = lat => (tY(lat) - y0) * 256, out = document.createElement('canvas');

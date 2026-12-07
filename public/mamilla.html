@@ -65,6 +65,7 @@ ul{margin:4px 0 8px;padding-inline-start:20px}li{margin:5px 0}
 <p class="foot" style="max-width:760px;margin:0 auto 30px;padding:0 14px">כל עובדה כאן מלווה במקור. כשהמקורות סותרים זה את זה — כתוב על כך, והעובדה השנויה במחלוקת לא מוצגת כוודאית. הנקודות על המפה הן מקורבות לצורך הצבעה בשטח, לא מדידה.</p>
 
 <script src="vendor/leaflet/leaflet.js"></script>
+<script src="he-labels.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -163,7 +164,7 @@ ul{margin:4px 0 8px;padding-inline-start:20px}li{margin:5px 0}
   try {
     if (window.L) {
       map = L.map('map', { zoomControl: true, attributionControl: true }).setView([31.7774, 35.2245], 16);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
+      MDHeMap.base(map, { maxZoom: 19, light: true });
       P.forEach(function (p, i) {
         if (p.lat == null) return;
         var ic = L.divIcon({ className: 'pin-ic', html: '<span style="background:' + COL[p.prec] + '">' + (i + 1) + '</span>', iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14] });
