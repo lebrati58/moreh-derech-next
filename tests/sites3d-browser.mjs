@@ -69,7 +69,7 @@ if (!ONLY || ONLY.includes('megiddo')) {
   await page.evaluate(() => document.getElementById('sClose').click()); await page.click('[data-lang="he"]'); await page.waitForTimeout(200);
   // lien direct vers une fiche d'une autre époque que celle de la page
   await page.goto(base + 'site3d.html?site=megiddo&period=5&open=mg_canaanite_gate');
-  await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 400000 }); await page.waitForTimeout(600);
+  await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 400000 }); await page.waitForFunction(() => document.getElementById('sheet').classList.contains('open'), null, { timeout: 30000 }).catch(() => {}); await page.waitForTimeout(300);
   ok(await page.evaluate(() => document.getElementById('sheet').classList.contains('open') && /השער הכנעני/.test(document.getElementById('sTitle').textContent) && !!document.querySelector('.box.guide') && window.MDSite3D.placed().includes('mg_canaanite_gate')), 'megiddo : le lien direct ouvre la fiche de la porte cananéenne, avec son déroulé, à la bonne époque');
   await shot('megiddo-lien-direct-porte');
 }
@@ -137,7 +137,7 @@ if (!ONLY || ONLY.includes('masada')) {
   ok(!bad.length, `masada : ${stops.length} fiches de station avec déroulé en hébreu${bad.length ? ' — ' + bad.join(' ; ') : ''}`);
   // lien direct ?open=<id> : même si la page était restée sur une époque où le lieu n'existe pas encore
   await page.goto(base + 'site3d.html?site=masada&period=2&open=masada_synagogue');
-  await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 400000 }); await page.waitForTimeout(600);
+  await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 400000 }); await page.waitForFunction(() => document.getElementById('sheet').classList.contains('open'), null, { timeout: 30000 }).catch(() => {}); await page.waitForTimeout(300);
   ok(await page.evaluate(() => document.getElementById('sheet').classList.contains('open') && /בית הכנסת/.test(document.getElementById('sTitle').textContent) && window.MDSite3D.placed().includes('masada_synagogue')), 'masada : le lien direct ouvre la fiche de la synagogue à la bonne époque');
   await shot('masada-lien-direct');
   await page.evaluate(() => window.MDSite3D.openSheet('masada_geology')); await page.waitForTimeout(300); await shot('masada-guide-geologie');
@@ -166,7 +166,7 @@ if (!ONLY || ONLY.includes('beitshean')) {
   await page.evaluate(() => document.getElementById('sClose').click()); await page.click('[data-lang="he"]');
   // lien direct vers une fiche d'une autre époque que celle de la page
   await page.goto(base + 'site3d.html?site=beitshean&period=2&open=bs_sigma');
-  await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 400000 }); await page.waitForTimeout(600);
+  await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 400000 }); await page.waitForFunction(() => document.getElementById('sheet').classList.contains('open'), null, { timeout: 30000 }).catch(() => {}); await page.waitForTimeout(300);
   ok(await page.evaluate(() => document.getElementById('sheet').classList.contains('open') && /סיגמה/.test(document.getElementById('sTitle').textContent) && !!document.querySelector('.box.guide') && window.MDSite3D.placed().includes('bs_sigma')), 'beitshean : le lien direct ouvre la fiche de la Sigma, avec son déroulé, à la bonne époque');
   await shot('beitshean-lien-direct-sigma');
 }
