@@ -32,6 +32,14 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-07 — 🎒 מצדה : guide de la classe, étape 1 = בית הכנסת (Claude) — branche `claude/masada-guide`
+Demande de Lionel : toute la classe guide à מצדה le 31.12.2026 (lui : בית הכנסת, 15 min) ; « refais chaque endroit en ultra précis, sois guide ».
+- **Moteur** (`public/sites3d/app.js`, `models.js`) : nouvelle forme `synagogue` (salle à ciel ouvert, 4 gradins de bancs enduits, 2 rangées de colonnes, pièce du fond — nombre de colonnes et taille de la pièce **schématiques**, c'est écrit dans la fiche) ; bloc « 🎒 להדרכה במקום » dans une fiche quand elle a un `guide` dans la langue affichée ; liste « תחנות ההדרכה של הכיתה » (champ `tour` du site) en tête de la liste 📋.
+- **Données** (`tools/site3d-data/masada.py` → `public/sites3d/masada/site.json`, seule la fiche de la synagogue et `tour` sont remplacés) : fiche בית הכנסת réécrite (fonction, dimensions, vestiges, événements, débat) et déroulé en 6 étapes = 15 min, en hébreu et en français. Sources : BYU Studies, BAS Library (plan et bancs), livret BAS du Drive du cours, COJS, HolyLandPhotos, Madain Project, Matassa (SBL 2018). **Orientation vers Jérusalem et usage avant la révolte : les sources se contredisent → présentés comme débat, pas comme fait.** Écartés faute de source sûre : le chapitre d'Ézéchiel, le nombre exact de colonnes.
+- **Stations** : les 15 du tableau du cours (`הדרכות מצדה`), avec les durées, **sans les noms des élèves**. 12 pointent vers une fiche ; 3 sont « בהכנה » (רקע היסטורי, רקע גיאולוגי, הבור הדרומי).
+- **Tests** : `tests/sites3d.test.mjs` (déroulé, stations) et `tests/sites3d-browser.mjs` (synagogue placée, 6 étapes, tout en hébreu, 15 stations) — **testé dans un navigateur (téléphone simulé), pas sur un vrai téléphone**.
+- **Reste à faire** : le même travail (fiche précise + déroulé) pour les 14 autres stations ; les 3 stations sans fiche ; déroulé en anglais et en russe.
+
 ### 2026-12-03 — 🔊 Lecture à voix haute partout (Claude) — branche `claude/voix-partout`
 Demande de Lionel : « je veux que ça soit écoutable partout, pour les malvoyants ». ElevenReader ne lit pas l'hébreu (32 langues, pas l'hébreu) et ne se branche pas dans un site : on utilise la voix du téléphone (gratuit, rien n'est envoyé).
 - `public/comfort.js` : le bouton **🔊 est maintenant sur toutes les pages élèves**, mode Confort allumé ou non. Il lit la question affichée s'il y en a une, sinon **toute la page, ou la fiche / fenêtre ouverte** (titres et textes ; pas les boutons, ni les menus, ni les lignes faites seulement de liens externes). Une page faite seulement de boutons : il lit leurs noms. Second appui = arrêt. Phrases courtes (certains téléphones coupent une lecture trop longue), chaque phrase avec la voix de sa langue.

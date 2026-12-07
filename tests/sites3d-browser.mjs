@@ -87,6 +87,22 @@ await page.goto(base + 'index.html'); await page.waitForTimeout(800);
 ok((await page.locator('.s3d-chips a').count()) === LIVE.length, `accueil : ${LIVE.length} accès 3D`);
 await page.screenshot({ path: `${OUT}/4-accueil.png` });
 
+// מצדה : déroulé de guidage de la synagogue et liste des stations de la classe (une seule langue à l'écran)
+if (!ONLY || ONLY.includes('masada')) {
+  await page.goto(base + 'site3d.html?site=masada&period=3');
+  await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 400000 });
+  ok((await page.evaluate(() => window.MDSite3D.placed())).includes('masada_synagogue'), 'masada : synagogue placée (bancs, colonnes, pièce du fond)');
+  await page.evaluate(() => window.MDSite3D.openSheet('masada_synagogue')); await page.waitForTimeout(400);
+  const gd = await page.evaluate(() => { const e = document.querySelector('.box.guide'); return e ? { n: e.querySelectorAll('li').length, txt: e.textContent, over: document.documentElement.scrollWidth - innerWidth } : null; });
+  ok(gd && gd.n === 6 && /15/.test(gd.txt), 'masada : déroulé de guidage de la synagogue (6 étapes, 15 minutes)');
+  ok(gd && !/[A-Za-zÀ-ÿА-я]{3,}/.test(gd.txt) && gd.over <= 0, 'masada : déroulé tout en hébreu, sans débordement');
+  await shot('masada-guide-synagogue');
+  await page.evaluate(() => document.getElementById('bList').click()); await page.waitForTimeout(400);
+  const st = await page.evaluate(() => [...document.querySelectorAll('.list button')].map(x => ({ t: x.textContent, off: x.disabled })));
+  ok(st.filter(x => /^\s*\d+\./.test(x.t)).length === 15 && st.filter(x => x.off).length === 3, 'masada : 15 stations de la classe, 3 encore en préparation');
+  await shot('masada-stations');
+}
+
 console.log(errors.length ? '\n' + errors.join('\n') : '\n✅ Sites 3D OK — captures dans ' + OUT);
 await browser.close(); server.close();
 process.exit(errors.length ? 1 : 0);

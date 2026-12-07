@@ -101,14 +101,59 @@ mon(id="masada_snake_path", **{"from": 2, "to": 5}, certainty="attested", keep=T
     placementNote=L("התוואי של השביל של היום (OpenStreetMap).", "Tracé du sentier actuel (OpenStreetMap).", "Line of today’s trail (OpenStreetMap).", "Линия современной тропы (OpenStreetMap)."),
     shape={"type": "path", "osm": "snake", "w": 2.2, "color": "#f6e7c0"}, sources=[JOS_DESC, WIKI, OSM("way/97602598")])
 
-mon(id="masada_synagogue", **{"from": 3, "to": 5}, certainty="attested", keep=True, pri=2,
+# ---- בית הכנסת : fiche détaillée + déroulé de guidage (station de la classe, 15 minutes)
+BYU_SYN = {"kind": "online", "label": "BYU Studies 36:3 — The Masada Synagogue (חפירת 1963, מידות, ספסלים)", "url": "https://scholarsarchive.byu.edu/byusq/vol36/iss3/19"}
+BAS_PLAN = {"kind": "online", "label": "BAS Library — תוכנית בית הכנסת: השינויים שעשו המורדים, הבורות והמגילות", "url": "https://library.biblicalarchaeology.org/images/bsbr010201823ljpg/"}
+BAS_BENCH = {"kind": "online", "label": "BAS Library — ארבע מדרגות הספסלים המטויחים", "url": "https://library.biblicalarchaeology.org/images/bsba410303220ljpg/"}
+COJS_SYN = {"kind": "online", "label": "COJS — The Synagogue at Masada (אוסטרקון המעשר, הכיוון)", "url": "https://cojs.org/?p=8228"}
+HLP_SYN = {"kind": "online", "label": "HolyLandPhotos — בית הכנסת: הספסלים והחדר האחורי", "url": "https://holylandphotos.org/photos/ICDSMSSY02"}
+MADAIN_SYN = {"kind": "online", "label": "Madain Project — Masada Synagogue", "url": "https://madainproject.com/masada_synagogue"}
+MATASSA = {"kind": "online", "label": "L. Matassa, Invention of the First-Century Synagogue (SBL Press, 2018)", "url": "https://repositorio.uca.edu.ar/bitstream/123456789/8011/1/invention-first-century-synagogue.pdf"}
+DRIVE_BAS = {"kind": "drive", "label": "Masada: The Dead Sea’s Desert Fortress (BAS, 2014) — חומרי רקע לשיתוף, עמ׳ iv, 2, 15, 19", "url": "https://drive.google.com/file/d/13s2VNcyHdiGEctNrTE1CvNXH7R36RsMW/view"}
+
+mon(id="masada_synagogue", **{"from": 3, "to": 5}, certainty="attested", keep=True, pri=2, schematic=True,
     name=L("בית הכנסת", "La synagogue", "The synagogue", "Синагога"),
-    text=L("אולם בצד הצפון-מערבי של החומה. בימי המרד הוסיפו בו המורדים ספסלים לאורך הקירות; ידין זיהה אותו כבית כנסת — מן העתיקים בארץ. נמצאו בו קטעי מגילות (דברים, יחזקאל).",
-           "Salle contre le mur nord-ouest. Pendant la révolte, les rebelles y ajoutèrent des bancs le long des murs ; Yadin l’identifia comme une synagogue, l’une des plus anciennes du pays. On y trouva des fragments de rouleaux (Deutéronome, Ézéchiel).",
-           "A hall by the north-west wall. During the revolt the rebels added benches along the walls; Yadin identified it as a synagogue, one of the oldest in the land. Scroll fragments (Deuteronomy, Ezekiel) were found.",
-           "Зал у северо-западной стены. Во время восстания повстанцы добавили скамьи вдоль стен; Ядин определил его как синагогу, одну из древнейших в стране. Найдены фрагменты свитков (Второзаконие, Иезекииль)."),
+    text=L("אולם הצמוד לחומת הסוגרים בצפון-מערב ההר. יגאל ידין וצוותו חשפו אותו בעונת החפירות הראשונה, ב-1963. לאורך הקירות ספסלים מדורגים ומטויחים, ובמרכז שתי שורות עמודים. בימי המרד שינו המורדים את המבנה שנבנה בימי הורדוס: הוסיפו את הספסלים, סילקו קירות ועמודים, ובנו חדר קטן הצמוד לקיר האחורי. מתחת לרצפה חפרו שני בורות, ובהם נמצאו קטעי מגילות: ספר דברים בבור אחד וספר יחזקאל בשני.",
+           "Salle adossée à la muraille à casemates, au nord-ouest du plateau. Yigael Yadin et son équipe l’ont dégagée dès la première saison de fouilles, en 1963. Des bancs en gradins, enduits, courent le long des murs ; au centre, deux rangées de colonnes. Pendant la révolte, les rebelles ont transformé ce bâtiment de l’époque d’Hérode : ils ont ajouté les bancs, supprimé des murs et des colonnes, et bâti une petite pièce contre le mur du fond. Sous le sol, ils ont creusé deux fosses où l’on a trouvé des fragments de rouleaux : le Deutéronome dans l’une, Ézéchiel dans l’autre.",
+           "A hall built against the casemate wall in the north-west of the plateau. Yigael Yadin’s team uncovered it in the first excavation season, in 1963. Plastered, stepped benches line the walls, with two rows of columns in the middle. During the revolt the rebels remodelled this Herodian-period building: they added the benches, removed walls and columns, and built a small room against the back wall. Beneath the floor they dug two pits, in which scroll fragments were found: Deuteronomy in one, Ezekiel in the other.",
+           "Зал, примыкающий к казематной стене на северо-западе плато. Игаэль Ядин и его экспедиция раскрыли его в первый сезон раскопок, в 1963 году. Вдоль стен идут оштукатуренные ступенчатые скамьи, в центре — два ряда колонн. Во время восстания повстанцы перестроили это здание времён Ирода: добавили скамьи, убрали стены и колонны и пристроили к задней стене небольшую комнату. Под полом они вырыли две ямы, где найдены фрагменты свитков: Второзаконие в одной и Иезекииль в другой."),
+    function=L("מקום ההתכנסות של קהילת המורדים: הקהל ישב על הספסלים בזמן הקריאה בתורה ובזמן דיונים, דתיים וציבוריים. החדר הקטן מתפרש כגניזה, מקום שמירת כתבי הקודש.",
+               "Lieu de rassemblement de la communauté des rebelles : l’assemblée s’asseyait sur les bancs pour la lecture de la Torah et pour les débats, religieux ou publics. La petite pièce est interprétée comme une gueniza, où l’on gardait les écrits sacrés.",
+               "The gathering place of the rebel community: people sat on the benches while the Torah was read and during discussions, religious and communal. The small room is interpreted as a genizah, where sacred writings were kept.",
+               "Место собраний общины повстанцев: люди сидели на скамьях во время чтения Торы и обсуждений, религиозных и общественных. Малую комнату считают генизой — хранилищем священных текстов."),
+    events=L("66–73/74 לסה״נ: המורדים מתאימים את האולם לצורכיהם. על הרצפה נמצאו מטבעות מימי המרד, ובמבנה נמצא אוסטרקון העוסק במעשר לכוהנים.",
+             "66–73/74 apr. J.-C. : les rebelles adaptent la salle à leurs besoins. On a trouvé sur le sol des monnaies de la révolte, et dans le bâtiment un ostracon qui parle de la dîme des prêtres.",
+             "66–73/74 CE: the rebels adapt the hall to their needs. Coins of the revolt were found on the floor, and an ostracon referring to the priests’ tithe was found in the building.",
+             "66–73/74 гг. н. э.: повстанцы приспосабливают зал для своих нужд. На полу найдены монеты времён восстания, а в здании — остракон о десятине для священников."),
+    dims=L("מידות הפנים של האולם הראשי: 27 × 36 רגל רומית, כ-8 × 10.6 מ׳ (רגל רומית = 0.2957 מ׳). ארבע מדרגות ספסלים.",
+           "Dimensions intérieures de la salle principale : 27 × 36 pieds romains, soit environ 8 × 10,6 m (un pied romain = 0,2957 m). Quatre gradins de bancs.",
+           "Inner dimensions of the main room: 27 × 36 Roman feet, about 8 × 10.6 m (one Roman foot = 0.2957 m). Four tiers of benches.",
+           "Внутренние размеры главного зала: 27 × 36 римских футов, около 8 × 10,6 м (римский фут = 0,2957 м). Четыре ряда скамей."),
+    remains=L("קירות האולם, מדרגות הספסלים, העמודים והחדר האחורי.", "Les murs de la salle, les gradins de bancs, les colonnes et la pièce du fond.", "The hall walls, the tiers of benches, the columns and the back room.", "Стены зала, ряды скамей, колонны и задняя комната."),
+    debate=L("מה היה המבנה לפני המרד? יש הכותבים שכבר בימי הורדוס שימש להתכנסות, ויש הכותבים שהיה אורווה והוסב לבית כנסת רק בימי המרד. חוקרת אחת, לידיה מטסה, בחנה מחדש ובביקורתיות את עצם הזיהוי של בתי הכנסת מהמאה הראשונה, ומצדה בתוכם. גם הכיוון אינו מוסכם: מקור אחד כותב שהמבנה פונה צפונה, לירושלים, ומקור אחר כותב שאינו מכוון אליה.",
+             "Qu’était le bâtiment avant la révolte ? Pour les uns, il servait déjà de salle d’assemblée sous Hérode ; pour d’autres, c’était une écurie, transformée en synagogue seulement pendant la révolte. Une chercheuse, Lidia Matassa, a réexaminé de façon critique l’identification même des synagogues du Ier siècle, dont celle de Massada. L’orientation non plus ne fait pas l’unanimité : une source écrit que le bâtiment regarde au nord, vers Jérusalem, une autre qu’il n’est pas orienté vers elle.",
+             "What was the building before the revolt? Some write that it already served as an assembly hall under Herod; others that it was a stable, converted into a synagogue only during the revolt. One scholar, Lidia Matassa, critically re-examined the very identification of first-century synagogues, Masada included. The orientation is not agreed either: one source says the building faces north, towards Jerusalem, another that it is not oriented towards it.",
+             "Чем было здание до восстания? Одни пишут, что уже при Ироде оно служило залом собраний; другие — что это была конюшня, превращённая в синагогу только во время восстания. Исследовательница Лидия Матасса критически пересмотрела само отождествление синагог I века, включая Масаду. Нет согласия и об ориентации: один источник пишет, что здание обращено на север, к Иерусалиму, другой — что оно к нему не ориентировано."),
+    placementNote=L("המיקום והמתאר: OpenStreetMap. מספר העמודים, רוחב הספסלים ומידות החדר האחורי בסצנה הם סכמטיים.",
+                    "Position et contour : OpenStreetMap. Le nombre de colonnes, la largeur des bancs et les dimensions de la pièce du fond sont schématiques dans la scène.",
+                    "Position and outline: OpenStreetMap. The number of columns, the width of the benches and the size of the back room are schematic in the scene.",
+                    "Положение и контур: OpenStreetMap. Число колонн, ширина скамей и размеры задней комнаты в сцене условны."),
+    guide={"min": 15,
+      "he": [["איפה עומדים (דקה).", "אנחנו בצפון-מערב ההר, צמוד לחומת הסוגרים. הקיר האחורי של המבנה הוא חלק מקו ההגנה החיצוני של מצדה."],
+             ["מה רואים (3 דקות).", "ארבע מדרגות ספסלים מטויחים לאורך הקירות, שתי שורות עמודים במרכז, וחדר קטן צמוד לקיר האחורי. כולם יושבים סביב: מוקד האולם הוא מרכזו."],
+             ["שני שלבים (3 דקות).", "המבנה נבנה בימי הורדוס. המורדים שינו אותו: הוסיפו את הספסלים, סילקו קירות ועמודים ובנו את החדר האחורי. ידין חשף אותו ב-1963 וזיהה אותו כבית כנסת."],
+             ["הממצא (4 דקות).", "מתחת לרצפה נמצאו שני בורות ובהם קטעי מגילות: דברים באחד ויחזקאל בשני. נמצאו גם אוסטרקון על מעשר לכוהנים ומטבעות מימי המרד. בסוגר סמוך בחומה נמצאו קטעי מגילות נוספים, ובהם ״שירות עולת השבת״ וקטע מחיבור על יהושע. החוקרת עדה ירדני זיהתה בו את כתב ידו של סופר שכתב גם יותר מ-50 מגילות מקומראן."],
+             ["למה זה חשוב (2 דקות).", "זה אחד מבתי הכנסת המעטים שנמצאו מהזמן שלפני חורבן בית שני, יחד עם גמלא והרודיון. בית המקדש עוד עומד, וכאן כבר מתכנסים לקריאה בתורה ולדיון."],
+             ["שאלה לקבוצה (2 דקות).", "האם זה היה בית כנסת כבר בימי הורדוס, או אורווה שהוסבה? והאם המבנה מכוון לירושלים? המקורות חלוקים, וזו הזדמנות להראות שגם זיהוי ארכיאולוגי הוא פרשנות."]],
+      "fr": [["Où l’on se tient (1 min).", "Nous sommes au nord-ouest du plateau, contre la muraille à casemates. Le mur du fond du bâtiment fait partie de la ligne de défense extérieure de Massada."],
+             ["Ce que l’on voit (3 min).", "Quatre gradins de bancs enduits le long des murs, deux rangées de colonnes au centre, et une petite pièce contre le mur du fond. Tout le monde est assis autour : le centre de la salle est le point focal."],
+             ["Deux phases (3 min).", "Le bâtiment date de l’époque d’Hérode. Les rebelles l’ont transformé : bancs ajoutés, murs et colonnes supprimés, pièce du fond construite. Yadin l’a dégagé en 1963 et identifié comme une synagogue."],
+             ["Les trouvailles (4 min).", "Sous le sol, deux fosses avec des fragments de rouleaux : le Deutéronome dans l’une, Ézéchiel dans l’autre. Aussi un ostracon sur la dîme des prêtres et des monnaies de la révolte. Dans un casemate voisin de la muraille, d’autres fragments, dont les « Chants du sacrifice du sabbat » et un texte sur Josué. La paléographe Ada Yardeni y a reconnu la main d’un scribe qui a aussi copié plus de 50 rouleaux de Qumrân."],
+             ["Pourquoi c’est important (2 min).", "C’est l’une des rares synagogues retrouvées d’avant la destruction du Second Temple, avec Gamla et l’Hérodion. Le Temple est encore debout, et ici on se réunit déjà pour lire la Torah et débattre."],
+             ["Question au groupe (2 min).", "Était-ce déjà une synagogue sous Hérode, ou une écurie transformée ? Et le bâtiment est-il orienté vers Jérusalem ? Les sources divergent : l’occasion de montrer qu’une identification archéologique est aussi une interprétation."]]},
     otherView=L("המבנה עצמו קדום יותר (ימי הורדוס); תפקידו אז אינו ודאי.", "Le bâtiment lui-même est plus ancien (époque d’Hérode) ; sa fonction d’origine est incertaine.", "The building itself is older (Herod’s time); its original function is uncertain.", "Само здание древнее (времена Ирода); его первоначальное назначение неясно."),
-    shape={"type": "footprint", "osm": "synagogue", "h": 4, "kind": "dolomite"}, sources=[WIKI, DRIVE_LOZ, OSM("way/737549503")])
+    shape={"type": "synagogue", "osm": "synagogue", "h": 2.6, "back": 315, "kind": "dolomite"},
+    sources=[BYU_SYN, BAS_PLAN, BAS_BENCH, DRIVE_BAS, COJS_SYN, HLP_SYN, MADAIN_SYN, MATASSA, DRIVE_LOZ, OSM("way/737549503")])
 
 mon(id="masada_mikveh", **{"from": 3, "to": 5}, certainty="attested", keep=True,
     name=L("בריכת הטבילה (מקווה)", "Le bain rituel (mikvé)", "The ritual bath (mikveh)", "Ритуальная купальня (миква)"),
@@ -160,7 +205,23 @@ out = {
     "synagogue": {"osm": "way/737549503"}, "mikveh": {"osm": "way/737549505"}, "lots": {"osm": "node/6177201789"}, "church": {"osm": "way/737549502"},
     "camps": {"tag": "historic=archaeological_site&archaeological_site=fortification", "name": "Camp|מחנה"}, "breach": {"osm": "node/1392658074"}, "rampfoot": {"osm": "way/72016893", "end": "west"}
   },
-  "periods": periods, "monuments": M
+  "periods": periods, "monuments": M,
+  "tour": {"date": "31.12.2026", "source": "https://drive.google.com/file/d/1CahGmXj1rwHHeLqQ2hX7bIkmvlJUEza0/view", "stops": [
+    {"id": None, "min": 10, "name": L("רקע היסטורי קצר", "Bref rappel historique", "Short historical background", "Краткая историческая справка")},
+    {"id": None, "min": 10, "name": L("רקע גיאולוגי קצר", "Bref rappel géologique", "Short geological background", "Краткая геологическая справка")},
+    {"id": "masada_ramp", "min": 10, "name": L("הסוללה", "La rampe de siège", "The siege ramp", "Осадная насыпь")},
+    {"id": "masada_cisterns", "min": 15, "name": L("מערכת המים במדרון המערבי", "Le système d’eau du versant ouest", "The water system on the western slope", "Система водоснабжения западного склона")},
+    {"id": "masada_byzantine_church", "min": 10, "name": L("הכנסייה הביזנטית", "L’église byzantine", "The Byzantine church", "Византийская церковь")},
+    {"id": "masada_western_palace", "min": 15, "name": L("הארמון המערבי", "Le palais occidental", "The Western Palace", "Западный дворец")},
+    {"id": "masada_columbarium", "min": 10, "name": L("הקולומבריום", "Le columbarium", "The columbarium", "Колумбарий")},
+    {"id": "masada_casemate_wall", "min": 10, "name": L("החומה", "La muraille", "The wall", "Стена")},
+    {"id": "masada_mikveh", "min": 10, "name": L("המקוואות", "Les bains rituels", "The ritual baths", "Миквы")},
+    {"id": None, "min": 15, "name": L("הבור הדרומי", "La citerne sud", "The southern cistern", "Южная цистерна")},
+    {"id": "masada_storerooms", "min": 15, "name": L("המחסנים", "Les entrepôts", "The storerooms", "Склады")},
+    {"id": "masada_bathhouse", "min": 15, "name": L("בית המרחץ", "Les thermes", "The bathhouse", "Баня")},
+    {"id": "masada_northern_palace", "min": 15, "name": L("הארמון הצפוני", "Le palais du Nord", "The Northern Palace", "Северный дворец")},
+    {"id": "masada_roman_camps", "min": 10, "name": L("הדייק ומחנות המצור", "Le mur de circonvallation et les camps", "The siege wall and camps", "Осадная стена и лагеря")},
+    {"id": "masada_synagogue", "min": 15, "name": L("בית הכנסת", "La synagogue", "The synagogue", "Синагога")}]}
 }
 json.dump(out, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
 print(len(M), "fiches")
