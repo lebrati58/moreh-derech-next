@@ -108,6 +108,23 @@ Demande de Lionel : « je veux que ça soit écoutable partout, pour les malvoya
 - Faits de cours repris sans rien ajouter (rotonde et édicule, Hélène, parvis, cour couverte par les croisés) : source « סיור כנסיות ».
 - Accueil : carte « כנסיית הקבר בתלת-ממד » sous Jérusalem 3D (4 langues, tous les modes). SW v144. `tests/sepulchre.test.mjs` (6 tests), `npm run e2e:sepulchre` (15 vérifications, S24 + ordinateur).
 - 🟡 Testé en navigateur (360×780 + 1280×800), pas sur un vrai téléphone.
+### 2026-12-06 — ♨️ Sources chaudes : עין ג'ונס et עין אל-מקלה (Claude) — branche `claude/eaux-chaudes-golan`
+Lionel a envoyé une liste de 7 points d'eau chaude (capture Instagram @israelin360) : « sûr qu'il y a tout ? ». Vérification sur la version en ligne : 4 avaient déjà leur fiche ♨️ (מאגר עורבים, מאגר בנטל, גב גבר, חמת טבריה) ; 2 étaient sur la carte comme sources ordinaires, sans mention d'eau chaude ; 1 n'a pas de point à elle.
+- Ajoutés dans `content/swim-hot.json`, rattachés à leur point OpenStreetMap : **עין ג'ונס (עין א-ריח)**, avec l'avertissement « fermé pour travaux depuis le 31.8.2026 », et **עין אל-מקלה (״המחבת״)**, 52°, marquée « pas un lieu de baignade ». Chaque fait vient des sources listées dans la fiche (למטייל, מאקו, חדשות 12, ישראל היום, המכלול). 14 fiches chaudes.
+- `tools/swim-hot.mjs` : `"bath": 0` dans une fiche = on ne s'y baigne pas ; le lieu reste sur la carte pour le guide.
+- **Pas ajouté : « הנחל החם » au sud de עינות קדם.** Seule source : la publication Instagram, pour un accès à pied dans une zone de dolines. La carte a déjà עינות קדם avec sa fiche et l'avertissement. À ajouter seulement avec une source publiée.
+- Les détails pratiques de la publication non confirmés ailleurs (horaires du tuyau de מאגר בנטל, date de réouverture de עין ג'ונס) ne sont pas repris.
+
+### 2026-12-03 — Carte : ♨️ sources chaudes dans le calque רחצה (Claude)
+- Demande de Lionel (capture d'un post Facebook « מעיינות חמים ») : ajouter ces lieux avec la mention « chaud ».
+- `content/swim-hot.json` : 12 fiches écrites à la main (מאגר בנטל, מאגר עורבים, עין גופרה, גן לאומי חמת טבריה, חמי טבריה, חמת גדר, חמי געש, גן השלושה, נחל הקיבוצים, גב גבר, עינות קדם, חמאם צאלים). Chaque fait vient d'une source listée dans la fiche. Le post Facebook n'est pas une source : il a seulement donné la liste.
+- `tools/swim-hot.mjs` fusionne les fiches dans `swim.json` ; `build-swim.mjs` l'appelle, donc la mention survit à la régénération du dimanche. Le robot précise les positions marquées `approx` avec Nominatim (inaccessible depuis l'environnement de travail).
+- `map.html` : repère et pastille ♨️, « מים חמים » (chaud) ou « מים חמימים » (tiède, température constante), bouton de filtre « ♨️ רק מים חמים », recherche « חם ». Fiche de guide : טמפרטורה, מקור המים, זהירות, מתי לבוא, כניסה ושעות, איך מגיעים, טוב לדעת למדריך, מקורות. SW v149. Refait par-dessus la PR #139 (nouveau `build-swim.mjs` et fiches de guide), sans rien y changer d'autre.
+- ⚠️ Écarts avec le post, tranchés par les sources : נחל הקיבוצים est à 24° (pas 28°) ; חמאם צאלים est un spa payant du kibboutz (37°), pas une source libre ; prix de גן השלושה non affiché (39, 40 ou 46 ₪ selon la source) ; גב גבר : « חמימים » sans chiffre. מאגר בנטל et עינות קדם portent un avertissement (noyade ; בולענים).
+- Positions : 6 précisées par le robot (Nominatim) et recopiées dans `content/swim-hot.json`. ⚠️ נחל הקיבוצים et עינות קדם restent approximatives (OSM ne donne que le milieu du cours d'eau) ; leur fiche l'indique (« המיקום על המפה משוער »).
+- Suite (même jour) : le robot « Contrôle des calques » a refusé la fiche de גן השלושה (pas les rubriques communes, mot latin « mako »). Les fiches chaudes passent maintenant par la fiche de guide commune (עובדות למורה הדרך, נקודת ציון, ניווט, בסביבה) et les noms de sources sont en hébreu. SW v150. `map-layers-browser.mjs` et `audit-map.mjs` : aucun défaut en local.
+- `tests/swim.test.mjs` : +1 test. 🟡 Testé en navigateur (360×780 + 1280×800), pas sur un vrai téléphone.
+
 ### 2026-12-01 — Carte : calques 🏊 רחצה et ☕ עגלות קפה
 - `tools/build-swim.mjs` (robot swim.yml) : plages, lieux de baignade, toutes les sources nommées, גבים et bassins naturels, piscines publiques, parcs aquatiques (OSM). Filtre : ים, כנרת, ים המלח, מעיינות וגבים, בריכות. Fiche : מציל (חוף מוכרז), baignade confirmée ou non pour les sources, payant, רחצה נפרדת.
 - `tools/build-coffee.mjs` (robot coffee.yml) : cafés ambulants OSM (street_vendor, kiosque, nom « עגלת קפה »…). Seulement ~19 dans OSM.
