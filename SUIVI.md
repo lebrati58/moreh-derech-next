@@ -32,6 +32,17 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-03 — 🔊 Lecture à voix haute partout (Claude) — branche `claude/voix-partout`
+Demande de Lionel : « je veux que ça soit écoutable partout, pour les malvoyants ». ElevenReader ne lit pas l'hébreu (32 langues, pas l'hébreu) et ne se branche pas dans un site : on utilise la voix du téléphone (gratuit, rien n'est envoyé).
+- `public/comfort.js` : le bouton **🔊 est maintenant sur toutes les pages élèves**, mode Confort allumé ou non. Il lit la question affichée s'il y en a une, sinon **toute la page, ou la fiche / fenêtre ouverte** (titres et textes ; pas les boutons, ni les menus, ni les lignes faites seulement de liens externes). Une page faite seulement de boutons : il lit leurs noms. Second appui = arrêt. Phrases courtes (certains téléphones coupent une lecture trop longue), chaque phrase avec la voix de sa langue.
+- Nouvelle portée `data-scope="read"` pour les 23 pages qui n'avaient pas le mode Confort (carte, 3D, רט״ג, guide, communauté…) : seulement le bouton 🔊, **sans** gros caractères ni contraste (ces pages ne sont pas prévues pour le zoom). Les 5 pages d'équipe n'ont pas le bouton : `admin`, `moderation`, `inbox`, `rtg-preview`, `rtg-sites-before`.
+- Le bouton ne cache aucune commande fixe : il monte d'un cran quand un autre bouton flottant, une barre ou une fenêtre occupe sa place (sans sauter : il faut deux constats de suite), et les pages qui défilent gagnent 84 px en bas.
+- Carte : `window.MDComfortPage` donne le résumé de l'écran (compteur, calques allumés, trois prochaines hiloulot) quand aucune fiche n'est ouverte ; fiche ouverte → la fiche est lue (texte, faits, météo, inscription de l'אנדרטה).
+- Message visible (et plus seulement pour les lecteurs d'écran) quand le téléphone n'a pas de voix dans la langue, ou ne sait pas parler.
+- Contrôle : `tests/voice-browser.mjs` (`npm run e2e:voice`, 457 contrôles sur 42 pages avec un faux moteur vocal), ajouté au robot `map-audit.yml` ; contrôle statique dans `tests/comfort.test.mjs`.
+- **Pas vérifié sur un vrai téléphone** : la qualité dépend de la voix hébraïque installée (Android : « Services vocaux de Google » ; iPhone : voix « Carmit »). À écouter par Lionel.
+- ⏳ Reste à faire (2ᵉ partie, pas commencée) : compatibilité lecteurs d'écran TalkBack / VoiceOver page par page (noms des boutons, ordre de lecture, annonces à l'ouverture d'une fiche). Option payante ElevenLabs pour une plus belle voix : pas décidée.
+
 ### 2026-12-03 — Calque 🎗️ אנדרטאות, bandeau des hiloulot, ordre des calques (Claude)
 - **Bandeau 🕯️ dans le calque קברים** (demande de Lionel : « mieux voir quand est la prochaine hiloula et de qui ») : la prochaine en jaune (qui, date hébraïque, jour civil, dans combien de jours), puis les suivantes à faire défiler. Il remplace le petit bouton rond 🕯️. Calculé par le téléphone, donc toujours à jour.
 - **Nouveau calque אנדרטאות** (« il y a des andarta sur la route, ajoute des explications ») : `tools/build-memorials.mjs` + robot `memorials.yml` (dimanche, et quand l'outil change). Sources : OpenStreetMap (`historic=memorial` / `monument` avec un nom hébreu, sans bancs ni arbres) et Wikidata (lieux de mémoire ayant un article en hébreu ; les tombes, mausolées et cimetières classés « lieu de mémoire » sont écartés, la liste écartée est dans le journal du robot).
@@ -97,6 +108,13 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - Faits de cours repris sans rien ajouter (rotonde et édicule, Hélène, parvis, cour couverte par les croisés) : source « סיור כנסיות ».
 - Accueil : carte « כנסיית הקבר בתלת-ממד » sous Jérusalem 3D (4 langues, tous les modes). SW v144. `tests/sepulchre.test.mjs` (6 tests), `npm run e2e:sepulchre` (15 vérifications, S24 + ordinateur).
 - 🟡 Testé en navigateur (360×780 + 1280×800), pas sur un vrai téléphone.
+### 2026-12-06 — ♨️ Sources chaudes : עין ג'ונס et עין אל-מקלה (Claude) — branche `claude/eaux-chaudes-golan`
+Lionel a envoyé une liste de 7 points d'eau chaude (capture Instagram @israelin360) : « sûr qu'il y a tout ? ». Vérification sur la version en ligne : 4 avaient déjà leur fiche ♨️ (מאגר עורבים, מאגר בנטל, גב גבר, חמת טבריה) ; 2 étaient sur la carte comme sources ordinaires, sans mention d'eau chaude ; 1 n'a pas de point à elle.
+- Ajoutés dans `content/swim-hot.json`, rattachés à leur point OpenStreetMap : **עין ג'ונס (עין א-ריח)**, avec l'avertissement « fermé pour travaux depuis le 31.8.2026 », et **עין אל-מקלה (״המחבת״)**, 52°, marquée « pas un lieu de baignade ». Chaque fait vient des sources listées dans la fiche (למטייל, מאקו, חדשות 12, ישראל היום, המכלול). 14 fiches chaudes.
+- `tools/swim-hot.mjs` : `"bath": 0` dans une fiche = on ne s'y baigne pas ; le lieu reste sur la carte pour le guide.
+- **Pas ajouté : « הנחל החם » au sud de עינות קדם.** Seule source : la publication Instagram, pour un accès à pied dans une zone de dolines. La carte a déjà עינות קדם avec sa fiche et l'avertissement. À ajouter seulement avec une source publiée.
+- Les détails pratiques de la publication non confirmés ailleurs (horaires du tuyau de מאגר בנטל, date de réouverture de עין ג'ונס) ne sont pas repris.
+
 ### 2026-12-03 — Carte : ♨️ sources chaudes dans le calque רחצה (Claude)
 - Demande de Lionel (capture d'un post Facebook « מעיינות חמים ») : ajouter ces lieux avec la mention « chaud ».
 - `content/swim-hot.json` : 12 fiches écrites à la main (מאגר בנטל, מאגר עורבים, עין גופרה, גן לאומי חמת טבריה, חמי טבריה, חמת גדר, חמי געש, גן השלושה, נחל הקיבוצים, גב גבר, עינות קדם, חמאם צאלים). Chaque fait vient d'une source listée dans la fiche. Le post Facebook n'est pas une source : il a seulement donné la liste.

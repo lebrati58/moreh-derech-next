@@ -1,5 +1,5 @@
 // Mode Confort et modes de l'accueil : contrôles statiques (le comportement est vérifié par tests/modes-browser.mjs).
-import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, readdirSync } from 'node:fs';
 const read = f => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8');
 const PAGES = ['index', 'guided-tour', 'parta', 'history', 'architecture', 'campus', 'journey', 'sadna', 'exam', 'solo', 'play'];
 
@@ -9,6 +9,21 @@ test('comfort.js chargé dans le <head> des pages de jeu (avant l’affichage)',
     assert.ok(i > 0 && i < h.indexOf('</head>'), p + '.html');
   }
   assert.match(read('index.html'), /<script src="comfort\.js" data-scope="home"><\/script>/);
+});
+
+test('lecture à voix haute partout : toutes les pages élèves chargent comfort.js ; les pages non prévues pour le zoom en portée « read »', () => {
+  const TEAM = ['admin', 'moderation', 'inbox', 'rtg-preview', 'rtg-sites-before'];
+  const all = readdirSync(new URL('../public/', import.meta.url)).filter(f => f.endsWith('.html')).map(f => f.slice(0, -5));
+  for (const p of all) {
+    const h = read(p + '.html'), i = h.indexOf('comfort.js');
+    if (TEAM.includes(p)) { assert.equal(i, -1, p + '.html : page d’équipe, sans bouton d’écoute'); continue; }
+    assert.ok(i > 0, p + '.html charge comfort.js');
+  }
+  for (const p of ['map', 'world3d', 'jerusalem3d', 'site3d', 'rtg', 'guide']) assert.match(read(p + '.html'), /<script src="comfort\.js" data-scope="read"><\/script>/, p + '.html');
+  const c = read('comfort.js');
+  assert.match(c, /function pageText\(/); assert.match(c, /readPage: readPage/);
+  assert.doesNotMatch(c, /\(\?<[=!]/, 'pas de « lookbehind » : les anciens iPhone ne le comprennent pas et tout le script tomberait');
+  assert.match(read('map.html'), /window\.MDComfortPage=function/);
 });
 
 test('comfort.js disponible hors ligne (service worker)', () => {

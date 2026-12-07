@@ -43,7 +43,8 @@ export function mergeHot(places, hot) {
     for (const k of FICHE) if (h[k] != null) p[k] = h[k];
     for (const k of ['fee', 'sep', 'guard', 'web']) if (h[k] != null) p[k] = h[k];
     if (h.phone) p.phone = telIL(h.phone);
-    if (p.t === 'spring') p.bath = 1;
+    // bath : 0 dans la fiche = on ne s'y baigne pas (eau brûlante) : le lieu reste sur la carte pour le guide, sans dire « רחצה »
+    if (p.t === 'spring') p.bath = h.bath === 0 ? 0 : 1;
   }
   return out;
 }

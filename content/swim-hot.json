@@ -1,5 +1,5 @@
 {
-  "about": "Sources chaudes et tièdes du calque רחצה (mention ♨️). Fiches écrites à la main : chaque fait vient d'une des sources listées dans la fiche. Fusionné dans public/swim/swim.json par tools/swim-hot.mjs (appelé par tools/build-swim.mjs). hot : 2 = מים חמים, 1 = מים חמימים (tiède, température constante). osm : identifiant OpenStreetMap d'un lieu déjà présent dans le calque (la fiche l'enrichit). approx : position approximative (la fiche le dit) ; q (facultatif) : nom que le robot cherche dans OpenStreetMap pour la préciser. Les positions sans approx ont été trouvées par le robot le 2026-12-03 (Nominatim) ou viennent d'OpenStreetMap / עמוד ענן. נחל הקיבוצים et עינות קדם restent approx : OpenStreetMap ne donne que le milieu du cours d'eau, pas le point de baignade.",
+  "about": "Sources chaudes et tièdes du calque רחצה (mention ♨️). Fiches écrites à la main : chaque fait vient d'une des sources listées dans la fiche. Fusionné dans public/swim/swim.json par tools/swim-hot.mjs (appelé par tools/build-swim.mjs). bath : 0 = on ne s'y baigne pas (eau brûlante) ; la fiche reste pour le guide. hot : 2 = מים חמים, 1 = מים חמימים (tiède, température constante). osm : identifiant OpenStreetMap d'un lieu déjà présent dans le calque (la fiche l'enrichit). approx : position approximative (la fiche le dit) ; q (facultatif) : nom que le robot cherche dans OpenStreetMap pour la préciser. Les positions sans approx ont été trouvées par le robot le 2026-12-03 (Nominatim) ou viennent d'OpenStreetMap / עמוד ענן. נחל הקיבוצים et עינות קדם restent approx : OpenStreetMap ne donne que le milieu du cours d'eau, pas le point de baignade. עין ג'ונס et עין אל-מקלה ajoutés le 2026-12-06 (positions OpenStreetMap).",
   "checked": "2026-12-03",
   "places": [
     {
@@ -93,6 +93,36 @@
       "src": [
         { "t": "ישראל היום – ביקור בחמת גדר", "u": "https://www.israelhayom.co.il/article/422465" },
         { "t": "אייס – חמת גדר נפתחת מחדש", "u": "https://www.ice.co.il/consumerism/news/article/1041544" }
+      ]
+    },
+    {
+      "id": "hot-ein-jones", "osm": "n6396754785", "n": { "he": "עין ג'ונס (עין א-ריח)" }, "t": "spring", "hot": 2, "fee": 0,
+      "lat": 32.68207, "lon": 35.66646,
+      "city": "צמוד לחמת גדר, דרום רמת הגולן, על גבול ירדן",
+      "temp": "עד כ-40 מעלות.",
+      "water": "נביעה חמה וצלולה, עשירה בגופרית, במגנזיום ובסידן. חלק ממערכת הנביעות התרמו-מינרליות של חמת גדר.",
+      "know": "בריכת בטון של כ-32 מ״ר בתוך מבנה ישן מבזלת ומבטון: שריד של חמאם טורקי, ששימש בעבר קצינים סורים.",
+      "best": "בימי חורף קרים. בסופי שבוע בחורף צפוף מאוד; שקט יותר בערב או באמצע השבוע.",
+      "access": "בוויז: ״עין ג'ונס״, ונכנסים בכיוון חמת גדר. מהחניה הגדולה של חמת גדר כ-7–10 דקות הליכה עד המבנה הישן. עד הסגירה הכניסה הייתה חינם.",
+      "warn": "סגור לשיפוץ מאז 31.8.2026: הנביעה כוסתה בחצץ, והעבודות תוכננו לכארבעה חודשים. בודקים לפני היציאה אם המקום נפתח מחדש. המעיין יושב על הגבול, ובעבר כבר הוכרז שטח צבאי סגור.",
+      "src": [
+        { "t": "למטייל (טיולי) – עין ג'ונס", "u": "https://www.tiuli.com/points-of-interest/624/%D7%A2%D7%99%D7%9F-%D7%92-%D7%95%D7%A0%D7%A1" },
+        { "t": "מאקו – המעיין החם נסגר לשיפוצים", "u": "https://www.mako.co.il/travel-news/israel/Article-7c3ca7f4dafac91027.htm" },
+        { "t": "חדשות 12 – מעיינות חמים ברמת הגולן", "u": "https://www.mako.co.il/news-tip12/travel/Article-35f85e7ac9efc71026.htm" },
+        { "t": "למטייל (טיולי) – המעיין הוגדר שטח צבאי סגור", "u": "https://www.tiuli.com/articles/1573/%D7%91%D7%A2%D7%A7%D7%91%D7%95%D7%AA-%D7%94%D7%9E%D7%A6%D7%91-%D7%91%D7%A1%D7%95%D7%A8%D7%99%D7%94-%D7%94%D7%9E%D7%A2%D7%99%D7%99%D7%9F-%D7%94%D7%90%D7%94%D7%95%D7%91-%D7%94%D7%95%D7%92%D7%93%D7%A8-%D7%9B%D7%A9%D7%98%D7%97-%D7%A6%D7%91%D7%90%D7%99-%D7%A1%D7%92%D7%95%D7%A8" }
+      ]
+    },
+    {
+      "id": "hot-ein-makla", "osm": "n13376467095", "n": { "he": "עין אל-מקלה (״המחבת״)" }, "t": "spring", "hot": 2, "bath": 0,
+      "lat": 32.68173, "lon": 35.66475,
+      "city": "חמת גדר, דרום רמת הגולן",
+      "temp": "52 מעלות: הנביעה החמה ביותר בחמת גדר.",
+      "water": "מים גופריתיים בריח חריף. הם זורמים אל הירמוך.",
+      "know": "מכונה גם ״הגיהנום״ ו״חמת סלים״. בית המרחץ הרומי של חמת גדר ניצל את מימיו.",
+      "warn": "לא מקום לטבילה: המים נובעים ב-52 מעלות, סכנת כוויה.",
+      "src": [
+        { "t": "ישראל היום – ביקור בחמת גדר", "u": "https://www.israelhayom.co.il/article/422465" },
+        { "t": "המכלול – חמת גדר", "u": "https://www.hamichlol.org.il/%D7%97%D7%9E%D7%AA_%D7%92%D7%93%D7%A8" }
       ]
     },
     {
