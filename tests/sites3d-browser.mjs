@@ -122,6 +122,7 @@ if (!ONLY || ONLY.includes('masada')) {
   await page.evaluate(() => window.MDSite3D.openSheet('masada_synagogue')); await page.waitForTimeout(400);
   const gd = await page.evaluate(() => { const e = document.querySelector('.box.guide'); return e ? { n: e.querySelectorAll('li').length, txt: e.textContent, over: document.documentElement.scrollWidth - innerWidth } : null; });
   ok(gd && gd.n === 6 && /15/.test(gd.txt), 'masada : déroulé de guidage de la synagogue (6 étapes, 15 minutes)');
+  ok((await page.locator('#sBody .altname').count()) === 0, 'masada : fiche en hébreu sans nom dans une autre langue sous le titre');
   ok(gd && !/[A-Za-zÀ-ÿА-я]{3,}/.test(gd.txt) && gd.over <= 0, 'masada : déroulé tout en hébreu, sans débordement');
   await shot('masada-guide-synagogue');
   await page.evaluate(() => document.getElementById('bList').click()); await page.waitForTimeout(400);

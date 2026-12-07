@@ -106,7 +106,7 @@ await page.evaluate(() => window.MDJerusalem3D.viewAt('jerusalem_second_temple')
 ok(await page.evaluate(() => [...document.querySelectorAll('.lb.wl small')].some(s => s.textContent.length > 3)), 'murailles : constructeur et date sur l’étiquette');
 // comparer avec aujourd'hui puis revenir
 await page.evaluate(() => window.MDJerusalem3D.openSheet('jerusalem_robinsons_arch')); await page.waitForSelector('#sToday');
-ok((await page.textContent('#sBody .altname')).length > 2, 'fiche : nom dans une deuxième langue');
+ok((await page.locator('#sBody .altname').count()) === 0, 'fiche en hébreu : pas de nom dans une autre langue sous le titre');
 await page.click('#sToday'); await page.waitForTimeout(600);
 ok((await page.textContent('#pName')).includes('היום'), 'comparer avec aujourd’hui : période actuelle');
 await page.click('#backChip'); await page.waitForTimeout(600);

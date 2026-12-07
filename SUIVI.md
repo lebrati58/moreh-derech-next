@@ -32,6 +32,12 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-07 — 🈯 Fiches 3D en hébreu : plus de nom en français sous le titre (Claude) — branche `claude/fiche-3d-une-langue`
+Décision de Lionel (« oui enlève ») : règle « une seule langue par écran ».
+- `public/sites3d/app.js` et `public/jerusalem3d/app.js` : en hébreu, la ligne `altname` (nom français sous le titre) n'est plus affichée. Dans les trois autres langues, le nom hébreu reste sous le titre (non demandé, non retiré).
+- Non touché, à trancher si besoin : dans Jérusalem 3D, les fiches des lieux OpenStreetMap affichent encore leurs autres noms (anglais, arabe) sous le titre.
+- Tests : `tests/sites3d-browser.mjs` (מצדה) et `tests/jerusalem3d-browser.mjs` verts, avec un contrôle « pas de nom dans une autre langue ». **Testé dans un navigateur (téléphone simulé), pas sur un vrai téléphone.**
+- Le même jour : calque 💧 « לאן זורם הגשם » fusionné (PR #161) et en ligne.
 ### 2026-12-07 — 🗺️ Fond de carte : CARTO affiche « API KEY REQUIRED » → fond Esri sans clé, en attendant mieux (Claude) — branche `claude/fond-sans-cle`
 **Panne vue par Lionel sur son téléphone** : depuis la fusion de `claude/carte-hebreu` (PR #157, autre session), la carte est blanche avec « API KEY REQUIRED » sur chaque tuile. Cause : CARTO n'envoie plus ses fonds sans clé depuis le 25/09/2026 (voir https://docs.carto.com/faqs/carto-basemaps). La session précédente n'avait pas pu voir les vraies tuiles.
 - **Correctif provisoire** (signalé : c'est une modification du travail de l'autre session, limitée à l'adresse des tuiles) : `public/he-labels.js` et la carte drapée de `public/jerusalem3d/app.js` prennent le fond **Esri « World Light Gray Base »** (sans noms, sans clé, niveau natif maximal 16, ordre `z/y/x`). Les noms en hébreu de `he-labels.js` ne changent pas. `he-labels.js?v=2`.
