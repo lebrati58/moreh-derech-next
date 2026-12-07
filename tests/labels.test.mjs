@@ -13,7 +13,10 @@ test('chaque page à carte charge he-labels.js', () => {
   for (const f of PAGES) assert.match(readFileSync(f, 'utf8'), /he-labels\.js\?v=\d+/, f);
 });
 test('le fond choisi est un fond sans noms', () => {
-  assert.match(readFileSync('public/he-labels.js', 'utf8'), /voyager_nolabels/);
+  const src = readFileSync('public/he-labels.js', 'utf8');
+  assert.match(src, /World_Light_Gray_Base/);
+  // CARTO exige une clé depuis le 25/09/2026 : sans clé, chaque tuile est marquée « API KEY REQUIRED »
+  for (const f of ['public/he-labels.js', 'public/jerusalem3d/app.js']) assert.ok(!/basemaps\.cartocdn\.com/.test(readFileSync(f, 'utf8')), f + ' charge encore le fond CARTO sans clé');
 });
 test('labels.json : hébreu seulement, grandes villes présentes, rangs valides', { skip: !existsSync('public/labels/labels.json') && 'labels.json pas encore construit (robot labels.yml)' }, () => {
   const j = JSON.parse(readFileSync('public/labels/labels.json', 'utf8'));
