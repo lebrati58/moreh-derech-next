@@ -207,6 +207,35 @@ export function hall({ W = 15, D = 12, h = 6, kind = 'dolomite', court = 0, dome
   return g;
 }
 
+// SYNAGOGUE DU SECOND TEMPLE (Massada) : salle à ciel ouvert comme la ruine, gradins de bancs enduits le long des murs,
+// deux rangées de colonnes, petite pièce dans l'angle du fond (interprétée comme gueniza). Repère local : +x = fond (mur extérieur), −x = entrée.
+// L et W viennent de l'emprise réelle ; le nombre de colonnes, la largeur des bancs et la pièce du fond sont schématiques (dit dans la fiche).
+export function synagogue({ L = 12.5, W = 10.5, h = 2.6, wall = 0.8, tiers = 4, kind = 'dolomite', tint = '#ffffff' } = {}) {
+  const g = new THREE.Group(), m = stone(kind, { tint }), pl = stone('plaster', { tint: '#efe6d2' }), il = L - 2 * wall, iw = W - 2 * wall;
+  const fl = box(il, 0.12, iw, stone('plaster', { tint: '#d9ccb0' })); g.add(fl);
+  // murs d'enceinte ; porte au milieu du mur d'entrée (−x)
+  const door = Math.min(1.6, iw * 0.2);
+  g.add(box(wall, h, W, m, L / 2 - wall / 2, 0, 0));
+  g.add(box(L, h, wall, m, 0, 0, -W / 2 + wall / 2)); g.add(box(L, h, wall, m, 0, 0, W / 2 - wall / 2));
+  for (const s of [-1, 1]) g.add(box(wall, h, (W - door) / 2, m, -L / 2 + wall / 2, 0, s * (door / 2 + (W - door) / 4)));
+  // pièce du fond, dans l'angle (+x, −z)
+  const rx = Math.min(3.4, il * 0.3), rz = Math.min(5.2, iw * 0.55), t = 0.45, x0 = L / 2 - wall - rx, z1 = -W / 2 + wall + rz;
+  g.add(box(t, h * 0.85, rz, m, x0 - t / 2, 0, -W / 2 + wall + rz / 2));
+  g.add(box(rx * 0.55, h * 0.85, t, m, L / 2 - wall - rx * 0.275, 0, z1 + t / 2));
+  // gradins : chaque rang est plus étroit que celui du dessous
+  const bw = 0.42, bh = 0.3, hallX1 = x0 - t, cxHall = (-L / 2 + wall + hallX1) / 2, lenHall = hallX1 - (-L / 2 + wall);
+  for (let i = 0; i < tiers; i++) { const d = (tiers - i) * bw, y = 0.12 + i * bh;
+    g.add(box(lenHall, bh, d, pl, cxHall, y, W / 2 - wall - d / 2));                                   // mur long (+z)
+    g.add(box(lenHall, bh, d, pl, cxHall, y, -W / 2 + wall + d / 2));                                  // mur long (−z), jusqu'à la pièce du fond
+    g.add(box(d, bh, iw - rz - t, pl, L / 2 - wall - d / 2, y, (z1 + t + W / 2 - wall) / 2));           // mur du fond, à côté de la pièce
+    for (const s of [-1, 1]) g.add(box(d, bh, (iw - door) / 2 - 0.2, pl, -L / 2 + wall + d / 2, y, s * (door / 2 + 0.2 + ((iw - door) / 2 - 0.2) / 2))); } // de part et d'autre de la porte
+  // deux rangées de colonnes
+  const cz = iw * 0.19, xs = [-0.3, 0, 0.3].map(k => cxHall + lenHall * k), pts = [];
+  xs.forEach(x => pts.push([x, -cz])); xs.slice(0, 2).forEach(x => pts.push([x, cz]));
+  g.add(columns(pts, h * 1.15, 0.27, stone('limestone', { tint: '#e8dcc2' }), 0.12));
+  return g;
+}
+
 // TOUR-MINARET cylindrique (mosquée bosniaque de Césarée) + salle de prière.
 export function mosque({ W = 12, D = 10, h = 6, minH = 16 } = {}) {
   const g = new THREE.Group(), m = stone('kurkar', { tint: '#f3eadb' });

@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 const read = p => readFile(new URL('../' + p, import.meta.url), 'utf8');
 const SITES = Object.keys(JSON.parse(await read('tools/site3d-sites.json'))).filter(k => !k.startsWith('_') && existsSync(new URL(`../public/sites3d/${k}/site.json`, import.meta.url)));
 const LANGS = ['he', 'fr', 'en', 'ru'];
-const TYPES = new Set(['church', 'theater', 'bathhouse', 'grandbath', 'latrine', 'sigma', 'circus', 'amphi', 'casemate', 'wall', 'aqueduct', 'path', 'street', 'footprint', 'terraces', 'ramp', 'breakwater', 'pool', 'temple', 'storerooms', 'hall', 'basilica', 'mosque', 'facade', 'marker', 'tholos', 'tower', 'box', 'fortress', 'gate', 'stables', 'altar', 'silo', 'roundtower']);
+const TYPES = new Set(['church', 'theater', 'bathhouse', 'grandbath', 'latrine', 'sigma', 'circus', 'amphi', 'casemate', 'wall', 'aqueduct', 'path', 'street', 'footprint', 'terraces', 'ramp', 'breakwater', 'pool', 'temple', 'storerooms', 'hall', 'basilica', 'mosque', 'facade', 'marker', 'tholos', 'tower', 'box', 'fortress', 'gate', 'stables', 'altar', 'silo', 'roundtower', 'synagogue']);
 
 for (const s of SITES) {
   test(`${s} : périodes, fiches 4 langues, sources, certitude`, async () => {
@@ -23,6 +23,11 @@ for (const s of SITES) {
       for (const l of LANGS) { assert.ok(m.name[l], `${m.id} nom ${l}`); assert.ok(m.text[l], `${m.id} texte ${l}`); }
       for (const k of ['builder', 'dims', 'remains', 'debate', 'otherView', 'placementNote', 'events', 'function']) if (m[k]) for (const l of LANGS) assert.ok(m[k][l], `${m.id} ${k} ${l}`);
       assert.ok(m.sources && m.sources.length, m.id + ' : sources');
+      // déroulé de guidage : en hébreu au moins, étapes [titre, texte], durée annoncée
+      if (m.guide) { assert.ok(m.guide.min > 0 && Array.isArray(m.guide.he) && m.guide.he.length >= 3, m.id + ' : déroulé en hébreu');
+        for (const l of Object.keys(m.guide).filter(k => k !== 'min')) { assert.ok(LANGS.includes(l), m.id + ' : langue du déroulé ' + l);
+          for (const st of m.guide[l]) assert.ok(Array.isArray(st) && st.length === 2 && st[0] && st[1], m.id + ' : étape du déroulé ' + l); }
+        for (const st of m.guide.he) assert.match(st[0] + st[1], /[א-ת]/, m.id + ' : déroulé hébreu en hébreu'); }
       for (const src of m.sources) { assert.ok(['drive', 'primary', 'online'].includes(src.kind), m.id + ' : type de source'); assert.match(src.url, /^https:\/\//, m.id + ' : lien'); }
       if (m.shape) assert.ok(TYPES.has(m.shape.type), m.id + ' : type de modèle ' + m.shape.type);
       if (!m.shape) assert.ok(m.placementNote, m.id + ' : sans position → note explicative');
@@ -31,6 +36,9 @@ for (const s of SITES) {
     // au moins une source du cours (Drive) pour Césarée et Beit Shean (sorties 15 et 19)
     // les fiches « osmOnly » (bâtiment présent sur la carte, que le cours ne décrit pas : nom et confession seulement) ne comptent pas
     const course = d.monuments.filter(m => !m.osmOnly);
+    // stations de la classe : chaque station pointe vers une fiche existante (ou « en préparation »), nom en 4 langues, durée
+    if (d.tour) { assert.ok(d.tour.stops.length >= 3 && /^https:\/\/drive\.google\.com\//.test(d.tour.source), s + ' : liste des stations sourcée par le cours');
+      for (const st of d.tour.stops) { assert.ok(st.id === null || ids.has(st.id), s + ' : station → fiche ' + st.id); assert.ok(st.min > 0, s + ' : durée'); for (const l of LANGS) assert.ok(st.name[l], s + ' : nom de station ' + l); } }
     for (const m of d.monuments.filter(m => m.osmOnly)) assert.ok(m.sources.every(x => /openstreetmap\.org/.test(x.url)), m.id + ' : fiche osmOnly = source OpenStreetMap seule');
     if (s !== 'masada') assert.ok(course.filter(m => m.sources.some(x => x.kind === 'drive')).length >= course.length * 0.7, 'majorité de fiches sourcées par le cours');
   });

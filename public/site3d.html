@@ -74,6 +74,7 @@ body.mode2d #plan2d{display:block}body.mode2d #stage{display:none}
 .sheet ul{margin:4px 0 0;padding-inline-start:18px;line-height:1.7;font-size:14px}
 .sheet a{color:var(--mint);font-weight:800}
 .sheet .acts{display:flex;gap:8px;margin-top:12px}.sheet .acts button{flex:1;min-height:46px;border-radius:13px;border:0;background:var(--gold);color:#1c1f45;font-weight:900}
+.sheet .box.guide{background:#2a2410;border:1px solid #8a7444}.sheet .box.guide ol{margin:8px 0 0;padding-inline-start:20px;display:grid;gap:8px}.sheet .box.guide li b{color:var(--gold)}.list button:disabled{opacity:.55}
 .list{display:grid;gap:7px;margin-top:6px}.list button{display:flex;gap:9px;align-items:center;text-align:start;padding:10px 12px;border-radius:13px;border:1px solid var(--line);background:#16224a;font-weight:800;font-size:14px}
 .list i{width:11px;height:11px;border-radius:4px;flex:none}
 .wrow{display:flex;gap:9px;align-items:center;padding:9px 11px;border-radius:13px;border:1px solid var(--line);background:#16224a;font-weight:800;font-size:14px}
@@ -164,7 +165,7 @@ body.cinema #museumChip{display:none!important}
   <div class="strip" id="strip" role="group"></div>
 </section>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sTitle"><button type="button" class="x" id="sClose" aria-label="✕">✕</button><div id="sBody"></div></aside>
-<script type="module" src="sites3d/app.js?v=3"></script>
+<script type="module" src="sites3d/app.js?v=4"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
 <script src="history-link.js"></script>
 </body>
