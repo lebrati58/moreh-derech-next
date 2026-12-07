@@ -306,7 +306,7 @@ Sélection partielle : les aqueducs, la ville croisée, la synagogue, les bains,
 
 ## 7 décembre 2026, 4e passage — מבצר נמרוד
 
-Passage automatique du 7 décembre 2026, vers 17 h UTC. La PR #152 ayant été fusionnée, la branche `claude/rtg-quotidien` a été recréée depuis `main` et une nouvelle PR est ouverte.
+Passage automatique du 7 décembre 2026, vers 17 h UTC. La PR #152 ayant été fusionnée, la branche `claude/rtg-quotidien` a été recréée depuis `main` et une nouvelle PR est ouverte (#156).
 
 ### Choix du lieu
 

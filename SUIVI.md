@@ -703,7 +703,7 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Lieux écartés sans fiche (aucun document officiel de רט״ג dont ils sont le sujet) : אגמון החולה, שמורת המסרק, « עולים על כביש 6 », הר גריזים, דליית אל-כרמל, ראש הנקרה.
 - Couverture du module : 26 lieux, 25 sélections partielles, 0 audit intégral ; 39/101 sources prioritaires. Carte : 23 lieux faits sur 46, 8 écartés, 15 restent.
 - Tests רט״ג : 46/46. `npm test` : 232 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
-### 7 décembre 2026 (4e passage) — 🌿 Fiche רט״ג : מבצר נמרוד (Claude, branche `claude/rtg-quotidien`, PR non fusionnée)
+### 7 décembre 2026 (4e passage) — 🌿 Fiche רט״ג : מבצר נמרוד (Claude, branche `claude/rtg-quotidien`, PR #156 non fusionnée)
 - La PR #152 étant fusionnée, la branche repart de `main`.
 - ✅ גן לאומי מבצר נמרוד : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 6 décembre, SHA-256 de l'inventaire). **Lu sur le texte extrait seulement, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
 - ⏳ Écarté, à trancher par Lionel : qui a fait bâtir la forteresse et quand (אל-מועט'ם en 1227 selon la brochure, אל-כאמל en 1228 selon un exercice d'élève), et si elle a été attaquée puis détruite par les Mongols (brochure) ou jamais attaquée et détruite par les séismes (exercices d'élèves).
