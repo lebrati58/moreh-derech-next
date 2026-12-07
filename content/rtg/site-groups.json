@@ -1440,6 +1440,72 @@
         "source": "https://www.parks.org.il/reserve-park/%d7%a4%d7%90%d7%a8%d7%a7-%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%a0%d7%91%d7%99-%d7%a1%d7%9e%d7%95%d7%90%d7%9c/",
         "checkedAt": "2026-12-06"
       }
+    },
+    {
+      "id": "tel-beer-sheva",
+      "name": "גן לאומי תל באר שבע",
+      "region": "negev",
+      "regionLabel": "הנגב הצפוני",
+      "regionStatus": "source_checked",
+      "primaryDocumentId": "05006cbba25a",
+      "sources": [
+        {
+          "id": "05006cbba25a",
+          "role": "primary_document",
+          "associationStatus": "source_identity_checked",
+          "evidence": {
+            "method": "pdf_title_and_visual_page_checked",
+            "page": 1,
+            "checkedAt": "2026-12-07",
+            "source": "https://static.parks.org.il/wp-content/uploads/2025/03/Tel-BeerSheva.pdf",
+            "pdfSha256": "05006cbba25a1499f5b4a0e700e195f441cd0c8c780b2685da33d30ebf11b53a",
+            "retrieval": "drive_library_copy_with_inventory_sha256_match",
+            "retrievalNote": "האתר parks.org.il אינו נגיש מסביבת העבודה. נקרא עותק העלון שבספריית רט״ג בדרייב; טביעת ה־SHA-256 שלו זהה לזו שנרשמה בייבוא הספרייה למסמך הרשמי הזה. אותו קובץ הורד גם מ־parks.org.il ב־6.12.2026 בריצת GitHub Actions (rtg-text-out, ריצה 47622530250), באותה טביעה."
+          },
+          "driveComparison": {
+            "status": "file_hash_identity_with_inventory",
+            "checkedAt": "2026-12-07",
+            "scope": "library_copy_sha256_equals_inventory_record"
+          }
+        }
+      ],
+      "contentStatus": "selected_passages_checked",
+      "fullyAudited": false,
+      "contentReview": {
+        "scope": "five_facts_one_tip_three_stations_three_answers_only",
+        "method": "manual_read_of_rendered_official_pdf",
+        "checkedAt": "2026-12-07",
+        "pages": [
+          1,
+          2
+        ],
+        "pageNumbering": "pdf_file_pages",
+        "note": "נבדקו חמש נקודות ידע, עצת הדרכה אחת, שלוש תחנות ושלושה תרגילי חזרה שנוסחו לפי עמודי PDF 1–2 של העלון. אלה תרגילים חדשים המבוססים על המסמך, לא שאלות מבחן מקוריות. שני מסמכי קורס על תל באר שבע נקראו להשוואה: הם תואמים את ההכרזה של אונסקו, את העיר המנהלית, את הבאר שמחוץ לשער, את העתק המזבח ואת מפעל המים שאסף את מי השיטפונות מנחל חברון. פרטים שהמסמכים חלוקים עליהם הושמטו: היכן נמצאו אבני המזבח, תאריך הרפורמה הדתית ומספר בתי המגורים. עומק הפיר הושמט כי העלון עצמו נותן שני מספרים. יתר העלון ותנאי הביקור לא נבדקו במלואם."
+      },
+      "coordinate": {
+        "lat": 31.24472,
+        "lon": 34.84083,
+        "status": "published_source_checked",
+        "source": "https://en.wikipedia.org/wiki/Tel_Be'er_Sheva_National_Park",
+        "evidence": "31.24472; 34.84083",
+        "checkedAt": "2026-12-07",
+        "purpose": "site_reference_not_entrance",
+        "label": "תל באר שבע — נקודת ייחוס כללית",
+        "referenceKind": "site",
+        "identitySource": "https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%aa%d7%9c-%d7%91%d7%90%d7%a8-%d7%a9%d7%91%d7%a2/",
+        "identityDocument": {
+          "id": "05006cbba25a",
+          "page": 2,
+          "section": "מפת האתר ומסלול הסיור"
+        },
+        "identityEvidence": "זהות המקום נבדקה מול העלון הרשמי ועמוד רט״ג; המקור אינו מציין לאיזו נקודה בתל מתייחסות הקואורדינטות. אין אימות כניסה, חניה או מסלול."
+      },
+      "officialSite": "https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%aa%d7%9c-%d7%91%d7%90%d7%a8-%d7%a9%d7%91%d7%a2/",
+      "practicalNotice": {
+        "text": "הסמן הוא נקודת ייחוס כללית של התל, לא שער הכניסה ולא החניון. נכון לבדיקה מ־7.12.2026, עמוד רט״ג מציין שרישום מראש במערכת תיאום הביקור מבטיח מקום באתר, ושלצד המדרגות הותקנו מאחזי יד, גם במדרגות היורדות למערכת המים. שעות ומחירים אינם נלקחים מהעלון: יש לבדוק אותם בעמוד הרשמי לפני היציאה.",
+        "source": "https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%aa%d7%9c-%d7%91%d7%90%d7%a8-%d7%a9%d7%91%d7%a2/",
+        "checkedAt": "2026-12-07"
+      }
     }
   ]
 }

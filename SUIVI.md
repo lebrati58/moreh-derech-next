@@ -639,6 +639,12 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - ⏳ Écarté, à trancher par Lionel : l'altitude (885 m selon la brochure, 908 m selon le cours).
 - Couverture du module : 23 lieux, 22 sélections partielles, 0 audit intégral ; 36/101 sources prioritaires. Carte : 19 lieux faits sur 46, 27 restent.
 - Tests רט״ג : 43/43. `npm test` : 231 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 7 décembre 2026 — 🌿 Fiche רט״ג du jour : תל באר שבע (Claude, branche `claude/rtg-quotidien`, PR non fusionnée)
+- ✅ גן לאומי תל באר שבע : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, copie du Drive au même SHA-256 que l'inventaire, pages lues en image). Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- ⏳ Écarté, à trancher par Lionel : où les pierres de l'autel ont été trouvées (בית המחסנים selon la brochure, מבנה המרתפים selon le cours) et la date de la réforme (fin du VIIIe siècle selon la brochure, autre chose dans les notes du cours).
+- Lieu écarté sans fiche : כנסיית הקבר (pas un site de רט״ג, aucun document officiel sur le lieu).
+- Couverture du module : 24 lieux, 23 sélections partielles, 0 audit intégral ; 37/101 sources prioritaires. Carte : 20 lieux faits sur 46, 1 écarté, 25 restent.
+- Tests רט״ג : 44/44. `npm test` : 231 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
 ## 3. À faire / idées (par priorité)
 
