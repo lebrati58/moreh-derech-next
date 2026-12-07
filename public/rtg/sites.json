@@ -4,18 +4,18 @@
   "scope": "Ten initial guide sites and explicitly associated brochure groups. Not an exhaustive inventory of Israel.",
   "coordinatePolicy": "Published coordinates checked against the named source, not surveyed entrances or safe navigation routes.",
   "coverage": {
-    "groups": 25,
+    "groups": 26,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 38,
-    "sourceCheckedCoordinates": 25,
+    "associatedDocuments": 39,
+    "sourceCheckedCoordinates": 26,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 24,
+    "selectedPassagesChecked": 25,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 25,
+      "brochure": 26,
       "map": 3
     },
     "priorityDocumentsTotal": 101,
@@ -95,10 +95,10 @@
       {
         "id": "coast",
         "label": "מישור החוף",
-        "groups": 5,
-        "sourceCheckedCoordinates": 5,
+        "groups": 6,
+        "sourceCheckedCoordinates": 6,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 5
+        "selectedPassagesChecked": 6
       },
       {
         "id": "valleys",
@@ -1955,6 +1955,78 @@
       "practicalNotice": {
         "text": "הסמן הוא נקודת ייחוס כללית של השמורה, לא בית הכנסת העתיק, לא שער הכניסה ולא החניון. בית הכנסת נמצא בגן לאומי עתיקות עין גדי. נכון לבדיקה מ־7.12.2026, עמוד רט״ג של עתיקות עין גדי מציין שהכניסה בהרשמה מראש בלבד, לכל אחד מהאתרים בנפרד, ושיש שביל בטון מהכניסה אל בית הכנסת. עמוד השמורה מציין שהיא עדיין בשיקום ושלא כל חלקיה פתוחים. שעות, מחירים ומסלולים פתוחים אינם נלקחים מהעלון: יש לבדוק אותם בעמודים הרשמיים לפני היציאה.",
         "source": "https://www.parks.org.il/reserve-park/engedi/",
+        "checkedAt": "2026-12-07"
+      }
+    },
+    {
+      "id": "caesarea",
+      "name": "גן לאומי קיסריה",
+      "region": "coast",
+      "regionLabel": "מישור החוף",
+      "regionStatus": "provisional",
+      "primaryDocumentId": "56fe96942b3a",
+      "sources": [
+        {
+          "id": "56fe96942b3a",
+          "role": "primary_document",
+          "associationStatus": "source_identity_checked",
+          "evidence": {
+            "method": "pdf_title_and_visual_page_checked",
+            "page": 1,
+            "checkedAt": "2026-12-07",
+            "source": "https://static.parks.org.il/wp-content/uploads/2025/09/Caesarea.pdf",
+            "pdfSha256": "56fe96942b3aecfdd5b5d8661598e8e79be9f86b8943ed62199b1778434e33e9",
+            "retrieval": "drive_library_copy_with_inventory_sha256_match",
+            "retrievalNote": "האתר parks.org.il אינו נגיש מסביבת העבודה. ב־7.12.2026 נקרא עותק העלון שבספריית רט״ג בדרייב (3,987,936 בתים); טביעת ה־SHA-256 שלו זהה לזו שנרשמה בייבוא הספרייה למסמך הרשמי הזה. שני העמודים הוצגו כתמונה ונקראו על המסך."
+          },
+          "driveComparison": {
+            "status": "file_hash_identity_with_inventory",
+            "checkedAt": "2026-12-07",
+            "scope": "library_copy_sha256_equals_inventory_record"
+          },
+          "title": "דפדפת גן לאומי קיסריה",
+          "type": "brochure",
+          "language": "he",
+          "pages": 2,
+          "url": "https://static.parks.org.il/wp-content/uploads/2025/09/Caesarea.pdf",
+          "structured": true
+        }
+      ],
+      "contentStatus": "selected_passages_checked",
+      "fullyAudited": false,
+      "contentReview": {
+        "scope": "five_facts_one_tip_three_stations_three_answers_only",
+        "method": "manual_read_of_rendered_official_pdf",
+        "checkedAt": "2026-12-07",
+        "pages": [
+          1,
+          2
+        ],
+        "pageNumbering": "pdf_file_pages",
+        "note": "נבדקו חמש נקודות ידע, עצת הדרכה אחת, שלוש תחנות ושלושה תרגילי חזרה שנוסחו לפי עמודי PDF 1–2 של העלון. אלה תרגילים חדשים המבוססים על המסמך, לא שאלות מבחן מקוריות. שני מסמכי קורס על קיסריה נקראו להשוואה: הם תואמים את הנמל המלאכותי ושמו סבסטוס, את מגדל שרשן, את המקדש לאוגוסטוס שהפך לכנסייה, למסגד ושוב לכנסייה, את שתי המדרגות של ארמון השונית, את הפרטוריום ופאולוס, ואת השימושים הרבים של ההיפודרום. פרטים שהמסמכים חלוקים עליהם הושמטו: שפת הכינוי ״סבסטוס״ (לטינית או יוונית), עומק שקיעת הנמל, מספר המושבים בתיאטרון, מקור המים של האמה הגבוהה, מקומו של מקדש מיתראס, השאלה אם היו מושבים ממערב לזירת ההיפודרום, ושנת חורבנה הסופי של העיר הצלבנית. העלון קורא למבנה ״היפודרום, או אמפיתיאטרון״; בקורס הוא נקרא ״היפוסטדיום״. שעות הפתיחה שבעלון לא נלקחו. יתר העלון (אמות המים, העיר הצלבנית, בית הכנסת, מרכז המבקרים) לא נבדק."
+      },
+      "coordinate": {
+        "lat": 32.5,
+        "lon": 34.89167,
+        "status": "published_source_checked",
+        "source": "https://en.wikipedia.org/wiki/Caesarea_Maritima",
+        "evidence": "32°30′0″N 34°53′30″E (32.50000; 34.89167)",
+        "checkedAt": "2026-12-07",
+        "purpose": "site_reference_not_entrance",
+        "label": "קיסריה העתיקה — נקודת ייחוס כללית",
+        "referenceKind": "site",
+        "identitySource": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%A7%D7%99%D7%A1%D7%A8%D7%99%D7%94/",
+        "identityDocument": {
+          "id": "56fe96942b3a",
+          "page": 1,
+          "section": "מפת הגן הלאומי ורשימת האתרים המרכזיים"
+        },
+        "identityEvidence": "זהות המקום נבדקה מול העלון הרשמי ועמוד רט״ג; המקור אינו מציין לאיזו נקודה באתר מתייחסות הקואורדינטות. אין אימות כניסה, חניה או מסלול."
+      },
+      "officialSite": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%A7%D7%99%D7%A1%D7%A8%D7%99%D7%94/",
+      "practicalNotice": {
+        "text": "הסמן הוא נקודת ייחוס כללית של קיסריה העתיקה, לא שער הכניסה ולא החניון. נכון לבדיקה מ־7.12.2026, עמוד רט״ג מציין שיש לגן שתי כניסות ושלושה מתחמים עיקריים, שרישום מראש במערכת תיאום הביקור מבטיח מקום, שהביקור במרכז המבקרים בנמל הוא על בסיס מקום פנוי, ושהכניסה לגן נסגרת שעה לפני שעת הסגירה. שעות ומחירים אינם נלקחים מהעלון: יש לבדוק אותם בעמוד הרשמי לפני היציאה.",
+        "source": "https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%A7%D7%99%D7%A1%D7%A8%D7%99%D7%94/",
         "checkedAt": "2026-12-07"
       }
     }

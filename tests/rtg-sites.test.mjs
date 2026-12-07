@@ -2,16 +2,16 @@ import {test} from 'node:test';import assert from 'node:assert/strict';import fs
 const root=new URL('../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8'));
 const data=read('public/rtg/sites.json'),catalog=read('public/rtg/catalog.json'),docs=new Map(catalog.docs.map(d=>[d.id,d]));
 test('primary guides and brochure groups exclude reports and mere mentions',()=>{
- assert.equal(data.sites.length,25);assert.equal(new Set(data.sites.map(s=>s.id)).size,25);const included=[];
+ assert.equal(data.sites.length,26);assert.equal(new Set(data.sites.map(s=>s.id)).size,26);const included=[];
  for(const s of data.sites){assert.ok(s.sources.some(d=>d.id===s.primaryDocumentId&&(s.guideId?d.type==='guide':d.type==='brochure')));assert.ok(['extraction_to_review','selected_passages_checked'].includes(s.contentStatus));assert.equal(s.fullyAudited,false);for(const d of s.sources){assert.ok(docs.has(d.id));assert.equal(docs.get(d.id).gs,s.id);assert.ok(['guide','brochure','map'].includes(d.type));assert.equal(d.associationStatus,'source_identity_checked');assert.match(d.evidence.pdfSha256,/^[a-f0-9]{64}$/);assert.ok(d.evidence.page>0);assert.equal(new URL(d.evidence.source).hostname.endsWith('parks.org.il'),true);included.push(d.id);}}
- assert.equal(new Set(included).size,38);assert.ok(!included.includes('efad1c0e33c3'),'Nahal Prat activity mentioning Apollonia is not a primary source');
+ assert.equal(new Set(included).size,39);assert.ok(!included.includes('efad1c0e33c3'),'Nahal Prat activity mentioning Apollonia is not a primary source');
 });
 test('map coordinates carry explicit evidence and are never represented as entrances',()=>{
- const checked=data.sites.filter(s=>s.coordinate);assert.equal(checked.length,25);for(const s of checked){let c=s.coordinate;assert.equal(c.status,'published_source_checked');assert.equal(c.purpose,'site_reference_not_entrance');assert.ok(c.lat>=29&&c.lat<=34&&c.lon>=34&&c.lon<=36.8);assert.ok(c.evidence&&c.checkedAt&&c.source);assert.ok(['en.wikipedia.org','he.wikipedia.org','amudanan.co.il','www.hefer.org.il'].includes(new URL(c.source).hostname));}
+ const checked=data.sites.filter(s=>s.coordinate);assert.equal(checked.length,26);for(const s of checked){let c=s.coordinate;assert.equal(c.status,'published_source_checked');assert.equal(c.purpose,'site_reference_not_entrance');assert.ok(c.lat>=29&&c.lat<=34&&c.lon>=34&&c.lon<=36.8);assert.ok(c.evidence&&c.checkedAt&&c.source);assert.ok(['en.wikipedia.org','he.wikipedia.org','amudanan.co.il','www.hefer.org.il'].includes(new URL(c.source).hostname));}
  assert.equal(data.sites.filter(s=>!s.coordinate).length,0);assert.equal(data.sites.find(s=>s.id==='apollonia').navigation.query,'גן לאומי מבצר אפולוניה חניה');
 });
 test('regional coverage exposes zero coverage and separates geographic checks from content audit',()=>{
- const c=data.coverage;assert.equal(c.groups,25);assert.equal(c.associatedDocuments,38);assert.equal(c.priorityDocumentsTotal,101);assert.equal(c.sourceCheckedCoordinates,25);assert.equal(c.fullyAuditedContent,0);assert.equal(c.regions.reduce((n,r)=>n+r.groups,0),25);assert.ok(c.regions.find(r=>r.id==='jerusalem').groups===0);assert.ok(c.regions.every(r=>r.fullyAuditedContent===0));
+ const c=data.coverage;assert.equal(c.groups,26);assert.equal(c.associatedDocuments,39);assert.equal(c.priorityDocumentsTotal,101);assert.equal(c.sourceCheckedCoordinates,26);assert.equal(c.fullyAuditedContent,0);assert.equal(c.regions.reduce((n,r)=>n+r.groups,0),26);assert.ok(c.regions.find(r=>r.id==='jerusalem').groups===0);assert.ok(c.regions.every(r=>r.fullyAuditedContent===0));
  assert.deepEqual(read('content/rtg/national-coverage.json').reviewedCoverage,c);
 });
 test('verified regional corrections persist independently of automatic reclassification',()=>{
@@ -32,8 +32,8 @@ test('north and south expansions distinguish Avdat from Ein Avdat and remove the
  assert.equal(avdat.region,'negev_south');assert.equal(dan.region,'upper_galilee');
  assert.ok(!avdat.sources.some(s=>s.id==='393d6fabdc5e'));
  assert.ok(!docs.get('08d4706c710e').ln);assert.equal(docs.get('989314676c9f').rg,'הנגב הדרומי');
- assert.deepEqual(data.coverage.associatedDocumentsByType,{guide:10,brochure:25,map:3});
- assert.equal(data.coverage.selectedPassagesChecked,24);
+ assert.deepEqual(data.coverage.associatedDocumentsByType,{guide:10,brochure:26,map:3});
+ assert.equal(data.coverage.selectedPassagesChecked,25);
 });
 test('new summaries and answers carry bounded page evidence, without a whole-document verification claim',()=>{
  for(const id of ['08d4706c710e','989314676c9f','04fbdfd52b59','11e950d9cf0b','9b6c301b71c8','159ca3f67084']){
@@ -90,9 +90,9 @@ test('four guide reference points distinguish beach, khan and internal station i
  assert.equal(data.sites.filter(s=>s.guideId&&s.contentStatus==='extraction_to_review').length,0);
 });
 test('regional map totals do not turn geographic completion into national content coverage',()=>{
- assert.equal(data.coverage.sourceCheckedCoordinates,25);assert.equal(data.coverage.missingCoordinates,0);assert.equal(data.coverage.regions.find(r=>r.id==='coast').sourceCheckedCoordinates,5);
+ assert.equal(data.coverage.sourceCheckedCoordinates,26);assert.equal(data.coverage.missingCoordinates,0);assert.equal(data.coverage.regions.find(r=>r.id==='coast').sourceCheckedCoordinates,6);
  assert.equal(data.coverage.regions.find(r=>r.id==='central').sourceCheckedCoordinates,2);assert.equal(data.coverage.regions.find(r=>r.id==='jerusalem_hills').sourceCheckedCoordinates,3);
- assert.equal(data.coverage.selectedPassagesChecked,24);assert.equal(data.coverage.fullyAuditedContent,0);assert.equal(data.coverage.regions.filter(r=>r.groups===0).length,1);
+ assert.equal(data.coverage.selectedPassagesChecked,25);assert.equal(data.coverage.fullyAuditedContent,0);assert.equal(data.coverage.regions.filter(r=>r.groups===0).length,1);
  const corr=read('content/rtg/corrections.json').documents;for(const id of ['694d7c79feee','4e67c0fdb83d','40132a61a194']){assert.equal(docs.get(id).rg,corr[id].regionVerified);assert.equal(corr[id].regionEvidence.scope,'region_only');}
 });
 
@@ -102,7 +102,7 @@ test('new valley and Lower Galilee groups distinguish station markers, editions 
   for(const id of ids){assert.equal(docs.get(id).gs,slug);assert.equal(docs.get(id).rga,null);assert.ok(!docs.get(id).sitea);assert.equal(docs.get(id).ty,'brochure');assert.ok(docs.get(id).ln.every(l=>l.region===region));}
   const r=data.coverage.regions.find(x=>x.id===region);assert.deepEqual([r.groups,r.sourceCheckedCoordinates,r.selectedPassagesChecked,r.fullyAuditedContent],[1,1,1,0]);
  }
- assert.equal(data.coverage.associatedDocumentsByType.brochure,25);assert.equal(data.coverage.regions.filter(r=>r.groups===0).length,1);assert.equal(data.coverage.fullyAuditedContent,0);
+ assert.equal(data.coverage.associatedDocumentsByType.brochure,26);assert.equal(data.coverage.regions.filter(r=>r.groups===0).length,1);assert.equal(data.coverage.fullyAuditedContent,0);
 });
 
 test('place reader shows course-review limits for new manual brochures and retains legacy links only for separate selections',async()=>{
@@ -178,4 +178,20 @@ test('Ein Gedi daily sheet keeps the reserve brochure as its only source and lea
  assert.deepEqual(docs.get(id).ln.map(l=>l.site),['ein_gedi_synagogue']);assert.ok(docs.get(id).ln.every(l=>l.auto===false));
  const place=read('public/rtg/places.json').places.find(p=>p.key==='exam:judean_desert:ein_gedi_synagogue');assert.equal(place.docs[0].id,id);assert.equal(place.docs[0].fx,true);assert.equal(place.docs[0].gs,'ein-gedi');
  assert.equal(data.coverage.regions.find(r=>r.id==='judean_desert').selectedPassagesChecked,1);
+});
+
+test('Caesarea daily sheet keeps the park brochure as its only source, serves both map places and leaves out details disputed by the course',()=>{
+ const id='56fe96942b3a',s=data.sites.find(x=>x.id==='caesarea'),f=read('content/rtg/facts/'+id+'.json');
+ assert.deepEqual(f,read('public/rtg/facts/'+id+'.json'));assert.deepEqual(s.sources.map(x=>x.id),[id]);assert.equal(s.region,'coast');assert.equal(s.regionStatus,'provisional');assert.equal(s.fullyAudited,false);assert.equal(s.contentStatus,'selected_passages_checked');
+ assert.equal(s.sources[0].evidence.pdfSha256.slice(0,12),id);assert.equal(s.sources[0].evidence.retrieval,'drive_library_copy_with_inventory_sha256_match');
+ assert.equal(docs.get(id).ty,'brochure');assert.equal(docs.get(id).rg,null);
+ assert.deepEqual([s.coordinate.lat,s.coordinate.lon],[32.5,34.89167]);assert.equal(s.coordinate.purpose,'site_reference_not_entrance');assert.match(s.practicalNotice.text,/לא שער הכניסה/);
+ assert.equal(f.review.method,'manual_read_of_rendered_official_pdf');assert.deepEqual(f.review.pages,[1,2]);assert.equal(f.items.filter(x=>x.kind==='fact').length,5);assert.equal(f.items.filter(x=>x.kind==='tip').length,1);assert.equal(f.stations.length,3);assert.deepEqual(f.questions.map(q=>q.level),[1,2,3]);
+ for(const x of f.items){assert.equal(x.reviewStatus,'source_passage_checked');assert.ok(x.quote&&f.review.pages.includes(x.page));}
+ for(const q of f.questions){assert.equal(q.reviewStatus,'answer_source_checked');assert.ok(q.expected.length>0);for(const i of q.evidenceItems)assert.ok(q.refs.includes(f.items[i].page));}
+ const text=JSON.stringify(f);assert.match(f.items[3].he,/נראה כי המדרגה התחתונה/);
+ assert.ok(!/בלטינית|ביוונית|1265|1291|3,700|7000|מטרים|40,000|מעיינות|צברין|מיתר|17:00|16:00|15:30/.test(text),'details disputed between the brochure and the course documents (language of the name Sebastos, depth of the sunken harbour, theatre seats, aqueduct springs, Mithraeum, final destruction) and opening hours are not published');
+ assert.deepEqual(docs.get(id).ln.map(l=>l.site),['caesarea_herod','caesarea_palace']);assert.ok(docs.get(id).ln.every(l=>l.auto===false));
+ const places=read('public/rtg/places.json').places;for(const key of ['exam:coast:caesarea_herod','exam:coast:caesarea_palace']){const place=places.find(p=>p.key===key);assert.equal(place.docs[0].id,id);assert.equal(place.docs[0].fx,true);assert.equal(place.docs[0].gs,'caesarea');}
+ assert.ok(!places.find(p=>p.key==='exam:coast:taninim').docs.some(d=>d.id===id),'the Caesarea brochure only mentions Nahal Taninim');
 });
