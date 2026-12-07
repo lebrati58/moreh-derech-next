@@ -1,0 +1,76 @@
+name: Calque 💧 לאן הולך הגשם (relief ouvert, OpenStreetMap)
+# Robot de données : calcule public/rain/rain.json (modèle d'écoulement de l'eau de pluie) le 3 de chaque mois,
+# quand son outil change (toute branche), ou à la main. Le relief et Overpass ne sont pas joignables depuis l'environnement de travail.
+# Rien n'est publié sans contrôle : tests + robot de contrôle (tools/audit-map.mjs --layer=rain) avec ses sentinelles
+# (תל אביב → הים התיכון, עין גדי et יריחו → ים המלח, אילת → ים סוף, le כנרת par le ירדן). Données refusées = anciennes données gardées, robot en rouge.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 3 * *'   # le 3 de chaque mois (UTC) : le relief ne change pas, les cours d'eau d'OpenStreetMap un peu
+  push:
+    paths:
+      - tools/build-rain.mjs
+      - tools/rain-model.mjs
+      - public/rain/rain-core.js
+      - .github/workflows/rain.yml
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: rain-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Construire (relief, cours d'eau, calcul, sentinelles)
+        id: build
+        shell: bash
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          node --max-old-space-size=6000 tools/build-rain.mjs 2>&1 | tee /tmp/rain.log
+      - name: Résumé
+        if: always()
+        run: tail -4 /tmp/rain.log | while IFS= read -r l; do echo "::notice title=rain::$l"; done
+      - name: Contrôle (tests + robot de contrôle, contre la version en place)
+        id: guard
+        shell: bash
+        continue-on-error: true
+        run: |
+          node --test tests/rain.test.mjs
+          node tools/audit-map.mjs --layer=rain --base=HEAD
+      - name: Commit
+        if: steps.build.outcome == 'success' && steps.guard.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/rain/rain.json
+          git diff --cached --quiet || git commit -m "data(rain): לאן הולך הגשם (Terrain Tiles / SRTM, OpenStreetMap)"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Déployer (main)
+        if: steps.build.outcome == 'success' && steps.guard.outcome == 'success' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+      - name: Garder les données refusées pour examen
+        if: steps.build.outcome != 'success' || steps.guard.outcome != 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rain-refuse
+          path: |
+            public/rain/rain.json
+            /tmp/rain.log
+          if-no-files-found: ignore
+      - name: Données refusées (les anciennes restent en place)
+        if: steps.build.outcome != 'success' || steps.guard.outcome != 'success'
+        run: |
+          echo "::error title=rain::Nouvelles données refusées par le contrôle : rien n'a été publié. Voir le rapport dans le résumé du robot."
+          exit 1
