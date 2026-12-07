@@ -27,7 +27,11 @@ for (const s of SITES) {
       if (m.guide) { assert.ok(m.guide.min > 0 && Array.isArray(m.guide.he) && m.guide.he.length >= 3, m.id + ' : déroulé en hébreu');
         for (const l of Object.keys(m.guide).filter(k => k !== 'min')) { assert.ok(LANGS.includes(l), m.id + ' : langue du déroulé ' + l);
           for (const st of m.guide[l]) assert.ok(Array.isArray(st) && st.length === 2 && st[0] && st[1], m.id + ' : étape du déroulé ' + l); }
-        for (const st of m.guide.he) assert.match(st[0] + st[1], /[א-ת]/, m.id + ' : déroulé hébreu en hébreu'); }
+        for (const st of m.guide.he) assert.match(st[0] + st[1], /[א-ת]/, m.id + ' : déroulé hébreu en hébreu');
+        // les durées écrites dans les titres font bien le total annoncé, et l'hébreu ne contient pas de mot en lettres latines
+        const dur = t => { const n = /\((\d+) דקות\)/.exec(t); return n ? +n[1] : /\(דקה\)/.test(t) ? 1 : NaN; };
+        assert.equal(m.guide.he.reduce((a, st) => a + dur(st[0]), 0), m.guide.min, m.id + ' : total des minutes du déroulé');
+        for (const st of m.guide.he) assert.doesNotMatch(st[0] + st[1], /[A-Za-zÀ-ÿА-я]{2,}/, m.id + ' : déroulé hébreu sans autre langue'); }
       for (const src of m.sources) { assert.ok(['drive', 'primary', 'online'].includes(src.kind), m.id + ' : type de source'); assert.match(src.url, /^https:\/\//, m.id + ' : lien'); }
       if (m.shape) assert.ok(TYPES.has(m.shape.type), m.id + ' : type de modèle ' + m.shape.type);
       if (!m.shape) assert.ok(m.placementNote, m.id + ' : sans position → note explicative');
@@ -38,7 +42,7 @@ for (const s of SITES) {
     const course = d.monuments.filter(m => !m.osmOnly);
     // stations de la classe : chaque station pointe vers une fiche existante (ou « en préparation »), nom en 4 langues, durée
     if (d.tour) { assert.ok(d.tour.stops.length >= 3 && /^https:\/\/drive\.google\.com\//.test(d.tour.source), s + ' : liste des stations sourcée par le cours');
-      for (const st of d.tour.stops) { assert.ok(st.id === null || ids.has(st.id), s + ' : station → fiche ' + st.id); assert.ok(st.min > 0, s + ' : durée'); for (const l of LANGS) assert.ok(st.name[l], s + ' : nom de station ' + l); } }
+      for (const st of d.tour.stops) { assert.ok(st.id === null || ids.has(st.id), s + ' : station → fiche ' + st.id); assert.ok(st.min > 0, s + ' : durée'); if (st.id) { const g = d.monuments.find(m => m.id === st.id).guide; if (g) assert.equal(g.min, st.min, s + ' : durée de la station = durée du déroulé ' + st.id); } for (const l of LANGS) assert.ok(st.name[l], s + ' : nom de station ' + l); } }
     for (const m of d.monuments.filter(m => m.osmOnly)) assert.ok(m.sources.every(x => /openstreetmap\.org/.test(x.url)), m.id + ' : fiche osmOnly = source OpenStreetMap seule');
     if (s !== 'masada') assert.ok(course.filter(m => m.sources.some(x => x.kind === 'drive')).length >= course.length * 0.7, 'majorité de fiches sourcées par le cours');
   });
