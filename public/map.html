@@ -68,8 +68,11 @@ a{color:inherit}
 /* mode clair : la carte OpenStreetMap dans ses vraies couleurs (le choix est mémorisé) */
 body.map-light #map,body.map-light .leaflet-container{background:#f2efe9}body.map-light .osm-dark{filter:none}
 .map-fab.light-fab{bottom:calc(var(--sheet-gap,0px) + 74px + var(--safe-b))}
+/* 🌍 à côté du ☀️ (la place au-dessus est celle du bouton 🔊 du mode Confort) */
+.map-fab.g-fab{inset-inline-start:70px;bottom:calc(var(--sheet-gap,0px) + 74px + var(--safe-b))}.map-fab.g-fab.on{border-color:#ffd24d;box-shadow:0 4px 0 #040919,0 0 0 2px #ffd24d66}.map-fab[hidden]{display:none}
 .fab-badge{position:absolute;top:-7px;inset-inline-end:-7px;min-width:22px;height:20px;padding:0 5px;border-radius:999px;background:#ffd24d;color:#141c45;font:900 11px/20px system-ui,sans-serif;box-shadow:0 2px 0 #050a1f}
 body.itl-on .map-fab.light-fab{bottom:calc(var(--itl-h,0px) + 70px + var(--safe-b,0px))}
+body.itl-on .map-fab.g-fab{bottom:calc(var(--itl-h,0px) + 70px + var(--safe-b,0px))}
 .leaflet-control-attribution{font-size:10px;background:#0b1433cc!important;color:#c0cbea}
 .leaflet-control-attribution a{color:#9fe9da}
 .leaflet-bottom{bottom:var(--sheet-gap,0px);transition:bottom .25s}
@@ -259,6 +262,7 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 <section id="list" aria-label="רשימת הסיורים"><div class="cards" id="cards"></div></section>
 <button type="button" class="map-fab" id="fit" aria-label="כל הארץ" title="כל הארץ">🇮🇱</button>
 <button type="button" class="map-fab light-fab" id="lightBtn" aria-pressed="false" aria-label="מפה בהירה" title="מפה בהירה">☀️</button>
+<button type="button" class="map-fab g-fab" id="gmapBtn" aria-pressed="false" aria-label="מפת גוגל" title="מפת גוגל" hidden>🌍</button>
 <div class="count-pill" id="countPill" aria-live="polite"></div>
 
 <div class="scrim" id="scrim"></div>
@@ -270,6 +274,9 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="he-labels.js?v=3"></script>
+<script src="gmaps-key.js"></script>
+<script src="vendor/googlemutant/Leaflet.GoogleMutant.js?v=0.16.0"></script>
+<script src="gmaps-base.js?v=1"></script>
 <script src="vendor/leaflet/leaflet.markercluster.js"></script>
 <script src="config.js"></script>
 <script src="api.js"></script>
@@ -757,7 +764,7 @@ function initMap(){
   window.MDOpenPlace=function(p){openPlace(p);}; // recherche par mots-clés (place-search.js)
   map.fitBounds(ISRAEL,viewPad());
   // Fond sans aucun nom + noms de lieux en hébreu seulement (he-labels.js) : rien n'est écrit en arabe sur la carte. Assombri en CSS pour le thème nuit.
-  MDHeMap.base(map,{maxZoom:19,className:'osm-dark',extra:'<a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>'});
+  var baseTiles=MDHeMap.base(map,{maxZoom:19,className:'osm-dark',extra:'<a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>'});
   map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
   cluster=L.markerClusterGroup({showCoverageOnHover:false,spiderfyOnMaxZoom:true,maxClusterRadius:44,disableClusteringAtZoom:14,
     iconCreateFunction:function(c){var ids={},g=0;c.getAllChildMarkers().forEach(function(m){ids[m._tour]=1;});Object.keys(ids).forEach(function(id){var t=tours.filter(function(x){return x.id===id;})[0];if(t&&prog(t).stars===3)g++;});
@@ -777,6 +784,8 @@ function initMap(){
   var setLight=function(v){document.body.classList.toggle('map-light',v);var b=$('lightBtn');b.setAttribute('aria-pressed',String(v));b.textContent=v?'🌙':'☀️';b.setAttribute('aria-label',v?'מפה כהה':'מפה בהירה');b.title=b.getAttribute('aria-label');store.set('mdl_map_light',v?'1':'0');};
   setLight(store.get('mdl_map_light')==='1');
   $('lightBtn').addEventListener('click',function(){setLight(!document.body.classList.contains('map-light'));});
+  // 🌍 fond Google Maps au choix (gmaps-base.js) : le bouton n'existe que si une clé a été posée au déploiement
+  if(window.MDGMaps)window.MDGmapsCtl=MDGMaps.attach(map,{baseLayer:baseTiles,btn:$('gmapBtn'),isLight:function(){return document.body.classList.contains('map-light');},toast:function(t){var b=$('gmapBtn');b.title=t;b.setAttribute('aria-label',t);}});
   $('fit').addEventListener('click',function(){closeSheet();map.flyToBounds(ISRAEL,viewPad({duration:.6}));});
   map.on('click',function(e){
     // calque 💧 allumé : toucher un point de la zone dessine le trajet de la goutte
