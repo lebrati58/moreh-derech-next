@@ -166,7 +166,7 @@ function auditMuseums(places, err, warn) {
   }
 }
 
-export const ANTIQ_TYPES = ['tell', 'ruin', 'city', 'fort', 'worship', 'tomb', 'cave', 'water', 'install', 'other'];
+export const ANTIQ_TYPES = ['tell', 'ruin', 'city', 'fort', 'worship', 'tomb', 'cave', 'water', 'install', 'road', 'other'];
 function auditAntiq(places, data, err, warn) {
   const c = {};
   for (const p of places) { const tag = `${nameOf(p)} [${p.id}]`;
@@ -174,6 +174,7 @@ function auditAntiq(places, data, err, warn) {
     if (!/^[nwrq]\d+$/.test(p.id)) err('id', 'identifiant inattendu : ' + tag);
     if (p.per != null && (!Array.isArray(p.per) || !p.per.length || p.per.some(x => typeof x !== 'string' || !HE.test(x) || AR.test(x) || x.length > 40))) err('fiche', 'période invalide ou pas en hébreu : ' + tag);
     if (p.wk?.by && p.wk.by !== 'name') err('fiche', 'origine de fiche inconnue : ' + tag);
+    if (eastOfBorder(p.lat, p.lon)) err('zone', 'à l’est de la frontière (Jordanie) : ' + tag + ' ' + p.lat + ',' + p.lon);
     if (/[A-Za-z]{3,}/.test(p.n.he)) warn('langue', 'lettres latines dans le nom : ' + tag); }
   for (const [k, n] of Object.entries(data.counts || {})) if (c[k] !== n) err('forme', `compteur « ${k} » : ${n} annoncé, ${c[k] || 0} dans la liste`);
   for (const k of Object.keys(c)) if (!(k in (data.counts || {}))) err('forme', 'compteur absent pour le type ' + k);

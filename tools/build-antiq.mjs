@@ -5,7 +5,7 @@
 // Seulement avec un nom hébreu (la carte est en hébreu). Zone : Israël, Judée-Samarie, Golan ; hors zone : Gaza, Jordanie, Liban (tools/geo-zone.mjs).
 // Usage : node tools/build-antiq.mjs   (Internet ; exécuté par .github/workflows/antiq.yml)
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
-import { HE, UA, sleep, overpass, elPos, inZone, distM, sameSkel } from './geo-zone.mjs';
+import { HE, UA, sleep, overpass, elPos, inZone, eastOfBorder, distM, sameSkel } from './geo-zone.mjs';
 import { osmFacts } from './osm-facts.mjs';
 
 const { elements } = await overpass([
@@ -33,17 +33,22 @@ const BY_NAME = [
   ['tell', /^תל /],
   ['worship', /בית ה?כנסת|כנסיי|מנזר|מקדש|מסגד/],
   ['tomb', /דולמן|קברי |קברות |מערת ה?קבורה|מערות ה?קבורה|נקרופוליס|טומולוס|^קבר /],
-  ['water', /^אמת |אמת ה?מים|^בור |^בריכ|^באר |^בארות |נקבת|מרחץ|מקווה|^מאגר /],
+  ['road', /^אבן מי?יל|^אבני מי?יל|דרך רומית|דרך ה?בשמים/],
+  ['water', /^אמת |אמת ה?מים|אקוודוקט|^בור |^בורות |^בריכ|^באר |^בארות |נקבת|מרחץ|מקווה|^מאגר |^סכר /],
   ['install', /^גת |^גתות|בית ה?בד|כבשן|מחצב|חווה חקלאית|גורן/],
-  ['fort', /מצד|מצודת|מצודה|מבצר|^מגדל |קלעת|^קסר |^קצר /],
+  ['fort', /מצד|מצודת|מצודה|מבצר|^מגדל |קלעת|^קסר |^קצר |ארמון/],
+  ['city', /תיאטרון|אמפיתאטרון|אודיאון|היפודרום|בזיליקה|^קרדו|^פורום /],
   ['cave', /^מערת |^מערות |^מערה /],
   ['ruin', /^(חורבת|חרבת|ח רבת|ח רבה|חירבת|עיי |רוג ם |רוגם )/],
 ];
-function kind(t, name) {
+// pour un élément venu de Wikidata sans nom parlant : sa nature (P31), en hébreu
+const BY_WD = [['tell', /^תל$|תל ארכאולוגי|תל \(/], ['cave', /מערה/], ['worship', /בית כנסת|כנסייה|מנזר|מקדש|מסגד/], ['tomb', /קבר|נקרופוליס|דולמן|בית קברות/], ['fort', /מבצר|מצודה|טירה|ארמון|מצד/], ['water', /אמת מים|בור מים|מרחץ|בריכה/], ['install', /גת|בית בד|מחצבה|מכרה/], ['road', /דרך|אבן מיל/], ['city', /עיר|יישוב|כפר|פוליס/]];
+function kind(t, name, wdTypes) {
   const tag = String(t.site_type || t.archaeological_site || '').split(';')[0].trim().toLowerCase();
   for (const [k, rx] of BY_TAG) if (rx.test(tag)) return { t: k };
   const n = nk(name);
   for (const [k, rx] of BY_NAME) if (rx.test(n)) return { t: k, tn: 1 };
+  if (wdTypes) for (const [k, rx] of BY_WD) if (rx.test(wdTypes)) return { t: k };
   return { t: 'other' };
 }
 // période, seulement quand OpenStreetMap la donne (historic:civilization, historic:period, historic:era)
@@ -76,28 +81,35 @@ for (const el of elements) {
 const fromOsm = out.length;
 
 // Wikidata : sites archéologiques qui ont un article en hébreu
-const sparql = `SELECT ?item ?coord ?he ?art WHERE {
+// Le cadre déborde sur la Jordanie, le Liban et la Syrie : on lit le pays (P17) de chaque élément et on ne garde que ce qui est dans la zone du jeu.
+const IL = 'Q801', PS = ['Q219060', 'Q407199', 'Q23792'], SY = 'Q858';
+const sparql = `SELECT ?item ?coord ?he ?art ?tl ?c WHERE {
   SERVICE wikibase:box { ?item wdt:P625 ?coord . bd:serviceParam wikibase:cornerSouthWest "Point(34.2 29.45)"^^geo:wktLiteral . bd:serviceParam wikibase:cornerNorthEast "Point(35.92 33.36)"^^geo:wktLiteral . }
   ?item wdt:P31/wdt:P279* wd:Q839954 .
   ?item rdfs:label ?he . FILTER(LANG(?he) = "he")
   ?art schema:about ?item ; schema:isPartOf <https://he.wikipedia.org/> .
+  OPTIONAL { ?item wdt:P31 ?type . ?type rdfs:label ?tl . FILTER(LANG(?tl) = "he") }
+  OPTIONAL { ?item wdt:P17 ?c }
 }`;
 let W = null;
 for (let i = 0; i < 3 && !W; i++) { try { const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(sparql), { headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' }, signal: AbortSignal.timeout(120000) }); if (r.ok) W = await r.json(); else { console.log('Wikidata HTTP', r.status); await sleep(10000); } } catch (e) { console.log('Wikidata', e.message); await sleep(10000); } }
-let wdAdded = 0, wdLinked = 0; const wdNames = [];
+let wdAdded = 0, wdLinked = 0; const wdNames = [], wdOut = [];
 if (!W) console.log('::warning title=antiq::Wikidata injoignable : seulement OpenStreetMap cette fois');
 else {
-  const byQ = new Map(out.filter(o => o.wd).map(o => [o.wd, o])), done = new Set();
+  const byQ = new Map(out.filter(o => o.wd).map(o => [o.wd, o])), done = new Set(), types = {}, lands = {};
+  for (const b of W.results.bindings) { const q = b.item.value.split('/').pop(); if (b.tl) (types[q] || (types[q] = new Set())).add(b.tl.value); if (b.c) (lands[q] || (lands[q] = new Set())).add(b.c.value.split('/').pop()); }
+  const inGame = (q, lat, lon) => { if (eastOfBorder(lat, lon)) return false; const c = lands[q]; if (!c || c.has(IL) || PS.some(x => c.has(x))) return lat < 33.3; return c.size === 1 && c.has(SY) && lat > 32.7 && lat < 33.3 && lon > 35.6 && lon < 35.86; /* Golan */ };
   for (const b of W.results.bindings) {
     const q = b.item.value.split('/').pop(); if (done.has(q)) continue; done.add(q);
     const m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(b.coord.value); if (!m) continue;
     const lat = +(+m[2]).toFixed(5), lon = +(+m[1]).toFixed(5), he = b.he.value.replace(/\s+/g, ' ').trim();
     if (!inZone(lat, lon) || !HE.test(he) || /[A-Za-z؀-ۿ]{2,}/.test(he)) continue;
+    if (!inGame(q, lat, lon)) { wdOut.push(he); continue; }
     const title = decodeURIComponent(b.art.value.split('/wiki/')[1] || '').replace(/_/g, ' ');
     const bare = v => nk(String(v).replace(/\([^)]*\)/g, ' ')), hb = bare(he);
     let o = byQ.get(q) || out.find(x => { if (x.wd) return false; const d = distM(x, { lat, lon }), xb = bare(x.n.he); return (d < 500 && (xb === hb || sameSkel(xb, hb))) || (d < 200 && xb.length >= 5 && hb.length >= 5 && (xb.includes(hb) || hb.includes(xb))); });
     if (o) { if (!o.wd) { o.wd = q; wdLinked++; } if (!o.wp && title) o.wp = 'he:' + title; continue; }
-    o = { id: 'q' + q.slice(1), lat, lon, n: { he }, ...kind({}, he), wd: q, ...(title ? { wp: 'he:' + title } : {}) };
+    o = { id: 'q' + q.slice(1), lat, lon, n: { he }, ...kind({}, he, [...(types[q] || [])].join(', ')), wd: q, ...(title ? { wp: 'he:' + title } : {}) };
     out.push(o); wdAdded++; wdNames.push(he);
   }
 }
@@ -118,6 +130,7 @@ try { const prev = JSON.parse(await readFile(new URL('../public/antiq/antiq.json
 await mkdir(new URL('../public/antiq/', import.meta.url), { recursive: true });
 await writeFile(new URL('../public/antiq/antiq.json', import.meta.url), JSON.stringify({ generatedAt: new Date().toISOString(), license: '© OpenStreetMap contributors, ODbL ; Wikidata, CC0', method: 'OpenStreetMap : historic=archaeological_site avec un nom hébreu ; Wikidata : sites archéologiques ayant un article dans Wikipédia en hébreu. Nature d’après l’étiquette OpenStreetMap, sinon d’après le nom (tn=1). Période seulement quand OpenStreetMap la donne. Les rapports de fouille de רשות העתיקות ne sont pas copiés.', counts, places: kept }) + '\n');
 console.log('ajoutés depuis Wikidata :', wdNames.slice(0, 150).join(' | '));
+console.log('Wikidata hors de la zone (Jordanie, Liban, Syrie) :', wdOut.length, ':', wdOut.join(' | '));
 console.log('sans nature (other) :', kept.filter(o => o.t === 'other').slice(0, 80).map(o => o.n.he).join(' | '));
 console.log('עתיקות', kept.length, JSON.stringify(counts), '; OpenStreetMap', fromOsm, '; Wikidata : ajoutés', wdAdded, ', reliés', wdLinked, '; doublons fusionnés', dup, '; sans nom hébreu', noHe, '; nom vague', generic, '; avec période', kept.filter(o => o.per).length, '; avec article', kept.filter(o => o.wp || o.wd).length, '; nature d’après le nom', kept.filter(o => o.tn).length);
 // (robot : .github/workflows/antiq.yml)
