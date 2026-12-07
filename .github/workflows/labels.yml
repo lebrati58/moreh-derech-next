@@ -1,0 +1,56 @@
+name: Noms de lieux en hébreu (OpenStreetMap, Wikidata)
+# Robot de données : régénère public/labels/labels.json (noms écrits sur le fond de carte, en hébreu seulement)
+# le 1er de chaque mois, quand son outil change (toute branche), ou à la main.
+# Rien n'est publié sans contrôle : données refusées = anciennes données gardées, robot en rouge.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 1 * *'
+  push:
+    paths:
+      - tools/build-labels.mjs
+      - tools/labels-names.json
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: labels-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Construire
+        shell: bash
+        run: |
+          set -o pipefail
+          node tools/build-labels.mjs | tee /tmp/labels.log
+      - name: Résumé
+        if: always()
+        run: grep -E "noms écrits|sans nom hébreu" /tmp/labels.log | while IFS= read -r l; do echo "::notice title=labels::$l"; done
+      - name: Contrôle
+        run: node --test tests/labels.test.mjs
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/labels/labels.json
+          git diff --cached --quiet || git commit -m "data(labels): שמות יישובים בעברית (OpenStreetMap, Wikidata)"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Déployer (main)
+        if: github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+      - name: Rapport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: labels-rapport
+          path: /tmp/labels.log
+          if-no-files-found: ignore
