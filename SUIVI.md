@@ -32,6 +32,18 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-07 — ✏️ בית שאן et מגידו : 7 textes de fiche corrigés d'après les sources (Claude) — branche `claude/fiches-corrections`
+Les deux agents des déroulés avaient signalé 7 textes déjà en fiche que les sources contredisent. Lionel a dit de les corriger.
+- `bs_temple` : c'est **Dionysos qui enterre sa nourrice Nysa** (Pline 5.74, dépliant RTG, notice du ministère des Affaires étrangères), et non l'inverse.
+- `bs_sigma` : l'odéon est **à l'ouest** de la Sigma (dépliant RTG), pas « dessous ».
+- `bs_amphitheater` : le texte ne garde que ce qui est commun aux sources ; gladiateurs ou non, et date de la fin de l'usage (IVe / Ve s.), passent dans un champ `debate` qui cite les trois sources.
+- `bs_bridge` : c'est la **rue de la Vallée** (רחוב הגיא) qui mène au pont (dépliant RTG), pas la rue Palladius.
+- `mg_stables_n` : nouveau texte (12 écuries, partie sud retirée par la mission de Chicago) ; le champ `dims` qui répétait le chiffre des écuries **sud** est retiré ; le sceau « לשמע עבד ירבעם » passe en débat (Schumacher près du palais sud selon RTG / mission de Chicago près de la porte nord selon le cours).
+- `mg_israelite_gate` : le débat cite aussi la datation Jéroboam II du dépliant RTG.
+- ⚠️ Piège rencontré : `python3 tools/site3d-data/megiddo.py` **réécrit `site.json` en entier** (via `common.py`) et écrase `periods`, `otherSites`, `vegetation`. Ces clés ont été rétablies ; ne lancer cet outil que vers une copie, puis ne recopier que les fiches.
+- Tests : `node --test tests/sites3d.test.mjs` vert ; navigateur `SITES=beitshean,megiddo` vert. **Testé dans un navigateur (téléphone simulé), pas sur un vrai téléphone.**
+- Les deux agents ont été arrêtés par la limite d'usage à 20 h (נצרת à peine commencé ; calque 💧 : PR #161 ouverte, **pas encore relue**).
+
 ### 2026-12-07 — 🎒 מגידו : les 12 fiches ont leur déroulé « להדרכה במקום » (Claude) — branche `claude/guide-megiddo`
 Suite du chantier « tous les sites 3D » (מצדה, puis בית שאן dans la PR #158). Aucun changement du moteur 3D.
 - **Fait** : déroulé de guidage en hébreu et en français (4 à 6 étapes minutées, 5 à 12 min) pour les **12 fiches sur 12** : ארמגדון ומגידו בהיסטוריה (introduction, 12 min), המזבח העגול ואזור המקדשים, השער הכנעני, הארמון הכנעני, השער הישראלי, האורוות הדרומיות, האורוות הצפוניות, הארמון הצפוני, הממגורה, מפעל המים (12 min), חומת העיר, הרובע האשורי. Lien direct : `site3d.html?site=megiddo&open=mg_water`.

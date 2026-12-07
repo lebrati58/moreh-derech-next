@@ -1290,10 +1290,10 @@
     "ru": "Римский храм (Диониса?)"
    },
    "text": {
-    "he": "מקדש בצומת הרחובות, למרגלות התל. דיוניסוס היה אל העיר; לפי המסורת המקומית קברה כאן מינקתו ניסה אותו או גידלה אותו — ומכאן השם ניסה-סקיתופוליס.",
-    "fr": "Temple au carrefour, au pied du tell. Dionysos était le dieu de la ville ; selon la tradition locale, sa nourrice Nysa l’y enterra ou l’y éleva — d’où le nom de Nysa-Scythopolis.",
-    "en": "A temple at the junction, at the foot of the mound. Dionysus was the city’s god; local tradition says his nurse Nysa buried or raised him here — hence the name Nysa-Scythopolis.",
-    "ru": "Храм на перекрёстке у подножия холма. Дионис был богом города; по местной традиции, здесь его похоронила или вырастила кормилица Ниса — отсюда имя Ниса-Скифополь."
+    "he": "מקדש בצומת הרחובות, למרגלות התל. דיוניסוס היה אל העיר; לפי המסורת שמביא פליניוס הזקן קבר כאן דיוניסוס את מינקתו ניסה — ומכאן השם ניסה-סקיתופוליס.",
+    "fr": "Temple au carrefour, au pied du tell. Dionysos était le dieu de la ville ; selon la tradition rapportée par Pline l’Ancien, Dionysos y enterra sa nourrice Nysa — d’où le nom de Nysa-Scythopolis.",
+    "en": "Temple at the crossroads, at the foot of the mound. Dionysus was the city’s god; according to the tradition reported by Pliny the Elder, Dionysus buried his nurse Nysa here — hence the name Nysa-Scythopolis.",
+    "ru": "Храм на перекрёстке, у подножия холма. Дионис был богом города; по преданию, которое приводит Плиний Старший, Дионис похоронил здесь свою кормилицу Нису — отсюда название Ниса-Скифополь."
    },
    "otherView": {
     "he": "Following Hadrian: מקדש עגול, אולי לדיוניסוס או לניסה.",
@@ -1539,10 +1539,10 @@
     "ru": "Амфитеатр"
    },
    "text": {
-    "he": "נבנה במאה ה-2 כהיפודרום למרוצי סוסים ומרכבות, והוסב לאמפיתיאטרון לקרבות גלדיאטורים; יצא משימוש במחצית השנייה של המאה ה-4. המסורת קושרת את ריש לקיש, שהיה ״לודר״ (גלדיאטור), לסקיתופוליס.",
-    "fr": "Bâti au IIe s. comme hippodrome, puis transformé en amphithéâtre pour les gladiateurs ; abandonné dans la seconde moitié du IVe s. La tradition rattache Resh Lakish, ancien « loudar » (gladiateur), à Scythopolis.",
-    "en": "Built in the 2nd century as a hippodrome, later converted into an amphitheatre for gladiators; out of use in the second half of the 4th century. Tradition links Resh Lakish, a former “ludar” (gladiator), to Scythopolis.",
-    "ru": "Построен во II в. как ипподром, затем переделан в амфитеатр для гладиаторов; заброшен во второй половине IV в. Традиция связывает Реш Лакиша, бывшего «лудара» (гладиатора), со Скифополем."
+    "he": "נבנה במאה ה-2 כהיפודרום למרוצי סוסים ומרכבות, והוסב מאוחר יותר לאמפיתיאטרון. המסורת קושרת את ריש לקיש, שהיה ״לודר״ (גלדיאטור), לסקיתופוליס.",
+    "fr": "Bâti au IIe s. comme hippodrome, pour les courses de chevaux et de chars, puis transformé en amphithéâtre. La tradition rattache Resh Lakish, ancien « loudar » (gladiateur), à Scythopolis.",
+    "en": "Built in the 2nd century as a hippodrome for horse and chariot races, later converted into an amphitheatre. Tradition links Resh Lakish, a former “ludar” (gladiator), to Scythopolis.",
+    "ru": "Построен во II в. как ипподром для скачек и гонок колесниц, позже переделан в амфитеатр. Традиция связывает Реш Лакиша, бывшего «лудара» (гладиатора), со Скифополем."
    },
    "dims": {
     "he": "10–12 שורות, 5,000–7,000 מקומות (Following Hadrian).",
@@ -1646,6 +1646,12 @@
       "Quand le lieu a-t-il cessé de servir ? Au Ve siècle selon l’Autorité de la nature et des parcs ; selon la synthèse du ministère des Affaires étrangères, les spectacles sont interdits dès le IVe siècle. Ensuite, un quartier d’habitation, des boutiques et une rue pavée s’installent à côté. Au Moyen Âge, les gradins sont arrachés pour bâtir la citadelle croisée voisine."
      ]
     ]
+   },
+   "debate": {
+    "he": "המקורות חלוקים. גלדיאטורים: סיכום הקורס מדבר על קרבות גלדיאטורים; לפי עלון רשות הטבע והגנים הוסב ההיפודרום לאמפיתיאטרון במחצית השנייה של המאה ה-4, כשכבר לא נערכו קרבות כאלה. סוף השימוש: במאה ה-5 לפי העלון; לפי סקירת משרד החוץ נאסרו המופעים כבר במאה ה-4.",
+    "fr": "Les sources divergent. Gladiateurs : le résumé du cours parle de combats de gladiateurs ; selon le dépliant de l’Autorité de la nature et des parcs, l’hippodrome a été transformé en amphithéâtre dans la seconde moitié du IVe s., quand ces combats n’avaient plus lieu. Fin de l’usage : au Ve s. selon le dépliant ; selon la notice du ministère des Affaires étrangères, les spectacles ont été interdits dès le IVe s.",
+    "en": "The sources disagree. Gladiators: the course summary speaks of gladiator fights; according to the Nature and Parks Authority leaflet, the hippodrome was converted into an amphitheatre in the second half of the 4th century, when such fights were no longer held. End of use: in the 5th century according to the leaflet; according to the Foreign Ministry overview, the shows were already banned in the 4th century.",
+    "ru": "Источники расходятся. Гладиаторы: в конспекте курса говорится о гладиаторских боях; по буклету Управления природы и парков, ипподром переделали в амфитеатр во второй половине IV в., когда таких боёв уже не было. Конец использования: в V в. по буклету; по обзору МИД, зрелища запретили уже в IV в."
    }
   },
   {
@@ -1661,10 +1667,10 @@
     "ru": "Мост через Харод"
    },
    "text": {
-    "he": "רחוב פלדיוס ממשיך צפונה לצד התל עד שער ולגשר — שנשאר ממנו רק חלק — מעל נחל חרוד.",
-    "fr": "La rue Palladius continue au nord le long du tell jusqu’à une porte et un pont, aujourd’hui tronqué, sur le Harod.",
-    "en": "Palladius Street continues north beside the mound to a gate and a bridge — now truncated — over the Harod.",
-    "ru": "Улица Палладия продолжается на север вдоль холма до ворот и моста — ныне обрубленного — через Харод."
+    "he": "רחוב הגיא יוצא ממרכז העיר, עובר לצד התל ומגיע אל גשר — שנשאר ממנו רק חלק — מעל נחל חרוד, ומשם אל שער העיר (עלון רשות הטבע והגנים).",
+    "fr": "La rue de la Vallée part du centre, longe le tell et franchit le Harod sur un pont, aujourd’hui tronqué, avant d’atteindre la porte de la ville (dépliant de l’Autorité de la nature et des parcs).",
+    "en": "Valley Street leaves the city centre, runs beside the mound and crosses the Harod on a bridge — now truncated — before reaching the city gate (Nature and Parks Authority leaflet).",
+    "ru": "Улица Долины идёт от центра города вдоль холма и пересекает Харод по мосту — ныне обрубленному, — а затем подходит к городским воротам (буклет Управления природы и парков)."
    },
    "shape": {
     "type": "marker",
@@ -2235,10 +2241,10 @@
     "ru": "Сигма и мозаика Тихе"
    },
    "text": {
-    "he": "רחבה חצי-עגולה מהתקופה הביזנטית, שכתובת בחזיתה מכנה אותה ״סיגמה״. סביבה חדרים שנפתחו אל הרחבה, בחלקם פסיפסים בדגמים גאומטריים וצמחיים, בדמויות בעלי חיים ובכתובות יווניות; באחד מהם, במדליון, טיכה אלת העיר — כתר דמוי חומה לראשה וקרן שפע בידה. מתחת לסיגמה שרידי אודאון — תיאטרון קטן ומקורה מהתקופה הרומית (רט״ג). לפי סיכום הקורס — חנויות שבהן גם זונות; כאן אפשר לספר את ויכוח רבי יהודה, רשב״י ורבי יוסי.",
-    "fr": "Place semi-circulaire byzantine, nommée « Sigma » par une inscription de sa façade. Tout autour, des salles ouvertes sur la place, certaines à mosaïques géométriques et végétales, animaux et inscriptions grecques ; dans l’une, en médaillon, Tyché, déesse de la ville, couronnée d’un mur et tenant la corne d’abondance. Sous la sigma, les restes d’un odéon, petit théâtre couvert romain (RTG). Selon le cours, des boutiques — où se trouvaient aussi des prostituées : le lieu pour raconter le débat de R. Yehouda, R. Shimon bar Yohaï et R. Yossi.",
-    "en": "A Byzantine semicircular plaza, named “Sigma” by an inscription on its façade. Around it, rooms opening onto the plaza, some with mosaics of geometric and plant designs, animals and Greek inscriptions; in one, in a medallion, Tyche, goddess of the city, crowned with a wall and holding a cornucopia. Under the Sigma, remains of an odeon — a small roofed Roman theatre (Parks Authority). According to the course notes, shops where prostitutes also worked: the place to tell the debate of R. Yehuda, R. Shimon bar Yochai and R. Yossi.",
-    "ru": "Византийская полукруглая площадь «Сигма» с комнатами и мозаиками (Тихе с короной-стеной и рогом изобилия); под ней остатки римского одеона."
+    "he": "רחבה חצי-עגולה מהתקופה הביזנטית, שכתובת בחזיתה מכנה אותה ״סיגמה״. סביבה חדרים שנפתחו אל הרחבה, בחלקם פסיפסים בדגמים גאומטריים וצמחיים, בדמויות בעלי חיים ובכתובות יווניות; באחד מהם, במדליון, טיכה אלת העיר — כתר דמוי חומה לראשה וקרן שפע בידה. ממערב לסיגמה שרידי אודאון — תיאטרון קטן ומקורה מהתקופה הרומית (רט״ג). לפי סיכום הקורס — חנויות שבהן גם זונות; כאן אפשר לספר את ויכוח רבי יהודה, רשב״י ורבי יוסי.",
+    "fr": "Place semi-circulaire byzantine, nommée « Sigma » par une inscription de sa façade. Tout autour, des salles ouvertes sur la place, certaines à mosaïques géométriques et végétales, animaux et inscriptions grecques ; dans l’une, en médaillon, Tyché, déesse de la ville, couronnée d’un mur et tenant la corne d’abondance. À l’ouest de la sigma, les restes d’un odéon, petit théâtre couvert romain (RTG). Selon le cours, des boutiques — où se trouvaient aussi des prostituées : le lieu pour raconter le débat de R. Yehouda, R. Shimon bar Yohaï et R. Yossi.",
+    "en": "A Byzantine semicircular plaza, named “Sigma” by an inscription on its façade. Around it, rooms opening onto the plaza, some with mosaics of geometric and plant designs, animals and Greek inscriptions; in one, in a medallion, Tyche, goddess of the city, crowned with a wall and holding a cornucopia. West of the Sigma, remains of an odeon — a small roofed Roman theatre (Parks Authority). According to the course notes, shops where prostitutes also worked: the place to tell the debate of R. Yehuda, R. Shimon bar Yochai and R. Yossi.",
+    "ru": "Византийская полукруглая площадь «Сигма» с комнатами и мозаиками (Тихе с короной-стеной и рогом изобилия); к западу от неё остатки римского одеона."
    },
    "placementNote": {
     "he": "מיקום משוער לצד רחוב פלאדיוס, ממערב לו; רדיוס ומספר החדרים — השערה.",
