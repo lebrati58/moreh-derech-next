@@ -1,0 +1,18 @@
+name: Tuiles pour un aperçu (temporaire)
+on:
+  push:
+    branches: [claude/apercu-tuiles]
+    paths: [apercu/urls.txt]
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd apercu
+          while read -r u; do [ -z "$u" ] && continue; f=$(echo "$u" | sed -E 's#.*/tile/([0-9]+)/([0-9]+)/([0-9]+).*#\1_\2_\3.jpg#'); curl -s -m 30 -o "$f" "$u" || true; sleep 0.2; done < urls.txt
+          ls | wc -l
+          cd .. && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apercu && git commit -qm "tuiles d'aperçu" && git push origin HEAD:claude/apercu-tuiles
