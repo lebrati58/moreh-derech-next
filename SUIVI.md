@@ -32,6 +32,17 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-03 — 🔊 Lecture à voix haute partout (Claude) — branche `claude/voix-partout`
+Demande de Lionel : « je veux que ça soit écoutable partout, pour les malvoyants ». ElevenReader ne lit pas l'hébreu (32 langues, pas l'hébreu) et ne se branche pas dans un site : on utilise la voix du téléphone (gratuit, rien n'est envoyé).
+- `public/comfort.js` : le bouton **🔊 est maintenant sur toutes les pages élèves**, mode Confort allumé ou non. Il lit la question affichée s'il y en a une, sinon **toute la page, ou la fiche / fenêtre ouverte** (titres et textes ; pas les boutons, ni les menus, ni les lignes faites seulement de liens externes). Une page faite seulement de boutons : il lit leurs noms. Second appui = arrêt. Phrases courtes (certains téléphones coupent une lecture trop longue), chaque phrase avec la voix de sa langue.
+- Nouvelle portée `data-scope="read"` pour les 23 pages qui n'avaient pas le mode Confort (carte, 3D, רט״ג, guide, communauté…) : seulement le bouton 🔊, **sans** gros caractères ni contraste (ces pages ne sont pas prévues pour le zoom). Les 5 pages d'équipe n'ont pas le bouton : `admin`, `moderation`, `inbox`, `rtg-preview`, `rtg-sites-before`.
+- Le bouton ne cache aucune commande fixe : il monte d'un cran quand un autre bouton flottant, une barre ou une fenêtre occupe sa place (sans sauter : il faut deux constats de suite), et les pages qui défilent gagnent 84 px en bas.
+- Carte : `window.MDComfortPage` donne le résumé de l'écran (compteur, calques allumés, trois prochaines hiloulot) quand aucune fiche n'est ouverte ; fiche ouverte → la fiche est lue (texte, faits, météo, inscription de l'אנדרטה).
+- Message visible (et plus seulement pour les lecteurs d'écran) quand le téléphone n'a pas de voix dans la langue, ou ne sait pas parler.
+- Contrôle : `tests/voice-browser.mjs` (`npm run e2e:voice`, 457 contrôles sur 42 pages avec un faux moteur vocal), ajouté au robot `map-audit.yml` ; contrôle statique dans `tests/comfort.test.mjs`.
+- **Pas vérifié sur un vrai téléphone** : la qualité dépend de la voix hébraïque installée (Android : « Services vocaux de Google » ; iPhone : voix « Carmit »). À écouter par Lionel.
+- ⏳ Reste à faire (2ᵉ partie, pas commencée) : compatibilité lecteurs d'écran TalkBack / VoiceOver page par page (noms des boutons, ordre de lecture, annonces à l'ouverture d'une fiche). Option payante ElevenLabs pour une plus belle voix : pas décidée.
+
 ### 2026-12-03 — Calque 🎗️ אנדרטאות, bandeau des hiloulot, ordre des calques (Claude)
 - **Bandeau 🕯️ dans le calque קברים** (demande de Lionel : « mieux voir quand est la prochaine hiloula et de qui ») : la prochaine en jaune (qui, date hébraïque, jour civil, dans combien de jours), puis les suivantes à faire défiler. Il remplace le petit bouton rond 🕯️. Calculé par le téléphone, donc toujours à jour.
 - **Nouveau calque אנדרטאות** (« il y a des andarta sur la route, ajoute des explications ») : `tools/build-memorials.mjs` + robot `memorials.yml` (dimanche, et quand l'outil change). Sources : OpenStreetMap (`historic=memorial` / `monument` avec un nom hébreu, sans bancs ni arbres) et Wikidata (lieux de mémoire ayant un article en hébreu ; les tombes, mausolées et cimetières classés « lieu de mémoire » sont écartés, la liste écartée est dans le journal du robot).

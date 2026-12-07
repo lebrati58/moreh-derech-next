@@ -1,7 +1,7 @@
 name: 🔎 Contrôle des calques de la carte
 # Robot de contrôle. Il ne modifie jamais les données : il les relit et alerte.
 #   1. contrôle des données (tools/audit-map.mjs) : forme, langue, zone, doublons, couverture par région, sentinelles, hiloulot, horaires ;
-#   2. contrôle à l'écran (tests/map-layers-browser.mjs) : la vraie carte dans un navigateur, compteurs, filtres, fiches, une seule langue ;
+#   2. contrôle à l'écran (tests/map-layers-browser.mjs, et tests/voice-browser.mjs pour la lecture à voix haute) : la vraie carte dans un navigateur, compteurs, filtres, fiches, une seule langue ;
 #   3. contrôle du site en ligne (chaque dimanche) : les données publiées sont bien les dernières.
 # En cas de défaut sur main : une « issue » GitHub est ouverte (ou complétée) avec le rapport ; elle est fermée quand tout redevient correct.
 on:
@@ -15,6 +15,8 @@ on:
       - public/swim/**
       - public/coffee/**
       - public/memorials/**
+      - public/comfort.js
+      - tests/voice-browser.mjs
       - public/map.html
       - tools/audit-map.mjs
       - tools/audit-rules.json
@@ -53,7 +55,12 @@ jobs:
         id: screen
         shell: bash
         continue-on-error: true
-        run: CHROME="$(which google-chrome || which chromium-browser || which chromium)" node tests/map-layers-browser.mjs /tmp/screens 2>&1 | tee /tmp/screen.log
+        run: |
+          export CHROME="$(which google-chrome || which chromium-browser || which chromium)"; rc=0
+          node tests/map-layers-browser.mjs /tmp/screens 2>&1 | tee /tmp/screen.log || rc=1
+          # lecture à voix haute : bouton 🔊 sur chaque page, texte lu, rien de caché dessous
+          node tests/voice-browser.mjs /tmp/screens 2>&1 | tee -a /tmp/screen.log || rc=1
+          exit $rc
       - name: 3. Site en ligne (les données publiées sont les dernières)
         id: live
         if: github.ref_name == 'main' && github.event_name != 'push'

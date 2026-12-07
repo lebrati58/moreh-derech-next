@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script src="comfort.js" data-scope="read"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -88,6 +89,11 @@ body.itl-on .map-fab.light-fab{bottom:calc(var(--itl-h,0px) + 70px + var(--safe-
 .cluster{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#ffffff 0 42%,transparent 43%),conic-gradient(var(--teal),var(--violet),var(--gold),var(--teal));box-shadow:0 4px 0 #050a1f,0 0 16px #6ff0d455;color:#141c45;font-weight:1000;font-size:15px}
 .road-label{background:#fff;color:#0d1640;font-weight:1000;font-size:13px;border-radius:9px;padding:3px 8px;border:2px solid #0d1640;box-shadow:0 3px 0 #050a1f;white-space:nowrap}
 .map-fab{position:fixed;z-index:900;inset-inline-start:12px;bottom:calc(var(--sheet-gap,0px) + 16px + var(--safe-b));transition:bottom .25s;width:50px;height:50px;border-radius:16px;border:1px solid var(--line);background:var(--panel-2);box-shadow:0 4px 0 #040919;font-size:22px}
+/* 🔊 lecture à voix haute (comfort.js) : du côté des boutons de la carte, au-dessus d'eux ; en bas quand la fiche est ouverte en grand */
+.cf-fab{inset-inline-end:auto!important;inset-inline-start:12px;bottom:calc(var(--sheet-gap,0px) + 132px + var(--safe-b))!important;transition:bottom .25s}
+body.itl-on .cf-fab{bottom:calc(var(--itl-h,0px) + 128px + var(--safe-b,0px))!important}
+body.sheet-full .cf-fab{bottom:calc(14px + var(--safe-b))!important}
+body.sheet-full .sheet-body{padding-bottom:84px}
 .count-pill{position:fixed;z-index:900;inset-inline-end:12px;bottom:calc(var(--sheet-gap,0px) + 20px + var(--safe-b));transition:bottom .25s;background:#0d1640e6;border:1px solid var(--line);border-radius:30px;padding:9px 13px;font-size:13px;font-weight:850;color:#dbe4ff}
 
 /* ---------- list view ---------- */
@@ -796,8 +802,18 @@ if(store.get('mdl_map_view')==='list')setView('list');
 
 /* ----- fiche coulissante ----- */
 var sheet=$('sheet'),sheetState='closed';
+/* 🔊 Ce que le bouton d'écoute lit quand aucune fiche n'est ouverte (fiche ouverte : comfort.js lit la fiche elle-même). */
+window.MDComfortPage=function(){
+  if(sheetState!=='closed')return null;
+  var out=['מפת הארץ. '+$('countPill').textContent+'.'];
+  var act=LAYERS.filter(function(l){return on(l.id);}).map(function(l){return l.label;});
+  if(act.length)out.push('שכבות מוצגות: '+act.join(', ')+'.');
+  var hb=$('hilBar');if(hb&&!hb.hidden)[].slice.call(hb.querySelectorAll('button'),0,3).forEach(function(b){out.push(b.getAttribute('aria-label')+'.');});
+  if(document.body.classList.contains('list-view'))[].slice.call(document.querySelectorAll('.tcard'),0,20).forEach(function(c){if(c.getClientRects().length)out.push(c.textContent.replace(/\s+/g,' ')+'.');});
+  else out.push('כדי לשמוע הסבר על מקום, פותחים את הכרטיס שלו ולוחצים שוב על כפתור ההקראה.');
+  return out;};
 function setSheet(state){
-  sheetState=state;sheet.classList.toggle('peek',state==='peek');sheet.classList.toggle('full',state==='full');
+  sheetState=state;sheet.classList.toggle('peek',state==='peek');sheet.classList.toggle('full',state==='full');if(window.MDComfort&&state==='closed')MDComfort.stop();
   document.body.classList.toggle('sheet-full',state==='full');
   var gap=state==='closed'?0:Math.min(sheet.offsetHeight,peekHeight());document.documentElement.style.setProperty('--sheet-gap',gap+'px');
 }
