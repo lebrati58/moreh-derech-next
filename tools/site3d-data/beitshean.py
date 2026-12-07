@@ -129,6 +129,10 @@ mon(id="bs_quake", **{"from": 6, "to": 7}, certainty="attested", keep=True, pri=
     placementNote=L("הסימון ברחוב סילבנוס, שבו נראים העמודים שנפלו.", "Repère rue Silvanus, où l’on voit les colonnes tombées.", "Marker on Silvanus Street, where the fallen columns lie.", "Метка на улице Сильвана, где лежат упавшие колонны."),
     shape={"type": "marker", "at": {"off": "o:silvanus", "dx": -15, "dz": 6}, "h": 7}, sources=[D19, DBS])
 
+# déroulés de guidage « להדרכה במקום » (hébreu + français) : voir beitshean_guides.py
+from beitshean_guides import apply as apply_guides
+apply_guides(M)
+
 out = {
   "site": "beitshean", "title": L("בית שאן — סקיתופוליס", "Beit Shean — Scythopolis", "Beit She'an — Scythopolis", "Бейт-Шеан — Скифополь"), "defaultPeriod": 5, "cubitMeters": 0.5, "stone": "basalt", "tint": "#ffffff",
   "home": {"at": "o:temple", "dist": 700, "from": 200, "elev": 35},

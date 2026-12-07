@@ -1,9 +1,9 @@
 # Beit Shéan — compléments d'après les documents du cours (Drive) : dépliant RTG « גן לאומי בית שאן », סיור 19 (résumé du cours),
 # guide « מבית שאן אל סקיטופוליס » (Jorge). Met à jour public/sites3d/beitshean/site.json (idempotent).
 # Positions : nœuds OpenStreetMap de geo.json ; les édifices sans nœud sont placés par rapport à eux et signalés « approximatif ».
-# Usage : python3 tools/site3d-data/beitshean_more.py
-import json, os
-P = os.path.join(os.path.dirname(__file__), "..", "..", "public", "sites3d", "beitshean", "site.json")
+# Usage : python3 tools/site3d-data/beitshean_more.py [fichier.json]   (sans argument : public/sites3d/beitshean/site.json)
+import json, os, sys
+P = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "..", "public", "sites3d", "beitshean", "site.json")
 D = json.load(open(P))
 
 def L(he, fr, en, ru): return {"he": he, "fr": fr, "en": en, "ru": ru}
@@ -37,7 +37,7 @@ M["bs_temple"].update(**{"to": 4}, keep=False,
   dims=L("בחזית ארבעה עמודים וכותרות שנשאו גג גמלוני, עד גובה כ-15 מ׳; הוקם על במה מוגבהת מול רחוב הגיא (רט״ג).", "Façade à quatre colonnes et chapiteaux portant un toit à deux pentes, jusqu’à env. 15 m ; sur une plate-forme surélevée face à la rue de la Vallée (RTG).", "A façade of four columns and capitals carrying a gabled roof, up to about 15 m; on a raised platform facing Valley Street (Parks Authority).", "Фасад из четырёх колонн под двускатной крышей, до ~15 м, на подиуме."),
   events=L("נבנה במאה ה-2; נהרס בתקופה הביזנטית — רק יסודותיו שרדו (רט״ג).", "Bâti au IIe s. ; détruit à l’époque byzantine — seules ses fondations subsistent (RTG).", "Built in the 2nd century; destroyed in the Byzantine period — only its foundations survive (Parks Authority).", "Построен во II в.; разрушен в византийское время — сохранились лишь основания."),
   shape={"type": "temple", "at": "o:temple", "bearing": GRID + 180, "podiumW": 22, "podiumD": 30, "podiumH": 2.5, "L": 22, "W": 13, "H": 13, "cols": 4, "rows": 1, "kind": "basalt"},
-  sources=M["bs_temple"]["sources"] + [RTG])
+  sources=M["bs_temple"]["sources"] + [s for s in [RTG] if s not in M["bs_temple"]["sources"]])
 
 # ---------- nouvelles fiches ----------
 put({"id": "bs_latrine", "from": 5, "to": 7, "keep": True, "certainty": "attested",
@@ -79,6 +79,10 @@ put({"id": "bs_cult", "from": 4, "to": 4, "certainty": "attested",
                "Культовый комплекс I–II вв. на квадратном подиуме: храм, алтари, нимфей."),
      "placementNote": L("סימון משוער למרגלות התל; מקומו המדויק אינו בנתוני המפה.", "Repère approximatif au pied du tell ; position exacte absente des données.", "Approximate marker at the foot of the mound; exact position not in the data.", "Примерная отметка у подножия холма."),
      "shape": {"type": "marker", "at": {"off": "o:temple", "dx": 30, "dz": -35}, "h": 6}, "sources": [RTG, D19]})
+
+# déroulés de guidage « להדרכה במקום » des 21 fiches (hébreu + français) : voir beitshean_guides.py
+from beitshean_guides import apply as apply_guides
+apply_guides(D["monuments"])
 
 json.dump(D, open(P, "w"), ensure_ascii=False, indent=1)
 print(len(D["monuments"]), "fiches")
