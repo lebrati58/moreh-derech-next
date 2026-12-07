@@ -658,10 +658,10 @@
     "ru": "Шестикамерные ворота: четыре пары пилонов и две башни, перпендикулярно внутренней площади (курс). «Вот подать… чтобы построить… Гацор, Мегиддо и Гезер» (3 Цар 9:15)."
    },
    "debate": {
-    "he": "ידין שייך את השער לשלמה; פינקלשטיין ואחרים מאחרים אותו לימי בית עמרי (המאה ה-9).",
-    "fr": "Yadin attribuait la porte à Salomon ; Finkelstein et d’autres la datent des Omrides (IXe s.).",
-    "en": "Yadin attributed the gate to Solomon; Finkelstein and others date it to the Omrides (9th c.).",
-    "ru": "Ядин приписывал ворота Соломону; Финкельштейн и другие датируют их Омридами (IX в.)."
+    "he": "ידין שייך את השער לשלמה; פינקלשטיין ואחרים מאחרים אותו לימי בית עמרי (המאה ה-9); לפי עלון רשות הטבע והגנים מעריכים חופרי האתר שנבנה בימי ירבעם השני, בראשית המאה ה-8.",
+    "fr": "Yadin attribuait la porte à Salomon ; Finkelstein et d’autres la datent des Omrides (IXe s.) ; selon le dépliant de l’Autorité de la nature et des parcs, les fouilleurs du site estiment qu’elle date de Jéroboam II, au début du VIIIe s.",
+    "en": "Yadin attributed the gate to Solomon; Finkelstein and others date it to the Omrides (9th c.); according to the Nature and Parks Authority leaflet, the site’s excavators estimate it was built under Jeroboam II, in the early 8th century.",
+    "ru": "Ядин приписывал ворота Соломону; Финкельштейн и другие датируют их Омридами (IX в.); по буклету Управления природы и парков, раскопщики относят их ко времени Иеровоама II, началу VIII в."
    },
    "placementNote": {
     "he": "בנקודת ״Israelite Gate״; המידות משוערות.",
@@ -889,22 +889,16 @@
     "ru": "Северные конюшни"
    },
    "text": {
-    "he": "ליד השער הצפוני ולצד ארמון שבו נמצא החותם ״לשמע עבד ירבעם״ (משלחת שיקגו).",
-    "fr": "Près de la porte nord, à côté d’un palais où fut trouvé le sceau « à Shema serviteur de Jéroboam » (mission de Chicago).",
-    "en": "By the northern gate, next to a palace where the seal “Belonging to Shema, servant of Jeroboam” was found (Chicago expedition).",
-    "ru": "У северных ворот, рядом с дворцом, где найдена печать «Шема, раба Иеровоама» (чикагская экспедиция)."
-   },
-   "dims": {
-    "he": "הדרומיות: עד כ-150 סוסים (Madain Project).",
-    "fr": "Sud : jusqu’à env. 150 chevaux (Madain Project).",
-    "en": "Southern: up to about 150 horses (Madain Project).",
-    "ru": "Южные: до ~150 лошадей (Madain Project)."
+    "he": "מכלול האורוות הצפוני, ליד השער הצפוני: 12 אורוות. את חלקו הדרומי הסירה משלחת שיקגו כדי להגיע אל שכבות קדומות יותר.",
+    "fr": "L’ensemble nord des écuries, près de la porte nord : 12 écuries. La mission de Chicago en a retiré la partie sud pour atteindre des couches plus anciennes.",
+    "en": "The northern stable complex, by the northern gate: 12 stables. The Chicago expedition removed its southern part to reach earlier layers.",
+    "ru": "Северный комплекс конюшен, у северных ворот: 12 конюшен. Чикагская экспедиция разобрала его южную часть, чтобы дойти до более древних слоёв."
    },
    "debate": {
-    "he": "האם שימשו כאורוות סוסים או כאזור טעינה ומחסנים? (סיכום הקורס).",
-    "fr": "Écuries ou entrepôts / zone de chargement ? (cours).",
-    "en": "Stables, or storehouses / a loading area? (course).",
-    "ru": "Конюшни или склады / место погрузки? (курс)."
+    "he": "האם שימשו כאורוות סוסים או כאזור טעינה ומחסנים? (סיכום הקורס). החותם ״לשמע עבד ירבעם״ התגלה במגידו, אך המקורות חלוקים מי מצא אותו והיכן: שומכר, ליד הארמון הדרומי (עלון רשות הטבע והגנים), או משלחת שיקגו, בארמון שליד השער הצפוני (סיכום הקורס).",
+    "fr": "Écuries ou entrepôts / zone de chargement ? (cours). Le sceau « à Shema serviteur de Jéroboam » a été trouvé à Megiddo, mais les sources divergent sur qui l’a trouvé et où : Schumacher, près du palais sud (dépliant de l’Autorité de la nature et des parcs), ou la mission de Chicago, dans le palais voisin de la porte nord (résumé du cours).",
+    "en": "Stables, or storehouses / a loading area? (course). The seal “Belonging to Shema, servant of Jeroboam” was found at Megiddo, but the sources disagree on who found it and where: Schumacher, near the southern palace (Nature and Parks Authority leaflet), or the Chicago expedition, in the palace by the northern gate (course summary).",
+    "ru": "Конюшни или склады / место погрузки? (курс). Печать «Шема, раба Иеровоама» найдена в Мегиддо, но источники расходятся, кто и где её нашёл: Шумахер, у южного дворца (буклет Управления природы и парков), или чикагская экспедиция, во дворце у северных ворот (конспект курса)."
    },
    "placementNote": {
     "he": "בנקודת OpenStreetMap; מספר היחידות ומידותיהן משוערים.",
