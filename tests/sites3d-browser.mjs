@@ -143,6 +143,34 @@ if (!ONLY || ONLY.includes('masada')) {
   await page.evaluate(() => window.MDSite3D.openSheet('masada_geology')); await page.waitForTimeout(300); await shot('masada-guide-geologie');
 }
 
+// בית שאן : chaque fiche a son déroulé « להדרכה במקום » — au moins 4 étapes, une seule langue à l'écran, pas de débordement
+if (!ONLY || ONLY.includes('beitshean')) {
+  await page.goto(base + 'site3d.html?site=beitshean&period=5');
+  await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 400000 });
+  const all = await page.evaluate(() => fetch('sites3d/beitshean/site.json').then(r => r.json()).then(d => d.monuments.map(m => ({ id: m.id, min: m.guide && m.guide.min, n: m.guide ? m.guide.he.length : 0 }))));
+  const withGuide = all.filter(m => m.n);
+  ok(withGuide.length === all.length && all.length === 21, `beitshean : ${withGuide.length} fiches sur ${all.length} ont un déroulé`);
+  const bad = [];
+  for (const m of withGuide) { await page.evaluate(i => window.MDSite3D.openSheet(i), m.id); await page.waitForTimeout(120);
+    const r = await page.evaluate(() => { const e = document.querySelector('.box.guide'); return e ? { n: e.querySelectorAll('li').length, txt: e.textContent, lat: /[A-Za-zÀ-ÿА-я]{2,}/.test(e.textContent), over: document.documentElement.scrollWidth - innerWidth } : null; });
+    if (!r || r.n < 4 || r.n !== m.n || r.lat || r.over > 0 || !r.txt.includes(String(m.min))) bad.push(m.id + ' ' + JSON.stringify(r && { n: r.n, lat: r.lat, over: r.over })); }
+  ok(!bad.length, `beitshean : ${withGuide.length} fiches avec déroulé en hébreu (4 étapes ou plus, sans mot latin, sans débordement)${bad.length ? ' — ' + bad.join(' ; ') : ''}`);
+  await page.evaluate(() => window.MDSite3D.openSheet('bs_theater')); await page.waitForTimeout(300);
+  await page.evaluate(() => document.querySelector('.box.guide').scrollIntoView({ block: 'start' })); await shot('beitshean-guide-theatre');
+  // en français : le même déroulé, sans lettre hébraïque
+  await page.evaluate(() => document.getElementById('sClose').click()); await page.click('[data-lang="fr"]'); await page.waitForTimeout(300);
+  await page.evaluate(() => window.MDSite3D.openSheet('bs_theater')); await page.waitForTimeout(300);
+  const fr = await page.evaluate(() => { const e = document.querySelector('.box.guide'); return e ? { n: e.querySelectorAll('li').length, he: /[א-ת]/.test(e.textContent), over: document.documentElement.scrollWidth - innerWidth } : null; });
+  ok(fr && fr.n === 6 && !fr.he && fr.over <= 0, 'beitshean : déroulé du théâtre en français (6 étapes, sans hébreu, sans débordement)');
+  await page.evaluate(() => document.querySelector('.box.guide').scrollIntoView({ block: 'start' })); await shot('beitshean-guide-theatre-fr');
+  await page.evaluate(() => document.getElementById('sClose').click()); await page.click('[data-lang="he"]');
+  // lien direct vers une fiche d'une autre époque que celle de la page
+  await page.goto(base + 'site3d.html?site=beitshean&period=2&open=bs_sigma');
+  await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 400000 }); await page.waitForTimeout(600);
+  ok(await page.evaluate(() => document.getElementById('sheet').classList.contains('open') && /סיגמה/.test(document.getElementById('sTitle').textContent) && !!document.querySelector('.box.guide') && window.MDSite3D.placed().includes('bs_sigma')), 'beitshean : le lien direct ouvre la fiche de la Sigma, avec son déroulé, à la bonne époque');
+  await shot('beitshean-lien-direct-sigma');
+}
+
 console.log(errors.length ? '\n' + errors.join('\n') : '\n✅ Sites 3D OK — captures dans ' + OUT);
 await browser.close(); server.close();
 process.exit(errors.length ? 1 : 0);
