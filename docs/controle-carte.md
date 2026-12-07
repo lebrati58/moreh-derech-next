@@ -22,6 +22,7 @@ La zone est définie une seule fois, dans `tools/geo-zone.mjs`, et tous les robo
 | Données רחצה | `swim.yml` | idem | `public/swim/swim.json` |
 | Données עגלות קפה | `coffee.yml` | idem | `public/coffee/coffee.json` |
 | Données אנדרטאות | `memorials.yml` | idem | `public/memorials/memorials.json` |
+| Données עתיקות | `antiq.yml` | idem | `public/antiq/antiq.json` |
 | **🔎 Contrôle** | `map-audit.yml` | dimanche (après les données), à chaque changement des données, de la carte ou des règles | relit tout, ouvre une *issue* GitHub en cas de défaut |
 
 Un robot de données **ne publie jamais sans contrôle** : il lance ses tests puis `tools/audit-map.mjs` contre la version en place. En cas de défaut, les anciennes données restent, le robot finit en rouge, et son résumé contient le rapport.

@@ -8,12 +8,12 @@
 // Aucun fait n'est inventé : tout vient de l'article ou de l'élément Wikidata du lieu (ou de la personne inhumée).
 // Un article trouvé seulement par le nom n'est accepté que si ses coordonnées sont à moins de 2,5 km du lieu.
 // Une valeur sans libellé hébreu dans Wikidata est laissée de côté (la carte est en hébreu).
-// Usage : node tools/fiche-wiki.mjs [graves] [museums] [swim] [coffee] [memorials]   (Internet ; lancé par les robots de données après la construction)
+// Usage : node tools/fiche-wiki.mjs [graves] [museums] [swim] [coffee] [memorials] [antiq]   (Internet ; lancé par les robots de données après la construction)
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { UA, sleep, HE, distM } from './geo-zone.mjs';
 
-const FILES = { graves: 'public/graves/graves.json', museums: 'public/museums/museums.json', swim: 'public/swim/swim.json', coffee: 'public/coffee/coffee.json', memorials: 'public/memorials/memorials.json' };
+const FILES = { graves: 'public/graves/graves.json', museums: 'public/museums/museums.json', swim: 'public/swim/swim.json', coffee: 'public/coffee/coffee.json', memorials: 'public/memorials/memorials.json', antiq: 'public/antiq/antiq.json' };
 const WP = 'https://he.wikipedia.org/w/api.php', WD = 'https://www.wikidata.org/w/api.php';
 const chunks = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 const api = async (base, params) => {

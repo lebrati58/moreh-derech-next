@@ -15,6 +15,7 @@ on:
       - public/swim/**
       - public/coffee/**
       - public/memorials/**
+      - public/antiq/**
       - public/comfort.js
       - tests/voice-browser.mjs
       - public/map.html
@@ -49,7 +50,7 @@ jobs:
         shell: bash
         continue-on-error: true
         run: |
-          node --test tests/map-audit.test.mjs tests/fiche.test.mjs tests/graves.test.mjs tests/museums.test.mjs tests/swim.test.mjs tests/coffee.test.mjs tests/memorials.test.mjs 2>&1 | tee /tmp/tests.log
+          node --test tests/map-audit.test.mjs tests/fiche.test.mjs tests/graves.test.mjs tests/museums.test.mjs tests/swim.test.mjs tests/coffee.test.mjs tests/memorials.test.mjs tests/antiq.test.mjs 2>&1 | tee /tmp/tests.log
           node tools/audit-map.mjs ${{ github.event_name == 'push' && '--base=HEAD~1' || '' }} --out=/tmp/audit.md
       - name: 2. À l'écran (navigateur, téléphone simulé)
         id: screen

@@ -3,7 +3,7 @@
 // Usage : node tools/fiche-notes.mjs [graves] [museums] [swim] [coffee]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-const FILES = { graves: 'public/graves/graves.json', museums: 'public/museums/museums.json', swim: 'public/swim/swim.json', coffee: 'public/coffee/coffee.json', memorials: 'public/memorials/memorials.json' };
+const FILES = { graves: 'public/graves/graves.json', museums: 'public/museums/museums.json', swim: 'public/swim/swim.json', coffee: 'public/coffee/coffee.json', memorials: 'public/memorials/memorials.json', antiq: 'public/antiq/antiq.json' };
 export const NOTES = JSON.parse(readFileSync(new URL('./fiche-notes.json', import.meta.url), 'utf8'));
 export function applyNotes(layer, data) {
   const T = NOTES[layer] || {}, lost = []; let n = 0;
