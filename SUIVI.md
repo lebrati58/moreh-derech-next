@@ -32,6 +32,13 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-07 — 🈯 Fiches 3D en hébreu : plus de nom en français sous le titre (Claude) — branche `claude/fiche-3d-une-langue`
+Décision de Lionel (« oui enlève ») : règle « une seule langue par écran ».
+- `public/sites3d/app.js` et `public/jerusalem3d/app.js` : en hébreu, la ligne `altname` (nom français sous le titre) n'est plus affichée. Dans les trois autres langues, le nom hébreu reste sous le titre (non demandé, non retiré).
+- Non touché, à trancher si besoin : dans Jérusalem 3D, les fiches des lieux OpenStreetMap affichent encore leurs autres noms (anglais, arabe) sous le titre.
+- Tests : `tests/sites3d-browser.mjs` (מצדה) et `tests/jerusalem3d-browser.mjs` verts, avec un contrôle « pas de nom dans une autre langue ». **Testé dans un navigateur (téléphone simulé), pas sur un vrai téléphone.**
+- Le même jour : calque 💧 « לאן זורם הגשם » fusionné (PR #161) et en ligne.
+
 ### 2026-12-07 — 💧 Carte : calque « לאן זורם הגשם » (Claude) — branche `claude/calque-pluie`
 Lionel a envoyé https://yonatanback.com/streams/ (« לאן הולך הגשם שלכם? ») : « J'aimerais avoir ce filtre aussi sur la map ».
 - **Rien n'est copié de cette page** (aucune licence n'y est indiquée) : ni données, ni fichiers, ni textes. Seule l'idée est reprise ; le calcul est refait ici avec des sources ouvertes.
