@@ -534,6 +534,72 @@
      "mission": "js1"
     }
    ]
+  },
+  "7a7765facbe1": {
+   "site": "שמורת טבע נחל תנינים",
+   "links": [
+    {
+     "kind": "exam",
+     "region": "coast",
+     "id": "taninim",
+     "he": "גן לאומי נחל תנינים — מערכות מים, טחנות ויבוש הביצות",
+     "mission": "co1"
+    }
+   ],
+   "linksNote": "שיוך ידני למקום שהעלון עוסק בו; אזכור מקומות אחרים אינו מקור ראשי להם.",
+   "regionVerified": "מישור החוף",
+   "regionEvidence": {
+    "source": "https://static.parks.org.il/wp-content/uploads/2025/04/nachal-Taninim.pdf",
+    "page": 1,
+    "scope": "region_only",
+    "checkedAt": "2026-12-05",
+    "note": "נמצאת במישור חוף הכרמל"
+   }
+  },
+  "68a01dbb8966": {
+   "title": "דפדפת פארק (גן לאומי) נבי סמואל",
+   "type": "brochure",
+   "typeNote": "המסמך מופיע בעמוד ״דפדפות״ של רט״ג בשם ״דפדפת נבי סמואל״ (תחת ״דפדפות יוש״); הסיווג האוטומטי ״other״ שגוי. נבדק ב־6.12.2026.",
+   "site": "פארק (גן לאומי) נבי סמואל",
+   "links": [
+    {
+     "kind": "exam",
+     "region": "jerusalem_hills",
+     "id": "nebi_samuel",
+     "he": "נבי סמואל — קבר שמואל, המבצר הצלבני והתצפית",
+     "mission": "jh2"
+    }
+   ],
+   "linksNote": "שיוך ידני למקום שהעלון עוסק בו; אזכור מקומות אחרים אינו מקור ראשי להם.",
+   "regionVerified": "הרי ירושלים וסובב ירושלים",
+   "regionEvidence": {
+    "source": "https://static.parks.org.il/wp-content/uploads/2025/04/nebi-samuel.pdf",
+    "page": 1,
+    "scope": "region_only",
+    "checkedAt": "2026-12-06",
+    "note": "שהוא הגבוה ביותר בהרי ירושלים"
+   }
+  },
+  "05006cbba25a": {
+   "site": "גן לאומי תל באר שבע",
+   "links": [
+    {
+     "kind": "exam",
+     "region": "negev",
+     "id": "tel_beer_sheva",
+     "he": "תל באר שבע — עיר מנהלית מתקופת הברזל",
+     "mission": "ng1"
+    }
+   ],
+   "linksNote": "שיוך ידני למקום שהעלון עוסק בו; אזכור מקומות אחרים אינו מקור ראשי להם.",
+   "regionVerified": "הנגב הצפוני",
+   "regionEvidence": {
+    "source": "https://static.parks.org.il/wp-content/uploads/2025/03/Tel-BeerSheva.pdf",
+    "page": 1,
+    "scope": "region_only",
+    "checkedAt": "2026-12-07",
+    "note": "ממוקם ממזרח לעיר באר שבע; בקעת באר שבע מזוהה בעלון עם ״נגב יהודה״ המקראי"
+   }
   }
  }
 }
