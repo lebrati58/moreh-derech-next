@@ -10,6 +10,12 @@ Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la 
 
 | Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
 | --- | --- | --- | --- | --- | --- |
+| 7 décembre 2026 (4e passage) | גן לאומי מבצר נמרוד (carte : `exam:golan_north:nimrod`) | `rtg-sites.html#/s/nimrod` · `content/rtg/facts/28662b2bb5c6.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/03/nimrod.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%9e%d7%91%d7%a6%d7%a8-%d7%a0%d7%9e%d7%a8%d7%95%d7%93-%d7%a7%d7%9c%d7%a2%d7%aa-%d7%a0%d7%9e%d7%a8%d7%95%d7%93/) | 1 et 2 (PDF de 2 pages) | `28662b2bb5c68b83f5fc51ed045a91a6277e3a655f7c10c9a7385aef59b346e0` (438 009 octets) |
+
+## Lieux déjà en ligne (PR #152, fusionnée le 7 décembre 2026)
+
+| Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
+| --- | --- | --- | --- | --- | --- |
 | 7 décembre 2026 (2e passage) | שמורת טבע עין גדי (carte : `exam:judean_desert:ein_gedi_synagogue`) | `rtg-sites.html#/s/ein-gedi` · `content/rtg/facts/d5f1465bbdfb.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2022/01/en-gedi-heb.pdf) · [page de la réserve](https://www.parks.org.il/reserve-park/%D7%A9%D7%9E%D7%95%D7%A8%D7%AA-%D7%98%D7%91%D7%A2-%D7%A2%D7%99%D7%9F-%D7%92%D7%93%D7%99/) · [page des antiquités](https://www.parks.org.il/reserve-park/engedi/) | 1 et 2 (PDF de 2 pages) | `d5f1465bbdfbc716681554a4abf7884300f433f23b8a5e81330fe1e5ac7c1bec` (1 384 425 octets) |
 | 7 décembre 2026 (3e passage) | גן לאומי קיסריה (carte : `exam:coast:caesarea_herod` et `exam:coast:caesarea_palace`) | `rtg-sites.html#/s/caesarea` · `content/rtg/facts/56fe96942b3a.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/09/Caesarea.pdf) · [page du site](https://www.parks.org.il/reserve-park/%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%A7%D7%99%D7%A1%D7%A8%D7%99%D7%94/) | 1 et 2 (PDF de 2 pages) | `56fe96942b3aecfdd5b5d8661598e8e79be9f86b8943ed62199b1778434e33e9` (3 987 936 octets) |
 
@@ -298,6 +304,66 @@ Deux documents du dossier « סיור 15- קיסריה, נחל תנינים, א�
 
 Sélection partielle : les aqueducs, la ville croisée, la synagogue, les bains, le palais du gouverneur byzantin et le centre des visiteurs ne sont pas contrôlés. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
 
+## 7 décembre 2026, 4e passage — מבצר נמרוד
+
+Passage automatique du 7 décembre 2026, vers 17 h UTC. La PR #152 ayant été fusionnée, la branche `claude/rtg-quotidien` a été recréée depuis `main` et une nouvelle PR est ouverte (#156).
+
+### Choix du lieu
+
+- Quatre lieux de la liste ont d'abord été écartés, faute de brochure ou de guide de רט״ג dont ils sont le sujet : חניון גבעתי, חורבת קיאפה, עין קשתות, בת שלמה (voir « Lieux sans source officielle »).
+- Le suivant, **מבצר נמרוד (קלעת נמרוד)**, a une brochure officielle dont il est le sujet (`28662b2bb5c6`). Les autres documents rattachés automatiquement à ce lieu (livrets « פקח צעיר » d'autres parcs, rapport annuel, brochure du Hermon…) ne font que le mentionner : ils ne sont pas des sources de cette fiche et leurs liens n'ont pas été touchés.
+- Le document était classé « other », avec un titre automatique. Corrigé dans `content/rtg/corrections.json` : type « brochure », titre « דפדפת גן לאומי מבצר נמרוד » (c'est le nom du lien sur la [page des brochures de רט״ג](https://www.parks.org.il/files/%d7%93%d7%a4%d7%93%d7%a4%d7%95%d7%aa/), sous « דפדפות צפון », lue le 7 décembre 2026 par l'outil de lecture web), lieu, région. Conséquence : 102 documents prioritaires au lieu de 101 (79 brochures).
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session (essai du jour : 403). La brochure n'est pas dans le Drive en fichier séparé (seulement dans `RTG_Partie_13_sur_14.zip`, trop gros pour le connecteur).
+- Le texte lu est celui sorti par `rtg-text-out` le 6 décembre 2026 ([exécution 47622530250](https://github.com/lebrati58/moreh-derech-next/actions/runs/47622530250)) : PDF téléchargé depuis parks.org.il, 438 009 octets, 2 pages, SHA-256 identique à l'inventaire. Le texte a été repris aujourd'hui dans les annotations de cette exécution.
+- **Limite de lecture :** seul le texte extrait a été lu ; les pages n'ont **pas été vues en image** (méthode `manual_read_of_extracted_official_pdf_text`). Dans ce texte, les phrases sont dans l'ordre, mais les chiffres et les traits d'union sont parfois déplacés sur la ligne, et les mots vocalisés sont abîmés. Aucune dimension n'a donc été retenue ; la seule date publiée est 1275, qui revient trois fois dans la brochure.
+- Un script a vérifié que chaque citation figure telle quelle dans le texte de sa page (espaces et retours à la ligne ramenés à un seul espace). Les noms de stations « המגדל היפה » et « מגדל העוז » y figurent tels quels ; « כתובת ביברס » y figure une fois les voyelles (ניקוד) retirées.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Une des plus grandes forteresses médiévales conservées au Moyen-Orient ; elle commande la route principale de Tyr à Damas par le nord de la vallée de la Houla et Banias | 1 | « המבצר שלט על נתיב ראשי שהוביל מהעיר צור » |
+| Forme étroite et longue, adaptée au relief ; muraille et tours ; trois portes d'origine (deux au sud, une à l'ouest) ; deux parties : מגדל העוז (environ un quart de la surface) et la cour basse | 1 | « שלושה שערים: שניים מדרום ואחד ממערב » |
+| Nom arabe קלעת נמרוד ; **« על פי האגדה »**, lié au chasseur Nimrod, puni ici par Allah (le moustique) ; une autre légende : Nimrod y bâtit son palais | 1 | « שהוענש במקום זה בידי אללה, שהחדיר יתוש לראשו » |
+| Après la bataille de עין ג׳אלוד, Baybars se fait sultan des Mamelouks et donne la forteresse à son second, ביליכ ; grands travaux, tours semi-circulaires ; inscription de 1275 | 1 | « השליט החדש פתח בפעולות שיקום נרחבות, ואכן הבנייה בימיו הייתה מפוארת » |
+| מגדל העוז (donjon) : enceinte fortifiée indépendante qui domine la forteresse, dernier refuge des défenseurs ; quatre tours carrées, salle de cérémonie, bassins ; fossé taillé dans le roc, franchi autrefois par un pont de bois | 2 | « מתחם מבוצר ועצמאי, המתנשא מעל המבצר » |
+| Conseil : le parcours conseillé part du parking par la tour nord-ouest (sentier et escaliers) ; « דרך השירות » permet d'entrer sans monter d'escaliers | 2 | « ניתן להגיע לתוך המבצר ללא עלייה במדרגות » |
+
+Stations (noms de la liste numérotée de la brochure, page 2) : כתובת ביברס (2) ; « המגדל היפה » (8) ; מגדל העוז (10). Les trois exercices s'appuient sur les repères 1, 5 et 4.
+
+### Comparaison avec le cours (Drive)
+
+Deux exercices d'écriture d'élèves ont été lus (aucune note de cours sur le lieu n'a été trouvée) : `5. מבצר נמרוד.docx` et `עותק של 31-10-26-מבצר נמרוד.docx`. Ils concordent sur l'agrandissement sous Baybars, la grande inscription à sa gloire et le donjon intérieur. Leurs textes ne sont pas versionnés.
+
+**Faits écartés parce que les documents se contredisent :**
+
+- **Qui a fait bâtir la forteresse, et quand.** Brochure : אל-מועט'ם, souverain de Damas, avec son frère אלעזיז עות'מאן, en 1227. Exercice d'élève : אל-כאמל, en 1228. Rien n'est publié sur la fondation. **À trancher par Lionel.**
+- **La forteresse a-t-elle été attaquée, et qu'est-ce qui l'a détruite ?** Brochure : les Croisés tentent de la reprendre en 1253, sans succès, puis l'invasion mongole la détruit ; un séisme de 1759 déplace des pierres. Les deux exercices : personne n'a jamais essayé de la prendre, seuls les séismes l'ont détruite. Rien n'est publié. **À trancher par Lionel.**
+- **1230.** Brochure : l'inscription de la porte (1230) appartient à la première phase. Exercice : 1230 est une deuxième construction. Non publié.
+
+Non repris non plus : l'idée, centrale dans les exercices, que la forteresse a longtemps été crue croisée (la brochure n'en parle pas) ; l'autre nom arabe de la forteresse (orthographe vocalisée abîmée dans le texte extrait) ; toutes les dimensions ; חיטין et Saladin, Frédéric II, la prison du XVe siècle, le passage secret, les réservoirs (brochure seule, non recoupés) ; les horaires.
+
+### Carte et conditions pratiques
+
+- Point de référence : 33.25278, 35.71472 — [Nimrod Fortress](https://en.wikipedia.org/wiki/Nimrod_Fortress) (lu le 7 décembre 2026 sur une copie de la page datée du 16 novembre 2026 ; identique au point déjà utilisé par la carte du jeu). La source ne dit pas à quel endroit de la forteresse correspond ce point : ce n'est ni l'entrée ni le parking.
+- Région : מרכז וצפון הגולן והחרמון. La brochure dit que le parc « שוכן במורדות החרמון » (p. 2). Le classement automatique « גליל וגולן » est corrigé dans `content/rtg/corrections.json`.
+- Page RTG consultée le 7 décembre 2026 (outil de lecture web, pas un navigateur) : l'inscription à l'avance garantit une place ; l'entrée ferme une heure avant la fermeture ; parking, toilettes et coin pique-nique accessibles, mains courantes le long des escaliers, chemin d'accès sinueux et raide. La fiche renvoie à la page officielle pour les horaires et les tarifs.
+
+### Vérifications
+
+- Tests רט״ג : 47 sur 47, dont un nouveau test pour ce lieu. Compteurs : 27 lieux, 40 documents associés, 36 fichiers de faits, 253 exercices, 102 documents prioritaires.
+- `npm test` : 233 réussis, 53 en échec. Les 53 demandent PostgreSQL, absent de la session : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu (onglets résumé et guide), écran d'entraînement et page du document. Pas de défilement horizontal, aucune erreur JavaScript (seuls des chargements réseau externes échouent dans la session). **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur le texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout le repère 4 (Baybars et ביליכ). Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
@@ -310,7 +376,11 @@ Sélection partielle : les aqueducs, la ville croisée, la synagogue, les bains,
 | 7 décembre 2026 | הר גריזים — השומרונים והמקדש השומרוני (`exam:judea_samaria:gerizim`) | Le parc est un site de רט״ג, mais la bibliothèque n'a ni brochure ni guide à son sujet : seulement des articles et des rapports qui le mentionnent. Rien n'a été écrit. Si Lionel a la brochure de הר גריזים, il suffit de l'ajouter à la bibliothèque. |
 | 7 décembre 2026 | הדרוזים בדליית אל-כרמל — בית יד לבנים (`exam:haifa_carmel:daliyat`) | Ce n'est pas un site de רשות הטבע והגנים. Seul document : un article de magazine (גיליון 65). Rien n'a été écrit. |
 | 7 décembre 2026 | ראש הנקרה — הנקרות, המנהרות והגבול (`exam:upper_galilee:rosh_hanikra`) | Les grottes ne sont pas un site de רט״ג. Les documents rattachés portent sur autre chose : la brochure de אכזיב (`f3b3b03d491d`), les réserves marines du nord, le règlement de la réserve marine ראש הנקרה–אכזיב, des articles. Aucun n'a les grottes, les tunnels ou la frontière pour sujet. Rien n'a été écrit. |
+| 7 décembre 2026 | חניון גבעתי — חפירות על המדרון המערבי של עיר דוד (`exam:jerusalem:givati`) | Deux documents : un article de magazine sur עיר דוד (גיליון 69) et un numéro de « חדשות בעתיקות » (août 2020). Ni brochure ni guide de רט״ג sur ce lieu dans le catalogue. Rien n'a été écrit. |
+| 7 décembre 2026 | חורבת קיאפה (`exam:shfela:qeiyafa`) | Deux documents : un article de magazine de promenades (גיליון 72) et un rapport annuel. Ni brochure ni guide dans le catalogue. Rien n'a été écrit. |
+| 7 décembre 2026 | עין קשתות (אום אל-קנאטיר) (`exam:golan_south:ein_keshatot`) | Deux documents : la brochure de כורזים (autre lieu, simple mention) et un article de magazine sur שביל הגולן (גיליון 72). Ni brochure ni guide de רט״ג sur ce lieu. Rien n'a été écrit. |
+| 7 décembre 2026 | בת שלמה (`tour:road67:s3`) | Étape de trajet, pas un site de רשות הטבע והגנים. Ses deux documents (le mot du directeur, גיליון 74 ; un permis général) n'ont pas ce lieu pour sujet. Rien n'a été écrit. |
 
 ## Suite
 
-23 lieux de la carte sur 46 ont une fiche, 8 sont écartés, 15 restent à examiner dans l'ordre de la liste. Le prochain est חניון גבעתי (un article et un numéro de « חדשות בעתיקות » : à vérifier, sans doute à écarter) ; viennent ensuite חורבת קיאפה, עין קשתות, בת שלמה, puis מבצר נמרוד, dont le texte de la brochure (`28662b2bb5c6`) a déjà été sorti par `rtg-text-out` le 6 décembre (annotations de l'exécution 47622530250 ; fichier seulement dans un zip du Drive, donc lecture sur texte extrait). Pour lire un autre PDF officiel : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml`.
+24 lieux de la carte sur 46 ont une fiche, 12 sont écartés, 10 restent à examiner dans l'ordre de la liste. Le prochain est היכל הספר (seul document : la brochure de קומראן, autre lieu : sans doute à écarter) ; viennent ensuite מערת המכפלה (brochure « תל חברון » : vérifier si le lieu en est le sujet), שער שכם, החומה הרחבה, טיילת האס, רמת רחל, סטלה מאריס (« חוברת ראש כרמל »), סוסיתא (carte illustrée `c57830c6b701`, dont le texte extrait est vide : il faudra la voir en image), puis deux étapes de trajet. Pour lire un autre PDF officiel : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml`.
