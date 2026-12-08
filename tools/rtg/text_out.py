@@ -9,7 +9,38 @@
 import base64, gzip, json, os, sys
 T = 'rtg-text'
 if sys.argv[1] == 'fetch':
-    import hashlib, urllib.parse, urllib.request, fitz
+    import hashlib, re, urllib.parse, urllib.request, fitz
+    # Lecture « visuelle » en plus du texte brut : les caractères sont rangés par leur position sur la page
+    # (lignes par hauteur, puis de droite à gauche ; chiffres et lettres latines remis de gauche à droite).
+    # Sert aux brochures en hébreu dont le texte brut sort en morceaux. 'vis' = par bloc, 'rows' = lignes de
+    # toute la page (« ‖ » entre deux colonnes). C'est une aide de lecture, pas un texte corrigé.
+    def _rows(ch):
+        ch.sort(key=lambda c: (c[0], -c[2])); rows = []; cur = []
+        for c in ch:
+            if cur and abs(c[0] - cur[-1][0]) > 0.45 * max(c[4], 4): rows.append(cur); cur = []
+            cur.append(c)
+        if cur: rows.append(cur)
+        out = []
+        for r in rows:
+            r.sort(key=lambda c: -c[2]); t = ''; prev = None
+            for c in r:
+                if prev is not None:
+                    gap = prev[1] - c[2]
+                    if gap > 3 * c[4]: t += ' ‖ '
+                    elif gap > 0.22 * c[4] and not t.endswith(' ') and c[3] != ' ': t += ' '
+                t += c[3]; prev = c
+            t = re.sub(r'[0-9A-Za-z][0-9A-Za-z.,:/@\-]*[0-9A-Za-z]|[0-9A-Za-z]', lambda m: m.group(0)[::-1], t)
+            t = re.sub(r' +', ' ', t).strip()
+            if t: out.append(t)
+        return out
+    def vis(pg):
+        try:
+            blocks = [b for b in pg.get_text('rawdict')['blocks'] if b.get('type') == 0]
+            chars = lambda b: [(c['origin'][1], c['bbox'][0], c['bbox'][2], c['c'], s['size']) for l in b['lines'] for s in l['spans'] for c in s['chars']]
+            return {'vis': [{'bbox': [round(v) for v in b['bbox']], 'text': '\n'.join(_rows(chars(b)))} for b in blocks],
+                    'rows': _rows([c for b in blocks for c in chars(b)])}
+        except Exception as e:
+            return {'visError': str(e)}
     inv = {d['id']: d for d in json.load(open('content/rtg/inventory.json', encoding='utf-8'))['documents']}
     os.makedirs(T, exist_ok=True); os.makedirs('rtg-pdf', exist_ok=True)
     for i in [x.strip() for x in sys.argv[2].split(',') if x.strip()]:
@@ -26,7 +57,7 @@ if sys.argv[1] == 'fetch':
         if h != d['sha256']:
             print(f'::warning title=rtgfetch {i}::SHA-256 différent de l\'inventaire ({h}) : le document officiel a changé, fichier refusé'); continue
         open(f'rtg-pdf/{i}.pdf', 'wb').write(data)
-        pages = [{'n': pg.number + 1, 'src': 'text', 'text': pg.get_text().strip()} for pg in fitz.open(stream=data, filetype='pdf')]
+        pages = [{'n': pg.number + 1, 'src': 'text', 'text': pg.get_text().strip(), **vis(pg)} for pg in fitz.open(stream=data, filetype='pdf')]
         with gzip.open(f'{T}/{i}.json.gz', 'wt', encoding='utf-8') as f: json.dump({'id': i, 'sha256': h, 'pages': pages, 'logical': False}, f, ensure_ascii=False)
         print(f'::notice title=rtgfetch {i}::{len(data)} octets, {len(pages)} pages, sha256 {h}')
     sys.exit(0)
