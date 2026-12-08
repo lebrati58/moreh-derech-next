@@ -92,9 +92,20 @@ for (const [name, url] of PAGES) {
   const { page, ctx } = await (async () => { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); const page = await ctx.newPage(); await page.route(/arcgisonline/, r => r.abort()); await page.goto(base + 'map.html?mode=guided'); await page.waitForFunction(() => window.MDMap && window.MDMap._loaded); return { page, ctx }; })();
   ok(await page.locator('.md-bp').count() === 0 && await page.locator('#baseBtn').count() === 1, 'grande carte : seulement son propre bouton « סוג מפה »');
   await page.click('#baseBtn'); await page.click('#basePick [data-base=relief]');
-  ok(await page.evaluate(() => { let u = ''; window.MDMap.eachLayer(l => { if (l instanceof L.TileLayer) u = l._url; }); return /World_Terrain_Base/.test(u); }), 'grande carte : תבליט');
+  ok(await page.evaluate(() => { let u = []; window.MDMap.eachLayer(l => { if (l instanceof L.TileLayer) u.push(l._url); }); return u.some(x => /World_Terrain_Base/.test(x)); }), 'grande carte : תבליט');
   await page.reload(); await page.waitForFunction(() => window.MDMap && window.MDMap._loaded);
   ok(await page.evaluate(() => document.querySelector('#basePick [aria-pressed=true]').dataset.base === 'relief' && document.getElementById('baseBtn').textContent === '⛰️'), 'grande carte : תבליט retrouvé après rechargement');
+  // תבליט de près (Eilat, niveau 14) : Esri n'a pas ce fond au-delà du niveau 9 hors des États-Unis (« Map data not yet available ») ; on agrandit le niveau 9 et on pose l'ombrage par-dessus
+  {
+    const z = await page.evaluate(async () => { window.MDMap.setView([29.55, 34.95], 14, { animate: false }); await new Promise(r => setTimeout(r, 400));
+      const srcs = [...document.querySelectorAll('#map img.leaflet-tile')].map(i => i.src), lv = re => srcs.filter(u => re.test(u)).map(u => +u.match(/tile\/(\d+)\//)[1]);
+      return { terrain: lv(/World_Terrain_Base/), shade: lv(/World_Hillshade/) }; });
+    ok(z.terrain.length && Math.max(...z.terrain) <= 9, `תבליט à Eilat niveau 14 : couleurs demandées au niveau 9 au plus (vu ${[...new Set(z.terrain)]})`);
+    ok(z.shade.length && z.shade.every(v => v === 14), `תבליט à Eilat niveau 14 : ombrage du relief demandé au niveau 14 (vu ${[...new Set(z.shade)]})`);
+    await page.click('#baseBtn'); await page.click('#basePick [data-base=gray]'); await page.waitForTimeout(200);
+    ok(!(await page.evaluate(() => [...document.querySelectorAll('#map img.leaflet-tile')].some(i => /World_Hillshade|World_Terrain_Base/.test(i.src)))), 'retour à מפה פשוטה : l’ombrage est retiré avec le relief');
+    await page.click('#baseBtn'); await page.click('#basePick [data-base=relief]'); await page.waitForTimeout(200);
+  }
   await page.click('#baseBtn'); await page.waitForTimeout(300);
   const pb = await page.locator('#basePick').boundingBox(); ok(pb && pb.x >= 0 && pb.x + pb.width <= 390, 'grande carte : le choix tient dans l’écran');
   await page.screenshot({ path: `${OUT}/grande-carte.png` });
