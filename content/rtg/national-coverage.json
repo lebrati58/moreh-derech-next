@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 27,
+    "groups": 34,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 40,
-    "sourceCheckedCoordinates": 27,
+    "associatedDocuments": 47,
+    "sourceCheckedCoordinates": 34,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 26,
+    "selectedPassagesChecked": 33,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 27,
+      "brochure": 34,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -76,18 +76,18 @@
       {
         "id": "negev",
         "label": "הנגב הצפוני",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "judea_samaria",
         "label": "הר חברון והשומרון",
-        "groups": 1,
-        "sourceCheckedCoordinates": 1,
+        "groups": 2,
+        "sourceCheckedCoordinates": 2,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 1
+        "selectedPassagesChecked": 2
       },
       {
         "id": "coast",
@@ -100,34 +100,34 @@
       {
         "id": "valleys",
         "label": "העמקים, הגלבוע ובית שאן",
-        "groups": 1,
-        "sourceCheckedCoordinates": 1,
+        "groups": 2,
+        "sourceCheckedCoordinates": 2,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 1
+        "selectedPassagesChecked": 2
       },
       {
         "id": "lower_galilee",
         "label": "הגליל התחתון",
-        "groups": 1,
-        "sourceCheckedCoordinates": 1,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 1
+        "selectedPassagesChecked": 3
       },
       {
         "id": "upper_galilee",
         "label": "הגליל העליון והחולה",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "central",
         "label": "מרכז הארץ",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "negev_south",
@@ -147,13 +147,13 @@
       }
     ]
   },
-  "catalogBuilt": "2026-12-07",
+  "catalogBuilt": "2026-12-08",
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 36,
+    "documentsWithStructuredContent": 43,
     "documentsLinkedToGame": 197,
-    "registryEntries": 46,
+    "registryEntries": 48,
     "auditedSiteEntries": 0,
     "documentsByType": {
       "guide": 10,
@@ -191,7 +191,7 @@
     },
     "judea_samaria": {
       "entries": 4,
-      "entriesWithProcessedDocuments": 1
+      "entriesWithProcessedDocuments": 2
     },
     "judean_desert": {
       "entries": 2,
@@ -210,16 +210,16 @@
       "entriesWithProcessedDocuments": 2
     },
     "valleys": {
-      "entries": 3,
-      "entriesWithProcessedDocuments": 3
+      "entries": 4,
+      "entriesWithProcessedDocuments": 4
     },
     "golan_north": {
       "entries": 1,
       "entriesWithProcessedDocuments": 1
     },
     "lower_galilee": {
-      "entries": 5,
-      "entriesWithProcessedDocuments": 5
+      "entries": 6,
+      "entriesWithProcessedDocuments": 6
     }
   },
   "sites": [
@@ -370,7 +370,6 @@
       "regionLabel": "הנגב הצפוני",
       "sourceDocumentIds": [
         "05006cbba25a",
-        "413d75c28ab3",
         "7484daa8964e",
         "f2c2f399a654",
         "393d6fabdc5e",
@@ -517,10 +516,11 @@
         "5156a43b39db"
       ],
       "processedDocumentIds": [
-        "6c9188fcb4cc"
+        "6c9188fcb4cc",
+        "0be4807f5402"
       ],
-      "extractedItemsInLinkedDocuments": 6,
-      "questionsInLinkedDocuments": 3,
+      "extractedItemsInLinkedDocuments": 12,
+      "questionsInLinkedDocuments": 6,
       "coordinates": {
         "lat": 31.66583,
         "lon": 35.24139,
@@ -848,7 +848,6 @@
       "regionLabel": "העמקים, הגלבוע ובית שאן",
       "sourceDocumentIds": [
         "e60cb805a743",
-        "5b4c68359f9f",
         "ddc684d20674",
         "67b4cfa99ad3",
         "ade524b44774",
@@ -927,6 +926,48 @@
       "coordinates": {
         "lat": 31.59696,
         "lon": 34.90065,
+        "status": "existing_unverified"
+      },
+      "reviewStatus": "not_audited",
+      "note": "Document associations include mentions. Counts refer to full linked documents, not necessarily this site. No factual validation is inferred."
+    },
+    {
+      "key": "exam:lower_galilee:beit_shearim_necropolis",
+      "name": "בית שערים — הנקרופוליס (עיר המתים)",
+      "region": "lower_galilee",
+      "regionLabel": "הגליל התחתון",
+      "sourceDocumentIds": [
+        "45c1e3f33344"
+      ],
+      "processedDocumentIds": [
+        "45c1e3f33344"
+      ],
+      "extractedItemsInLinkedDocuments": 6,
+      "questionsInLinkedDocuments": 3,
+      "coordinates": {
+        "lat": 32.70222,
+        "lon": 35.12694,
+        "status": "existing_unverified"
+      },
+      "reviewStatus": "not_audited",
+      "note": "Document associations include mentions. Counts refer to full linked documents, not necessarily this site. No factual validation is inferred."
+    },
+    {
+      "key": "exam:valleys:beit_alpha",
+      "name": "בית הכנסת העתיק בית אלפא",
+      "region": "valleys",
+      "regionLabel": "העמקים, הגלבוע ובית שאן",
+      "sourceDocumentIds": [
+        "5b4c68359f9f"
+      ],
+      "processedDocumentIds": [
+        "5b4c68359f9f"
+      ],
+      "extractedItemsInLinkedDocuments": 6,
+      "questionsInLinkedDocuments": 3,
+      "coordinates": {
+        "lat": 32.5217,
+        "lon": 35.43236,
         "status": "existing_unverified"
       },
       "reviewStatus": "not_audited",
@@ -1077,9 +1118,11 @@
       "sourceDocumentIds": [
         "0be4807f5402"
       ],
-      "processedDocumentIds": [],
-      "extractedItemsInLinkedDocuments": 0,
-      "questionsInLinkedDocuments": 0,
+      "processedDocumentIds": [
+        "0be4807f5402"
+      ],
+      "extractedItemsInLinkedDocuments": 6,
+      "questionsInLinkedDocuments": 3,
       "coordinates": {
         "lat": 31.52463,
         "lon": 35.1107,
@@ -1479,7 +1522,7 @@
       "id": "45c1e3f33344",
       "title": "דפדפת גן הלאומי בית שערים",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-2.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1495,7 +1538,7 @@
       "id": "413d75c28ab3",
       "title": "דפדפת גן לאומי אשכול - פארק הבשור",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2021/04/eshkol-heb.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1503,7 +1546,7 @@
       "id": "5b4c68359f9f",
       "title": "דפדפת גן לאומי בית אלפא",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/04/bet-alfa.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1551,8 +1594,16 @@
       "id": "87008ee28bf6",
       "title": "דפדפת גן לאומי ושמורת טבע ארבל",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/04/arbel.pdf",
+      "reviewStatus": "not_audited"
+    },
+    {
+      "id": "63795299d22b",
+      "title": "דפדפת גן לאומי חורשת טל",
+      "type": "brochure",
+      "structured": true,
+      "source": "https://static.parks.org.il/wp-content/uploads/2025/03/churshat-tal.pdf",
       "reviewStatus": "not_audited"
     },
     {
@@ -1564,18 +1615,10 @@
       "reviewStatus": "not_audited"
     },
     {
-      "id": "63795299d22b",
-      "title": "דפדפת גן לאומי חורשת טל — ובגנים הלאומיים הוא שהעניק את ההשראה לשם חורשת« » טל כמאמר הפסוק חורשת אלונים",
-      "type": "brochure",
-      "structured": false,
-      "source": "https://static.parks.org.il/wp-content/uploads/2025/03/churshat-tal.pdf",
-      "reviewStatus": "not_audited"
-    },
-    {
       "id": "4168d3fc3933",
       "title": "דפדפת גן לאומי ירקון",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-21.pdf",
       "reviewStatus": "not_audited"
     },
@@ -2007,7 +2050,7 @@
       "id": "0be4807f5402",
       "title": "דפדפת תל חברון",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/03/tel-hebron.pdf",
       "reviewStatus": "not_audited"
     },
