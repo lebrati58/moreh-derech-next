@@ -14,6 +14,7 @@ Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la 
 | 8 décembre 2026 (1er passage) | גן לאומי בית שערים (carte : nouveau marqueur `exam:lower_galilee:beit_shearim_necropolis`) | `rtg-sites.html#/s/beit-shearim` · `content/rtg/facts/45c1e3f33344.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2017/08/brochure-2.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%a9%d7%a2%d7%a8%d7%99%d7%9d/) | 1 et 2 (PDF de 2 pages) | `45c1e3f333446772c75034962cbdaf5d44dbf2c1271459594b8b0d6d5dd33d0d` (653 613 octets) |
 | 8 décembre 2026 (2e passage) | גן לאומי פארק הבשור (אשכול) (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/eshkol` · `content/rtg/facts/413d75c28ab3.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2021/04/eshkol-heb.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%94%d7%91%d7%a9%d7%95%d7%a8-%d7%a4%d7%90%d7%a8%d7%a7-%d7%90%d7%a9%d7%9b%d7%95%d7%9c/) | 1 et 2 (PDF de 2 pages) | `413d75c28ab3c9ec2c8f862a864df0816fc73d63508b482f9b0bea42149c43b7` (445 603 octets) |
 | 8 décembre 2026 (3e passage) | גן לאומי בית אלפא (carte : nouveau marqueur `exam:valleys:beit_alpha`) | `rtg-sites.html#/s/beit-alpha` · `content/rtg/facts/5b4c68359f9f.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/04/bet-alfa.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%90%d7%9c%d7%a4%d7%90/) | 2 (PDF de 2 pages ; la page 1 est la couverture) | `5b4c68359f9f08e2e98b622c3a75553ae8c04d8236cf95e53d5d578572028e6c` (396 365 octets) |
+| 8 décembre 2026 (4e passage) | גן לאומי ושמורת טבע ארבל (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/arbel` · `content/rtg/facts/87008ee28bf6.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/04/arbel.pdf) · [page du site](https://www.parks.org.il/reserve-park/arbel/) | 1 et 2 (PDF de 2 pages) | `87008ee28bf6cb749bcc34bbabe8fec0f1f501a55295157eb72adb43fbeaeeb8` (805 796 octets) |
 
 ## Lieux déjà en ligne (PR #156, fusionnée le 7 décembre 2026)
 
@@ -624,6 +625,68 @@ Non repris non plus :
 
 Sélection partielle, lue sur du texte extrait et non sur les pages mises en page de l'édition en hébreu : **à relire par Lionel sur la brochure**. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
 
+## 8 décembre 2026, 4e passage — ארבל
+
+Passage automatique du 8 décembre 2026, vers 12 h 10 UTC. La PR #165 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **ארבל** (`87008ee28bf6`, « דפדפת גן לאומי ושמורת טבע ארבל ») : une brochure de deux pages dont le parc est le sujet (géographie, histoire, faune et flore, synagogue, grottes, forteresse, points de vue, sentiers).
+- **Pas de lieu du jeu.** Le jeu n'a aucun lieu pour ארבל. La fiche est dans la liste des lieux רט״ג (`rtg-sites.html#/s/arbel`) mais pas sur la carte du jeu ; le calque reste à 48 lieux. La brochure n'avait aucun lien automatique.
+- L'édition anglaise (`9d6f7de93689`) n'a pas été lue et n'est pas une source de la fiche.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. La brochure en hébreu n'est pas dans le Drive en fichier séparé (seulement dans `RTG_Partie_12_sur_14.zip`).
+- Moyen utilisé : `rtg-text-out`, [exécution 48002875423](https://github.com/lebrati58/moreh-derech-next/actions/runs/48002875423) du 8 décembre 2026 (lancée au 2e passage) : PDF téléchargé depuis parks.org.il, 805 796 octets, 2 pages, SHA-256 identique à l'inventaire. Le texte a été repris aujourd'hui dans les annotations de la tâche `emit`.
+- **Limite de lecture :** les pages n'ont **pas été vues en image** (méthode `manual_read_of_extracted_official_pdf_text`). Deux lectures ont servi : les lignes rangées par position sur toute la page (colonnes séparées par « ‖ ») et les mêmes lignes par bloc de texte. Les phrases sont entières et dans l'ordre. Un seul passage sort mélangé (l'encart des règles de la page 1, superposé à un autre texte) : rien n'en est tiré pour les repères.
+- Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans le texte de leur page (espaces ramenés à un seul), et que les nombres publiés (181 m, environ 390 m, 38 av. J.-C., 66–67, 1905, environ 350 grottes, XVIIe siècle, 30 minutes) figurent dans le bloc de texte attendu. Le « 181 מ׳ » figure aussi sur la carte de la page 2.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| רמת ארבל : plateau de basalte qui monte doucement du sud-ouest au nord-est ; ses bords nord et est forment une falaise de calcaire et de dolomie au-dessus de בקעת גינוסר et du lac ; sommet הר ארבל, 181 m, environ 390 m au-dessus du lac ; **selon la brochure**, la falaise est l'œuvre du rift syro-africain et de failles secondaires ; הר ניתאי, dans la réserve, accès interdit | 1 | « המצוק הוא יצירתו של השבר הסורי-אפריקני הגדול ושברי » |
+| **Une tradition** de l'époque hasmonéenne place à ארבל le sage ניתאי הארבלי (maxime de מסכת אבות) ; ארבל prise par בכחידס sur la route de Jérusalem (מקבים א׳) ; après la destruction du Temple, une famille de prêtres de משמר ישוע ; toiles de lin solides, à l'inverse de celles, fines, de בית שאן | 1 | « ניתאי הארבלי, ששמו מונצח בהר ניתאי » |
+| **Selon la brochure**, Flavius Josèphe est le seul historien à raconter le combat d'Hérode contre les zélotes de Galilée retranchés à ארבל (38 av. J.-C.) : grottes dans des pentes abruptes, sentiers étroits, soldats descendus dans des caisses attachées à des cordes ; aucun ne se rend ; Josèphe, commandant de la Galilée, fortifie les grottes en 66–67 | 1 | « רק לאחר ששלשל את מיטב לוחמיו אל פי המערות בארגזים הקשורים » |
+| Synagogue : au centre de l'agglomération antique ; pierres de taille en calcaire, très visible parmi les maisons de basalte ; deux étages, chapiteaux corinthiens dans la salle, ioniques dans la galerie ; styles variés, ce qui **appuie l'hypothèse** de plusieurs phases de construction ; première fouille en 1905 (קוהל et ווצינגר) | 1 | « בית הכנסת נבנה בעיקרו אבני גזית עשויות גיר ועל כן בלט מאוד על » |
+| Environ 350 grottes naturelles (karstiques), certaines taillées pour l'habitat ; « מבצר המערות » bâti au XVIIe siècle, **« כנראה »** par עלי בק, fils de l'émir druze פחר א-דין (famille מען) ; murs en assises de basalte noir et de calcaire blanc ; poste militaire qui commande בקעת ארבל ; vestiges romains dans les grottes (monnaies, installations d'eau, bains rituels) | 2 | « מציינים את מקום המבצר שבנה כאן כנראה עלי בק » |
+| Conseil : commencer au מצפור החרוב (aller-retour d'environ 30 minutes, en partie accessible) et y présenter le paysage : lac, Golan, Hermon, est de la Haute et de la Basse-Galilée | 2 | « מצפור החרוב – מצפור בראש מצוק הארבל, הצופה אל הכנרת, הגולן, » |
+
+Stations (titres de la brochure) : מצפור החרוב (p. 2) ; מבצר המערות (p. 2) ; בית הכנסת העתיק (p. 1). Les trois exercices s'appuient sur les repères 1, 4 et 3.
+
+### Comparaison avec le cours (Drive)
+
+- Recherche dans le Drive (« ארבל », « הארבל », « ניתאי », « בכחידס », « קלעת ») : **aucun document du cours sur ce parc**.
+- Trois documents qui mentionnent le lieu ont été lus pour comparaison : `אזורי_הארץ_מאוחד_RTL_ללא_כפילויות.docx` (en entier), « גאולוגיה וגאומורפולוגיה של ארץ ישראל » et « התקופה הרומית התיכונה והמאוחרת1 120926 » (passages sur ארבל seulement). Ils concordent : רמת ארבל est un plateau de basalte de la Basse-Galilée orientale. Le cours ajoute que ce basalte vient du volcan קרני חיטין (la brochure n'en parle pas : non publié) et range la synagogue de ארבל dans une ancienne classification des synagogues, aujourd'hui abandonnée selon le cours (non publié). Leurs textes ne sont pas versionnés.
+- **Aucun fait écarté pour contradiction avec le cours.**
+
+Non repris, par prudence :
+
+- **Les références de la brochure** : « מקבים א, ט 2 » et « קדמוניות יב 421 ». Non recoupées ; le passage de Josèphe sur Hérode et les grottes est d'habitude cité au livre 14 des Antiquités. La fiche dit seulement « לפי ספר מקבים א׳ » et « לפי תיאורו ». **À trancher par Lionel** si une référence doit être donnée.
+- **« הקיסר אנטוניוס »** : la brochure donne ce titre à Antoine. Non publié.
+- **La forme de la maxime de ניתאי** : la brochure écrit « התרחק משכן רע ואל תחבר לרשע » ; la fiche ne la cite pas mot à mot.
+- **Deux fourchettes pour la révolte** : 66–67 (fortification des grottes) et 66–70 (la Grande Révolte). Elles ne se contredisent pas ; seule la première est publiée.
+- Le nom arabe de la forteresse (la brochure écrit « קלעת אבו-מען » ; non recoupé) et le récit d'Evliya Çelebi ; le vieillard et ses sept fils ; la tradition de la guerre de la fin des temps ; l'identification de l'ancienne ארבל avec חורבת ורדים ; les dimensions de la synagogue, la date de sa porte, les hypothèses sur le mur sud et la niche (mihrab) ; 1852, 1211, 1987–1989, 2012 ; l'altitude de הר ניתאי, la longueur du נחל, la surface de la réserve ; faune et flore ; les autres points de vue et les deux mémoriaux ; le détail des sentiers de la falaise.
+
+### Carte et conditions pratiques
+
+- Point de référence : 32.82455, 35.49994 — [Mount Arbel](https://en.wikipedia.org/wiki/Mount_Arbel) (32°49′28″N 35°30′00″E), lu le 8 décembre 2026 sur une **copie de la page datée du 4 septembre 2026**. L'article décrit une montagne de Basse-Galilée près de Tibériade, avec une forteresse de grottes et les ruines d'une synagogue antique, comme la brochure. La source ne dit pas à quel endroit de la montagne correspond ce point : ce n'est ni l'entrée ni le parking.
+- Région : הגליל התחתון, classement **provisoire** (`regionStatus: provisional`) : la brochure parle de failles « לרוחב הגליל התחתון » et renvoie à la carte « הגליל התחתון, העמקים והגלבוע » ; le cours range רמת ארבל en Basse-Galilée orientale. Le classement automatique du document (« גליל וגולן ») n'est ni confirmé ni corrigé.
+- [Page RTG](https://www.parks.org.il/reserve-park/arbel/) lue le 8 décembre 2026 (outil de lecture web, pas un navigateur ; il n'a répondu qu'au second essai) : l'inscription à l'avance garantit une place ; l'entrée ferme une heure avant la fermeture, et trois heures avant pour les sentiers qui descendent la falaise ; la boucle difficile est à sens unique (descente par le noir, montée par le rouge) ; **l'entrée de la synagogue est interdite, à cause d'une fouille archéologique** ; chiens sur les sentiers des points de vue seulement, en laisse et muselés ; chemin en béton jusqu'à la synagogue et au מצפור הר ניתאי. La fiche reprend aussi trois règles de la brochure (sentiers balisés, bord de la falaise, sentiers difficiles interdits par temps de pluie) et renvoie à la page officielle pour les horaires, les tarifs et l'état des sentiers.
+
+### Vérifications
+
+- Tests רט״ג : 52 sur 52, dont un nouveau test pour ce lieu. Compteurs : 32 lieux, 45 documents associés, 41 fichiers de faits, 268 exercices, 102 documents prioritaires ; 3 sélections en Basse-Galilée ; 48 lieux dans le calque de la carte (inchangé) ; 197 documents reliés au jeu (inchangé).
+- `npm test` : 249 réussis, 53 en échec. Les 53 demandent PostgreSQL, absent de la session (`connect ENOENT /var/tmp/.s.PGSQL.5433`) : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu) ; page du document ouverte et relue (repères, stations, exercices). Pas de défilement horizontal, aucune erreur JavaScript (des chargements réseau externes échouent dans la session, et un fichier introuvable, non identifié, est signalé par la console). **Les onglets guide et entraînement n'ont pas été ouverts à l'écran.** **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur du texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout les nombres (181 m, 390 m, 38 av. J.-C., 350 grottes, XVIIe siècle, 1905). Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Aucun document du cours ne porte sur ce parc.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
@@ -656,4 +719,4 @@ Sélection partielle, lue sur du texte extrait et non sur les pages mises en pag
 
 **La carte est épuisée** : sur 46 lieux, 24 ont leur propre fiche, 22 sont écartés (dont מערת המכפלה, sous lequel la carte affiche la fiche de תל חברון). Aucun ne reste à examiner.
 
-Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait). Dans l'ordre, ensuite : ארבל (`87008ee28bf6`), חורשת טל, ירקון (`4168d3fc3933` : le lieu מקורות הירקון a déjà une fiche, vérifier si c'est le même), כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive (pour ארבל, le texte brut et la lecture rangée par position sont déjà sortis dans l'[exécution 48002875423](https://github.com/lebrati58/moreh-derech-next/actions/runs/48002875423) ; l'édition en hébreu « דפדפת גן לאומי ושמורת טבע ארבל » est celle à traiter, l'édition anglaise `9d6f7de93689` n'est pas un nouveau lieu ; les annotations se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`) : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement).
+Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait). Dans l'ordre, ensuite : חורשת טל, ירקון (`4168d3fc3933` : le lieu מקורות הירקון a déjà une fiche, vérifier si c'est le même), כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive (les annotations d'une exécution se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations` ; pour חורשת טל, aucun texte n'est encore sorti) : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement).

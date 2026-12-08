@@ -819,6 +819,13 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - ⚠️ Non publié, à trancher par Lionel : l'année et les auteurs de la découverte (1928 ou 1929), les animaux du char d'Hélios (chevaux ou « שוורים » selon les documents du cours), la galerie des femmes, les années 517–528 données par la brochure pour Justin Ier.
 - Couverture du module : 31 lieux, 30 sélections partielles, 0 audit intégral ; 44/102 sources prioritaires.
 - Tests רט״ג : 51/51. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 8 décembre 2026 (4e passage) — 🌿 Fiche רט״ג : ארבל (Claude, branche `claude/rtg-quotidien`, PR #165 non fusionnée)
+- ✅ גן לאומי ושמורת טבע ארבל : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 8 décembre, SHA-256 de l'inventaire). **Lu sur du texte extrait, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour ארבל : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Région « הגליל התחתון » provisoire.
+- ⚠️ Non publié, à trancher par Lionel : les références que la brochure donne pour מקבים et pour Josèphe (« קדמוניות יב 421 »), non recoupées. Aucun document du cours sur ce parc ; aucun fait écarté pour contradiction.
+- ℹ️ Page officielle lue le 8 décembre : l'entrée de la synagogue est interdite à cause d'une fouille ; la fiche le dit.
+- Couverture du module : 32 lieux, 31 sélections partielles, 0 audit intégral ; 45/102 sources prioritaires.
+- Tests רט״ג : 52/52. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglet résumé et page du document). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
 ## 3. À faire / idées (par priorité)
 

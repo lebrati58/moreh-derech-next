@@ -4,18 +4,18 @@
   "scope": "Ten initial guide sites and explicitly associated brochure groups. Not an exhaustive inventory of Israel.",
   "coordinatePolicy": "Published coordinates checked against the named source, not surveyed entrances or safe navigation routes.",
   "coverage": {
-    "groups": 31,
+    "groups": 32,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 44,
-    "sourceCheckedCoordinates": 31,
+    "associatedDocuments": 45,
+    "sourceCheckedCoordinates": 32,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 30,
+    "selectedPassagesChecked": 31,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 31,
+      "brochure": 32,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -111,10 +111,10 @@
       {
         "id": "lower_galilee",
         "label": "הגליל התחתון",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "upper_galilee",
@@ -2387,6 +2387,78 @@
       "practicalNotice": {
         "text": "הסמן הוא נקודת ייחוס כללית של בית הכנסת העתיק, לא שער הכניסה ולא החניון. נכון לבדיקה מ־8.12.2026, עמוד רט״ג מציין שרישום מראש במערכת תיאום הביקור מבטיח מקום, שהכניסה לגן נסגרת שעה לפני שעת הסגירה, שאפשר לתאם מראש ביקור לקבוצות מאורגנות, ושהונגשו חניה, מבואה ומרכז שירות למטייל ורחבת התכנסות מוצללת. שעות ומחירים אינם נלקחים מהעלון: יש לבדוק אותם בעמוד הרשמי לפני היציאה.",
         "source": "https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%90%d7%9c%d7%a4%d7%90/",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    {
+      "id": "arbel",
+      "name": "גן לאומי ושמורת טבע ארבל",
+      "region": "lower_galilee",
+      "regionLabel": "הגליל התחתון",
+      "regionStatus": "provisional",
+      "primaryDocumentId": "87008ee28bf6",
+      "sources": [
+        {
+          "id": "87008ee28bf6",
+          "role": "primary_document",
+          "associationStatus": "source_identity_checked",
+          "evidence": {
+            "method": "pdf_title_and_extracted_text_checked",
+            "page": 1,
+            "checkedAt": "2026-12-08",
+            "source": "https://static.parks.org.il/wp-content/uploads/2025/04/arbel.pdf",
+            "pdfSha256": "87008ee28bf6cb749bcc34bbabe8fec0f1f501a55295157eb72adb43fbeaeeb8",
+            "retrieval": "official_pdf_downloaded_by_github_workflow_with_inventory_sha256_match",
+            "retrievalNote": "הקובץ הורד מ־parks.org.il ב־8.12.2026 בריצת GitHub Actions (rtg-text-out, ריצה 48002875423; 805,796 בתים, 2 עמודים); טביעת ה־SHA-256 שלו זהה לזו שנרשמה בייבוא הספרייה. מסביבת העבודה נקרא רק טקסט שחולץ מהקובץ, בשתי צורות: טקסט שסודר לפי מיקום האותיות בעמוד (שורה אחר שורה, מימין לשמאל), ואותו טקסט מחולק לגושי הטקסט של העמוד. העמודים לא הוצגו כתמונה."
+          },
+          "driveComparison": {
+            "status": "not_compared_brochure_only_inside_library_zip",
+            "checkedAt": "2026-12-08",
+            "scope": "course_documents_read_for_contradictions_only"
+          },
+          "title": "דפדפת גן לאומי ושמורת טבע ארבל",
+          "type": "brochure",
+          "language": "he",
+          "pages": 2,
+          "url": "https://static.parks.org.il/wp-content/uploads/2025/04/arbel.pdf",
+          "structured": true
+        }
+      ],
+      "contentStatus": "selected_passages_checked",
+      "fullyAudited": false,
+      "contentReview": {
+        "scope": "five_facts_one_tip_three_stations_three_answers_only",
+        "method": "manual_read_of_extracted_official_pdf_text",
+        "checkedAt": "2026-12-08",
+        "pages": [
+          1,
+          2
+        ],
+        "pageNumbering": "pdf_file_pages",
+        "note": "נבדקו חמש נקודות ידע, עצת הדרכה אחת, שלוש תחנות ושלושה תרגילי חזרה שנוסחו לפי עמודי PDF 1–2 של העלון. הבדיקה נעשתה מול טקסט שחולץ מהקובץ הרשמי, לא מול העמודים המעוצבים; כל ציטוט נמצא בטקסט של עמודו. המספרים שבדף (181 מטר, כ־390 מטרים, 38 לפני הספירה, 66–67 לספירה, 1905, כ־350 מערות, המאה ה־17, כ־30 דקות) נבדקו גם בגושי הטקסט של העמוד; הגובה 181 מופיע גם במפה שבעמוד 2. שמות התחנות לקוחים מכותרות העלון (״בית הכנסת העתיק״ בעמוד 1; ״מבצר המערות״ ו״מצפור החרוב״ בעמוד 2). אלה תרגילים חדשים המבוססים על המסמך, לא שאלות מבחן מקוריות. בחומרי הקורס לא נמצא מסמך על ארבל. שלושה מסמכים שמזכירים את המקום נקראו להשוואה (סיכום אזורי הארץ, סיכום הגאולוגיה והגאומורפולוגיה, וסיכום התקופה הרומית התיכונה והמאוחרת): הם תואמים את היותה של רמת ארבל רמה בזלתית בגליל התחתון המזרחי, ואינם סותרים את הדף. לא נלקחו: גובה הר ניתאי, אורך נחל ארבל ושטח השמורה; מראי המקום שהעלון נותן לספר מקבים ולקדמוניות היהודים; הכינוי ״הקיסר״ שהעלון נותן לאנטוניוס; סיפור הזקן ושבעת בניו; המסורת על מלחמת אחרית הימים; זיהוי ארבל הקדומה עם חורבת ורדים; מידות בית הכנסת, תיארוך השער והשערות החוקרים על הקיר הדרומי ועל הגומחה; שמו הערבי של המבצר ותיאורו של אווליה צ׳לבי; החי והצומח; המצפורים האחרים; פרטי מסלולי ההליכה במצוק. השיוך לגליל התחתון הוא ראשוני (לפי חלוקת האזורים של הקורס ושל המשחק) ואינו בדיקת גבול גיאוגרפי. יתר העלון לא נבדק במלואו."
+      },
+      "coordinate": {
+        "lat": 32.82455,
+        "lon": 35.49994,
+        "status": "published_source_checked",
+        "source": "https://en.wikipedia.org/wiki/Mount_Arbel",
+        "evidence": "32°49′28″N 35°30′00″E (32.82455; 35.49994) — הערך ״Mount Arbel״; נקרא ב־8.12.2026 מעותק שמור של העמוד מ־4.9.2026",
+        "checkedAt": "2026-12-08",
+        "purpose": "site_reference_not_entrance",
+        "label": "הר ארבל — נקודת ייחוס כללית",
+        "referenceKind": "site",
+        "identitySource": "https://www.parks.org.il/reserve-park/arbel/",
+        "identityDocument": {
+          "id": "87008ee28bf6",
+          "page": 1,
+          "section": "ברוכים הבאים לגן לאומי ושמורת טבע ארבל"
+        },
+        "identityEvidence": "זהות המקום נבדקה מול הטקסט של העלון הרשמי ומול עמוד רט״ג: לפי הערך בוויקיפדיה, הר ארבל הוא הר בגליל התחתון ליד טבריה, ויש בו מבצר מערות ושרידי בית כנסת עתיק, כמו בעלון. המקור אינו מציין לאיזו נקודה בהר מתייחסות הקואורדינטות. אין אימות כניסה, חניה או מסלול."
+      },
+      "officialSite": "https://www.parks.org.il/reserve-park/arbel/",
+      "practicalNotice": {
+        "text": "הסמן הוא נקודת ייחוס כללית של הר ארבל, לא שער הכניסה ולא החניון. נכון לבדיקה מ־8.12.2026, עמוד רט״ג מציין שרישום מראש במערכת תיאום הביקור מבטיח מקום; שהכניסה לאתר נסגרת שעה לפני שעת הסגירה, והכניסה האחרונה למסלולים היורדים את המצוק היא שלוש שעות לפני סגירת האתר; שהשביל המעגלי האתגרי הוא חד־כיווני (יורדים בסימון השחור ועולים בסימון האדום); שהכניסה לבית הכנסת אסורה עקב חפירה ארכאולוגית; שכלבים מותרים במסלולי התצפית בלבד, קשורים ברצועה וחסומים במחסום פה; ושיש שביל בטון עד לבית הכנסת ולמצפור הר ניתאי. לפי כללי ההתנהגות שבעלון: התנועה מותרת בשבילים המסומנים בלבד, אין להתקרב לשפת המצוק, ובימי גשם וכאשר המסלול רטוב ההליכה במסלולים של מיטיבי הלכת אסורה. שעות ומחירים אינם נלקחים מהעלון: יש לבדוק אותם, ואת מצב המסלולים, בעמוד הרשמי לפני היציאה.",
+        "source": "https://www.parks.org.il/reserve-park/arbel/",
         "checkedAt": "2026-12-08"
       }
     }

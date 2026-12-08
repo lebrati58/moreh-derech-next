@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 31,
+    "groups": 32,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 44,
-    "sourceCheckedCoordinates": 31,
+    "associatedDocuments": 45,
+    "sourceCheckedCoordinates": 32,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 30,
+    "selectedPassagesChecked": 31,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 31,
+      "brochure": 32,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -108,10 +108,10 @@
       {
         "id": "lower_galilee",
         "label": "הגליל התחתון",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "upper_galilee",
@@ -151,7 +151,7 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 40,
+    "documentsWithStructuredContent": 41,
     "documentsLinkedToGame": 197,
     "registryEntries": 48,
     "auditedSiteEntries": 0,
@@ -1594,7 +1594,7 @@
       "id": "87008ee28bf6",
       "title": "דפדפת גן לאומי ושמורת טבע ארבל",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/04/arbel.pdf",
       "reviewStatus": "not_audited"
     },
