@@ -70,7 +70,8 @@
     "test:trails": "node --test tests/trails.test.mjs tests/trails-nav.test.mjs",
     "build:trails": "node tools/build-trails.mjs",
     "e2e:trails": "node tests/trails-browser.mjs screens-trails",
-    "e2e:me": "node tests/me-browser.mjs screens-me"
+    "e2e:me": "node tests/me-browser.mjs screens-me",
+    "e2e:nav": "node tests/nav-browser.mjs screens-nav"
   },
   "license": "UNLICENSED",
   "devDependencies": {

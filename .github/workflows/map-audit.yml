@@ -32,6 +32,7 @@ on:
       - tests/rain.test.mjs
       - tests/trails.test.mjs
       - tests/trails-nav.test.mjs
+      - tests/nav-browser.mjs
       - tools/trails-graph.mjs
       - public/trails-nav.js
       - public/trails/graph.json
@@ -73,6 +74,8 @@ jobs:
           node tests/map-rain-browser.mjs /tmp/screens 2>&1 | tee -a /tmp/screen.log || rc=1
           # calque 🥾 שבילים : sentiers, légende, fiche d'un sentier, une seule langue
           node tests/trails-browser.mjs /tmp/screens 2>&1 | tee -a /tmp/screen.log || rc=1
+          # 🧭 ניווט בשבילים : réseau d'essai, GPS simulé, itinéraire, écart, arrivée
+          node tests/nav-browser.mjs /tmp/screens 2>&1 | tee -a /tmp/screen.log || rc=1
           # lecture à voix haute : bouton 🔊 sur chaque page, texte lu, rien de caché dessous
           node tests/voice-browser.mjs /tmp/screens 2>&1 | tee -a /tmp/screen.log || rc=1
           exit $rc
