@@ -15,8 +15,11 @@
   // 2026-12-08 : l'élève choisit le fond (bouton « סוג מפה » de map.html). sat = défaut des autres pages.
   var KINDS = {
     sat: { url: TILES, attr: ATTR, nat: 17, cls: 'md-sat' },
-    // תבליט : relief et couleurs du terrain (Esri « World Terrain Base »), sans aucun nom ; niveau natif maximal 13, agrandi au-delà
-    relief: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}', attr: '© <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, USGS, NOAA · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>', nat: 13, cls: 'md-sat' },
+    // תבליט : couleurs du terrain (Esri « World Terrain Base », sans aucun nom). Hors des États-Unis ce fond s'arrête au niveau 9 :
+    // au-delà Esri renvoie l'image « Map data not yet available » (vu à Eilat, 2026-12-08). On agrandit donc le niveau 9,
+    // et à partir du niveau 10 on pose dessus l'ombrage précis du relief (Esri « World Hillshade », sans nom, jusqu'au niveau 15).
+    relief: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}', attr: '© <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, USGS, NOAA · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>', nat: 9, cls: 'md-sat',
+      shade: { url: 'https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}', min: 10, nat: 15 } },
     gray: { url: ESRI + '{z}/{y}/{x}', attr: '© <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, HERE, Garmin · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>', nat: 16, cls: '' }
   };
   // rang → [zoom mini, zoom maxi] ; 0 pays · 1 grande ville · 2 ville · 3 petite ville · 4 village · 5 quartier, hameau
@@ -83,7 +86,14 @@
   // opts.kind : 'sat', 'gray' ou 'relief' ; sans kind, le choix mémorisé de l'élève (mdl_map_base), sinon 'sat'.
   function tiles(opts) {
     opts = opts || {}; var k = KINDS[opts.kind] || KINDS.sat;
-    return L.tileLayer(k.url, { maxZoom: opts.maxZoom || 19, maxNativeZoom: k.nat, className: ((opts.className || '') + ' ' + k.cls).trim(), attribution: k.attr + (opts.extra ? ' · ' + opts.extra : '') });
+    var t = L.tileLayer(k.url, { maxZoom: opts.maxZoom || 19, maxNativeZoom: k.nat, className: ((opts.className || '') + ' ' + k.cls).trim(), attribution: k.attr + (opts.extra ? ' · ' + opts.extra : '') });
+    if (k.shade) { // ombrage du relief, multiplié sur les couleurs ; il suit le fond (posé et retiré avec lui)
+      var h = L.tileLayer(k.shade.url, { minZoom: k.shade.min, maxZoom: opts.maxZoom || 19, maxNativeZoom: k.shade.nat, className: 'md-sat md-shade', opacity: .8 });
+      t.mdShade = h;
+      t.on('add', function (e) { h.addTo(e.target._map); var c = h.getContainer(); if (c) c.style.mixBlendMode = 'multiply'; });
+      t.on('remove', function () { h.remove(); });
+    }
+    return t;
   }
   // Si la page charge map-base-pick.js, un bouton « סוג מפה » est posé sur la carte (picker:false pour ne pas le mettre).
   function base(map, opts) {
