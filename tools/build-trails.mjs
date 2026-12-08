@@ -22,7 +22,7 @@ area["ISO3166-1"="IL"][admin_level=2]->.il;
  relation["type"="route"]["route"~"^(hiking|foot)$"](${ZONES.yesha});
  relation["type"="route"]["route"~"^(hiking|foot)$"](${ZONES.golan});
 )->.all;
-.all out tags geom;`;
+.all out geom;`;
 const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 async function overpass(q) {
   for (let round = 0; round < 5; round++) { if (round) { console.log('pause avant un nouveau tour', round * 45, 's'); await sleep(round * 45000); } for (const ep of ENDPOINTS) {
