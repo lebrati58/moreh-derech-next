@@ -15,7 +15,7 @@ const fail = m => { console.error('::error title=trails::' + m); process.exit(1)
 // Le Liban et la Syrie sont écartés par la requête elle-même (zone « Israël » d'OSM + cadres Judée-Samarie et Golan).
 const ok = (lat, lon) => inZone(lat, lon) && !eastOfBorder(lat, lon);
 
-const Q = `[out:json][timeout:900][maxsize:1073741824];
+const Q = `[out:json][timeout:300];
 area["ISO3166-1"="IL"][admin_level=2]->.il;
 (
  relation["type"="route"]["route"~"^(hiking|foot)$"](area.il);
@@ -29,9 +29,10 @@ const wayQ = ids => `[out:json][timeout:300];way(id:${ids.join(',')});out geom;`
 const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 async function overpass(q, { min = 1, type = 'relation', label = '' } = {}) {
   for (let round = 0; round < 5; round++) { if (round) { console.log('pause avant un nouveau tour', round * 45, 's'); await sleep(round * 45000); } for (const ep of ENDPOINTS) {
-    try { const r = await fetch(ep, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(950000) });
-      if (!r.ok) { console.log('HTTP', r.status, ep); await sleep(8000); continue; }
-      const t = await r.json(), el = (t.elements || []).filter(e => e.type === type);
+    try { const r = await fetch(ep, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(330000) });
+      const raw = await r.text();
+      if (!r.ok || raw[0] !== '{') { console.log('HTTP', r.status, ep, raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 220)); await sleep(8000); continue; }
+      const t = JSON.parse(raw), el = (t.elements || []).filter(e => e.type === type);
       if (t.remark || el.length < min) { console.log('réponse incomplète', ep, el.length, t.remark || ''); await sleep(4000); continue; }
       console.log('OK', label, ep, el.length, type === 'relation' ? 'itinéraires' : 'chemins'); return el; }
     catch (e) { console.log(ep, e.message); await sleep(8000); }
