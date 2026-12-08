@@ -813,6 +813,12 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Aucun document du cours sur ce parc ; aucun fait écarté pour contradiction.
 - Couverture du module : 30 lieux, 29 sélections partielles, 0 audit intégral ; 43/102 sources prioritaires.
 - Tests רט״ג : 50/50. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, trois onglets). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 8 décembre 2026 (3e passage) — 🌿 Fiche רט״ג : בית אלפא (Claude, branche `claude/rtg-quotidien`, PR #165 non fusionnée)
+- ✅ גן לאומי בית אלפא : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 8 décembre, SHA-256 de l'inventaire). **Lu sur du texte extrait, pages de l'édition en hébreu non vues en image** ; l'édition anglaise (copie Drive) a été regardée en image pour comparaison seulement. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Nouveau marqueur רט״ג sur la carte : « בית הכנסת העתיק בית אלפא » (48 lieux). Le lien automatique de la brochure vers מעיין חרוד (simple mention en couverture) est retiré.
+- ⚠️ Non publié, à trancher par Lionel : l'année et les auteurs de la découverte (1928 ou 1929), les animaux du char d'Hélios (chevaux ou « שוורים » selon les documents du cours), la galerie des femmes, les années 517–528 données par la brochure pour Justin Ier.
+- Couverture du module : 31 lieux, 30 sélections partielles, 0 audit intégral ; 44/102 sources prioritaires.
+- Tests רט״ג : 51/51. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
 ## 3. À faire / idées (par priorité)
 

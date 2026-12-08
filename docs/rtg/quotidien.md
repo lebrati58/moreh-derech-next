@@ -13,6 +13,7 @@ Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la 
 | 7 décembre 2026 (5e passage) | אתר ארכיאולוגי תל חברון (תל רומיידה) (pas de lieu propre sur la carte ; la fiche apparaît sous `exam:judea_samaria:machpela` par un lien automatique) | `rtg-sites.html#/s/tel-hebron` · `content/rtg/facts/0be4807f5402.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/03/tel-hebron.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%aa%d7%9c-%d7%97%d7%91%d7%a8%d7%95%d7%9f/) | 1 et 2 (PDF de 2 pages) | `0be4807f54028f0b4e58dc09513d045d8bd492a457fe9d08d5030698dea779b1` (495 266 octets) |
 | 8 décembre 2026 (1er passage) | גן לאומי בית שערים (carte : nouveau marqueur `exam:lower_galilee:beit_shearim_necropolis`) | `rtg-sites.html#/s/beit-shearim` · `content/rtg/facts/45c1e3f33344.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2017/08/brochure-2.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%a9%d7%a2%d7%a8%d7%99%d7%9d/) | 1 et 2 (PDF de 2 pages) | `45c1e3f333446772c75034962cbdaf5d44dbf2c1271459594b8b0d6d5dd33d0d` (653 613 octets) |
 | 8 décembre 2026 (2e passage) | גן לאומי פארק הבשור (אשכול) (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/eshkol` · `content/rtg/facts/413d75c28ab3.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2021/04/eshkol-heb.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%94%d7%91%d7%a9%d7%95%d7%a8-%d7%a4%d7%90%d7%a8%d7%a7-%d7%90%d7%a9%d7%9b%d7%95%d7%9c/) | 1 et 2 (PDF de 2 pages) | `413d75c28ab3c9ec2c8f862a864df0816fc73d63508b482f9b0bea42149c43b7` (445 603 octets) |
+| 8 décembre 2026 (3e passage) | גן לאומי בית אלפא (carte : nouveau marqueur `exam:valleys:beit_alpha`) | `rtg-sites.html#/s/beit-alpha` · `content/rtg/facts/5b4c68359f9f.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/04/bet-alfa.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%90%d7%9c%d7%a4%d7%90/) | 2 (PDF de 2 pages ; la page 1 est la couverture) | `5b4c68359f9f08e2e98b622c3a75553ae8c04d8236cf95e53d5d578572028e6c` (396 365 octets) |
 
 ## Lieux déjà en ligne (PR #156, fusionnée le 7 décembre 2026)
 
@@ -556,6 +557,73 @@ Non repris, par prudence ou parce que ce n'est pas l'essentiel : les chiffres du
 
 Sélection partielle, lue sur du texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout les nombres (31 octobre 1917, 561, 200 m, 15 m, neuf rangées de cinq médaillons). Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. La page officielle n'a pas été lue aujourd'hui.
 
+## 8 décembre 2026, 3e passage — בית אלפא
+
+Passage automatique du 8 décembre 2026, vers 09 h 25 UTC. La PR #165 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **בית אלפא** (`5b4c68359f9f`, « דפדפת גן לאומי בית אלפא ») : une brochure de deux pages (couverture + une page de texte avec le plan de la synagogue) dont le parc est le sujet. Le texte est court, mais il donne l'histoire des fouilles, le bâtiment, la mosaïque et un plan légendé : assez pour cinq repères et trois stations.
+- **Nouveau marqueur sur la carte.** Le jeu a un lieu « בית הכנסת העתיק בית אלפא » (`exam:valleys:beit_alpha`), mais la brochure n'y était pas reliée. Elle l'est maintenant, à la main : le calque רט״ג passe de 47 à 48 lieux.
+- **Lien automatique retiré.** La brochure était reliée automatiquement au lieu « מעיין חרוד », parce que sa couverture le cite dans « אתרים נוספים בקרבת מקום ». Ce lien disparaît ; le marqueur de מעיין חרוד garde ses six autres documents.
+- L'édition anglaise (`8d19bbb9a175`) n'est pas une source de la fiche (voir ci-dessous).
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. La brochure en hébreu n'est pas dans le Drive en fichier séparé (seulement dans `RTG_Partie_13_sur_14.zip`).
+- Moyen utilisé : `rtg-text-out`, [exécution 48002875423](https://github.com/lebrati58/moreh-derech-next/actions/runs/48002875423) du 8 décembre 2026 (lancée au 2e passage) : PDF téléchargé depuis parks.org.il, 396 365 octets, 2 pages, SHA-256 identique à l'inventaire. Le texte brut et la lecture rangée par position ont été repris aujourd'hui dans les annotations de la tâche `emit`.
+- **Limite de lecture :** les pages de la brochure en hébreu n'ont **pas été vues en image** (méthode `manual_read_of_extracted_official_pdf_text`). Ici le texte extrait est propre : phrases entières, dans l'ordre, sur une seule colonne.
+- **Comparaison en image, édition anglaise.** L'édition anglaise de la brochure est dans le Drive en fichier séparé (`Bet Alpha brochure דפדפת בית אלפא באנגלית_8d19bb.pdf`, SHA-256 identique à l'inventaire). Sa page 2 a été rendue en image et regardée, **pour comparaison seulement** : même plan, même légende (1 à 6), mêmes années 1929 et 1962, même « fin du VIe siècle ». Elle n'a servi à écrire aucun fait.
+- Un script a vérifié que chaque citation figure telle quelle dans le texte de sa page (espaces et retours à la ligne ramenés à un seul espace). Les noms de stations figurent dans la légende du plan ; dans le texte extrait leurs parenthèses sont inversées (« )אטריום( »), elles ont été remises à l'endroit pour la comparaison.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Vestiges d'une synagogue du VIe siècle, sur les terres du kibboutz חפצי־בה, au pied du Guilboa ; nom arabe ח׳רבת בית אילפא, **« כנראה »** d'après l'ancienne בית אלפא (nom aussi du kibboutz voisin) ; mosaïque parmi les plus belles et les plus complètes trouvées en Israël | 2 | « רצפת הפסיפס שבמקום היא אחת היפות והשלמות שנתגלו » |
+| Fouille complète en 1929 par אליעזר ליפא סוקניק (Université hébraïque) ; sondages de 1962 : la synagogue se trouvait parmi d'autres bâtiments ; רט״ג a restauré le site en partie et couvert la mosaïque | 2 | « האתר נחפר במלואו, בשנת 1929, בידי אליעזר ליפא סוקניק » |
+| Le bâtiment : salle rectangulaire, galerie, cour (atrium), vestibule, pièce annexe ; tourné vers Jérusalem ; salle centrale et deux bas-côtés séparés par deux rangées de colonnes ; abside dans le mur sud, où se trouvait **« כנראה »** l'arche ; dessous, petite fosse couverte de dalles (גניזה) avec des monnaies de bronze byzantines ; toit de tuiles | 2 | « אבן, ששימש גניזה של בית-הכנסת » |
+| La mosaïque de la nef, en trois parties : en haut, près de l'arche, arche sainte entre lions, oiseaux et chandeliers ; au centre, le zodiaque, Hélios sur son char, quatre femmes pour les saisons ; en bas, la ligature d'Isaac avec des versets en hébreu | 2 | « בחלק התחתון של הפסיפס – תיאור עקדת יצחק » |
+| Inscriptions : sol posé par les artisans מריאנוס et son fils חנינא, sous l'empereur Justin (la brochure : Justin Ier) ; **selon la brochure**, le zodiaque est une image païenne présente pour le décor seulement ; synagogue détruite **« כנראה »** par un séisme à la fin du VIe siècle | 2 | « קישוט בלבד, שכן בתקופה האמורה איבדה עבודת האלילים את » |
+| Conseil : se servir de la maquette, des panneaux et du film avant de se placer devant la mosaïque | 2 | « הביקור: מודל, לוחות הסבר וסרט שזכה בתחרות של סרטי חינוך » |
+
+Stations (légende du plan, page 2) : חצר (אטריום) (6) ; פרוזדור (נארתקס) (5) ; אפסיס (1). Les trois exercices s'appuient sur les repères 4, 3 et 5.
+
+### Comparaison avec le cours (Drive)
+
+Cinq documents ont été lus : `20260604 סיור 4 עמקים בית כנסת בית אלפא.docx` (notes du cours), `בית אלפא.docx` (transcription mise en forme de la visite), et trois exercices d'écriture d'élèves (`בית אלפא-24-8-26.docx`, `בית אלפא.pdf`, `4. בית הכנסת בבית אלפא.docx`). Ils concordent sur le VIe siècle, le kibboutz חפצי־בה, Sukenik, les trois parties de la mosaïque, l'abside au sud, Marianos et Hanina, l'empereur Justin, et l'explication du zodiaque comme décor. Leurs textes ne sont pas versionnés.
+
+**Faits écartés parce que les documents se contredisent :**
+
+- **Année de la découverte, et par qui.** Brochure : 1928, des membres de חפצי־בה. Transcription du cours et un exercice : 1929, en creusant un canal. Un autre exercice : un membre du kibboutz בית אלפא, en 1928. Édition anglaise : des membres des deux kibboutz. Rien n'est publié sur la découverte. **À trancher par Lionel.**
+- **Le char d'Hélios.** Brochure et notes du cours : quatre chevaux. Transcription et deux exercices : « מרכבת שוורים ». La fiche dit seulement « נישא במרכבה ». **À trancher par Lionel** (sans doute une erreur de la transcription).
+- **La galerie des femmes.** Brochure : les עזרות נשים étaient « כנראה » dans la galerie. Transcription du cours : aucune preuve d'une séparation dans les synagogues antiques. La fiche parle seulement d'une galerie (יציע) ; la station 3 du plan (« מדרגות לקומה השנייה (עזרות הנשים) ») n'est pas reprise. **À trancher par Lionel.**
+- **Langue des noms du zodiaque.** Brochure : hébreu et araméen. Transcription : hébreu. Non publié.
+- **Quelle inscription dit quoi.** Brochure en hébreu : une seule inscription nomme les artisans et l'empereur. Transcription et édition anglaise : deux inscriptions (grec pour les artisans, araméen pour l'empereur). La fiche dit « בכתובות הפסיפס », sans préciser.
+
+Non repris non plus :
+
+- **Les années 517–528** que la brochure donne pour Justin Ier (dans les deux éditions). Le cours ne donne pas d'années ; on donne d'habitude 518–527 pour ce règne. Non publié. **À trancher par Lionel.**
+- Les siècles des monnaies de la גניזה, la partie est de la mosaïque (mal conservée), les sites voisins, les temps de trajet et le téléphone de la couverture.
+
+### Carte et conditions pratiques
+
+- Point de référence : 32.51899, 35.42697 — [Beth Alpha](https://en.wikipedia.org/wiki/Beth_Alpha) (32°31′08″N 35°25′37″E), lu le 8 décembre 2026 sur une **copie de la page datée du 30 novembre 2026**. La source ne dit pas à quel endroit du site correspond ce point : ce n'est ni l'entrée ni le parking. À noter : le modèle 3D du jeu (`public/sites3d/beitalpha/geo.json`) a un autre point, celui de l'article sur le kibboutz בית אלפא, à environ 450 m ; il n'a pas été touché.
+- Région : העמקים, הגלבוע ובית שאן. La brochure situe le lieu « באדמות קיבוץ חפצי-בה שלרגלי הגלבוע » (p. 2). Le classement automatique « גליל וגולן » est corrigé dans `content/rtg/corrections.json`.
+- [Page RTG](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%90%d7%9c%d7%a4%d7%90/) lue le 8 décembre 2026 (outil de lecture web, pas un navigateur) : l'inscription à l'avance garantit une place ; l'entrée ferme une heure avant la fermeture ; visites de groupes sur rendez-vous ; parking, hall d'accueil et esplanade ombragée accessibles. La fiche renvoie à la page officielle pour les horaires et les tarifs.
+
+### Vérifications
+
+- Tests רט״ג : 51 sur 51, dont un nouveau test pour ce lieu. Compteurs : 31 lieux, 44 documents associés, 40 fichiers de faits, 265 exercices, 102 documents prioritaires ; 2 sélections dans les vallées ; 48 lieux dans le calque de la carte ; 197 documents reliés au jeu (inchangé : un lien automatique remplacé par un lien manuel).
+- `npm test` : 249 réussis, 53 en échec. Les 53 demandent PostgreSQL, absent de la session (`connect ENOENT /var/tmp/.s.PGSQL.5433`) : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (vu en capture) et onglet guide (texte relu) ; page du document ouverte. Pas de défilement horizontal, aucune erreur JavaScript (des chargements réseau externes échouent dans la session). L'onglet entraînement a été ouvert mais son texte n'a pas été relu à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur du texte extrait et non sur les pages mises en page de l'édition en hébreu : **à relire par Lionel sur la brochure**. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
@@ -588,4 +656,4 @@ Sélection partielle, lue sur du texte extrait et non sur les pages mises en pag
 
 **La carte est épuisée** : sur 46 lieux, 24 ont leur propre fiche, 22 sont écartés (dont מערת המכפלה, sous lequel la carte affiche la fiche de תל חברון). Aucun ne reste à examiner.
 
-Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait). Dans l'ordre, ensuite : בית אלפא (`5b4c68359f9f`), ארבל (`87008ee28bf6`), חורשת טל, ירקון (`4168d3fc3933` : le lieu מקורות הירקון a déjà une fiche, vérifier si c'est le même), כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive (pour בית אלפא et ארבל, le texte brut et la lecture rangée par position sont déjà sortis dans l'[exécution 48002875423](https://github.com/lebrati58/moreh-derech-next/actions/runs/48002875423) ; les annotations se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`) : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement).
+Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait). Dans l'ordre, ensuite : ארבל (`87008ee28bf6`), חורשת טל, ירקון (`4168d3fc3933` : le lieu מקורות הירקון a déjà une fiche, vérifier si c'est le même), כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive (pour ארבל, le texte brut et la lecture rangée par position sont déjà sortis dans l'[exécution 48002875423](https://github.com/lebrati58/moreh-derech-next/actions/runs/48002875423) ; l'édition en hébreu « דפדפת גן לאומי ושמורת טבע ארבל » est celle à traiter, l'édition anglaise `9d6f7de93689` n'est pas un nouveau lieu ; les annotations se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`) : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement).
