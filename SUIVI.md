@@ -32,6 +32,20 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-08 — ⛰️ Plus de fonds au choix : תבליט, גוגל לוויין, גוגל תבליט (Claude) — branche `ccr-56fc554e-cvo6zm`
+Lionel : « s'il y a d'autres maps aussi ça serait top ; j'aurais adoré la map de שבילים ».
+- Le choix « סוג מפה » a maintenant **6 fonds**, en deux colonnes : sans clé 🛰️ לוויין · 🗺️ מפה פשוטה · ⛰️ **תבליט** (Esri « World Terrain Base » : relief et couleurs du terrain, sans aucun nom, niveau natif 13) ; avec la clé Google 🌍 מפת גוגל · **גוגל לוויין** · **גוגל תבליט** (types `satellite` et `terrain`, tous les textes de Google masqués). Même choix sur toutes les cartes.
+- La grande carte utilise désormais le même module `map-base-pick.js` (`?v=2`) que les petites : une seule logique. `he-labels.js?v=6`, `gmaps-base.js?v=4` (types Google, `mdl_map_google` = `1` / `satellite` / `terrain`). SW v168.
+- **שבילים — recherche, pas encore fait** : « סימון שבילים » de la החברה להגנת הטבע est une carte payante (vendue notamment dans עמוד ענן) : impossible à intégrer. Israel Hiking Map n'offre plus de tuiles image (passé en tuiles vectorielles Mapeak), licence CC BY-NC-SA, et rien ne garantit l'absence de noms en arabe. **Proposition** : un calque « 🥾 שבילים מסומנים » à nous, calculé par un robot depuis OpenStreetMap (itinéraires `route=hiking`, couleur du marquage `osmc:symbol` : אדום, כחול, ירוק, שחור, שביל ישראל…), dessiné en lignes de couleur, sans texte, comme le calque 💧. À faire sur sa propre branche après accord de Lionel.
+- Tests : `e2e:base-pick` (58 contrôles : 4 petites cartes + grande carte), `e2e:gmaps` (32), `tours-browser`, `hadracha-browser`, `map-layers-browser` (141), `map-rain-browser` (63) verts ; `npm test` : 53 échecs, les mêmes que sur `main` (Postgres). **Pas vérifié sur un vrai téléphone ; vraies tuiles (Esri, Google) non visibles d'ici.**
+
+### 2026-12-08 — 🌍 Choix du fond (et Google Maps) sur les autres cartes (Claude) — branche `ccr-56fc554e-cvo6zm`
+Demande de Lionel : « rajoute Google Maps », précisée : « sur les autres cartes ».
+- Nouveau `public/map-base-pick.js` : bouton 🛰️ « סוג מפה » dans le coin haut droit des petites cartes de **מסלולים** (`parcours.html`), **הדרכה**, **רט״ג** (`rtg-sites.html`) et **ממילא**. Trois choix comme sur la grande carte : לוויין, מפה פשוטה, מפת גוגל (Google seulement si la clé est posée). Le choix est partagé avec la grande carte (`mdl_map_base`, `mdl_map_google`) : un élève qui choisit Google le retrouve partout.
+- `he-labels.js` (`?v=5`) : `MDHeMap.base()` prend le fond mémorisé et pose le bouton si la page charge `map-base-pick.js` (`picker:false` sur la grande carte, qui a déjà le sien). `gmaps-base.js` (`?v=3`) : se détache proprement quand la page refait sa carte. Non touchés : `rtg-sites-before.html` (ancienne présentation pour la comparaison), Jérusalem 3D.
+- ⚠️ Coût : chaque carte affichée avec Google = un chargement de carte facturé par Google. Le plafond de quota conseillé dans Google Cloud protège.
+- Tests : `npm run e2e:base-pick` (38 contrôles, les 4 pages, téléphone simulé 390 px, Google en doublure), `e2e:gmaps`, `tours-browser`, `hadracha-browser`, `map-layers-browser` verts ; `rtg-browser` : 2 échecs sur un lien externe parks.org.il, identiques sur `main`. **Pas vérifié sur un vrai téléphone ; vraies tuiles non visibles d'ici.** SW v167.
+
 ### 2026-12-08 — 🛰️ Carte : bouton « סוג מפה » pour choisir le fond (Claude) — branche `ccr-56fc554e-cvo6zm`
 Demande de Lionel : « les cartes en dessous, je veux des boutons pour choisir laquelle ».
 - `map.html` : le bouton 🌍 est remplacé par un bouton **« סוג מפה »** (à côté du ☀️). Son icône montre le fond actif. Un appui ouvre trois choix : 🛰️ **לוויין** (par défaut), 🗺️ **מפה פשוטה** (fond gris Esri), 🌍 **מפת גוגל** (seulement si la clé a été posée au déploiement). Choix mémorisé (`mdl_map_base`, et `mdl_map_google` pour Google). Le choix se referme après un appui, en touchant la carte ou avec Échap ; le 🔊 du mode Confort se cache pendant qu'il est ouvert (il recouvrait « מפת גוגל »).

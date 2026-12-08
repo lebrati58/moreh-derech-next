@@ -19,6 +19,8 @@
     { featureType: 'landscape.natural', elementType: 'geometry', stylers: [{ color: '#131c42' }] },
     { featureType: 'administrative', elementType: 'geometry.stroke', stylers: [{ color: '#6f7cb8' }] }
   ];
+  // Trois fonds Google, tous sans aucun texte : plan (roadmap), satellite, תבליט (terrain).
+  var TYPES = { roadmap: 1, satellite: 1, terrain: 1 };
   var apiPromise = null;
   function key() { return String(window.MDL_GMAPS_KEY || '').trim(); }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -43,7 +45,7 @@
   // opts : baseLayer (fond habituel, L.tileLayer) ou getBase() → fond habituel du moment, btn (bouton, facultatif),
   //        isLight() → vrai si la carte est en mode clair, toast(texte), onChange(allumé) après chaque bascule
   function attach(map, opts) {
-    var btn = opts.btn, on = false, layer = null, busy = false;
+    var btn = opts.btn, on = false, type = 'roadmap', layer = null, busy = false;
     if (!key() || !window.L || !L.gridLayer || !L.gridLayer.googleMutant) { if (btn) btn.hidden = true; return null; }
     if (btn) btn.hidden = false;
     function baseLayer() { return opts.getBase ? opts.getBase() : opts.baseLayer; }
@@ -57,7 +59,8 @@
     }
     function make() {
       var light = opts.isLight ? opts.isLight() : true;
-      return L.gridLayer.googleMutant({ type: 'roadmap', maxZoom: 19, styles: light ? NO_TEXT : DARK.concat(NO_TEXT) });
+      // le style sombre ne s'applique qu'au plan : il écraserait le relief, et la photo n'a pas de style
+      return L.gridLayer.googleMutant({ type: type, maxZoom: 19, styles: type === 'roadmap' && !light ? DARK.concat(NO_TEXT) : NO_TEXT });
     }
     function drop() { if (layer) { map.removeLayer(layer); layer = null; } }
     function back(msg) {
@@ -66,30 +69,35 @@
       document.body.classList.remove('map-google'); paint();
       if (msg && opts.toast) opts.toast(msg);
     }
-    function show() {
+    // t : 'roadmap' (défaut), 'satellite' ou 'terrain'
+    function show(t) {
       if (busy) return; busy = true; if (btn) btn.disabled = true;
+      type = TYPES[t] ? t : 'roadmap';
       loadApi().then(function () {
         drop(); layer = make().addTo(map);
         var b = baseLayer(); if (b && map.hasLayer(b)) map.removeLayer(b);
-        on = true; set(KEY_STORE, '1'); document.body.classList.add('map-google'); paint();
+        on = true; set(KEY_STORE, type === 'roadmap' ? '1' : type); document.body.classList.add('map-google'); paint();
       }).catch(function () { back('מפת גוגל לא זמינה כרגע'); })
         .then(function () { busy = false; if (btn) btn.disabled = false; });
     }
     // Clé refusée par Google (mauvaise restriction, facturation absente…) : Google appelle cette fonction.
     window.gm_authFailure = function () { back('מפת גוגל לא זמינה: המפתח נדחה'); };
-    if (btn) btn.addEventListener('click', function () { if (on) back(); else show(); });
+    if (btn) btn.addEventListener('click', function () { if (on) back(); else show('roadmap'); });
     // ☀️ / 🌙 : le style du fond Google suit le mode de la carte
     if (window.MutationObserver) {
       var was = opts.isLight ? opts.isLight() : true;
-      new MutationObserver(function () {
+      var mo = new MutationObserver(function () {
         var now = opts.isLight ? opts.isLight() : true;
         if (now === was) return; was = now;
         if (on && layer) { drop(); layer = make().addTo(map); }
-      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      map.on('unload', function () { mo.disconnect(); }); // carte refaite par la page (ex. מסלולים)
     }
     paint();
-    if (get(KEY_STORE) === '1') show();
-    return { isOn: function () { return on; }, isBusy: function () { return busy; }, show: show, back: back };
+    var saved = get(KEY_STORE);
+    if (saved === '1') show('roadmap'); else if (saved && TYPES[saved]) show(saved);
+    return { isOn: function () { return on; }, type: function () { return type; }, isBusy: function () { return busy; }, show: show, back: back };
   }
-  window.MDGMaps = { attach: attach, NO_TEXT: NO_TEXT };
+  window.MDGMaps = { attach: attach, NO_TEXT: NO_TEXT, TYPES: TYPES };
 })();
