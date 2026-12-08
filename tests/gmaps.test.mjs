@@ -37,12 +37,16 @@ test('tous les textes de Google sont masqués (règle : aucun mot en arabe sur l
   const js = await read('public/gmaps-base.js');
   assert.match(js, /elementType: 'labels', stylers: \[\{ visibility: 'off' \}\]/);
   assert.doesNotMatch(js, /mapId/, 'un mapId désactiverait les styles locaux, donc le masquage des textes');
-  assert.match(js, /styles: light \? NO_TEXT : DARK\.concat\(NO_TEXT\)/);
+  assert.match(js, /styles: type === 'roadmap' && !light \? DARK\.concat\(NO_TEXT\) : NO_TEXT/);
 });
 
 test('la carte charge les fichiers dans le bon ordre et le choix Google est caché par défaut', async () => {
   const html = await read('public/map.html');
   const i = s => html.indexOf(s);
-  assert.ok(i('vendor/leaflet/leaflet.js') < i('gmaps-key.js') && i('gmaps-key.js') < i('Leaflet.GoogleMutant.js') && i('Leaflet.GoogleMutant.js') < i('gmaps-base.js'));
-  assert.match(html, /data-base="google"[^>]* hidden>/);
+  for (const f of ['map', 'parcours', 'hadracha', 'rtg-sites', 'mamilla']) {
+    const h = await read(`public/${f}.html`), j = s => h.indexOf(s);
+    assert.ok(j('vendor/leaflet/leaflet.js') < j('gmaps-key.js') && j('gmaps-key.js') < j('Leaflet.GoogleMutant.js') && j('Leaflet.GoogleMutant.js') < j('gmaps-base.js') && j('gmaps-base.js') < j('map-base-pick.js'), f);
+  }
+  // les choix Google sont cachés tant que gmaps-base.js n'a pas trouvé de clé
+  assert.match(await read('public/map-base-pick.js'), /\(GTYPE\[k\] \? ' hidden' : ''\)/);
 });
