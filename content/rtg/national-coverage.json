@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 32,
+    "groups": 33,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 45,
-    "sourceCheckedCoordinates": 32,
+    "associatedDocuments": 46,
+    "sourceCheckedCoordinates": 33,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 31,
+    "selectedPassagesChecked": 32,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 32,
+      "brochure": 33,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -116,10 +116,10 @@
       {
         "id": "upper_galilee",
         "label": "הגליל העליון והחולה",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "central",
@@ -151,7 +151,7 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 41,
+    "documentsWithStructuredContent": 42,
     "documentsLinkedToGame": 197,
     "registryEntries": 48,
     "auditedSiteEntries": 0,
@@ -1599,19 +1599,19 @@
       "reviewStatus": "not_audited"
     },
     {
+      "id": "63795299d22b",
+      "title": "דפדפת גן לאומי חורשת טל",
+      "type": "brochure",
+      "structured": true,
+      "source": "https://static.parks.org.il/wp-content/uploads/2025/03/churshat-tal.pdf",
+      "reviewStatus": "not_audited"
+    },
+    {
       "id": "0765cccde748",
       "title": "דפדפת גן לאומי חורשת טל — 36 בונגולו 1 37 35 44 43 38 34 צוות חדרי 45",
       "type": "brochure",
       "structured": false,
       "source": "https://static.parks.org.il/wp-content/uploads/2022/08/horshat-tal-heb.pdf",
-      "reviewStatus": "not_audited"
-    },
-    {
-      "id": "63795299d22b",
-      "title": "דפדפת גן לאומי חורשת טל — ובגנים הלאומיים הוא שהעניק את ההשראה לשם חורשת« » טל כמאמר הפסוק חורשת אלונים",
-      "type": "brochure",
-      "structured": false,
-      "source": "https://static.parks.org.il/wp-content/uploads/2025/03/churshat-tal.pdf",
       "reviewStatus": "not_audited"
     },
     {

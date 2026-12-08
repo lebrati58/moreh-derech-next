@@ -15,6 +15,7 @@ Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la 
 | 8 décembre 2026 (2e passage) | גן לאומי פארק הבשור (אשכול) (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/eshkol` · `content/rtg/facts/413d75c28ab3.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2021/04/eshkol-heb.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%94%d7%91%d7%a9%d7%95%d7%a8-%d7%a4%d7%90%d7%a8%d7%a7-%d7%90%d7%a9%d7%9b%d7%95%d7%9c/) | 1 et 2 (PDF de 2 pages) | `413d75c28ab3c9ec2c8f862a864df0816fc73d63508b482f9b0bea42149c43b7` (445 603 octets) |
 | 8 décembre 2026 (3e passage) | גן לאומי בית אלפא (carte : nouveau marqueur `exam:valleys:beit_alpha`) | `rtg-sites.html#/s/beit-alpha` · `content/rtg/facts/5b4c68359f9f.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/04/bet-alfa.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%90%d7%9c%d7%a4%d7%90/) | 2 (PDF de 2 pages ; la page 1 est la couverture) | `5b4c68359f9f08e2e98b622c3a75553ae8c04d8236cf95e53d5d578572028e6c` (396 365 octets) |
 | 8 décembre 2026 (4e passage) | גן לאומי ושמורת טבע ארבל (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/arbel` · `content/rtg/facts/87008ee28bf6.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/04/arbel.pdf) · [page du site](https://www.parks.org.il/reserve-park/arbel/) | 1 et 2 (PDF de 2 pages) | `87008ee28bf6cb749bcc34bbabe8fec0f1f501a55295157eb72adb43fbeaeeb8` (805 796 octets) |
+| 8 décembre 2026 (5e passage) | גן לאומי חורשת טל (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/horshat-tal` · `content/rtg/facts/63795299d22b.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/03/churshat-tal.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%97%d7%95%d7%a8%d7%a9%d7%aa-%d7%98%d7%9c/) | 1 et 2 (PDF de 2 pages) | `63795299d22b0dd582ab0b6bed679d2c15881804c01527b2395acc372fb3e83d` (547 712 octets) |
 
 ## Lieux déjà en ligne (PR #156, fusionnée le 7 décembre 2026)
 
@@ -687,6 +688,72 @@ Non repris, par prudence :
 
 Sélection partielle, lue sur du texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout les nombres (181 m, 390 m, 38 av. J.-C., 350 grottes, XVIIe siècle, 1905). Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Aucun document du cours ne porte sur ce parc.
 
+## 8 décembre 2026, 5e passage — חורשת טל
+
+Passage automatique du 8 décembre 2026, vers 17 h UTC. La PR #165 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **חורשת טל**, qui a deux documents :
+  - `63795299d22b` (« churshat-tal.pdf », 2 pages, daté « 8.22 ») : la brochure du parc (eau, chênes, tradition du nom arabe, flore, faune, camping, règles). **C'est la source de la fiche.**
+  - `0765cccde748` (« horshat-tal-heb.pdf », 1 page) : le plan du camping. Vu en image (copie Drive, SHA-256 de l'inventaire) : une légende et des numéros de bungalows, aucune phrase. **Écarté**, ce n'est pas une source.
+- **Pas de lieu du jeu.** Le jeu n'a aucun lieu pour חורשת טל. La fiche est dans la liste des lieux רט״ג (`rtg-sites.html#/s/horshat-tal`) mais pas sur la carte du jeu ; le calque reste à 48 lieux. La brochure n'avait aucun lien automatique.
+- Le titre du document dans la bibliothèque était abîmé par l'import (« … — ובגנים הלאומיים הוא שהעניק… ») : corrigé en « דפדפת גן לאומי חורשת טל » dans `content/rtg/corrections.json`.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. La brochure n'est pas dans le Drive en fichier séparé (seulement dans `RTG_Partie_13_sur_14.zip`).
+- Moyen utilisé : `rtg-text-out`, [exécution 48117847871](https://github.com/lebrati58/moreh-derech-next/actions/runs/48117847871) du 8 décembre 2026 : PDF téléchargé depuis parks.org.il, 547 712 octets, 2 pages, SHA-256 identique à l'inventaire. Texte repris dans les annotations de la tâche `emit` (147660352536).
+- **Limite de lecture :** les pages n'ont **pas été vues en image** (méthode `manual_read_of_extracted_official_pdf_text`). L'artefact `rtg-pdf` de l'exécution existe, mais son téléchargement est refusé par le proxy. Trois lectures du même texte ont servi : texte brut, lignes rangées par position, blocs de texte. Le texte est propre ; seules trois lignes sortent mélangées dans la lecture « lignes » (colonnes voisines superposées), elles sont lisibles dans les blocs.
+- **Seconde lecture automatique du même PDF** : l'outil de lecture web a pu ouvrir le PDF officiel (pas la page du parc). Il redonne les mêmes nombres pour « הגן הלאומי » et « חורשת אלונים » (200 dounams, 3 dounams, années 1970, 240 chênes, 15 m, plus de 6 m). C'est une lecture de machine, pas une vue des pages.
+- Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans les blocs de texte de leur page, ainsi que les nombres publiés.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Au pied du Hermon, au nord de la vallée de la Houla, sur la route 99 (קריית שמונה – חרמון), un peu à l'est de הגושרים ; eaux fraîches venues du נחל דן ; **selon la brochure**, « don du Hermon » (pluie et neige qui s'infiltrent et ressortent en sources) ; nom tiré de תהילים קל״ג, 3 ; pelouses de 200 dounams, bassins et canaux sur trois dounams | 1 | « מתנת החרמון: הגשם ומי השלגים מחלחלים לבטן ההר הענק » |
+| נחל טל : bras court du נחל דן, naît à l'ouest de דפנה, traverse le parc, rejoint le Dan ; **« ייתכן »** un canal artificiel byzantin (Ve siècle) pour irriguer ; sources qui coulaient jusqu'aux années 1970 et ne coulent plus ; travertin (נטף נחלים), formé du calcaire dissous, quelques centimètres par an | 1 | « ייתכן שנחל טל אינו אלא תעלה » |
+| 240 chênes du Thabor ; certains hauts de 15 m, tronc de plus de six mètres de tour ; une grande forêt couvrait une partie de la Houla ; le bosquet a survécu parce que ses arbres étaient tenus pour sacrés ; tombe du cheikh עלי et cimetière local ; מורית גדולה | 1 | « העצים נכרתו ואינם, אך החורשה השתמרה משום שעציה נחשבו » |
+| **Tradition locale** : le nom arabe veut dire « חורשת העשרה » ; dix compagnons de Mahomet, leurs bâtons plantés en terre devenus des arbres. Présentée comme une légende (« לפי המסורת המקומית », « כמסורת, לא כעובדה ») | 1 | « המסורת המקומית גורסת כי אותם עשרה שעל שמם » |
+| Faune : petit troupeau de daims de Perse (יחמור פרסי) en enclos, réserve pour ceux relâchés depuis חי־בר כרמל ; קטיפנית האלון, fourmi rare qui ne vit en Israël qu'ici et près de בניאס ; une loutre vue autrefois | 2 | « נמלה המתקיים בישראל רק בחורשת טל ובאזור הבניאס » |
+| Conseil : en hiver et au printemps, parler de « שמורת הסחלבים », à l'est des chênes : terrain autrefois inondé, travertin, anciens bassins à poissons de דפנה abandonnés dans les années 1970, 13 plantes de la famille des orchidées sur environ 100 dounams (la moitié des espèces de la famille en Israël) | 1 | « הסחלבים. בקטע הקטן הזה, המשתרע על כ-100 דונם, נמצאו » |
+
+Stations (titres de la brochure) : חורשת אלונים (p. 1) ; תעלות הזרימה (p. 2) ; יחמור פרסי (p. 2). Les trois exercices s'appuient sur les repères 1, 3 et 2.
+
+### Comparaison avec le cours (Drive)
+
+- Recherche dans le Drive (« חורשת טל », « נחל טל », « אל-עשרה », « קטיפנית », « טרוורטין », « יחמור » + « החולה ») : **aucun document du cours sur ce parc**. Le résumé du סיור sur la Houla (« חצר תל חי ») a été lu : il ne parle pas de חורשת טל.
+- **Aucun fait écarté pour contradiction avec le cours.**
+
+Écarté parce que **deux textes officiels ne s'accordent pas — à trancher par Lionel** :
+
+- **L'âge des chênes.** La brochure : des arbres au gros tronc, coupés pour élargir une route, avaient moins de 200 ans (prof. נילי ליפשיץ, 1997). La page « מסלול » de רט״ג ([parks.org.il/trip/tal](https://www.parks.org.il/trip/tal/), copie du 5 décembre 2026, lue par l'outil de lecture web) : un arbre tombé avait environ 350 ans, et d'autres ont peut-être 400 ans ou plus. **Rien n'est publié sur l'âge.** Cette page dit aussi que son itinéraire n'est plus à jour : elle n'est pas une source de la fiche.
+
+Non repris, par prudence :
+
+- **La surface du parc** : 700 dounams dans la brochure et sur la page « מסלול » ; Wikipédia en anglais parle de 765 dounams déclarés en 1968. Non publié.
+- **L'écriture du nom arabe** : « שג׳רת אל־עשרה » dans la brochure, « סג׳רת אל־עשרה » sur la page « מסלול ». La fiche donne seulement le sens, « חורשת העשרה ».
+- Les listes d'orchidées et de plantes, les oiseaux, les mesures de la loutre et de la fourmi, les arbres plantés par רט״ג, le camping (places, bungalows, heures d'arrivée), les heures d'ouverture de la brochure (encart de 2022), les téléphones, les temps de trajet vers les sites voisins.
+
+### Carte et conditions pratiques
+
+- Point de référence : 33.22048, 35.62935 — [Hurshat Tal](https://en.wikipedia.org/wiki/Hurshat_Tal) (33°13′13.74″N 35°37′45.65″E), lu le 8 décembre 2026 sur une **copie de la page datée du 4 septembre 2026**. L'article situe le parc sur la route 99, à l'est de קריית שמונה, au nord de la vallée de la Houla, comme la brochure. La source ne dit pas à quel endroit du parc correspond ce point : ce n'est ni l'entrée ni le parking.
+- Région : הגליל העליון והחולה, **vérifiée dans la brochure** (`regionStatus: source_checked`) : « בצפון עמק החולה » (page 1). Le classement automatique (« גליל וגולן ») est remplacé par cette région dans la bibliothèque.
+- **La page RTG du parc n'a pas été lue** : l'outil de lecture web a demandé deux fois une autorisation que personne ne peut donner pendant un passage automatique. La fiche le dit, ne donne ni horaire ni tarif, et renvoie à la page officielle. Elle reprend seulement des règles de la brochure : bassins naturels profonds, savoir nager, enfants accompagnés, baignade interdite sans maître-nageur, saut interdit, risque de glissade, ni animaux ni bouteilles en verre, feu au barbecue seulement, chemins aménagés.
+
+### Vérifications
+
+- Tests רט״ג : 53 sur 53, dont un nouveau test pour ce lieu. Compteurs : 33 lieux, 46 documents associés, 42 fichiers de faits, 271 exercices, 102 documents prioritaires ; 3 sélections en Haute-Galilée et Houla ; 48 lieux dans le calque de la carte (inchangé) ; 197 documents reliés au jeu (inchangé).
+- `npm test` : 249 réussis, 53 en échec. Les 53 demandent PostgreSQL, absent de la session : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglets résumé (haut de page vu en capture, texte entier relu), guide et entraînement (texte relu), et page du document. Pas de défilement horizontal, aucune erreur JavaScript (des chargements réseau externes échouent dans la session). **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur du texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout les nombres (240 chênes, 15 m, six mètres, 200 et 3 dounams, Ve siècle, années 1970, 100 dounams, 13 orchidées). Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Aucun document du cours ne porte sur ce parc.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
@@ -714,9 +781,12 @@ Sélection partielle, lue sur du texte extrait et non sur les pages mises en pag
 | 7 décembre 2026 | זכרון יעקב (`tour:road67:s11`) | Étape de trajet, pas un site de רט״ג. Seul document : un plan de cours sur la biodiversité, mention en page 9. Rien n'a été écrit. |
 | 7 décembre 2026 | תצפית מעלה לבונה (`exam:judea_samaria:maale_levona`) | Pas un site de רט״ג. Seul document : le recueil d'articles sur נבי סמואל, mention en page 51. Rien n'a été écrit. |
 | 8 décembre 2026 | שמורת טבע הבטיחה (hors carte ; `523e7810c433`, « בטיחה פלאייר ») | Lu en entier (texte extrait, PDF au SHA-256 de l'inventaire). C'est une annonce d'une page (déclaration de la réserve en 2021, interdictions, quatre sentiers en une ligne chacun), pas une brochure de visite : ni histoire ni stations, pas de quoi écrire cinq repères. Rien n'a été écrit. |
+| 8 décembre 2026 | Plan du camping de חורשת טל (hors carte ; `0765cccde748`) | Vu en image (copie Drive, SHA-256 de l'inventaire) : une page, une légende et des numéros de bungalows, aucune phrase. Ce n'est pas une source ; la fiche de חורשת טל vient de la brochure `63795299d22b`. |
 
 ## Suite
 
 **La carte est épuisée** : sur 46 lieux, 24 ont leur propre fiche, 22 sont écartés (dont מערת המכפלה, sous lequel la carte affiche la fiche de תל חברון). Aucun ne reste à examiner.
 
-Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait). Dans l'ordre, ensuite : חורשת טל, ירקון (`4168d3fc3933` : le lieu מקורות הירקון a déjà une fiche, vérifier si c'est le même), כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive (les annotations d'une exécution se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations` ; pour חורשת טל, aucun texte n'est encore sorti) : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement).
+Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait), חורשת טל (fait ; son plan de camping écarté). Dans l'ordre, ensuite : ירקון (`4168d3fc3933` : le lieu מקורות הירקון a déjà une fiche, vérifier si c'est le même), כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement ; les annotations d'une exécution se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`).
+
+**Texte déjà sorti pour les deux suivants** (exécution 48117847871 du 8 décembre, SHA-256 de l'inventaire) : ירקון, tâche `emit` 147660352618 (2 pages, 2 444 782 octets) ; כורזים, tâche `emit` 147660352530 (2 pages, 595 045 octets). Astuce du 5e passage : l'outil de lecture web ouvre parfois le PDF officiel lui-même (`static.parks.org.il/…pdf`) quand son adresse sort d'une recherche web ; cela donne une seconde lecture des nombres.
