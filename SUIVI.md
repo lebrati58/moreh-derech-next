@@ -32,7 +32,7 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
-### 2026-12-09 — 🗂️ Carte allégée : boutons dépliants pour les calques (Claude) — branche `claude/carte-allegee`
+### 2026-12-09 — 🗂️ Carte allégée : boutons dépliants pour les calques (Claude) — branche `claude/calques-depliants`
 Lionel : « je veux que la map soit plus allégée, fais des boutons dépliant d'autres boutons ».
 - `map.html` : la barre des 16 calques devient **5 boutons de groupe** ; un appui déplie les calques du groupe sur une ligne en dessous, un second appui la referme, ouvrir un groupe referme l'autre. 🎓 **לימוד** (חידונים, מבחן, 3D) · 📖 **כתבי קודש** (תנ״ך, ברית חדשה, קוראן) · 🏺 **מורשת** (קברים, אנדרטאות, עתיקות, מוזיאונים) · 🌿 **טבע** (רט״ג, גיאולוגיה, שבילים, לאן זורם הגשם) · ☕ **פנאי** (רחצה, עגלות קפה).
 - Chaque bouton de groupe porte un petit compteur des calques allumés dedans, pour savoir ce qui est affiché sans déplier. Le groupe ouvert est mémorisé (`mdl_map_groups`). **Aucun calque retiré**, les calques cochés restent mémorisés comme avant. SW v170.
