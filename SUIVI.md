@@ -32,6 +32,14 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-09 — 🗂️ Carte allégée : boutons dépliants pour les calques (Claude) — branche `claude/calques-depliants`
+Lionel : « je veux que la map soit plus allégée, fais des boutons dépliant d'autres boutons ».
+- `map.html` : la barre des 16 calques devient **5 boutons de groupe** ; un appui déplie les calques du groupe sur une ligne en dessous, un second appui la referme, ouvrir un groupe referme l'autre. 🎓 **לימוד** (חידונים, מבחן, 3D) · 📖 **כתבי קודש** (תנ״ך, ברית חדשה, קוראן) · 🏺 **מורשת** (קברים, אנדרטאות, עתיקות, מוזיאונים) · 🌿 **טבע** (רט״ג, גיאולוגיה, שבילים, לאן זורם הגשם) · ☕ **פנאי** (רחצה, עגלות קפה).
+- Chaque bouton de groupe porte un petit compteur des calques allumés dedans, pour savoir ce qui est affiché sans déplier. Le groupe ouvert est mémorisé (`mdl_map_groups`). **Aucun calque retiré**, les calques cochés restent mémorisés comme avant. SW v170.
+- Non touché : les barres de sous-filtres (ספרים, דתות, סוגים…) qui apparaissent sous un calque allumé, et les boutons ronds en bas à droite.
+- ⚠️ Les PR ouvertes #142 (colonne de commandes sur ordinateur) et #174 (ניווט בשבילים) modifient aussi `map.html` : conflit possible à la fusion de celles-ci.
+- Tests : `e2e:map` (7 nouveaux contrôles sur les groupes ; le contrôle « 14 calques », déjà rouge sur `main`, est remis à 16), `map-layers-browser` (141), `e2e:rain` (63), `e2e:trails` verts, `test:map` vert. **Testé dans un navigateur (téléphone simulé 390 px), pas sur un vrai téléphone ni sur ordinateur.**
+
 ### 2026-12-08 — « נחלות השבטים » : comparaison avec une vidéo et sources du Tanakh (branche `claude/tribus-sources`)
 - Lionel a envoyé une vidéo (היסטוריה בקטנה, « 12 שבטים, ארץ אחת », d'après יהושע יג–יט). Notre étape `tribes` de « מסע בני ישראל » a le même partage : 2,5 tribus à l'est, Juda avec Siméon dedans, Benjamin, Éphraïm, Manassé, Issacar, Zabulon, Asher, Nephtali, Dan sur la côte puis à Laïsh, Lévi sans territoire.
 - Sources de l'étape : 22 liens Sefaria, un par tribu (יהושע יג–יט), plus במדבר כו / לב / לד, יהושע כא (villes des Lévites) et שופטים יח.
