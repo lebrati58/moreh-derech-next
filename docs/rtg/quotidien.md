@@ -16,6 +16,7 @@ Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la 
 | 8 décembre 2026 (3e passage) | גן לאומי בית אלפא (carte : nouveau marqueur `exam:valleys:beit_alpha`) | `rtg-sites.html#/s/beit-alpha` · `content/rtg/facts/5b4c68359f9f.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/04/bet-alfa.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%90%d7%9c%d7%a4%d7%90/) | 2 (PDF de 2 pages ; la page 1 est la couverture) | `5b4c68359f9f08e2e98b622c3a75553ae8c04d8236cf95e53d5d578572028e6c` (396 365 octets) |
 | 8 décembre 2026 (4e passage) | גן לאומי ושמורת טבע ארבל (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/arbel` · `content/rtg/facts/87008ee28bf6.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/04/arbel.pdf) · [page du site](https://www.parks.org.il/reserve-park/arbel/) | 1 et 2 (PDF de 2 pages) | `87008ee28bf6cb749bcc34bbabe8fec0f1f501a55295157eb72adb43fbeaeeb8` (805 796 octets) |
 | 8 décembre 2026 (5e passage) | גן לאומי חורשת טל (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/horshat-tal` · `content/rtg/facts/63795299d22b.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/03/churshat-tal.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%97%d7%95%d7%a8%d7%a9%d7%aa-%d7%98%d7%9c/) | 1 et 2 (PDF de 2 pages) | `63795299d22b0dd582ab0b6bed679d2c15881804c01527b2395acc372fb3e83d` (547 712 octets) |
+| 8 décembre 2026 (6e passage) | גן לאומי ירקון – תל אפק (אנטיפטריס) (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/tel-afek` · `content/rtg/facts/4168d3fc3933.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2017/08/brochure-21.pdf) · [page du site](https://www.parks.org.il/reserve-park/yarkon/) | 2 pour les faits, 1 pour un nom de station (PDF de 2 pages) | `4168d3fc39335fb696c7cb9061a697a900eaa73066c889ed13295062e4488358` (2 444 782 octets) |
 
 ## Lieux déjà en ligne (PR #156, fusionnée le 7 décembre 2026)
 
@@ -754,6 +755,70 @@ Non repris, par prudence :
 
 Sélection partielle, lue sur du texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout les nombres (240 chênes, 15 m, six mètres, 200 et 3 dounams, Ve siècle, années 1970, 100 dounams, 13 orchidées). Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Aucun document du cours ne porte sur ce parc.
 
+## 8 décembre 2026, 6e passage — תל אפק (אנטיפטריס), dans גן לאומי ירקון
+
+Passage automatique du 8 décembre 2026, vers 20 h UTC. La PR #165 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était la brochure **« דפדפת גן לאומי ירקון »** (`4168d3fc3933`, 2 pages).
+- **Est-ce le même lieu que la fiche « מקורות הירקון » ? Non.** La brochure dit que le parc a deux ensembles : תל אפק et מקורות הירקון. La fiche existante (`yarkon-sources`) vient du guide officiel (`40132a61a194`) et ne traite que la nature de מקורות הירקון (נופר, לבנון הירקון) ; elle dit elle-même que son point n'est pas תל אפק. La brochure, elle, consacre sa plus grande partie à תל אפק (מעבר אפק, le tell, la forteresse, l'usine d'eau du Mandat, le lac).
+- Décision : **une nouvelle fiche, « גן לאומי ירקון – תל אפק (אנטיפטריס) »**, sur l'ensemble de תל אפק seulement. La fiche de מקורות הירקון n'est pas touchée. **À confirmer par Lionel** ; s'il préfère une seule fiche pour tout le parc, il faut le dire.
+- **Pas de lieu du jeu.** La carte du jeu n'a pas de lieu pour תל אפק (le calque תנ״ך a un point « אפק », c'est un autre calque). La fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu ; le calque reste à 48 lieux. La brochure n'avait aucun lien automatique.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. La brochure n'est pas dans le Drive en fichier séparé (seulement dans `RTG_Partie_10_sur_14.zip`).
+- Moyen utilisé : `rtg-text-out`, [exécution 48117847871](https://github.com/lebrati58/moreh-derech-next/actions/runs/48117847871) du 8 décembre 2026 : PDF téléchargé depuis parks.org.il, 2 444 782 octets, 2 pages, SHA-256 identique à l'inventaire. Texte repris dans les annotations de la tâche `emit` (147660352618).
+- **Limite de lecture, plus forte que d'habitude :** les pages n'ont **pas été vues en image**, et la brochure est composée dans une **ancienne police** : le texte extrait ne contient pas de lettres hébraïques normales. Il a été converti par une table fixe (un signe = une lettre, toujours la même ; la lettre נ sort sous un code à part). Deux lectures du même texte ont servi : le texte brut (lignes écrites à l'envers, nombres à l'endroit) et le texte rangé par position des caractères (mots à l'endroit, nombres à l'envers). Le résultat se lit comme de l'hébreu normal, sans mot abîmé dans les passages retenus.
+- Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans le texte de leur page, et que chaque nombre publié (2 km, יהושע י״ב 18, שמואל א׳ ד׳ 1, 363, 1572 et 1574) se retrouve dans les deux lectures.
+- L'outil de lecture web n'a pas pu ouvrir le PDF officiel (autorisation demandée, personne pour la donner) : **pas de seconde lecture automatique** cette fois.
+- La brochure porte la marque « 01.08 » : c'est une édition ancienne. Ses heures, ses prix et ses téléphones ne sont pas repris.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| מעבר אפק : passage étroit, large d'environ 2 km, entre les pentes de la Samarie (est) et les sources de ראש העין (ouest) ; « דרך הים » y passait (Égypte – Syrie et Mésopotamie) ; le Yarkon et ses marais faisaient obstacle aux caravanes et aux armées ; des localités sont nées à côté, vestiges à תל אפק et à מגדל צדק | 2 | « ומסופוטמיה בצפון, עברה במעבר אפק » |
+| Palais dans la partie haute du tell ; il en reste la maison du gouverneur égyptien, en partie reconstituée, témoin du pouvoir égyptien ; trouvailles écrites : tablettes d'argile en sumérien, akkadien et cananéen ; une lettre entière d'Ougarit, écrite en akkadien, langue internationale de l'époque | 2 | « מבין התעודות גם מכתב שלם מאוגרית, שכתוב באכדית » |
+| **Selon la Bible** : אפק dans la liste des villes cananéennes conquises (יהושע י״ב, 18) et base des Philistins avant la bataille contre Israël (שמואל א׳ ד׳, 1, verset cité par la brochure) ; d'après les vestiges, une localité philistine puis une localité israélite | 2 | « ויחנו על האבן העזר ופלשתים חנו באפק » |
+| Époque hellénistique : ville nommée פגאי (« sources » en grec) ; Hérode agrandit la ville et l'appelle אנטיפטריס, du nom de son père ; de la ville romaine on voit le cardo avec ses boutiques et l'odéon ; un fort séisme en 363 détruit la ville | 2 | « וקרא לה אנטיפטריס, על שם אביו » |
+| La forteresse du sommet est ottomane (1572–1574) ; elle gardait מעבר אפק sur le tronçon de « דרך הים » entre le Carmel et Gaza ; on l'appelle **par erreur** « מבצר אנטיפטריס », du nom de la ville romaine | 2 | « תפקידו היה לשמור על מעבר אפק » |
+| Conseil : du haut du tell, montrer מגדל צדק, visible d'ici ; à l'époque croisée le lieu est un domaine des chevaliers d'Ibelin, dont la forteresse était à מירבל, aujourd'hui מגדל צדק ; les deux sites montrent des localités nées de l'importance de la route et du passage | 2 | « והוא נצפה מתל אפק » |
+
+Stations (noms de la brochure) : המבנים של מפעל המים המנדטורי (2) et תל אפק (3), titres de la page 2 ; המבצר והקארדו (3), dans la liste des parcours de la page 1. Les trois exercices s'appuient sur les repères 1, 2, puis 5 et 4.
+
+### Comparaison avec le cours (Drive)
+
+- Un document du cours porte sur ce lieu : `20260909 שיעור 23 כתיבת נקודה רחבה.docx` (exemple de « נקודה רחבה » donné à l'entrée de la forteresse). Il concorde avec la fiche sur « דרך הים » et le Yarkon comme obstacle, la bataille de אבן העזר, la ville d'Hérode nommée d'après son père, le cardo, et le nom « מבצר אנטיפטריס » donné par erreur à la forteresse ottomane. Son texte n'est pas versionné.
+- Recherche dans le Drive : « אנטיפטריס », titres contenant « אפק » ou « ירקון ». Les autres résultats (leçon sur le לו״ז, leçon sur חנוכה, la révolte) ne font que citer le lieu.
+
+**Faits écartés parce que les documents se contredisent — à trancher par Lionel :**
+
+- **Le nom turc de la forteresse.** Brochure : « בינאר באשי », « ראש המעיינות ». Cours : « מינאר באשי », « ראש המעיין ». Ni le nom ni son sens ne sont publiés. La troisième station porte le nom « המבצר והקארדו », pris dans la liste des parcours, et non le titre « מבצר אנטיפטריס - בינאר באשי ».
+- **L'époque du palais égyptien.** Brochure : époque cananéenne récente (bronze récent). Cours : bronze moyen. La fiche parle de la maison du gouverneur égyptien sans donner d'époque. Le cours dit aussi que les trouvailles ont disparu ; la brochure n'en dit rien : non publié.
+- **L'époque du cardo.** Brochure : vestiges de la ville romaine tardive. Cours : cardo de la ville d'Hérode. La fiche dit seulement « העיר הרומית ».
+
+Non repris non plus : les dates des couches du tell (chalcolithique, bronze ancien, bronze moyen) ; les textes d'exécration et les annales de Thoutmosis III et d'Amenhotep II ; l'année de l'agrandissement par Hérode (9 av. J.-C.) ; la révolte et Vespasien (68) ; les époques byzantine, omeyyade et croisée (sauf Ibelin et מירבל dans le conseil) ; l'usine d'eau du Mandat et ses dates (la brochure dit que l'usine s'arrête en 1939 : non vérifié, non publié) ; la guerre d'Indépendance ; la surface du parc, la longueur et le débit du Yarkon ; la faune et la flore ; toute la partie מקורות הירקון ; les heures, les prix, les téléphones. La rencontre d'Alexandre et de שמעון הכוהן vient du cours seul : non publiée.
+
+### Carte et conditions pratiques
+
+- Point de référence : 32.105, 34.93042 — [תל אפק (אנטיפטריס)](https://he.wikipedia.org/wiki/%D7%AA%D7%9C_%D7%90%D7%A4%D7%A7_(%D7%90%D7%A0%D7%98%D7%99%D7%A4%D7%98%D7%A8%D7%99%D7%A1)) (Wikidata Q682612). **Ce point n'a pas été relu aujourd'hui** : l'outil de lecture web n'a ouvert aucune page pendant ce passage. La valeur est celle que le dépôt a déjà récupérée le 25 novembre 2026 pour le calque תנ״ך (`public/tanakh/places.json`, lieu « אפק ») ; la fiche porte cette date et le dit (même méthode que pour תל חברון). Ce n'est ni l'entrée ni le parking. Le point de la fiche מקורות הירקון (le moulin אל־מיר) est différent.
+- Région : מרכז הארץ, classement **provisoire** (`regionStatus: provisional`) : la brochure ne nomme pas la région ; c'est la région de l'autre ensemble du même parc. Le classement automatique du document (« מישור החוף ») n'est ni confirmé ni corrigé.
+- **La page RTG du parc n'a pas été lue** (même raison). La fiche le dit, ne donne ni horaire ni tarif, et renvoie à la page officielle. Elle reprend seulement des règles de la brochure : marcher sur les sentiers balisés, berges raides et risque de noyade, ne pas entrer dans l'eau ni en boire, ne pas grimper sur les vestiges.
+
+### Vérifications
+
+- Tests רט״ג : 54 sur 54, dont un nouveau test pour ce lieu. Compteurs : 34 lieux, 47 documents associés, 43 fichiers de faits, 274 exercices, 102 documents prioritaires ; 3 sélections dans « מרכז הארץ » ; 48 lieux dans le calque de la carte (inchangé) ; 197 documents reliés au jeu (inchangé).
+- `npm test` : 249 réussis, 53 en échec. Les 53 demandent PostgreSQL, absent de la session : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), page d'accueil de l'entraînement et page du document. Pas de défilement horizontal, aucune erreur JavaScript (des chargements réseau externes échouent dans la session, et un fichier introuvable est signalé par la console). Les questions de l'entraînement n'ont pas été jouées à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur du texte extrait **et converti depuis une ancienne police**, sans voir les pages : **à relire par Lionel sur la brochure**, surtout les nombres (2 km, 363, 1572–1574) et les deux références bibliques. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
@@ -787,6 +852,8 @@ Sélection partielle, lue sur du texte extrait et non sur les pages mises en pag
 
 **La carte est épuisée** : sur 46 lieux, 24 ont leur propre fiche, 22 sont écartés (dont מערת המכפלה, sous lequel la carte affiche la fiche de תל חברון). Aucun ne reste à examiner.
 
-Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait), חורשת טל (fait ; son plan de camping écarté). Dans l'ordre, ensuite : ירקון (`4168d3fc3933` : le lieu מקורות הירקון a déjà une fiche, vérifier si c'est le même), כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement ; les annotations d'une exécution se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`).
+Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait), חורשת טל (fait ; son plan de camping écarté), ירקון (fait : fiche sur תל אפק, distincte de מקורות הירקון). Dans l'ordre, ensuite : כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement ; les annotations d'une exécution se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`).
 
-**Texte déjà sorti pour les deux suivants** (exécution 48117847871 du 8 décembre, SHA-256 de l'inventaire) : ירקון, tâche `emit` 147660352618 (2 pages, 2 444 782 octets) ; כורזים, tâche `emit` 147660352530 (2 pages, 595 045 octets). Astuce du 5e passage : l'outil de lecture web ouvre parfois le PDF officiel lui-même (`static.parks.org.il/…pdf`) quand son adresse sort d'une recherche web ; cela donne une seconde lecture des nombres.
+**Texte déjà sorti pour le suivant** (exécution 48117847871 du 8 décembre, SHA-256 de l'inventaire) : כורזים, tâche `emit` 147660352530 (2 pages, 595 045 octets).
+
+**Brochures en ancienne police** (comme ירקון, `quality` proche de 0 dans l'inventaire) : le texte extrait n'est pas de l'hébreu normal. Conversion utilisée au 6e passage du 8 décembre : chaque signe est lu comme un octet MacRoman ; les octets E0 à FA sont les lettres א à ת ; U+E0F0 est la lettre נ ; les octets A0 à BF sont les signes ASCII correspondants (octet moins 0x80 : chiffres, ponctuation, parenthèses inversées). Le texte brut a ses lignes à l'envers et ses nombres à l'endroit ; la lecture par position (`vis`) a ses mots à l'endroit et ses nombres à l'envers. Vérifier chaque nombre dans les deux. L'outil de lecture web demande parfois une autorisation que personne ne peut donner pendant un passage automatique : ne pas compter dessus.

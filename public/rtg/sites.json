@@ -4,18 +4,18 @@
   "scope": "Ten initial guide sites and explicitly associated brochure groups. Not an exhaustive inventory of Israel.",
   "coordinatePolicy": "Published coordinates checked against the named source, not surveyed entrances or safe navigation routes.",
   "coverage": {
-    "groups": 33,
+    "groups": 34,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 46,
-    "sourceCheckedCoordinates": 33,
+    "associatedDocuments": 47,
+    "sourceCheckedCoordinates": 34,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 32,
+    "selectedPassagesChecked": 33,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 33,
+      "brochure": 34,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -127,10 +127,10 @@
       {
         "id": "central",
         "label": "מרכז הארץ",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "negev_south",
@@ -2531,6 +2531,78 @@
       "practicalNotice": {
         "text": "הסמן הוא נקודת ייחוס כללית של הגן, לא שער הכניסה ולא החניון. עמוד רט״ג לא נקרא בבדיקה מ־8.12.2026 (כלי קריאת הרשת לא היה זמין בריצה האוטומטית), ולכן שעות, מחירים ותנאי ביקור אינם מובאים כאן: יש לבדוק אותם בעמוד הרשמי של הגן הלאומי לפני היציאה. לפי כללי ההתנהגות שבעלון: בבריכות הטבעיות המים עמוקים, והכניסה למים מחייבת ידיעת שחייה; ילדים נכנסים למים רק בליווי מבוגר ובאחריותו; הרחצה אסורה ללא פיקוח מציל, והקפיצה למים אסורה; יש להיזהר מהחלקה ליד הבריכות; אסור להכניס לגן בעלי חיים ובקבוקי זכוכית; הבערת אש מותרת רק במנגל; התנועה מותרת בשבילים המוסדרים בלבד.",
         "source": "https://static.parks.org.il/wp-content/uploads/2025/03/churshat-tal.pdf",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    {
+      "id": "tel-afek",
+      "name": "גן לאומי ירקון – תל אפק (אנטיפטריס)",
+      "region": "central",
+      "regionLabel": "מרכז הארץ",
+      "regionStatus": "provisional",
+      "primaryDocumentId": "4168d3fc3933",
+      "sources": [
+        {
+          "id": "4168d3fc3933",
+          "role": "primary_document",
+          "associationStatus": "source_identity_checked",
+          "evidence": {
+            "method": "pdf_title_and_extracted_text_checked",
+            "page": 1,
+            "checkedAt": "2026-12-08",
+            "source": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-21.pdf",
+            "pdfSha256": "4168d3fc39335fb696c7cb9061a697a900eaa73066c889ed13295062e4488358",
+            "retrieval": "official_pdf_downloaded_by_github_workflow_with_inventory_sha256_match",
+            "retrievalNote": "הקובץ הורד מ־parks.org.il ב־8.12.2026 בריצת GitHub Actions (rtg-text-out, ריצה 48117847871; 2,444,782 בתים, 2 עמודים); טביעת ה־SHA-256 שלו זהה לזו שנרשמה בייבוא הספרייה. מסביבת העבודה נקרא רק טקסט שחולץ מהקובץ; העמודים לא הוצגו כתמונה. העלון מודפס בגופן ישן: בטקסט שחולץ האותיות אינן אותיות עבריות תקניות, והן הומרו לעברית לפי טבלת הגופן (כל סימן הוחלף באות אחת קבועה). הטקסט נקרא בשתי צורות: הטקסט הגולמי, שבו השורות כתובות מהסוף להתחלה והמספרים כסדרם, וטקסט שסודר לפי מיקום האותיות בעמוד, שבו המילים כסדרן. כל מספר שבדף נבדק בשתי הצורות."
+          },
+          "driveComparison": {
+            "status": "not_compared_brochure_only_inside_library_zip",
+            "checkedAt": "2026-12-08",
+            "scope": "course_documents_read_for_contradictions_only"
+          },
+          "title": "דפדפת גן לאומי ירקון",
+          "type": "brochure",
+          "language": "he",
+          "pages": 2,
+          "url": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-21.pdf",
+          "structured": true
+        }
+      ],
+      "contentStatus": "selected_passages_checked",
+      "fullyAudited": false,
+      "contentReview": {
+        "scope": "five_facts_one_tip_three_stations_three_answers_only",
+        "method": "manual_read_of_extracted_official_pdf_text",
+        "checkedAt": "2026-12-08",
+        "pages": [
+          1,
+          2
+        ],
+        "pageNumbering": "pdf_file_pages",
+        "note": "נבדקו חמש נקודות ידע, עצת הדרכה אחת, שלוש תחנות ושלושה תרגילי חזרה שנוסחו לפי עמודי PDF 1–2 של העלון. הבדיקה נעשתה מול טקסט שחולץ מהקובץ הרשמי והומר מגופן ישן, לא מול העמודים המעוצבים; כל ציטוט נמצא בטקסט של עמודו. המספרים שבדף (כ־2 ק״מ, יהושע י״ב 18, שמואל א׳ ד׳ 1, שנת 363, השנים 1572–1574) נבדקו גם בטקסט הגולמי וגם בטקסט המסודר. שמות התחנות לקוחים מהעלון: ״המבנים של מפעל המים המנדטורי (2)״ ו״תל אפק (3)״ הן כותרות בעמוד 2; ״המבצר והקארדו (3)״ מופיע ברשימת מסלולי הטיול בעמוד 1. אלה תרגילים חדשים המבוססים על המסמך, לא שאלות מבחן מקוריות. העלון עוסק בשני מתחמי הגן הלאומי; הדף הזה עוסק רק במתחם תל אפק, ולמתחם מקורות הירקון יש דף נפרד, שמקורו במדריך הרשמי. מסמך קורס אחד על המקום נקרא להשוואה (שיעור 23, כתיבת נקודה רחבה, 9.9.2026): הוא תואם את הדף בעניין ״דרך הים״ והירקון כמכשול, קרב אבן העזר, העיר שבנה הורדוס על שם אביו, הקארדו, והשם ״מבצר אנטיפטריס״ שניתן למבצר העות׳מאני בטעות. לא נלקחו, משום שהעלון ומסמך הקורס אינם מתיישבים: שמו הטורקי של המבצר (״בינאר באשי״ בעלון, ״מינאר באשי״ בקורס) ופירושו; התקופה של הארמון המצרי (התקופה הכנענית המאוחרת בעלון, תקופת הברונזה התיכונה בקורס); התקופה של הקארדו (העיר הרומית המאוחרת בעלון, העיר של הורדוס בקורס). עוד לא נלקחו: התאריכים של תקופות היישוב בתל; כתבי המארות וכתבי המלכים המצריים; שנת הרחבת העיר בידי הורדוס; המרד הגדול; התקופות הביזנטית, האומיית והצלבנית; מפעל המים המנדטורי ותאריכיו (לפי העלון המפעל חדל לפעול ב־1939, והדבר לא אומת); מלחמת העצמאות; שטח הגן, אורך הירקון וספיקתו; החי והצומח; שעות הפתיחה, דמי הכניסה ומספרי הטלפון. יתר העלון לא נבדק במלואו."
+      },
+      "coordinate": {
+        "lat": 32.105,
+        "lon": 34.93042,
+        "status": "published_source_checked",
+        "source": "https://he.wikipedia.org/wiki/%D7%AA%D7%9C_%D7%90%D7%A4%D7%A7_(%D7%90%D7%A0%D7%98%D7%99%D7%A4%D7%98%D7%A8%D7%99%D7%A1)",
+        "evidence": "32.105; 34.93042 — הערך ״תל אפק (אנטיפטריס)״, ויקינתונים Q682612; הנתון נשלף ב־25.11.2026 לשכבת התנ״ך של המשחק (public/tanakh/places.json, המקום ״אפק״)",
+        "checkedAt": "2026-11-25",
+        "purpose": "site_reference_not_entrance",
+        "label": "תל אפק — נקודת ייחוס כללית",
+        "referenceKind": "site",
+        "identitySource": "https://www.parks.org.il/reserve-park/yarkon/",
+        "identityDocument": {
+          "id": "4168d3fc3933",
+          "page": 2,
+          "section": "תל אפק (3)"
+        },
+        "identityEvidence": "זהות המקום נבדקה מול הטקסט של העלון הרשמי: לפי תקציר הערך שנשמר במשחק, תל אפק הוא אתר ארכאולוגי סמוך למקורות נחל הירקון, ממערב לראש העין, בתחומי הגן הלאומי ירקון, כמו בעלון. הקואורדינטות הן אלה שכבר נשמרו במשחק ב־25.11.2026; עמוד ויקיפדיה לא נפתח מחדש ב־8.12.2026 (כלי קריאת הרשת לא היה זמין בריצה האוטומטית). המקור אינו מציין לאיזו נקודה בתל מתייחסות הקואורדינטות. אין אימות כניסה, חניה או מסלול."
+      },
+      "officialSite": "https://www.parks.org.il/reserve-park/yarkon/",
+      "practicalNotice": {
+        "text": "הסמן הוא נקודת ייחוס כללית של התל, לא שער הכניסה ולא החניון. הדף עוסק במתחם תל אפק בלבד; מתחם מקורות הירקון הוא מתחם נפרד של אותו גן לאומי. עמוד רט״ג לא נקרא בבדיקה מ־8.12.2026 (כלי קריאת הרשת לא היה זמין בריצה האוטומטית), והעלון נושא את הסימון 01.08; לכן שעות, מחירים ותנאי ביקור אינם מובאים כאן: יש לבדוק אותם בעמוד הרשמי של הגן הלאומי לפני היציאה. לפי כללי ההתנהגות שבעלון: ההליכה מותרת בשבילים המסומנים בלבד; גדות הנחל תלולות, ויש בהן סכנת טביעה; אסור להיכנס למי הנחל ואסור לשתות מהם; אין לטפס על העתיקות ואין לפגוע בהן.",
+        "source": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-21.pdf",
         "checkedAt": "2026-12-08"
       }
     }

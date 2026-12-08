@@ -834,6 +834,14 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 33 lieux, 32 sélections partielles, 0 audit intégral ; 46/102 sources prioritaires.
 - Tests רט״ג : 53/53. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé, guide et entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 8 décembre 2026 (6e passage) — 🌿 Fiche רט״ג : תל אפק (אנטיפטריס) (Claude, branche `claude/rtg-quotidien`, PR #165 non fusionnée)
+- ✅ גן לאומי ירקון – תל אפק (אנטיפטריס) : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle du parc (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 8 décembre, SHA-256 de l'inventaire). **Lu sur du texte extrait et converti depuis une ancienne police, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Nouvelle fiche, distincte de « מקורות הירקון » (qui vient du guide officiel et n'est pas touchée) : la brochure traite les deux ensembles du parc, la fiche seulement תל אפק. **À confirmer par Lionel.** Pas de lieu du jeu : la fiche n'est pas sur la carte du jeu (48 lieux, inchangé). Région « מרכז הארץ » provisoire.
+- ⚠️ Non publié, à trancher par Lionel (brochure et cours ne s'accordent pas) : le nom turc de la forteresse (« בינאר באשי » / « מינאר באשי »), l'époque du palais égyptien (bronze récent / bronze moyen), l'époque du cardo (ville romaine tardive / ville d'Hérode).
+- ℹ️ Point de la carte repris du calque תנ״ך (récupéré le 25 novembre), pas relu aujourd'hui ; page officielle du parc non lue (outil de lecture web sans autorisation pendant le passage automatique) : ni horaire ni tarif.
+- Couverture du module : 34 lieux, 33 sélections partielles, 0 audit intégral ; 47/102 sources prioritaires.
+- Tests רט״ג : 54/54. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide, accueil de l'entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.

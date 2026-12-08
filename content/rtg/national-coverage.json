@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 33,
+    "groups": 34,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 46,
-    "sourceCheckedCoordinates": 33,
+    "associatedDocuments": 47,
+    "sourceCheckedCoordinates": 34,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 32,
+    "selectedPassagesChecked": 33,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 33,
+      "brochure": 34,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -124,10 +124,10 @@
       {
         "id": "central",
         "label": "מרכז הארץ",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "negev_south",
@@ -151,7 +151,7 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 42,
+    "documentsWithStructuredContent": 43,
     "documentsLinkedToGame": 197,
     "registryEntries": 48,
     "auditedSiteEntries": 0,
@@ -1618,7 +1618,7 @@
       "id": "4168d3fc3933",
       "title": "דפדפת גן לאומי ירקון",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-21.pdf",
       "reviewStatus": "not_audited"
     },
