@@ -52,6 +52,7 @@ const latinIn = t => [...new Set((t.match(/[A-Za-z]{2,}/g) || []).filter(w => !L
 
 async function open(viewport, mobile) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile, locale: 'he-IL', timezoneId: 'Asia/Jerusalem' });
+  await ctx.addInitScript(() => { try { localStorage.setItem('mdl_map_groups', JSON.stringify(['study', 'books', 'heritage', 'nature', 'leisure'])); } catch {} }); // tests : tous les groupes de calques dépliés
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error' && !/cartocdn|openstreetmap|ERR_|net::|Failed to load resource/i.test(m.text())) errors.push('console: ' + m.text()); });

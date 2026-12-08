@@ -183,7 +183,12 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
 @media(min-width:900px){.sheet{inset-inline-start:16px;inset-inline-end:auto;margin:0;width:420px;bottom:16px;border-radius:26px;border-bottom:1px solid #5f6fc0;max-height:calc(100dvh - 190px)}.sheet.peek{transform:translateY(calc(100% + 16px - var(--peek,250px)))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-.layers{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px;padding-bottom:2px}.layers::-webkit-scrollbar{display:none}
+.layers{margin-top:8px}
+.lg-row,.lg-sub{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px;padding-bottom:2px}.lg-row::-webkit-scrollbar,.lg-sub::-webkit-scrollbar{display:none}
+.lg-sub{margin-top:7px}.lg-sub[hidden]{display:none}
+.lyr.grp .n{min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:var(--c,#fff);color:#0f1740;font-size:11.5px;line-height:19px;text-align:center}.lyr.grp .n[hidden]{display:none}
+.lyr.grp .ar{font-size:10px;opacity:.8;transition:transform .15s}.lyr.grp[aria-expanded=true] .ar{transform:rotate(180deg)}
+.lyr.grp.has{border-color:var(--c,#fff)}.lyr.grp[aria-expanded=true]{background:#24347a;border-color:#fff;color:#fff}
 .lyr{flex:none;display:flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:30px;border:1px solid #4a5a9c;background:#152150f0;font-size:13px;font-weight:800;white-space:nowrap;color:#e3e9ff}
 .lyr[aria-pressed=true]{background:var(--c,#fff);color:#0f1740;border-color:#fff;opacity:1}
 .pin.exam{border-radius:12px;transform:rotate(0);--c:#9be3ff}.pin.exam span{transform:none;font-size:17px}.pin.exam.on{transform:scale(1.22)}
@@ -332,6 +337,9 @@ var catalog,places,counts,road,tours=[],filter={q:'',region:'all',theme:'all'},c
 /* ----- calques : une seule carte, on coche ce qu'on veut voir (le choix est mémorisé) ----- */
 var LAYERS=[{id:'quiz',icon:'🎯',label:'חידונים',c:'#ffd878'},{id:'exam',icon:'📝',label:'מבחן',c:'#9be3ff'},{id:'rtg',icon:'🌿',label:'רט״ג',c:'#5fd18b'},{id:'tanakh',icon:'📖',label:'תנ״ך',c:'#e8c27a'},{id:'nt',icon:'✝️',label:'ברית חדשה',c:'#b9a6ff'},{id:'quran',icon:'🕌',label:'קוראן',c:'#7fd6b0'},{id:'graves',icon:'🪦',label:'קברים',c:'#c9a7ff'},{id:'memorials',icon:'🎗️',label:'אנדרטאות',c:'#ff9d9d'},{id:'antiq',icon:'🏺',label:'עתיקות',c:'#e0b072'},{id:'museums',icon:'🖼️',label:'מוזיאונים',c:'#ffb36b'},{id:'swim',icon:'🏊',label:'רחצה',c:'#4fc3f7'},{id:'coffee',icon:'☕',label:'עגלות קפה',c:'#c8915f'},{id:'geo',icon:'🪨',label:'גיאולוגיה',c:'#d9a066'},{id:'trails',icon:'🥾',label:'שבילים',c:'#ff8c1a'},{id:'rain',icon:'💧',label:'לאן זורם הגשם',c:'#6fc3ff'},{id:'d3',icon:'🏛️',label:'3D',c:'#f0b44c'}];
 /* מסלול 67 : plus de bouton dans la barre (demande de Lionel, 2026-12-03). Le parcours reste dans la liste et la recherche des סיורים ; son tracé n'est dessiné que quand sa fiche est ouverte. */
+/* boutons dépliants : chaque groupe ouvre ses calques (un seul groupe ouvert à la fois quand on touche) */
+var LGROUPS=[{id:'study',icon:'🎓',label:'לימוד',c:'#ffd878',ids:['quiz','exam','d3']},{id:'books',icon:'📖',label:'כתבי קודש',c:'#e8c27a',ids:['tanakh','nt','quran']},{id:'heritage',icon:'🏺',label:'מורשת',c:'#c9a7ff',ids:['graves','memorials','antiq','museums']},{id:'nature',icon:'🌿',label:'טבע',c:'#5fd18b',ids:['rtg','geo','trails','rain']},{id:'leisure',icon:'☕',label:'פנאי',c:'#4fc3f7',ids:['swim','coffee']}];
+var lgOpen={};try{(JSON.parse(store.get('mdl_map_groups')||'null')||[]).forEach(function(k){lgOpen[k]=true;});}catch(e){lgOpen={};}
 var layers={};try{(JSON.parse(store.get('mdl_map_layers')||'null')||['quiz']).forEach(function(k){layers[k]=true;});}catch(e){layers={quiz:true};}
 if(params.get('layers'))params.get('layers').split(',').forEach(function(k){layers[k]=true;});
 if(/p=rain(:|%3A)/i.test(location.hash))layers.rain=true;
@@ -661,10 +669,19 @@ function mergeCommunity(data){
 function find(id){for(var i=0;i<tours.length;i++)if(tours[i].id===id)return tours[i];return null;}
 
 /* ----- calques ----- */
+function lyrBtn(l){return '<button type="button" class="lyr" data-layer="'+l.id+'" aria-pressed="'+on(l.id)+'" style="--c:'+l.c+'">'+l.icon+' '+l.label+'</button>';}
+function syncGroups(){LGROUPS.forEach(function(g){var b=document.querySelector('#layers [data-group="'+g.id+'"]'),sub=$('lg_'+g.id);if(!b||!sub)return;var n=g.ids.filter(on).length,o=!!lgOpen[g.id];
+  b.setAttribute('aria-expanded',String(o));b.classList.toggle('has',n>0);var nb=b.querySelector('.n');nb.textContent=n;nb.hidden=!n;b.setAttribute('aria-label',g.label+(n?' · '+n+' מוצגים במפה':''));sub.hidden=!o;});}
 function buildLayers(){
-  $('layers').innerHTML=LAYERS.map(function(l){return '<button type="button" class="lyr" data-layer="'+l.id+'" aria-pressed="'+on(l.id)+'" style="--c:'+l.c+'">'+l.icon+' '+l.label+'</button>';}).join('');
-  $('layers').addEventListener('click',function(e){var b=e.target.closest('[data-layer]');if(!b)return;var k=b.dataset.layer;layers[k]=!layers[k];if(SC[k]&&layers[k])scFocus=k;
-    b.setAttribute('aria-pressed',String(!!layers[k]));store.set('mdl_map_layers',JSON.stringify(Object.keys(layers).filter(on)));
+  var byId={};LAYERS.forEach(function(l){byId[l.id]=l;});var used={};LGROUPS.forEach(function(g){g.ids.forEach(function(k){used[k]=true;});});
+  var rest=LAYERS.filter(function(l){return !used[l.id];});/* un calque oublié dans les groupes reste visible, à côté des groupes */
+  $('layers').innerHTML='<div class="lg-row">'+LGROUPS.map(function(g){return '<button type="button" class="lyr grp" data-group="'+g.id+'" aria-expanded="false" aria-controls="lg_'+g.id+'" style="--c:'+g.c+'">'+g.icon+' '+g.label+'<b class="n" hidden></b><span class="ar" aria-hidden="true">▼</span></button>';}).join('')+rest.map(lyrBtn).join('')+'</div>'+
+    LGROUPS.map(function(g){return '<div class="lg-sub" id="lg_'+g.id+'" role="group" aria-label="'+g.label+'" hidden>'+g.ids.map(function(k){return byId[k]?lyrBtn(byId[k]):'';}).join('')+'</div>';}).join('');
+  syncGroups();
+  $('layers').addEventListener('click',function(e){var gb=e.target.closest('[data-group]');
+    if(gb){var gid=gb.dataset.group,was=!!lgOpen[gid];lgOpen={};if(!was)lgOpen[gid]=true;store.set('mdl_map_groups',JSON.stringify(Object.keys(lgOpen)));syncGroups();if(map)setTimeout(function(){map.invalidateSize();},0);return;}
+    var b=e.target.closest('[data-layer]');if(!b)return;var k=b.dataset.layer;layers[k]=!layers[k];if(SC[k]&&layers[k])scFocus=k;
+    b.setAttribute('aria-pressed',String(!!layers[k]));store.set('mdl_map_layers',JSON.stringify(Object.keys(layers).filter(on)));syncGroups();
     if(current&&current.kind&&!on(current.kind))closeSheet();
     ensureLayers();render(true);});
 }
