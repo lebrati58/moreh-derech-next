@@ -47,7 +47,8 @@ Lionel : « j'aurais adoré la map de שבילים » → « go שבילים ».
 - **Données construites (robot, 2026-12-08)** : 1 920 itinéraires, 15 704 chemins → **1 815 sentiers** (323 avec un nom hébreu) : אדום 391 (2 174 km), כחול 456 (2 254 km), ירוק 444 (1 795 km), שחור 459 (1 950 km), כתום 6, סגול 5, צהוב 6, סימון אחר 47, **שביל ישראל 1 068 km** ; fichier 0,85 Mo, **305 Ko compressé**, chargé seulement quand on allume le calque.
 - **Erreur d'OSM écartée** : « שביל גולני » (≈ 70 km en Galilée) y fait 1 129 km, d'Eilat à Metula. Règle ajoutée : un sentier de plus de 400 km (hors שביל ישראל) est retiré et noté dans le fichier (`excluded`) ; le contrôle refuse tout fichier qui en contiendrait un.
 - Tests : `npm run test:trails` (8 tests, dont le vrai fichier), `npm run e2e:trails` (14 contrôles, téléphone simulé 390 px, **vraies données**, et aussi avec `TRAILS_FIXTURE=1`) ; `map-layers-browser`, `map-rain-browser`, `gmaps-browser` toujours verts. **Pas vérifié sur un vrai téléphone ; le fond de carte n'est pas visible d'ici.**
-- ⏳ À décider par Lionel : faut-il cacher les sentiers quand on voit tout le pays (beaucoup de traits) et ne les montrer qu'en zoomant ?
+- ✅ Décision de Lionel (2026-12-08) : les sentiers restent visibles à tous les niveaux de zoom, même quand on voit tout le pays.
+- ✅ Fusionné (PR #171) et en ligne : contrôlé sur le site publié (1 815 sentiers, lien direct vers שביל ישראל), dans un navigateur ; pas encore sur un vrai téléphone.
 
 ### 2026-12-08 — ⛰️ Plus de fonds au choix : תבליט, גוגל לוויין, גוגל תבליט (Claude) — branche `ccr-56fc554e-cvo6zm`
 Lionel : « s'il y a d'autres maps aussi ça serait top ; j'aurais adoré la map de שבילים ».
