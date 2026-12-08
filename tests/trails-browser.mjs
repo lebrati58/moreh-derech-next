@@ -46,7 +46,7 @@ ok(await btn.count() === 1 && /🥾/.test(await btn.innerText()) && /שבילי�
 await btn.click(); await page.waitForFunction(() => window.MDTrails().ready, null, { timeout: 30000 });
 ok((await btn.getAttribute('aria-pressed')) === 'true', 'le calque s’allume');
 await page.waitForTimeout(300);
-ok(await page.locator('.leaflet-trails-pane canvas').count() >= 1, 'sentiers dessinés (canvas)');
+ok(await page.locator('.leaflet-trails-pane canvas').count() >= 1 && await page.evaluate(() => window.MDTrails().shown), 'sentiers dessinés (canvas)');
 const n = DATA.trails.length;
 ok(new RegExp('🥾 ' + n + ' שבילים').test(await page.locator('#countPill').innerText()), `compteur : ${n} שבילים`);
 await page.waitForTimeout(400);
@@ -82,7 +82,7 @@ await p2.close();
 // éteindre
 await page.locator('#closeSheet').click().catch(() => {});
 await btn.click(); await page.waitForTimeout(300);
-ok(await page.locator('.leaflet-trails-pane canvas').count() === 0 && await page.locator('#trailsBar').isHidden() && !(await page.evaluate(() => window.MDTrails().sel)), 'calque éteint : sentiers et légende retirés');
+ok(!(await page.evaluate(() => window.MDTrails().shown)) && await page.locator('#trailsBar').isHidden() && !(await page.evaluate(() => window.MDTrails().sel)), 'calque éteint : sentiers et légende retirés');
 await browser.close(); server.close();
 if (errors.length) { console.error('\n' + errors.length + ' échec(s)\n' + errors.join('\n')); process.exit(1); }
 console.log('\nTout est vert.' + (REAL ? '' : ' (sentiers d’essai : navigateur, téléphone simulé, pas un vrai téléphone)'));

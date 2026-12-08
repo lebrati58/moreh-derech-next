@@ -572,7 +572,7 @@ function renderTrailSheet(p){
     +'<p>לפני יציאה לטיול בודקים את השילוט בשטח ומפת סימון שבילים עדכנית, ומבררים אם יש סגירות או אזהרות באזור.</p>','#ffcf5a');
   h+='<p class="foot">שבילים: © תורמי OpenStreetMap (ODbL).'+(dt?' הנתונים עודכנו בתאריך <bdi dir="ltr">'+(+dt[3])+'.'+(+dt[2])+'.'+dt[1]+'</bdi>.':'')+'</p>';
   $('sheetBody').innerHTML=h;$('closeSheet').addEventListener('click',function(){closeSheet();});}
-window.MDTrails=function(){return {on:on('trails'),ready:!!trails,failed:trErr,n:trails?trails.list.length:0,sel:!!trSel};}; // pour les tests
+window.MDTrails=function(){return {on:on('trails'),ready:!!trails,failed:trErr,n:trails?trails.list.length:0,sel:!!trSel,shown:!!(trLayer&&map&&map.hasLayer(trLayer))};}; // pour les tests
 window.MDRain=function(){return {on:on('rain'),ready:!!rain,failed:rainErr,path:rainPath?{n:rainPath._n,done:!!rainPath._done}:null};}; // pour les tests
 function on(k){return !!layers[k];}
 
