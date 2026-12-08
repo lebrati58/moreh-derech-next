@@ -4,18 +4,18 @@
   "scope": "Ten initial guide sites and explicitly associated brochure groups. Not an exhaustive inventory of Israel.",
   "coordinatePolicy": "Published coordinates checked against the named source, not surveyed entrances or safe navigation routes.",
   "coverage": {
-    "groups": 28,
+    "groups": 29,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 41,
-    "sourceCheckedCoordinates": 28,
+    "associatedDocuments": 42,
+    "sourceCheckedCoordinates": 29,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 27,
+    "selectedPassagesChecked": 28,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 28,
+      "brochure": 29,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -111,10 +111,10 @@
       {
         "id": "lower_galilee",
         "label": "הגליל התחתון",
-        "groups": 1,
-        "sourceCheckedCoordinates": 1,
+        "groups": 2,
+        "sourceCheckedCoordinates": 2,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 1
+        "selectedPassagesChecked": 2
       },
       {
         "id": "upper_galilee",
@@ -2172,6 +2172,78 @@
         "text": "הסמן הוא נקודת ייחוס כללית של התל, לא שער הכניסה ולא החניון. נכון לבדיקה מ־7.12.2026, עמוד רט״ג מציין שזהו אתר פתוח, ללא תשלום דמי כניסה, שהכניסה אליו נסגרת שעה לפני שעת הסגירה, ושהסיורים המודרכים במקום אינם דורשים תיאום. ימי הפתיחה שבעלון אינם זהים לאלה שבעמוד הרשמי, ולכן ימים ושעות אינם מובאים כאן: יש לבדוק אותם בעמוד הרשמי לפני היציאה. לפי העלון, הקרקע באתר אינה מפולסת, ויש להצטייד במי שתייה, בנעלי הליכה ובכובע.",
         "source": "https://www.parks.org.il/reserve-park/%d7%aa%d7%9c-%d7%97%d7%91%d7%a8%d7%95%d7%9f/",
         "checkedAt": "2026-12-07"
+      }
+    },
+    {
+      "id": "beit-shearim",
+      "name": "גן לאומי בית שערים",
+      "region": "lower_galilee",
+      "regionLabel": "הגליל התחתון",
+      "regionStatus": "provisional",
+      "primaryDocumentId": "45c1e3f33344",
+      "sources": [
+        {
+          "id": "45c1e3f33344",
+          "role": "primary_document",
+          "associationStatus": "source_identity_checked",
+          "evidence": {
+            "method": "pdf_title_and_extracted_text_checked",
+            "page": 1,
+            "checkedAt": "2026-12-08",
+            "source": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-2.pdf",
+            "pdfSha256": "45c1e3f333446772c75034962cbdaf5d44dbf2c1271459594b8b0d6d5dd33d0d",
+            "retrieval": "official_pdf_downloaded_by_github_workflow_with_inventory_sha256_match",
+            "retrievalNote": "הקובץ הורד מ־parks.org.il ב־8.12.2026 בריצת GitHub Actions (rtg-text-out, ריצה 47978561852; 653,613 בתים, 2 עמודים); טביעת ה־SHA-256 שלו זהה לזו שנרשמה בייבוא הספרייה. מסביבת העבודה נקרא רק הטקסט שחולץ מהקובץ; העמודים לא הוצגו כתמונה."
+          },
+          "driveComparison": {
+            "status": "not_compared_brochure_only_inside_library_zip",
+            "checkedAt": "2026-12-08",
+            "scope": "course_documents_read_for_contradictions_only"
+          },
+          "title": "דפדפת גן הלאומי בית שערים",
+          "type": "brochure",
+          "language": "he",
+          "pages": 2,
+          "url": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-2.pdf",
+          "structured": true
+        }
+      ],
+      "contentStatus": "selected_passages_checked",
+      "fullyAudited": false,
+      "contentReview": {
+        "scope": "five_facts_one_tip_three_stations_three_answers_only",
+        "method": "manual_read_of_extracted_official_pdf_text",
+        "checkedAt": "2026-12-08",
+        "pages": [
+          1,
+          2
+        ],
+        "pageNumbering": "pdf_file_pages",
+        "note": "נבדקו חמש נקודות ידע, עצת הדרכה אחת, שלוש תחנות ושלושה תרגילי חזרה שנוסחו לפי עמודי PDF 1–2 של העלון. הבדיקה נעשתה מול הטקסט שחולץ מהקובץ הרשמי, לא מול העמודים המעוצבים; שמות התחנות ומספריהן לקוחים מתיאור מסלול הסיור שבעמוד 2. אלה תרגילים חדשים המבוססים על המסמך, לא שאלות מבחן מקוריות. שני מסמכי הקורס על בית שערים (סיכום הסיור וסיכום הלימוד) נקראו להשוואה: הם תואמים את שתי ההשערות על מקור השם, את מעבר הסנהדרין משפרעם לבית שערים, את ההכרזה של אונסקו בשנת 2015, את שלושת השמות שבכתובות מערה 14, את הקבר הכפול החצוב ברצפה ואת עיטורי בעלי החיים שעל הארונות במערה 20. פרטים שהמסמכים חלוקים עליהם הושמטו: היכן נחתמה המשנה, כיצד התגלה האתר בידי אלכסנדר זייד, מה עלה בגורל רוצחו, ותיארוך גוש הזכוכית שבמערת המוזיאון. מידות המערות, מספר הארונות, מספר כתובות הקבר, שנת פטירתו של רבי יהודה הנשיא ומספר שנותיו בציפורי לא נלקחו, כי בטקסט המחולץ מקום המספרים בשורה אינו בטוח. חורבן בית שערים לא נכלל: העלון מתארך אותו לאמצע המאה ה־4, והקורס מפרט שני אירועים. שעות ההדרכה, מספרי הטלפון ותנאי הביקור שבעלון לא נלקחו כעובדות. השיוך לגליל התחתון הוא ראשוני (לפי חלוקת האזורים של המשחק ושל הקורס) ואינו בדיקת גבול גיאוגרפי. יתר העלון לא נבדק במלואו."
+      },
+      "coordinate": {
+        "lat": 32.70222,
+        "lon": 35.12694,
+        "status": "published_source_checked",
+        "source": "https://en.wikipedia.org/wiki/Beit_She%27arim_necropolis",
+        "evidence": "32.70222222; 35.12694444 — ויקינתונים Q830805 (P625), הערך ״Beit She'arim necropolis״; הנתון נשלף ב־26.10.2026 למודל התלת־ממדי של המשחק (public/sites3d/beitshearim/geo.json)",
+        "checkedAt": "2026-10-26",
+        "purpose": "site_reference_not_entrance",
+        "label": "בית שערים — נקודת ייחוס כללית של הנקרופוליס",
+        "referenceKind": "site",
+        "identitySource": "https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%a9%d7%a2%d7%a8%d7%99%d7%9d/",
+        "identityDocument": {
+          "id": "45c1e3f33344",
+          "page": 2,
+          "section": "תיאור מסלול הסיור במערות"
+        },
+        "identityEvidence": "זהות המקום נבדקה מול הטקסט של העלון הרשמי. הקואורדינטות הן אלה שכבר נשמרו במשחק מוויקינתונים ב־26.10.2026; עמוד ויקיפדיה לא נפתח מחדש ב־8.12.2026 (כלי קריאת הרשת לא היה זמין בריצה האוטומטית). המקור אינו מציין לאיזו נקודה בנקרופוליס מתייחסות הקואורדינטות. אין אימות כניסה, חניה או מסלול."
+      },
+      "officialSite": "https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%a9%d7%a2%d7%a8%d7%99%d7%9d/",
+      "practicalNotice": {
+        "text": "הסמן הוא נקודת ייחוס כללית של הנקרופוליס, לא שער הכניסה ולא החניון. עמוד רט״ג לא נקרא בבדיקה מ־8.12.2026 (כלי קריאת הרשת לא היה זמין), ולכן שעות, מחירים ותנאי ביקור אינם מובאים כאן: יש לבדוק אותם בעמוד הרשמי של הגן הלאומי לפני היציאה. לפי כללי ההתנהגות שבעלון: ההליכה מותרת בשבילים המסומנים בלבד, אין להיכנס למקומות שטרם הוכשרו לביקור, יש בשטח סכנה של בורות מים פתוחים, ובחורף ובעונות המעבר יש חשש מהחלקה. לפי העלון, הביקור במתחם מערות המנורה אפשרי רק בליווי מדריך של רשות הטבע והגנים ובתיאום מראש; גם את זה יש לוודא בעמוד הרשמי.",
+        "source": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-2.pdf",
+        "checkedAt": "2026-12-08"
       }
     }
   ]

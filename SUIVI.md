@@ -797,6 +797,14 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - ⚠️ Le point de la carte (31.52509, 35.10222) vient de Wikidata, déjà dans le dépôt depuis le 25 novembre ; il n'a pas pu être relu aujourd'hui (Wikipédia en hébreu inaccessible). Jours d'ouverture non publiés : la brochure et la page officielle ne disent pas la même chose.
 - Couverture du module : 28 lieux, 27 sélections partielles, 0 audit intégral ; 41/102 sources prioritaires. Carte : 24 lieux avec leur propre fiche, 22 écartés, 0 restant.
 - Tests רט״ג : 48/48. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 8 décembre 2026 (1er passage) — 🌿 Fiche רט״ג : בית שערים (Claude, branche `claude/rtg-quotidien`, PR #165 non fusionnée)
+- ✅ גן לאומי בית שערים : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 8 décembre, SHA-256 de l'inventaire). **Lu sur le texte extrait seulement, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ La brochure est reliée à la main au lieu « בית שערים — הנקרופוליס » du jeu : le calque רט״ג de la carte passe de 46 à 47 lieux. À dire par Lionel si ce marqueur ne convient pas.
+- ⏳ Écarté, à trancher par Lionel : où la Mishna a été close (ציפורי selon la brochure, בית שערים selon le résumé du cours) ; comment Zaïd a découvert le site (brèche dans une grotte selon la brochure, chapiteau trouvé en creusant selon le cours) ; date du bloc de verre (IXe siècle selon la brochure, VIIe selon le cours).
+- ⚠️ Ni la page officielle ni le point de la carte (valeur Wikidata du dépôt, 26 octobre) n'ont pu être relus : l'outil de lecture web n'a pas répondu pendant le passage automatique. La fiche ne donne ni horaire ni tarif.
+- Écarté sans fiche : « בטיחה פלאייר » (annonce d'une page, pas une brochure de visite).
+- Couverture du module : 29 lieux, 28 sélections partielles, 0 audit intégral ; 42/102 sources prioritaires.
+- Tests רט״ג : 49/49. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglet résumé). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
 ## 3. À faire / idées (par priorité)
 

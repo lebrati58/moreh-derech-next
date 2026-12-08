@@ -11,6 +11,7 @@ Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la 
 | Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
 | --- | --- | --- | --- | --- | --- |
 | 7 décembre 2026 (5e passage) | אתר ארכיאולוגי תל חברון (תל רומיידה) (pas de lieu propre sur la carte ; la fiche apparaît sous `exam:judea_samaria:machpela` par un lien automatique) | `rtg-sites.html#/s/tel-hebron` · `content/rtg/facts/0be4807f5402.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/03/tel-hebron.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%aa%d7%9c-%d7%97%d7%91%d7%a8%d7%95%d7%9f/) | 1 et 2 (PDF de 2 pages) | `0be4807f54028f0b4e58dc09513d045d8bd492a457fe9d08d5030698dea779b1` (495 266 octets) |
+| 8 décembre 2026 (1er passage) | גן לאומי בית שערים (carte : nouveau marqueur `exam:lower_galilee:beit_shearim_necropolis`) | `rtg-sites.html#/s/beit-shearim` · `content/rtg/facts/45c1e3f33344.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2017/08/brochure-2.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%a9%d7%a2%d7%a8%d7%99%d7%9d/) | 1 et 2 (PDF de 2 pages) | `45c1e3f333446772c75034962cbdaf5d44dbf2c1271459594b8b0d6d5dd33d0d` (653 613 octets) |
 
 ## Lieux déjà en ligne (PR #156, fusionnée le 7 décembre 2026)
 
@@ -432,6 +433,70 @@ Non repris non plus :
 
 Sélection partielle : les pressoirs, l'huilerie, l'atelier de potier, la muraille israélite et l'histoire des fouilles ne sont pas contrôlés. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Le point de la carte n'a pas été relu à sa source aujourd'hui.
 
+## 8 décembre 2026, 1er passage — בית שערים
+
+Passage automatique du 8 décembre 2026, vers 03 h 36 UTC. La PR #165 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments` (voir « Suite »).
+- **בטיחה פלאייר** (`523e7810c433`) : lu en entier (texte extrait). C'est une annonce d'une page : la réserve de הבטיחה a été déclarée au printemps 2021, suivie des interdictions (feu, pêche, navigation, nuit) et d'une liste de quatre sentiers en une ligne chacun. Pas d'histoire, pas de stations, pas de quoi écrire cinq repères. **Écarté**, rien n'a été écrit (voir « Lieux sans source officielle »).
+- Le suivant, **בית שערים** (`45c1e3f33344`, « דפדפת גן הלאומי בית שערים »), est une brochure de deux pages dont le parc est le sujet.
+- **Nouveau marqueur sur la carte.** Le jeu a deux lieux pour בית שערים (« הנקרופוליס » et « גבעת העיר »), mais la brochure n'était reliée à aucun. Elle est maintenant reliée à la main au lieu « בית שערים — הנקרופוליס (עיר המתים) » : le calque רט״ג de la carte passe de 46 à 47 lieux. Le lieu « גבעת העיר » n'est pas relié (la fiche ne traite que les grottes). **À dire par Lionel si ce marqueur ne convient pas.**
+- L'édition anglaise (`450d9885d25b`) n'a pas été lue et n'est pas une source de la fiche.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session (essai du jour : 403). La brochure en hébreu n'est pas dans le Drive en fichier séparé (seulement dans `RTG_Partie_12_sur_14.zip` ; le Drive n'a en fichier séparé que l'édition anglaise).
+- Moyen utilisé : `rtg-text-out` ([exécution 47978561852](https://github.com/lebrati58/moreh-derech-next/actions/runs/47978561852), 8 décembre 2026) : PDF téléchargé depuis parks.org.il, 653 613 octets, 2 pages, SHA-256 identique à l'inventaire. La même exécution a sorti les textes de בטיחה, אשכול, בית אלפא et ארבל (SHA-256 identiques à l'inventaire), réutilisables aux prochains passages.
+- **Limite de lecture :** seul le texte extrait a été lu ; les pages n'ont **pas été vues en image** (méthode `manual_read_of_extracted_official_pdf_text`). Les phrases sont dans l'ordre, mais les nombres sont déplacés sur leur ligne. Aucune dimension ni aucun décompte n'a donc été retenu ; les seuls nombres publiés sont les IIe–IIIe siècles, 2015 (deux fois dans la brochure) et les numéros des grottes 14 et 20 (confirmés par le cours).
+- Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans le texte de leur page (espaces et retours à la ligne ramenés à un seul espace).
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Nom : deux hypothèses (« היו שסברו » les portes de la muraille, « אחרים שיערו » les champs d'orge) ; centre de Torah grâce à רבי יהודה הנשיא, chef du Sanhédrin (fin IIe – début IIIe siècle) ; il transfère son בית מדרש et le Sanhédrin de שפרעם ; domaines reçus des Romains en métayage, dont un à בית שערים ; **« כנראה »** la raison de son choix d'y être enterré | 1 | « שלו ואת הסנהדרין משפרעם לבית שערים » |
+| Après son enterrement, le cimetière devient un lieu saint : proximité de « רבי » et interdiction faite aux Juifs d'être enterrés à Jérusalem ; morts venus de תדמור, de la côte phénicienne, de חמיאר au Yémen ; inscriptions surtout en grec, le reste en hébreu, araméen et palmyrénien ; UNESCO 2015 | 1 | « שהשלטון אסר על יהודים להיקבר בירושלים » |
+| Les grottes : cour ouverte, façade d'inspiration classique, portes de pierre sur gonds, salles souterraines (auges, כוכים, « עמוקות », sarcophages) ; symboles juifs gravés (menorah, loulav, étrog, pelle, chofar, arche) | 1 | « קנים, לולב, אתרוג, מחתה, שופר וארון קודש » |
+| Grotte 14 : cour, grotte et bâtiment supérieur ; trois ouvertures et trois arcs ; noms רבי שמעון, רבי גמליאל, אנינא ; double tombe creusée dans le sol, sans inscription, conforme à sa volonté d'être enterré en terre ; **« בסבירות רבה »** sa grotte funéraire | 2 | « מעידים בסבירות רבה שזו מערת הקבורה של » |
+| Grotte 20 (מערת הארונות) : façade à trois arcs ; vingt sarcophages décorés, surtout d'animaux ; « אם כל המנורות », conservée par רט״ג et רשות העתיקות | 2 | « מעולם החי, ובהם ראשי פרים, עיטים, אריות, ציפורים ודגים » |
+| Conseil : la visite part de כיכר המידע, près de la maquette de la bourgade ; y expliquer les numéros et les noms des grottes | 1 | « הסיור מתחיל בכיכר המידע, ליד הדגם של העיירה הקדומה בית שערים » |
+
+Stations (noms du parcours décrit page 2) : מערת רבי יהודה הנשיא (14) ; מערת הארונות (20) ; מערת המוזיאון (28). Les trois exercices s'appuient sur les repères 1, 2 et 4.
+
+### Comparaison avec le cours (Drive)
+
+Deux documents du dossier « סיור 16- בית שערים, ציפורי » ont été lus : `20260827 סיור 16 גליל תחתון בית שערים.docx` (notes du cours) et `בית שערים סיכום.docx` (résumé). Ils concordent sur les deux hypothèses du nom, l'ordre שפרעם → בית שערים du Sanhédrin, l'UNESCO en 2015, les trois noms de la grotte 14, la double tombe creusée dans le sol, les bancs au-dessus, les animaux sur les sarcophages de la grotte 20. Leurs textes ne sont pas versionnés.
+
+**Faits écartés parce que les documents se contredisent :**
+
+- **Où la Mishna a été close.** Brochure : à ציפורי. Résumé du cours : à בית שערים. Rien n'est publié. **À trancher par Lionel.**
+- **Comment Alexandre Zaïd a découvert le site.** Brochure : en 1936, par une brèche dans une grotte (מערת הגיהינום). Cours (et fiches du jeu) : en creusant sur la colline, un chapiteau et une plaque de marbre. Non publié. **À trancher par Lionel.**
+- **Le meurtrier de Zaïd.** Brochure : pris par le Palmah, jugé par un tribunal de campagne et exécuté. Résumé du cours : éliminé en 1942 par une équipe de la Haganah. Non publié.
+- **Date du bloc de verre** (מערת המוזיאון). Brochure : IXe siècle. Résumé du cours : VIIe siècle. Les deux disent « début de l'époque musulmane » ; le bloc n'est pas dans les repères. **À trancher par Lionel.**
+- **Fin de בית שערים.** Brochure : détruite et incendiée au milieu du IVe siècle. Cours : deux événements (révolte de Gallus, 352 ou 353 selon le document, puis séisme de 363). Non publié.
+
+Non repris non plus : l'année de la mort de רבי et ses années à ציפורי, le nombre d'inscriptions, de sarcophages et de places, toutes les dimensions (nombres déplacés dans le texte extrait) ; la citation du Talmud ; ברניקי ; l'histoire des fouilles ; מערות המנורה et le « סליק » ; la colline (basilique, statue) ; les heures des visites guidées et les téléphones.
+
+### Carte et conditions pratiques
+
+- Point de référence : 32.70222, 35.12694 — [Beit She'arim necropolis](https://en.wikipedia.org/wiki/Beit_She%27arim_necropolis) (Wikidata Q830805). **Ce point n'a pas été relu aujourd'hui** : l'outil de lecture web n'a pas répondu pendant ce passage automatique. La valeur est celle que le dépôt a récupérée le 26 octobre 2026 pour le modèle 3D (`public/sites3d/beitshearim/geo.json`) ; c'est aussi le point du lieu dans le jeu. La fiche porte cette date. Ce n'est ni l'entrée ni le parking.
+- Région : הגליל התחתון, classement **provisoire** (`regionStatus: provisional`) : la brochure situe le lieu entre le Carmel et les collines de Basse-Galilée ; le jeu et le cours le rangent en Basse-Galilée. Le classement automatique du document (« גליל וגולן ») n'est ni confirmé ni corrigé.
+- **La page RTG n'a pas été lue à ce passage** (même raison). La fiche le dit, ne donne ni horaire ni tarif, et renvoie à la page officielle. Elle reprend seulement les règles de la brochure (sentiers balisés, citernes ouvertes, risque de glissade) et, « לפי העלון », la visite de מערות המנורה avec guide et sur rendez-vous, à vérifier sur la page officielle.
+
+### Vérifications
+
+- Tests רט״ג : 49 sur 49, dont un nouveau test pour ce lieu. Compteurs : 29 lieux, 42 documents associés, 38 fichiers de faits, 259 exercices, 102 documents prioritaires ; 2 sélections en Basse-Galilée ; 47 lieux dans le calque de la carte.
+- `npm test` : 249 réussis, 53 en échec. Les 53 demandent PostgreSQL, absent de la session (`connect ENOENT /var/tmp/.s.PGSQL.5433`) : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu (onglet résumé, vue en capture) et page du document. Pas de défilement horizontal, aucune erreur JavaScript (des chargements réseau externes échouent dans la session, et un fichier introuvable, non identifié, est signalé par la console). Les onglets guide et entraînement n'ont pas été ouverts à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur le texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout le repère 4 (les trois noms de la grotte 14, dont le texte est coupé entre deux colonnes). Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Ni le point de la carte ni la page officielle n'ont été relus aujourd'hui.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
@@ -458,9 +523,10 @@ Sélection partielle : les pressoirs, l'huilerie, l'atelier de potier, la murail
 | 7 décembre 2026 | סוסיתא (היפוס) (`exam:golan_south:hippos`) | Le parc est un site de רט״ג, mais la bibliothèque n'a ni brochure ni guide à son sujet. La carte illustrée (`c57830c6b701`, plus de 10 Mo, non téléchargeable par le connecteur Drive) a été lue par l'aperçu texte du Drive : elle ne contient que des noms de lieux (פורום, בזיליקה, אודאון, קתדרלה…), aucune phrase dont tirer un fait. L'autre document (recueil d'études) ne fait que mentionner le lieu. Rien n'a été écrit. Si Lionel a la brochure de סוסיתא, il suffit de l'ajouter à la bibliothèque. |
 | 7 décembre 2026 | זכרון יעקב (`tour:road67:s11`) | Étape de trajet, pas un site de רט״ג. Seul document : un plan de cours sur la biodiversité, mention en page 9. Rien n'a été écrit. |
 | 7 décembre 2026 | תצפית מעלה לבונה (`exam:judea_samaria:maale_levona`) | Pas un site de רט״ג. Seul document : le recueil d'articles sur נבי סמואל, mention en page 51. Rien n'a été écrit. |
+| 8 décembre 2026 | שמורת טבע הבטיחה (hors carte ; `523e7810c433`, « בטיחה פלאייר ») | Lu en entier (texte extrait, PDF au SHA-256 de l'inventaire). C'est une annonce d'une page (déclaration de la réserve en 2021, interdictions, quatre sentiers en une ligne chacun), pas une brochure de visite : ni histoire ni stations, pas de quoi écrire cinq repères. Rien n'a été écrit. |
 
 ## Suite
 
 **La carte est épuisée** : sur 46 lieux, 24 ont leur propre fiche, 22 sont écartés (dont מערת המכפלה, sous lequel la carte affiche la fiche de תל חברון). Aucun ne reste à examiner.
 
-Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Dans l'ordre : בטיחה (פלאייר, `523e7810c433` : vérifier d'abord que c'est bien une brochure de lieu), בית שערים (`45c1e3f33344`), אשכול – פארק הבשור (`413d75c28ab3`), בית אלפא (`5b4c68359f9f`), ארבל (`87008ee28bf6`), חורשת טל, ירקון (`4168d3fc3933` : le lieu מקורות הירקון a déjà une fiche, vérifier si c'est le même), כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement).
+Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait). Dans l'ordre, ensuite : אשכול – פארק הבשור (`413d75c28ab3`), בית אלפא (`5b4c68359f9f`), ארבל (`87008ee28bf6`), חורשת טל, ירקון (`4168d3fc3933` : le lieu מקורות הירקון a déjà une fiche, vérifier si c'est le même), כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive (pour אשכול, בית אלפא et ארבל, le texte est déjà sorti dans l'[exécution 47978561852](https://github.com/lebrati58/moreh-derech-next/actions/runs/47978561852)) : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement).
