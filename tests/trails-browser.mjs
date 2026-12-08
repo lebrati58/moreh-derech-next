@@ -66,8 +66,12 @@ const xy = await page.evaluate(async t => {
 await page.mouse.click(xy.x, xy.y); await page.waitForFunction(() => window.MDTrails().sel, null, { timeout: 5000 }).catch(() => {});
 const title = await page.locator('#sheetTitle').innerText().catch(() => '');
 ok(await page.evaluate(() => window.MDTrails().sel), 'toucher un sentier : il est surligné en jaune');
-ok(title === (pick.n || ''), `fiche : titre « ${title} »`);
-ok(new RegExp('^#p=trail(%3A|:)' + pick.id + '$').test(await page.evaluate(() => location.hash)), 'adresse du sentier dans le lien');
+// plusieurs sentiers peuvent passer au même endroit : on vérifie que la fiche ouverte correspond au sentier du lien
+const hid = +((/^#p=trail(?:%3A|:)(\d+)$/.exec(await page.evaluate(() => location.hash)) || [])[1]), opened = DATA.trails.find(t => t.id === hid);
+ok(!!opened, 'adresse du sentier dans le lien');
+const HEC = { red: 'אדום', blue: 'כחול', green: 'ירוק', black: 'שחור', orange: 'כתום', purple: 'סגול', yellow: 'צהוב' };
+const want = opened ? (opened.n || (opened.c === 'int' ? 'שביל ישראל' : opened.c === 'other' ? 'שביל מסומן' : 'שביל מסומן ' + HEC[opened.c])) : '?';
+ok(title === want, `fiche du sentier touché : « ${title} »${opened && opened.id !== pick.id ? ' (un autre sentier passe au même endroit)' : ''}`);
 const body = await page.locator('#sheetBody').innerText();
 ok(/לא מידע בדוק/.test(body) && /OpenStreetMap/.test(body) && /צבע הסימון/.test(body), 'fiche : couleur, « לא מידע בדוק », source OpenStreetMap');
 ok(!/[A-Za-z]/.test(((await page.locator('#sheetHead').innerText()) + body).replace(/OpenStreetMap|ODbL/g, '')), 'fiche en hébreu seulement');
@@ -75,9 +79,9 @@ await page.waitForTimeout(700); await page.screenshot({ path: `${OUT}/trails-fic
 // lien direct
 const p2 = await ctx.newPage(); p2.on('pageerror', e => errors.push('pageerror: ' + e.message));
 await p2.route(/arcgisonline|openstreetmap|googleapis/, r => r.abort());
-await p2.goto(base + 'map.html?mode=guided#p=trail:' + pick.id);
+await p2.goto(base + 'map.html?mode=guided#p=trail:' + hid);
 await p2.waitForFunction(() => document.getElementById('sheetTitle') && window.MDTrails && window.MDTrails().sel, null, { timeout: 30000 }).catch(() => {});
-ok((await p2.locator('#layers [data-layer="trails"]').getAttribute('aria-pressed')) === 'true' && (await p2.locator('#sheetTitle').innerText().catch(() => '')) === (pick.n || ''), 'lien direct : le calque s’allume et la fiche du sentier s’ouvre');
+ok((await p2.locator('#layers [data-layer="trails"]').getAttribute('aria-pressed')) === 'true' && (await p2.locator('#sheetTitle').innerText().catch(() => '')) === want, 'lien direct : le calque s’allume et la fiche du sentier s’ouvre');
 await p2.close();
 // éteindre
 await page.locator('#closeSheet').click().catch(() => {});
