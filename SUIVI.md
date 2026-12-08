@@ -32,6 +32,12 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-08 — « נחלות השבטים » : comparaison avec une vidéo et sources du Tanakh (branche `claude/tribus-sources`)
+- Lionel a envoyé une vidéo (היסטוריה בקטנה, « 12 שבטים, ארץ אחת », d'après יהושע יג–יט). Notre étape `tribes` de « מסע בני ישראל » a le même partage : 2,5 tribus à l'est, Juda avec Siméon dedans, Benjamin, Éphraïm, Manassé, Issacar, Zabulon, Asher, Nephtali, Dan sur la côte puis à Laïsh, Lévi sans territoire.
+- Sources de l'étape : 22 liens Sefaria, un par tribu (יהושע יג–יט), plus במדבר כו / לב / לד, יהושע כא (villes des Lévites) et שופטים יח.
+- Petit trou comblé entre Zabulon, Manassé et Issacar (un sommet ajouté à Zabulon). SW v169.
+- Testé : `kingdoms.test.mjs` (6) et `e2e:kingdoms` en navigateur. Pas vérifié sur un vrai téléphone.
+
 ### 2026-12-08 — ⛰️ Plus de fonds au choix : תבליט, גוגל לוויין, גוגל תבליט (Claude) — branche `ccr-56fc554e-cvo6zm`
 Lionel : « s'il y a d'autres maps aussi ça serait top ; j'aurais adoré la map de שבילים ».
 - Le choix « סוג מפה » a maintenant **6 fonds**, en deux colonnes : sans clé 🛰️ לוויין · 🗺️ מפה פשוטה · ⛰️ **תבליט** (Esri « World Terrain Base » : relief et couleurs du terrain, sans aucun nom, niveau natif 13) ; avec la clé Google 🌍 מפת גוגל · **גוגל לוויין** · **גוגל תבליט** (types `satellite` et `terrain`, tous les textes de Google masqués). Même choix sur toutes les cartes.
