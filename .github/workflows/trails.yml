@@ -1,0 +1,62 @@
+name: Calque 🥾 שבילים מסומנים (OpenStreetMap)
+# Robot de données : construit public/trails/trails.json (sentiers balisés d'OpenStreetMap, couleur du marquage) le 5 de chaque mois,
+# quand son outil change (toute branche), ou à la main. Overpass n'est pas joignable depuis l'environnement de travail.
+# Rien n'est publié sans contrôle (tools/trails-model.mjs → auditTrails : nombre de sentiers, שביל ישראל ≥ 700 km, 4 couleurs principales,
+# noms en hébreu seulement, aucun point hors zone, poids). Données refusées = anciennes données gardées, robot en rouge.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 3 5 * *'   # le 5 de chaque mois (UTC)
+  push:
+    paths:
+      - tools/build-trails.mjs
+      - tools/trails-model.mjs
+      - .github/workflows/trails.yml
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: trails-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Construire (Overpass, calcul, contrôle)
+        id: build
+        shell: bash
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          node --max-old-space-size=6000 tools/build-trails.mjs 2>&1 | tee /tmp/trails.log
+      - name: Résumé
+        if: always()
+        run: tail -4 /tmp/trails.log | while IFS= read -r l; do echo "::notice title=trails::$l"; done
+      - name: Tests
+        id: guard
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: node --test tests/trails.test.mjs
+      - name: Commit
+        if: steps.build.outcome == 'success' && steps.guard.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/trails/trails.json
+          git diff --cached --quiet || git commit -m "data(trails): שבילים מסומנים (OpenStreetMap)"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Déployer (main)
+        if: steps.build.outcome == 'success' && steps.guard.outcome == 'success' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+      - name: Données refusées (les anciennes restent en place)
+        if: steps.build.outcome != 'success' || steps.guard.outcome != 'success'
+        run: |
+          echo "::error title=trails::Nouvelles données refusées : rien n'a été publié. Voir le résumé du robot."
+          exit 1
