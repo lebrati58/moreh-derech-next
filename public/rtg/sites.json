@@ -4,18 +4,18 @@
   "scope": "Ten initial guide sites and explicitly associated brochure groups. Not an exhaustive inventory of Israel.",
   "coordinatePolicy": "Published coordinates checked against the named source, not surveyed entrances or safe navigation routes.",
   "coverage": {
-    "groups": 29,
+    "groups": 30,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 42,
-    "sourceCheckedCoordinates": 29,
+    "associatedDocuments": 43,
+    "sourceCheckedCoordinates": 30,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 28,
+    "selectedPassagesChecked": 29,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 29,
+      "brochure": 30,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -79,10 +79,10 @@
       {
         "id": "negev",
         "label": "הנגב הצפוני",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "judea_samaria",
@@ -2243,6 +2243,78 @@
       "practicalNotice": {
         "text": "הסמן הוא נקודת ייחוס כללית של הנקרופוליס, לא שער הכניסה ולא החניון. עמוד רט״ג לא נקרא בבדיקה מ־8.12.2026 (כלי קריאת הרשת לא היה זמין), ולכן שעות, מחירים ותנאי ביקור אינם מובאים כאן: יש לבדוק אותם בעמוד הרשמי של הגן הלאומי לפני היציאה. לפי כללי ההתנהגות שבעלון: ההליכה מותרת בשבילים המסומנים בלבד, אין להיכנס למקומות שטרם הוכשרו לביקור, יש בשטח סכנה של בורות מים פתוחים, ובחורף ובעונות המעבר יש חשש מהחלקה. לפי העלון, הביקור במתחם מערות המנורה אפשרי רק בליווי מדריך של רשות הטבע והגנים ובתיאום מראש; גם את זה יש לוודא בעמוד הרשמי.",
         "source": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-2.pdf",
+        "checkedAt": "2026-12-08"
+      }
+    },
+    {
+      "id": "eshkol",
+      "name": "גן לאומי פארק הבשור (אשכול)",
+      "region": "negev",
+      "regionLabel": "הנגב הצפוני",
+      "regionStatus": "provisional",
+      "primaryDocumentId": "413d75c28ab3",
+      "sources": [
+        {
+          "id": "413d75c28ab3",
+          "role": "primary_document",
+          "associationStatus": "source_identity_checked",
+          "evidence": {
+            "method": "pdf_title_and_extracted_text_checked",
+            "page": 1,
+            "checkedAt": "2026-12-08",
+            "source": "https://static.parks.org.il/wp-content/uploads/2021/04/eshkol-heb.pdf",
+            "pdfSha256": "413d75c28ab3c9ec2c8f862a864df0816fc73d63508b482f9b0bea42149c43b7",
+            "retrieval": "official_pdf_downloaded_by_github_workflow_with_inventory_sha256_match",
+            "retrievalNote": "הקובץ הורד מ־parks.org.il ב־8.12.2026 בריצת GitHub Actions (rtg-text-out, ריצה 48002875423; 445,603 בתים, 2 עמודים); טביעת ה־SHA-256 שלו זהה לזו שנרשמה בייבוא הספרייה. מסביבת העבודה נקרא רק טקסט שחולץ מהקובץ, בשתי צורות: הטקסט הגולמי, וטקסט שסודר לפי מיקום האותיות בעמוד (שורה אחר שורה, מימין לשמאל). העמודים לא הוצגו כתמונה."
+          },
+          "driveComparison": {
+            "status": "not_compared_brochure_only_inside_library_zip",
+            "checkedAt": "2026-12-08",
+            "scope": "course_documents_read_for_contradictions_only"
+          },
+          "title": "דפדפת גן לאומי אשכול - פארק הבשור",
+          "type": "brochure",
+          "language": "he",
+          "pages": 2,
+          "url": "https://static.parks.org.il/wp-content/uploads/2021/04/eshkol-heb.pdf",
+          "structured": true
+        }
+      ],
+      "contentStatus": "selected_passages_checked",
+      "fullyAudited": false,
+      "contentReview": {
+        "scope": "five_facts_one_tip_three_stations_three_answers_only",
+        "method": "manual_read_of_extracted_official_pdf_text",
+        "checkedAt": "2026-12-08",
+        "pages": [
+          1,
+          2
+        ],
+        "pageNumbering": "pdf_file_pages",
+        "note": "נבדקו חמש נקודות ידע, עצת הדרכה אחת, שלוש תחנות ושלושה תרגילי חזרה שנוסחו לפי עמודי PDF 1–2 של העלון. הבדיקה נעשתה מול טקסט שחולץ מהקובץ הרשמי, לא מול העמודים המעוצבים. בטקסט הגולמי המילים מפוצלות והספרות אינן במקומן, ולכן נקרא גם טקסט שסודר לפי מיקום האותיות בעמוד; המספרים שבדף (1917, 31 באוקטובר, 561, כ־200 מטר, כ־15 מטרים, ארבע שכבות, תשע שורות וחמישה מדליונים) נלקחו ממנו. כל ציטוט נמצא בטקסט המסודר של עמודו; שם התחנה ״אתר עין בשור״ נמצא בטקסט הגולמי (בטקסט המסודר יש רווח מיותר בכותרת). שמות התחנות לקוחים מהפרק ״מה רואים?״ שבעמוד 2. אלה תרגילים חדשים המבוססים על המסמך, לא שאלות מבחן מקוריות. בחומרי הקורס לא נמצא מסמך על פארק הבשור; סיכום הסיור בעיר באר שבע נקרא להשוואה, והוא תואם את כיבוש באר שבע בידי הבריטים בשנת 1917. לא נלקחו: נתוני הנחל (אורך, שטח אגן הניקוז), שטח הגן, מספר עצי התמר, שפיעת המעיין, מליחות המים והטמפרטורה שלהם, טווחי השנים של תקופות הברונזה, קרב דתין, השערת המלריה, המאגר הבריטי, גשר הרכבת, החי והצומח, דרך הבשור, פסיפס בית הכנסת מעון, מספרי הכבישים והשירותים בגן. השיוך לנגב הצפוני הוא ראשוני: העלון ממקם את הגן בנגב המערבי, ובחלוקת האזורים של המשחק אין אזור כזה. יתר העלון לא נבדק במלואו."
+      },
+      "coordinate": {
+        "lat": 31.30807,
+        "lon": 34.4895,
+        "status": "published_source_checked",
+        "source": "https://en.wikipedia.org/wiki/Eshkol_National_Park",
+        "evidence": "31°18′29.05″N 34°29′22.19″E (31.3080694; 34.4894972) — הערך ״Eshkol National Park״; נקרא ב־8.12.2026 מעותק שמור של העמוד מ־4.9.2026",
+        "checkedAt": "2026-12-08",
+        "purpose": "site_reference_not_entrance",
+        "label": "פארק הבשור (אשכול) — נקודת ייחוס כללית",
+        "referenceKind": "site",
+        "identitySource": "https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%94%d7%91%d7%a9%d7%95%d7%a8-%d7%a4%d7%90%d7%a8%d7%a7-%d7%90%d7%a9%d7%9b%d7%95%d7%9c/",
+        "identityDocument": {
+          "id": "413d75c28ab3",
+          "page": 1,
+          "section": "ברוכים הבאים לגן לאומי פארק הבשור (אשכול)"
+        },
+        "identityEvidence": "זהות המקום נבדקה מול הטקסט של העלון הרשמי: לפי הערך בוויקיפדיה, במרכז הגן נמצא המעיין עין הבשור (עין שלאלה), כמו בעלון. המקור אינו מציין לאיזו נקודה בגן מתייחסות הקואורדינטות. אין אימות כניסה, חניה או מסלול."
+      },
+      "officialSite": "https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%94%d7%91%d7%a9%d7%95%d7%a8-%d7%a4%d7%90%d7%a8%d7%a7-%d7%90%d7%a9%d7%9b%d7%95%d7%9c/",
+      "practicalNotice": {
+        "text": "הסמן הוא נקודת ייחוס כללית של הגן, לא שער הכניסה ולא החניון. עמוד רט״ג לא נקרא בבדיקה מ־8.12.2026 (כלי קריאת הרשת לא היה זמין בריצה האוטומטית), ולכן שעות, מחירים ותנאי ביקור אינם מובאים כאן: יש לבדוק אותם בעמוד הרשמי של הגן הלאומי לפני היציאה. לפי כללי ההתנהגות שבעלון: בחורף ובעונות המעבר יש סכנת שיטפונות, יש לעקוב אחרי תחזית מזג האוויר, ובמזג אוויר מעונן אין ללכת באפיקי נחלים או לחצות אותם; הקפיצה למים אסורה, והרחצה על אחריות המתרחץ בלבד; הבערת אש מותרת רק במקומות המאושרים לכך.",
+        "source": "https://static.parks.org.il/wp-content/uploads/2021/04/eshkol-heb.pdf",
         "checkedAt": "2026-12-08"
       }
     }

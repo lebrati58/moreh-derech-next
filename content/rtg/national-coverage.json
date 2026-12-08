@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 29,
+    "groups": 30,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 42,
-    "sourceCheckedCoordinates": 29,
+    "associatedDocuments": 43,
+    "sourceCheckedCoordinates": 30,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 28,
+    "selectedPassagesChecked": 29,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 29,
+      "brochure": 30,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -76,10 +76,10 @@
       {
         "id": "negev",
         "label": "הנגב הצפוני",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "judea_samaria",
@@ -151,8 +151,8 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 38,
-    "documentsLinkedToGame": 198,
+    "documentsWithStructuredContent": 39,
+    "documentsLinkedToGame": 197,
     "registryEntries": 47,
     "auditedSiteEntries": 0,
     "documentsByType": {
@@ -370,7 +370,6 @@
       "regionLabel": "הנגב הצפוני",
       "sourceDocumentIds": [
         "05006cbba25a",
-        "413d75c28ab3",
         "7484daa8964e",
         "f2c2f399a654",
         "393d6fabdc5e",
@@ -1519,7 +1518,7 @@
       "id": "413d75c28ab3",
       "title": "דפדפת גן לאומי אשכול - פארק הבשור",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2021/04/eshkol-heb.pdf",
       "reviewStatus": "not_audited"
     },

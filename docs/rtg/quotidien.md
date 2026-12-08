@@ -12,6 +12,7 @@ Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la 
 | --- | --- | --- | --- | --- | --- |
 | 7 décembre 2026 (5e passage) | אתר ארכיאולוגי תל חברון (תל רומיידה) (pas de lieu propre sur la carte ; la fiche apparaît sous `exam:judea_samaria:machpela` par un lien automatique) | `rtg-sites.html#/s/tel-hebron` · `content/rtg/facts/0be4807f5402.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/03/tel-hebron.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%aa%d7%9c-%d7%97%d7%91%d7%a8%d7%95%d7%9f/) | 1 et 2 (PDF de 2 pages) | `0be4807f54028f0b4e58dc09513d045d8bd492a457fe9d08d5030698dea779b1` (495 266 octets) |
 | 8 décembre 2026 (1er passage) | גן לאומי בית שערים (carte : nouveau marqueur `exam:lower_galilee:beit_shearim_necropolis`) | `rtg-sites.html#/s/beit-shearim` · `content/rtg/facts/45c1e3f33344.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2017/08/brochure-2.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%a9%d7%a2%d7%a8%d7%99%d7%9d/) | 1 et 2 (PDF de 2 pages) | `45c1e3f333446772c75034962cbdaf5d44dbf2c1271459594b8b0d6d5dd33d0d` (653 613 octets) |
+| 8 décembre 2026 (2e passage) | גן לאומי פארק הבשור (אשכול) (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/eshkol` · `content/rtg/facts/413d75c28ab3.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2021/04/eshkol-heb.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%94%d7%91%d7%a9%d7%95%d7%a8-%d7%a4%d7%90%d7%a8%d7%a7-%d7%90%d7%a9%d7%9b%d7%95%d7%9c/) | 1 et 2 (PDF de 2 pages) | `413d75c28ab3c9ec2c8f862a864df0816fc73d63508b482f9b0bea42149c43b7` (445 603 octets) |
 
 ## Lieux déjà en ligne (PR #156, fusionnée le 7 décembre 2026)
 
@@ -497,6 +498,64 @@ Non repris non plus : l'année de la mort de רבי et ses années à ציפור
 
 Sélection partielle, lue sur le texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout le repère 4 (les trois noms de la grotte 14, dont le texte est coupé entre deux colonnes). Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Ni le point de la carte ni la page officielle n'ont été relus aujourd'hui.
 
+## 8 décembre 2026, 2e passage — פארק הבשור (אשכול)
+
+Passage automatique du 8 décembre 2026, vers 06 h 25 UTC. La PR #165 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **אשכול – פארק הבשור** (`413d75c28ab3`, « דפדפת גן לאומי אשכול - פארק הבשור ») : une brochure de deux pages dont le parc est le sujet.
+- **Pas de lieu du jeu.** Le jeu n'a aucun lieu pour ce parc. La fiche est dans la liste des lieux רט״ג (`rtg-sites.html#/s/eshkol`) mais pas sur la carte du jeu ; le calque reste à 47 lieux.
+- **Lien automatique retiré.** La brochure était reliée automatiquement au lieu « תל באר שבע » du jeu, parce qu'elle le cite dans l'encart « אתרים נוספים בקרבת מקום ». Ce lien est retiré (`links: []` dans `content/rtg/corrections.json`, comme pour 18 autres documents) : sinon la fiche du parc serait apparue sous le marqueur de תל באר שבע.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. La brochure n'est pas dans le Drive en fichier séparé (seulement dans `RTG_Partie_13_sur_14.zip`, 62 Mo, non téléchargeable par le connecteur). L'artefact `rtg-pdf` du workflow n'est pas téléchargeable non plus depuis la session (hôte refusé par le proxy).
+- Moyen utilisé : `rtg-text-out`, [exécution 48002875423](https://github.com/lebrati58/moreh-derech-next/actions/runs/48002875423) du 8 décembre 2026 : PDF téléchargé depuis parks.org.il, 445 603 octets, 2 pages, SHA-256 identique à l'inventaire.
+- **Le texte brut ne suffisait pas** : mots coupés lettre par lettre, chiffres déplacés (« 13 באוקטובר » pour 31, « 61 5 » pour 561). `tools/rtg/text_out.py` a donc reçu une lecture en plus (champs `vis` et `rows`, le texte brut reste inchangé) : les caractères sont rangés d'après leur position sur la page, ligne par ligne et de droite à gauche, les chiffres remis de gauche à droite. Le résultat est un texte suivi, avec les nombres à leur place. Le workflow ne commite toujours rien. La même exécution a sorti cette lecture pour בית אלפא et ארבל.
+- **Limite de lecture :** c'est toujours du texte extrait ; les pages n'ont **pas été vues en image** (méthode `manual_read_of_extracted_official_pdf_text`). Il reste quelques espaces en trop dans des mots (« נח ל », « ערו ץ »). La date du 31 octobre 1917 et l'année 1917 concordent avec le cours.
+- Un script a vérifié que chaque citation figure telle quelle dans le texte rangé par position de sa page. Le nom de station « אתר עין בשור » y a une espace en trop dans le titre (« א תר ») : il a été vérifié dans le texte brut, espaces retirées.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Le parc des deux côtés de נחל בשור, dans les plaines de lœss du Néguev occidental ; le נחל, reste d'un fleuve ancien, a déposé une couche épaisse de galets (« אקוויפר החלוקים ») qui se remplit chaque année des crues ; recouverte de lœss et d'argiles ; l'eau sort là où le lit atteint les galets ; sources saisonnières, sauf עין בשור où la couche est très épaisse | 1 | « לפיכך, עין בשור שופע מים כל השנה » |
+| Le nom נחל הבשור dans la Bible (שמואל א׳, ל׳ : David poursuit les Amalécites) ; **« אין ודאות »** que ce soit le נחל d'aujourd'hui, la plupart des chercheurs penchent pour נחל גרר ; le parc s'appelle aussi פארק אשכול, à la mémoire de לוי אשכול, troisième Premier ministre | 1 | « רוב החוקרים נוטים לזהותו עם נחל גרר » |
+| Première Guerre mondiale : deux échecs britanniques devant Gaza (mars et avril 1917) ; décision d'attaquer באר שבע ; environ six mois de préparation, ligne de front sur נחל בשור jusqu'à la prise de באר שבע le 31 octobre 1917 ; centre logistique à עין בשור | 1 | « המרכז הלוגיסטי של החזית היה בעין בשור » |
+| אתר עין בשור : petit tertre à environ 200 m au sud-ouest de la source ; quatre couches, les trois anciennes du Bronze ancien (village cananéen, relais royal égyptien, village cananéen) ; réoccupé à l'époque hellénistique (IIe siècle av. J.-C.) ; fouillé par l'université de Tel-Aviv (רם גופנא, דן גזית) ; « לפי העלון », présence égyptienne permanente dès נערמר | 2 | « מצרית בכנען כבר בימיו של נערמר » |
+| גבעת שלאלה : église byzantine, citerne creusée dans sa cour ; mosaïque découverte par des soldats australiens dans une position de mitrailleuse ottomane ; vigne sortant d'une amphore, neuf rangées de cinq médaillons, deux paons ; inscription dédiée à « גיאורג », datant la mosaïque de 561 ; **« ביקשו להאמין »** (les Britanniques) qu'il s'agit de saint Georges ; emportée en Australie, exposée au mémorial de Canberra | 2 | « שהפסיפס נוצר בשנת 561 » |
+| Conseil : monter avec le groupe à גבעת המצפור (environ 15 m au-dessus des alentours) pour présenter le paysage : lit du נחל, תל פרעה (שרוחן), cheminées d'Ashkelon, נתיבות, הר קרן | 2 | « פסגתה מעניקה תצפית יפה על » |
+
+Stations (titres du chapitre « מה רואים? », page 2) : נביעות עין בשור ; אתר עין בשור ; גבעת המצפור (גבעת שלאלה). Les trois exercices s'appuient sur les repères 1, 3 et 5.
+
+### Comparaison avec le cours (Drive)
+
+- Recherche dans le Drive (« פארק אשכול », « שלאלה », « נחל הבשור », « עין הבשור ») : **aucun document du cours sur ce parc** (seulement des captures de cartes de 2019 et le catalogue de la bibliothèque).
+- Lu pour comparaison : `20260528 סיור 3 נגב צפוני העיר באר שבע.docx`. Il concorde sur la prise de באר שבע par les Britanniques en 1917 et sur la fin du train vers Rafah en 1927 (la brochure : 31 juillet 1927). Son texte n'est pas versionné.
+- **Aucun fait écarté pour contradiction.**
+
+Non repris, par prudence ou parce que ce n'est pas l'essentiel : les chiffres du נחל (longueur, bassin), la surface du parc, le nombre de palmiers, le débit, la salinité et la température de la source ; les fourchettes d'années des âges du Bronze (ordre des deux nombres incertain dans le texte) ; les villes fortifiées du Bronze moyen (le nom « תל גמה » sort abîmé par la vocalisation) ; la bataille de דתין (634) ; l'hypothèse du paludisme (דן גזית) ; le réservoir britannique et l'eau du Nil ; le pont du chemin de fer (1918–1927) ; faune et flore ; דרך הבשור ; la mosaïque de la synagogue de מעון ; le conseil régional cité ; les numéros de routes, le téléphone, les services du camping.
+
+### Carte et conditions pratiques
+
+- Point de référence : 31.30807, 34.4895 — [Eshkol National Park](https://en.wikipedia.org/wiki/Eshkol_National_Park) (31°18′29.05″N 34°29′22.19″E), lu le 8 décembre 2026 sur une **copie de la page datée du 4 septembre 2026**. L'article place la source עין הבשור (עין שלאלה) au centre du parc, comme la brochure. Ce n'est ni l'entrée ni le parking. Wikipédia en hébreu n'a pas répondu.
+- Région : הנגב הצפוני, classement **provisoire** (`regionStatus: provisional`) : la brochure dit « הנגב המערבי », région que le jeu n'a pas ; Wikipédia dit « Northern Negev ». Le classement automatique du document (« מישור החוף ») n'est ni confirmé ni corrigé.
+- **La page RTG n'a pas été lue** : l'outil de lecture web demande une autorisation que personne ne peut donner pendant un passage automatique. La fiche le dit, ne donne ni horaire ni tarif, et renvoie à la page officielle. Elle reprend seulement des règles de la brochure : risque de crue en hiver et aux intersaisons, ne pas marcher dans les lits par temps couvert, saut dans l'eau interdit, baignade sous la responsabilité du baigneur, feu aux endroits autorisés.
+
+### Vérifications
+
+- Tests רט״ג : 50 sur 50, dont un nouveau test pour ce lieu. Compteurs : 30 lieux, 43 documents associés, 39 fichiers de faits, 262 exercices, 102 documents prioritaires ; 3 sélections dans le Néguev nord ; 47 lieux dans le calque de la carte (inchangé) ; 197 documents reliés au jeu (198 avant le retrait du lien automatique).
+- `npm test` : 249 réussis, 53 en échec. Les 53 demandent PostgreSQL, absent de la session (`connect ENOENT /var/tmp/.s.PGSQL.5433`) : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglets résumé (vu en capture), guide et entraînement (texte relu), et page du document. Pas de défilement horizontal, aucune erreur JavaScript (des chargements réseau externes échouent dans la session, et un fichier introuvable, non identifié, est signalé par la console). **Pas vérifié sur un vrai téléphone.**
+- La pastille de date affichait « ב־31 » seul : la phrase du repère 3 a été tournée autrement (« בתאריך 31 באוקטובר 1917 », « של שנת 1917 ») pour que la pastille affiche l'année.
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS du site modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur du texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout les nombres (31 octobre 1917, 561, 200 m, 15 m, neuf rangées de cinq médaillons). Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. La page officielle n'a pas été lue aujourd'hui.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
@@ -529,4 +588,4 @@ Sélection partielle, lue sur le texte extrait et non sur les pages mises en pag
 
 **La carte est épuisée** : sur 46 lieux, 24 ont leur propre fiche, 22 sont écartés (dont מערת המכפלה, sous lequel la carte affiche la fiche de תל חברון). Aucun ne reste à examiner.
 
-Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait). Dans l'ordre, ensuite : אשכול – פארק הבשור (`413d75c28ab3`), בית אלפא (`5b4c68359f9f`), ארבל (`87008ee28bf6`), חורשת טל, ירקון (`4168d3fc3933` : le lieu מקורות הירקון a déjà une fiche, vérifier si c'est le même), כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive (pour אשכול, בית אלפא et ארבל, le texte est déjà sorti dans l'[exécution 47978561852](https://github.com/lebrati58/moreh-derech-next/actions/runs/47978561852)) : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement).
+Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait). Dans l'ordre, ensuite : בית אלפא (`5b4c68359f9f`), ארבל (`87008ee28bf6`), חורשת טל, ירקון (`4168d3fc3933` : le lieu מקורות הירקון a déjà une fiche, vérifier si c'est le même), כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive (pour בית אלפא et ארבל, le texte brut et la lecture rangée par position sont déjà sortis dans l'[exécution 48002875423](https://github.com/lebrati58/moreh-derech-next/actions/runs/48002875423) ; les annotations se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`) : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement).

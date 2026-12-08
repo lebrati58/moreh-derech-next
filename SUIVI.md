@@ -805,6 +805,14 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Écarté sans fiche : « בטיחה פלאייר » (annonce d'une page, pas une brochure de visite).
 - Couverture du module : 29 lieux, 28 sélections partielles, 0 audit intégral ; 42/102 sources prioritaires.
 - Tests רט״ג : 49/49. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglet résumé). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 8 décembre 2026 (2e passage) — 🌿 Fiche רט״ג : פארק הבשור (אשכול) (Claude, branche `claude/rtg-quotidien`, PR #165 non fusionnée)
+- ✅ גן לאומי פארק הבשור (אשכול) : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 8 décembre, SHA-256 de l'inventaire). **Lu sur du texte extrait, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🔧 `tools/rtg/text_out.py` sort maintenant, à côté du texte brut inchangé, une lecture où les caractères sont rangés d'après leur position sur la page : le texte brut de cette brochure sortait en morceaux, avec des chiffres déplacés. Le workflow ne commite toujours rien. Déjà sorti aussi pour בית אלפא et ארבל.
+- 🗺️ Pas de lieu du jeu pour ce parc : la fiche n'apparaît que dans la liste des lieux רט״ג, pas sur la carte du jeu (47 lieux, inchangé). Le lien automatique de la brochure vers תל באר שבע (simple mention « אתרים נוספים בקרבת מקום ») est retiré.
+- ⚠️ La page officielle n'a pas pu être lue (outil de lecture web sans réponse pendant le passage automatique) : ni horaire ni tarif. Point de la carte : Wikipédia en anglais, copie du 4 septembre 2026. Région « הנגב הצפוני » provisoire (la brochure dit « הנגב המערבי »).
+- Aucun document du cours sur ce parc ; aucun fait écarté pour contradiction.
+- Couverture du module : 30 lieux, 29 sélections partielles, 0 audit intégral ; 43/102 sources prioritaires.
+- Tests רט״ג : 50/50. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, trois onglets). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
 ## 3. À faire / idées (par priorité)
 
