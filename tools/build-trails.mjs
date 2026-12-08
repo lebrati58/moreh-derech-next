@@ -22,21 +22,36 @@ area["ISO3166-1"="IL"][admin_level=2]->.il;
  relation["type"="route"]["route"~"^(hiking|foot)$"](${ZONES.yesha});
  relation["type"="route"]["route"~"^(hiking|foot)$"](${ZONES.golan});
 )->.all;
-.all out geom;`;
+.all out body;`;
+// 2026-12-08 : « out geom » d'un seul coup (≈ 2 000 itinéraires avec leur géométrie) est refusé par tous les serveurs (502, 504) :
+// on demande d'abord les itinéraires (étiquettes + liste de leurs chemins), puis la géométrie des chemins par paquets.
+const wayQ = ids => `[out:json][timeout:300];way(id:${ids.join(',')});out geom;`;
 const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
-async function overpass(q) {
+async function overpass(q, { min = 1, type = 'relation', label = '' } = {}) {
   for (let round = 0; round < 5; round++) { if (round) { console.log('pause avant un nouveau tour', round * 45, 's'); await sleep(round * 45000); } for (const ep of ENDPOINTS) {
     try { const r = await fetch(ep, { method: 'POST', headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(950000) });
       if (!r.ok) { console.log('HTTP', r.status, ep); await sleep(8000); continue; }
-      const t = await r.json(), el = (t.elements || []).filter(e => e.type === 'relation');
-      if (t.remark || el.length < 100) { console.log('réponse incomplète', ep, el.length, t.remark || ''); await sleep(4000); continue; }
-      console.log('OK', ep, el.length, 'itinéraires'); return el; }
+      const t = await r.json(), el = (t.elements || []).filter(e => e.type === type);
+      if (t.remark || el.length < min) { console.log('réponse incomplète', ep, el.length, t.remark || ''); await sleep(4000); continue; }
+      console.log('OK', label, ep, el.length, type === 'relation' ? 'itinéraires' : 'chemins'); return el; }
     catch (e) { console.log(ep, e.message); await sleep(8000); }
   } }
   fail('Overpass indisponible : données gardées');
 }
 
-const rels = await overpass(Q);
+const rels = await overpass(Q, { min: 100, label: 'itinéraires' });
+const ids = [...new Set(rels.flatMap(r => (r.members || []).filter(m => m.type === 'way').map(m => m.ref)))];
+console.log(ids.length, 'chemins à demander');
+const geom = new Map(), CH = 2500;
+for (let i = 0; i < ids.length; i += CH) {
+  const part = ids.slice(i, i + CH), ways = await overpass(wayQ(part), { min: Math.floor(part.length * 0.9), type: 'way', label: `chemins ${i / CH + 1}/${Math.ceil(ids.length / CH)}` });
+  for (const w of ways) if (Array.isArray(w.geometry)) geom.set(w.id, w.geometry);
+  await sleep(2000);
+}
+const missing = ids.filter(id => !geom.has(id)).length;
+console.log(geom.size, 'chemins reçus,', missing, 'manquants');
+if (missing > ids.length * 0.05) fail(`${missing} chemins sans géométrie sur ${ids.length}`);
+for (const r of rels) for (const m of r.members || []) if (m.type === 'way') m.geometry = geom.get(m.ref);
 const data = assemble(rels, { ok, generated: new Date().toISOString().slice(0, 10) });
 const bad = auditTrails(data, { ok });
 const sum = Object.entries(data.colors).map(([k, v]) => `${COLORS[k].he} ${v.n} (${Math.round(v.km)} km)`).join(' · ');
