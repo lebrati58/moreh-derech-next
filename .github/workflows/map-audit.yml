@@ -31,6 +31,10 @@ on:
       - tests/map-rain-browser.mjs
       - tests/rain.test.mjs
       - tests/trails.test.mjs
+      - tests/trails-nav.test.mjs
+      - tools/trails-graph.mjs
+      - public/trails-nav.js
+      - public/trails/graph.json
       - tests/trails-browser.mjs
       - public/trails/trails.json
       - .github/workflows/map-audit.yml
@@ -56,7 +60,7 @@ jobs:
         shell: bash
         continue-on-error: true
         run: |
-          node --test tests/map-audit.test.mjs tests/fiche.test.mjs tests/graves.test.mjs tests/museums.test.mjs tests/swim.test.mjs tests/coffee.test.mjs tests/memorials.test.mjs tests/antiq.test.mjs tests/rain.test.mjs tests/trails.test.mjs 2>&1 | tee /tmp/tests.log
+          node --test tests/map-audit.test.mjs tests/fiche.test.mjs tests/graves.test.mjs tests/museums.test.mjs tests/swim.test.mjs tests/coffee.test.mjs tests/memorials.test.mjs tests/antiq.test.mjs tests/rain.test.mjs tests/trails.test.mjs tests/trails-nav.test.mjs 2>&1 | tee /tmp/tests.log
           node tools/audit-map.mjs ${{ github.event_name == 'push' && '--base=HEAD~1' || '' }} --out=/tmp/audit.md
       - name: 2. À l'écran (navigateur, téléphone simulé)
         id: screen
