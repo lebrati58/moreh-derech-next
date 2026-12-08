@@ -38,6 +38,17 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - Petit trou comblé entre Zabulon, Manassé et Issacar (un sommet ajouté à Zabulon). SW v169.
 - Testé : `kingdoms.test.mjs` (6) et `e2e:kingdoms` en navigateur. Pas vérifié sur un vrai téléphone.
 
+### 2026-12-08 — 📍 « המיקום שלי » sur la carte + plan de navigation par les שבילים (Claude) — branche `ccr-56fc554e-cvo6zm`
+Lionel : « un point GPS qui capte là où je suis, et comme Waze, passer par les שבילים ».
+- **Fait** (`map.html`, bouton 📍 à côté du 🛰️) : point bleu à ma position, cercle de précision, flèche de direction quand on marche. La carte me suit ; si je la fais glisser (ou si j'ouvre une fiche, ou « כל הארץ »), elle ne suit plus et le bouton est entouré de bleu ; nouvel appui : retour sur moi ; appui quand elle suit : GPS arrêté. Sans autorisation : message en hébreu (« אין הרשאה למיקום… »). **La position reste sur le téléphone** : rien n'est envoyé ni enregistré. SW v169.
+- Tests : `npm run e2e:me` (11 contrôles, **GPS simulé** dans le navigateur, téléphone 390 px) ; calques, Google, שבילים, choix du fond, pluie toujours verts. **À essayer dehors sur un vrai téléphone** (précision, batterie).
+- ⏳ **Navigation « comme Waze » par les שבילים — plan proposé, pas commencé** (voir la réponse à Lionel du 2026-12-08) :
+  1. Robot `trails.yml` : garder aussi les **carrefours** des sentiers (nœuds OSM partagés entre chemins) → réseau `trails/graph.json` (≈ 300–500 Ko compressé, chargé seulement pour naviguer).
+  2. Dans la carte : « 🧭 ניווט בשבילים » → je touche une destination (ou un lieu, un סיור) → itinéraire le plus court **par les sentiers balisés** depuis ma position (calcul sur le téléphone, sans serveur, sans coût), tracé sur la carte avec la couleur à suivre à chaque carrefour, distance et temps de marche estimé.
+  3. En marchant : la carte me suit, distance restante, alerte si je sors du sentier (> 50 m) et nouveau calcul.
+  - Limites à dire à l'élève : données OSM non vérifiées (sentier fermé, balisage changé), pas de voix au début, pas de dénivelé, pas hors ligne (sauf plus tard), le bout entre moi et le premier sentier est en ligne droite.
+  - Coût : 0 € (OSM + GPS du téléphone) ; travail ≈ 2 à 3 sessions ; risque principal = sécurité en randonnée → avertissement clair, jamais « suivez l'appli ».
+
 ### 2026-12-08 — 🥾 Calque « שבילים מסומנים » (Claude) — branche `ccr-56fc554e-cvo6zm`
 Lionel : « j'aurais adoré la map de שבילים » → « go שבילים ».
 - **Pas la carte officielle** « סימון שבילים » de la החברה להגנת הטבע (payante, non réutilisable) ni Israel Hiking Map (licence non commerciale, plus de tuiles image) : un calque **à nous**, calculé depuis **OpenStreetMap** (ODbL) — itinéraires `route=hiking` / `route=foot` avec la couleur de leur marquage (bande de `osmc:symbol`, sinon `colour`).

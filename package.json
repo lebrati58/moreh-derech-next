@@ -69,7 +69,8 @@
     "e2e:base-pick": "node tests/base-pick-browser.mjs screens-base-pick",
     "test:trails": "node --test tests/trails.test.mjs",
     "build:trails": "node tools/build-trails.mjs",
-    "e2e:trails": "node tests/trails-browser.mjs screens-trails"
+    "e2e:trails": "node tests/trails-browser.mjs screens-trails",
+    "e2e:me": "node tests/me-browser.mjs screens-me"
   },
   "license": "UNLICENSED",
   "devDependencies": {
