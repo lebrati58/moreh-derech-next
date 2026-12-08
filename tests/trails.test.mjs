@@ -51,11 +51,13 @@ test('assemble : couleurs, zone, rôles écartés, שביל ישראל dessiné 
     rel(4, { 'osmc:symbol': 'green:white:green_stripe' }, [[31.5, 34.4], [31.45, 34.38]]), // Gaza : écarté
     rel(5, { route: 'bicycle', colour: 'red' }, [[32, 35], [32.1, 35]]),
     rel(6, { colour: 'black', state: 'proposed' }, [[32, 35], [32.1, 35]]),
+    rel(7, { colour: 'yellow', name: 'שביל גולני' }, [[29.6, 34.95], [33.2, 35.6]]), // 450 km : erreur d'OSM, écartée
   ], { ok: (la, lo) => inZone(la, lo) && !eastOfBorder(la, lo) });
   assert.deepEqual(d.trails.map(t => t.id), [3, 2, 1]);
   assert.equal(d.trails[2].c, 'int'); assert.equal(d.trails[1].n, '', 'nom anglais → pas de nom'); assert.equal(d.trails[0].n, 'נחל עמוד');
   assert.ok(Math.abs(d.trails[1].km - 2.2) < 0.1, 'la variante (role=alternative) n’est pas comptée');
   assert.equal(d.verified, false); assert.equal(d.colors.red.n, 1);
+  assert.deepEqual(d.excluded.map(x => x.id), [7], 'un sentier de plus de 400 km (hors שביל ישראל) est écarté et noté');
 });
 test('contrôle : refuse un fichier trop maigre ou avec un nom étranger', () => {
   const t = c => ({ id: 1, c, n: '', km: 5, l: [encode([[32, 35], [32.01, 35]])] });

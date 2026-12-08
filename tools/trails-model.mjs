@@ -97,8 +97,10 @@ export function decode(a) {
 }
 
 // relations : éléments Overpass (type relation, avec tags et members[].geometry) ; ok(lat, lon) : dans la zone ?
-export function assemble(relations, { ok = () => true, tol = 0.00008, minKm = 0.3, generated = '' } = {}) {
-  const trails = [], seen = new Set();
+// maxKm : un sentier plus long (hors שביל ישראל) est une erreur de saisie dans OSM — constaté le 2026-12-08 : « שביל גולני » (≈ 70 km en Galilée)
+// y fait 1 129 km, d'Eilat à Metula. Il est écarté et noté dans le fichier (excluded), jamais montré à l'élève.
+export function assemble(relations, { ok = () => true, tol = 0.00008, minKm = 0.3, maxKm = 400, generated = '' } = {}) {
+  const trails = [], seen = new Set(), excluded = [];
   for (const r of relations) {
     if (!r || r.type !== 'relation' || seen.has(r.id)) continue; seen.add(r.id);
     const t = r.tags || {};
@@ -108,6 +110,7 @@ export function assemble(relations, { ok = () => true, tol = 0.00008, minKm = 0.
     const lines = []; let km = 0;
     for (const ch of chain(ways)) for (const part of clip(simplify(ch, tol), ok)) { const k = lenKm(part); if (k < 0.05) continue; lines.push(part); km += k; }
     if (!lines.length || km < minKm) continue;
+    if (km > maxKm && colorOf(t) !== 'int') { excluded.push({ id: r.id, n: cleanName(t), km: Math.round(km), why: 'trop long : erreur probable dans OSM' }); continue; }
     trails.push({ id: r.id, c: colorOf(t), n: cleanName(t), km: Math.round(km * 10) / 10, l: lines.map(encode) });
   }
   // שביל ישראל en dernier : dessiné par-dessus les autres
@@ -116,7 +119,7 @@ export function assemble(relations, { ok = () => true, tol = 0.00008, minKm = 0.
   for (const tr of trails) { const c = colors[tr.c] ||= { n: 0, km: 0 }; c.n++; c.km = Math.round((c.km + tr.km) * 10) / 10; }
   return {
     title: 'שבילים מסומנים', source: 'OpenStreetMap', license: 'ODbL', attribution: '© תורמי OpenStreetMap (ODbL)',
-    verified: false, generated, count: trails.length, colors, trails
+    verified: false, generated, count: trails.length, colors, excluded, trails
   };
 }
 
@@ -131,6 +134,7 @@ export function auditTrails(d, { ok = () => true, minTrails = 200, minIntKm = 70
   for (const c of ['red', 'blue', 'green', 'black']) { const n = d.trails.filter(t => t.c === c).length; if (n < minPerColor) bad.push(`marquage ${COLORS[c].he} : ${n} sentiers (minimum ${minPerColor})`); }
   let out = 0;
   for (const t of d.trails) {
+    if (t.c !== 'int' && t.km > 400) bad.push(`sentier invraisemblable (${t.km} km) : ${t.n || t.id}`);
     if (!COLORS[t.c]) bad.push(`couleur inconnue : ${t.c}`);
     if (t.n && (!/[א-ת]/.test(t.n) || /[A-Za-z؀-ۿ]/.test(t.n))) bad.push(`nom pas en hébreu : ${t.n}`);
     for (const l of t.l) for (const [la, lo] of decode(l)) if (!ok(la, lo)) out++;
