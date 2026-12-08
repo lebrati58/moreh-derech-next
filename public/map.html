@@ -71,6 +71,14 @@ body.map-light #map,body.map-light .leaflet-container{background:#f2efe9}body.ma
 /* 🗺️ « סוג מפה » à côté du ☀️ (la place au-dessus est celle du bouton 🔊 du mode Confort) : ouvre le choix du fond */
 .map-fab.g-fab{inset-inline-start:70px;bottom:calc(var(--sheet-gap,0px) + 74px + var(--safe-b))}.map-fab.g-fab[aria-expanded=true]{border-color:#ffd24d;box-shadow:0 4px 0 #040919,0 0 0 2px #ffd24d66}.map-fab[hidden]{display:none}
 .base-pick{position:fixed;z-index:960;inset-inline-start:12px;bottom:calc(var(--sheet-gap,0px) + 134px + var(--safe-b));transition:bottom .25s}
+/* 📍 « המיקום שלי » : à côté du 🛰️ ; point bleu, cercle de précision, flèche de direction */
+.map-fab.me-fab{inset-inline-start:128px;bottom:calc(var(--sheet-gap,0px) + 74px + var(--safe-b))}body.itl-on .map-fab.me-fab{bottom:calc(var(--itl-h,0px) + 70px + var(--safe-b,0px))}
+.map-fab.me-fab[data-st=follow]{background:#2f7df6;border-color:#fff}.map-fab.me-fab[data-st=free]{border-color:#2f7df6;box-shadow:0 4px 0 #040919,0 0 0 2px #2f7df666}.map-fab.me-fab[data-st=wait]{animation:mePulse 1s infinite alternate}
+@keyframes mePulse{to{opacity:.45}}
+.me-dot{position:relative;width:22px;height:22px}.me-dot i{position:absolute;inset:3px;border-radius:50%;background:#2f7df6;border:3px solid #fff;box-shadow:0 0 0 2px #2f7df666,0 2px 6px #000a}
+.me-dot b{position:absolute;left:50%;top:-11px;width:0;height:0;margin-left:-7px;border:7px solid transparent;border-bottom:11px solid #2f7df6;transform-origin:7px 22px;filter:drop-shadow(0 0 1px #fff)}.me-dot b[hidden]{display:none}
+.me-msg{position:fixed;z-index:970;inset-inline:12px;bottom:calc(var(--sheet-gap,0px) + 134px + var(--safe-b));padding:10px 14px;border-radius:14px;background:#111a3df5;border:1px solid #ffcf5a;color:#fff;font-size:14px;font-weight:700;box-shadow:0 10px 24px #000a}.me-msg[hidden]{display:none}
+body.list-view .me-msg{display:none}
 body.itl-on .base-pick{bottom:calc(var(--itl-h,0px) + 130px + var(--safe-b,0px))}
 body.list-view .base-pick{display:none}body.base-open .cf-fab{visibility:hidden}
 .fab-badge{position:absolute;top:-7px;inset-inline-end:-7px;min-width:22px;height:20px;padding:0 5px;border-radius:999px;background:#ffd24d;color:#141c45;font:900 11px/20px system-ui,sans-serif;box-shadow:0 2px 0 #050a1f}
@@ -269,6 +277,8 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 <button type="button" class="map-fab light-fab" id="lightBtn" aria-pressed="false" aria-label="מפה בהירה" title="מפה בהירה">☀️</button>
 <button type="button" class="map-fab g-fab" id="baseBtn" aria-expanded="false" aria-controls="basePick" aria-label="סוג מפה" title="סוג מפה">🛰️</button>
 <div class="base-pick" id="basePick" hidden></div>
+<button type="button" class="map-fab me-fab" id="meBtn" data-st="off" aria-pressed="false" aria-label="המיקום שלי" title="המיקום שלי">📍</button>
+<div class="me-msg" id="meMsg" role="status" aria-live="polite" hidden></div>
   <button type="button" data-base="sat" aria-pressed="false"><span class="bi">🛰️</span>לוויין</button>
   <button type="button" data-base="gray" aria-pressed="false"><span class="bi">🗺️</span>מפה פשוטה</button>
   <button type="button" data-base="google" aria-pressed="false" hidden><span class="bi">🌍</span>מפת גוגל</button>
@@ -573,6 +583,34 @@ function renderTrailSheet(p){
   h+='<p class="foot">שבילים: © תורמי OpenStreetMap (ODbL).'+(dt?' הנתונים עודכנו בתאריך <bdi dir="ltr">'+(+dt[3])+'.'+(+dt[2])+'.'+dt[1]+'</bdi>.':'')+'</p>';
   $('sheetBody').innerHTML=h;$('closeSheet').addEventListener('click',function(){closeSheet();});}
 window.MDTrails=function(){return {on:on('trails'),ready:!!trails,failed:trErr,n:trails?trails.list.length:0,sel:!!trSel,shown:!!(trLayer&&map&&map.hasLayer(trLayer))};}; // pour les tests
+/* ----- 📍 « המיקום שלי » : le GPS du téléphone (rien n'est envoyé ni enregistré : la position reste sur l'appareil).
+   Appui : on cherche la position et la carte la suit. On déplace la carte : elle ne suit plus (bouton entouré de bleu) ; nouvel appui : elle suit de nouveau.
+   Appui quand elle suit : le GPS s'arrête. ----- */
+var me={st:'off',watch:null,dot:null,acc:null,pos:null,timer:null};
+function meMsg(t){var m=$('meMsg');if(!m)return;clearTimeout(me.timer);m.textContent=t||'';m.hidden=!t;if(t)me.timer=setTimeout(function(){m.hidden=true;},6000);}
+function meSet(st){me.st=st;var b=$('meBtn');b.dataset.st=st;b.setAttribute('aria-pressed',String(st==='follow'||st==='free'));
+  var L={off:'המיקום שלי',wait:'מחפש את המיקום שלך…',follow:'המפה עוקבת אחריך · לחיצה מכבה',free:'חזרה למיקום שלי'}[st];b.setAttribute('aria-label',L);b.title=L;}
+function meStop(){if(me.watch!=null&&navigator.geolocation)navigator.geolocation.clearWatch(me.watch);me.watch=null;me.pos=null;
+  if(me.dot){map.removeLayer(me.dot);map.removeLayer(me.acc);me.dot=me.acc=null;}meSet('off');}
+function meFix(p){var c=p.coords,ll=[c.latitude,c.longitude],first=!me.pos;me.pos={lat:ll[0],lon:ll[1],acc:c.accuracy,heading:c.heading,speed:c.speed,t:p.timestamp};
+  if(!me.dot){me.acc=L.circle(ll,{radius:c.accuracy,color:'#2f7df6',weight:1,opacity:.6,fillColor:'#2f7df6',fillOpacity:.12,interactive:false}).addTo(map);
+    me.dot=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="me-dot"><b hidden></b><i></i></div>',iconSize:[22,22]}),interactive:false,keyboard:false,zIndexOffset:2000}).addTo(map);}
+  else{me.dot.setLatLng(ll);me.acc.setLatLng(ll).setRadius(c.accuracy);}
+  var el=me.dot.getElement(),ar=el&&el.querySelector('b'),hd=c.heading!=null&&!isNaN(c.heading)&&(c.speed==null||c.speed>0.5);
+  if(ar){ar.hidden=!hd;if(hd)ar.style.transform='rotate('+Math.round(c.heading)+'deg)';}
+  if(me.st==='wait'){meSet('follow');meMsg(c.accuracy>150?'המיקום לא מדויק (כ-'+Math.round(c.accuracy)+' מ׳). בשטח פתוח הוא משתפר.':'');}
+  if(me.st==='follow'){me.moving=true;if(first)map.flyTo(ll,Math.max(map.getZoom(),15),{duration:.6});else map.panTo(ll,{animate:true,duration:.4});setTimeout(function(){me.moving=false;},700);}}
+function meErr(e){var t=e&&e.code===1?'אין הרשאה למיקום. אפשר לאשר אותה בהגדרות הדפדפן של הטלפון.':e&&e.code===3?'לא הצלחנו למצוא את המיקום בזמן. נסו שוב בשטח פתוח.':'המיקום לא זמין כרגע.';
+  if(!me.pos||(e&&e.code===1)){meStop();meMsg(t);}}
+function meStart(){if(!navigator.geolocation){meMsg('הטלפון או הדפדפן הזה לא מאפשרים לקבל מיקום.');return;}
+  meSet('wait');me.watch=navigator.geolocation.watchPosition(meFix,meErr,{enableHighAccuracy:true,maximumAge:5000,timeout:20000});}
+function initMe(){$('meBtn').addEventListener('click',function(){
+    if(me.st==='off')meStart();else if(me.st==='free'){meSet('follow');if(me.pos)map.flyTo([me.pos.lat,me.pos.lon],Math.max(map.getZoom(),15),{duration:.5});}else meStop();});
+  // l'élève déplace la carte lui-même : elle ne le suit plus
+  map.on('dragstart',function(){if(me.st==='follow')meSet('free');});}
+// la carte part ailleurs (fiche, « כל הארץ ») : elle cesse de suivre, le point reste
+function meRelease(){if(me.st==='follow')meSet('free');}
+window.MDMe=function(){return {st:me.st,pos:me.pos,dot:!!me.dot};}; // pour les tests
 window.MDRain=function(){return {on:on('rain'),ready:!!rain,failed:rainErr,path:rainPath?{n:rainPath._n,done:!!rainPath._done}:null};}; // pour les tests
 function on(k){return !!layers[k];}
 
@@ -847,7 +885,8 @@ function initMap(){
   // 🛰️ « סוג מפה » (map-base-pick.js, commun à toutes les cartes) : לוויין / מפה פשוטה / תבליט, et les fonds Google si une clé a été posée au déploiement
   var picker=window.MDBasePick?MDBasePick.attach(map,baseTiles,baseTiles.mdOpts,{btn:$('baseBtn'),pan:$('basePick'),onOpen:function(v){document.body.classList.toggle('base-open',v);}}):null;
   window.MDGmapsCtl=picker&&picker.google;
-  $('fit').addEventListener('click',function(){closeSheet();map.flyToBounds(ISRAEL,viewPad({duration:.6}));});
+  initMe();
+  $('fit').addEventListener('click',function(){meRelease();closeSheet();map.flyToBounds(ISRAEL,viewPad({duration:.6}));});
   map.on('click',function(e){
     // calque 💧 allumé : toucher un point de la zone dessine le trajet de la goutte
     if(on('rain')&&rain&&e&&e.latlng){var rp=rainPlace(e.latlng.lat,e.latlng.lng);if(rp){openPlace(rp);return;}}
@@ -977,7 +1016,7 @@ function setSheet(state){
 function peekHeight(){var head=$('sheetHead').offsetHeight,cta=sheet.querySelector('.cta-zone');return 18+head+(cta?cta.offsetHeight:0)+10;}
 function measure(){sheet.style.setProperty('--peek',peekHeight()+'px');}
 
-function openTour(id,opt){
+function openTour(id,opt){meRelease();
   opt=opt||{};var t=find(id);if(!t)return;
   var first=!current;current=t;openStop=opt.stop||null;
   renderSheet();measure();setSheet(opt.stop?'peek':(window.innerWidth>=900?'full':'peek'));
@@ -996,7 +1035,7 @@ function focusTour(t,stop){
 /* ----- fiche d'un site du מבחן ou d'un site רט״ג ----- */
 function openPlaceKey(key,opt){var p=findPlace(key);if(p)openPlace(p,opt);else{var w=function(){var q=findPlace(key);if(q)openPlace(q,opt);};(examLoading||Promise.resolve()).then(function(){return rtgLoading;}).then(function(){return Promise.all(SCK.map(function(k){return SC[k].loading;}).concat([grLoading,muLoading,rainLoading,trLoading]).concat(POIK.map(function(k){return poiL[k];})));}).then(w);}}
 function openPlace(p,opt){
-  opt=opt||{};var first=!current;current=p;openStop=null;
+  opt=opt||{};meRelease();var first=!current;current=p;openStop=null;
   renderPlaceSheet(p);measure();setSheet(window.innerWidth>=900&&p.kind!=='rain'?'full':'peek');
   var h='#p='+encodeURIComponent(p.id);if(location.hash!==h){if(opt.replace||!first)history.replaceState({place:p.id},'',h);else history.pushState({place:p.id},'',h);}
   if(document.body.classList.contains('list-view'))setSheet('full');
