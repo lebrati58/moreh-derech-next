@@ -12,6 +12,11 @@
   var SAT = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/';
   var TILES = SAT + '{z}/{y}/{x}'; // attention : ordre z/y/x chez Esri
   var ATTR = '© <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, Maxar, Earthstar Geographics · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+  // 2026-12-08 : l'élève choisit le fond (bouton « סוג מפה » de map.html). sat = défaut des autres pages.
+  var KINDS = {
+    sat: { url: TILES, attr: ATTR, nat: 17, cls: 'md-sat' },
+    gray: { url: ESRI + '{z}/{y}/{x}', attr: '© <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, HERE, Garmin · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>', nat: 16, cls: '' }
+  };
   // rang → [zoom mini, zoom maxi] ; 0 pays · 1 grande ville · 2 ville · 3 petite ville · 4 village · 5 quartier, hameau
   var ZOOM = { 0: [5, 7], 1: [7, 22], 2: [8, 22], 3: [10, 22], 4: [12, 22], 5: [14, 22] };
   var SIZE = { 0: 15, 1: 15, 2: 14, 3: 13, 4: 12, 5: 11 };
@@ -73,13 +78,18 @@
     return group;
   }
   // Fond + noms. opts : maxZoom, className (ex. « osm-dark »), extra (suite du texte des sources), light (page claire), labels:false pour le fond seul.
+  // opts.kind : 'sat' (défaut) ou 'gray'.
+  function tiles(opts) {
+    opts = opts || {}; var k = KINDS[opts.kind] || KINDS.sat;
+    return L.tileLayer(k.url, { maxZoom: opts.maxZoom || 19, maxNativeZoom: k.nat, className: ((opts.className || '') + ' ' + k.cls).trim(), attribution: k.attr + (opts.extra ? ' · ' + opts.extra : '') });
+  }
   function base(map, opts) {
     opts = opts || {};
-    css(); var t = L.tileLayer(TILES, { maxZoom: opts.maxZoom || 19, maxNativeZoom: 17, className: ((opts.className || '') + ' md-sat').trim(), attribution: ATTR + (opts.extra ? ' · ' + opts.extra : '') }).addTo(map);
+    css(); var t = tiles(opts).addTo(map);
     if (opts.labels !== false) t.mdLabels = labels(map, opts);
     return t;
   }
   // Adresse d'une tuile du même fond sans noms (pour les pages qui dessinent le fond elles-mêmes, comme ירושלים 3D).
   function tileUrl(z, x, y) { return ESRI + z + '/' + y + '/' + x; }
-  window.MDHeMap = { base: base, labels: labels, tileUrl: tileUrl, pick: pick, load: load, TILES: TILES };
+  window.MDHeMap = { base: base, tiles: tiles, KINDS: KINDS, labels: labels, tileUrl: tileUrl, pick: pick, load: load, TILES: TILES };
 })();
