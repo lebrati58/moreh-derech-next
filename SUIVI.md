@@ -32,6 +32,13 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-08 — 🌍 Choix du fond (et Google Maps) sur les autres cartes (Claude) — branche `ccr-56fc554e-cvo6zm`
+Demande de Lionel : « rajoute Google Maps », précisée : « sur les autres cartes ».
+- Nouveau `public/map-base-pick.js` : bouton 🛰️ « סוג מפה » dans le coin haut droit des petites cartes de **מסלולים** (`parcours.html`), **הדרכה**, **רט״ג** (`rtg-sites.html`) et **ממילא**. Trois choix comme sur la grande carte : לוויין, מפה פשוטה, מפת גוגל (Google seulement si la clé est posée). Le choix est partagé avec la grande carte (`mdl_map_base`, `mdl_map_google`) : un élève qui choisit Google le retrouve partout.
+- `he-labels.js` (`?v=5`) : `MDHeMap.base()` prend le fond mémorisé et pose le bouton si la page charge `map-base-pick.js` (`picker:false` sur la grande carte, qui a déjà le sien). `gmaps-base.js` (`?v=3`) : se détache proprement quand la page refait sa carte. Non touchés : `rtg-sites-before.html` (ancienne présentation pour la comparaison), Jérusalem 3D.
+- ⚠️ Coût : chaque carte affichée avec Google = un chargement de carte facturé par Google. Le plafond de quota conseillé dans Google Cloud protège.
+- Tests : `npm run e2e:base-pick` (38 contrôles, les 4 pages, téléphone simulé 390 px, Google en doublure), `e2e:gmaps`, `tours-browser`, `hadracha-browser`, `map-layers-browser` verts ; `rtg-browser` : 2 échecs sur un lien externe parks.org.il, identiques sur `main`. **Pas vérifié sur un vrai téléphone ; vraies tuiles non visibles d'ici.** SW v167.
+
 ### 2026-12-08 — 🛰️ Carte : bouton « סוג מפה » pour choisir le fond (Claude) — branche `ccr-56fc554e-cvo6zm`
 Demande de Lionel : « les cartes en dessous, je veux des boutons pour choisir laquelle ».
 - `map.html` : le bouton 🌍 est remplacé par un bouton **« סוג מפה »** (à côté du ☀️). Son icône montre le fond actif. Un appui ouvre trois choix : 🛰️ **לוויין** (par défaut), 🗺️ **מפה פשוטה** (fond gris Esri), 🌍 **מפת גוגל** (seulement si la clé a été posée au déploiement). Choix mémorisé (`mdl_map_base`, et `mdl_map_google` pour Google). Le choix se referme après un appui, en touchant la carte ou avec Échap ; le 🔊 du mode Confort se cache pendant qu'il est ouvert (il recouvrait « מפת גוגל »).

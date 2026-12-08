@@ -78,15 +78,18 @@
     return group;
   }
   // Fond + noms. opts : maxZoom, className (ex. « osm-dark »), extra (suite du texte des sources), light (page claire), labels:false pour le fond seul.
-  // opts.kind : 'sat' (défaut) ou 'gray'.
+  // opts.kind : 'sat' ou 'gray' ; sans kind, le choix mémorisé de l'élève (mdl_map_base), sinon 'sat'.
   function tiles(opts) {
     opts = opts || {}; var k = KINDS[opts.kind] || KINDS.sat;
     return L.tileLayer(k.url, { maxZoom: opts.maxZoom || 19, maxNativeZoom: k.nat, className: ((opts.className || '') + ' ' + k.cls).trim(), attribution: k.attr + (opts.extra ? ' · ' + opts.extra : '') });
   }
+  // Si la page charge map-base-pick.js, un bouton « סוג מפה » est posé sur la carte (picker:false pour ne pas le mettre).
   function base(map, opts) {
-    opts = opts || {};
+    opts = Object.assign({}, opts || {});
+    if (!opts.kind) { var k = null; try { k = localStorage.getItem('mdl_map_base'); } catch (e) {} opts.kind = k === 'gray' ? 'gray' : 'sat'; }
     css(); var t = tiles(opts).addTo(map);
     if (opts.labels !== false) t.mdLabels = labels(map, opts);
+    if (opts.picker !== false && window.MDBasePick) t.mdPicker = MDBasePick.attach(map, t, opts);
     return t;
   }
   // Adresse d'une tuile du même fond sans noms (pour les pages qui dessinent le fond elles-mêmes, comme ירושלים 3D).

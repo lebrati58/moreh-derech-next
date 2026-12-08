@@ -81,11 +81,13 @@
     // ☀️ / 🌙 : le style du fond Google suit le mode de la carte
     if (window.MutationObserver) {
       var was = opts.isLight ? opts.isLight() : true;
-      new MutationObserver(function () {
+      var mo = new MutationObserver(function () {
         var now = opts.isLight ? opts.isLight() : true;
         if (now === was) return; was = now;
         if (on && layer) { drop(); layer = make().addTo(map); }
-      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      map.on('unload', function () { mo.disconnect(); }); // carte refaite par la page (ex. מסלולים)
     }
     paint();
     if (get(KEY_STORE) === '1') show();
