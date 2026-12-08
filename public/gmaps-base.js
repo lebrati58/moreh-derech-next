@@ -40,13 +40,16 @@
     return apiPromise;
   }
 
-  // opts : baseLayer (fond habituel, L.tileLayer), btn (bouton), isLight() → vrai si la carte est en mode clair, toast(texte)
+  // opts : baseLayer (fond habituel, L.tileLayer) ou getBase() → fond habituel du moment, btn (bouton, facultatif),
+  //        isLight() → vrai si la carte est en mode clair, toast(texte), onChange(allumé) après chaque bascule
   function attach(map, opts) {
     var btn = opts.btn, on = false, layer = null, busy = false;
-    if (!btn) return null;
-    if (!key() || !window.L || !L.gridLayer || !L.gridLayer.googleMutant) { btn.hidden = true; return null; }
-    btn.hidden = false;
+    if (!key() || !window.L || !L.gridLayer || !L.gridLayer.googleMutant) { if (btn) btn.hidden = true; return null; }
+    if (btn) btn.hidden = false;
+    function baseLayer() { return opts.getBase ? opts.getBase() : opts.baseLayer; }
     function paint() {
+      if (opts.onChange) opts.onChange(on);
+      if (!btn) return;
       btn.setAttribute('aria-pressed', String(on));
       btn.setAttribute('aria-label', on ? 'חזרה למפה הרגילה' : 'מפת גוגל');
       btn.title = btn.getAttribute('aria-label');
@@ -59,22 +62,22 @@
     function drop() { if (layer) { map.removeLayer(layer); layer = null; } }
     function back(msg) {
       drop(); on = false; set(KEY_STORE, '0');
-      if (opts.baseLayer && !map.hasLayer(opts.baseLayer)) opts.baseLayer.addTo(map);
+      var b = baseLayer(); if (b && !map.hasLayer(b)) b.addTo(map);
       document.body.classList.remove('map-google'); paint();
       if (msg && opts.toast) opts.toast(msg);
     }
     function show() {
-      if (busy) return; busy = true; btn.disabled = true;
+      if (busy) return; busy = true; if (btn) btn.disabled = true;
       loadApi().then(function () {
         drop(); layer = make().addTo(map);
-        if (opts.baseLayer && map.hasLayer(opts.baseLayer)) map.removeLayer(opts.baseLayer);
+        var b = baseLayer(); if (b && map.hasLayer(b)) map.removeLayer(b);
         on = true; set(KEY_STORE, '1'); document.body.classList.add('map-google'); paint();
       }).catch(function () { back('מפת גוגל לא זמינה כרגע'); })
-        .then(function () { busy = false; btn.disabled = false; });
+        .then(function () { busy = false; if (btn) btn.disabled = false; });
     }
     // Clé refusée par Google (mauvaise restriction, facturation absente…) : Google appelle cette fonction.
     window.gm_authFailure = function () { back('מפת גוגל לא זמינה: המפתח נדחה'); };
-    btn.addEventListener('click', function () { if (on) back(); else show(); });
+    if (btn) btn.addEventListener('click', function () { if (on) back(); else show(); });
     // ☀️ / 🌙 : le style du fond Google suit le mode de la carte
     if (window.MutationObserver) {
       var was = opts.isLight ? opts.isLight() : true;
@@ -86,7 +89,7 @@
     }
     paint();
     if (get(KEY_STORE) === '1') show();
-    return { isOn: function () { return on; }, show: show, back: back };
+    return { isOn: function () { return on; }, isBusy: function () { return busy; }, show: show, back: back };
   }
   window.MDGMaps = { attach: attach, NO_TEXT: NO_TEXT };
 })();

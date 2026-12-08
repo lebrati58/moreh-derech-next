@@ -32,6 +32,13 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-08 — 🛰️ Carte : bouton « סוג מפה » pour choisir le fond (Claude) — branche `ccr-56fc554e-cvo6zm`
+Demande de Lionel : « les cartes en dessous, je veux des boutons pour choisir laquelle ».
+- `map.html` : le bouton 🌍 est remplacé par un bouton **« סוג מפה »** (à côté du ☀️). Son icône montre le fond actif. Un appui ouvre trois choix : 🛰️ **לוויין** (par défaut), 🗺️ **מפה פשוטה** (fond gris Esri), 🌍 **מפת גוגל** (seulement si la clé a été posée au déploiement). Choix mémorisé (`mdl_map_base`, et `mdl_map_google` pour Google). Le choix se referme après un appui, en touchant la carte ou avec Échap ; le 🔊 du mode Confort se cache pendant qu'il est ouvert (il recouvrait « מפת גוגל »).
+- Rien n'est retiré : Google marche comme avant (aucun appel tant qu'on ne le choisit pas, textes masqués, retour automatique au fond choisi si la clé est refusée), il est juste rangé dans le choix.
+- `he-labels.js` (`?v=4`) : `MDHeMap.tiles({kind:'sat'|'gray'})` ; les autres pages gardent le satellite. `gmaps-base.js` (`?v=2`) : bouton facultatif, `getBase()` et `onChange()`. SW v166.
+- Tests : `npm run test:gmaps`, `npm run e2e:gmaps` (32 contrôles, téléphone simulé 390 px, Google remplacé par des doublures), `tests/map-layers-browser.mjs` (141) verts. `npm test` : 53 échecs, les mêmes sur `main` sans ce changement (tests qui demandent Postgres). **Pas vérifié sur un vrai téléphone, et les vraies tuiles ne sont pas visibles d'ici.**
+
 ### 2026-12-08 — 🛰️ Fond de carte : essai en vue satellite (Claude) — branche `claude/fond-satellite`
 Lionel n'aime pas le fond gris Esri posé en réparation (PR #164) et demande d'essayer le satellite ; il pense avoir un compte Google Cloud (piste Google Maps à instruire ensuite : clé limitée au site, plafond de quota, vérifier noms et frontières sur de vraies tuiles).
 - `public/he-labels.js` (`?v=3`) : fond **Esri « World Imagery »** (photo satellite, sans clé, sans aucun nom), niveau natif maximal 17. La classe `md-sat` empêche l'inversion des couleurs du mode nuit (les pages inversent le fond) : photo seulement un peu assombrie la nuit, intacte en mode jour. Les noms en hébreu ne changent pas. La carte drapée de Jérusalem 3D reste sur le fond gris.

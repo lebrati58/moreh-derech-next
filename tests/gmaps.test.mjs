@@ -40,9 +40,9 @@ test('tous les textes de Google sont masqués (règle : aucun mot en arabe sur l
   assert.match(js, /styles: light \? NO_TEXT : DARK\.concat\(NO_TEXT\)/);
 });
 
-test('la carte charge les fichiers dans le bon ordre et le bouton est caché par défaut', async () => {
+test('la carte charge les fichiers dans le bon ordre et le choix Google est caché par défaut', async () => {
   const html = await read('public/map.html');
   const i = s => html.indexOf(s);
   assert.ok(i('vendor/leaflet/leaflet.js') < i('gmaps-key.js') && i('gmaps-key.js') < i('Leaflet.GoogleMutant.js') && i('Leaflet.GoogleMutant.js') < i('gmaps-base.js'));
-  assert.match(html, /id="gmapBtn"[^>]* hidden>/);
+  assert.match(html, /data-base="google"[^>]* hidden>/);
 });
