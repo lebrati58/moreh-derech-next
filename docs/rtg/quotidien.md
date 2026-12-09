@@ -12,6 +12,7 @@ Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la 
 | --- | --- | --- | --- | --- | --- |
 | 9 décembre 2026 (1er passage) | גן לאומי כורזים (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/korazim` · `content/rtg/facts/f5e93e7c2977.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2021/02/%D7%9B%D7%95%D7%A8%D7%96%D7%99%D7%9D-%D7%A2%D7%91%D7%A8%D7%99%D7%AA.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%9b%d7%95%d7%a8%d7%96%d7%99%d7%9d/) | 1 et 2 (PDF de 2 pages) | `f5e93e7c2977af50b1d07567cbd0da0164384a2548b39986acfe8aebb18d42a3` (595 045 octets) |
 | 9 décembre 2026 (2e passage) | גן לאומי תל מגידו (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/megiddo` · `content/rtg/facts/f2c2f399a654.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/04/megido.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%aa%d7%9c-%d7%9e%d7%92%d7%99%d7%93%d7%95/) | 1 et 2 (PDF de 2 pages) | `f2c2f399a65453e77f62b74a413d779866d6cbe83ec54c8bd94100ffc85293b9` (542 365 octets) |
+| 9 décembre 2026 (3e passage) | גן לאומי מעיין חרוד (carte : `exam:valleys:ein_harod`) | `rtg-sites.html#/s/maayan-harod` · `content/rtg/facts/735fdb1dd8a1.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2020/06/maayan-harod_heb.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%9e%d7%a2%d7%99%d7%99%d7%9f-%d7%97%d7%a8%d7%95%d7%93/) | 2 pour les faits ; 1 pour les conditions de visite (PDF de 2 pages) | `735fdb1dd8a1f3caabdfc40781c7b2d0991b8b354d55b64fce9d91a3ef3fcd55` (500 947 octets) |
 
 ## Lieux déjà en ligne (PR #165, fusionnée le 8 décembre 2026)
 
@@ -954,6 +955,76 @@ Non repris non plus : l'année de déclaration du parc et sa surface ; le Mitann
 
 Sélection partielle : le reste de la brochure (les 18 autres stations, les fouilles, les palais et les temples) n'est pas contrôlé. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Le point de la carte et la page officielle n'ont pas été relus aujourd'hui.
 
+## 9 décembre 2026, 3e passage — מעיין חרוד
+
+Passage automatique du 9 décembre 2026, vers 9 h 30 UTC. La PR #179 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **מעיין חרוד**, brochure en hébreu `735fdb1dd8a1` (« maayan-harod_heb.pdf », 2 pages) : la source et la grotte de Gédéon, le récit du livre des Juges, la bataille de עין ג'אלוד, le kibboutz עין חרוד et l'achat des terres de la vallée, la maison Hankin. **C'est la source de la fiche.**
+- L'édition anglaise (`9af299fd328a`, un autre fichier, daté de 2026 dans son lien) n'a pas été lue et n'est pas une source. Le cahier « פקח צעיר » pour enfants (`e60cb805a743`) non plus.
+- **Le lieu existe dans le jeu** : `exam:valleys:ein_harod` (« מעיין חרוד — גדעון, עין ג'אלות ובית חנקין »). La brochure n'avait aucun lien automatique ; elle est reliée à la main à ce lieu dans `content/rtg/corrections.json`. La fiche apparaît donc sur la carte du jeu, sous ce marqueur, en tête de ses documents. Le calque reste à 48 lieux ; 196 documents reliés au jeu au lieu de 195.
+- La carte comptait déjà ce lieu comme « fait » à cause du cahier pour enfants (contenu extrait automatiquement) : il n'avait pas encore de fiche relue.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. La brochure n'est pas dans le Drive en fichier séparé (seulement dans `RTG_Partie_13_sur_14.zip`).
+- Moyen utilisé : `rtg-text-out`, [exécution 48246130718](https://github.com/lebrati58/moreh-derech-next/actions/runs/48246130718) du 9 décembre 2026 (lancée par le passage précédent) : PDF téléchargé depuis parks.org.il, 500 947 octets, 2 pages, SHA-256 identique à l'inventaire. Texte repris dans les annotations de la tâche `emit` (148105147614). L'artefact qui contient le PDF n'est pas téléchargeable depuis la session (essayé).
+- **Limite de lecture :** les pages n'ont **pas été vues en image** (méthode `manual_read_of_extracted_official_pdf_text`). Trois lectures du même texte : texte brut, lignes rangées par position, blocs de texte. Le texte est propre (police normale) ; la page 2 est en trois colonnes, bien séparées dans les blocs.
+- Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans les blocs de texte de leur page. Les nombres publiés (1260, 1921, 1920, 1942, 1945, 32 000, 10 000, 70 000) sont dans les blocs **et** dans le texte brut.
+- Recoupement : l'outil de lecture web a pu ouvrir le même PDF à l'adresse `www.parks.org.il/wp-content/uploads/2020/06/maayan-harod_heb.pdf` (lien donné par la recherche web) et en a listé les nombres : ce sont les mêmes. C'est une seconde lecture de machine, sans contrôle de l'empreinte, **pas une lecture des pages en image**.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| La source la plus à l'ouest du groupe des grandes sources au pied du Gilboa ; elle sort de la grotte de Gédéon ; eau douce ; jardin autour ; trois récits liés au lieu (Gédéon, 1260, achat des terres et maison Hankin au-dessus de la grotte) | 2 | « מעין חרוד הוא המערבי בקבוצת המעיינות הגדולים הנובעים » |
+| **Selon le livre des Juges** (7, 1 ; 7, 5–7, cités par la brochure) : « l'épreuve de l'eau » de Gédéon ; 32 000 combattants, environ 10 000 après un premier tri ; les 300 qui lapent l'eau sont choisis, les autres s'agenouillent ; attaque surprise de nuit contre Madian | 2 | « לשמע קריאתו של גדעון, נקבצו ובאו 32,000 לוחמים, ואחרי מיון » |
+| 1260 : bataille de עין ג'אלוד près de la source ; le sultan mamelouk Qutuz bat l'armée mongole ; la victoire arrête l'élan mongol ; Baybars, un des chefs ; **selon la brochure**, un mois après, il tue Qutuz et se fait sultan | 2 | « ניצחון הממלוכים עצר את תנופת הצבא המונגולי » |
+| 1921 : גדוד העבודה fonde le kibboutz עין חרוד près de la source ; bosquets plantés ensuite ; Yehoshua Hankin, « גואל האדמות » ; 1920 : environ 70 000 dounams, dont la moitié dans la vallée de Jezréel, continuité de terres jusqu'à la vallée de Beit Shean ; localités nommées par la brochure (עין חרוד, תל יוסף, בית אלפא, גבע, כפר יחזקאל) | 2 | « הקימו אנשי גדוד העבודה את קיבוץ עין חרוד ליד המעיין » |
+| Maison Hankin : au-dessus de la grotte de Gédéon ; style international (Bauhaus) ; le couple n'y a pas habité ; Olga meurt en 1942, enterrée dans le tombeau creusé près de la maison ; Yehoshua meurt en 1945 ; la maison devient un musée ; monument et portail de fer de David Palombo | 2 | « יהושע חנקין ורעייתו אולגה לא זכו » |
+| Conseil : trois arrêts dans l'ordre du temps — la grotte de Gédéon (lire Juges 7 ; raconter aussi 1260), la maison Hankin (du toit on voyait les terres rachetées), le tombeau et le monument | 2 | « הגג, שממנו ניתן לצפות במפעל גאולת » |
+
+Stations : **la brochure n'a ni plan du site ni stations numérotées.** Les trois noms sont des noms de lieux du texte et des légendes de photos (page 2) : מערת גדעון, בית חנקין, אחוזת הקבר. Les trois exercices s'appuient sur les repères 1 et 2, puis 3, puis 4, 5 et le conseil.
+
+### Comparaison avec le cours (Drive)
+
+- Sept documents du cours lus (texte seulement) : `20260914 סיור 19 עין חרוד.docx` (fiche du סיור), `מעין חרוד.docx` (résumé mis en forme, source faible d'après le dépôt), `20261005 מעיין חרוד.docx` et `20261005 מעיין חרוד מורחב.docx` (deux points de guidage d'un élève), « Copy of גדעון ומעין חרוד », le résumé du סיור « בית שאן – כוכב הירדן – מעיין חרוד » (PDF, texte en hébreu inversé) et `הגלבוע.docx`. Leurs textes ne sont pas versionnés.
+- Ils concordent avec la fiche sur : la source qui sort de la grotte de Gédéon, eau douce ; Gédéon, 32 000, 10 000, les 300 qui lapent ; 1260, la victoire mamelouke de Qutuz, l'arrêt des Mongols ; Baybars tue Qutuz et prend le pouvoir ; Hankin a acheté les terres de עין חרוד, תל יוסף, גבע, כפר יחזקאל ; la maison au-dessus de la source, pour voir la vallée ; le couple n'y a jamais habité ; le tombeau creusé pendant la maladie d'Olga ; 1942 et 1945.
+
+**Faits écartés parce que les documents se contredisent — à trancher par Lionel :**
+
+- **Le débit de la source.** Brochure : environ 360 m³ par heure (et une salinité de 283 mg de chlore par litre). Cours (fiche du סיור et résumé du סיור) : la source d'origine est **à sec** depuis la baisse de la nappe, l'eau arrive par un tuyau. Ni débit ni salinité ne sont publiés ; la fiche dit seulement que la source sort de la grotte et que son eau est douce.
+- **Le type de source.** Brochure et `הגלבוע.docx` : l'eau sort le long de failles (« מערכות העתקה »). Fiche du סיור : « מעיינות שכבה ». Rien n'est publié sur ce point.
+- **Les années de construction de la maison Hankin.** Brochure : 1932 à 1936. `מעין חרוד.docx` : « au début des années 1940 ». Aucune année de construction n'est publiée.
+- Un point de guidage d'élève (« Copy of גדעון ומעין חרוד ») écrit que les 300 choisis sont ceux qui se sont agenouillés. C'est l'inverse du verset cité par la brochure et des autres documents du cours (dont le jeu, qui en fait déjà une « erreur à corriger »). La fiche suit le verset. **À relire par Lionel.**
+- Les 22 000 qui partent : « ils montent au Galaad en embuscade » (fiche du סיור) ou « ils rentrent chez eux » (résumé) ; la brochure dit seulement qu'il en reste environ 10 000. La fiche ne dit rien de leur sort.
+
+Non repris, par prudence :
+
+- « Les premiers habitants de la vallée de Jezréel » (la brochure, à propos de עין חרוד) et « fondés à l'initiative de גדוד העבודה » pour toutes les localités de la liste : formules trop larges ; la fiche garde la date, le fondateur du kibboutz et la liste des localités.
+- Les années de naissance d'Olga et de Yehoshua Hankin et l'âge d'Olga (la brochure écrit « 90 ans » à côté de 1853–1942).
+- L'ingénieur et l'architecte, le groupe « חוגים », la station météo de דב אשבל (1936) et la révolte arabe, l'ouvrier gardien, le plan de restauration de 50 sites, l'amphithéâtre et ses 6 000 places, l'auberge de jeunesse, les sites voisins et les temps de trajet, les téléphones.
+- La date du 3 septembre, le cri « ואסלאמה » et le détail de la bataille (cours seulement, pas dans la brochure).
+
+### Carte et conditions pratiques
+
+- Point de référence : 32.54861, 35.35583 — [מעיין חרוד](https://he.wikipedia.org/wiki/%D7%9E%D7%A2%D7%99%D7%99%D7%9F_%D7%97%D7%A8%D7%95%D7%93) (Wikidata Q603425). **Ce point n'a pas été relu aujourd'hui** : l'outil de lecture web n'a pas pu ouvrir la page. La valeur est celle que le dépôt a récupérée le 25 novembre 2026 pour le calque תנ״ך (`public/tanakh/places.json`, lieu « עין חרוד ») ; c'est aussi le point du lieu sur la carte du jeu. La fiche porte cette date et le dit. Ce n'est ni l'entrée ni le parking.
+- Région : העמקים, הגלבוע ובית שאן, **vérifiée dans la brochure** (p. 2 : les grandes sources au pied du Gilboa ; le kibboutz près de la source, dans la vallée de Jezréel). Le classement automatique (« גליל וגולן ») est corrigé dans `content/rtg/corrections.json`. Nom du site : la brochure écrit « מעין », la page officielle « מעיין » ; la fiche garde « גן לאומי מעיין חרוד ».
+- **La page RTG du parc n'a pas été lue** (autorisation demandée par l'outil de lecture web, personne pour la donner). La fiche le dit, ne donne ni horaire ni tarif, et renvoie à la page officielle. Elle reprend de la page 1 de la brochure, « à vérifier auprès du parc » parce que la brochure n'a pas de date : pelouses, ombre, bassin, vestiaire et toilettes ; nuit sur place pour les groupes sur réservation ; **musée Hankin pour les groupes seulement, sur réservation**. Les horaires notés dans la fiche du סיור du cours ne sont pas repris.
+
+### Vérifications
+
+- Tests רט״ג : 57 sur 57 (`node --test tests/rtg-*.test.mjs`), dont un nouveau test pour ce lieu. Compteurs : 37 lieux, 50 documents associés, 46 fichiers de faits, 283 exercices, 102 documents prioritaires ; 4 sélections dans les vallées ; 48 lieux dans le calque de la carte (inchangé) ; 196 documents reliés au jeu (195 avant : un lien ajouté à la main).
+- `npm test` : 257 réussis, 53 en échec, qui demandent un serveur PostgreSQL, absent de la session : **non exécutés ici**. `npm test` ne lance pas `tests/rtg-sites.test.mjs` : les tests רט״ג sont comptés à part, ci-dessus.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), écran d'accueil du quiz, page du document (le lien vers le lieu du jeu s'affiche). Pas de défilement horizontal, aucune erreur JavaScript. Les questions n'ont pas été jouées à l'écran ; la carte du jeu n'a pas été ouverte. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur du texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout les nombres (1260, 1921, 1920 et 70 000 dounams, 32 000 et 10 000, 1942, 1945). La brochure n'a pas de stations : les trois arrêts sont un choix de la fiche. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Le point de la carte et la page officielle n'ont pas été relus aujourd'hui.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
@@ -987,8 +1058,8 @@ Sélection partielle : le reste de la brochure (les 18 autres stations, les foui
 
 **La carte est épuisée** : sur 46 lieux, 24 ont leur propre fiche, 22 sont écartés (dont מערת המכפלה, sous lequel la carte affiche la fiche de תל חברון). Aucun ne reste à examiner.
 
-Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait), חורשת טל (fait ; son plan de camping écarté), ירקון (fait : fiche sur תל אפק, distincte de מקורות הירקון). Faits le 9 décembre : כורזים, תל מגידו. Dans l'ordre, ensuite : מעיין חרוד (`735fdb1dd8a1`), עין חמד (`34c2f675a074`), עין עבדת (`393d6fabdc5e`), קומראן (`a5740160b045`), שבטה (`4edafd6a2d48`), תל חצור (`bafd94da80bd`), תל ערד (`cee6972fa1b0`), מכתש רמון, puis les suivantes (24 brochures en hébreu sans fiche). Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement ; les annotations d'une exécution se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`).
+Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait), חורשת טל (fait ; son plan de camping écarté), ירקון (fait : fiche sur תל אפק, distincte de מקורות הירקון). Faits le 9 décembre : כורזים, תל מגידו, מעיין חרוד. Dans l'ordre, ensuite : עין חמד (`34c2f675a074`), עין עבדת (`393d6fabdc5e`), קומראן (`a5740160b045`), שבטה (`4edafd6a2d48`), תל חצור (`bafd94da80bd`), תל ערד (`cee6972fa1b0`), מכתש רמון, puis les suivantes (23 brochures en hébreu sans fiche dans la liste, dont les deux documents écartés, בטיחה et le plan de חורשת טל). Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement ; les annotations d'une exécution se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`).
 
-**Pour le suivant (מעיין חרוד, `735fdb1dd8a1`)** : pas de `driveId` (seulement dans une archive zip du Drive). Son identifiant, avec ceux de עין עבדת et de שבטה, a été mis dans `tools/rtg/text_out_ids.txt` au 2e passage du 9 décembre : le texte sort dans les annotations de l'exécution `rtg-text-out` lancée par ce push (texte seulement, pages non vues). עין חמד, lui, a un `driveId` et peut être vu en image. Ne pas confondre עין עבדת (brochure `393d6fabdc5e`) avec la fiche עבדת déjà faite.
+**Pour le suivant (עין חמד, `34c2f675a074`)** : l'inventaire a un `driveId`, la brochure peut donc être téléchargée du Drive et **vue en image** (vérifier le SHA-256). Ensuite עין עבדת (`393d6fabdc5e`) et שבטה (`4edafd6a2d48`) : leur texte est déjà sorti dans l'[exécution 48246130718](https://github.com/lebrati58/moreh-derech-next/actions/runs/48246130718) (tâches `emit` 148105147640 et 148105147681 ; texte seulement). Au 3e passage du 9 décembre, `tools/rtg/text_out_ids.txt` a reçu en plus תל חצור (`bafd94da80bd`) et תל ערד (`cee6972fa1b0`) : leur texte sort dans l'exécution `rtg-text-out` lancée par ce push. Ne pas confondre עין עבדת (brochure `393d6fabdc5e`) avec la fiche עבדת déjà faite. La recherche web donne parfois le PDF à l'adresse `www.parks.org.il/wp-content/…` : l'outil de lecture web peut alors l'ouvrir (lecture de machine, sans empreinte), utile pour recouper des nombres.
 
 **Brochures en ancienne police** (comme ירקון, `quality` proche de 0 dans l'inventaire) : le texte extrait n'est pas de l'hébreu normal. Conversion utilisée au 6e passage du 8 décembre : chaque signe est lu comme un octet MacRoman ; les octets E0 à FA sont les lettres א à ת ; U+E0F0 est la lettre נ ; les octets A0 à BF sont les signes ASCII correspondants (octet moins 0x80 : chiffres, ponctuation, parenthèses inversées). Le texte brut a ses lignes à l'envers et ses nombres à l'endroit ; la lecture par position (`vis`) a ses mots à l'endroit et ses nombres à l'envers. Vérifier chaque nombre dans les deux. L'outil de lecture web demande parfois une autorisation que personne ne peut donner pendant un passage automatique : ne pas compter dessus.
