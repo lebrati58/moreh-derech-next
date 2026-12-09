@@ -21,6 +21,7 @@ test('point : nom hébreu obligatoire, jamais d’arabe', () => {
   const pos = { lat: 31.7781, lon: 35.2454 };
   assert.equal(toPlace({ type: 'node', id: 1, tags: { tourism: 'viewpoint', name: 'Lookout' } }, pos), null);
   assert.equal(toPlace({ type: 'node', id: 2, tags: { tourism: 'viewpoint', name: 'مطل' } }, pos), null);
+  assert.equal(toPlace({ type: 'node', id: 4, tags: { tourism: 'viewpoint', 'name:he': '384' } }, pos), null, 'un numéro n’est pas un nom');
   const p = toPlace({ type: 'node', id: 3, tags: { tourism: 'viewpoint', name: 'Lookout', 'name:he': 'מצפה הר הזיתים', direction: 'W', ele: '800', wikidata: 'Q1' } }, pos);
   assert.equal(p.n.he, 'מצפה הר הזיתים'); assert.equal(p.dir, 'לכיוון מערב'); assert.equal(p.f.ele, 800); assert.equal(p.wd, 'Q1');
 });

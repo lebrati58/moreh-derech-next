@@ -26,7 +26,7 @@ export function viewDir(v) {
 export function toPlace(el, pos) {
   const t = el.tags || {};
   const he = t['name:he'] || (HE.test(t.name || '') ? t.name : '');
-  if (!he || /[؀-ۿ]/.test(he)) return null;
+  if (!he || !HE.test(he) || /[؀-ۿ]/.test(he)) return null;
   const o = { id: el.type[0] + el.id, lat: +pos.lat.toFixed(5), lon: +pos.lon.toFixed(5), n: { he: he.trim() } };
   const dir = viewDir(t.direction); if (dir) o.dir = dir;
   const f = osmFacts(t); if (f) o.f = f;
