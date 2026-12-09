@@ -922,6 +922,13 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - ℹ️ Page officielle du parc lue le 9 décembre (outil de lecture web) : inscription à l'avance, entrée fermée une heure avant la fermeture. Ni horaire ni tarif publiés.
 - Couverture du module : 35 lieux, 34 sélections partielles, 0 audit intégral ; 48/102 sources prioritaires.
 - Tests רט״ג : 55/55. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 9 décembre 2026 (2e passage) — 🌿 Fiche רט״ג : תל מגידו (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי תל מגידו : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, copie de la bibliothèque RTG du Drive, SHA-256 de l'inventaire). **Pages vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour מגידו (seulement un point d'ancrage) : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Région « העמקים, הגלבוע ובית שאן » vérifiée dans la brochure. Lien automatique vers תל באר שבע (simple mention UNESCO) retiré.
+- ⚠️ Non publié, à trancher par Lionel (brochure et cours ne s'accordent pas) : le nombre de marches du système d'eau (187 et 77 / 183 ou 180 et 80), le nombre de lettres d'el-Amarna (six / sept ou cinq), qui a bâti les écuries, la porte israélite et le système d'eau.
+- ℹ️ Point de la carte repris du calque תנ״ך (récupéré le 25 novembre), pas relu aujourd'hui ; page officielle du parc non lue (outil de lecture web sans autorisation pendant le passage automatique) : ni horaire ni tarif.
+- Couverture du module : 36 lieux, 35 sélections partielles, 0 audit intégral ; 49/102 sources prioritaires.
+- Tests רט״ג : 56/56. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
 ## 3. À faire / idées (par priorité)
 

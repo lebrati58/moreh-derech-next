@@ -11,6 +11,7 @@ Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la 
 | Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
 | --- | --- | --- | --- | --- | --- |
 | 9 décembre 2026 (1er passage) | גן לאומי כורזים (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/korazim` · `content/rtg/facts/f5e93e7c2977.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2021/02/%D7%9B%D7%95%D7%A8%D7%96%D7%99%D7%9D-%D7%A2%D7%91%D7%A8%D7%99%D7%AA.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%9b%d7%95%d7%a8%d7%96%d7%99%d7%9d/) | 1 et 2 (PDF de 2 pages) | `f5e93e7c2977af50b1d07567cbd0da0164384a2548b39986acfe8aebb18d42a3` (595 045 octets) |
+| 9 décembre 2026 (2e passage) | גן לאומי תל מגידו (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/megiddo` · `content/rtg/facts/f2c2f399a654.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/04/megido.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%aa%d7%9c-%d7%9e%d7%92%d7%99%d7%93%d7%95/) | 1 et 2 (PDF de 2 pages) | `f2c2f399a65453e77f62b74a413d779866d6cbe83ec54c8bd94100ffc85293b9` (542 365 octets) |
 
 ## Lieux déjà en ligne (PR #165, fusionnée le 8 décembre 2026)
 
@@ -889,6 +890,70 @@ Non repris, par prudence :
 
 Sélection partielle, lue sur du texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout les nombres (300 m, 100 dounams, les siècles, 17 × 24 m) et les deux références du Nouveau Testament. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Aucun document du cours ne porte sur ce site.
 
+## 9 décembre 2026, 2e passage — תל מגידו
+
+Passage automatique du 9 décembre 2026, vers 8 h 30 UTC. La PR #179 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **מגידו**, brochure en hébreu `f2c2f399a654` (« megido.pdf », 2 pages) : le site du patrimoine mondial, l'histoire du tell, puis 21 stations numérotées avec le plan. **C'est la source de la fiche.**
+- L'édition anglaise (`95964979d943`) n'a pas été lue et n'est pas une source. Le formulaire « Family Ceremony » (`ca7e460aa97b`) non plus.
+- **Pas de lieu du jeu.** Dans la carte d'examen du jeu, מגידו n'est qu'un point d'ancrage de la région des vallées, pas un lieu. La fiche est dans la liste des lieux רט״ג (`rtg-sites.html#/s/megiddo`) mais pas sur la carte du jeu ; le calque reste à 48 lieux.
+- La brochure avait un lien automatique vers תל באר שבע : une simple mention (les trois tells bibliques inscrits ensemble à l'UNESCO). **Retiré** dans `content/rtg/corrections.json`. תל באר שבע garde ses autres documents ; 195 documents reliés au jeu au lieu de 196.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. Moyen utilisé : **la copie de la brochure dans la bibliothèque RTG du Drive** (`דפדפת גן לאומי מגידו_f2c2f3.pdf`), téléchargée le 9 décembre 2026 : 542 365 octets, 2 pages, **SHA-256 identique à celui de l'inventaire**. Le fichier n'a pas été retéléchargé depuis parks.org.il aujourd'hui.
+- **Les deux pages ont été vues en image** (rendu à 200 dpi ; les colonnes d'où viennent les faits ont été agrandies et lues à l'écran). Méthode notée `manual_read_of_rendered_official_pdf`.
+- Le texte a aussi été extrait (`pdftotext`, police normale). Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans le texte de leur page. Les nombres publiés (60 dounams, 60 m, 2005, XVe, XIVe, XIIe, IXe et VIIe siècles, 732, sept mois, 25 m, 70 m) ont été contrôlés sur l'image.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Tell d'environ 60 dounams, environ 60 m au-dessus des alentours ; ville basse au nord-est, sous les bâtiments de l'entrée ; domine la sortie de נחל עירון (ואדי ערה) vers la vallée de Jezréel et « דרך הים » (Égypte – Mésopotamie) ; sources et terres fertiles, d'où les batailles ; écho possible dans le cantique de Débora (שופטים ה׳, י״ט) ; **selon la tradition chrétienne**, Armageddon (חזון יוחנן ט״ז, ט״ז) ; UNESCO 2005 avec חצור et באר שבע | 1 | « ממקומה חלשה על מוצא נחל עירון » |
+| Cité-État cananéenne aux IIIe et IIe millénaires, citée dans des documents égyptiens ; Thoutmosis III (XVe siècle) : alliance de villes cananéennes révoltées, bataille dans la vallée (annales), arrivée par le passage étroit de ערונה, siège de sept mois ; lettres d'el-Amarna (XIVe siècle) : le roi de Megiddo écrit à Akhenaton (impôts, plainte contre le roi de Sichem) ; ville détruite dans la seconde moitié du XIIe siècle | 1 | « הקרב צרו המצרים על מגידו שבעה חודשים עד שכבשוה » |
+| **Selon la Bible** : ville que Manassé n'a pas pu déposséder ; bâtie par Salomon avec חצור et גזר (מלכים א׳ ט׳, ט״ו) ; **deux avis de chercheurs présentés comme un débat** : palais de Salomon, ou palais du IXe siècle (maison d'Omri) ; 732 : Téglath-Phalasar III, capitale d'une province assyrienne (Galilée et vallées du nord) ; fin du VIIe siècle : le pharaon Néchao, mort de Josias (מלכים ב׳ כ״ג, כ״ט–ל׳) | 1 | « לבירת פחווה אשורית שכללה את הגליל » |
+| Écuries du sud : un des deux ensembles ; cinq bâtiments allongés autour d'une cour d'entraînement avec un abreuvoir carré ; trois unités séparées par des rangées de piliers avec des mangeoires ; piliers percés (sans doute pour attacher les chevaux) ; un bâtiment reconstitué ; **des chercheurs pensent que ce ne sont pas des écuries** (entrepôts, marchés ou casernes) | 2 | « הוא כולל חמישה מבני אורך הנפתחים אל חצר אימונים רחבת ידיים » |
+| Système d'eau : amener l'eau dans la ville sans sortir des murs ; puits de 25 m ; tunnel horizontal de 70 m jusqu'à la source, dans une grotte hors les murs ; tunnel en pente ; entrée extérieure fermée par un mur de pierre caché sous la terre | 2 | « להביא מים אל תוך העיר מבלי שיהיה צורך לצאת מחוץ לחומות » |
+| Conseil : finir par le système d'eau ; beaucoup de marches à la descente et à la sortie ; ceux qui ont du mal retournent à l'entrée ; la sortie donne sur le parking hors du site : prévoir un véhicule, ou revenir à pied par le sentier au pied du tell | 2 | « במפעל המים יגיע בסיום אל רחבת החניה שמחוץ לאתר » |
+
+Stations (légende du plan et titres de la page 2) : 12 התצפית הדרומית, 16 האורוות הדרומיות, 20 מפעל המים. Les trois exercices s'appuient sur les repères 1, 2, puis 5 et le conseil.
+
+### Comparaison avec le cours (Drive)
+
+- Onze documents du cours ont été lus par un agent de lecture, qui en a rapporté les passages mot pour mot : `20260604 סיור 4 עמקים תל מגידו.docx`, `תל מגידו.docx`, `Tel Megiddo Guide Hebrew1.docx` (production automatique d'après un enregistrement), `סיכום קצר עם תמונות מוקטנות- איתי.docx`, `180-08- שער מגידו1.docx`, `180-09- מגידו- אסם התבואה1.docx`, `400-04- שער מגידו2-ארוך.docx`, « תצפית מגידו », `אתרי מורשת עולמית1.docx`, « תקופת הברונזה - סיכום », le résumé de l'âge du fer. Texte seulement : les images de ces documents n'ont pas été vues. Leurs textes ne sont pas versionnés.
+- Ils concordent avec la fiche sur : environ 60 dounams ; UNESCO 2005 avec חצור et באר שבע ; « דרך הים » et ואדי ערה ; le cantique de Débora ; Armageddon comme identification chrétienne ; Thoutmosis III au XVe siècle, le passage étroit, le siège de sept mois ; el-Amarna au XIVe siècle et Akhenaton ; le verset sur Salomon ; le débat Salomon / maison d'Omri ; 732 et la capitale de province ; la mort de Josias ; le doute sur les « écuries » ; l'entrée de la source murée et cachée ; finir par le système d'eau et prévoir le véhicule.
+
+**Faits écartés parce que les documents se contredisent — à trancher par Lionel :**
+
+- **Le nombre de marches du système d'eau.** Brochure : 187 à la descente, 77 à la sortie. Cours : 183 ou environ 180 à la descente, 80 à la montée. Aucun nombre n'est publié (« מדרגות רבות »).
+- **Le nombre de lettres d'el-Amarna du roi de Megiddo.** Brochure : six. Cours : sept, ou cinq. Pas de nombre ; le nom du roi (בירידיה, écrit autrement dans un document du cours) n'est pas publié non plus.
+- **Qui a bâti les écuries, la porte israélite et le système d'eau.** Brochure : Jéroboam II (VIIIe siècle) ou Achab (IXe) pour les écuries, Jéroboam II pour la porte, « les rois d'Israël » pour l'eau. Cours : « écuries de Salomon » ou Achab ; porte de Salomon ou d'Achab ; eau : Salomon ou Achab. Rien n'est publié sur ces attributions. La phrase de la brochure qui place écuries et système d'eau au VIIIe siècle n'est pas reprise.
+- **Le nombre de chambres de la porte cananéenne** (brochure : quatre chambres ; cours : une ou trois paires de piliers) et **le nombre de couches du tell** (brochure : plus de vingt villes ; cours : 40, ou environ 30). Non publiés.
+- **La brochure se contredit elle-même** sur le grand temple du bronze ancien (« début » puis « fin » du IVe millénaire dans le même paragraphe) : non publié.
+- Un document du cours lit le verset de מלכים א׳ ט׳ comme des villes « qui paient l'impôt à Salomon » ; les trois autres et la brochure y lisent la construction par Salomon. La fiche suit le verset cité par la brochure. **À relire par Lionel.**
+
+Non repris non plus : l'année de déclaration du parc et sa surface ; le Mitanni (la brochure) et le roi de Qadesh (le cours) ; le butin de Thoutmosis III ; Shishak ; la mort d'Achazia ; les époques perse et romaine (כפר עותנאי, לגיו) ; Allenby ; l'identification du site et les fouilles ; les palais, les temples et l'autel rond ; « הקבר האגאי » ; le silo et ses mesures ; le sceau « לשמע עבד ירבעם » ; la visite du pape ; le quartier assyrien ; « הגלריה » ; les renvois de numéros entre stations (la brochure se trompe de numéro trois fois) ; le téléphone.
+
+### Carte et conditions pratiques
+
+- Point de référence : 32.58528, 35.18444 — [תל מגידו](https://he.wikipedia.org/wiki/%D7%AA%D7%9C_%D7%9E%D7%92%D7%99%D7%93%D7%95) (Wikidata Q208379). **Ce point n'a pas été relu aujourd'hui** : l'outil de lecture web n'a pas pu ouvrir la page. La valeur est celle que le dépôt a déjà récupérée le 25 novembre 2026 pour le calque תנ״ך (`public/tanakh/places.json`, lieu « מגידו ») ; la fiche porte cette date et le dit (même méthode que pour תל אפק). Ce n'est ni l'entrée ni le parking.
+- Région : העמקים, הגלבוע ובית שאן, **vérifiée dans la brochure** (p. 1 : le tell domine la sortie de נחל עירון vers la vallée de Jezréel). Le classement automatique (« חיפה והכרמל ») est corrigé dans `content/rtg/corrections.json`.
+- **La page RTG du parc n'a pas été lue** (autorisation demandée par l'outil de lecture web, personne pour la donner). La fiche le dit, ne donne ni horaire ni tarif, et renvoie à la page officielle. Elle reprend de la brochure : le site est accessible et une navette accessible vers le sommet se réserve à l'avance (« à vérifier auprès du parc ») ; la sortie du système d'eau donne sur le parking extérieur ; quatre règles de conduite.
+
+### Vérifications
+
+- Tests רט״ג : 56 sur 56 (`node --test tests/rtg-*.test.mjs`), dont un nouveau test pour ce lieu. Compteurs : 36 lieux, 49 documents associés, 45 fichiers de faits, 280 exercices, 102 documents prioritaires ; 3 sélections dans les vallées ; 48 lieux dans le calque de la carte (inchangé) ; 195 documents reliés au jeu (196 avant : un lien automatique retiré).
+- `npm test` : 257 réussis, 53 en échec (52 demandent un serveur PostgreSQL, absent de la session ; le dernier est une suite du même manque) : **non exécutés ici**. `npm test` ne lance pas `tests/rtg-sites.test.mjs` : les tests רט״ג sont comptés à part, ci-dessus.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), page du document. Pas de défilement horizontal, aucune erreur JavaScript. Les questions de l'entraînement n'ont pas été jouées à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle : le reste de la brochure (les 18 autres stations, les fouilles, les palais et les temples) n'est pas contrôlé. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Le point de la carte et la page officielle n'ont pas été relus aujourd'hui.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
@@ -922,8 +987,8 @@ Sélection partielle, lue sur du texte extrait et non sur les pages mises en pag
 
 **La carte est épuisée** : sur 46 lieux, 24 ont leur propre fiche, 22 sont écartés (dont מערת המכפלה, sous lequel la carte affiche la fiche de תל חברון). Aucun ne reste à examiner.
 
-Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait), חורשת טל (fait ; son plan de camping écarté), ירקון (fait : fiche sur תל אפק, distincte de מקורות הירקון). Fait le 9 décembre : כורזים. Dans l'ordre, ensuite : מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement ; les annotations d'une exécution se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`).
+Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait), חורשת טל (fait ; son plan de camping écarté), ירקון (fait : fiche sur תל אפק, distincte de מקורות הירקון). Faits le 9 décembre : כורזים, תל מגידו. Dans l'ordre, ensuite : מעיין חרוד (`735fdb1dd8a1`), עין חמד (`34c2f675a074`), עין עבדת (`393d6fabdc5e`), קומראן (`a5740160b045`), שבטה (`4edafd6a2d48`), תל חצור (`bafd94da80bd`), תל ערד (`cee6972fa1b0`), מכתש רמון, puis les suivantes (24 brochures en hébreu sans fiche). Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement ; les annotations d'une exécution se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`).
 
-**Pour le suivant (מגידו)** : l'inventaire a un `driveId` ; télécharger la copie du Drive, vérifier son SHA-256 et voir les pages en image. Le texte de כורזים (exécution 48117847871) a servi au 1er passage du 9 décembre.
+**Pour le suivant (מעיין חרוד, `735fdb1dd8a1`)** : pas de `driveId` (seulement dans une archive zip du Drive). Son identifiant, avec ceux de עין עבדת et de שבטה, a été mis dans `tools/rtg/text_out_ids.txt` au 2e passage du 9 décembre : le texte sort dans les annotations de l'exécution `rtg-text-out` lancée par ce push (texte seulement, pages non vues). עין חמד, lui, a un `driveId` et peut être vu en image. Ne pas confondre עין עבדת (brochure `393d6fabdc5e`) avec la fiche עבדת déjà faite.
 
 **Brochures en ancienne police** (comme ירקון, `quality` proche de 0 dans l'inventaire) : le texte extrait n'est pas de l'hébreu normal. Conversion utilisée au 6e passage du 8 décembre : chaque signe est lu comme un octet MacRoman ; les octets E0 à FA sont les lettres א à ת ; U+E0F0 est la lettre נ ; les octets A0 à BF sont les signes ASCII correspondants (octet moins 0x80 : chiffres, ponctuation, parenthèses inversées). Le texte brut a ses lignes à l'envers et ses nombres à l'endroit ; la lecture par position (`vis`) a ses mots à l'endroit et ses nombres à l'envers. Vérifier chaque nombre dans les deux. L'outil de lecture web demande parfois une autorisation que personne ne peut donner pendant un passage automatique : ne pas compter dessus.
