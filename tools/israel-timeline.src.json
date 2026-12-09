@@ -1,5 +1,5 @@
 {
- "_doc": "Frise des événements de la carte d'Israël. AUCUNE coordonnée ici : « at » renvoie à un lieu déjà positionné (stop:<סיור>:<nom> dans places.json, site:<site>:<repère> dans sites3d/<site>/geo.json, j3d:<repère> dans jerusalem3d/geo.json). tools/build-israel-timeline.mjs produit public/israel-timeline.json. kind = fact (fait daté) ou tradition (récit traditionnel, à présenter comme tel). circa = date approximative ; label = libellé de date quand une seule année tromperait.",
+ "_doc": "Frise des événements de la carte d'Israël. AUCUNE coordonnée ici : « at » renvoie à un lieu déjà positionné (stop:<סיור>:<nom> dans places.json, site:<site>:<repère> dans sites3d/<site>/geo.json, j3d:<repère> dans jerusalem3d/geo.json, place:<clé> dans tools/timeline-places.json). tools/build-israel-timeline.mjs produit public/israel-timeline.json. kind = fact (fait daté) ou tradition (récit traditionnel, à présenter comme tel). circa = date approximative ; label = libellé de date quand une seule année tromperait.",
  "events": [
   {
    "id": "megiddo_battle",
@@ -2499,6 +2499,232 @@
     "fr": "« Sortie 19, Belvoir » (Drive du cours)",
     "en": "“Tour 19, Belvoir” (course Drive)",
     "ru": "«Экскурсия 19, Бельвуар» (диск курса)"
+   }
+  },
+  {
+   "id": "abbasids_750",
+   "year": 750,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "place:ramla_white_mosque",
+   "title": {
+    "he": "בית עבאס עולה לשלטון",
+    "fr": "Les Abbassides prennent le pouvoir",
+    "en": "The Abbasids take power",
+    "ru": "Аббасиды приходят к власти"
+   },
+   "text": {
+    "he": "המרכז עובר מדמשק לבגדד, ומעמד ארץ ישראל יורד; רמלה נשארת הבירה המקומית.",
+    "fr": "Le centre passe de Damas à Bagdad et le pays perd de son importance ; Ramla reste la capitale locale.",
+    "en": "The centre moves from Damascus to Baghdad and the land loses importance; Ramla remains the local capital.",
+    "ru": "Центр переносится из Дамаска в Багдад, значение страны падает; Рамла остаётся местной столицей."
+   },
+   "more": {
+    "he": "לפי השיעור: בית עבאס שלט 750–1258. כמעט אין בארץ בנייה מונומנטלית עבאסית, ועיקר בנייתם ברמלה. 750–1000 הוא תור הזהב של האסלאם, כשעיראק במרכז.",
+    "fr": "D’après le cours : les Abbassides règnent de 750 à 1258. Presque aucune construction monumentale abbasside dans le pays ; l’essentiel est à Ramla. 750–1000 est l’âge d’or de l’islam, centré sur l’Irak.",
+    "en": "Per the lesson: the Abbasids ruled 750–1258. There is almost no monumental Abbasid building in the land; most of it is in Ramla. 750–1000 is the golden age of Islam, centred on Iraq.",
+    "ru": "По уроку: Аббасиды правили в 750–1258 гг. Монументальных аббасидских построек в стране почти нет, основное — в Рамле. 750–1000 гг. — золотой век ислама с центром в Ираке."
+   },
+   "src": {
+    "he": "שיעורי ״הדת המוסלמית, התקופה המוסלמית מאות 7–11״ (ד״ר ירון עובדיה, קורס יובל)",
+    "fr": "Cours « La religion musulmane, la période musulmane, VIIe–XIe s. » (Dr Yaron Ovadia)",
+    "en": "Lessons “Islam and the Muslim period, 7th–11th c.” (Dr Yaron Ovadia)",
+    "ru": "Уроки «Ислам и мусульманский период, VII–XI вв.» (д-р Ярон Овадия)"
+   }
+  },
+  {
+   "id": "pool_of_arches_789",
+   "year": 789,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "place:ramla_pool_of_arches",
+   "title": {
+    "he": "בריכת הקשתות ברמלה",
+    "fr": "Le bassin des Arches à Ramla",
+    "en": "The Pool of Arches in Ramla",
+    "ru": "Бассейн арок в Рамле"
+   },
+   "text": {
+    "he": "מאגר מים תת-קרקעי נבנה בימי הח׳ליף העבאסי הארון א-רשיד.",
+    "fr": "Un réservoir d’eau souterrain est construit sous le calife abbasside Haroun al-Rachid.",
+    "en": "An underground water reservoir is built under the Abbasid caliph Harun al-Rashid.",
+    "ru": "Подземное водохранилище построено при аббасидском халифе Харуне ар-Рашиде."
+   },
+   "more": {
+    "he": "לפי הסיור: העיר התרחבה ונדרשו מאגרי מים נוספים. הבריכה בנויה קשתות מחודדות, שעומדות בעומס פי שלושה מקשתות מעוגלות, ולכן שרדה את רעידות האדמה. כתובת בבריכה מתארכת אותה לשנת 789.",
+    "fr": "D’après la sortie : la ville s’étend et il faut de nouveaux réservoirs. Le bassin est bâti en arcs brisés, qui portent trois fois plus que des arcs en plein cintre ; il a ainsi résisté aux séismes. Une inscription le date de 789.",
+    "en": "Per the tour: the city grew and needed more reservoirs. The pool is built with pointed arches, which carry three times the load of round ones, so it survived the earthquakes. An inscription dates it to 789.",
+    "ru": "По экскурсии: город рос, и потребовались новые водохранилища. Бассейн построен со стрельчатыми арками, выдерживающими втрое большую нагрузку, чем полукруглые, и потому пережил землетрясения. Надпись датирует его 789 годом."
+   },
+   "src": {
+    "he": "״20261105 סיור 24 רמלה — בריכת הקשתות והמסגד הלבן״ (דרייב הקורס)",
+    "fr": "« Sortie 24, Ramla — bassin des Arches et mosquée Blanche » (Drive du cours)",
+    "en": "“Tour 24, Ramla — Pool of Arches and White Mosque” (course Drive)",
+    "ru": "«Экскурсия 24, Рамла — Бассейн арок и Белая мечеть» (диск курса)"
+   }
+  },
+  {
+   "id": "earthquake_1015",
+   "year": 1015,
+   "era": "early_islamic",
+   "kind": "fact",
+   "quake": true,
+   "at": "j3d:temple_mount",
+   "title": {
+    "he": "רעידת אדמה בירושלים",
+    "fr": "Séisme à Jérusalem",
+    "en": "Earthquake in Jerusalem",
+    "ru": "Землетрясение в Иерусалиме"
+   },
+   "text": {
+    "he": "רעידת אדמה גורמת הרס רב בירושלים.",
+    "fr": "Un tremblement de terre cause de grandes destructions à Jérusalem.",
+    "en": "An earthquake causes heavy destruction in Jerusalem.",
+    "ru": "Землетрясение вызывает большие разрушения в Иерусалиме."
+   },
+   "more": {
+    "he": "לפי השיעור: באירופה פורשה הרעידה כמסר של כעס מהאל, והביאה לחזרה בתשובה רבה.",
+    "fr": "D’après le cours : en Europe, le séisme est compris comme un signe de la colère divine et entraîne un vaste mouvement de pénitence.",
+    "en": "Per the lesson: in Europe the quake was read as a sign of divine anger and led to widespread repentance.",
+    "ru": "По уроку: в Европе землетрясение было воспринято как знак Божьего гнева и вызвало массовое покаяние."
+   },
+   "src": {
+    "he": "שיעורי ״הדת המוסלמית, התקופה המוסלמית מאות 7–11״ (ד״ר ירון עובדיה, קורס יובל)",
+    "fr": "Cours « La religion musulmane, la période musulmane, VIIe–XIe s. » (Dr Yaron Ovadia)",
+    "en": "Lessons “Islam and the Muslim period, 7th–11th c.” (Dr Yaron Ovadia)",
+    "ru": "Уроки «Ислам и мусульманский период, VII–XI вв.» (д-р Ярон Овадия)"
+   }
+  },
+  {
+   "id": "earthquake_1033",
+   "year": 1033,
+   "era": "early_islamic",
+   "kind": "fact",
+   "quake": true,
+   "at": "j3d:holy_sepulchre",
+   "title": {
+    "he": "אלף שנה לצליבה ורעידת אדמה",
+    "fr": "Mille ans après la Crucifixion, et un séisme",
+    "en": "A thousand years after the Crucifixion, and an earthquake",
+    "ru": "Тысяча лет после Распятия и землетрясение"
+   },
+   "text": {
+    "he": "עולי רגל רבים ממתינים בירושלים למשיח; בדצמבר רעידת אדמה פוגעת קשה בעיר.",
+    "fr": "De nombreux pèlerins attendent le Messie à Jérusalem ; en décembre, un séisme frappe durement la ville.",
+    "en": "Many pilgrims await the Messiah in Jerusalem; in December an earthquake hits the city hard.",
+    "ru": "Множество паломников ждут Мессию в Иерусалиме; в декабре город сильно страдает от землетрясения."
+   },
+   "more": {
+    "he": "לפי השיעור: באביב 1033 עלתה תפיסה של מילניום לצליבת ישו וציפייה שהמשיח יחזור. כשלא חזר, הוסק שצריך להיות אדוקים יותר; גם הרעידה בדצמבר פורשה כמסר של כעס מהאל.",
+    "fr": "D’après le cours : au printemps 1033, on attend le retour du Messie pour le millénaire de la Crucifixion. Comme il ne vient pas, on en conclut qu’il faut être plus pieux ; le séisme de décembre est lui aussi lu comme un signe de colère divine.",
+    "en": "Per the lesson: in spring 1033 the millennium of the Crucifixion raised the expectation that the Messiah would return. When he did not, people concluded they must be more devout; the December quake too was read as divine anger.",
+    "ru": "По уроку: весной 1033 г., в тысячелетие Распятия, ждали возвращения Мессии. Когда он не пришёл, решили, что нужно быть благочестивее; декабрьское землетрясение тоже сочли знаком Божьего гнева."
+   },
+   "src": {
+    "he": "שיעורי ״הדת המוסלמית, התקופה המוסלמית מאות 7–11״ (ד״ר ירון עובדיה, קורס יובל)",
+    "fr": "Cours « La religion musulmane, la période musulmane, VIIe–XIe s. » (Dr Yaron Ovadia)",
+    "en": "Lessons “Islam and the Muslim period, 7th–11th c.” (Dr Yaron Ovadia)",
+    "ru": "Уроки «Ислам и мусульманский период, VII–XI вв.» (д-р Ярон Овадия)"
+   }
+  },
+  {
+   "id": "earthquake_1068",
+   "year": 1068,
+   "era": "early_islamic",
+   "kind": "fact",
+   "quake": true,
+   "at": "place:ramla",
+   "title": {
+    "he": "רעידת אדמה מחריבה את רמלה",
+    "fr": "Un séisme détruit Ramla",
+    "en": "An earthquake destroys Ramla",
+    "ru": "Землетрясение разрушает Рамлу"
+   },
+   "text": {
+    "he": "רמלה, בירת הארץ, נהרסת ברעידת אדמה.",
+    "fr": "Ramla, capitale du pays, est détruite par un tremblement de terre.",
+    "en": "Ramla, the capital of the land, is destroyed by an earthquake.",
+    "ru": "Рамла, столица страны, разрушена землетрясением."
+   },
+   "more": {
+    "he": "לפי השיעור: הפאטימים לא פנויים לבנות את העיר מחדש, כי בטורקיה מתגבשים שבטי הסלג׳וקים, שהופכים למוסלמים סונים, חוברים לעבאסים ותוקפים את הארץ.",
+    "fr": "D’après le cours : les Fatimides ne peuvent pas reconstruire la ville, car en Turquie les tribus seldjoukides, devenues musulmanes sunnites, s’allient aux Abbassides et attaquent le pays.",
+    "en": "Per the lesson: the Fatimids are in no position to rebuild the city, because in Turkey the Seljuk tribes, now Sunni Muslims, join the Abbasids and attack the land.",
+    "ru": "По уроку: Фатимидам не до восстановления города — в Турции племена сельджуков, ставшие мусульманами-суннитами, объединяются с Аббасидами и нападают на страну."
+   },
+   "src": {
+    "he": "שיעורי ״הדת המוסלמית, התקופה המוסלמית מאות 7–11״ (ד״ר ירון עובדיה, קורס יובל)",
+    "fr": "Cours « La religion musulmane, la période musulmane, VIIe–XIe s. » (Dr Yaron Ovadia)",
+    "en": "Lessons “Islam and the Muslim period, 7th–11th c.” (Dr Yaron Ovadia)",
+    "ru": "Уроки «Ислам и мусульманский период, VII–XI вв.» (д-р Ярон Овадия)"
+   }
+  },
+  {
+   "id": "seljuks_1071",
+   "year": 1071,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "place:ramla",
+   "label": {
+    "he": "1071–1098",
+    "fr": "1071–1098",
+    "en": "1071–1098",
+    "ru": "1071–1098"
+   },
+   "title": {
+    "he": "הסלג׳וקים שולטים בארץ",
+    "fr": "Les Seldjoukides maîtres du pays",
+    "en": "The Seljuks rule the land",
+    "ru": "Сельджуки правят страной"
+   },
+   "text": {
+    "he": "הסלג׳וקים, טורקים סונים, כובשים את הארץ מידי הפאטימים ובונים את רמלה מחדש.",
+    "fr": "Les Seldjoukides, Turcs sunnites, prennent le pays aux Fatimides et rebâtissent Ramla.",
+    "en": "The Seljuks, Sunni Turks, take the land from the Fatimids and rebuild Ramla.",
+    "ru": "Сельджуки, тюрки-сунниты, отнимают страну у Фатимидов и отстраивают Рамлу."
+   },
+   "more": {
+    "he": "לפי הסיור: הסלג׳וקים בנו את העיר החדשה לצד חורבות העיר ההרוסה, באזור השוק והמסגד הגדול, ולקחו את אבני רמלה המקורית; לכן נמצאו בה רק רצפות ולא קירות. לפי לוח הזמנים של הקורס: שליט בתואר סולטן, סונה, הבירה איספהאן.",
+    "fr": "D’après la sortie : les Seldjoukides bâtissent la ville nouvelle à côté des ruines, vers le marché et la Grande Mosquée, en réemployant les pierres de la Ramla d’origine ; on n’y a donc retrouvé que des sols, pas de murs. D’après le tableau du cours : un sultan, sunnite, capitale Ispahan.",
+    "en": "Per the tour: the Seljuks built the new town beside the ruins, around the market and the Great Mosque, reusing the stones of the original Ramla; so only floors, not walls, were found there. Per the course timetable: a sultan, Sunni, capital Isfahan.",
+    "ru": "По экскурсии: сельджуки построили новый город рядом с руинами, в районе рынка и Большой мечети, взяв камни прежней Рамлы; поэтому там нашли только полы, без стен. По хронологии курса: султан, сунниты, столица Исфахан."
+   },
+   "src": {
+    "he": "״20261105 סיור 24 רמלה — בריכת הקשתות והמסגד הלבן״ (דרייב הקורס)",
+    "fr": "« Sortie 24, Ramla — bassin des Arches et mosquée Blanche » (Drive du cours)",
+    "en": "“Tour 24, Ramla — Pool of Arches and White Mosque” (course Drive)",
+    "ru": "«Экскурсия 24, Рамла — Бассейн арок и Белая мечеть» (диск курса)"
+   }
+  },
+  {
+   "id": "fatimids_1098",
+   "year": 1098,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "j3d:tower_of_david",
+   "title": {
+    "he": "הפאטימים חוזרים לירושלים",
+    "fr": "Les Fatimides reprennent Jérusalem",
+    "en": "The Fatimids retake Jerusalem",
+    "ru": "Фатимиды возвращают Иерусалим"
+   },
+   "text": {
+    "he": "הפאטימים חוזרים לשלוט בארץ לחודשים ספורים בלבד, ערב בוא הצלבנים.",
+    "fr": "Les Fatimides redeviennent maîtres du pays pour quelques mois seulement, à la veille de l’arrivée des croisés.",
+    "en": "The Fatimids rule the land again for only a few months, on the eve of the Crusaders’ arrival.",
+    "ru": "Фатимиды вновь правят страной лишь несколько месяцев, накануне прихода крестоносцев."
+   },
+   "more": {
+    "he": "לפי לוח הזמנים של הקורס: 1098–1099 פאטימים — אימאם/ח׳ליף, שיעה, קהיר; ״מספר חודשים מצומצם״. ביולי 1099 המושל הפאטימי של ירושלים הוא שעומד מול המצור הצלבני.",
+    "fr": "D’après le tableau du cours : 1098–1099, Fatimides — imam/calife, chiites, Le Caire ; « quelques mois seulement ». En juillet 1099, c’est le gouverneur fatimide de Jérusalem qui fait face au siège croisé.",
+    "en": "Per the course timetable: 1098–1099 Fatimids — imam/caliph, Shia, Cairo; “only a few months”. In July 1099 it is the Fatimid governor of Jerusalem who faces the Crusader siege.",
+    "ru": "По хронологии курса: 1098–1099 гг., Фатимиды — имам/халиф, шииты, Каир; «всего несколько месяцев». В июле 1099 г. осаде крестоносцев противостоит фатимидский наместник Иерусалима."
+   },
+   "src": {
+    "he": "שיעור 31 — ימי הביניים, צלבנים: לוח זמנים (ד״ר ירון עובדיה, קורס יובל)",
+    "fr": "Cours 31 — Moyen Âge, croisés : tableau chronologique (Dr Yaron Ovadia)",
+    "en": "Lesson 31 — Middle Ages, Crusaders: timetable (Dr Yaron Ovadia)",
+    "ru": "Урок 31 — Средние века, крестоносцы: хронология (д-р Ярон Овадия)"
    }
   }
  ]

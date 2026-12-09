@@ -1,0 +1,8 @@
+{
+ "_doc": "Lieux de la frise qui ne sont pas encore dans places.json / sites3d / jerusalem3d (ex. רמלה, סיור 24). Coordonnées reprises d'une source publique citée dans « from » — jamais estimées à la main. Référence dans israel-timeline.src.json : place:<clé>.",
+ "places": {
+  "ramla": { "lat": 31.9275, "lon": 34.8625, "qid": null, "from": "Wikipédia · Ramla (31°55′39″N 34°51′45″E)" },
+  "ramla_white_mosque": { "lat": 31.9275583, "lon": 34.8660194, "qid": null, "from": "Wikipédia · White Mosque of Ramle (31°55′39.21″N 34°51′57.67″E)" },
+  "ramla_pool_of_arches": { "lat": 31.93163, "lon": 34.87114, "qid": null, "from": "Mapbox · Pool of the Arches, Ha-Hagana St 12, Ramla" }
+ }
+}

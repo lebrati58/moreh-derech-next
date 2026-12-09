@@ -1,5 +1,5 @@
 // Frise de la carte d'Israël : résout chaque événement de tools/israel-timeline.src.json vers une position DÉJÀ
-// vérifiée du dépôt (places.json, sites3d/<site>/geo.json, jerusalem3d/geo.json) et écrit public/israel-timeline.json.
+// vérifiée du dépôt (places.json, sites3d/<site>/geo.json, jerusalem3d/geo.json, tools/timeline-places.json) et écrit public/israel-timeline.json.
 // Aucune coordonnée n'est saisie à la main. Usage : node tools/build-israel-timeline.mjs [--check]
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -12,6 +12,7 @@ export function resolve(at) {
   }
   if (kind === 'site') { const g = pub(`sites3d/${a}/geo.json`).anchors[b]; return g && { lat: g.lat, lon: g.lon, qid: g.qid || null, from: `sites3d/${a}/geo.json · ${b}` }; }
   if (kind === 'j3d') { const g = pub('jerusalem3d/geo.json').anchors[a]; return g && { lat: g.lat, lon: g.lon, qid: g.qid || null, from: `jerusalem3d/geo.json · ${a}` }; }
+  if (kind === 'place') { const g = JSON.parse(readFileSync(new URL('./timeline-places.json', import.meta.url), 'utf8')).places[a]; return g && { lat: g.lat, lon: g.lon, qid: g.qid || null, from: `tools/timeline-places.json · ${a} · ${g.from}` }; }
   return null;
 }
 export function build() {
