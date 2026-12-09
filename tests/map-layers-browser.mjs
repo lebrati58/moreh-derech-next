@@ -32,7 +32,7 @@ const D = { graves: await json('graves/graves.json'), museums: await json('museu
 
 const browser = await chromium.launch({ executablePath: exe });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'he-IL', timezoneId: 'Asia/Jerusalem' });
-await ctx.addInitScript(() => { try { localStorage.setItem('mdl_map_groups', JSON.stringify(['study', 'books', 'heritage', 'nature', 'leisure'])); } catch {} }); // tests : tous les groupes de calques dépliés
+await ctx.addInitScript(() => { try { localStorage.setItem('mdl_map_groups', JSON.stringify(['study', 'books', 'heritage', 'nature', 'leisure', 'field'])); } catch {} }); // tests : tous les groupes de calques dépliés
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', e => errors.push('pageerror: ' + e.message));

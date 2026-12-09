@@ -59,7 +59,7 @@ ok(await page.locator('.j3d-sign').count() === 0 && await page.locator('.road-la
 await shot('02-map');
 // Calques : une seule carte, on coche ce qu'on veut voir
 // Boutons dépliants : 5 groupes, les calques sont rangés dedans
-ok(await page.locator('#layers [data-group]').count() === 5 && await page.locator('#layers [data-layer]:visible').count() === 0, 'carte allégée : 5 boutons de groupe, aucun calque déplié au départ');
+ok(await page.locator('#layers [data-group]').count() === 6 && await page.locator('#layers [data-layer]:visible').count() === 0, 'carte allégée : 6 boutons de groupe, aucun calque déplié au départ');
 ok((await page.locator('#layers [data-group="study"] .n').innerText()) === '1' && await page.locator('#layers [data-group="nature"] .n').isHidden(), 'groupe לימוד : compteur 1 (חידונים allumé) ; groupe טבע : pas de compteur');
 await page.click('#layers [data-group="study"]');
 ok(await page.locator('#layers [data-layer]:visible').count() === 3 && await page.locator('#layers [data-group="study"]').getAttribute('aria-expanded') === 'true', 'un appui sur לימוד déplie ses 3 calques');
@@ -69,9 +69,9 @@ ok(await page.locator('#lg_study').isHidden() && await page.locator('#lg_nature 
 await page.click('#layers [data-group="nature"]');
 ok(await page.locator('#layers [data-layer]:visible').count() === 0, 'second appui : le groupe se referme');
 ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'les boutons de groupe ne font pas déborder la page');
-await page.evaluate(() => localStorage.setItem('mdl_map_groups', JSON.stringify(['study', 'books', 'heritage', 'nature', 'leisure'])));
+await page.evaluate(() => localStorage.setItem('mdl_map_groups', JSON.stringify(['study', 'books', 'heritage', 'nature', 'leisure', 'field'])));
 await page.reload(); await page.waitForSelector('#layers [data-layer="exam"]:visible'); await page.waitForFunction(() => /22 סיורים/.test(document.getElementById('countPill').textContent));
-ok(await page.locator('#layers [data-layer]').count() === 16 && await page.locator('#layers [data-layer="road"]').count() === 0, 'barre des calques : חידונים, מבחן, רט״ג, תנ״ך, ברית חדשה, קוראן, קברים, אנדרטאות, עתיקות, מוזיאונים, רחצה, עגלות קפה, גיאולוגיה, 3D ; plus de bouton 67');
+ok(await page.locator('#layers [data-layer]').count() === 17 && await page.locator('#layers [data-layer="road"]').count() === 0, 'barre des calques : חידונים, מבחן, רט״ג, תנ״ך, ברית חדשה, קוראן, קברים, אנדרטאות, עתיקות, מוזיאונים, רחצה, עגלות קפה, גיאולוגיה, 3D ; plus de bouton 67');
 await page.click('[data-layer="exam"]'); await page.waitForFunction(() => /אתרי מבחן/.test(document.getElementById('countPill').textContent) && !/0 אתרי מבחן/.test(document.getElementById('countPill').textContent));
 const nEx = Number((await page.locator('#countPill').textContent()).match(/(\d+) אתרי מבחן/)[1]);
 ok(nEx >= 40, `calque מבחן : ${nEx} sites de l'examen (13 régions) ajoutés`);
@@ -101,7 +101,7 @@ ok(await page.locator('#layers [aria-pressed="true"]').count() === 4, 'après re
 // retour à la vue par défaut pour la suite du parcours
 for (const k of ['exam', 'rtg', 'd3']) await page.click(`[data-layer="${k}"]`);
 await page.click('#layers [data-group="study"]'); // on referme tous les groupes : la suite mesure l'en-tête replié
-ok(await page.locator('#layers [data-layer]:visible').count() === 0, 'groupes refermés : la barre ne montre plus que les 5 boutons');
+ok(await page.locator('#layers [data-layer]:visible').count() === 0, 'groupes refermés : la barre ne montre plus que les boutons de groupe');
 await page.waitForTimeout(300);
 
 // 3. Recherche → ouverture d'un סיור
