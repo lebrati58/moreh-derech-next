@@ -954,6 +954,14 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 39 lieux, 38 sélections partielles, 0 audit intégral ; 52/102 sources prioritaires.
 - Tests רט״ג : 59/59. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 9 décembre 2026 (6e passage) — 🌿 Fiche רט״ג : קומראן (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי קומראן : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, copie de la bibliothèque RTG du Drive, SHA-256 de l'inventaire). **Les deux pages vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ La fiche est sur la carte du jeu, sous le lieu « קומראן » (lien automatique existant ; 48 lieux, inchangé). Elle s'affiche aussi sous היכל הספר (lien automatique laissé tel quel, simple mention : à dire s'il faut le retirer). Région « מדבר יהודה וים המלח » vérifiée dans la brochure.
+- ⚠️ À trancher par Lionel : l'identité des habitants (la brochure affirme « les Esséniens » ; le cours dit « opinion admise, mais pas la seule » ; la fiche écrit « העלון מזהה… »). Non publiés : qui a reconstruit après le séisme de 31 av. J.-C. (brochure : sous Archélaos ; cours : Hérode), les logements (cabanes, tentes, grottes), le cimetière, la garnison romaine au temps de Bar Kokhba.
+- ℹ️ Page du parc lue le 9 décembre (lecture de machine) : inscription à l'avance, site en travaux ; ni horaire ni tarif. Point de la carte : celui déjà dans le jeu (Wikipédia en hébreu), pas relu aujourd'hui.
+- Couverture du module : 40 lieux, 39 sélections partielles, 0 audit intégral ; 53/102 sources prioritaires.
+- Tests רט״ג : 60/60. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.
