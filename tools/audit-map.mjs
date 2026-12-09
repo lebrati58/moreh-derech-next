@@ -21,6 +21,7 @@ export const LAYERS = {
   museums: { file: 'public/museums/museums.json', he: 'מוזיאונים', dupM: 300, dupError: true, generic: /^(מוזיאון|המוזיאון)$/ },
   swim: { file: 'public/swim/swim.json', he: 'רחצה', dupM: 300, dupError: false, generic: /^(בריכה|בריכת שחייה|בריכת השחייה|חוף|מעיין|בריכת שחיה)$/ },
   coffee: { file: 'public/coffee/coffee.json', he: 'עגלות קפה', dupM: 100, dupError: false, generic: /^(עגלת קפה|קיוסק)$/ },
+  views: { file: 'public/views/views.json', he: 'תצפיות', dupM: 150, dupError: false, generic: /^(תצפית|נקודת תצפית|מצפה|מצפור|נקודת תצפית נוף)$/ },
   memorials: { file: 'public/memorials/memorials.json', he: 'אנדרטאות', dupM: 100, dupError: true, generic: /^(ה?אנדרטה|גלעד|יד זיכרון|לוח זיכרון|אבן זיכרון|פסל)$/ },
   antiq: { file: 'public/antiq/antiq.json', he: 'עתיקות', dupM: 150, dupError: true, generic: /^(אתר ארכיאולוגי|אתר עתיקות|חורבה|חורבות|בור מים|גת|מערה|דולמן|שרידים)$/ },
 };

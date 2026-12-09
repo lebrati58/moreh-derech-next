@@ -318,6 +318,9 @@
  "coffee": {
   "minTotal": 10
  },
+ "views": {
+  "minTotal": 150
+ },
  "memorials": {
   "minTotal": 650,
   "minRegion": {"golan": 38, "north": 160, "center": 230, "jerusalem": 55, "yesha": 18, "south": 80},
