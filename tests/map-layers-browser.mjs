@@ -32,7 +32,7 @@ const D = { graves: await json('graves/graves.json'), museums: await json('museu
 
 const browser = await chromium.launch({ executablePath: exe });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'he-IL', timezoneId: 'Asia/Jerusalem' });
-await ctx.addInitScript(() => { try { localStorage.setItem('mdl_map_groups', JSON.stringify(['study', 'books', 'heritage', 'nature', 'leisure'])); } catch {} }); // tests : tous les groupes de calques dépliés
+await ctx.addInitScript(() => { try { localStorage.setItem('mdl_map_groups', JSON.stringify(['study', 'books', 'heritage', 'nature', 'leisure', 'field'])); } catch {} }); // tests : tous les groupes de calques dépliés
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', e => errors.push('pageerror: ' + e.message));
@@ -153,6 +153,50 @@ for (const k of ['graves', 'museums', 'swim', 'coffee', 'memorials', 'antiq', 'r
   ok(await waitNum(rx, P.length) === P.length, `עגלות קפה : compteur ${await num(rx)} = ${P.length} lieux du fichier`);
   await checkSheet('coffee', P[0]);
   await page.click('[data-layer="coffee"]'); }
+
+// בתי תפילה : compteur, un bouton par sorte, filtre, fiche de guide, courant chrétien
+{ const W = await json('worship/worship.json'), P = W.places, rx = /(\d+) בתי תפילה/;
+  await page.locator('[data-layer="worship"]').scrollIntoViewIfNeeded(); await page.click('[data-layer="worship"]');
+  ok(await waitNum(rx, P.length) === P.length, `בתי תפילה : compteur ${await num(rx)} = ${P.length} lieux du fichier`);
+  ok(await page.locator('#poiBar_worship [data-pt]').count() === Object.keys(W.counts).length, `בתי תפילה : un bouton par sorte (${Object.keys(W.counts).length})`);
+  await page.click('#poiBar_worship [data-pt="jewish"]');
+  ok(await waitNum(rx, P.length - W.counts.jewish) === P.length - W.counts.jewish, 'בתי תפילה : éteindre « בתי כנסת » retire ' + W.counts.jewish + ' lieux');
+  await page.click('#poiBar_worship [data-pt="jewish"]');
+  for (const t of ['jewish', 'christian', 'muslim', 'druze']) await checkSheet('worship', P.find(o => o.t === t && o.wk && o.wk.x) || P.find(o => o.t === t));
+  const y = P.find(o => region(o.lat, o.lon) === 'yesha'); await checkSheet('worship', y);
+  const den = P.find(o => o.den); await checkSheet('worship', den);
+  ok((await page.locator('#sheet').innerText()).includes(den.den), `בתי תפילה : la fiche de « ${den.n.he} » donne le courant (${den.den})`);
+  await page.click('[data-layer="worship"]'); }
+
+// תצפיות : compteur, fiche de guide, direction du regard
+{ const V = await json('views/views.json'), P = V.places, rx = /(\d+) תצפיות/;
+  await page.locator('[data-layer="views"]').scrollIntoViewIfNeeded(); await page.click('[data-layer="views"]');
+  ok(await waitNum(rx, P.length) === P.length, `תצפיות : compteur ${await num(rx)} = ${P.length} lieux du fichier`);
+  for (const r of ['yesha', 'golan']) { const p = P.find(o => region(o.lat, o.lon) === r); if (p) await checkSheet('views', p); else ok(false, 'תצפיות : aucun lieu en ' + r); }
+  const withDir = P.find(o => o.dir && o.wk && o.wk.x) || P.find(o => o.dir);
+  await checkSheet('views', withDir);
+  ok((await page.locator('#sheet').innerText()).includes('כיוון המבט') && (await page.locator('#sheet').innerText()).includes(withDir.dir), `תצפיות : la fiche de « ${withDir.n.he} » dit la direction du regard (${withDir.dir})`);
+  await page.click('[data-layer="views"]'); }
+
+// שירותים ומים (שטח) : points sans nom → nom de la sorte ; filtre par sorte ; filtre « רק נגיש » ; avertissement « לא מידע בדוק »
+{ const F = await json('field/field.json'), P = F.places, rx = /(\d+) נקודות בשטח/, t0 = Date.now();
+  await page.locator('[data-layer="field"]').scrollIntoViewIfNeeded(); await page.click('[data-layer="field"]');
+  ok(await waitNum(rx, P.length) === P.length, `שירותים ומים : compteur ${await num(rx)} = ${P.length} points du fichier (affichés en ${Date.now() - t0} ms)`);
+  ok(await page.locator('#poiBar_field [data-pt]').count() === Object.keys(F.counts).length + 1, 'שירותים ומים : un bouton par sorte + « רק נגיש »');
+  await page.click('#poiBar_field [data-pt="_acc"]');
+  ok(await waitNum(rx, F.accCount) === F.accCount, `« רק נגיש » : ${F.accCount} points accessibles`);
+  await page.click('#poiBar_field [data-pt="_acc"]');
+  for (const k of Object.keys(F.counts)) if (k !== 'wc') await page.click(`#poiBar_field [data-pt="${k}"]`);
+  ok(await waitNum(rx, F.counts.wc) === F.counts.wc, `seulement שירותים : ${F.counts.wc}`);
+  const anon = P.find(p => p.t === 'wc' && !p.n);
+  await page.evaluate(id => { location.hash = '#p=field:' + id; }, anon.id);
+  await page.waitForFunction(() => document.getElementById('sheetTitle') && document.getElementById('sheetTitle').textContent === 'שירותים');
+  const body = await page.locator('#sheetBody').innerText();
+  ok(/לא מידע בדוק/.test(body) && /OpenStreetMap/.test(body), 'fiche d’un point sans nom : titre « שירותים », avertissement « לא מידע בדוק », source');
+  ok(!/[\u0600-\u06FF]/.test(body), 'fiche : aucun mot en arabe');
+  await page.click('#closeSheet').catch(() => {});
+  for (const k of Object.keys(F.counts)) if (k !== 'wc') await page.click(`#poiBar_field [data-pt="${k}"]`);
+  await page.click('[data-layer="field"]'); }
 
 // ---------- אנדרטאות ----------
 { const P = D.memorials.places, rx = /(\d+) אנדרטאות/;
