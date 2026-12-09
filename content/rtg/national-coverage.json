@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 37,
+    "groups": 38,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 50,
-    "sourceCheckedCoordinates": 37,
+    "associatedDocuments": 51,
+    "sourceCheckedCoordinates": 38,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 36,
+    "selectedPassagesChecked": 37,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 37,
+      "brochure": 38,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -60,10 +60,10 @@
       {
         "id": "jerusalem_hills",
         "label": "הרי ירושלים וסובב ירושלים",
-        "groups": 3,
-        "sourceCheckedCoordinates": 3,
+        "groups": 4,
+        "sourceCheckedCoordinates": 4,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 3
+        "selectedPassagesChecked": 4
       },
       {
         "id": "judean_desert",
@@ -151,7 +151,7 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 46,
+    "documentsWithStructuredContent": 47,
     "documentsLinkedToGame": 196,
     "registryEntries": 48,
     "auditedSiteEntries": 0,
@@ -1689,7 +1689,7 @@
       "id": "34c2f675a074",
       "title": "דפדפת גן לאומי עין חמד",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-20.pdf",
       "reviewStatus": "not_audited"
     },

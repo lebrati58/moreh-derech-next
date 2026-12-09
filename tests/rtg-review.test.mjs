@@ -9,7 +9,7 @@ test('Ein Hanya keeps the full extraction and publishes a separately bounded, ma
  assert.equal(review.items.length,5);assert.equal(review.questions.length,3);assert.equal(review.stations.length,3);assert.deepEqual(read('public/rtg/reviews/'+id+'.json'),review);
  const s=read('public/rtg/sites.json'),g=s.sites.find(g=>g.id==='ein-hanya');assert.equal(g.reviewedExtract,true);assert.equal(g.fullyAudited,false);assert.equal(g.contentStatus,'selected_passages_checked');
  assert.equal(g.contentReview.pageNumbering,'pdf_file_pages');assert.deepEqual(g.contentReview.pages,review.review.pages);
- assert.equal(s.coverage.primaryGuidesSelectedPassagesChecked,10);assert.equal(s.coverage.primaryGuidesExtractionToReview,0);assert.equal(s.coverage.regions.find(r=>r.id==='jerusalem_hills').selectedPassagesChecked,3);
+ assert.equal(s.coverage.primaryGuidesSelectedPassagesChecked,10);assert.equal(s.coverage.primaryGuidesExtractionToReview,0);assert.equal(s.coverage.regions.find(r=>r.id==='jerusalem_hills').selectedPassagesChecked,4);
 });
 test('review validation rejects invented or duplicate original question identities and altered expected answers',()=>{
  for(const mutate of [r=>r.questions[0].sourceQuestionIndex=90,r=>r.questions[1].sourceQuestionIndex=0,r=>r.questions[0].expected=['invented answer'],r=>r.questions[0].q='invented question',r=>r.questions[0].level=3]){const r=structuredClone(review);mutate(r);assert.throws(()=>validateSelectedReview(r,original,18),/question identity/);}
@@ -20,7 +20,7 @@ test('review validation rejects missing page evidence, unsupported stations and 
 test('reviewed questions preserve original bank identity and level, without adding a duplicate bank',()=>{
  for(const q of review.questions){const old=original.questions[q.sourceQuestionIndex];assert.equal(q.q,old.q);assert.deepEqual(q.expected,old.expected);assert.equal(q.level,old.level);assert.ok(q.refs.every(p=>review.items.some(x=>x.page===p)));}
  const files=fs.readdirSync(new URL('../content/rtg/facts/',import.meta.url)).filter(x=>x.endsWith('.json'));
- assert.equal(files.length,46);assert.equal(files.reduce((n,f)=>n+read('content/rtg/facts/'+f).questions.length,0),283);
+ assert.equal(files.length,47);assert.equal(files.reduce((n,f)=>n+read('content/rtg/facts/'+f).questions.length,0),286);
 });
 
 // Minimal DOM adapter exercises the actual reader/quiz code without a browser or production writes.
@@ -54,7 +54,7 @@ for(const [id,group,indices] of [['84ac7ba1e956','apollonia',[0,1,2]],['359f22ca
  const r=read('content/rtg/reviews/'+id+'.json'),o=read('content/rtg/facts/'+id+'.json'),data=read('public/rtg/sites.json'),s=data.sites.find(s=>s.id===group),source=s.sources.find(x=>x.id===id);
  assert.equal(validateSelectedReview(r,o,source.pages),true);assert.equal(o.items.length,60);assert.equal(o.questions.length,10);assert.ok(!o.review);assert.equal(r.items.length,5);assert.equal(r.stations.length,3);assert.equal(r.questions.length,3);
  assert.deepEqual(r.questions.map(q=>q.sourceQuestionIndex),indices);assert.deepEqual(read('public/rtg/reviews/'+id+'.json'),r);assert.equal(s.reviewedExtract,true);assert.equal(s.fullyAudited,false);assert.deepEqual(s.contentReview.pages,r.review.pages);
- assert.equal(data.coverage.groups,37);assert.equal(data.coverage.selectedPassagesChecked,36);assert.equal(data.coverage.fullyAuditedContent,0);assert.equal(data.coverage.primaryGuidesSelectedPassagesChecked,10);
+ assert.equal(data.coverage.groups,38);assert.equal(data.coverage.selectedPassagesChecked,37);assert.equal(data.coverage.fullyAuditedContent,0);assert.equal(data.coverage.primaryGuidesSelectedPassagesChecked,10);
 });
 
 test('Migdal Tzedek bounded review preserves twelve original questions and physical PDF page references',()=>{

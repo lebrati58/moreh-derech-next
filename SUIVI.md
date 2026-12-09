@@ -938,6 +938,14 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 37 lieux, 36 sélections partielles, 0 audit intégral ; 50/102 sources prioritaires.
 - Tests רט״ג : 57/57. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 9 décembre 2026 (4e passage) — 🌿 Fiche רט״ג : עין חמד (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי עין חמד : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, copie de la bibliothèque RTG du Drive, SHA-256 de l'inventaire). **Les deux pages vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour עין חמד : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Région « הרי ירושלים וסובב ירושלים » vérifiée dans la brochure.
+- ⚠️ Non publié, à trancher par Lionel : à quoi servait le bâtiment croisé (brochure : ferme fortifiée, peut-être maison de convalescence des Hospitaliers ; cours : « מנזר נשים צלבני »). Non publiés non plus, la brochure semblant se tromper : les dimensions imprimées (« 63X72 מ׳ ») et le roi associé aux années 1140–1160.
+- ℹ️ La brochure n'a pas de stations numérotées : les trois arrêts viennent du texte de sa promenade. Point de la carte repris du calque עתיקות (7 décembre), pas relu aujourd'hui ; page du parc non lue : ni horaire ni tarif. Réservation à l'avance d'après la page « המלצה למסלול » de רט״ג (lecture de machine).
+- Couverture du module : 38 lieux, 37 sélections partielles, 0 audit intégral ; 51/102 sources prioritaires.
+- Tests רט״ג : 58/58. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.
