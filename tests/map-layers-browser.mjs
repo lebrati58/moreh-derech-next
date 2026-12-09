@@ -154,6 +154,16 @@ for (const k of ['graves', 'museums', 'swim', 'coffee', 'memorials', 'antiq', 'r
   await checkSheet('coffee', P[0]);
   await page.click('[data-layer="coffee"]'); }
 
+// תצפיות : compteur, fiche de guide, direction du regard
+{ const V = await json('views/views.json'), P = V.places, rx = /(\d+) תצפיות/;
+  await page.locator('[data-layer="views"]').scrollIntoViewIfNeeded(); await page.click('[data-layer="views"]');
+  ok(await waitNum(rx, P.length) === P.length, `תצפיות : compteur ${await num(rx)} = ${P.length} lieux du fichier`);
+  for (const r of ['yesha', 'golan']) { const p = P.find(o => region(o.lat, o.lon) === r); if (p) await checkSheet('views', p); else ok(false, 'תצפיות : aucun lieu en ' + r); }
+  const withDir = P.find(o => o.dir && o.wk && o.wk.x) || P.find(o => o.dir);
+  await checkSheet('views', withDir);
+  ok((await page.locator('#sheet').innerText()).includes('כיוון המבט') && (await page.locator('#sheet').innerText()).includes(withDir.dir), `תצפיות : la fiche de « ${withDir.n.he} » dit la direction du regard (${withDir.dir})`);
+  await page.click('[data-layer="views"]'); }
+
 // שירותים ומים (שטח) : points sans nom → nom de la sorte ; filtre par sorte ; filtre « רק נגיש » ; avertissement « לא מידע בדוק »
 { const F = await json('field/field.json'), P = F.places, rx = /(\d+) נקודות בשטח/, t0 = Date.now();
   await page.locator('[data-layer="field"]').scrollIntoViewIfNeeded(); await page.click('[data-layer="field"]');
