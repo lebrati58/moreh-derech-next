@@ -10,6 +10,12 @@ Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la 
 
 | Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
 | --- | --- | --- | --- | --- | --- |
+| 9 décembre 2026 (1er passage) | גן לאומי כורזים (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/korazim` · `content/rtg/facts/f5e93e7c2977.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2021/02/%D7%9B%D7%95%D7%A8%D7%96%D7%99%D7%9D-%D7%A2%D7%91%D7%A8%D7%99%D7%AA.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%9b%d7%95%d7%a8%d7%96%d7%99%d7%9d/) | 1 et 2 (PDF de 2 pages) | `f5e93e7c2977af50b1d07567cbd0da0164384a2548b39986acfe8aebb18d42a3` (595 045 octets) |
+
+## Lieux déjà en ligne (PR #165, fusionnée le 8 décembre 2026)
+
+| Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
+| --- | --- | --- | --- | --- | --- |
 | 7 décembre 2026 (5e passage) | אתר ארכיאולוגי תל חברון (תל רומיידה) (pas de lieu propre sur la carte ; la fiche apparaît sous `exam:judea_samaria:machpela` par un lien automatique) | `rtg-sites.html#/s/tel-hebron` · `content/rtg/facts/0be4807f5402.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/03/tel-hebron.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%aa%d7%9c-%d7%97%d7%91%d7%a8%d7%95%d7%9f/) | 1 et 2 (PDF de 2 pages) | `0be4807f54028f0b4e58dc09513d045d8bd492a457fe9d08d5030698dea779b1` (495 266 octets) |
 | 8 décembre 2026 (1er passage) | גן לאומי בית שערים (carte : nouveau marqueur `exam:lower_galilee:beit_shearim_necropolis`) | `rtg-sites.html#/s/beit-shearim` · `content/rtg/facts/45c1e3f33344.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2017/08/brochure-2.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%a9%d7%a2%d7%a8%d7%99%d7%9d/) | 1 et 2 (PDF de 2 pages) | `45c1e3f333446772c75034962cbdaf5d44dbf2c1271459594b8b0d6d5dd33d0d` (653 613 octets) |
 | 8 décembre 2026 (2e passage) | גן לאומי פארק הבשור (אשכול) (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/eshkol` · `content/rtg/facts/413d75c28ab3.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2021/04/eshkol-heb.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%94%d7%91%d7%a9%d7%95%d7%a8-%d7%a4%d7%90%d7%a8%d7%a7-%d7%90%d7%a9%d7%9b%d7%95%d7%9c/) | 1 et 2 (PDF de 2 pages) | `413d75c28ab3c9ec2c8f862a864df0816fc73d63508b482f9b0bea42149c43b7` (445 603 octets) |
@@ -819,6 +825,70 @@ Non repris non plus : les dates des couches du tell (chalcolithique, bronze anci
 
 Sélection partielle, lue sur du texte extrait **et converti depuis une ancienne police**, sans voir les pages : **à relire par Lionel sur la brochure**, surtout les nombres (2 km, 363, 1572–1574) et les deux références bibliques. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
 
+## 9 décembre 2026, 1er passage — כורזים
+
+Passage automatique du 9 décembre 2026. La PR #165 a été fusionnée le 8 décembre : la branche `claude/rtg-quotidien` est recréée depuis `main` et une nouvelle PR est ouverte.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **כורזים**, brochure en hébreu `f5e93e7c2977` (« כורזים-עברית.pdf », 2 pages) : géographie de רמת כורזים, nature, histoire du village, puis sept stations numérotées avec le plan du site. **C'est la source de la fiche.**
+- L'édition anglaise (`8737051b869b`) n'a pas été lue et n'est pas une source. Le cahier « פקח צעיר » pour enfants (`2755317780a0`) non plus.
+- **Pas de lieu du jeu.** Le jeu n'a aucun lieu pour כורזים. La fiche est dans la liste des lieux רט״ג (`rtg-sites.html#/s/korazim`) mais pas sur la carte du jeu ; le calque reste à 48 lieux.
+- La brochure avait deux liens automatiques, vers ראש פינה et vers עין קשתות : de simples mentions (« אזור ראש פינה » dans la description du נחל כורזים ; le mot « קשתות » dans la station « בתי קשתות »). **Retirés** dans `content/rtg/corrections.json`. Les deux lieux gardent leurs autres documents ; 196 documents reliés au jeu au lieu de 197.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. La brochure n'est pas dans le Drive en fichier séparé (seulement dans `RTG_Partie_13_sur_14.zip`).
+- Moyen utilisé : `rtg-text-out`, [exécution 48117847871](https://github.com/lebrati58/moreh-derech-next/actions/runs/48117847871) du 8 décembre 2026 (texte déjà sorti au passage précédent) : PDF téléchargé depuis parks.org.il, 595 045 octets, 2 pages, SHA-256 identique à l'inventaire. Texte repris dans les annotations de la tâche `emit` (147660352530).
+- **Limite de lecture :** les pages n'ont **pas été vues en image** (méthode `manual_read_of_extracted_official_pdf_text`). Trois lectures du même texte : texte brut, lignes rangées par position, blocs de texte. Le texte est propre (police normale).
+- Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans les blocs de texte de leur page. Les nombres publiés ont été contrôlés dans les blocs **et** dans le texte brut (300 m, 100 dounams, IIe, Ve, VIIIe et XIe siècles, Matthieu 11, 20–21, Luc 10, 13, 17×24 m, IVe siècle).
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Au sud de רמת כורזים, entre le Kinneret et la vallée de la Houla ; plateau de basalte au carrefour du Golan, de la Haute-Galilée et du Kinneret ; **selon la brochure**, la coulée a barré le Jourdain, d'où le lac et les marais de la Houla ; « הירדן ההררי » ; עין כורזים à environ 300 m au nord-est de l'entrée, aujourd'hui source saisonnière faible | 1 | « בהתפרצותם גלשו שפכי הבזלת לערוץ הירדן ויצרו סכר טבעי שחסם את » |
+| **Selon le Nouveau Testament** (présenté comme tel) : première mention du nom, dans la liste des villes réprimandées par Jésus (Matthieu 11, 20–21 ; Luc 10, 13) ; début de sa prédication à כורזים, בית צידה et כפר נחום | 1 | « כורזים נזכרת בשמה בפעם הראשונה בברית החדשה, ברשימת » |
+| Essor au IIe siècle après l'échec de la révolte de Bar Kokhba (réfugiés de Judée vers la Galilée) ; plus de 100 dounams à l'époque de la Mishna et du Talmud, quartiers, bâtiments publics, synagogue ; Ve siècle : quelques milliers d'habitants (estimation), blé, vigne, olivier ; abandon partiel au VIIIe siècle, occupation suivie jusqu'au XIe dans une partie des bâtiments | 1 | « לאחר כישלון מרד בר כוכבא והגירת פליטים מיהודה » |
+| « חלונות כורזים » : mur intérieur percé d'ouvertures carrées, qui porte les dalles de basalte du toit et relie les deux ailes de la salle ; vu pour la première fois ici ; « בנייה חורנית » (du Hauran et du sud du Golan) ; réponse au manque de bois de charpente | 2 | « תופעה זו התגלתה בפעם הראשונה בכורזים » |
+| Synagogue : 17 × 24 m, sol de dalles de basalte, bancs sur trois murs, colonnes en forme de ח, façade à trois portes, fronton exposé devant, sculpture dans le basalte ; copie de « קתדרא דמשה » avec inscription de dédicace en araméen ; originaux au musée d'Israël | 2 | « גודל המבנה 17X24 מ’ ורצפתו עשויה לוחות מהוקצעים של בזלת » |
+| Conseil : dans la synagogue, expliquer la direction de la prière (**selon la recherche citée par la brochure**, à partir du IVe siècle, l'arche sur une estrade fixe dans le mur de façade tourné vers Jérusalem ; on entrait par le sud et on se retournait) ; lieu de prière, d'assemblée et tribunal, salle d'étude attenante | 2 | « שהנכנסים לבית הכנסת מהחזית הדרומית פנו לאחור והתפללו » |
+
+Stations (légende du plan et titres de la page 2) : 1 חלונות כורזים, 4 הגת, 5 בית הכנסת. Les trois exercices s'appuient sur les repères 1, 4, puis 5 et le conseil.
+
+### Comparaison avec le cours (Drive)
+
+- **Aucun document du cours ne porte sur le site de כורזים.** Recherche dans le Drive : « כורזים », « כורזין », « רמת כורזים », « קתדרא דמשה », « חלונות כורזים », « חורנית », « כראזה ». Une trentaine de documents qui citent le lieu ont été lus (un agent de lecture en a rapporté les passages mot pour mot) : fiches du סיור « נצרות סובב כנרת » (כפר נחום, טבחה, מגדלא, הר האושר), « בדרך.docx », résumés de géologie, leçon sur l'époque romaine, « שמורת החולה », « מצפה אופיר », questions d'entraînement. « BeAGuide_Questions.docx » n'a été lu qu'en partie (contenu tronqué par l'outil).
+- Ils concordent avec la fiche sur : כורזים, כפר נחום et בית צידה comme lieux de la prédication ; la synagogue ancienne et « קתדרא (כיסא) דמשה » ; le basalte de רמת כורזים qui barre le Jourdain et crée la Houla ; « חלונות כורזין » comme mode de construction (cité à כפר נחום).
+
+**Fait écarté parce que les documents se contredisent — à trancher par Lionel :**
+
+- **L'âge du basalte de רמת כורזים.** Brochure : il y a environ 700 000 ans. Cours : quatre âges différents selon le document — environ 700 000 ans (« אזורי הארץ »), environ 1,2 million d'années (« שמורת החולה »), environ 3 millions (« מצפה אופיר », copie), 5,5 à 3,7 millions (סיור 17, מצפה אופיר). **Aucun âge n'est publié.** La fiche garde seulement le mécanisme (la coulée barre le Jourdain), sur lequel tous s'accordent.
+
+Non repris, par prudence :
+
+- **La fondation du village** : la brochure écrit « בתחילת המאה ה-1 או ה-2 לפנה״ס », formule peu nette ; « בדרך.docx » parle d'un « כפר יהודי מהתקופה הביזנטית ». Non publié.
+- **Une date pour la synagogue** : la brochure n'en donne pas ; le cours dit que la datation des synagogues de Galilée est discutée. Rien n'est publié.
+- Les dimensions et altitudes du plateau, la longueur du נחל כורזים, la flore et la faune, le sens du nom, Charles Wilson (1869) et les fouilles de זאב ייבין, la tombe du cheikh, le pressoir à vin découvert en 2019, le מקווה, les « בתי קשתות » mamelouks, le pressoir à huile, le texte de l'inscription, les sentiers, les heures, les téléphones.
+
+### Carte et conditions pratiques
+
+- Point de référence : 32.91111, 35.56278 — [Chorazin](https://en.wikipedia.org/wiki/Chorazin) (32°54′40″N 35°33′46″E), lu le 9 décembre 2026 sur une **copie de la page datée du 21 septembre 2026**. L'article situe le lieu sur רמת כורזים, à 4 km de כפר נחום, comme la brochure. La source ne dit pas à quel endroit du site correspond ce point : ce n'est ni l'entrée ni le parking. (Le calque « ברית חדשה » du dépôt a un point voisin, 32.91139, 35.56389, pris sur Wikipédia en hébreu ; la page en hébreu n'a pas pu être ouverte aujourd'hui.)
+- Région : הגליל העליון והחולה, classement **provisoire** (`regionStatus: provisional`) : la brochure place le plateau « בצומת הגולן, הגליל העליון והכנרת » sans le ranger dans une région ; le cours rattache רמת כורזים au « גליל עליון מזרחי ». Le classement automatique du document (« גליל וגולן ») n'est ni confirmé ni corrigé.
+- **La page RTG du parc a été lue** le 9 décembre 2026 par l'outil de lecture web (lecture de machine) : inscription à l'avance, entrée fermée une heure avant la fermeture, chiens en laisse et muselés (interdits dans la synagogue), feu interdit, accessibilité (parking, caisse, centre de service, toilettes). La fiche reprend ces points et quatre règles de la brochure. **Ni horaire ni tarif** : la ligne des heures rendue par l'outil était incohérente. Le numéro de route donné par l'outil n'est pas publié non plus.
+
+### Vérifications
+
+- Tests רט״ג : 55 sur 55, dont un nouveau test pour ce lieu. Compteurs : 35 lieux, 48 documents associés, 44 fichiers de faits, 277 exercices, 102 documents prioritaires ; 4 sélections en Haute-Galilée et Houla ; 48 lieux dans le calque de la carte (inchangé) ; 196 documents reliés au jeu (197 avant : deux liens automatiques retirés).
+- `npm test` : 257 réussis, 53 en échec. Les 53 demandent un serveur PostgreSQL, absent de la session (« connect ENOENT … PGSQL ») : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), page du document. Pas de défilement horizontal, aucune erreur JavaScript (des chargements réseau externes échouent dans la session, et un fichier introuvable est signalé par la console). Les questions de l'entraînement n'ont pas été jouées à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur du texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout les nombres (300 m, 100 dounams, les siècles, 17 × 24 m) et les deux références du Nouveau Testament. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Aucun document du cours ne porte sur ce site.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
@@ -852,8 +922,8 @@ Sélection partielle, lue sur du texte extrait **et converti depuis une ancienne
 
 **La carte est épuisée** : sur 46 lieux, 24 ont leur propre fiche, 22 sont écartés (dont מערת המכפלה, sous lequel la carte affiche la fiche de תל חברון). Aucun ne reste à examiner.
 
-Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait), חורשת טל (fait ; son plan de camping écarté), ירקון (fait : fiche sur תל אפק, distincte de מקורות הירקון). Dans l'ordre, ensuite : כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement ; les annotations d'une exécution se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`).
+Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait), חורשת טל (fait ; son plan de camping écarté), ירקון (fait : fiche sur תל אפק, distincte de מקורות הירקון). Fait le 9 décembre : כורזים. Dans l'ordre, ensuite : מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement ; les annotations d'une exécution se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`).
 
-**Texte déjà sorti pour le suivant** (exécution 48117847871 du 8 décembre, SHA-256 de l'inventaire) : כורזים, tâche `emit` 147660352530 (2 pages, 595 045 octets).
+**Pour le suivant (מגידו)** : l'inventaire a un `driveId` ; télécharger la copie du Drive, vérifier son SHA-256 et voir les pages en image. Le texte de כורזים (exécution 48117847871) a servi au 1er passage du 9 décembre.
 
 **Brochures en ancienne police** (comme ירקון, `quality` proche de 0 dans l'inventaire) : le texte extrait n'est pas de l'hébreu normal. Conversion utilisée au 6e passage du 8 décembre : chaque signe est lu comme un octet MacRoman ; les octets E0 à FA sont les lettres א à ת ; U+E0F0 est la lettre נ ; les octets A0 à BF sont les signes ASCII correspondants (octet moins 0x80 : chiffres, ponctuation, parenthèses inversées). Le texte brut a ses lignes à l'envers et ses nombres à l'endroit ; la lecture par position (`vis`) a ses mots à l'endroit et ses nombres à l'envers. Vérifier chaque nombre dans les deux. L'outil de lecture web demande parfois une autorisation que personne ne peut donner pendant un passage automatique : ne pas compter dessus.

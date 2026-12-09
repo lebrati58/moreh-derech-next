@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 34,
+    "groups": 35,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 47,
-    "sourceCheckedCoordinates": 34,
+    "associatedDocuments": 48,
+    "sourceCheckedCoordinates": 35,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 33,
+    "selectedPassagesChecked": 34,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 34,
+      "brochure": 35,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -116,10 +116,10 @@
       {
         "id": "upper_galilee",
         "label": "הגליל העליון והחולה",
-        "groups": 3,
-        "sourceCheckedCoordinates": 3,
+        "groups": 4,
+        "sourceCheckedCoordinates": 4,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 3
+        "selectedPassagesChecked": 4
       },
       {
         "id": "central",
@@ -147,12 +147,12 @@
       }
     ]
   },
-  "catalogBuilt": "2026-12-08",
+  "catalogBuilt": "2026-12-09",
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 43,
-    "documentsLinkedToGame": 197,
+    "documentsWithStructuredContent": 44,
+    "documentsLinkedToGame": 196,
     "registryEntries": 48,
     "auditedSiteEntries": 0,
     "documentsByType": {
@@ -429,7 +429,6 @@
       "region": "upper_galilee",
       "regionLabel": "הגליל העליון והחולה",
       "sourceDocumentIds": [
-        "f5e93e7c2977",
         "a4e274aabeaf",
         "a636abfd68ac"
       ],
@@ -807,7 +806,6 @@
       "region": "golan_south",
       "regionLabel": "דרום רמת הגולן",
       "sourceDocumentIds": [
-        "f5e93e7c2977",
         "afa9c94e3d34"
       ],
       "processedDocumentIds": [],
@@ -1626,7 +1624,7 @@
       "id": "f5e93e7c2977",
       "title": "דפדפת גן לאומי כורזים",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2021/02/כורזים-עברית.pdf",
       "reviewStatus": "not_audited"
     },
