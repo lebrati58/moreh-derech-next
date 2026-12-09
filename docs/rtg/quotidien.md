@@ -827,7 +827,7 @@ Sélection partielle, lue sur du texte extrait **et converti depuis une ancienne
 
 ## 9 décembre 2026, 1er passage — כורזים
 
-Passage automatique du 9 décembre 2026. La PR #165 a été fusionnée le 8 décembre : la branche `claude/rtg-quotidien` est recréée depuis `main` et une nouvelle PR est ouverte.
+Passage automatique du 9 décembre 2026. La PR #165 a été fusionnée le 8 décembre : la branche `claude/rtg-quotidien` est recréée depuis `main` et une nouvelle PR est ouverte (#179).
 
 ### Choix du lieu
 

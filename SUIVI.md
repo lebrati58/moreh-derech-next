@@ -915,7 +915,7 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - ℹ️ Point de la carte repris du calque תנ״ך (récupéré le 25 novembre), pas relu aujourd'hui ; page officielle du parc non lue (outil de lecture web sans autorisation pendant le passage automatique) : ni horaire ni tarif.
 - Couverture du module : 34 lieux, 33 sélections partielles, 0 audit intégral ; 47/102 sources prioritaires.
 - Tests רט״ג : 54/54. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide, accueil de l'entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
-### 9 décembre 2026 (1er passage) — 🌿 Fiche רט״ג : כורזים (Claude, branche `claude/rtg-quotidien` recréée depuis `main`, nouvelle PR non fusionnée)
+### 9 décembre 2026 (1er passage) — 🌿 Fiche רט״ג : כורזים (Claude, branche `claude/rtg-quotidien` recréée depuis `main`, PR #179 non fusionnée)
 - ✅ גן לאומי כורזים : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 8 décembre, SHA-256 de l'inventaire). **Lu sur du texte extrait, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
 - 🗺️ Pas de lieu du jeu pour כורזים : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Région « הגליל העליון והחולה » provisoire. Deux liens automatiques de la brochure (ראש פינה, עין קשתות : simples mentions) retirés.
 - ⚠️ Non publié, à trancher par Lionel : l'âge du basalte de רמת כורזים (brochure : environ 700 000 ans ; quatre âges différents dans le cours). Aucun document du cours sur le site lui-même.
