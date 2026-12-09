@@ -154,6 +154,26 @@ for (const k of ['graves', 'museums', 'swim', 'coffee', 'memorials', 'antiq', 'r
   await checkSheet('coffee', P[0]);
   await page.click('[data-layer="coffee"]'); }
 
+// שירותים ומים (שטח) : points sans nom → nom de la sorte ; filtre par sorte ; filtre « רק נגיש » ; avertissement « לא מידע בדוק »
+{ const F = await json('field/field.json'), P = F.places, rx = /(\d+) נקודות בשטח/, t0 = Date.now();
+  await page.locator('[data-layer="field"]').scrollIntoViewIfNeeded(); await page.click('[data-layer="field"]');
+  ok(await waitNum(rx, P.length) === P.length, `שירותים ומים : compteur ${await num(rx)} = ${P.length} points du fichier (affichés en ${Date.now() - t0} ms)`);
+  ok(await page.locator('#poiBar_field [data-pt]').count() === Object.keys(F.counts).length + 1, 'שירותים ומים : un bouton par sorte + « רק נגיש »');
+  await page.click('#poiBar_field [data-pt="_acc"]');
+  ok(await waitNum(rx, F.accCount) === F.accCount, `« רק נגיש » : ${F.accCount} points accessibles`);
+  await page.click('#poiBar_field [data-pt="_acc"]');
+  for (const k of Object.keys(F.counts)) if (k !== 'wc') await page.click(`#poiBar_field [data-pt="${k}"]`);
+  ok(await waitNum(rx, F.counts.wc) === F.counts.wc, `seulement שירותים : ${F.counts.wc}`);
+  const anon = P.find(p => p.t === 'wc' && !p.n);
+  await page.evaluate(id => { location.hash = '#p=field:' + id; }, anon.id);
+  await page.waitForFunction(() => document.getElementById('sheetTitle') && document.getElementById('sheetTitle').textContent === 'שירותים');
+  const body = await page.locator('#sheetBody').innerText();
+  ok(/לא מידע בדוק/.test(body) && /OpenStreetMap/.test(body), 'fiche d’un point sans nom : titre « שירותים », avertissement « לא מידע בדוק », source');
+  ok(!/[\u0600-\u06FF]/.test(body), 'fiche : aucun mot en arabe');
+  await page.click('#closeSheet').catch(() => {});
+  for (const k of Object.keys(F.counts)) if (k !== 'wc') await page.click(`#poiBar_field [data-pt="${k}"]`);
+  await page.click('[data-layer="field"]'); }
+
 // ---------- אנדרטאות ----------
 { const P = D.memorials.places, rx = /(\d+) אנדרטאות/;
   await page.locator('[data-layer="memorials"]').scrollIntoViewIfNeeded(); await page.click('[data-layer="memorials"]');
