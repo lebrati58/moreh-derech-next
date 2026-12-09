@@ -946,6 +946,14 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 38 lieux, 37 sélections partielles, 0 audit intégral ; 51/102 sources prioritaires.
 - Tests רט״ג : 58/58. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 9 décembre 2026 (5e passage) — 🌿 Fiche רט״ג : עין עבדת (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי עין עבדת : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF officiel téléchargé par `rtg-text-out`, SHA-256 de l'inventaire). **Texte extrait seulement, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour עין עבדת : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Lieu distinct de עבדת. Lien automatique vers תל באר שבע retiré (simple mention). Région « הנגב הדרומי », comme עבדת.
+- ⚠️ Non publié, à trancher par Lionel : la roche de רמת עבדת (brochure : calcaire éocène dur et silex sur des argiles et marnes tendres ; cours : craie tendre) et le nom de la source haute (brochure et page du parc : עין מעריף ; cours : « עין עריף »).
+- ℹ️ Brochure ancienne (marquée 3.18) : ni horaire ni tarif. Page du parc lue le 9 décembre (lecture de machine) : le sentier de la grotte des moines est fermé ; la fiche le dit. Point de la carte : Wikipédia en anglais, copie du 4 septembre 2026 ; ce n'est pas une entrée.
+- Couverture du module : 39 lieux, 38 sélections partielles, 0 audit intégral ; 52/102 sources prioritaires.
+- Tests רט״ג : 59/59. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.
