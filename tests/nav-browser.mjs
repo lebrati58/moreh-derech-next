@@ -41,6 +41,7 @@ const errors = [];
 const ok = (c, m) => { if (!c) { errors.push(m); console.log('❌', m); } else console.log('✅', m); };
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'he-IL', serviceWorkers: 'block',
   permissions: ['geolocation'], geolocation: { latitude: 32.9001, longitude: 35.4001, accuracy: 10 } });
+await ctx.addInitScript(() => { try { localStorage.setItem('mdl_map_groups', JSON.stringify(['nature'])); } catch {} }); // le groupe « 🌿 טבע » (celui du calque 🥾) est déplié
 const page = await ctx.newPage();
 page.on('pageerror', e => errors.push('pageerror: ' + e.message));
 const sent = [];
@@ -65,7 +66,8 @@ ok(s.st === 'pickB' && s.from && Math.abs(s.from[0] - 32.9001) < 1e-6, 'GPS allu
 ok(/געו במפה ביעד/.test(await page.locator('#sheetBody').innerText()), 'consigne : « געו במפה ביעד »');
 // 2. toucher la destination sur la carte (un vrai toucher à l'écran)
 const xy = await page.evaluate(async () => {
-  window.MDMap.fitBounds([[32.895, 35.395], [32.945, 35.445]], { animate: false }); await new Promise(r => setTimeout(r, 400));
+  const top = document.getElementById('top').getBoundingClientRect().bottom, sh = document.getElementById('sheet').getBoundingClientRect().top;
+  window.MDMap.fitBounds([[32.895, 35.395], [32.945, 35.445]], { animate: false, paddingTopLeft: [20, top + 20], paddingBottomRight: [20, innerHeight - sh + 20] }); await new Promise(r => setTimeout(r, 400));
   const p = window.MDMap.latLngToContainerPoint([32.9395, 35.4402]), r = document.getElementById('map').getBoundingClientRect(); return { x: r.left + p.x, y: r.top + p.y };
 });
 await page.mouse.click(xy.x, xy.y);

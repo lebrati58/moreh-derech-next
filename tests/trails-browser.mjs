@@ -37,6 +37,7 @@ const browser = await chromium.launch({ executablePath: exe });
 const errors = [];
 const ok = (c, m) => { if (!c) { errors.push(m); console.log('❌', m); } else console.log('✅', m); };
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'he-IL', serviceWorkers: 'block' });
+await ctx.addInitScript(() => { try { localStorage.setItem('mdl_map_groups', JSON.stringify(['study', 'books', 'heritage', 'nature', 'leisure'])); } catch {} }); // tests : tous les groupes de calques dépliés
 const page = await ctx.newPage();
 page.on('pageerror', e => errors.push('pageerror: ' + e.message));
 await page.route(/arcgisonline|openstreetmap|googleapis/, r => r.abort());
