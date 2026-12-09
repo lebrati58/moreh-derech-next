@@ -10,10 +10,13 @@
 // Une valeur sans libellé hébreu dans Wikidata est laissée de côté (la carte est en hébreu).
 // Usage : node tools/fiche-wiki.mjs [graves] [museums] [swim] [coffee] [memorials] [antiq]   (Internet ; lancé par les robots de données après la construction)
 import { readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { UA, sleep, HE, distM } from './geo-zone.mjs';
 
 const FILES = { graves: 'public/graves/graves.json', museums: 'public/museums/museums.json', swim: 'public/swim/swim.json', coffee: 'public/coffee/coffee.json', memorials: 'public/memorials/memorials.json', antiq: 'public/antiq/antiq.json' };
+// un calque nommé sur la ligne de commande et absent de FILES est cherché dans public/<nom>/<nom>.json (nouveaux calques : rien à ajouter ici)
+const fileOf = layer => FILES[layer] || `public/${layer}/${layer}.json`;
 const WP = 'https://he.wikipedia.org/w/api.php', WD = 'https://www.wikidata.org/w/api.php';
 const chunks = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 const api = async (base, params) => {
@@ -78,7 +81,7 @@ export const refIds = e => ['P19', 'P20', 'P106', 'P39', 'P1066', 'P802', 'P800'
 
 // ---------- un calque ----------
 async function enrich(layer) {
-  const file = new URL('../' + FILES[layer], import.meta.url), d = JSON.parse(await readFile(file, 'utf8')), P = d.places;
+  const file = new URL('../' + fileOf(layer), import.meta.url), d = JSON.parse(await readFile(file, 'utf8')), P = d.places;
   const wpTitle = o => /^he:(.+)$/.exec(o.wp || '')?.[1]?.replace(/_/g, ' ') || null;
   // 1. articles : titres connus, et noms à essayer (hors tombes : pour elles, tools/graves-bio.mjs a déjà trouvé la personne)
   const known = new Set(), tryName = new Set();
@@ -137,6 +140,6 @@ async function enrich(layer) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const want = process.argv.slice(2).filter(a => FILES[a]);
+  const want = process.argv.slice(2).filter(a => FILES[a] || (/^[a-z0-9]+$/.test(a) && existsSync(new URL('../' + fileOf(a), import.meta.url))));
   for (const layer of want.length ? want : Object.keys(FILES)) await enrich(layer);
 }

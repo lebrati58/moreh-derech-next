@@ -71,7 +71,7 @@ ok(await page.locator('#layers [data-layer]:visible').count() === 0, 'second app
 ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'les boutons de groupe ne font pas déborder la page');
 await page.evaluate(() => localStorage.setItem('mdl_map_groups', JSON.stringify(['study', 'books', 'heritage', 'nature', 'leisure', 'field'])));
 await page.reload(); await page.waitForSelector('#layers [data-layer="exam"]:visible'); await page.waitForFunction(() => /22 סיורים/.test(document.getElementById('countPill').textContent));
-ok(await page.locator('#layers [data-layer]').count() === 17 && await page.locator('#layers [data-layer="road"]').count() === 0, 'barre des calques : חידונים, מבחן, רט״ג, תנ״ך, ברית חדשה, קוראן, קברים, אנדרטאות, עתיקות, מוזיאונים, רחצה, עגלות קפה, גיאולוגיה, 3D ; plus de bouton 67');
+ok(await page.locator('#layers [data-layer]').count() === 18 && await page.locator('#layers [data-layer="road"]').count() === 0, 'barre des calques : חידונים, מבחן, רט״ג, תנ״ך, ברית חדשה, קוראן, קברים, אנדרטאות, עתיקות, מוזיאונים, רחצה, עגלות קפה, גיאולוגיה, 3D ; plus de bouton 67');
 await page.click('[data-layer="exam"]'); await page.waitForFunction(() => /אתרי מבחן/.test(document.getElementById('countPill').textContent) && !/0 אתרי מבחן/.test(document.getElementById('countPill').textContent));
 const nEx = Number((await page.locator('#countPill').textContent()).match(/(\d+) אתרי מבחן/)[1]);
 ok(nEx >= 40, `calque מבחן : ${nEx} sites de l'examen (13 régions) ajoutés`);

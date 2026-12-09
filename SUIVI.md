@@ -32,6 +32,14 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-09 (soir) — 🔭 Calque « תצפיות » — lot 2 de « la carte la plus complète » (Claude) — branche `claude/calque-tatzpiot`
+Lionel : « Ok continue ». Lot 1 (PR #178, שירותים ומים) fusionné dans `main` ; le premier déploiement Pages a échoué sur une erreur passagère de GitHub (« Fetching artifact metadata failed »), relancé.
+- **Ce que voit l'élève** : dans le groupe 🚌 שטח, nouveau calque 🔭 **תצפיות** — **783 points de vue** avec un nom hébreu (Judée-Samarie 165, Golan 53). Fiche de guide comme les autres calques : texte Wikipédia quand il existe (104), photo (11), altitude (83), description OSM (394), et **🧭 כיוון המבט** quand OpenStreetMap donne la direction du regard (45 seulement).
+- **Robot** `views.yml` + `tools/build-views.mjs` (le 5 du mois) : OpenStreetMap `tourism=viewpoint`, nom hébreu obligatoire (994 points sans nom hébreu écartés ; un « name:he » sans lettre hébraïque, comme « 384 », aussi), puis `fiche-wiki.mjs`. Branché sur le robot de contrôle `audit-map.mjs` (planchers : 580 au total, par région ≈ 75 % du constaté) : 0 défaut bloquant, 4 à relire (2 doublons, 2 points près de la frontière).
+- `tools/fiche-wiki.mjs` accepte maintenant tout calque `public/<nom>/<nom>.json` sans qu'on l'ajoute à sa liste. ⚠️ Comme ce fichier a changé, **les 6 autres robots de calques se sont relancés sur la branche** (c'est leur réglage) : la PR peut contenir leurs données rafraîchies, déjà contrôlées par leurs propres gardes.
+- Tests : `npm run test:views`, `map-layers-browser` (161 contrôles, vraies données), `e2e:map` verts ; `npm test` : 53 échecs, les mêmes que sur `main` (Postgres). **Navigateur en téléphone simulé, pas un vrai téléphone.** SW v172.
+- ⏳ Reste : lots 3 à 8 (voir l'entrée du lot 1 ci-dessous).
+
 ### 2026-12-09 — 🚻 Calque « שירותים ומים » + plan « la carte la plus complète » (Claude) — branche `claude/calque-shetach`
 Lionel a demandé ce qu'il faudrait ajouter pour avoir la carte la plus complète d'Israël, puis : « Tout ». Travail découpé en lots, **une branche et une PR par lot**. Ceci est le lot 1.
 - **Ce que voit l'élève** (`map.html`, nouveau bouton de groupe 🚌 **שטח** → calque 🚻 **שירותים ומים**) : 🚻 שירותים, 🚰 מי שתייה, 🚌 חניית אוטובוסים, 🧺 חניוני פיקניק, ⛱️ סככות צל. Un bouton par sorte, plus **♿ רק נגיש** (seulement les points notés accessibles en fauteuil). Un point sans nom porte le nom de sa sorte. La fiche dit « מידע מהקהילה – לא מידע בדוק » (peut être fermé, verrouillé, non entretenu), donne horaires / prix / accessibilité quand OSM les connaît, et la navigation.
