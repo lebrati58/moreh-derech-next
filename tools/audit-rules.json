@@ -319,7 +319,8 @@
   "minTotal": 10
  },
  "worship": {
-  "minTotal": 150
+  "minTotal": 220,
+  "minRegion": {"golan": 3, "north": 68, "center": 48, "jerusalem": 85, "yesha": 13, "south": 3}
  },
  "views": {
   "minTotal": 580,

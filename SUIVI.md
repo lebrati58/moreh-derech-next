@@ -32,6 +32,15 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-09 (soir) — 🕍 Calque « בתי תפילה » — lot 3 de « la carte la plus complète » (Claude) — branche `claude/calque-batei-tfila`
+Lot 2 (PR #180, תצפיות) fusionné dans `main` sur le « Ok » de Lionel, déployé (SW v172 vérifié en ligne).
+- **Ce que voit l'élève** : dans le groupe 🏺 מורשת, nouveau calque 🕍 **בתי תפילה** — **297 lieux** : בתי כנסת 129, כנסיות 87, מסגדים 34, מנזרים 23, אתרים דרוזיים 12, אתרים בהאיים 4, אתרים שומרוניים 1, אחר 7. Un bouton par sorte. Fiche de guide : texte Wikipédia pour 226 lieux, photo pour 31, et **✝️ זרם** (courant chrétien) pour 82.
+- **Règle de choix** (la même pour les trois grandes religions, testée) : un lieu de culte n'entre que si OpenStreetMap le relie à Wikidata / Wikipédia ou le dit historique, patrimonial ou touristique — sinon on aurait des milliers de synagogues et de mosquées de quartier. Tous les monastères ; tous les lieux druzes, bahaïs, samaritains. Nom hébreu obligatoire, jamais d'arabe.
+- **Limites à connaître** : (1) seulement **18 lieux en Judée-Samarie et 5 dans le Sud** — peu de lieux y ont un nom hébreu et un lien Wikidata dans OSM ; (2) beaucoup de « בתי כנסת » sont en fait des tombes de justes où l'on prie (קבר…), donc en double avec le calque קברים ; (3) la sorte « אחר » contient des lieux sans religion indiquée dans OSM (קבר רחל, קבר יוסף…) et un centre de scientologie ; (4) pas de calque à part pour les Circassiens (leurs mosquées sont dans מסגדים si OSM les dit notables). Le courant n'est affiché que s'il figure dans une table de traduction fixe (`DEN`), sinon rien.
+- **Robot** `worship.yml` + `tools/build-worship.mjs` (le 7 du mois) puis `fiche-wiki.mjs` ; branché sur `audit-map.mjs` (planchers : 220 au total, par région ≈ 75 %) : 0 défaut bloquant, 4 doublons à relire (le même monastère en point et en contour).
+- Tests : `npm run test:worship`, `map-layers-browser` (189 contrôles, vraies données), `e2e:map` verts ; `npm test` : 53 échecs, les mêmes que sur `main` (Postgres). **Navigateur en téléphone simulé, pas un vrai téléphone.** SW v173.
+- ⏳ Reste : lots 4 à 8 (voir l'entrée du lot 1). Les lots 4, 8 et les floraisons du lot 5 demandent des sources vérifiées.
+
 ### 2026-12-09 (soir) — 🔭 Calque « תצפיות » — lot 2 de « la carte la plus complète » (Claude) — branche `claude/calque-tatzpiot`
 Lionel : « Ok continue ». Lot 1 (PR #178, שירותים ומים) fusionné dans `main` ; le premier déploiement Pages a échoué sur une erreur passagère de GitHub (« Fetching artifact metadata failed »), relancé.
 - **Ce que voit l'élève** : dans le groupe 🚌 שטח, nouveau calque 🔭 **תצפיות** — **783 points de vue** avec un nom hébreu (Judée-Samarie 165, Golan 53). Fiche de guide comme les autres calques : texte Wikipédia quand il existe (104), photo (11), altitude (83), description OSM (394), et **🧭 כיוון המבט** quand OpenStreetMap donne la direction du regard (45 seulement).

@@ -154,6 +154,20 @@ for (const k of ['graves', 'museums', 'swim', 'coffee', 'memorials', 'antiq', 'r
   await checkSheet('coffee', P[0]);
   await page.click('[data-layer="coffee"]'); }
 
+// בתי תפילה : compteur, un bouton par sorte, filtre, fiche de guide, courant chrétien
+{ const W = await json('worship/worship.json'), P = W.places, rx = /(\d+) בתי תפילה/;
+  await page.locator('[data-layer="worship"]').scrollIntoViewIfNeeded(); await page.click('[data-layer="worship"]');
+  ok(await waitNum(rx, P.length) === P.length, `בתי תפילה : compteur ${await num(rx)} = ${P.length} lieux du fichier`);
+  ok(await page.locator('#poiBar_worship [data-pt]').count() === Object.keys(W.counts).length, `בתי תפילה : un bouton par sorte (${Object.keys(W.counts).length})`);
+  await page.click('#poiBar_worship [data-pt="jewish"]');
+  ok(await waitNum(rx, P.length - W.counts.jewish) === P.length - W.counts.jewish, 'בתי תפילה : éteindre « בתי כנסת » retire ' + W.counts.jewish + ' lieux');
+  await page.click('#poiBar_worship [data-pt="jewish"]');
+  for (const t of ['jewish', 'christian', 'muslim', 'druze']) await checkSheet('worship', P.find(o => o.t === t && o.wk && o.wk.x) || P.find(o => o.t === t));
+  const y = P.find(o => region(o.lat, o.lon) === 'yesha'); await checkSheet('worship', y);
+  const den = P.find(o => o.den); await checkSheet('worship', den);
+  ok((await page.locator('#sheet').innerText()).includes(den.den), `בתי תפילה : la fiche de « ${den.n.he} » donne le courant (${den.den})`);
+  await page.click('[data-layer="worship"]'); }
+
 // תצפיות : compteur, fiche de guide, direction du regard
 { const V = await json('views/views.json'), P = V.places, rx = /(\d+) תצפיות/;
   await page.locator('[data-layer="views"]').scrollIntoViewIfNeeded(); await page.click('[data-layer="views"]');
