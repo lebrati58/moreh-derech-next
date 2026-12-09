@@ -32,6 +32,14 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-09 — 🕰️ Frise de la carte : עבאסים et סלג׳וקים n'étaient pas vides dans le cours (Claude) — branche `frise-abbassides-seldjoukides`
+
+- **Constat** : la frise affichait « אין עדיין אירוע מתוארך בקורס לתקופה הזו » pour 750–969 et 1071–1098. C'était faux : la frise lit `tools/israel-timeline.src.json` (72 événements localisés), pas `history-events.json`, et personne n'y avait mis ces périodes.
+- **7 événements ajoutés**, tous tirés du Drive du cours (source citée dans chaque fiche) : 750 בית עבאס · 789 בריכת הקשתות · 1015, 1033, 1068 רעידות אדמה · 1071 הסלג׳וקים (רמלה rebâtie) · 1098 retour des Fatimides. Sources : cours « הדת המוסלמית, מאות 7–11 » et שיעור 31 (ד״ר ירון עובדיה), sortie de רמלה.
+- **Nouveau type de lieu** `place:<clé>` → `tools/timeline-places.json` (רמלה, המסגד הלבן, בריכת הקשתות : coordonnées Wikipédia / Mapbox, provenance notée), parce que la sortie de רמלה n'est pas encore dans `places.json`. À remplacer par `stop:` quand elle y sera.
+- **Écartés** : 966 (église du mont Sion — document dont l'appartenance au cours n'est pas vérifiée), 1083 (lettre de Rav Evyatar — hors documents du cours), 1095/1096 (événements en Europe, pas de lieu sur la carte).
+- Test `map.test.mjs` : chaque dynastie du tableau doit avoir au moins un événement. Cache `sw.js` → v171. **Testé** : `npm test` (254 OK ; les 7 échecs sont les tests Postgres, identiques avant le changement). **Pas testé en navigateur ni sur téléphone.**
+
 ### 2026-12-09 — 🗂️ Carte allégée : boutons dépliants pour les calques (Claude) — branche `claude/calques-depliants`
 Lionel : « je veux que la map soit plus allégée, fais des boutons dépliant d'autres boutons ».
 - `map.html` : la barre des 16 calques devient **5 boutons de groupe** ; un appui déplie les calques du groupe sur une ligne en dessous, un second appui la referme, ouvrir un groupe referme l'autre. 🎓 **לימוד** (חידונים, מבחן, 3D) · 📖 **כתבי קודש** (תנ״ך, ברית חדשה, קוראן) · 🏺 **מורשת** (קברים, אנדרטאות, עתיקות, מוזיאונים) · 🌿 **טבע** (רט״ג, גיאולוגיה, שבילים, לאן זורם הגשם) · ☕ **פנאי** (רחצה, עגלות קפה).
