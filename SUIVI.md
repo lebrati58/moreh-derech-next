@@ -970,6 +970,14 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 41 lieux, 40 sélections partielles, 0 audit intégral ; 54/102 sources prioritaires.
 - Tests רט״ג : 61/61. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 10 décembre 2026 (2e passage) — 🌿 Fiche רט״ג : תל חצור (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי תל חצור : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF officiel téléchargé par `rtg-text-out`, SHA-256 de l'inventaire). **Texte extrait seulement, pages non vues en image** ; nombres recoupés avec l'édition anglaise (copie Drive, lecture de machine). Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour תל חצור : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Lien automatique vers תל באר שבע retiré (194 documents reliés au jeu, 195 avant). Région « הגליל העליון והחולה », vérifiée dans la brochure.
+- ⚠️ À trancher par Lionel : la surface de חצור (brochure : environ 800 dounams ; question du campus : environ 790) : non publiée. Le nombre de chambres de la porte (brochure : six ; fiche d'aide du cours : « שלוש תאים ») : la fiche écrit « שלושה מול שלושה ». La fiche d'aide du cours écrit « 732 לספירה » par erreur ; la fiche garde 732 av. J.-C.
+- ℹ️ Page du parc non lue. D'après la page « המלצה למסלול » de רט״ג (lecture de machine, 10 décembre) : système d'eau et musée fermés pour raisons de sécurité, date de l'avis inconnue ; la fiche le dit, « à vérifier ». Ni horaire ni tarif. Point de la carte : celui du calque תנ״ך (Wikipédia en hébreu, 25 novembre), pas relu aujourd'hui.
+- Couverture du module : 42 lieux, 41 sélections partielles, 0 audit intégral ; 55/102 sources prioritaires.
+- Tests רט״ג : 62/62. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.

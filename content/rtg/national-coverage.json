@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 41,
+    "groups": 42,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 54,
-    "sourceCheckedCoordinates": 41,
+    "associatedDocuments": 55,
+    "sourceCheckedCoordinates": 42,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 40,
+    "selectedPassagesChecked": 41,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 41,
+      "brochure": 42,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -116,10 +116,10 @@
       {
         "id": "upper_galilee",
         "label": "הגליל העליון והחולה",
-        "groups": 4,
-        "sourceCheckedCoordinates": 4,
+        "groups": 5,
+        "sourceCheckedCoordinates": 5,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 4
+        "selectedPassagesChecked": 5
       },
       {
         "id": "central",
@@ -151,8 +151,8 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 50,
-    "documentsLinkedToGame": 195,
+    "documentsWithStructuredContent": 51,
+    "documentsLinkedToGame": 194,
     "registryEntries": 48,
     "auditedSiteEntries": 0,
     "documentsByType": {
@@ -371,7 +371,6 @@
       "sourceDocumentIds": [
         "05006cbba25a",
         "7484daa8964e",
-        "bafd94da80bd",
         "cee6972fa1b0",
         "f5307c696ee8",
         "bcc6e6a0ee55",
@@ -1779,7 +1778,7 @@
       "id": "bafd94da80bd",
       "title": "דפדפת גן לאומי תל חצור",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2022/12/chatzor-heb.pdf",
       "reviewStatus": "not_audited"
     },
