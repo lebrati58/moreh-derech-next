@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 40,
+    "groups": 41,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 53,
-    "sourceCheckedCoordinates": 40,
+    "associatedDocuments": 54,
+    "sourceCheckedCoordinates": 41,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 39,
+    "selectedPassagesChecked": 40,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 40,
+      "brochure": 41,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -132,10 +132,10 @@
       {
         "id": "negev_south",
         "label": "הנגב הדרומי",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "arava_eilat",
@@ -147,11 +147,11 @@
       }
     ]
   },
-  "catalogBuilt": "2026-12-09",
+  "catalogBuilt": "2026-12-10",
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 49,
+    "documentsWithStructuredContent": 50,
     "documentsLinkedToGame": 195,
     "registryEntries": 48,
     "auditedSiteEntries": 0,
@@ -1763,7 +1763,7 @@
       "id": "4edafd6a2d48",
       "title": "דפדפת גן לאומי שבטה",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf",
       "reviewStatus": "not_audited"
     },

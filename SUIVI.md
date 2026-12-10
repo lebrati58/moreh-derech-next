@@ -962,6 +962,14 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 40 lieux, 39 sélections partielles, 0 audit intégral ; 53/102 sources prioritaires.
 - Tests רט״ג : 60/60. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 10 décembre 2026 (1er passage) — 🌿 Fiche רט״ג : שבטה (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי שבטה : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF officiel téléchargé par `rtg-text-out`, SHA-256 de l'inventaire). **Texte extrait seulement, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour שבטה : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Région « הנגב הדרומי » **provisoire** (la brochure ne situe pas le lieu) : à confirmer par Lionel.
+- ⚠️ À trancher par Lionel : la hauteur de la tour de « בית המושל » (la brochure imprime « environ 21 m », sans doute « 12 » inversé) : non publiée. Non publiés non plus : le passage de Pline sur « סבוטה », l'hypothèse d'un Néguev plus humide. À relire sur la brochure : l'aqueduc « venu du nord-est » (texte extrait en morceaux à cet endroit).
+- ℹ️ Le cours n'a aucun document sur שבטה (seulement des mentions d'une ligne) : aucune contradiction trouvée. Page du parc lue le 10 décembre (lecture de machine) : pas de réservation ; ni horaire ni tarif dans la fiche. Point de la carte : celui du calque עתיקות (Wikipédia en hébreu, 7 décembre), pas relu aujourd'hui.
+- Couverture du module : 41 lieux, 40 sélections partielles, 0 audit intégral ; 54/102 sources prioritaires.
+- Tests רט״ג : 61/61. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.
