@@ -281,5 +281,89 @@ body.cinema #museumChip{display:none!important}
 <script src="feedback.js" data-float="0"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
 <script src="history-link.js"></script>
+<script type="module">
+(() => {
+  const source = 'https://laregledujeu.org/files/2018/09/Conrad-S.-Schick-C.-Mommert-K.-Baedeker-Plan-of-the-Holy-Sepulchre-and-surroundings-1898-Courtesy-IAA-Israel-Architecture-Archive.jpg';
+  const study = 'https://www.gov.il/BlobFolder/news/new_legislations_3d/he/Building_regulations_yaron_plus-multidimensional_tech_as_infrastructure.pdf#page=7';
+  const groups = [
+    ['#d88b44','Éthiopiens','אתיופים','Abyssinians','Эфиопы'],
+    ['#efcd51','Arméniens','ארמנים','Armenians','Армяне'],
+    ['#93b7b5','Grecs orthodoxes','יוונים אורתודוקסים','Orthodox','Греки православные'],
+    ['#f0b343','Coptes','קופטים','Copts','Копты'],
+    ['#a18a80','Latins','לטינים','Latins','Латиняне'],
+    ['#b19a60','Propriété allemande','רכוש גרמני','German property','Немецкая собственность'],
+    ['#df8b83','Russes','רוסים','Russians','Русские'],
+    ['#eab9aa','Jacobites (syriaques)','יעקוביטים (סורים)','Jacobites','Яковиты'],
+    ['#d6c14c','Propriété musulmane','רכוש מוסלמי','Muslim property','Мусульманская собственность'],
+    ['#eee3cc','Privé','רכוש פרטי','Private','Частная собственность'],
+    ['#292c26','Commun à toutes les Églises','רכוש משותף לכל הכנסיות','Common to all churches','Общая собственность церквей'],
+    ['#999999','Vestiges anciens (hachures)','שרידים קדומים (הצלבה)','Old remains (hatching)','Древние остатки (штриховка)']
+  ];
+  const copy = {
+    fr:['Saint-Sépulcre · 1885–1898','Plan historique des propriétés','Localiser en 3D','Fermer','Tout afficher','Zoom +','Zoom −','Incliner','Plan à plat','Couleurs indicatives : sélectionnez une catégorie, puis repérez sa couleur dans le document. Le filtre chromatique éventuel est approximatif, pas un relevé cadastral. Les droits actuels et les étages ne sont pas établis par ce plan du rez-de-chaussée.','Image indisponible. Ouvrir le document source.','Archive','Document officiel, p. 7','Canva','Couleur sélectionnée','Agrandir le plan'],
+    he:['כנסיית הקבר · 1885–1898','מפת בעלויות היסטורית','איתור בתלת־ממד','סגירה','הצג הכול','הגדלה','הקטנה','הטיה','מבט שטוח','הצבעים להמחשה: בחרו קטגוריה ואתרו את צבעה במסמך. סינון הצבעים, אם זמין, הוא מקורב בלבד. מפת קומת הקרקע אינה קובעת בעלות כיום או זכויות בקומות אחרות.','התמונה אינה זמינה. פתחו את מסמך המקור.','ארכיון','מסמך רשמי, עמ׳ 7','Canva','צבע נבחר','הגדלת המפה'],
+    en:['Holy Sepulchre · 1885–1898','Historical property plan','Locate in 3D','Close','Show all','Zoom +','Zoom −','Tilt','Flat view','Indicative colours: select a category and find its colour on the document. Any colour filter is approximate, not a cadastral boundary. This ground-floor plan does not establish present-day rights or other floors.','Image unavailable. Open the source document.','Archive','Official document, p. 7','Canva','Selected colour','Enlarge plan'],
+    ru:['Гроб Господень · 1885–1898','Исторический план собственности','Найти в 3D','Закрыть','Показать всё','Увеличить','Уменьшить','Наклон','Плоский вид','Цвета ориентировочные: выберите категорию и найдите её цвет на плане. Цветовой фильтр приблизительный. План первого этажа не устанавливает современные права.','Изображение недоступно. Откройте источник.','Архив','Документ, стр. 7','Canva','Выбранный цвет','Увеличить план']
+  };
+  const lang = () => document.documentElement.lang in copy ? document.documentElement.lang : 'he';
+  const t = i => copy[lang()][i];
+  const groupName = g => g[({fr:1,he:2,en:3,ru:4})[lang()]];
+  const css = document.createElement('style');
+  css.textContent = '#sepPlan{position:fixed;z-index:35;inset: max(56px,env(safe-area-inset-top)) 12px auto auto;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 76px);overflow:auto;background:#121b45fa;border:1px solid #6375aa;border-radius:16px;padding:12px;box-shadow:0 12px 48px #0009;color:#eef3ff}#sepPlan[hidden]{display:none}#sepPlan h2{font-size:17px;margin:0}#sepPlan p{font-size:12px;line-height:1.5;margin:7px 0}#sepPlan button,#sepPlan a{background:#223363;color:#eef3ff;border:1px solid #667ba9;border-radius:8px;padding:7px 10px;font-size:12px;text-decoration:none;cursor:pointer}#sepPlan button[aria-pressed=true]{outline:2px solid #ffd878;background:#354975}#sepPlan .sp-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0}#sepPlan .sp-row h2{flex:1}#sepPlan .sp-viewport{height:clamp(170px,39dvh,440px);overflow:auto;background:#080e22;border:1px solid #6375aa;border-radius:8px;direction:ltr;perspective:1000px}#sepPlan .sp-paper{width:100%;display:block;transform-origin:center center;transition:transform .2s}#sepPlan .sp-paper.tilt{transform:rotateX(22deg)}#sepPlan img{display:block;width:100%;height:auto}#sepPlan .sp-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:5px}#sepPlan .sp-legend button{display:flex;align-items:center;gap:6px;text-align:start;min-height:34px}#sepPlan .sp-swatch{width:16px;height:16px;border:1px solid #fff8;border-radius:3px;flex:none}#sepPlan .sp-selected{padding:6px;border-inline-start:5px solid #ffd878;min-height:28px}#sepPlan .sp-error{color:#ffd878}#sepPlan .sp-error[hidden]{display:none}#sepPlan .sp-mask{display:none;width:100%;height:auto}#sepPlan .sp-paper.filtered img{display:none}#sepPlan .sp-paper.filtered canvas{display:block}@media(max-width:600px){#sepPlan{inset:8px 8px auto;width:auto;max-height:calc(100dvh - 16px)}#sepPlan .sp-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}';
+  document.head.append(css);
+  const btn=document.createElement('button'); btn.type='button'; btn.id='bSepPlan'; btn.textContent='✝'; btn.setAttribute('aria-expanded','false');
+  document.querySelector('.tools').insertBefore(btn,document.getElementById('bMenu'));
+  const panel=document.createElement('section'); panel.id='sepPlan'; panel.hidden=true; panel.setAttribute('aria-label','Holy Sepulchre historical plan');
+  panel.innerHTML='<div class="sp-row"><h2></h2><button data-action="close"></button></div><p class="sp-title"></p><div class="sp-row"><button data-action="focus"></button><button data-action="plus"></button><button data-action="minus"></button><button data-action="tilt" aria-pressed="false"></button></div><div class="sp-viewport"><div class="sp-paper"><img alt="Historical plan of the Holy Sepulchre and surroundings, Schick and Mommert" loading="lazy"><canvas class="sp-mask" aria-hidden="true"></canvas></div></div><p class="sp-error" hidden></p><div class="sp-row"><button data-action="all" aria-pressed="true"></button><span class="sp-selected" role="status"></span></div><div class="sp-legend"></div><p class="sp-note"></p><p>Conrad Schick · Carl Mommert · Plan No. 46 · Emery Walker Ltd. · 1885 / 1898</p><div class="sp-row sp-links"><a target="_blank" rel="noopener noreferrer"></a><a target="_blank" rel="noopener noreferrer"></a><a target="_blank" rel="noopener noreferrer"></a></div>';
+  document.body.append(panel);
+  const $ = s => panel.querySelector(s), img=$('img'), paper=$('.sp-paper'), canvas=$('canvas'), viewport=$('.sp-viewport');
+  const links=panel.querySelectorAll('a'); [source,study,'https://canva.link/eux29ny9tbpi8ov'].forEach((u,i)=>links[i].href=u);
+  let selected=-1,zoom=1,tilted=false,sourcePixels=null,requested=false;
+  function clearFilter(){paper.classList.remove('filtered');}
+  function applyFilter(){
+    clearFilter();
+    if(selected<0||selected>=9||!sourcePixels)return;
+    const g=groups[selected], target=g[0].slice(1).match(/../g).map(x=>parseInt(x,16));
+    const ctx=canvas.getContext('2d'); const out=new ImageData(new Uint8ClampedArray(sourcePixels.data),sourcePixels.width,sourcePixels.height);
+    for(let i=0;i<out.data.length;i+=4){
+      const r=out.data[i],v=out.data[i+1],b=out.data[i+2],mx=Math.max(r,v,b),mn=Math.min(r,v,b);
+      const distance=Math.hypot(r-target[0],v-target[1],b-target[2]);
+      if(distance>42||mx-mn<20){const gray=Math.round(r*.299+v*.587+b*.114);out.data[i]=out.data[i+1]=out.data[i+2]=gray;}
+    }
+    ctx.putImageData(out,0,0);paper.classList.add('filtered');
+  }
+  function load(){
+    if(requested)return; requested=true; img.src=source;
+    // Cross-origin pixel access is optional; the archival image and legend remain usable without it.
+    const reader=new Image();reader.crossOrigin='anonymous';reader.onload=()=>{try{canvas.width=reader.naturalWidth;canvas.height=reader.naturalHeight;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(reader,0,0);sourcePixels=ctx.getImageData(0,0,canvas.width,canvas.height);applyFilter();}catch{sourcePixels=null;}};
+    reader.src=source;
+  }
+  img.onerror=()=>{$('.sp-error').hidden=false;}; img.onload=()=>{$('.sp-error').hidden=true;};
+  function render(){
+    btn.title=t(0);btn.setAttribute('aria-label',t(0));panel.dir=lang()==='he'?'rtl':'ltr';
+    $('h2').textContent=t(0);$('.sp-title').textContent=t(1);$('.sp-note').textContent=t(9);
+    $('.sp-error').textContent=t(10);links.forEach((a,i)=>a.textContent=t(11+i));
+    for(const [a,n] of [['close',3],['focus',2],['plus',5],['minus',6],['tilt',tilted?8:7],['all',4]]) $('[data-action="'+a+'"]').textContent=t(n);
+    $('[data-action="all"]').setAttribute('aria-pressed',String(selected<0));
+    $('.sp-selected').textContent=selected<0?'':t(14)+': '+groupName(groups[selected]);
+    $('.sp-selected').style.borderInlineStartColor=selected<0?'transparent':groups[selected][0];
+    $('.sp-legend').replaceChildren(...groups.map((g,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(i===selected));const sw=document.createElement('span');sw.className='sp-swatch';sw.style.background=i===11?'repeating-linear-gradient(135deg,#555 0 2px,#ccc 2px 5px)':g[0];b.append(sw,document.createTextNode(groupName(g)));b.onclick=()=>{selected=selected===i?-1:i;render();applyFilter();};return b;}));
+  }
+  function close(){panel.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus();}
+  function focusSite(){const api=window.MDJerusalem3D;if(!api||!api.periods.length)return;api.goPeriod(11);api.flyTo('jerusalem_holy_sepulchre_crusader');}
+  btn.onclick=()=>{if(!panel.hidden){close();return;}panel.hidden=false;btn.setAttribute('aria-expanded','true');load();render();focusSite();};
+  panel.addEventListener('click',e=>{
+    const a=e.target.closest('[data-action]')?.dataset.action;
+    if(a==='close')close();
+    if(a==='focus'){close();focusSite();}
+    if(a==='all'){selected=-1;render();clearFilter();}
+    if(a==='plus'||a==='minus'){zoom=Math.min(5,Math.max(1,zoom*(a==='plus'?1.3:1/1.3)));paper.style.width=(zoom*100)+'%';}
+    if(a==='tilt'){tilted=!tilted;paper.classList.toggle('tilt',tilted);$('[data-action="tilt"]').setAttribute('aria-pressed',String(tilted));render();}
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close();});
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  render();
+})();
+</script>
 </body>
 </html>
