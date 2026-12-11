@@ -257,8 +257,10 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
     <a href="rtg-sites.html">🌿 מקורות רט״ג לפי מקום · שיוך בדוק</a>
     <a class="cta-lib" href="community-library.html">🌍 קטעי הקהילה</a>
     <a class="cta-class" href="class.html">🏆 תחרות הכיתה</a>
+    <button type="button" id="shareBtn">🔗 שיתוף המפה עם הסינונים שלי</button>
     <button type="button" data-feedback>💡 רעיון, בעיה או טעות?</button>
   </nav>
+  <div id="shareToast" role="status" hidden style="position:fixed;inset-inline:16px;bottom:72px;z-index:3000;padding:12px 16px;border-radius:14px;background:#14203f;color:#fff;font-weight:700;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.4)">🔗 הקישור הועתק — מי שיפתח אותו יראה את המפה בדיוק כמו אצלכם</div>
   <div class="row search-row">
     <div class="search"><label class="sr" for="q">חיפוש</label><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="חפשו אתר, סיור, מספר או כל מקום…"><span class="mag" aria-hidden="true">🔎</span></div>
     <button type="button" class="icon-btn filt" id="filtBtn" aria-expanded="false" aria-controls="chips" aria-label="סינון לפי אזור ונושא" title="סינון">🎚️<b class="on-dot" hidden></b></button>
@@ -351,6 +353,8 @@ var LAYERS=[{id:'quiz',icon:'🎯',label:'חידונים',c:'#ffd878'},{id:'exam
 var LGROUPS=[{id:'study',icon:'🎓',label:'לימוד',c:'#ffd878',ids:['quiz','exam','d3']},{id:'books',icon:'📖',label:'כתבי קודש',c:'#e8c27a',ids:['tanakh','nt','quran']},{id:'heritage',icon:'🏺',label:'מורשת',c:'#c9a7ff',ids:['graves','worship','memorials','antiq','museums']},{id:'nature',icon:'🌿',label:'טבע',c:'#5fd18b',ids:['rtg','geo','trails','rain']},{id:'leisure',icon:'☕',label:'פנאי',c:'#4fc3f7',ids:['swim','coffee']},{id:'field',icon:'🚌',label:'שטח',c:'#7fd6ff',ids:['views','field']}];
 var lgOpen={};try{(JSON.parse(store.get('mdl_map_groups')||'null')||[]).forEach(function(k){lgOpen[k]=true;});}catch(e){lgOpen={};}
 var layers={};try{(JSON.parse(store.get('mdl_map_layers')||'null')||['quiz']).forEach(function(k){layers[k]=true;});}catch(e){layers={quiz:true};}
+/* lien partagé (?f=…) : exactement les calques de celui qui partage, sans toucher à ses propres réglages mémorisés */
+if(params.has('f')){layers={};params.get('f').split(',').forEach(function(k){if(/^[a-z0-9_]+$/.test(k))layers[k]=true;});}
 if(params.get('layers'))params.get('layers').split(',').forEach(function(k){layers[k]=true;});
 if(/p=rain(:|%3A)/i.test(location.hash))layers.rain=true;
 if(/p=trail(:|%3A)/i.test(location.hash))layers.trails=true; // lien direct vers un sentier : le calque 🥾 s'allume
@@ -496,6 +500,33 @@ var MU_T={history:{he:'היסטוריה ומורשת',i:'🏺',c:'#e8c27a'},arch
 var MU_ORDER=['history','archaeology','art','military','holocaust','science','nature','children','transport','religion','other'];
 var mu=null,muPlaces=null,muLoading=null,muOn={};try{muOn=JSON.parse(store.get('mdl_map_museums_t')||'null')||{};}catch(e){muOn={};}
 var gr=null,grPlaces=null,grLoading=null,grOn={};try{grOn=JSON.parse(store.get('mdl_map_graves_rel')||'null')||{};}catch(e){grOn={};}
+/* ----- 🔗 lien partageable : les filtres allumés vivent dans l'adresse ----- */
+/* f = calques · s = sous-filtres éteints (swim.pool) ou options cochées (swim._hot!) · r = région · th = thème · q = recherche · v = lat,lon,zoom. #p= / #t= gardent la fiche ouverte. */
+function subSets(){var o={graves:grOn,museums:muOn};POIK.forEach(function(k){o[k]=poiOn[k];});return o;}
+if(params.has('f')){var _ss=subSets();Object.keys(_ss).forEach(function(k){Object.keys(_ss[k]).forEach(function(t){delete _ss[k][t];});});
+  (params.get('s')||'').split(',').forEach(function(tok){var m=tok.match(/^([a-z0-9_]+)\.([\w-]+?)(!?)$/i);if(m&&_ss[m[1]])_ss[m[1]][m[2]]=m[3]?true:false;});}
+var urlT=null,urlReady=false;
+function urlState(){var u=new URL(location.href);['f','s','r','th','q','v','layers','tour'].forEach(function(k){u.searchParams.delete(k);});
+  u.searchParams.set('mode',mode);u.searchParams.set('f',Object.keys(layers).filter(on).join(','));
+  var ss=subSets(),tk=[];Object.keys(ss).forEach(function(k){Object.keys(ss[k]).forEach(function(t){if(ss[k][t]===false&&t.charAt(0)!=='_')tk.push(k+'.'+t);else if(ss[k][t]===true&&t.charAt(0)==='_')tk.push(k+'.'+t+'!');});});
+  if(tk.length)u.searchParams.set('s',tk.join(','));
+  if(filter.region!=='all')u.searchParams.set('r',filter.region);if(filter.theme!=='all')u.searchParams.set('th',filter.theme);
+  var qv=($('q')&&$('q').value||'').trim();if(qv)u.searchParams.set('q',qv);
+  if(map){var c=map.getCenter();u.searchParams.set('v',c.lat.toFixed(4)+','+c.lng.toFixed(4)+','+map.getZoom());}
+  return u;}
+function urlSync(now){if(!urlReady)return;clearTimeout(urlT);var go=function(){try{var u=urlState();history.replaceState(history.state,'',u.pathname+u.search+u.hash);}catch(e){}};if(now)go();else urlT=setTimeout(go,400);}
+function applyUrlFilters(){if(!params.has('f'))return;
+  var r=params.get('r');if(r&&places.regions[r]){filter.region=r;$('chips').querySelectorAll('[data-region]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.region===r));});}
+  var th=params.get('th');if(th&&places.themes[th]){filter.theme=th;$('theme').value=th;}
+  var q=params.get('q');if(q){$('q').value=q;filter.q=norm(q);}filterDot();}
+function applyUrlView(){var v=(params.get('v')||'').split(',').map(Number);
+  if(v.length===3&&v.every(isFinite)&&Math.abs(v[0])<=90&&Math.abs(v[1])<=180)map.setView([v[0],v[1]],Math.max(5,Math.min(18,Math.round(v[2]))),{animate:false});
+  map.on('moveend',function(){urlSync();});}
+function shareMap(){urlSync(true);var url=urlState().href,done=function(){var t=$('shareToast');t.hidden=false;clearTimeout(t._t);t._t=setTimeout(function(){t.hidden=true;},2600);};
+  if(navigator.share)navigator.share({title:'מורה דרך — המפה שלי',url:url}).catch(function(){});
+  else if(navigator.clipboard)navigator.clipboard.writeText(url).then(done,function(){prompt('העתיקו את הקישור:',url);});
+  else prompt('העתיקו את הקישור:',url);}
+$('shareBtn').addEventListener('click',function(){toggle($('moreBtn'),$('morePanel'),false);shareMap();});
 /* calques des textes : תנ״ך, קוראן, ברית חדשה — même mécanique (lieux, filtre par livre, un parcours à la fois) */
 var SC={tanakh:{p:'tk',file:'tanakh/places.json',icon:'📖',c:'#e8c27a',name:'תנ״ך',bookLbl:'📖 ספר:',count:'מקומות בתנ״ך'},
   quran:{p:'qr',file:'quran/places.json',icon:'🕌',c:'#7fd6b0',name:'קוראן',bookLbl:'🕌 סורה:',count:'מקומות בקוראן ובתולדות האסלאם'},
@@ -743,7 +774,7 @@ Promise.all([MDTours.getJSON('siyurim-catalog.json'),MDTours.getJSON('places.jso
     stops:road.stops.map(function(s){return {name:s.name.he,placed:false,approx:true};}),placed:[],counts:counts.byTour.road67||{1:0,2:0,3:0,total:0},
     search:norm('67 road67 כביש מסלול זכרון יעקב יקנעם ואדי מילק '+road.stops.map(function(s){return s.name.he;}).join(' '))});
   mergeCommunity(r[5]);
-  buildChips();buildLayers();syncTop();initMap();render();renderMode();ensureLayers();
+  buildChips();applyUrlFilters();buildLayers();syncTop();initMap();applyUrlView();urlReady=true;render();renderMode();ensureLayers();
   setInterval(function(){MDCommunity.list().then(function(x){mergeCommunity(x);render(false);if(current&&!current.kind){current=find(current.id);if(current)renderSheet();}}).catch(function(){});},60000);
   var want=MDTours.normalizeTourParam(params.get('tour')||(location.hash.match(/t=([\w]+)/)||[])[1]);
   if(want&&want!=='all'&&find(want))openTour(want,{replace:true});
@@ -1112,6 +1143,7 @@ function render(fit){
   $('cards').insertAdjacentHTML('beforeend',h);
   if(!vis.length&&!ex.length&&!rt.length&&!scTot&&!grv.length&&!muv.length&&!poiTot&&!on('rain')&&!on('trails'))$('cards').innerHTML='<p class="empty">'+(Object.keys(layers).some(on)?'לא נמצא דבר. נסו מילה אחרת או בטלו את הסינון.':'בחרו למעלה מה להציג: חידונים, מבחן, רט״ג…')+'</p>';
   if(map)drawMarkers(fit);
+  urlSync();
 }
 $('cards').addEventListener('click',function(e){var b=e.target.closest('[data-tour]');if(b)return openTour(b.dataset.tour);var p=e.target.closest('[data-place]');if(p)openPlaceKey(p.dataset.place);});
 document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view);});});

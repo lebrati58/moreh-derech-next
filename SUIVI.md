@@ -32,6 +32,13 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-11 — 🔗 Carte : partager la carte avec ses filtres dans le lien (Claude) — branche `claude/lien-filtres`
+- **Demande de Lionel** : « que chacun puisse partager avec ses propres filtres intégrés dans l'URL ».
+- **Ce que voit l'élève** : l'adresse de `map.html` suit ce qu'il fait (calques, sous-filtres, région, thème, recherche, position et zoom ; la fiche ouverte reste dans `#p=` / `#t=`). Nouveau bouton **🔗 שיתוף המפה עם הסינונים שלי** dans le menu ⋯ : partage du téléphone, sinon copie du lien + message.
+- **Paramètres** : `f` calques · `s` sous-filtres (`swim.sea` = type éteint, `swim._hot!` = option cochée ; קברים, מוזיאונים et calques OSM) · `r` région · `th` thème · `q` recherche · `v` lat,lon,zoom. Un lien avec `f` montre exactement la vue partagée **sans modifier les réglages mémorisés** de celui qui l'ouvre. L'ancien `?layers=` (ajout de calques) marche toujours.
+- **Pas dans le lien** : les filtres des calques תנ״ך / ברית חדשה / קוראן (livres, voyages) et le fond de carte choisi.
+- Tests : essai navigateur (téléphone simulé) : lien créé chez A, ouvert chez B avec d'autres réglages → mêmes calques, même type éteint, même recherche, même position, réglages de B intacts ; `map-layers-browser` 189 contrôles, `e2e:map`, `test:map` verts. **Pas vérifié sur un vrai téléphone.** SW v175.
+
 ### 2026-12-09 (soir) — 🕍 Calque « בתי תפילה » — lot 3 de « la carte la plus complète » (Claude) — branche `claude/calque-batei-tfila`
 Lot 2 (PR #180, תצפיות) fusionné dans `main` sur le « Ok » de Lionel, déployé (SW v172 vérifié en ligne).
 - **Ce que voit l'élève** : dans le groupe 🏺 מורשת, nouveau calque 🕍 **בתי תפילה** — **297 lieux** : בתי כנסת 129, כנסיות 87, מסגדים 34, מנזרים 23, אתרים דרוזיים 12, אתרים בהאיים 4, אתרים שומרוניים 1, אחר 7. Un bouton par sorte. Fiche de guide : texte Wikipédia pour 226 lieux, photo pour 31, et **✝️ זרם** (courant chrétien) pour 82.
