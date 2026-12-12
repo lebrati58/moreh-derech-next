@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 44,
+    "groups": 45,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 57,
-    "sourceCheckedCoordinates": 44,
+    "associatedDocuments": 58,
+    "sourceCheckedCoordinates": 45,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 43,
+    "selectedPassagesChecked": 44,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 44,
+      "brochure": 45,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -68,10 +68,10 @@
       {
         "id": "judean_desert",
         "label": "מדבר יהודה וים המלח",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "negev",
@@ -151,7 +151,7 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 53,
+    "documentsWithStructuredContent": 54,
     "documentsLinkedToGame": 193,
     "registryEntries": 50,
     "auditedSiteEntries": 0,
@@ -1874,7 +1874,7 @@
       "id": "7dc9a6404a54",
       "title": "דפדפת מנזר אבתימיוס",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2021/12/דפדפת-מנזר-אבתימיוס.pdf",
       "reviewStatus": "not_audited"
     },

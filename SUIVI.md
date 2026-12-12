@@ -1037,6 +1037,15 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 44 lieux, 43 sélections partielles, 0 audit intégral ; 57/102 sources prioritaires.
 - Tests רט״ג : 64/64. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 12 décembre 2026 (3e passage) — 🌿 Fiche רט״ג : מנזר אבתימיוס (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ מנזר אבתימיוס (ח׳אן אלאחמר) : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure du lieu (2 pages). PDF lu : la copie de la bibliothèque RTG du Drive, **au SHA-256 de l'inventaire**. C'est un scan sans texte : **tous les blocs de texte lus en image** ; citations contrôlées par script sur un texte tiré des images (reconnaissance de caractères). Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- ℹ️ La brochure est donnée par רט״ג sur la page officielle du lieu (« מנזר אותימיוס »), mais elle est éditée par קצין מטה ארכיאולוגיה (המינהל האזרחי). À dire si Lionel ne veut pas de ces brochures comme source.
+- 🗺️ Pas de lieu du jeu pour ce monastère : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu. Région « מדבר יהודה וים המלח ».
+- ⚠️ À trancher par Lionel, rien n'est publié sur ces points, car la brochure se contredit : le début des fouilles (1928 en page 1, « les années soixante-dix » en page 2), le siècle des conquêtes (milieu du VIIe en page 1, début du VIe en page 2), l'âge d'אבתימיוס (29 et 97 ans écrits, 28 et 96 d'après ses propres années).
+- ℹ️ Page officielle lue le 12 décembre (lecture de machine) : ouvert seulement sur rendez-vous, pour des groupes de 30 personnes ou plus, 48 heures à l'avance. Ni horaire, ni tarif, ni téléphone dans la fiche.
+- Couverture du module : 45 lieux, 44 sélections partielles, 0 audit intégral ; 58/102 sources prioritaires. Prochain lieu : עין פרת.
+- Tests רט״ג : 65/65. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.
