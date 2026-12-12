@@ -1,0 +1,75 @@
+name: Calque בתי תפילה (OpenStreetMap)
+# Robot de données : régénère public/worship/worship.json le 7 du mois, quand un de ses outils change (toute branche), ou à la main.
+# Rien n'est publié sans contrôle : tests + robot de contrôle (tools/audit-map.mjs). Données refusées = anciennes données gardées, robot en rouge.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13 2 7 * *'   # le 7 de chaque mois (UTC)
+  push:
+    paths:
+      - tools/build-worship.mjs
+      - tools/geo-zone.mjs
+      - tools/osm-facts.mjs
+      - tools/fiche-wiki.mjs
+      - tests/worship.test.mjs
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: worship-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Construire
+        id: build
+        shell: bash
+        continue-on-error: true
+        run: node tools/build-worship.mjs | tee /tmp/worship.log
+      - name: Fiches de guide (Wikipédia, Wikidata)
+        shell: bash
+        continue-on-error: true
+        run: node tools/fiche-wiki.mjs worship | tee -a /tmp/worship.log
+      - name: Résumé
+        if: always()
+        run: tail -5 /tmp/worship.log | while IFS= read -r l; do echo "::notice title=worship::$l"; done
+      - name: Contrôle (tests + robot de contrôle, contre la version en place)
+        id: guard
+        shell: bash
+        continue-on-error: true
+        run: |
+          node --test tests/worship.test.mjs
+          node tools/audit-map.mjs --layer=worship --base=HEAD
+      - name: Commit
+        if: steps.build.outcome == 'success' && steps.guard.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/worship/worship.json
+          git diff --cached --quiet || git commit -m "data(worship): בתי תפילה (OpenStreetMap)"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Déployer (main)
+        if: steps.build.outcome == 'success' && steps.guard.outcome == 'success' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+      - name: Garder les données refusées pour examen
+        if: steps.build.outcome != 'success' || steps.guard.outcome != 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: worship-refuse
+          path: |
+            public/worship/
+            /tmp/worship.log
+          if-no-files-found: ignore
+      - name: Données refusées (les anciennes restent en place)
+        if: steps.build.outcome != 'success' || steps.guard.outcome != 'success'
+        run: |
+          echo "::error title=worship::Nouvelles données refusées par le contrôle : rien n'a été publié. Voir le rapport dans le résumé du robot."
+          exit 1
