@@ -1062,6 +1062,13 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - ℹ️ Page officielle lue le 12 décembre (lecture de machine) : descente vers מפל זוויתן fermée, une partie du canyon fermée. Ni horaire, ni tarif, ni téléphone dans la fiche.
 - Couverture du module : 47 lieux, 46 sélections partielles, 0 audit intégral ; 60/102 sources prioritaires. Prochain lieu : כוכב הירדן.
 - Tests רט״ג : 67/67. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglet résumé seulement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 12 décembre 2026 (6e passage) — 🌿 Fiche רט״ג : כוכב הירדן (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי כוכב הירדן : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure du lieu (2 pages). Copie du dossier du סיור dans le Drive du cours, **au SHA-256 de l'inventaire** ; **les deux pages vues en image** (le plan en vue d'ensemble). Citations contrôlées par script. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ La fiche est sur la carte du jeu, sous le lieu « כוכב הירדן » (lien ajouté à la main). Titre du document corrigé (« גן לאומי », pas « שמורת הטבע »). Région provisoire : « העמקים, הגלבוע ובית שאן » comme le lieu du jeu ; le cours dit « הגליל התחתון המזרחי ».
+- ⚠️ À trancher par Lionel, non publié : où sont partis les chevaliers après la reddition (Tyr dans la brochure et deux documents du cours, Sidon dans la fiche du סיור) ; la liste des passages du Jourdain ; le niveau du Jourdain (−220 m ou −250 m) ; la taille des citernes.
+- ℹ️ Page officielle du parc et Wikipédia non rouvertes à ce passage (outil de lecture web indisponible). Ni horaire, ni tarif, ni téléphone dans la fiche.
+- Couverture du module : 48 lieux, 47 sélections partielles, 0 audit intégral ; 61/102 sources prioritaires. Prochain lieu : נחל המערות.
+- Tests רט״ג : 68/68. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé, guide et entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
 ## 3. À faire / idées (par priorité)
 

@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 47,
+    "groups": 48,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 60,
-    "sourceCheckedCoordinates": 47,
+    "associatedDocuments": 61,
+    "sourceCheckedCoordinates": 48,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 46,
+    "selectedPassagesChecked": 47,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 47,
+      "brochure": 48,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -100,10 +100,10 @@
       {
         "id": "valleys",
         "label": "העמקים, הגלבוע ובית שאן",
-        "groups": 4,
-        "sourceCheckedCoordinates": 4,
+        "groups": 5,
+        "sourceCheckedCoordinates": 5,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 4
+        "selectedPassagesChecked": 5
       },
       {
         "id": "lower_galilee",
@@ -151,8 +151,8 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 56,
-    "documentsLinkedToGame": 192,
+    "documentsWithStructuredContent": 57,
+    "documentsLinkedToGame": 193,
     "registryEntries": 50,
     "auditedSiteEntries": 0,
     "documentsByType": {
@@ -1150,6 +1150,31 @@
       "note": "Document associations include mentions. Counts refer to full linked documents, not necessarily this site. No factual validation is inferred."
     },
     {
+      "key": "exam:valleys:kokhav_hayarden",
+      "name": "כוכב הירדן — מבצר בלבואר ותצפית לבקעת הירדן",
+      "region": "valleys",
+      "regionLabel": "העמקים, הגלבוע ובית שאן",
+      "sourceDocumentIds": [
+        "0a26bd209faa",
+        "11e710201393",
+        "30dc0a371282"
+      ],
+      "processedDocumentIds": [
+        "0a26bd209faa",
+        "11e710201393",
+        "30dc0a371282"
+      ],
+      "extractedItemsInLinkedDocuments": 46,
+      "questionsInLinkedDocuments": 18,
+      "coordinates": {
+        "lat": 32.59556,
+        "lon": 35.52139,
+        "status": "existing_unverified"
+      },
+      "reviewStatus": "not_audited",
+      "note": "Document associations include mentions. Counts refer to full linked documents, not necessarily this site. No factual validation is inferred."
+    },
+    {
       "key": "exam:judea_samaria:machpela",
       "name": "מערת המכפלה",
       "region": "judea_samaria",
@@ -1262,29 +1287,6 @@
       "coordinates": {
         "lat": 31.73981,
         "lon": 35.21837,
-        "status": "existing_unverified"
-      },
-      "reviewStatus": "not_audited",
-      "note": "Document associations include mentions. Counts refer to full linked documents, not necessarily this site. No factual validation is inferred."
-    },
-    {
-      "key": "exam:valleys:kokhav_hayarden",
-      "name": "כוכב הירדן — מבצר בלבואר ותצפית לבקעת הירדן",
-      "region": "valleys",
-      "regionLabel": "העמקים, הגלבוע ובית שאן",
-      "sourceDocumentIds": [
-        "11e710201393",
-        "30dc0a371282"
-      ],
-      "processedDocumentIds": [
-        "11e710201393",
-        "30dc0a371282"
-      ],
-      "extractedItemsInLinkedDocuments": 40,
-      "questionsInLinkedDocuments": 15,
-      "coordinates": {
-        "lat": 32.59556,
-        "lon": 35.52139,
         "status": "existing_unverified"
       },
       "reviewStatus": "not_audited",
@@ -1662,6 +1664,14 @@
       "reviewStatus": "not_audited"
     },
     {
+      "id": "0a26bd209faa",
+      "title": "דפדפת גן לאומי כוכב הירדן",
+      "type": "brochure",
+      "structured": true,
+      "source": "https://static.parks.org.il/wp-content/uploads/2025/04/kochav-hyarden.pdf",
+      "reviewStatus": "not_audited"
+    },
+    {
       "id": "f5e93e7c2977",
       "title": "דפדפת גן לאומי כורזים",
       "type": "brochure",
@@ -1931,14 +1941,6 @@
       "type": "brochure",
       "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/03/yahudiya.pdf",
-      "reviewStatus": "not_audited"
-    },
-    {
-      "id": "0a26bd209faa",
-      "title": "דפדפת שמורת הטבע כוכב הירדן",
-      "type": "brochure",
-      "structured": false,
-      "source": "https://static.parks.org.il/wp-content/uploads/2025/04/kochav-hyarden.pdf",
       "reviewStatus": "not_audited"
     },
     {
