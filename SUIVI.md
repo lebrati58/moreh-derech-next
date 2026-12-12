@@ -1054,6 +1054,14 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - ℹ️ Page officielle lue le 12 décembre (lecture de machine) : entrée sur inscription préalable depuis le 1er janvier 2026 ; des sentiers fermés plus bas dans le נחל à cause d'une pollution de l'eau. Ni horaire, ni tarif, ni téléphone dans la fiche.
 - Couverture du module : 46 lieux, 45 sélections partielles, 0 audit intégral ; 59/102 sources prioritaires. Prochain lieu : יער יהודיה.
 - Tests רט״ג : 66/66. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé, guide et entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 12 décembre 2026 (5e passage) — 🌿 Fiche רט״ג : יער יהודיה (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ שמורת טבע יער יהודיה : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure du lieu (2 pages). PDF téléchargé depuis parks.org.il par le workflow `rtg-text-out` (exécution 49003562199), **au SHA-256 de l'inventaire**. **Lu en texte extrait seulement, pas en image** ; citations et nombres contrôlés par script. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour יער יהודיה : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu. Région « מרכז וצפון הגולן והחרמון » (la brochure : « הגולן התיכון »).
+- ⚠️ À trancher par Lionel, non publié : les hauteurs de מפל גמלא (15 m dans la brochure, qui l'appelle pourtant le plus haut d'Israël) et de מפל זוויתן (72 m dans la même brochure). Chiffres peut-être imprimés à l'envers.
+- ℹ️ Surface de la réserve : 66 km² « לפי העלון » (Wikipédia en anglais : 134 km², dont 66 de forêt). Chiens : interdits d'après la page officielle d'aujourd'hui, la règle de la brochure n'est pas reprise.
+- ℹ️ Page officielle lue le 12 décembre (lecture de machine) : descente vers מפל זוויתן fermée, une partie du canyon fermée. Ni horaire, ni tarif, ni téléphone dans la fiche.
+- Couverture du module : 47 lieux, 46 sélections partielles, 0 audit intégral ; 60/102 sources prioritaires. Prochain lieu : כוכב הירדן.
+- Tests רט״ג : 67/67. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglet résumé seulement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
 ## 3. À faire / idées (par priorité)
 

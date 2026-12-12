@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 46,
+    "groups": 47,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 59,
-    "sourceCheckedCoordinates": 46,
+    "associatedDocuments": 60,
+    "sourceCheckedCoordinates": 47,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 45,
+    "selectedPassagesChecked": 46,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 46,
+      "brochure": 47,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -28,10 +28,10 @@
       {
         "id": "golan_north",
         "label": "מרכז וצפון הגולן והחרמון",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 3,
+        "sourceCheckedCoordinates": 3,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 3
       },
       {
         "id": "shfela",
@@ -151,7 +151,7 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 55,
+    "documentsWithStructuredContent": 56,
     "documentsLinkedToGame": 192,
     "registryEntries": 50,
     "auditedSiteEntries": 0,
@@ -1929,7 +1929,7 @@
       "id": "331a9d546a1e",
       "title": "דפדפת שמורת הטבע יער יהודיה",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/03/yahudiya.pdf",
       "reviewStatus": "not_audited"
     },
