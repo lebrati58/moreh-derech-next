@@ -1046,6 +1046,15 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 45 lieux, 44 sélections partielles, 0 audit intégral ; 58/102 sources prioritaires. Prochain lieu : עין פרת.
 - Tests רט״ג : 65/65. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 12 décembre 2026 (4e passage) — 🌿 Fiche רט״ג : עין פרת (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ שמורת טבע עין פרת : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure du lieu (2 pages). PDF téléchargé depuis parks.org.il par le workflow `rtg-text-out` (exécution 48973905545), **au SHA-256 de l'inventaire**. **Lu en texte extrait seulement, pas en image** ; citations et nombres contrôlés par script. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour עין פרת : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu. Région « מדבר יהודה וים המלח ». Le lien automatique de la brochure vers « קומראן » est retiré (simple mention dans la liste des lieux voisins).
+- ⚠️ À trancher par Lionel, non publié : l'année du début du pompage vers Jérusalem (1927 dans la brochure et le récit de route du סיור, 1926–1928 dans le résumé de l'enregistrement).
+- ℹ️ Point de la carte : la source עין פרת d'OpenStreetMap, déjà dans le calque « רחצה » du jeu ; `www.openstreetmap.org` est ajouté aux sources de coordonnées admises par le test. À dire si une autre source est préférée.
+- ℹ️ Page officielle lue le 12 décembre (lecture de machine) : entrée sur inscription préalable depuis le 1er janvier 2026 ; des sentiers fermés plus bas dans le נחל à cause d'une pollution de l'eau. Ni horaire, ni tarif, ni téléphone dans la fiche.
+- Couverture du module : 46 lieux, 45 sélections partielles, 0 audit intégral ; 59/102 sources prioritaires. Prochain lieu : יער יהודיה.
+- Tests רט״ג : 66/66. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé, guide et entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.

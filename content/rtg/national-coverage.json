@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 45,
+    "groups": 46,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 58,
-    "sourceCheckedCoordinates": 45,
+    "associatedDocuments": 59,
+    "sourceCheckedCoordinates": 46,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 44,
+    "selectedPassagesChecked": 45,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 45,
+      "brochure": 46,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -68,10 +68,10 @@
       {
         "id": "judean_desert",
         "label": "מדבר יהודה וים המלח",
-        "groups": 3,
-        "sourceCheckedCoordinates": 3,
+        "groups": 4,
+        "sourceCheckedCoordinates": 4,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 3
+        "selectedPassagesChecked": 4
       },
       {
         "id": "negev",
@@ -151,8 +151,8 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 54,
-    "documentsLinkedToGame": 193,
+    "documentsWithStructuredContent": 55,
+    "documentsLinkedToGame": 192,
     "registryEntries": 50,
     "auditedSiteEntries": 0,
     "documentsByType": {
@@ -755,7 +755,6 @@
         "84d347146f52",
         "6e06ec1214cf",
         "ef9051849be2",
-        "ff33a1e19a72",
         "5f16b8a71822",
         "76c910837228",
         "50dacfb2f4f6",
@@ -1882,7 +1881,7 @@
       "id": "ff33a1e19a72",
       "title": "דפדפת עין פרת",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2020/06/דפדפת-עין-פרת-עברית.pdf",
       "reviewStatus": "not_audited"
     },
