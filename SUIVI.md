@@ -1020,6 +1020,15 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 42 lieux, 41 sélections partielles, 0 audit intégral ; 55/102 sources prioritaires.
 - Tests רט״ג : 62/62. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 12 décembre 2026 (1er passage) — 🌿 Fiche רט״ג : תל ערד (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי תל ערד : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages). PDF lu : la copie du dossier du סיור dans le Drive du cours, **au SHA-256 de l'inventaire** ; **les deux pages vues en image**. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ La fiche est sur la carte du jeu, sous « תל ערד – העיר » et « מצודת ערד » (liens ajoutés à la main ; calque à 50 lieux, 48 avant). Lien automatique vers תל באר שבע retiré. Région provisoire « הנגב הצפוני » (la brochure écrit « בנגב המזרחי »).
+- ⚠️ À trancher par Lionel, rien n'est publié sur ces points : largeur de la muraille cananéenne (brochure 2,4 m ; cours 1 à 2 m), surface de la ville (100 ou 120 dounams), dates de la ville, date du puits, pierre de la maison d'Arad (pilier ou pierre de culte), nombre d'ostraca, phases de la forteresse (la brochure se contredit : quatre ou sept couches ; cours : six), origine de l'eau des citernes, nombre de stèles du דביר (une ou deux).
+- ℹ️ Page du parc lue le 12 décembre (lecture de machine) : inscription à l'avance, entrée fermée une heure avant la fermeture, chiens en laisse et muselés. Ni horaire ni tarif. Point de la carte : celui du calque תנ״ך (Wikipédia en hébreu, 25 novembre), pas relu aujourd'hui.
+- Couverture du module : 43 lieux, 42 sélections partielles, 0 audit intégral ; 56/102 sources prioritaires.
+- 🔀 `main` fusionné dans la branche (conflit sur `public/trails/trails.json`, fichier généré : version de `main` gardée).
+- Tests רט״ג : 63/63. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.

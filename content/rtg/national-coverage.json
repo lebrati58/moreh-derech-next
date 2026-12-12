@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 42,
+    "groups": 43,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 55,
-    "sourceCheckedCoordinates": 42,
+    "associatedDocuments": 56,
+    "sourceCheckedCoordinates": 43,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 41,
+    "selectedPassagesChecked": 42,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 42,
+      "brochure": 43,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -76,10 +76,10 @@
       {
         "id": "negev",
         "label": "הנגב הצפוני",
-        "groups": 3,
-        "sourceCheckedCoordinates": 3,
+        "groups": 4,
+        "sourceCheckedCoordinates": 4,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 3
+        "selectedPassagesChecked": 4
       },
       {
         "id": "judea_samaria",
@@ -147,13 +147,13 @@
       }
     ]
   },
-  "catalogBuilt": "2026-12-10",
+  "catalogBuilt": "2026-12-12",
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 51,
+    "documentsWithStructuredContent": 52,
     "documentsLinkedToGame": 194,
-    "registryEntries": 48,
+    "registryEntries": 50,
     "auditedSiteEntries": 0,
     "documentsByType": {
       "guide": 10,
@@ -186,8 +186,8 @@
       "entriesWithProcessedDocuments": 1
     },
     "negev": {
-      "entries": 1,
-      "entriesWithProcessedDocuments": 1
+      "entries": 3,
+      "entriesWithProcessedDocuments": 3
     },
     "judea_samaria": {
       "entries": 4,
@@ -371,7 +371,6 @@
       "sourceDocumentIds": [
         "05006cbba25a",
         "7484daa8964e",
-        "cee6972fa1b0",
         "f5307c696ee8",
         "bcc6e6a0ee55",
         "5fff06e8b1b5",
@@ -1111,6 +1110,48 @@
       "note": "Document associations include mentions. Counts refer to full linked documents, not necessarily this site. No factual validation is inferred."
     },
     {
+      "key": "exam:negev:tel_arad_city",
+      "name": "תל ערד — העיר הכנענית מהברונזה הקדומה",
+      "region": "negev",
+      "regionLabel": "הנגב הצפוני",
+      "sourceDocumentIds": [
+        "cee6972fa1b0"
+      ],
+      "processedDocumentIds": [
+        "cee6972fa1b0"
+      ],
+      "extractedItemsInLinkedDocuments": 6,
+      "questionsInLinkedDocuments": 3,
+      "coordinates": {
+        "lat": 31.28083,
+        "lon": 35.125,
+        "status": "existing_unverified"
+      },
+      "reviewStatus": "not_audited",
+      "note": "Document associations include mentions. Counts refer to full linked documents, not necessarily this site. No factual validation is inferred."
+    },
+    {
+      "key": "exam:negev:arad_fortress",
+      "name": "מצודת ערד — מבצר ממלכת יהודה מימי בית ראשון",
+      "region": "negev",
+      "regionLabel": "הנגב הצפוני",
+      "sourceDocumentIds": [
+        "cee6972fa1b0"
+      ],
+      "processedDocumentIds": [
+        "cee6972fa1b0"
+      ],
+      "extractedItemsInLinkedDocuments": 6,
+      "questionsInLinkedDocuments": 3,
+      "coordinates": {
+        "lat": 31.28083,
+        "lon": 35.125,
+        "status": "existing_unverified"
+      },
+      "reviewStatus": "not_audited",
+      "note": "Document associations include mentions. Counts refer to full linked documents, not necessarily this site. No factual validation is inferred."
+    },
+    {
       "key": "exam:judea_samaria:machpela",
       "name": "מערת המכפלה",
       "region": "judea_samaria",
@@ -1786,7 +1827,7 @@
       "id": "cee6972fa1b0",
       "title": "דפדפת גן לאומי תל ערד",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/03/tel-arad.pdf",
       "reviewStatus": "not_audited"
     },
