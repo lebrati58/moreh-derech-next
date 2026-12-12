@@ -10,6 +10,23 @@ Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la 
 
 | Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
 | --- | --- | --- | --- | --- | --- |
+| 9 décembre 2026 (1er passage) | גן לאומי כורזים (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/korazim` · `content/rtg/facts/f5e93e7c2977.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2021/02/%D7%9B%D7%95%D7%A8%D7%96%D7%99%D7%9D-%D7%A2%D7%91%D7%A8%D7%99%D7%AA.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%9b%d7%95%d7%a8%d7%96%d7%99%d7%9d/) | 1 et 2 (PDF de 2 pages) | `f5e93e7c2977af50b1d07567cbd0da0164384a2548b39986acfe8aebb18d42a3` (595 045 octets) |
+| 9 décembre 2026 (2e passage) | גן לאומי תל מגידו (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/megiddo` · `content/rtg/facts/f2c2f399a654.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/04/megido.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%aa%d7%9c-%d7%9e%d7%92%d7%99%d7%93%d7%95/) | 1 et 2 (PDF de 2 pages) | `f2c2f399a65453e77f62b74a413d779866d6cbe83ec54c8bd94100ffc85293b9` (542 365 octets) |
+| 9 décembre 2026 (3e passage) | גן לאומי מעיין חרוד (carte : `exam:valleys:ein_harod`) | `rtg-sites.html#/s/maayan-harod` · `content/rtg/facts/735fdb1dd8a1.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2020/06/maayan-harod_heb.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%9e%d7%a2%d7%99%d7%99%d7%9f-%d7%97%d7%a8%d7%95%d7%93/) | 2 pour les faits ; 1 pour les conditions de visite (PDF de 2 pages) | `735fdb1dd8a1f3caabdfc40781c7b2d0991b8b354d55b64fce9d91a3ef3fcd55` (500 947 octets) |
+| 9 décembre 2026 (4e passage) | גן לאומי עין חמד (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/ein-hemed` · `content/rtg/facts/34c2f675a074.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2017/08/brochure-20.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%a2%d7%99%d7%9f-%d7%97%d7%9e%d7%93/) | 1 et 2 (PDF de 2 pages) | `34c2f675a074fc0a67a396ccb08f2662180853de6bc19f151122d2cc37cd8970` (1 464 782 octets) |
+| 9 décembre 2026 (5e passage) | גן לאומי עין עבדת (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/ein-avdat` · `content/rtg/facts/393d6fabdc5e.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/03/en-Avedat.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%a2%d7%99%d7%9f-%d7%a2%d7%91%d7%93%d7%aa/) | 2 pour les faits ; 1 pour les bouquetins et les règles de visite (PDF de 2 pages) | `393d6fabdc5e9fbb8f0f8281242582fdc43b1fb4f92586debb7c63bc0976ecf9` (324 748 octets) |
+| 9 décembre 2026 (6e passage) | גן לאומי קומראן (carte : `exam:judean_desert:qumran`) | `rtg-sites.html#/s/qumran` · `content/rtg/facts/a5740160b045.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2021/11/Qumran-heb.pdf) · [page du site](https://www.parks.org.il/reserve-park/%D7%A4%D7%90%D7%A8%D7%A7-%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%A7%D7%95%D7%9E%D7%A8%D7%90%D7%9F/) | 2 pour les faits ; la page 1 est la couverture (PDF de 2 pages) | `a5740160b045a44731d0e74feb46a8bbcb7d45ca394697b13517caa953a773c7` (310 457 octets) |
+| 10 décembre 2026 (1er passage) | גן לאומי שבטה (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/shivta` · `content/rtg/facts/4edafd6a2d48.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%a9%d7%91%d7%98%d7%94/) | 1 et 2 (PDF de 2 pages) | `4edafd6a2d48fd21684aa17b771e84820ecea30b2bab69520938864d52f272c0` |
+| 10 décembre 2026 (2e passage) | גן לאומי תל חצור (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/tel-hazor` · `content/rtg/facts/bafd94da80bd.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2022/12/chatzor-heb.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%aa%d7%9c-%d7%97%d7%a6%d7%95%d7%a8/) | 1 et 2 (PDF de 2 pages) | `bafd94da80bd596a0ebd958399ea78a517f655663b7cae798eefc49e4f51eb30` |
+| 12 décembre 2026 (1er passage) | גן לאומי תל ערד (carte : `exam:negev:tel_arad_city` et `exam:negev:arad_fortress`) | `rtg-sites.html#/s/tel-arad` · `content/rtg/facts/cee6972fa1b0.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/03/tel-arad.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%aa%d7%9c-%d7%a2%d7%a8%d7%93/) | 1 et 2 (PDF de 2 pages) | `cee6972fa1b0d82377e4ad50a79cb7650e2cc3eb5ed897f6d391160c9e961e73` (539 605 octets) |
+| 12 décembre 2026 (2e passage) | מכתש רמון (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/makhtesh-ramon` · `content/rtg/facts/f5307c696ee8.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/03/ramon.pdf) · [page du site](https://www.parks.org.il/reserve-park/ramon-mm/) | 1 pour les faits ; 2 pour le conseil et les stations (PDF de 2 pages) | `f5307c696ee81d3dff27034b15ea8881733d1002a0a7f986e2ef4447307cef48` (1 100 326 octets) |
+| 12 décembre 2026 (3e passage) | מנזר אבתימיוס (ח׳אן אלאחמר) — « מנזר אותימיוס » sur le site de רט״ג (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/euthymius` · `content/rtg/facts/7dc9a6404a54.json` | [Brochure](https://static.parks.org.il/wp-content/uploads/2021/12/%D7%93%D7%A4%D7%93%D7%A4%D7%AA-%D7%9E%D7%A0%D7%96%D7%A8-%D7%90%D7%91%D7%AA%D7%99%D7%9E%D7%99%D7%95%D7%A1.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%9e%d7%a0%d7%96%d7%a8-%d7%90%d7%95%d7%aa%d7%99%d7%9e%d7%99%d7%95%d7%a1/) | 1 pour quatre repères et les stations ; 2 pour le cinquième repère et le conseil (PDF de 2 pages) | `7dc9a6404a54356959e6027c42cf1ce054beafd7415a3961972e33ae0b8b1190` (2 979 554 octets) |
+| 12 décembre 2026 (4e passage) | שמורת טבע עין פרת (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/ein-prat` · `content/rtg/facts/ff33a1e19a72.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2020/06/%D7%93%D7%A4%D7%93%D7%A4%D7%AA-%D7%A2%D7%99%D7%9F-%D7%A4%D7%A8%D7%AA-%D7%A2%D7%91%D7%A8%D7%99%D7%AA.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%a9%d7%9e%d7%95%d7%a8%d7%aa-%d7%98%d7%91%d7%a2-%d7%a0%d7%97%d7%9c-%d7%a4%d7%a8%d7%aa-%d7%a2%d7%99%d7%9f-%d7%a4%d7%a8%d7%aa/) | 1 pour quatre repères ; 2 pour le cinquième repère, le conseil et les stations (PDF de 2 pages) | `ff33a1e19a729ee3d23fb30bae4433b06f0334729803a2d014fb3873298e8cb6` (1 929 277 octets) |
+
+## Lieux déjà en ligne (PR #165, fusionnée le 8 décembre 2026)
+
+| Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
+| --- | --- | --- | --- | --- | --- |
 | 7 décembre 2026 (5e passage) | אתר ארכיאולוגי תל חברון (תל רומיידה) (pas de lieu propre sur la carte ; la fiche apparaît sous `exam:judea_samaria:machpela` par un lien automatique) | `rtg-sites.html#/s/tel-hebron` · `content/rtg/facts/0be4807f5402.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2025/03/tel-hebron.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%aa%d7%9c-%d7%97%d7%91%d7%a8%d7%95%d7%9f/) | 1 et 2 (PDF de 2 pages) | `0be4807f54028f0b4e58dc09513d045d8bd492a457fe9d08d5030698dea779b1` (495 266 octets) |
 | 8 décembre 2026 (1er passage) | גן לאומי בית שערים (carte : nouveau marqueur `exam:lower_galilee:beit_shearim_necropolis`) | `rtg-sites.html#/s/beit-shearim` · `content/rtg/facts/45c1e3f33344.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2017/08/brochure-2.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%91%d7%99%d7%aa-%d7%a9%d7%a2%d7%a8%d7%99%d7%9d/) | 1 et 2 (PDF de 2 pages) | `45c1e3f333446772c75034962cbdaf5d44dbf2c1271459594b8b0d6d5dd33d0d` (653 613 octets) |
 | 8 décembre 2026 (2e passage) | גן לאומי פארק הבשור (אשכול) (pas de lieu du jeu : la fiche n'est pas sur la carte du jeu) | `rtg-sites.html#/s/eshkol` · `content/rtg/facts/413d75c28ab3.json` | [Brochure RTG](https://static.parks.org.il/wp-content/uploads/2021/04/eshkol-heb.pdf) · [page du site](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%94%d7%91%d7%a9%d7%95%d7%a8-%d7%a4%d7%90%d7%a8%d7%a7-%d7%90%d7%a9%d7%9b%d7%95%d7%9c/) | 1 et 2 (PDF de 2 pages) | `413d75c28ab3c9ec2c8f862a864df0816fc73d63508b482f9b0bea42149c43b7` (445 603 octets) |
@@ -819,6 +836,814 @@ Non repris non plus : les dates des couches du tell (chalcolithique, bronze anci
 
 Sélection partielle, lue sur du texte extrait **et converti depuis une ancienne police**, sans voir les pages : **à relire par Lionel sur la brochure**, surtout les nombres (2 km, 363, 1572–1574) et les deux références bibliques. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
 
+## 9 décembre 2026, 1er passage — כורזים
+
+Passage automatique du 9 décembre 2026. La PR #165 a été fusionnée le 8 décembre : la branche `claude/rtg-quotidien` est recréée depuis `main` et une nouvelle PR est ouverte (#179).
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **כורזים**, brochure en hébreu `f5e93e7c2977` (« כורזים-עברית.pdf », 2 pages) : géographie de רמת כורזים, nature, histoire du village, puis sept stations numérotées avec le plan du site. **C'est la source de la fiche.**
+- L'édition anglaise (`8737051b869b`) n'a pas été lue et n'est pas une source. Le cahier « פקח צעיר » pour enfants (`2755317780a0`) non plus.
+- **Pas de lieu du jeu.** Le jeu n'a aucun lieu pour כורזים. La fiche est dans la liste des lieux רט״ג (`rtg-sites.html#/s/korazim`) mais pas sur la carte du jeu ; le calque reste à 48 lieux.
+- La brochure avait deux liens automatiques, vers ראש פינה et vers עין קשתות : de simples mentions (« אזור ראש פינה » dans la description du נחל כורזים ; le mot « קשתות » dans la station « בתי קשתות »). **Retirés** dans `content/rtg/corrections.json`. Les deux lieux gardent leurs autres documents ; 196 documents reliés au jeu au lieu de 197.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. La brochure n'est pas dans le Drive en fichier séparé (seulement dans `RTG_Partie_13_sur_14.zip`).
+- Moyen utilisé : `rtg-text-out`, [exécution 48117847871](https://github.com/lebrati58/moreh-derech-next/actions/runs/48117847871) du 8 décembre 2026 (texte déjà sorti au passage précédent) : PDF téléchargé depuis parks.org.il, 595 045 octets, 2 pages, SHA-256 identique à l'inventaire. Texte repris dans les annotations de la tâche `emit` (147660352530).
+- **Limite de lecture :** les pages n'ont **pas été vues en image** (méthode `manual_read_of_extracted_official_pdf_text`). Trois lectures du même texte : texte brut, lignes rangées par position, blocs de texte. Le texte est propre (police normale).
+- Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans les blocs de texte de leur page. Les nombres publiés ont été contrôlés dans les blocs **et** dans le texte brut (300 m, 100 dounams, IIe, Ve, VIIIe et XIe siècles, Matthieu 11, 20–21, Luc 10, 13, 17×24 m, IVe siècle).
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Au sud de רמת כורזים, entre le Kinneret et la vallée de la Houla ; plateau de basalte au carrefour du Golan, de la Haute-Galilée et du Kinneret ; **selon la brochure**, la coulée a barré le Jourdain, d'où le lac et les marais de la Houla ; « הירדן ההררי » ; עין כורזים à environ 300 m au nord-est de l'entrée, aujourd'hui source saisonnière faible | 1 | « בהתפרצותם גלשו שפכי הבזלת לערוץ הירדן ויצרו סכר טבעי שחסם את » |
+| **Selon le Nouveau Testament** (présenté comme tel) : première mention du nom, dans la liste des villes réprimandées par Jésus (Matthieu 11, 20–21 ; Luc 10, 13) ; début de sa prédication à כורזים, בית צידה et כפר נחום | 1 | « כורזים נזכרת בשמה בפעם הראשונה בברית החדשה, ברשימת » |
+| Essor au IIe siècle après l'échec de la révolte de Bar Kokhba (réfugiés de Judée vers la Galilée) ; plus de 100 dounams à l'époque de la Mishna et du Talmud, quartiers, bâtiments publics, synagogue ; Ve siècle : quelques milliers d'habitants (estimation), blé, vigne, olivier ; abandon partiel au VIIIe siècle, occupation suivie jusqu'au XIe dans une partie des bâtiments | 1 | « לאחר כישלון מרד בר כוכבא והגירת פליטים מיהודה » |
+| « חלונות כורזים » : mur intérieur percé d'ouvertures carrées, qui porte les dalles de basalte du toit et relie les deux ailes de la salle ; vu pour la première fois ici ; « בנייה חורנית » (du Hauran et du sud du Golan) ; réponse au manque de bois de charpente | 2 | « תופעה זו התגלתה בפעם הראשונה בכורזים » |
+| Synagogue : 17 × 24 m, sol de dalles de basalte, bancs sur trois murs, colonnes en forme de ח, façade à trois portes, fronton exposé devant, sculpture dans le basalte ; copie de « קתדרא דמשה » avec inscription de dédicace en araméen ; originaux au musée d'Israël | 2 | « גודל המבנה 17X24 מ’ ורצפתו עשויה לוחות מהוקצעים של בזלת » |
+| Conseil : dans la synagogue, expliquer la direction de la prière (**selon la recherche citée par la brochure**, à partir du IVe siècle, l'arche sur une estrade fixe dans le mur de façade tourné vers Jérusalem ; on entrait par le sud et on se retournait) ; lieu de prière, d'assemblée et tribunal, salle d'étude attenante | 2 | « שהנכנסים לבית הכנסת מהחזית הדרומית פנו לאחור והתפללו » |
+
+Stations (légende du plan et titres de la page 2) : 1 חלונות כורזים, 4 הגת, 5 בית הכנסת. Les trois exercices s'appuient sur les repères 1, 4, puis 5 et le conseil.
+
+### Comparaison avec le cours (Drive)
+
+- **Aucun document du cours ne porte sur le site de כורזים.** Recherche dans le Drive : « כורזים », « כורזין », « רמת כורזים », « קתדרא דמשה », « חלונות כורזים », « חורנית », « כראזה ». Une trentaine de documents qui citent le lieu ont été lus (un agent de lecture en a rapporté les passages mot pour mot) : fiches du סיור « נצרות סובב כנרת » (כפר נחום, טבחה, מגדלא, הר האושר), « בדרך.docx », résumés de géologie, leçon sur l'époque romaine, « שמורת החולה », « מצפה אופיר », questions d'entraînement. « BeAGuide_Questions.docx » n'a été lu qu'en partie (contenu tronqué par l'outil).
+- Ils concordent avec la fiche sur : כורזים, כפר נחום et בית צידה comme lieux de la prédication ; la synagogue ancienne et « קתדרא (כיסא) דמשה » ; le basalte de רמת כורזים qui barre le Jourdain et crée la Houla ; « חלונות כורזין » comme mode de construction (cité à כפר נחום).
+
+**Fait écarté parce que les documents se contredisent — à trancher par Lionel :**
+
+- **L'âge du basalte de רמת כורזים.** Brochure : il y a environ 700 000 ans. Cours : quatre âges différents selon le document — environ 700 000 ans (« אזורי הארץ »), environ 1,2 million d'années (« שמורת החולה »), environ 3 millions (« מצפה אופיר », copie), 5,5 à 3,7 millions (סיור 17, מצפה אופיר). **Aucun âge n'est publié.** La fiche garde seulement le mécanisme (la coulée barre le Jourdain), sur lequel tous s'accordent.
+
+Non repris, par prudence :
+
+- **La fondation du village** : la brochure écrit « בתחילת המאה ה-1 או ה-2 לפנה״ס », formule peu nette ; « בדרך.docx » parle d'un « כפר יהודי מהתקופה הביזנטית ». Non publié.
+- **Une date pour la synagogue** : la brochure n'en donne pas ; le cours dit que la datation des synagogues de Galilée est discutée. Rien n'est publié.
+- Les dimensions et altitudes du plateau, la longueur du נחל כורזים, la flore et la faune, le sens du nom, Charles Wilson (1869) et les fouilles de זאב ייבין, la tombe du cheikh, le pressoir à vin découvert en 2019, le מקווה, les « בתי קשתות » mamelouks, le pressoir à huile, le texte de l'inscription, les sentiers, les heures, les téléphones.
+
+### Carte et conditions pratiques
+
+- Point de référence : 32.91111, 35.56278 — [Chorazin](https://en.wikipedia.org/wiki/Chorazin) (32°54′40″N 35°33′46″E), lu le 9 décembre 2026 sur une **copie de la page datée du 21 septembre 2026**. L'article situe le lieu sur רמת כורזים, à 4 km de כפר נחום, comme la brochure. La source ne dit pas à quel endroit du site correspond ce point : ce n'est ni l'entrée ni le parking. (Le calque « ברית חדשה » du dépôt a un point voisin, 32.91139, 35.56389, pris sur Wikipédia en hébreu ; la page en hébreu n'a pas pu être ouverte aujourd'hui.)
+- Région : הגליל העליון והחולה, classement **provisoire** (`regionStatus: provisional`) : la brochure place le plateau « בצומת הגולן, הגליל העליון והכנרת » sans le ranger dans une région ; le cours rattache רמת כורזים au « גליל עליון מזרחי ». Le classement automatique du document (« גליל וגולן ») n'est ni confirmé ni corrigé.
+- **La page RTG du parc a été lue** le 9 décembre 2026 par l'outil de lecture web (lecture de machine) : inscription à l'avance, entrée fermée une heure avant la fermeture, chiens en laisse et muselés (interdits dans la synagogue), feu interdit, accessibilité (parking, caisse, centre de service, toilettes). La fiche reprend ces points et quatre règles de la brochure. **Ni horaire ni tarif** : la ligne des heures rendue par l'outil était incohérente. Le numéro de route donné par l'outil n'est pas publié non plus.
+
+### Vérifications
+
+- Tests רט״ג : 55 sur 55, dont un nouveau test pour ce lieu. Compteurs : 35 lieux, 48 documents associés, 44 fichiers de faits, 277 exercices, 102 documents prioritaires ; 4 sélections en Haute-Galilée et Houla ; 48 lieux dans le calque de la carte (inchangé) ; 196 documents reliés au jeu (197 avant : deux liens automatiques retirés).
+- `npm test` : 257 réussis, 53 en échec. Les 53 demandent un serveur PostgreSQL, absent de la session (« connect ENOENT … PGSQL ») : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), page du document. Pas de défilement horizontal, aucune erreur JavaScript (des chargements réseau externes échouent dans la session, et un fichier introuvable est signalé par la console). Les questions de l'entraînement n'ont pas été jouées à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur du texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout les nombres (300 m, 100 dounams, les siècles, 17 × 24 m) et les deux références du Nouveau Testament. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Aucun document du cours ne porte sur ce site.
+
+## 9 décembre 2026, 2e passage — תל מגידו
+
+Passage automatique du 9 décembre 2026, vers 8 h 30 UTC. La PR #179 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **מגידו**, brochure en hébreu `f2c2f399a654` (« megido.pdf », 2 pages) : le site du patrimoine mondial, l'histoire du tell, puis 21 stations numérotées avec le plan. **C'est la source de la fiche.**
+- L'édition anglaise (`95964979d943`) n'a pas été lue et n'est pas une source. Le formulaire « Family Ceremony » (`ca7e460aa97b`) non plus.
+- **Pas de lieu du jeu.** Dans la carte d'examen du jeu, מגידו n'est qu'un point d'ancrage de la région des vallées, pas un lieu. La fiche est dans la liste des lieux רט״ג (`rtg-sites.html#/s/megiddo`) mais pas sur la carte du jeu ; le calque reste à 48 lieux.
+- La brochure avait un lien automatique vers תל באר שבע : une simple mention (les trois tells bibliques inscrits ensemble à l'UNESCO). **Retiré** dans `content/rtg/corrections.json`. תל באר שבע garde ses autres documents ; 195 documents reliés au jeu au lieu de 196.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. Moyen utilisé : **la copie de la brochure dans la bibliothèque RTG du Drive** (`דפדפת גן לאומי מגידו_f2c2f3.pdf`), téléchargée le 9 décembre 2026 : 542 365 octets, 2 pages, **SHA-256 identique à celui de l'inventaire**. Le fichier n'a pas été retéléchargé depuis parks.org.il aujourd'hui.
+- **Les deux pages ont été vues en image** (rendu à 200 dpi ; les colonnes d'où viennent les faits ont été agrandies et lues à l'écran). Méthode notée `manual_read_of_rendered_official_pdf`.
+- Le texte a aussi été extrait (`pdftotext`, police normale). Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans le texte de leur page. Les nombres publiés (60 dounams, 60 m, 2005, XVe, XIVe, XIIe, IXe et VIIe siècles, 732, sept mois, 25 m, 70 m) ont été contrôlés sur l'image.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Tell d'environ 60 dounams, environ 60 m au-dessus des alentours ; ville basse au nord-est, sous les bâtiments de l'entrée ; domine la sortie de נחל עירון (ואדי ערה) vers la vallée de Jezréel et « דרך הים » (Égypte – Mésopotamie) ; sources et terres fertiles, d'où les batailles ; écho possible dans le cantique de Débora (שופטים ה׳, י״ט) ; **selon la tradition chrétienne**, Armageddon (חזון יוחנן ט״ז, ט״ז) ; UNESCO 2005 avec חצור et באר שבע | 1 | « ממקומה חלשה על מוצא נחל עירון » |
+| Cité-État cananéenne aux IIIe et IIe millénaires, citée dans des documents égyptiens ; Thoutmosis III (XVe siècle) : alliance de villes cananéennes révoltées, bataille dans la vallée (annales), arrivée par le passage étroit de ערונה, siège de sept mois ; lettres d'el-Amarna (XIVe siècle) : le roi de Megiddo écrit à Akhenaton (impôts, plainte contre le roi de Sichem) ; ville détruite dans la seconde moitié du XIIe siècle | 1 | « הקרב צרו המצרים על מגידו שבעה חודשים עד שכבשוה » |
+| **Selon la Bible** : ville que Manassé n'a pas pu déposséder ; bâtie par Salomon avec חצור et גזר (מלכים א׳ ט׳, ט״ו) ; **deux avis de chercheurs présentés comme un débat** : palais de Salomon, ou palais du IXe siècle (maison d'Omri) ; 732 : Téglath-Phalasar III, capitale d'une province assyrienne (Galilée et vallées du nord) ; fin du VIIe siècle : le pharaon Néchao, mort de Josias (מלכים ב׳ כ״ג, כ״ט–ל׳) | 1 | « לבירת פחווה אשורית שכללה את הגליל » |
+| Écuries du sud : un des deux ensembles ; cinq bâtiments allongés autour d'une cour d'entraînement avec un abreuvoir carré ; trois unités séparées par des rangées de piliers avec des mangeoires ; piliers percés (sans doute pour attacher les chevaux) ; un bâtiment reconstitué ; **des chercheurs pensent que ce ne sont pas des écuries** (entrepôts, marchés ou casernes) | 2 | « הוא כולל חמישה מבני אורך הנפתחים אל חצר אימונים רחבת ידיים » |
+| Système d'eau : amener l'eau dans la ville sans sortir des murs ; puits de 25 m ; tunnel horizontal de 70 m jusqu'à la source, dans une grotte hors les murs ; tunnel en pente ; entrée extérieure fermée par un mur de pierre caché sous la terre | 2 | « להביא מים אל תוך העיר מבלי שיהיה צורך לצאת מחוץ לחומות » |
+| Conseil : finir par le système d'eau ; beaucoup de marches à la descente et à la sortie ; ceux qui ont du mal retournent à l'entrée ; la sortie donne sur le parking hors du site : prévoir un véhicule, ou revenir à pied par le sentier au pied du tell | 2 | « במפעל המים יגיע בסיום אל רחבת החניה שמחוץ לאתר » |
+
+Stations (légende du plan et titres de la page 2) : 12 התצפית הדרומית, 16 האורוות הדרומיות, 20 מפעל המים. Les trois exercices s'appuient sur les repères 1, 2, puis 5 et le conseil.
+
+### Comparaison avec le cours (Drive)
+
+- Onze documents du cours ont été lus par un agent de lecture, qui en a rapporté les passages mot pour mot : `20260604 סיור 4 עמקים תל מגידו.docx`, `תל מגידו.docx`, `Tel Megiddo Guide Hebrew1.docx` (production automatique d'après un enregistrement), `סיכום קצר עם תמונות מוקטנות- איתי.docx`, `180-08- שער מגידו1.docx`, `180-09- מגידו- אסם התבואה1.docx`, `400-04- שער מגידו2-ארוך.docx`, « תצפית מגידו », `אתרי מורשת עולמית1.docx`, « תקופת הברונזה - סיכום », le résumé de l'âge du fer. Texte seulement : les images de ces documents n'ont pas été vues. Leurs textes ne sont pas versionnés.
+- Ils concordent avec la fiche sur : environ 60 dounams ; UNESCO 2005 avec חצור et באר שבע ; « דרך הים » et ואדי ערה ; le cantique de Débora ; Armageddon comme identification chrétienne ; Thoutmosis III au XVe siècle, le passage étroit, le siège de sept mois ; el-Amarna au XIVe siècle et Akhenaton ; le verset sur Salomon ; le débat Salomon / maison d'Omri ; 732 et la capitale de province ; la mort de Josias ; le doute sur les « écuries » ; l'entrée de la source murée et cachée ; finir par le système d'eau et prévoir le véhicule.
+
+**Faits écartés parce que les documents se contredisent — à trancher par Lionel :**
+
+- **Le nombre de marches du système d'eau.** Brochure : 187 à la descente, 77 à la sortie. Cours : 183 ou environ 180 à la descente, 80 à la montée. Aucun nombre n'est publié (« מדרגות רבות »).
+- **Le nombre de lettres d'el-Amarna du roi de Megiddo.** Brochure : six. Cours : sept, ou cinq. Pas de nombre ; le nom du roi (בירידיה, écrit autrement dans un document du cours) n'est pas publié non plus.
+- **Qui a bâti les écuries, la porte israélite et le système d'eau.** Brochure : Jéroboam II (VIIIe siècle) ou Achab (IXe) pour les écuries, Jéroboam II pour la porte, « les rois d'Israël » pour l'eau. Cours : « écuries de Salomon » ou Achab ; porte de Salomon ou d'Achab ; eau : Salomon ou Achab. Rien n'est publié sur ces attributions. La phrase de la brochure qui place écuries et système d'eau au VIIIe siècle n'est pas reprise.
+- **Le nombre de chambres de la porte cananéenne** (brochure : quatre chambres ; cours : une ou trois paires de piliers) et **le nombre de couches du tell** (brochure : plus de vingt villes ; cours : 40, ou environ 30). Non publiés.
+- **La brochure se contredit elle-même** sur le grand temple du bronze ancien (« début » puis « fin » du IVe millénaire dans le même paragraphe) : non publié.
+- Un document du cours lit le verset de מלכים א׳ ט׳ comme des villes « qui paient l'impôt à Salomon » ; les trois autres et la brochure y lisent la construction par Salomon. La fiche suit le verset cité par la brochure. **À relire par Lionel.**
+
+Non repris non plus : l'année de déclaration du parc et sa surface ; le Mitanni (la brochure) et le roi de Qadesh (le cours) ; le butin de Thoutmosis III ; Shishak ; la mort d'Achazia ; les époques perse et romaine (כפר עותנאי, לגיו) ; Allenby ; l'identification du site et les fouilles ; les palais, les temples et l'autel rond ; « הקבר האגאי » ; le silo et ses mesures ; le sceau « לשמע עבד ירבעם » ; la visite du pape ; le quartier assyrien ; « הגלריה » ; les renvois de numéros entre stations (la brochure se trompe de numéro trois fois) ; le téléphone.
+
+### Carte et conditions pratiques
+
+- Point de référence : 32.58528, 35.18444 — [תל מגידו](https://he.wikipedia.org/wiki/%D7%AA%D7%9C_%D7%9E%D7%92%D7%99%D7%93%D7%95) (Wikidata Q208379). **Ce point n'a pas été relu aujourd'hui** : l'outil de lecture web n'a pas pu ouvrir la page. La valeur est celle que le dépôt a déjà récupérée le 25 novembre 2026 pour le calque תנ״ך (`public/tanakh/places.json`, lieu « מגידו ») ; la fiche porte cette date et le dit (même méthode que pour תל אפק). Ce n'est ni l'entrée ni le parking.
+- Région : העמקים, הגלבוע ובית שאן, **vérifiée dans la brochure** (p. 1 : le tell domine la sortie de נחל עירון vers la vallée de Jezréel). Le classement automatique (« חיפה והכרמל ») est corrigé dans `content/rtg/corrections.json`.
+- **La page RTG du parc n'a pas été lue** (autorisation demandée par l'outil de lecture web, personne pour la donner). La fiche le dit, ne donne ni horaire ni tarif, et renvoie à la page officielle. Elle reprend de la brochure : le site est accessible et une navette accessible vers le sommet se réserve à l'avance (« à vérifier auprès du parc ») ; la sortie du système d'eau donne sur le parking extérieur ; quatre règles de conduite.
+
+### Vérifications
+
+- Tests רט״ג : 56 sur 56 (`node --test tests/rtg-*.test.mjs`), dont un nouveau test pour ce lieu. Compteurs : 36 lieux, 49 documents associés, 45 fichiers de faits, 280 exercices, 102 documents prioritaires ; 3 sélections dans les vallées ; 48 lieux dans le calque de la carte (inchangé) ; 195 documents reliés au jeu (196 avant : un lien automatique retiré).
+- `npm test` : 257 réussis, 53 en échec (52 demandent un serveur PostgreSQL, absent de la session ; le dernier est une suite du même manque) : **non exécutés ici**. `npm test` ne lance pas `tests/rtg-sites.test.mjs` : les tests רט״ג sont comptés à part, ci-dessus.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), page du document. Pas de défilement horizontal, aucune erreur JavaScript. Les questions de l'entraînement n'ont pas été jouées à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle : le reste de la brochure (les 18 autres stations, les fouilles, les palais et les temples) n'est pas contrôlé. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Le point de la carte et la page officielle n'ont pas été relus aujourd'hui.
+
+## 9 décembre 2026, 3e passage — מעיין חרוד
+
+Passage automatique du 9 décembre 2026, vers 9 h 30 UTC. La PR #179 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **מעיין חרוד**, brochure en hébreu `735fdb1dd8a1` (« maayan-harod_heb.pdf », 2 pages) : la source et la grotte de Gédéon, le récit du livre des Juges, la bataille de עין ג'אלוד, le kibboutz עין חרוד et l'achat des terres de la vallée, la maison Hankin. **C'est la source de la fiche.**
+- L'édition anglaise (`9af299fd328a`, un autre fichier, daté de 2026 dans son lien) n'a pas été lue et n'est pas une source. Le cahier « פקח צעיר » pour enfants (`e60cb805a743`) non plus.
+- **Le lieu existe dans le jeu** : `exam:valleys:ein_harod` (« מעיין חרוד — גדעון, עין ג'אלות ובית חנקין »). La brochure n'avait aucun lien automatique ; elle est reliée à la main à ce lieu dans `content/rtg/corrections.json`. La fiche apparaît donc sur la carte du jeu, sous ce marqueur, en tête de ses documents. Le calque reste à 48 lieux ; 196 documents reliés au jeu au lieu de 195.
+- La carte comptait déjà ce lieu comme « fait » à cause du cahier pour enfants (contenu extrait automatiquement) : il n'avait pas encore de fiche relue.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. La brochure n'est pas dans le Drive en fichier séparé (seulement dans `RTG_Partie_13_sur_14.zip`).
+- Moyen utilisé : `rtg-text-out`, [exécution 48246130718](https://github.com/lebrati58/moreh-derech-next/actions/runs/48246130718) du 9 décembre 2026 (lancée par le passage précédent) : PDF téléchargé depuis parks.org.il, 500 947 octets, 2 pages, SHA-256 identique à l'inventaire. Texte repris dans les annotations de la tâche `emit` (148105147614). L'artefact qui contient le PDF n'est pas téléchargeable depuis la session (essayé).
+- **Limite de lecture :** les pages n'ont **pas été vues en image** (méthode `manual_read_of_extracted_official_pdf_text`). Trois lectures du même texte : texte brut, lignes rangées par position, blocs de texte. Le texte est propre (police normale) ; la page 2 est en trois colonnes, bien séparées dans les blocs.
+- Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans les blocs de texte de leur page. Les nombres publiés (1260, 1921, 1920, 1942, 1945, 32 000, 10 000, 70 000) sont dans les blocs **et** dans le texte brut.
+- Recoupement : l'outil de lecture web a pu ouvrir le même PDF à l'adresse `www.parks.org.il/wp-content/uploads/2020/06/maayan-harod_heb.pdf` (lien donné par la recherche web) et en a listé les nombres : ce sont les mêmes. C'est une seconde lecture de machine, sans contrôle de l'empreinte, **pas une lecture des pages en image**.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| La source la plus à l'ouest du groupe des grandes sources au pied du Gilboa ; elle sort de la grotte de Gédéon ; eau douce ; jardin autour ; trois récits liés au lieu (Gédéon, 1260, achat des terres et maison Hankin au-dessus de la grotte) | 2 | « מעין חרוד הוא המערבי בקבוצת המעיינות הגדולים הנובעים » |
+| **Selon le livre des Juges** (7, 1 ; 7, 5–7, cités par la brochure) : « l'épreuve de l'eau » de Gédéon ; 32 000 combattants, environ 10 000 après un premier tri ; les 300 qui lapent l'eau sont choisis, les autres s'agenouillent ; attaque surprise de nuit contre Madian | 2 | « לשמע קריאתו של גדעון, נקבצו ובאו 32,000 לוחמים, ואחרי מיון » |
+| 1260 : bataille de עין ג'אלוד près de la source ; le sultan mamelouk Qutuz bat l'armée mongole ; la victoire arrête l'élan mongol ; Baybars, un des chefs ; **selon la brochure**, un mois après, il tue Qutuz et se fait sultan | 2 | « ניצחון הממלוכים עצר את תנופת הצבא המונגולי » |
+| 1921 : גדוד העבודה fonde le kibboutz עין חרוד près de la source ; bosquets plantés ensuite ; Yehoshua Hankin, « גואל האדמות » ; 1920 : environ 70 000 dounams, dont la moitié dans la vallée de Jezréel, continuité de terres jusqu'à la vallée de Beit Shean ; localités nommées par la brochure (עין חרוד, תל יוסף, בית אלפא, גבע, כפר יחזקאל) | 2 | « הקימו אנשי גדוד העבודה את קיבוץ עין חרוד ליד המעיין » |
+| Maison Hankin : au-dessus de la grotte de Gédéon ; style international (Bauhaus) ; le couple n'y a pas habité ; Olga meurt en 1942, enterrée dans le tombeau creusé près de la maison ; Yehoshua meurt en 1945 ; la maison devient un musée ; monument et portail de fer de David Palombo | 2 | « יהושע חנקין ורעייתו אולגה לא זכו » |
+| Conseil : trois arrêts dans l'ordre du temps — la grotte de Gédéon (lire Juges 7 ; raconter aussi 1260), la maison Hankin (du toit on voyait les terres rachetées), le tombeau et le monument | 2 | « הגג, שממנו ניתן לצפות במפעל גאולת » |
+
+Stations : **la brochure n'a ni plan du site ni stations numérotées.** Les trois noms sont des noms de lieux du texte et des légendes de photos (page 2) : מערת גדעון, בית חנקין, אחוזת הקבר. Les trois exercices s'appuient sur les repères 1 et 2, puis 3, puis 4, 5 et le conseil.
+
+### Comparaison avec le cours (Drive)
+
+- Sept documents du cours lus (texte seulement) : `20260914 סיור 19 עין חרוד.docx` (fiche du סיור), `מעין חרוד.docx` (résumé mis en forme, source faible d'après le dépôt), `20261005 מעיין חרוד.docx` et `20261005 מעיין חרוד מורחב.docx` (deux points de guidage d'un élève), « Copy of גדעון ומעין חרוד », le résumé du סיור « בית שאן – כוכב הירדן – מעיין חרוד » (PDF, texte en hébreu inversé) et `הגלבוע.docx`. Leurs textes ne sont pas versionnés.
+- Ils concordent avec la fiche sur : la source qui sort de la grotte de Gédéon, eau douce ; Gédéon, 32 000, 10 000, les 300 qui lapent ; 1260, la victoire mamelouke de Qutuz, l'arrêt des Mongols ; Baybars tue Qutuz et prend le pouvoir ; Hankin a acheté les terres de עין חרוד, תל יוסף, גבע, כפר יחזקאל ; la maison au-dessus de la source, pour voir la vallée ; le couple n'y a jamais habité ; le tombeau creusé pendant la maladie d'Olga ; 1942 et 1945.
+
+**Faits écartés parce que les documents se contredisent — à trancher par Lionel :**
+
+- **Le débit de la source.** Brochure : environ 360 m³ par heure (et une salinité de 283 mg de chlore par litre). Cours (fiche du סיור et résumé du סיור) : la source d'origine est **à sec** depuis la baisse de la nappe, l'eau arrive par un tuyau. Ni débit ni salinité ne sont publiés ; la fiche dit seulement que la source sort de la grotte et que son eau est douce.
+- **Le type de source.** Brochure et `הגלבוע.docx` : l'eau sort le long de failles (« מערכות העתקה »). Fiche du סיור : « מעיינות שכבה ». Rien n'est publié sur ce point.
+- **Les années de construction de la maison Hankin.** Brochure : 1932 à 1936. `מעין חרוד.docx` : « au début des années 1940 ». Aucune année de construction n'est publiée.
+- Un point de guidage d'élève (« Copy of גדעון ומעין חרוד ») écrit que les 300 choisis sont ceux qui se sont agenouillés. C'est l'inverse du verset cité par la brochure et des autres documents du cours (dont le jeu, qui en fait déjà une « erreur à corriger »). La fiche suit le verset. **À relire par Lionel.**
+- Les 22 000 qui partent : « ils montent au Galaad en embuscade » (fiche du סיור) ou « ils rentrent chez eux » (résumé) ; la brochure dit seulement qu'il en reste environ 10 000. La fiche ne dit rien de leur sort.
+
+Non repris, par prudence :
+
+- « Les premiers habitants de la vallée de Jezréel » (la brochure, à propos de עין חרוד) et « fondés à l'initiative de גדוד העבודה » pour toutes les localités de la liste : formules trop larges ; la fiche garde la date, le fondateur du kibboutz et la liste des localités.
+- Les années de naissance d'Olga et de Yehoshua Hankin et l'âge d'Olga (la brochure écrit « 90 ans » à côté de 1853–1942).
+- L'ingénieur et l'architecte, le groupe « חוגים », la station météo de דב אשבל (1936) et la révolte arabe, l'ouvrier gardien, le plan de restauration de 50 sites, l'amphithéâtre et ses 6 000 places, l'auberge de jeunesse, les sites voisins et les temps de trajet, les téléphones.
+- La date du 3 septembre, le cri « ואסלאמה » et le détail de la bataille (cours seulement, pas dans la brochure).
+
+### Carte et conditions pratiques
+
+- Point de référence : 32.54861, 35.35583 — [מעיין חרוד](https://he.wikipedia.org/wiki/%D7%9E%D7%A2%D7%99%D7%99%D7%9F_%D7%97%D7%A8%D7%95%D7%93) (Wikidata Q603425). **Ce point n'a pas été relu aujourd'hui** : l'outil de lecture web n'a pas pu ouvrir la page. La valeur est celle que le dépôt a récupérée le 25 novembre 2026 pour le calque תנ״ך (`public/tanakh/places.json`, lieu « עין חרוד ») ; c'est aussi le point du lieu sur la carte du jeu. La fiche porte cette date et le dit. Ce n'est ni l'entrée ni le parking.
+- Région : העמקים, הגלבוע ובית שאן, **vérifiée dans la brochure** (p. 2 : les grandes sources au pied du Gilboa ; le kibboutz près de la source, dans la vallée de Jezréel). Le classement automatique (« גליל וגולן ») est corrigé dans `content/rtg/corrections.json`. Nom du site : la brochure écrit « מעין », la page officielle « מעיין » ; la fiche garde « גן לאומי מעיין חרוד ».
+- **La page RTG du parc n'a pas été lue** (autorisation demandée par l'outil de lecture web, personne pour la donner). La fiche le dit, ne donne ni horaire ni tarif, et renvoie à la page officielle. Elle reprend de la page 1 de la brochure, « à vérifier auprès du parc » parce que la brochure n'a pas de date : pelouses, ombre, bassin, vestiaire et toilettes ; nuit sur place pour les groupes sur réservation ; **musée Hankin pour les groupes seulement, sur réservation**. Les horaires notés dans la fiche du סיור du cours ne sont pas repris.
+
+### Vérifications
+
+- Tests רט״ג : 57 sur 57 (`node --test tests/rtg-*.test.mjs`), dont un nouveau test pour ce lieu. Compteurs : 37 lieux, 50 documents associés, 46 fichiers de faits, 283 exercices, 102 documents prioritaires ; 4 sélections dans les vallées ; 48 lieux dans le calque de la carte (inchangé) ; 196 documents reliés au jeu (195 avant : un lien ajouté à la main).
+- `npm test` : 257 réussis, 53 en échec, qui demandent un serveur PostgreSQL, absent de la session : **non exécutés ici**. `npm test` ne lance pas `tests/rtg-sites.test.mjs` : les tests רט״ג sont comptés à part, ci-dessus.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), écran d'accueil du quiz, page du document (le lien vers le lieu du jeu s'affiche). Pas de défilement horizontal, aucune erreur JavaScript. Les questions n'ont pas été jouées à l'écran ; la carte du jeu n'a pas été ouverte. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle, lue sur du texte extrait et non sur les pages mises en page : **à relire par Lionel sur la brochure**, surtout les nombres (1260, 1921, 1920 et 70 000 dounams, 32 000 et 10 000, 1942, 1945). La brochure n'a pas de stations : les trois arrêts sont un choix de la fiche. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Le point de la carte et la page officielle n'ont pas été relus aujourd'hui.
+
+## 9 décembre 2026, 4e passage — עין חמד
+
+Passage automatique du 9 décembre 2026, vers 12 h 30 UTC. La PR #179 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **עין חמד**, brochure en hébreu `34c2f675a074` (« brochure-20.pdf », 2 pages) : le vallon et נחל כיסלון, la géologie des sources, les Croisés et אקווה־בלה, la végétation, puis une promenade décrite pas à pas avec le plan illustré. **C'est la source de la fiche.**
+- Le cahier « פקח צעיר » pour enfants (`0d7a2ddf46bb`) n'a pas été lu et n'est pas une source.
+- **Pas de lieu du jeu.** Le jeu ne cite עין חמד que dans le récit de route vers Jérusalem (« עין חמד היא אקווה בלה ») et dans des questions sur les Croisés ; il n'y a pas de lieu d'examen. La fiche est dans la liste des lieux רט״ג (`rtg-sites.html#/s/ein-hemed`) mais pas sur la carte du jeu ; le calque reste à 48 lieux. La brochure n'avait aucun lien automatique.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. Moyen utilisé : **la copie de la brochure dans la bibliothèque RTG du Drive** (`דפדפת גן לאומי עין חמד_34c2f6.pdf`), téléchargée le 9 décembre 2026 : 1 464 782 octets, 2 pages, **SHA-256 identique à celui de l'inventaire**. Le fichier n'a pas été retéléchargé depuis parks.org.il aujourd'hui.
+- **Les deux pages ont été vues en image** (rendu à 110 dpi pour l'ensemble, puis à 220 dpi : toutes les colonnes de texte ont été agrandies et lues à l'écran). Méthode notée `manual_read_of_rendered_official_pdf`.
+- Le texte a aussi été extrait (`pdftotext`) : il est propre (hébreu normal, malgré la note `quality` 0,33 de l'inventaire). Un script a vérifié que chaque citation figure telle quelle dans le texte de sa page, et chaque nom de station aussi (sans tenir compte des retours à la ligne ni de la forme des guillemets : « המבנה הצלבני / המבוצר » est coupé par une fin de ligne, et la brochure écrit ”עין חמד”).
+- Nombres publiés, tous vus sur l'image : environ 600 m, environ 180 m, une dizaine de kilomètres, 1986, 1140–1160, environ deux mètres, quatre déversoirs.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Vallon vert caché dans les monts de Jérusalem ; plusieurs sources, un ruisseau toute l'année ; les deux rives d'un tronçon d'environ 600 m de נחל כיסלון (né près de בית־סוריך et מבשרת ירושלים, il se jette dans נחל שורק près de בית שמש) ; nom croisé אקווה־בלה (« les belles eaux »), nom arabe ח׳ירבת איקבלה ; accès par l'échangeur עין חמד de la route 1, à une dizaine de kilomètres à l'ouest de Jérusalem | 1 | « גן לאומי עין חמד משתרע על שתי גדותיו של » |
+| Pourquoi tant de sources : « תצורת שורק », dolomie dure jaunâtre et couches tendres de marne, environ 180 m d'épaisseur, paysage en gradins des terrasses ; au-dessus, תצורת כיסלון (dolomie dure et grise, falaises) ; la marne est imperméable : sources de couche (« מעיינות שכבה ») ; sources peu abondantes, d'où les galeries creusées (נקבות) ; ici, une série de petites sources | 1 | « למעיינות מסוג זה קוראים » |
+| D'après des documents, les historiens concluent que le fort et ses terres appartenaient aux Hospitaliers ; origine du nom de l'ordre ; nom arabe דיר אל־בנאת (« le couvent des femmes ») ; relevé de Denys Pringle (1986) ; **selon la brochure**, il date le bâtiment de 1140–1160, comme les forts voisins de בלמונט (צובה) et אמאוס (לטרון) | 2 | « החוקר דניס פרינגל ערך במקום סקר מדוקדק » |
+| Le bâtiment : grand rectangle à deux étages, murs d'environ deux mètres ; porte nord en arc, cour centrale dont le sol est le rocher ; salles voûtées ; marques de tailleurs de pierre (« ככל הנראה ») ; escalier vers l'étage en partie détruit ; tour d'angle nord-ouest avec meurtrières, d'où l'on voyait תל צובה (בלמונט), dont le fort dépendait ; restes d'un pressoir à huile dans la salle est | 2 | « לכל סתת אבנים היה סימן מיוחד » |
+| Les sources le long du sentier : la source haute dans un bassin naturel barré d'un muret ; la source « עין חמד » derrière un muret au pied de la falaise ; **selon la brochure**, les habitants prêtaient à son eau des vertus merveilleuses ; eau pour la מצה שמורה, coutume du תשליך des Juifs de Jérusalem avant Kippour ; tuyaux souterrains, quatre déversoirs, « הבריכה הגדולה » et sa propre source | 2 | « מעבר לקיר נובע מעיין » |
+| Conseil : suivre la promenade de la brochure — parking, sentier accessible, source haute, rive gauche, source עין חמד, grand bassin, rive droite, verger d'oliviers et bâtiment croisé, salle est ; le cimetière musulman est interdit aux visiteurs (on l'explique de l'extérieur) ; retour possible par la passerelle, l'escalier et le point de vue | 2 | « אפשר לשוב לנקודת המוצא כפי שבאנו » |
+
+Stations : **la brochure n'a pas de stations numérotées.** Les trois noms viennent du texte de la promenade « טיול בגן הלאומי » (page 2) : הנביעה העליונה, מעיין ״עין חמד״, המבנה הצלבני המבוצר. Les trois exercices s'appuient sur le repère 1, puis le repère 2, puis les repères 3 et 4.
+
+### Comparaison avec le cours (Drive)
+
+- Le cours n'a pas de document sur le site lui-même. Trois documents le citent en passant, dans le récit de route vers Jérusalem ; ils ont été lus (texte seulement) : `20260722 סיור 11 ירושלים בית ראשון סיפור דרך.docx`, `00000962-סיפור דרך.docx` et `סיפור דרך.docx` (transcription mise en forme). Un quatrième, `סיור ירושלים1- בית ראשון- 1א.docx` (12 Mo), n'a été vu que par l'extrait de la recherche Drive (« מימין אקווה בלה, עין חמד. מנזר נשים צלבני »). Ont aussi été relus les contenus du cours déjà dans le dépôt (récit de route, questions sur les Croisés, leçons de géologie). Leurs textes ne sont pas versionnés.
+- Ils concordent avec la fiche sur : עין חמד est אקווה בלה (« אקווה » l'eau, « בלה » belle) ; le bâtiment est croisé ; תל צובה est le fort croisé בלמונט ; dans תצורת שורק alternent des couches qui portent l'eau et une marne imperméable ; une source de couche sort là où la couche imperméable affleure.
+
+**Fait écarté parce que les documents se contredisent — à trancher par Lionel :**
+
+- **À quoi servait le bâtiment.** Brochure : une ferme fortifiée (« נראה כי המבנה שימש כחווה חקלאית ») ; Pringle suppose une maison de convalescence pour les malades de l'ordre ; le nom arabe « couvent des femmes » viendrait « כנראה » d'une tradition locale. Cours (trois documents) : « מנזר נשים צלבני ». La page « המלצה למסלול » de רט״ג dit comme la brochure (« בית חווה מבוצר בעל שתי קומות »). **Rien n'est publié sur ce point** : la fiche dit « המבנה הצלבני המבוצר » ou « המבצר », donne le nom arabe et sa traduction, sans dire à quoi le bâtiment servait.
+
+**Deux détails écartés parce que la brochure semble se tromper elle-même — à relire par Lionel :**
+
+- **Les dimensions du bâtiment.** La brochure imprime « 63X72 מ׳ ». Pour le bâtiment visible sur son propre plan, cela ressemble à « 27×36 » dont les chiffres auraient été inversés à la mise en page (hébreu de droite à gauche). Aucun autre document lu ne donne de dimensions : rien n'est publié.
+- **Le roi associé aux dates.** La brochure écrit que le bâtiment date « du temps du roi Foulque d'Anjou, dans les années 1140–1160 ». La fiche garde les années attribuées à Pringle et la comparaison avec בלמונט et אמאוס, mais pas le nom du roi (un seul règne pour vingt ans : à vérifier).
+
+Non repris, par prudence :
+
+- Le discours d'Urbain II, la première croisade (1095, 1096, siège de cinq semaines), « environ deux cents ans », le système féodal : histoire générale, pas le site.
+- Les actes de 1163–1169 et le roi hongrois, les « plus de 50 forts » de l'ordre (brochure seule).
+- La végétation (chêne, nerprun, salsepareille, platane d'Orient, arbres plantés), la tombe du cheikh עבדאללה, les chênes de plus de 15 m et la réserve naturelle, le détail des vertus prêtées à l'eau.
+- Les sites voisins et les temps de trajet, les téléphones.
+
+### Carte et conditions pratiques
+
+- Point de référence : 31.79619, 35.12549 — [עין חמד](https://he.wikipedia.org/wiki/%D7%A2%D7%99%D7%9F_%D7%97%D7%9E%D7%93) (Wikidata Q2914966). **Ce point n'a pas été relu aujourd'hui** : l'outil de lecture web a demandé une autorisation que personne ne pouvait donner. La valeur est celle que le dépôt a récupérée le 7 décembre 2026 pour le calque עתיקות (`public/antiq/antiq.json`, lieu « עין חמד »). La fiche porte cette date et le dit. Ce n'est ni l'entrée ni le parking.
+- Région : הרי ירושלים וסובב ירושלים, **vérifiée dans la brochure** (p. 1 : « הנחבא בהרי ירושלים » ; une dizaine de kilomètres à l'ouest de Jérusalem). Le classement automatique (« ירושלים והרי יהודה ») est corrigé dans `content/rtg/corrections.json`.
+- **La page du parc sur le site de רט״ג n'a pas été lue** (la recherche web ne l'a pas donnée). Ni horaire ni tarif dans la fiche. La page officielle [« המלצה למסלול בגן לאומי עין חמד »](https://www.parks.org.il/trip/chemed/) a été lue le 9 décembre par l'outil de lecture web (lecture de machine) : entrée seulement avec une réservation faite à l'avance ; activités spéciales à coordonner. La fiche le reprend en le disant.
+- De la page 1 de la brochure, « à vérifier auprès du parc » parce que la brochure n'a pas de date : baignade interdite dans le ruisseau, ne pas boire son eau (fontaines d'eau potable), feu interdit et barbecue seulement aux endroits prévus, ne pas grimper sur les murs anciens, les terrasses et les arbres, attention aux glissades près de l'eau ; sentier accessible, tables, toilettes, visites guidées pour groupes.
+
+### Vérifications
+
+- Tests רט״ג : 58 sur 58 (`node --test tests/rtg-*.test.mjs`), dont un nouveau test pour ce lieu. Compteurs : 38 lieux, 51 documents associés, 47 fichiers de faits, 286 exercices, 102 documents prioritaires ; 4 sélections dans les monts de Jérusalem (3 avant) ; 48 lieux dans le calque de la carte (inchangé) ; 196 documents reliés au jeu (inchangé).
+- `npm test` : 257 réussis, 53 en échec, qui demandent un serveur PostgreSQL, absent de la session : **non exécutés ici**. `npm test` ne lance pas `tests/rtg-sites.test.mjs` : les tests רט״ג sont comptés à part, ci-dessus.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), écran d'accueil du quiz, page du document. Pas de défilement horizontal, aucune erreur JavaScript. Les questions n'ont pas été jouées à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase. `tools/rtg/text_out_ids.txt` n'a pas été modifié.
+
+### Limites
+
+Sélection partielle : le reste de la brochure n'est pas contrôlé. Le cours n'a aucun document sur le site lui-même : la comparaison repose sur des mentions d'une ligne. La brochure n'a pas de stations : les trois arrêts sont un choix de la fiche. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen. Le point de la carte et la page du parc n'ont pas été relus aujourd'hui.
+
+## 9 décembre 2026, 5e passage — עין עבדת
+
+Passage automatique du 9 décembre 2026, vers 17 h UTC. La PR #179 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **עין עבדת**, brochure en hébreu `393d6fabdc5e` (« en-Avedat.pdf », 2 pages, marquée « 3.18 ») : le canyon de נחל צין, sa formation, les sources et la végétation, deux itinéraires décrits pas à pas avec des stations numérotées de 1 à 14, puis les bouquetins et les sites voisins. **C'est la source de la fiche.**
+- **Ne pas confondre avec עבדת** (la ville nabatéenne, fiche déjà faite, brochure `989314676c9f`) : ce sont deux parcs. La fiche le dit, et un test vérifie que les deux lieux restent séparés.
+- Le cahier « פקח צעיר » pour enfants (`28acd5244eb5`) n'a pas été lu et n'est pas une source.
+- **Pas de lieu du jeu.** Le jeu ne cite עין עבדת que dans des questions (sources du bassin de נחל צין, bouquetins). La fiche est dans la liste des lieux רט״ג (`rtg-sites.html#/s/ein-avdat`) mais pas sur la carte du jeu ; le calque reste à 48 lieux.
+- **Un lien automatique retiré** : la brochure apparaissait sous תל באר שבע (elle ne cite Beer-Sheva que pour la route 40 et pour le nom de l'université). תל באר שבע garde ses autres documents ; 195 documents reliés au jeu au lieu de 196.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session, et la brochure n'a pas de copie séparée dans le Drive (seulement dans `RTG_Partie_13_sur_14.zip`). Moyen utilisé : **`rtg-text-out.yml`**, [exécution 48246130718](https://github.com/lebrati58/moreh-derech-next/actions/runs/48246130718) du 9 décembre 2026 : PDF téléchargé depuis parks.org.il, 324 748 octets, 2 pages, **SHA-256 identique à celui de l'inventaire** (le fichier aurait été refusé sinon).
+- **Limite de lecture : texte extrait seulement, pages non vues en image.** Le plan illustré de la brochure n'a donc pas été vu. Méthode notée `manual_read_of_extracted_official_pdf_text`. Trois formes du texte ont été lues : texte brut, lecture par position (lignes de la page), et la même par blocs.
+- Le texte est de l'hébreu normal (malgré la note `quality` 0,33). Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans le texte brut de leur page et dans les blocs par position. (Dans la lecture « lignes de la page », une ligne de la page 1 sort brouillée parce que deux lignes s'y chevauchent ; la citation des bouquetins est lue dans le texte brut et dans les blocs.)
+- Nombres publiés, vérifiés dans les deux lectures et dans une **seconde lecture de machine** du même PDF (outil de lecture web, copie du 8 décembre, sans empreinte) : 400–600 m, environ 20 km, environ 45 000 ans, environ 250 ans, environ 15 m, environ 60 m, 2–3 heures, 1–2 heures, Psaumes 104, 18.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Le parc est dans le lit de נחל צין, au bord nord de רמת עבדת (400–600 m d'altitude, entre les anticlinaux du Néguev central et les monts du Néguev nord) ; sources comme de petites oasis ; chute de עין עבדת (environ 15 m) et grande chute (environ 60 m), qu'on atteint par le sentier du bord de la falaise | 2 | « הגן הלאומי עין עבדת שוכן בערוצו של נחל צין » |
+| Formation : avant le fossé de la Arava, le haut de נחל צין coulait vers le nord-ouest et נחל הבשור ; l'affaissement du fossé crée des centaines de mètres de dénivelé ; « התחתרות לאחור » dans les couches tendres ; מצוק הצינים (environ 20 km) ; « שביית נחלים » ; canyons et chutes ; **selon la brochure, on peut estimer** que le canyon a pris sa forme il y a environ 45 000 ans (travertin, sites préhistoriques) | 2 | « תופעה זו ידועה בשם » |
+| Des couches argileuses qui portent l'eau alimentent la source haute, עין עבדת et עין מור ; roseaux, joncs, arroche et tamaris ; algues, mousses et fougères (capillaire) ; bosquet de peupliers de l'Euphrate, arbres tropicaux rares au Néguev ; un pistachier de l'Atlas isolé, environ 250 ans selon la brochure, témoin d'un climat plus pluvieux | 2 | « חורשה נאה של צפצפות הפרת מצויה במעלה הנחל » |
+| Grottes de la paroi habitées par des moines à l'époque byzantine ; en haut de la falaise, un bâtiment carré, « probablement une tour » (כנראה) des moines, d'où ils descendaient vers les grottes et leurs petites parcelles ; traces d'usure des cordes des Bédouins qui puisaient l'eau du bassin de la source haute | 2 | « ששימשו למגורי נזירים בתקופה הביזנטית » |
+| Le bouquetin : falaises et pentes raides près de l'eau, verset des Psaumes cité par la brochure ; boit souvent ; ruminant ; bon grimpeur ; troupeaux séparés de mâles adultes et de femelles avec leurs petits ; cornes des mâles ; rut de septembre à novembre ; un ou deux petits au printemps | 1 | « היעלים חיים רוב ימות השנה בעדרים נפרדים » |
+| Conseil : choisir entre le long itinéraire à sens unique (2–3 heures, il faut une voiture au parking du haut) et la courte boucle (1–2 heures) ; dans la falaise on ne fait que monter ; pas de descente vers le ruisseau depuis l'entrée sud | 2 | « ההולכים במסלול הארוך חייבים לדאוג לרכב שימתין להם » |
+
+Stations (numéros du plan de la brochure, cités dans le texte de la page 2) : 4 הבריכות התחתונות ; 7 חורשת צפצפות הפרת ; 10 המצפור. Les trois exercices s'appuient sur le repère 1, puis le repère 2, puis les repères 3 et 4 et le conseil.
+
+### Comparaison avec le cours (Drive)
+
+- **Le cours n'a aucun document sur le site lui-même.** Deux recherches dans le Drive (« עין עבדת », « נחל צין », « מצוק הצינים ») ne donnent que la bibliothèque RTG et des documents sans rapport. Ont été relus les contenus du cours déjà dans le dépôt : la fiche de géologie « רמת עבדת » (`content/ezer/out/out-6.json`, `ez182`) et les questions de l'examen de licence (`content/parta/rishui/`) sur les sources du bassin de נחל צין et sur les bouquetins.
+- Ils concordent avec la fiche sur : des ruisseaux s'enfoncent dans רמת עבדת vers נחל צין ; le fossé a changé le sens d'écoulement de ruisseaux de la région ; עין עבדת est une source du bassin de נחל צין ; on y voit des bouquetins.
+
+**Faits écartés parce que les documents se contredisent — à trancher par Lionel :**
+
+- **La roche de רמת עבדת.** Brochure : couches supérieures de calcaire éocène blanc et dur, avec de fins bancs de silex ; couches de base tendres, argiles et marnes. Cours (`ez182`) : à l'Éocène s'est déposée une couche de craie (קירטון) tendre, dans laquelle les ruisseaux s'enfoncent. **Rien n'est publié sur le nom de la roche** : la fiche dit seulement que les ruisseaux ont creusé « les couches tendres » et fait tomber la roche au-dessus.
+- **Le nom de la source haute.** Brochure et page du parc : עין מעריף. Cours : « עין עריף » (dans une liste « עין עבדת, עין עריף, עין עקב »). La fiche dit « המעיין העליון », sans nom.
+
+Non repris, par prudence :
+
+- Les heures de visite et les téléphones (encart marqué 3.18), les bornes kilométriques et les distances d'accès.
+- La liste des oiseaux et des mammifères, la répartition du bouquetin dans le pays (page 2, début de l'encadré).
+- Les sites voisins : la cabane et la tombe de Ben Gourion (1954, 1964), מדרשת שדה בוקר, בור חוורים, עבדת.
+- La brochure ne dit pas si « המפל העליון » (vu du belvédère) et « המפל הגדול » (environ 60 m, station 13) sont la même chute : la fiche ne les identifie pas l'une à l'autre.
+
+### Carte et conditions pratiques
+
+- Point de référence : 30.82639, 34.76667 — [Ein Avdat](https://en.wikipedia.org/wiki/Ein_Avdat) (lu le 9 décembre 2026 sur une copie de la page datée du 4 septembre 2026). La page ne dit pas à quel endroit du canyon correspond ce point : ce n'est aucune des deux entrées, ni un parking. La page de Wikipédia en hébreu n'a pas pu être ouverte.
+- Région : הנגב הדרומי, la même que le parc voisin de עבדת. Vérifiée dans la brochure (p. 2 : bord nord de רמת עבדת, dans le lit de נחל צין). Le classement automatique (« מישור החוף ») est corrigé dans `content/rtg/corrections.json`.
+- [Page du parc](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%a2%d7%99%d7%9f-%d7%a2%d7%91%d7%93%d7%aa/) lue le 9 décembre 2026 par l'outil de lecture web (lecture de machine, copie du jour) : inscription à l'avance ; entrée fermée une heure et demie avant la fermeture ; entrée du bas près de la tombe de Ben Gourion, entrée du haut environ 5 km au sud ; le long itinéraire demande une voiture en haut ; chiens interdits, animaux d'assistance compris ; interdit d'entrer dans l'eau et de manger dans le parc ; **le sentier de la grotte des moines est fermé** (sécurité), la montée par les échelles est ouverte. La fiche le reprend, daté. Ni horaire ni tarif dans la fiche.
+- De la page 1 de la brochure, en signalant qu'elle est ancienne (3.18) : chapeau et eau, l'eau des sources n'est pas potable ; pas de feu ; baignade interdite ; attention aux glissades ; rester sur les sentiers ; ne pas s'approcher du bord de la falaise ; rappel et escalade interdits ; échelles à la montée seulement ; toilettes près des deux parkings.
+
+### Vérifications
+
+- Tests רט״ג : 59 sur 59 (`node --test tests/rtg-*.test.mjs`), dont un nouveau test pour ce lieu. Compteurs : 39 lieux, 52 documents associés, 48 fichiers de faits, 289 exercices, 102 documents prioritaires ; 2 sélections dans le Néguev sud (1 avant) ; 48 lieux dans le calque de la carte (inchangé) ; 195 documents reliés au jeu (196 avant : le lien automatique vers תל באר שבע est retiré).
+- `npm test` : 257 réussis, 53 en échec, qui demandent un serveur PostgreSQL, absent de la session : **non exécutés ici**. `npm test` ne lance pas `tests/rtg-sites.test.mjs` : les tests רט״ג sont comptés à part, ci-dessus.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), écran d'accueil du quiz, page du document. Pas de défilement horizontal, aucune erreur JavaScript. Les questions n'ont pas été jouées à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase. `tools/rtg/text_out_ids.txt` n'a pas été modifié.
+
+### Limites
+
+Sélection partielle : le reste de la brochure n'est pas contrôlé. Lecture sur texte extrait : les pages et le plan n'ont pas été vus en image. Le cours n'a aucun document sur le site : la comparaison repose sur une fiche de géologie et sur des questions. La brochure est ancienne (3.18) : le sentier de la grotte des moines est aujourd'hui fermé d'après la page du parc. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
+## 9 décembre 2026, 6e passage — קומראן
+
+Passage automatique du 9 décembre 2026, vers 20 h 30 UTC. La PR #179 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **קומראן**, brochure en hébreu `a5740160b045` (« Qumran-heb.pdf », 2 pages) : la page 1 est la couverture (titre, abonnement, trois sites voisins, téléphone) ; la page 2 porte tout le texte (la secte, l'histoire du site, la découverte des rouleaux et les fouilles, la vie de la communauté, la salle d'écriture et les grottes) et le plan du site avec sa légende de 1 à 11. **C'est la source de la fiche.**
+- **Lieu du jeu : `exam:judean_desert:qumran`** (« קומראן — האיסיים ומגילות מדבר יהודה »). Ce lieu comptait déjà comme « fait » sur la carte à cause du cahier pour enfants « פקח צעיר » (`03b66af6bd03`, extraction ancienne, non relue) ; il n'avait pas de fiche de lieu. La fiche apparaît maintenant sous ce marqueur, par le lien automatique existant. Le calque reste à 48 lieux.
+- **Liens automatiques laissés tels quels.** La brochure est aussi reliée automatiquement à היכל הספר (elle le mentionne en une phrase, page 2) : c'est le seul document de ce marqueur, écarté le 7 décembre. Retirer ce lien ferait disparaître le marqueur du calque : rien n'a été retiré. La fiche de קומראן s'affiche donc aussi sous היכל הספר. **À dire par Lionel s'il faut retirer ce lien.**
+- Les éditions en anglais (deux), en italien et en français, et le cahier « פקח צעיר » n'ont pas été lus et ne sont pas des sources de la fiche.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. Moyen utilisé : **la copie de la brochure dans la bibliothèque RTG du Drive** (`דפדפת גן לאומי קומראן - עברית_a57401.pdf`), téléchargée le 9 décembre 2026 : 310 457 octets, 2 pages, **SHA-256 identique à celui de l'inventaire**. Le fichier n'a pas été retéléchargé depuis parks.org.il aujourd'hui.
+- **Les deux pages ont été vues en image** (rendu à 110 dpi pour l'ensemble, puis page 2 à 220 dpi : les deux moitiés de la colonne de texte et le plan avec sa légende ont été agrandis et lus à l'écran). Méthode notée `manual_read_of_rendered_official_pdf`.
+- Le texte a aussi été extrait (`pdftotext`) : il est propre (hébreu normal, malgré la note `quality` 0,31 de l'inventaire). Un script a vérifié que chaque citation et chaque nom de station figurent tels quels dans le texte de la page 2.
+- Nombres publiés, tous vus sur l'image : VIIIe siècle av. J.-C., fin du IIe siècle av. J.-C., 31 av. J.-C., 68, 1947, sept rouleaux, 1951, 1956, 1967, les onze numéros de la légende.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Centre d'habitation et d'étude de la secte des rouleaux de la mer Morte ; **la brochure identifie** ses membres aux Esséniens ; la secte a agi dans le désert de Judée et autour de la mer Morte jusqu'à la Grande Révolte ; le parc est au nord-ouest de la mer Morte, à l'ouest de la route קליה–סדום | 2 | « הגן הלאומי קומראן נמצא מצפון-מערב לים המלח » |
+| Des Juifs avant la secte : fondation au temps des rois de Juda, VIIIe siècle av. J.-C. ; arrivée de la secte à l'époque hasmonéenne, sous Jean Hyrcan Ier ou Alexandre Jannée (fin du IIe siècle av. J.-C. selon la brochure) ; séisme de 31 av. J.-C., sous Hérode ; prise par les Romains en 68, pendant la Grande Révolte, et abandon | 2 | « בקומראן ישבו יהודים עוד לפני בואם של אנשי הכת » |
+| 1947 : des bergers bédouins trouvent sept rouleaux dans une grotte ; fouilles de 1951 à 1956, mission française du père R. de Vaux ; contenu des rouleaux (Bible, « ספרים חיצוניים », livres de la secte) ; une partie est au Sanctuaire du Livre ; après 1967, le site passe à l'Autorité des parcs nationaux | 2 | « גילו רועים בדואים באחת המערות שבע מגילות » |
+| Un site bâti pour tous les besoins de la secte ; vie commune et ascétique, immersion et pureté ; salles d'assemblée, salle à manger centrale (repas rituels), cuisine, bains rituels, buanderie, tour de garde, ateliers de poterie, écurie | 2 | « הם חיו במקום חיי שיתוף וסיגוף » |
+| Tables d'écriture et encriers de la salle d'écriture, où les scribes ont **probablement** (כנראה) écrit beaucoup des rouleaux ; grottes visibles dans les falaises ; selon la brochure, cachette de la bibliothèque en cas d'urgence | 2 | « לשולחנות הכתיבה ולקסתות הדיו » |
+| Conseil : guider avec le plan de la brochure et sa légende de 1 à 11 ; le numéro 3 (bassins) apparaît à plusieurs endroits ; finir en montrant les grottes | 2 | « כניסה לאמת המים » |
+
+Stations (numéros de la légende du plan, page 2) : 3 בריכות ; 4 מגדל ; 5 אולם כתיבה. Les trois exercices s'appuient sur les repères 1 et 3, puis le repère 2, puis les repères 4 et 5.
+
+### Comparaison avec le cours (Drive)
+
+- Lu dans le Drive (texte seulement) : la fiche du סיור, `20260514 סיור 1 צפון מדבר יהודה קומראן.docx`. Relus dans le dépôt : les points de guidage sur קומראן (`content/exam/judean_desert.src.json`), les fiches de révision (`content/fiches/01.json`, `12.json`, `21.json`), les fiches d'aide `ez098` et `ez099` (`content/ezer/out/out-4.json`), les questions du סיור 1 et celles de l'examen de licence (`content/parta/rishui/second-temple.json`).
+- Ils concordent avec la fiche sur : le site au nord-ouest de la mer Morte ; le contenu des rouleaux (Bible, livres extérieurs, écrits de la secte) ; les sept premiers rouleaux (trois achetés par Sukenik, quatre par le chef de l'Église syrienne) ; la fouille du père de Vaux au début des années 1950 ; le séisme de 31 av. J.-C. ; la destruction pendant la Grande Révolte ; les bains rituels, la salle à manger, la tour de garde, le matériel d'écriture et l'encre de la salle des scribes ; le Sanctuaire du Livre.
+
+**Faits écartés ou formulés avec prudence parce que les documents se contredisent — à trancher par Lionel :**
+
+- **Qui habitait le site.** La brochure affirme que ce sont les Esséniens et que les découvertes l'ont « confirmé ». Le cours dit que c'est « l'opinion admise (mais pas la seule) », et que l'identification et le lien avec les rouleaux sont discutés (Magen, Hirschfeld). **La fiche écrit seulement « העלון מזהה את אנשי הכת עם האיסיים »** ; la phrase sur la « confirmation » n'est pas publiée. Même prudence pour la salle d'écriture : la fiche garde le « כנראה » de la brochure.
+- **Qui a reconstruit le site après le séisme.** Brochure : les habitants sont partis, puis ont reconstruit sous Hérode Archélaos (4 av. J.-C. – 6 apr. J.-C.). Cours (`ez098`) : « שוקמה ע״י הורדוס ». **Rien n'est publié sur la reconstruction.**
+- **Où logeaient les membres.** Brochure : aussi dans des cabanes, des tentes et des grottes. Cours : pas de bâtiments d'habitation ; c'est une possibilité parmi deux (logements provisoires, ou habitat ailleurs). **Rien n'est publié sur les logements** ; les grottes ne sont présentées que comme cachette de la bibliothèque, « לפי העלון ».
+- **Le cimetière.** Brochure : cimetière central des membres de toute la région. Cours : deux versions sur les personnes enterrées (hommes seulement dans la fiche du סיור ; hommes, femmes et enfants dans un point de guidage). **Le cimetière n'est pas publié.**
+
+Deux phrases de la brochure semblent incohérentes et ne sont pas publiées — à vérifier :
+
+- La secte aurait agi « depuis la fin de l'époque hasmonéenne », alors que la brochure la fait arriver à la fin du IIe siècle av. J.-C. (sous Jean Hyrcan Ier ou Alexandre Jannée). La fiche garde l'arrivée, pas la première formule.
+- « Une garnison romaine pendant la révolte de Bar Kokhba (132–135) » : le cours n'en dit rien ; la phrase n'est pas reprise.
+
+Non repris, par prudence : le téléphone et les trois sites voisins de la page 1 (עינות צוקים, אתר הטבילה, השומרוני הטוב, avec des temps de trajet).
+
+### Carte et conditions pratiques
+
+- Point de référence : 31.7419, 35.45994 — Wikipédia en hébreu, « קומראן » (Wikidata Q223399). C'est le point déjà enregistré dans le jeu (`content/exam/geo-cache.json`, au plus tard le 6 décembre 2026), celui du marqueur de la carte d'examen. **La page n'a pas été rouverte aujourd'hui** (l'outil de lecture web demandait une autorisation). Ce n'est ni l'entrée ni le parking.
+- Région : מדבר יהודה וים המלח, vérifiée dans la brochure (p. 2). Le classement automatique (« חיפה והכרמל ») est corrigé dans `content/rtg/corrections.json`.
+- [Page du parc](https://www.parks.org.il/reserve-park/%D7%A4%D7%90%D7%A8%D7%A7-%D7%92%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99-%D7%A7%D7%95%D7%9E%D7%A8%D7%90%D7%9F/) lue le 9 décembre 2026 par l'outil de lecture web (lecture de machine) : entrée sur inscription à l'avance seulement ; entrée possible jusqu'à une heure avant la fermeture, musée et film jusqu'à une demi-heure avant ; chiens interdits ; film d'une dizaine de minutes puis petit musée ; sentier en boucle adapté aux fauteuils roulants, abris d'ombre, belvédères ; **le site est en travaux, des changements sont possibles**. La fiche le reprend, daté. Ni horaire ni tarif dans la fiche.
+
+### Vérifications
+
+- Tests רט״ג : 60 sur 60 (`node --test tests/rtg-*.test.mjs`), dont un nouveau test pour ce lieu. Compteurs : 40 lieux, 53 documents associés, 49 fichiers de faits, 292 exercices, 102 documents prioritaires ; 2 sélections dans le désert de Judée (1 avant) ; 48 lieux dans le calque de la carte (inchangé) ; 195 documents reliés au jeu (inchangé).
+- `npm test` : 257 réussis, 53 en échec, qui demandent un serveur PostgreSQL, absent de la session : **non exécutés ici**. `npm test` ne lance pas `tests/rtg-sites.test.mjs` : les tests רט״ג sont comptés à part, ci-dessus.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), écran d'accueil du quiz, page du document. Pas de défilement horizontal, aucune erreur JavaScript de page (seulement des ressources réseau refusées par le proxy : fonds de carte). Les questions n'ont pas été jouées à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase. `tools/rtg/text_out_ids.txt` n'a pas été modifié.
+
+### Limites
+
+Sélection partielle : le reste de la brochure n'est pas contrôlé. La brochure est courte (une page de texte) et plus affirmative que le cours sur l'identité des habitants : la fiche attribue chaque point à la brochure. Le texte du cours lu dans le Drive n'est pas versionné. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
+## 10 décembre 2026, 1er passage — שבטה
+
+Passage automatique du 10 décembre 2026, vers 3 h 30 UTC. La PR #179 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **שבטה**, brochure en hébreu `4edafd6a2d48` (« Shivtat.pdf », 2 pages) : la page 1 porte l'accueil, l'histoire du lieu, l'encadré sur le patrimoine mondial (« דרך הבשמים ») et les stations 1 à 6 du circuit ; la page 2 porte les stations 7 à 14, le verger (הבוסתן) et les pigeonniers. **C'est la source de la fiche.**
+- **Pas de lieu du jeu pour שבטה** : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu. La brochure n'avait aucun lien automatique vers un autre lieu ; rien n'a été retiré. Le calque reste à 48 lieux. **À dire par Lionel si un marqueur doit être créé.**
+- Aucune autre édition de cette brochure dans la bibliothèque.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session, et la brochure n'a pas de copie séparée dans le Drive (elle n'est que dans `RTG_Partie_12_sur_14.zip`). Moyen utilisé : **`rtg-text-out.yml`**, [exécution 48272787320](https://github.com/lebrati58/moreh-derech-next/actions/runs/48272787320) du 9 décembre (tâche `emit` 148194891259) : le PDF officiel a été téléchargé depuis parks.org.il, et l'outil ne garde le fichier que si son SHA-256 est celui de l'inventaire. Les annotations ont été relues aujourd'hui ; le workflow n'a pas été relancé et `tools/rtg/text_out_ids.txt` n'a pas été modifié.
+- **Limite de lecture :** seul le texte extrait est arrivé dans la session (texte brut, texte rangé par position, blocs). **Les pages n'ont pas été vues en image** ; le plan du site n'a pas été vu. Méthode notée `manual_read_of_extracted_official_pdf_text`.
+- Le texte extrait est propre (hébreu normal). Un script a vérifié que chaque citation figure telle quelle dans le texte brut **et** dans les blocs rangés par position de sa page, et que chaque nom de station figure dans le texte de sa page.
+- Nombres publiés, tous retrouvés dans les deux formes du texte : 15 juillet 2005, environ 65 km, Ier siècle av. J.-C. – Ier siècle apr. J.-C., IVe et Ve siècles, plus de 2 000 habitants, fin du IXe siècle, 90 dounams, 2000 (relevé Hirschfeld), 170 logements, 360 m², 2 025 m³, octobre 600, environ 10 m, environ 800 m, stations 9 et 14.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Ni source ni puits : les habitants ne comptaient que sur l'eau de pluie ; vignes, arbres fruitiers, blé, orge, troupeaux ; patrimoine mondial (déclaration « דרך הבשמים », 15 juillet 2005 : la route de מואה à עבדת, environ 65 km, et les villes עבדת, חלוצה, שבטה, ממשית) | 1 | « אין כאן מעיין ואף לא באר אחת » |
+| Débuts mal connus ; peu de vestiges, une inscription et surtout des tessons nabatéens : première installation nabatéenne à l'époque romaine ancienne ; la plupart des maisons datent des IVe–Ve siècles ; christianisation, agriculture, services aux pèlerins ; plus de 2 000 habitants ; abandon progressif après la conquête musulmane, complet à la fin du IXe siècle | 1 | « ראשיתה של שבטה לוט בערפל » |
+| Pas de muraille ni de fortification ; 90 dounams ; les maisons extérieures forment une ligne continue ; les débouchés des rues servent de portes ; rue principale de l'église nord à l'extrémité sud ; relevé Hirschfeld (2000) : 170 logements, 360 m² en moyenne cour comprise | 1 | « משום שהבתים החיצוניים נבנו בקו רצוף, דמוי חומה » |
+| Deux grands bassins publics (2 025 m³ à eux deux), alimentés par des canaux ; aqueduc principal venu du nord-est ; citernes privées dans les cours, bassins publics entretenus à tour de rôle ; ostracon de פלאביוס גארמוס, nettoyage en octobre 600, avant les pluies | 1 | « אך הבריכות היו רכוש » |
+| Baptistère au nord de l'église sud ; mosquée accolée, mihrab vers le sud ; ses bâtisseurs ont épargné le baptistère, d'où **l'hypothèse de la brochure** (« יש להניח ») que l'église et la mosquée ont fonctionné en même temps ; église nord, la plus grande : murs conservés sur environ 10 m, alpha et oméga sur la porte, cuve baptismale en croix taillée dans une seule pierre | 2 | « הפונה דרומה, למכה, סמוכה מאוד לאגן הטבילה » |
+| Conseil : le parking est le départ et l'arrivée ; station 14 (pressoir ouest) près du parking ; s'arrêter au belvédère (station 9) ; pour montrer l'agriculture du désert, continuer jusqu'au verger, environ 800 m au nord, par le sentier bordé de pierres | 2 | « הגת המערבית נמצאת לא הרחק מרחבת החניה » |
+
+Stations (numéros du circuit de la brochure) : 5 כיכר הבריכות (page 1) ; 11 הכנסייה הצפונית et 14 הגת המערבית (page 2). Les trois exercices s'appuient sur le repère 1, puis le repère 4, puis les repères 2, 3 et 5.
+
+### Comparaison avec le cours (Drive)
+
+- Le Drive du cours n'a **aucun document sur שבטה** (recherche par titre : rien). Deux documents qui la mentionnent en une ligne ont été lus (texte seulement) : `תמלול-כל-השקופיות-–-התקופה-הרומית-המאוחרת-מעודכן (1).docx` (« פיתוח חקלאות נבטית-ביזנטית ובניית ערים משגשגות בנגב ») et `09 - תקציר מאורגן - התקופה הביזנטית.docx` (« חקלאות ענפה גם בנגב, כמו בשבטה ועבדת »).
+- Relus dans le dépôt : les questions de l'examen de licence (`content/parta/rishui/roman-byzantine.json`, n° 61, 63 à 65), les questions d'architecture (`public/architecture/data.json`, dont « מה מיוחד בשבטה? », marquée hors cours) et la question sur les sites du patrimoine (`content/campus/heritage.json`).
+- Ils concordent avec la fiche : fondation nabatéenne ; ville nabatéo-byzantine du Néguev, prospère par l'agriculture ; pas de muraille, les maisons extérieures forment la limite ; cuve baptismale en croix dans l'église nord ; patrimoine mondial en 2005 avec עבדת, חלוצה et ממשית. **Aucune contradiction trouvée.**
+
+**Écarté parce que la brochure semble se tromper — à trancher par Lionel :**
+
+- **La hauteur de la tour de « בית המושל ».** La brochure écrit que la tour est conservée sur presque 8 m et qu'avec trois étages elle montait à « environ 21 m ». Le nombre ressemble à « 12 » aux chiffres inversés à la mise en page (comme à עין חמד). **La tour n'est pas publiée.**
+
+Non repris, par prudence : le passage de Pline l'Ancien sur « סבוטה » (il décrit la route de l'encens en Arabie ; la brochure ne dit pas clairement qu'il s'agit de שבטה) ; l'hypothèse d'un Néguev plus humide à l'époque (« נראה כי ») ; « סיפורי נילוס הקדוש » et les papyrus de ניצנה ; le sens du nom ; la maison de l'expédition Colt et l'incendie ; les détails de l'église sud (page 1) et les peintures vues par Woolley et Lawrence en 1914 ; la place nord, l'église centrale, « בית הקשתות » ; la restauration du verger (Even-Ari, années 1950) et les pigeonniers ; la longueur totale de la route et les critères de l'UNESCO ; les téléphones.
+
+**À relire sur la brochure** (pages non vues en image) : l'aqueduc « venu du nord-est » — à cet endroit le texte extrait est en morceaux autour d'une image ; la lecture retenue est « נכנסה ליישוב מצפון־מזרח ».
+
+### Carte et conditions pratiques
+
+- Point de référence : 30.88137, 34.63082 — Wikipédia en hébreu, « שבטה » (Wikidata Q2037692). C'est le point déjà enregistré dans le jeu pour le calque עתיקות (`public/antiq/antiq.json`, récupéré le 7 décembre 2026). **La page n'a pas pu être rouverte aujourd'hui** (l'outil de lecture web a échoué). Ce n'est ni l'entrée ni le parking.
+- Région : **« הנגב הדרומי », provisoire** (comme עבדת et עין עבדת, les voisins les plus proches). La brochure ne dit pas dans quelle partie du Néguev se trouve שבטה : pas de correction de région dans `content/rtg/corrections.json`. **À confirmer par Lionel** (ou « הנגב הצפוני »).
+- [Page du parc](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%a9%d7%91%d7%98%d7%94/) lue le 10 décembre 2026 par l'outil de lecture web (lecture de machine) : pas de réservation nécessaire ; l'entrée ferme une heure avant la fermeture ; chiens admis en laisse et muselés ; parking, toilettes et coin pique-nique accessibles, mais pas de sentier stabilisé dans les ruines. La fiche le reprend, daté. **Ni horaire ni tarif dans la fiche.** L'itinéraire d'accès n'est pas repris : la page donne deux distances différentes depuis צומת טללים.
+
+### Vérifications
+
+- Tests רט״ג : 61 sur 61 (`node --test tests/rtg-*.test.mjs`), dont un nouveau test pour ce lieu. Compteurs : 41 lieux, 54 documents associés, 50 fichiers de faits, 295 exercices, 102 documents prioritaires ; 3 sélections dans le Néguev du sud (2 avant) ; 48 lieux dans le calque de la carte (inchangé) ; 195 documents reliés au jeu (inchangé).
+- `npm test` : 257 réussis, 53 en échec, qui demandent un serveur PostgreSQL, absent de la session : **non exécutés ici**. `npm test` ne lance pas `tests/rtg-sites.test.mjs` : les tests רט״ג sont comptés à part, ci-dessus.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), écran d'accueil du quiz (vu en capture). Pas de défilement horizontal, aucune erreur JavaScript de page (seulement des fonds de carte refusés par le proxy). Les questions n'ont pas été jouées à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle : le reste de la brochure n'est pas contrôlé. Lecture sur texte extrait seulement. Le cours n'a pas de document sur le lieu : la comparaison porte sur des mentions d'une ligne et sur des questions déjà dans le dépôt. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
+## 10 décembre 2026, 2e passage — תל חצור
+
+Passage automatique du 10 décembre 2026, vers 6 h 30 UTC. La PR #179 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **תל חצור**, brochure en hébreu `bafd94da80bd` (« chatzor-heb.pdf », 2 pages) : la page 1 porte l'accueil, l'histoire de חצור, l'histoire des fouilles, l'encadré sur le patrimoine mondial et les règles de visite ; la page 2 porte le circuit en neuf stations et l'encadré sur le musée. **C'est la source de la fiche.**
+- **Pas de lieu du jeu pour תל חצור** : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu. Le calque reste à 48 lieux. **À dire par Lionel si un marqueur doit être créé.**
+- **Un lien automatique retiré** : la brochure apparaissait sous תל באר שבע (simple mention des trois tels du patrimoine mondial). Conséquence : 194 documents reliés au jeu (195 avant).
+- Les deux éditions en anglais (`1da1fb8fcaff`, `69c3148dde4d`) et le cahier pour enfants « פקח צעיר » (`387415e8c41c`) ne sont pas des sources de la fiche.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session, et la brochure en hébreu n'a pas de copie séparée dans le Drive (elle n'est que dans `RTG_Partie_13_sur_14.zip`). Moyen utilisé : **`rtg-text-out.yml`**, [exécution 48272787320](https://github.com/lebrati58/moreh-derech-next/actions/runs/48272787320) du 9 décembre (tâche `emit` 148194891371) : le PDF officiel a été téléchargé depuis parks.org.il, et l'outil ne garde le fichier que si son SHA-256 est celui de l'inventaire. Les annotations ont été relues aujourd'hui ; le workflow n'a pas été relancé et `tools/rtg/text_out_ids.txt` n'a pas été modifié.
+- **Limite de lecture :** seul le texte extrait est arrivé dans la session (texte brut, texte rangé par position, blocs). **Les pages n'ont pas été vues en image** ; le plan du tel n'a pas été vu. Méthode notée `manual_read_of_extracted_official_pdf_text`.
+- Le texte extrait est propre (hébreu normal). Un script a vérifié que chaque citation figure telle quelle dans le texte brut **et** dans les blocs rangés par position de sa page, et que chaque nom de station figure dans le texte de sa page.
+- **Recoupement des nombres :** l'édition en anglais de la même brochure (`69c3148dde4d`, copie de la bibliothèque RTG du Drive) a été lue par le connecteur Drive (lecture de machine, sans empreinte). Elle donne les mêmes nombres : environ 40 m, 15 000 habitants, vingt documents de Mari, 100 à 150 ans, XIe, Xe et IXe siècles, 732, puits de 45 m, tunnel de 25 m, XIVe–XIIIe siècles pour le palais. Ce n'est pas une source de la fiche.
+- Nombres publiés, tous retrouvés dans les deux formes du texte hébreu : environ 40 m, 2005, XVIIIe, XIVe, XIVe–XIIIe, XIIIe, XIe, Xe et IXe siècles av. J.-C., 15 000 habitants, environ 20 documents, 100 à 150 ans (écrit en lettres dans la fiche), 732 av. J.-C., 45 m, 25 m, cinq volées de marches, neuf stations.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Dans la vallée de la Houla, au pied des monts de Galilée, sur la route ancienne vers le nord-est (Beqaa, Syrie, Babylone) et celle du nord-ouest (Phénicie) ; ville haute (environ 40 m au-dessus du נחל חצור) et ville basse entourée de levées de terre ; la ville cananéenne occupe les deux, la ville israélite seulement la ville haute ; patrimoine mondial en 2005 avec מגידו et באר שבע | 1 | « תל חצור נמצא בעמק החולה, למרגלות הרי הגליל » |
+| Première mention dans les « כתבי המארות » égyptiens (XVIIIe siècle av. J.-C.) ; 15 000 habitants **estimés** ; seule ville du pays en lien avec Mari (environ 20 documents) ; lettres d'el-Amarna (XIVe siècle), dont deux du roi de חצור, עבדי־תירשי | 1 | « באותם ימים הייתה חצור העיר היחידה בארץ ישראל » |
+| **Selon le récit biblique**, יבין prend la tête d'une alliance contre Josué, la ville est détruite et brûlée ; les fouilles montrent un grand incendie ; **le lien entre le récit et les trouvailles reste discuté par les chercheurs** ; abandon de 100 à 150 ans, retour modeste au XIe siècle dans la ville haute, estrade de culte à l'ouest du tel | 1 | « על מידת הקשר שבין הסיפור המקראי לממצא » |
+| Xe siècle : une des villes importantes du royaume uni, **probablement** (כנראה) fortifiée par Salomon ; à partir d'Achab (IXe siècle), la ville double (système d'eau, citadelle, entrepôts) ; détruite par Tiglath-Phalasar III en 732 av. J.-C., habitants exilés ; citadelles assyrienne, perse, hellénistique | 1 | « הכפילה את שטח העיר » |
+| Système d'eau, IXe siècle, **« ככל הנראה »** sous Achab : de l'eau en temps de siège sans sortir de la ville ; trois parties (bâtiment d'accès, puits vertical de 45 m, tunnel en pente de 25 m jusqu'à un petit bassin alimenté par la nappe) | 2 | « מסתיימת בבריכת מים קטנה הניזונה ממי התהום » |
+| Conseil : commencer au belvédère sur la ville basse (station 1) ; à « שער שלמה » (station 2), montrer les chambres, trois face à trois, et le mur à casemates ; la brochure date la porte du Xe siècle, Yadin la rapproche du verset (מלכים א׳ ט׳, 15) ; palais cananéen sous le toit (station 3), puis système d'eau (station 4) | 2 | « תכנית השער דומה לשערים שהתגלו במגידו ובגזר » |
+
+Stations (numéros du circuit de la brochure, page 2) : 2 « שער שלמה » ; 3 ארמון מלכי חצור הכנענית ; 4 מפעל המים. Les trois exercices s'appuient sur le repère 1, puis le repère 5, puis les repères 2, 3 et 4.
+
+### Comparaison avec le cours (Drive)
+
+- Le Drive n'a **aucun document du cours dont le titre porte sur תל חצור** (recherche par titre : seulement les copies de la bibliothèque RTG). La recherche plein texte donne des mentions (fiche du סיור de מגידו, tableaux de dates) : seuls leurs extraits ont été lus.
+- Relus dans le dépôt, contenus tirés du cours : la fiche d'aide `ez174` « תל חצור » (`content/ezer/out/out-6.json`), les questions du campus (`content/campus/bronze.json`, `iron.json`, `heritage.json`), les questions de l'examen de licence (`content/parta/rishui/first-temple.json`), le calque תנ״ך.
+- Ils concordent avec la fiche : ville haute et ville basse ; plus grande ville du pays à l'âge du bronze moyen, entourée de levées ; le roi de חצור dans les lettres d'el-Amarna ; Mari pour l'âge du bronze moyen ; couche de destruction du XIIIe siècle que certains relient au récit de Josué ; porte semblable à celles de מגידו et גזר, attribuée à Salomon d'après le verset ; système d'eau du temps d'Achab ; destruction par Tiglath-Phalasar III.
+
+**Écartés ou formulés avec prudence parce que les documents ne disent pas la même chose — à trancher par Lionel :**
+
+- **La surface de חצור.** Brochure : environ 800 dounams (dont environ 100 pour la ville haute). Question du campus : environ 790 dounams. **Aucune surface n'est publiée.**
+- **Le nombre de chambres de la porte.** Brochure : six chambres, trois face à trois. Fiche d'aide du cours : « שלוש תאים ». Question du campus : quatre paires de piliers. **La fiche écrit seulement « שלושה מול שלושה »**, formule compatible avec les trois.
+- **732.** La fiche d'aide du cours écrit par erreur « 732 לספירה » (déjà signalé dans `content/ezer/report.json`). La fiche garde la date de la brochure, 732 av. J.-C.
+
+Non repris, par prudence : אבני־אדו et la lettre de Mari (dans le texte hébreu, la phrase est coupée ; l'édition anglaise a une phrase de plus à cet endroit) ; les débuts au IIIe millénaire ; le titre « מלך כנען » ; 1 Maccabées et 147 av. J.-C. ; l'histoire des fouilles (Porter, Garstang, Yadin, Ben-Tor) ; les critères de l'UNESCO et les « environ 200 tels » ; les détails du palais (salle du trône, dalles de basalte, poutres de cèdre, tablettes cunéiformes) ; la citadelle israélite et l'estrade de culte, la tour israélite, la maison à quatre espaces et l'entrepôt déplacés, la largeur du mur à casemates, le mur attribué à Achab, le passage entre les deux villes, la réforme de Josias ; les objets du musée ; les téléphones.
+
+**À relire sur la brochure** (pages non vues en image) : rien de particulier ; le texte extrait est en ordre et l'édition anglaise confirme les nombres.
+
+### Carte et conditions pratiques
+
+- Point de référence : 33.01833, 35.56917 — Wikipédia en hébreu, « תל חצור » (Wikidata Q740138). C'est le point déjà enregistré dans le jeu pour le calque תנ״ך (`public/tanakh/places.json`, récupéré le 25 novembre 2026). **La page n'a pas été rouverte aujourd'hui.** Ce n'est ni l'entrée ni le parking.
+- Région : הגליל העליון והחולה, vérifiée dans la brochure (p. 1 : « תל חצור נמצא בעמק החולה, למרגלות הרי הגליל »). Correction de région dans `content/rtg/corrections.json`.
+- **Page du parc non lue** (l'outil de lecture web demandait une autorisation). Lue à la place, le 10 décembre 2026 (lecture de machine) : la page [« המלצה למסלול »](https://www.parks.org.il/trip/tel-hazor/) de רט״ג. Elle dit que l'inscription à l'avance garantit une place, que **le système d'eau est fermé pour des raisons de sécurité** et que le musée est fermé aux visiteurs ; la date de ces avis n'est pas claire. La fiche le reprend, daté, avec « à vérifier auprès du parc ». La brochure, elle, dit que le musée reçoit les groupes sur rendez-vous. **Ni horaire ni tarif dans la fiche.**
+
+### Vérifications
+
+- Tests רט״ג : 62 sur 62 (`node --test tests/rtg-*.test.mjs`), dont un nouveau test pour ce lieu. Compteurs : 42 lieux, 55 documents associés, 51 fichiers de faits, 298 exercices, 102 documents prioritaires ; 5 sélections dans le Galil supérieur et la Houla (4 avant) ; 48 lieux dans le calque de la carte (inchangé) ; 194 documents reliés au jeu (195 avant : le lien vers תל באר שבע est retiré).
+- `npm test` : 257 réussis, 53 en échec, qui demandent un serveur PostgreSQL, absent de la session : **non exécutés ici**. `npm test` ne lance pas `tests/rtg-sites.test.mjs` : les tests רט״ג sont comptés à part, ci-dessus.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), écran d'accueil du quiz (texte relu). Pas de défilement horizontal, aucune erreur JavaScript de page (seulement des fonds de carte refusés par le proxy). Les questions n'ont pas été jouées à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Après ce contrôle, une phrase a été réécrite (« כמאה עד מאה וחמישים שנים », en lettres) : l'encadré des dates prenait « עד 150 » pour une date. Les tests ont été relancés ; la fiche n'a pas été rouverte à l'écran après cette retouche.
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle : le reste de la brochure n'est pas contrôlé. Lecture sur texte extrait seulement. Le cours n'a pas de document sur le lieu dans le Drive : la comparaison porte sur les contenus du cours déjà dans le dépôt. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
+## 12 décembre 2026, 1er passage — תל ערד
+
+Passage automatique du 12 décembre 2026, vers 3 h UTC. La PR #179 est ouverte : le lieu y est ajouté. (Aucun passage n'a laissé de trace dans la branche entre le 10 décembre, 6 h 30 UTC, et celui-ci.)
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **תל ערד**, brochure en hébreu `cee6972fa1b0` (« tel-arad.pdf », 2 pages) : la page 1 porte l'accueil, ערד dans la Bible et les sources égyptiennes, la ville cananéenne, la forteresse israélite, la suite de l'histoire et les règles de visite ; la page 2 porte le plan du parc, le plan de תל המצודות et le circuit en six points. **C'est la source de la fiche.**
+- **La fiche est sur la carte du jeu**, sous les deux lieux du jeu qui portent sur ce site : « תל ערד – העיר » (`exam:negev:tel_arad_city`) et « מצודת ערד » (`exam:negev:arad_fortress`). Liens ajoutés à la main ; le calque passe de 48 à 50 lieux.
+- **Un lien automatique retiré** : la brochure apparaissait sous תל באר שבע (simple mention dans « אתרים נוספים בקרבת מקום »). Le nombre de documents reliés au jeu reste 194.
+- Aucune autre édition de cette brochure dans la bibliothèque.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session, et la bibliothèque RTG du Drive n'a pas de copie séparée de cette brochure. Mais **le dossier du סיור dans le Drive du cours contient le même fichier** (« עלון גן לאומי תל ערד.pdf », 539 605 octets, 2 pages) : téléchargé par le connecteur Drive, **son SHA-256 est celui de l'inventaire** pour ce document officiel. **Les deux pages ont été rendues en images et lues à l'écran**, plan du parc et plan de תל המצודות compris.
+- Le même PDF avait été téléchargé depuis parks.org.il par `rtg-text-out.yml` ([exécution 48272787320](https://github.com/lebrati58/moreh-derech-next/actions/runs/48272787320), 9 décembre, tâche `emit` 148194891360, même empreinte). Ses annotations, encore lisibles aujourd'hui, ont donné le texte extrait. Le workflow n'a pas été relancé et `tools/rtg/text_out_ids.txt` n'a pas été modifié.
+- Un script a vérifié que chaque citation figure telle quelle dans le texte brut **et** dans le texte rangé par position de sa page, et que chaque nom de station figure dans le texte de sa page. Méthode notée `manual_read_of_rendered_official_pdf`.
+- Nombres publiés, tous relus sur l'image de la page : environ 40 m, 1962, 925 av. J.-C., 55 m et 50 m, vers 600 av. J.-C., environ 16 m, trois marches, deux autels à encens, dix-sept ostraca, trois sceaux, les numéros des versets, les points 1 à 6.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Dans le Néguev oriental, dans la vallée d'Arad ; deux pôles : la ville cananéenne du bronze ancien et les forteresses des rois de Juda, au coin haut du tel ; la ville est bâtie environ 40 m au-dessus des environs, près d'une grande route vers le Sinaï et la Transjordanie ; la forteresse, une partie de la ville et le puits sont restaurés ; un sentier relie les deux pôles | 1 | « הנגב המזרחי, בסמוך לדרך ראשית שהובילה לסיני ולעבר הירדן » |
+| **Selon la Bible**, ערד est une ville forte dont le roi combat Israël (Nombres 21, 1) ; liste des rois vaincus par Josué (Josué 12, 14) ; les Qénites au « נגב ערד » (Juges 1, 16) ; inscription de Karnak : ville prise par Shishak en 925 av. J.-C. ; nom conservé en arabe, « תל עראד » ; **la brochure note qu'il n'y a pas de vestiges de la fin du bronze récent**, époque de la conquête | 1 | « בממצאי החפירות בולט היעדרם של שרידי יישוב משלהי תקופת » |
+| Ville cananéenne : occupation clairsemée au chalcolithique, puis un petit village, puis une ville planifiée et fortifiée au bronze ancien ; muraille sur la ligne de crête, quartiers (palais, temples, maisons, marchés) ; eau de pluie des toits et ruissellement des rues vers un grand réservoir au centre ; agriculture sans irrigation, élevage, commerce ; liens avec le sud du Sinaï et commerce du cuivre ; fouilles depuis 1962 (עמירן et אהרוני, puis עמירן jusqu'aux années 1980) | 1 | « אספקת המים התבססה על איסוף מי הגשמים » |
+| Arad israélite : à l'âge du fer, dans le royaume de Juda, sur la colline du coin nord-est de la ville en ruine ; un petit habitat, puis une forteresse (55 × 50 m), modifiée plusieurs fois par les rois de Juda ; un temple (« מקדש יהודאי יחיד במינו », mots de la brochure) ; ostraca en hébreu et en araméen ; « בית יהוה » : **peut-être** le Temple de Jérusalem ; Édom : **probablement** une menace édomite ; ensuite relais perse, tour hellénistique, khan après la conquête arabe | 1 | « יהודאי יחיד במינו. המקדש כלל חצר ובה מזבח קורבנות גדול » |
+| Le temple, aile nord-ouest : autel carré de terre et de pierres brutes dans la cour ; axe est-ouest, היכל et דביר ; trois marches, deux autels à encens ; ostraca aux noms de deux familles de prêtres (מרמות, פשחור) ; originaux au musée d'Israël, copies sur place ; « בית אלישיב » : archives d'ostraca, dix-sept adressés à אלישיב בן אשיהו, **probablement** commandant de la forteresse vers 600 av. J.-C. ; trois sceaux | 2 | « הדביר עלו בשלוש מדרגות » |
+| Conseil : deux pôles reliés par un sentier, deux parkings possibles ; puits (1, environ 16 m, silex au milieu, roche au fond) ; « הבית הערדי » (2) : maison large, porte dans un mur long, une marche à descendre, banquettes ; muraille et tours (3) ; porte ouest (4) ; temples et bâtiment qui a **sans doute** servi de palais (5) ; à תל המצודות (6), monter sur la tour hellénistique pour la vue | 2 | « ולתצפית על המצודה והעיר הכנענית במלוא היקפן » |
+
+Stations (numéros du circuit de la brochure, page 2) : 2 בתי מגורים ; 4 שער מערבי ; 6 תל המצודות. Les trois exercices s'appuient sur le repère 1, puis le repère 3, puis les repères 2, 4 et 5.
+
+### Comparaison avec le cours (Drive)
+
+Deux documents du cours lus dans le Drive (texte seulement) : `20260528 סיור 3 נגב צפוני תל ערד.docx` (fiche du סיור) et `סיור תל ערד1- 28-05-26.docx` (fiche d'étude tirée de la transcription de la visite ; elle dit elle-même qu'elle est à vérifier). Relus aussi, les contenus du cours déjà dans le dépôt (`public/exam/negev.json`, fiches, aide-mémoire, maquette 3D). Trois gros fichiers du dossier (photos) n'ont pas été lus.
+
+Ils concordent avec la fiche : ville fortifiée du bronze ancien et forteresse du Premier Temple ; עמירן pour la ville, אהרוני pour la forteresse ; les trois versets et Shishak en 925 ; aucun vestige du bronze récent ; la maison d'Arad (pièce large, entrée par le mur long, banquettes) ; le commerce avec le Sinaï ; la porte ouest simple et les tours ; le puits de 16 m (silex au milieu, roche au fond) ; la porte de la forteresse et ses deux tours ; les ostraca, la maison d'Élyashiv et la menace d'Édom ; le temple orienté est-ouest avec היכל et דביר ; les forteresses perse, hellénistique et du début de l'islam.
+
+**Écartés ou formulés avec prudence parce que les documents ne disent pas la même chose — à trancher par Lionel :**
+
+- **Largeur de la muraille cananéenne.** Brochure : environ 2,4 m. Fiche du סיור : 1 à 2 m. Fiche d'étude : 1 m à 1,20 m. **Non publiée.**
+- **Surface de la ville cananéenne.** Brochure : « כמאה דונם ». Cours : environ 120 dounams. **Aucune surface n'est publiée.**
+- **Dates de la ville cananéenne.** Brochure : ville du début du IIIe millénaire, environ 350 ans, jusqu'en 2650 av. J.-C., puis environ 1 500 ans d'abandon. Fiche du סיור : 3600–2000 av. J.-C. La fiche dit seulement « chalcolithique » et « bronze ancien ».
+- **Date du puits.** Brochure : creusé à la fin du royaume de Juda, au milieu du réservoir cananéen, refait à l'époque hérodienne. Cours : présenté avec la ville cananéenne ; la fiche d'étude dit que la date reste ouverte. **La fiche ne date pas le puits.**
+- **La pierre au milieu de la maison d'Arad.** Brochure : base d'un pilier qui portait le toit. Cours : sans doute une pierre de culte (la fiche d'étude donne les deux avis : עמירן et גוברין). **Non publiée.**
+- **Les temples de la ville cananéenne.** Brochure : « שני צמדי מקדשים ». Cours : deux temples jumeaux. La fiche écrit « המקדשים », sans nombre. Le « palais » garde le « ככל הנראה » de la brochure ; dans la fiche d'étude, l'enseignant en doute.
+- **Nombre d'ostraca.** Brochure : plus de cent en hébreu, environ quatre-vingt-dix en araméen. Cours : 103 et 80, ou 113 et 65. **Aucun nombre n'est publié.**
+- **Phases et date de la forteresse.** Brochure, page 1 : habitat au Xe siècle, forteresse de la seconde moitié du IXe siècle, puis quatre couches ; page 2 : sept couches. Cours : six forteresses, depuis le Xe ou le IXe siècle. La fiche dit seulement « âge du fer » et « plusieurs fois ». Le type de muraille n'est pas publié non plus (page 1 : casemates ; page 2 : la muraille restaurée est « pleine » ; cours : casemates).
+- **Citernes de la forteresse.** Brochure : l'eau était montée du puits de la ville basse et versée dans un canal. Fiche du סיור : la citerne recueillait la pluie de la forteresse. **Non publiées.**
+- **Stèles du דביר.** Brochure : une stèle. Fiche du סיור : deux (« לאלוהים ואשרתו »). Fiche d'étude : une, « peut-être une seconde ». **La fiche ne parle pas de la stèle.** Les noms des parties du temple varient aussi (brochure p. 1 : cour, salle, cella ; p. 2 : cour intérieure, היכל, דביר ; cours : אולם, היכל, דביר) : la fiche écrit seulement « היכל ודביר ».
+- **Place dans la vallée d'Arad.** Brochure : « au nord ». Fiche d'étude : « à l'extrémité est ». La fiche écrit « בבקעת ערד ».
+
+Non repris non plus : la surface du parc, la longueur de la muraille, le diamètre du puits, « מצודת המים », les années de fouille de la forteresse, 586 av. J.-C., le fortin romain et l'annexion du royaume nabatéen, les VIIe et VIIIe siècles, les cinq sceaux hébreux, les entrepôts, l'hébergement, les trois sites voisins, les téléphones.
+
+### Carte et conditions pratiques
+
+- Point de référence : 31.28083, 35.125 — Wikipédia en hébreu, « תל ערד » (Wikidata Q2063578). C'est le point déjà enregistré dans le jeu (calque תנ״ך, récupéré le 25 novembre 2026 ; même point pour les deux lieux du jeu). **La page n'a pas été rouverte aujourd'hui.** Ce n'est ni l'entrée ni le parking.
+- **Région provisoire** : « הנגב הצפוני », comme dans le jeu et dans le cours (סיור « נגב צפוני »). La brochure, elle, écrit « בנגב המזרחי » : aucune correction de région n'est enregistrée. À confirmer.
+- [Page officielle du parc](https://www.parks.org.il/reserve-park/%d7%92%d7%9f-%d7%9c%d7%90%d7%95%d7%9e%d7%99-%d7%aa%d7%9c-%d7%a2%d7%a8%d7%93/) lue le 12 décembre 2026 par l'outil de lecture web (lecture de machine) : inscription à l'avance, entrée fermée une heure avant la fermeture, chiens admis en laisse et muselés, accessibilité, camping de nuit, accès par la route 31 puis la route 2808. La fiche le reprend, avec les règles de la brochure (sentiers, pas de feu, bord de la falaise, eau). **Ni horaire ni tarif dans la fiche.**
+
+### Vérifications
+
+- Tests רט״ג : 63 sur 63 (`node --test tests/rtg-*.test.mjs`), dont un nouveau test pour ce lieu. Compteurs : 43 lieux, 56 documents associés, 52 fichiers de faits, 301 exercices, 102 documents prioritaires ; 4 sélections dans le Néguev nord (3 avant) ; 50 lieux dans le calque de la carte (48 avant) ; 194 documents reliés au jeu (inchangé).
+- `npm test` : 275 réussis, 53 en échec, qui demandent un serveur PostgreSQL, absent de la session : **non exécutés ici**. `npm test` ne lance pas `tests/rtg-sites.test.mjs` : les tests רט״ג sont comptés à part, ci-dessus.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), écran d'accueil du quiz (vu en capture). Pas de défilement horizontal, aucune erreur JavaScript de page (seulement des fonds de carte refusés par le proxy). Les questions n'ont pas été jouées à l'écran, et la carte du jeu n'a pas été ouverte. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+- **`main` fusionné dans la branche** pendant ce passage : la PR était en conflit sur `public/trails/trails.json` (fichier des sentiers, généré par un robot ; la branche en portait une copie plus ancienne). La version de `main` est gardée ; aucune fiche רט״ג n'est touchée. Les tests ci-dessus ont été lancés après cette fusion.
+
+### Limites
+
+Sélection partielle : le reste de la brochure n'est pas contrôlé. Les documents du cours ont été lus en texte seulement. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
+## 12 décembre 2026, 2e passage — מכתש רמון
+
+Passage automatique du 12 décembre 2026, vers 6 h 30 UTC. La PR #179 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **מכתש רמון**, brochure en hébreu `f5307c696ee8` (« ramon.pdf », 2 grandes pages) : la page 1 porte la présentation du makhtesh, les huit étapes de sa formation (conseil géologique : יואב אבני), la flore, la faune, les vestiges du passé et les règles de visite ; la page 2 porte le centre des visiteurs, la grande carte et les sites à visiter. **C'est la source de la fiche.**
+- **Pas de lieu du jeu pour מכתש רמון** dans la carte d'examen : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (le calque reste à 50 lieux). Le makhtesh existe seulement dans le calque de géologie.
+- **Un lien automatique retiré** : la brochure apparaissait sous תל באר שבע (simple mention de Beer Sheva dans les routes ouvertes par les Britanniques). 193 documents reliés au jeu (194 avant).
+- L'édition anglaise (`9613e8d5d341`, fichier de 2017) n'est pas une source de la fiche et n'a pas été lue.
+- Le cours va à מצפה רמון les 16 et 17 décembre (« קמפוס נגב », d'après les tableaux d'organisation du Drive).
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. PDF lu : la **copie de la brochure officielle rangée dans la bibliothèque RTG du Drive** (`דפדפת מכתש רמון_f5307c.pdf`, 1 100 326 octets, 2 pages), téléchargée par le connecteur Drive ; **son SHA-256 est celui de l'inventaire**. Elle n'a pas été retéléchargée depuis parks.org.il aujourd'hui ; le workflow `rtg-text-out` n'a pas servi et `tools/rtg/text_out_ids.txt` n'a pas été modifié.
+- Les deux pages ont été rendues en images. **Lus à l'écran, en agrandissement** : page 1, « מכתש רמון », « שלבים בהתפתחות מכתש רמון », « צומח », « חי » (le passage sur les onagres et le bouquetin), « שרידי העבר » (le passage sur les Nabatéens) ; page 2, « מרכז מבקרים רמון », « המנסרה », « עין סהרונים – חאן סהרונים ». **La grande carte de la page 2 n'a été vue qu'en vue d'ensemble** ; le reste de la page 2 et les règles de visite de la page 1 ont été lus en texte extrait.
+- Le texte extrait de cette brochure est de l'hébreu normal. Un script a vérifié que chaque citation figure telle quelle dans le texte brut **et** dans le texte rangé par position de sa page, que chaque nom de station figure dans le texte de la page 2, et que chaque nombre publié figure dans le texte de sa page. Méthode notée `manual_read_of_rendered_official_pdf`.
+- Nombres publiés, tous relus sur l'image de la page : 40 km, 9 km, 1 037 m, environ 100 mm, 1983, 14 onagres, 1964, 2003, environ 800 m.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Le plus grand des makhteshim du Néguev, centre de deux réserves (הר הנגב, מצוק הצינים) ; 40 km de long, jusqu'à 9 km de large ; הר רמון (1 037 m), le plus haut sommet du Néguev, au coin sud-ouest ; la crête fait partie de la ligne de partage des eaux : נחל צין, נחל נקרות et נחל פארן drainent plus de 90 % de la crête vers la mer Morte et la Arava, נחל ניצנה et נחל לוץ le reste vers la Méditerranée ; מצפה רמון, seule localité proche | 1 | « הוא מרכזן של שתי שמורות טבע גדולות » |
+| Creusé dans un grand anticlinal asymétrique, קמר רמון ; huit étapes selon la brochure, **sans les âges** : grès (« תצורת חתירה ») en milieu continental, calcaires (« חבורת יהודה ») d'une mer peu profonde, plissement le long de la faille de Ramon, sommet de l'anticlinal tronqué après le retrait de la mer, puis soulèvement, inclinaison vers la Arava et érosion du grès tendre | 1 | « יצרה את מכתש רמון כפי שהוא מוכר כיום » |
+| La région la plus riche en groupements végétaux de tous les déserts d'Israël ; climat de steppe en haut (hiver froid, parfois de la neige ; environ 100 mm par an), plus chaud et plus sec au fond ; אלה אטלנטית dans נחל אלות et נחל לוץ ; לענת המדבר ; אזובית הרמון, endémique ; שיטה סלילנית dans les oueds du makhtesh | 1 | « אזור הרמון הוא האזור העשיר והמגוון ביותר בחברות צומח » |
+| L'onagre (פרא) réintroduit : 14 animaux de חי־בר יטבתה relâchés en 1983 ; premier grand animal rendu aux paysages du pays ; le bouquetin de Nubie sur les falaises, sauvé par la loi de 1964 | 1 | « בחרה רשות שמורות הטבע להשיב אל נופיו בעל חיים שנכחד » |
+| Les Nabatéens, décrits comme marchands à partir du IVe siècle av. J.-C. ; une branche de « דרך הבשמים » traverse le makhtesh ; forts (חורבת קצרה, מצד נקרות), ח׳אן שער רמון près de עין סהרונים, tronçon de route avec bornes entre מעלה דקלים et מעלה מחמל, vers עבדת, חלוצה et עזה ; la route est déviée après l'annexion par Rome | 1 | « הדרך העתיקה שאחד מסעיפיה חצה את » |
+| Conseil : le centre des visiteurs sert de porte d'entrée (mémorial d'Ilan Ramon, 2003 ; point d'information dans le hall) ; המנסרה : grès « cuit » à haute température, cristallisé en prismes, environ 800 m à l'ouest de la route ; à עין סהרונים, monter d'abord au fort, puis descendre à la source ; baignade interdite | 2 | « כשער כניסה למכתש רמון » |
+
+Stations (noms de la page 2 ; la brochure ne numérote pas de stations) : מרכז המבקרים מכתש רמון ; המנסרה ; עין סהרונים. Les trois exercices s'appuient sur le repère 1, puis le repère 2, puis les repères 3, 4 et 5.
+
+### Comparaison avec le cours (Drive)
+
+Dix documents du cours lus dans le Drive (texte seulement) : la leçon 12 (`20260629 שיעור 12 גאולוגיה הידרולוגיה וטקטוניקה.docx`), deux résumés d'un élève des cours de géologie, le document de notions (`מושגים-גיאולוגיה-ענבר.docx`), le résumé « גאולוגיה וגאומורפולוגיה של ארץ ישראל » (2013, même enseignant), la leçon 10, « אזורי הארץ », la banque de questions de géologie, les leçons 16 et 19 (Nabatéens). Relus aussi, les contenus du cours déjà dans le dépôt (aide-mémoire, géologie, questions). **Non ouverts** : un gros fichier de résumés (29 Mo), deux présentations en anglais, un pptx et le document « סיור במכתשים » lié au résumé de 2013. Aucune fiche de contenu du « קמפוס נגב » n'a été trouvée.
+
+Ils concordent avec la fiche : le plus grand des makhteshim, environ 40 km ; un makhtesh d'érosion dans un anticlinal ; grès tendre sous calcaire dur ; sommet tronqué, grès emporté vers la Arava après la naissance du rift ; המנסרה, grès « cuit » ; ח׳אן סהרונים, עבדת, חלוצה et עזה sur la route de l'encens. Le cours ne dit rien de la flore, des onagres, du bouquetin ni du centre des visiteurs.
+
+**Écartés ou formulés avec prudence parce que les documents ne disent pas la même chose — à trancher par Lionel :**
+
+- **Les âges en millions d'années.** Brochure : grès il y a 110 millions d'années, mer peu profonde 90–100, plissement 80, nouvelle mer 40–50, retrait de la mer 30, grands fleuves 10–20. Leçon 12 : le pays est sous la mer jusqu'à il y a 80 millions d'années, plissement de 85 à 35. Résumé d'élève : plissement à partir de 80. Aide-mémoire du cours : le makhtesh a l'âge du rift, environ cinq millions d'années. **La fiche donne l'ordre des étapes, sans aucun âge.** L'épaisseur des calcaires (500 m) n'est pas publiée non plus.
+- **L'âge des roches les plus anciennes.** La brochure écrit 220 millions d'années en page 1 et environ 200 millions en page 2. **Non publié.**
+- **Le nom de la crête.** Brochure et leçon 12 : « רכס רמון ». Aide-mémoire du cours : « רכס מחמל ». La fiche écrit « קמר רמון » et « הרכס שבו חתור המכתש ». La longueur de la crête (80 km) n'est pas publiée.
+- **Le nom du rift.** La brochure écrit « השבר הסורי־אפריקני » ; le document de notions du cours dit que ce terme n'est pas exact (« טרנספורם ים המלח »). La fiche écrit « הבקע העמוק » et cite les mots de la brochure entre guillemets.
+- **La cause de l'asymétrie.** Brochure : anticlinal asymétrique dès le plissement. Résumé de 2013 : les crêtes deviennent asymétriques quand le rift se forme. La fiche décrit l'asymétrie sans cause ; l'angle (environ 10°) n'est pas publié.
+- **המנסרה.** Brochure : grès « cuit » à haute température. Cours : le grès est devenu du quartzite, cuit par des dykes magmatiques. La fiche garde les mots de la brochure.
+- **Les dates des Nabatéens.** Brochure : route de Gaza « supposée » tracée au Ier siècle av. J.-C. ; mort d'Arétas IV en 40 ; Rabbel II, 71–106. Leçon 19 : « jusqu'au Ier siècle av. J.-C. les Nabatéens dominaient les routes du commerce », fin de l'autonomie en 105. Aide-mémoire : עבדת fondée au IIIe siècle av. J.-C. comme station de la route. **La fiche ne garde que le IVe siècle av. J.-C. et la déviation de la route après l'annexion, sans année.**
+- **Le nombre d'onagres.** Dans la brochure, la phrase est coupée (« מגיע עתה כעבור 20 שנה ») ; elle donne ensuite environ 100 pour tout le Néguev. **Non publié.**
+
+Non repris non plus : la préhistoire et ses dates, les âges du bronze, David et Salomon (« השלטון הישראלי בנגב התבסס בימי המלך דוד », affirmation de la brochure seule), l'époque byzantine, la conquête arabe, le Mandat et l'opération עובדה, la liste des animaux par origine, גן לאומי צבעי מכתש רמון, בורות לוץ, בור חמת, קרני רמון, הר גמל, la réserve de ciel étoilé (2017), les campings, les horaires du centre et les téléphones.
+
+### Carte et conditions pratiques
+
+- Point de référence : 30.57861, 34.81778 — [Makhtesh Ramon](https://en.wikipedia.org/wiki/Makhtesh_Ramon), lu le 12 décembre 2026 par l'outil de lecture web sur une copie de la page datée du 9 novembre 2026. C'est aussi le point déjà enregistré dans le jeu (calque de géologie). Le makhtesh est très long : ce point n'est ni le centre des visiteurs, ni une entrée, ni un parking. (La page de Wikipédia en hébreu n'a pas pu être ouverte.)
+- Région : « הנגב הדרומי », comme עבדת et עין עבדת (la brochure parle de « הר הנגב »). Le classement automatique « חיפה והכרמל » est corrigé dans `content/rtg/corrections.json`. À dire si Lionel préfère un autre rangement.
+- [Page du centre des visiteurs](https://www.parks.org.il/reserve-park/ramon-mm/) lue le 12 décembre 2026 par l'outil de lecture web (lecture de machine, copie du 11 décembre) : visite du centre sur inscription à l'avance, dernier départ une heure avant la fermeture, chiens interdits, accessibilité, accès par la route 40. La fiche le reprend, avec les règles de la brochure (carte, cinq litres d'eau par personne et par jour, crues, sentiers balisés, fossiles, feu et nuit seulement dans les campings autorisés). **Ni horaire ni tarif dans la fiche** (la brochure et la page en donnent).
+
+### Vérifications
+
+- Tests רט״ג : 64 sur 64 (`node --test tests/rtg-*.test.mjs`), dont un nouveau test pour ce lieu. Compteurs : 44 lieux, 57 documents associés, 53 fichiers de faits, 304 exercices, 102 documents prioritaires ; 4 sélections dans le Néguev sud (3 avant) ; 50 lieux dans le calque de la carte (inchangé) ; 193 documents reliés au jeu (194 avant).
+- `npm test` : 275 réussis, 53 en échec, qui demandent un serveur PostgreSQL, absent de la session : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte relu), onglet guide (texte relu), onglet d'entraînement (écran d'accueil, texte seulement). Pas de défilement horizontal, aucune erreur JavaScript de page (seulement des fonds de carte refusés par le proxy). Une première rédaction (« עד 9 קילומטרים ») était prise pour une date par l'encadré des dates : reformulée (« עד כדי 9 », les mots de la brochure). Les questions n'ont pas été jouées à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle : le reste de la brochure n'est pas contrôlé, et la carte de la page 2 n'a pas été lue en détail. Les documents du cours ont été lus en texte seulement, et plusieurs n'ont pas été ouverts. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
+## 12 décembre 2026, 3e passage — מנזר אבתימיוס
+
+Passage automatique du 12 décembre 2026, vers 11 h 30 UTC. La PR #179 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **מנזר אבתימיוס (ח׳אן אלאחמר)**, brochure en hébreu `7dc9a6404a54` (2 pages) : la page 1 porte le plan du monastère avec sa légende (huit numéros), la vie d'אבתימיוס, l'histoire du monastère et la description des vestiges ; la page 2 porte la suite sur l'eau, le chapitre « נזירות מדבר יהודה », les consignes de sécurité et la couverture. **C'est la source de la fiche.**
+- **À savoir sur la source.** La brochure est celle que רשות הטבע והגנים donne sur la page officielle du lieu (« מנזר אותימיוס ») ; mais, d'après sa page 2, elle a été **éditée par קצין מטה ארכיאולוגיה (המינהל האזרחי לאזור יהודה ושומרון)**, comme d'autres « דפדפות יו״ש ». Si Lionel ne veut pas de ces brochures comme source, il suffit de le dire.
+- Le nom : « אבתימיוס » dans la brochure, « אותימיוס » sur le site de רט״ג et dans la leçon 20 du cours. La fiche garde l'orthographe de la brochure.
+- **Pas de lieu du jeu pour ce monastère** dans la carte d'examen : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (le calque reste à 50 lieux). Le document n'avait aucun lien automatique : 193 documents reliés au jeu, inchangé.
+- Aucune autre édition de cette brochure dans la bibliothèque.
+
+### Comment la source a été lue
+
+- `static.parks.org.il` reste refusé par le proxy de la session. PDF lu : la **copie de la brochure rangée dans la bibliothèque RTG du Drive** (`דפדפת מנזר אבתימיוס_7dc9a6.pdf`, 2 979 554 octets, 2 pages), téléchargée par le connecteur Drive ; **son SHA-256 est celui de l'inventaire**. Elle n'a pas été retéléchargée depuis parks.org.il aujourd'hui ; le workflow `rtg-text-out` n'a pas servi et `tools/rtg/text_out_ids.txt` n'a pas été modifié.
+- **Le PDF est un scan : il n'a pas de couche de texte.** Les deux pages ont été rendues en images (200 points par pouce) et **tous les blocs de texte ont été lus à l'écran, en agrandissement** : les deux colonnes de la page 1, la légende du plan, les trois colonnes de la page 2. **Le plan du monastère n'a été vu qu'en vue d'ensemble.**
+- Pour le contrôle par script, le texte a été tiré des images par reconnaissance de caractères (tesseract, hébreu). Chaque citation figure telle quelle dans ce texte, sur sa page. Deux noms de stations aussi ; le troisième, « שער הכניסה », **n'est contrôlé que sur l'image** (la reconnaissance abîme sa première lettre, collée au numéro cerclé). Méthode notée `manual_read_of_rendered_official_pdf`.
+- Nombres publiés, tous relus sur l'image de la page : 377, 405, 428, 473, 7 mai 482, trois ans, 660, 1106–1108, XIIe et XIIIe siècles (écrits « יב׳ » et « יג׳ » dans la brochure), 65 × 54 m, trois voûtes, 4 citernes, six jours, 330, début du Ve siècle, deux voûtes en berceau.
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| Le monastère porte le nom du moine arménien אבתימיוס, l'un des pères du monachisme du désert de Judée à l'époque byzantine ; né en Arménie en 377, arrivé dans le pays en 405 ; avec d'autres moines, plusieurs monastères, dont un cénobe sur les falaises de נחל אוג (דיר מוכליך) ; en 428, une laure ici, à מישור אדומים ; mort en 473, enterré au monastère | 1 | « כאן, במישור אדומים, מנזר מתבודדים (לאורה) והתגורר במקום יחד עם » |
+| Ses disciples : מארטיריוס (monastère à son nom, aujourd'hui au centre de מעלה אדומים) et אליאס (monastère à Jéricho), tous deux plus tard patriarches de Jérusalem ; le 7 mai 482, la laure devient un cénobe ; les os d'אבתימיוס sont transférés dans la crypte ; trois ans de travaux ; « חיי אבתימיוס » de קירילוס מסקיתופוליס ; **selon קירילוס**, des morceaux de « la vraie croix » étaient gardés dans l'église | 1 | « הפך המנזר של אבתימיוס ממנזר מתבודדים » |
+| Le monastère continue après la conquête arabe ; **sans doute** touché par un séisme en 660, puis restauré ; actif jusque vers les croisades ; l'higoumène russe Daniel (1106–1108) le dit ruiné et abandonné ; restauré par les Croisés au XIIe siècle ; khan à partir du XIIIe siècle, abandonné à l'époque ottomane | 1 | « המנזר שוקם והמשיך לשמש כמנזר נוצרי פעיל עד סמוך למסעי הצלב » |
+| Les vestiges : grand monastère (65 × 54 m) entouré d'un mur, entrée au nord ; cour dallée ; au sud, **sans doute** une hôtellerie de pèlerins ; au sud-est, l'église, bâtie sur trois voûtes ; l'église byzantine n'est pas conservée (dernier état : époques arabe et croisée) ; crypte au centre, où אבתימיוס est **sans doute** enterré ; l'eau, condition de vie des monastères du désert ; 4 citernes géantes | 1 | « שהוקמה על שלושה קמרונות בכדי להגביה » |
+| Le monachisme du désert de Judée : le nord du désert, « מדבר ירושלים », devient un centre ; la laure (« שביל » : six jours seul, réunion une fois par semaine, en général le dimanche) et le cénobe (vie commune, discipline) ; חריטון fonde פארן en 330 **selon la brochure** ; au début du Ve siècle, l'arrivée d'אבתימיוס renforce le mouvement | 2 | « מנזר מסוג זה נקרא לאורה (שביל) » |
+| Conseil : la plus grande citerne, à l'est (deux voûtes en berceau parallèles ; bassin de décantation et canaux au nord) ; **il semble** qu'une « אנטיליה » (roue tournée par une bête, chaîne de seaux de terre cuite) montait l'eau vers le bassin du sud ; consignes : ne pas abîmer ni graver les vestiges, ne rien ramasser, rester sur les sentiers | 2 | « קמרונות חביתיים המקבילים זה » |
+
+Stations (numéros de la légende du plan, page 1) : 2 שער הכניסה ; 6 הכנסייה ; 8 מאגר המים התת קרקעי. Les trois exercices s'appuient sur le repère 1, puis les repères 2 et 5, puis les repères 3 et 4.
+
+### Comparaison avec le cours (Drive)
+
+Trois documents du cours lus dans le Drive (texte seulement) : la leçon 20 (`20260824 שיעור 20 תקופה רומית מאוחרת ביזנטית.docx`, chapitre « נזירות »), l'enregistrement « נצרות – קהילות נוצריות » (`20261010 …docx`) et le texte de guidage `180-16- נחל פרת.docx`. Relus aussi, les contenus du cours déjà dans le dépôt (questions de רישוי sur le christianisme, questions du campus sur l'époque byzantine, aide-mémoire sur נחל פרת). **Non ouverts** : trois gros documents « התקופה הרומית התיכונה והמאוחרת » (plus d'un Mo chacun), « הר שאול.docx » et un fichier de questions. **Aucun document du cours ne porte sur le monastère lui-même.**
+
+Ils concordent avec la fiche : אותימיוס, l'un des pères du monachisme du désert de Judée, au Ve siècle ; ses vestiges à מישור אדומים, monastère qui n'est plus actif ; מרטיריוס à מעלה אדומים ; la laure (isolement la semaine, prière commune le dimanche) et le cénobe (vie commune) ; חריטון à עין פרת en 330 (« לפי המסורת » dans l'aide-mémoire).
+
+**Écartés parce que la brochure se contredit elle-même — à trancher par Lionel :**
+
+- **Le début des fouilles.** Page 1 : en 1928, par le chercheur צ׳יטי (D. J. Chitty). Page 2 : « בשנות השבעים ». **Aucune date de fouille n'est publiée.**
+- **Le siècle des conquêtes.** Page 1 : la conquête arabe « באמצע המאה ה־ז׳ ». Page 2 : la conquête par les Perses puis par les musulmans « בתחילת המאה ה־ו׳ ». La fiche écrit « אחרי הכיבוש הערבי », sans siècle.
+- **L'âge d'אבתימיוס.** La brochure écrit qu'il arrive « בן 29 » et meurt « בגיל 97 » ; avec ses propres années (377, 405, 473), on trouve 28 et 96. **La fiche donne les années, pas les âges.**
+
+À savoir aussi : la page de Wikipédia en anglais (d'où vient le point de la carte) date la fondation de la laure de 420 ; la brochure et la carte des antiquités du jeu disent 428. La fiche garde 428, « לפי העלון ».
+
+Non repris non plus : הילאריון et l'année 329 (« les premiers monastères du pays », affirmation de la brochure seule), les ermites et le mot « הרמיטאז׳ », la liste des autres monastères (מר סבא, גראסימוס, סנט ג׳ורג׳), תיאודוסיוס et סבאס, l'impératrice אבדוקיה, Justinien et la lutte contre les Samaritains, les noms des auteurs et de ceux qui ont payé les travaux.
+
+### Carte et conditions pratiques
+
+- Point de référence : 31.79222, 35.33611 — [Monastery of Euthymius](https://en.wikipedia.org/wiki/Monastery_of_Euthymius), lu le 12 décembre 2026 par l'outil de lecture web sur une copie de la page datée du 4 septembre 2026. Le calque des antiquités du jeu a un point tout proche (31.79225, 35.33629, OpenStreetMap). Ce n'est ni l'entrée ni le parking.
+- Région : « מדבר יהודה וים המלח » (la brochure range le monastère parmi ceux du désert de Judée, à מישור אדומים). Le classement automatique « כלל ארצי או סיווג לבדיקה » est corrigé dans `content/rtg/corrections.json`.
+- [Page officielle du lieu](https://www.parks.org.il/reserve-park/%d7%9e%d7%a0%d7%96%d7%a8-%d7%90%d7%95%d7%aa%d7%99%d7%9e%d7%99%d7%95%d7%a1/) lue le 12 décembre 2026 par l'outil de lecture web (lecture de machine ; la page se dit mise à jour le 22 mars 2026) : ouvert seulement sur rendez-vous, pour des groupes de 30 personnes ou plus, à réserver au moins 48 heures avant ; chiens admis en laisse et muselés ; pas de feu ; accessibilité ; accès par la route 1 (feu de מישור אדומים, vers la zone industrielle). La fiche le reprend, avec les consignes de la brochure. **Ni horaire, ni tarif, ni téléphone dans la fiche.**
+
+### Vérifications
+
+- Tests רט״ג : 65 sur 65 (`node --test tests/rtg-*.test.mjs`), dont un nouveau test pour ce lieu. Compteurs : 45 lieux, 58 documents associés, 54 fichiers de faits, 307 exercices, 102 documents prioritaires ; 3 sélections dans le désert de Judée (2 avant) ; 50 lieux dans le calque de la carte (inchangé) ; 193 documents reliés au jeu (inchangé).
+- `npm test` : 275 réussis, 53 en échec, qui demandent un serveur PostgreSQL, absent de la session : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; 24 contrôles réussis, les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main`.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide (texte relu), écran d'accueil de l'entraînement (vu en capture). Pas de défilement horizontal, aucune erreur JavaScript de page (seulement des fonds de carte refusés par le proxy). L'encadré des dates ne prend aucune mesure pour une date. Les questions n'ont pas été jouées à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle : le reste de la brochure n'est pas contrôlé, et le plan n'a pas été lu en détail. Le contrôle des citations par script repose sur une reconnaissance de caractères, pas sur un texte d'origine. Les documents du cours ont été lus en texte seulement, et plusieurs n'ont pas été ouverts. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
+## 12 décembre 2026, 4e passage — עין פרת
+
+Passage automatique du 12 décembre 2026, vers 12 h 40 UTC. La PR #179 est ouverte : le lieu y est ajouté.
+
+### Choix du lieu
+
+- La carte est épuisée ; ce passage suit l'ordre de `priorityDocuments`. Le suivant était **שמורת טבע עין פרת**, brochure en hébreu `ff33a1e19a72` (2 pages, « ברוכים הבאים לשמורת טבע עין פרת ») : la page 1 porte l'introduction, l'eau du נחל, les vestiges, la végétation, les autres sentiers, les règles et les heures ; la page 2 porte les animaux, les monastères, l'accès et les trois parcours. **C'est la source de la fiche.**
+- **Pas de lieu du jeu pour עין פרת** dans la carte d'examen : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (le calque reste à 50 lieux).
+- **Un lien automatique retiré.** La brochure était rattachée au lieu « קומראן » de la carte, parce qu'elle cite « פארק (גן לאומי) קומראן » dans sa liste « אתרים נוספים בקרבת מקום ». Ce n'est pas une source sur Qumran : le lien est retiré dans `content/rtg/corrections.json` (192 documents reliés au jeu, 193 avant). La fiche de Qumran n'est pas touchée.
+- L'édition anglaise (`75634f93b441`) et le plan de toute la réserve de נחל פרת (`4f493ca84e2d`, page « ואדי קלט » du site) ne sont pas des sources de la fiche.
+
+### Comment la source a été lue
+
+- Aucune copie de la brochure dans le Drive : ni dans la bibliothèque RTG (elle n'est que dans `RTG_Partie_11_sur_14.zip`), ni dans le Drive du cours (recherches par titre : « עין פרת », « נחל פרת », « פרת », « קלט », « ff33a1 »). Moyen utilisé : **le workflow `rtg-text-out`** (`tools/rtg/text_out_ids.txt` = `ff33a1e19a72`, exécution 48973905545). Il a téléchargé le PDF depuis parks.org.il aujourd'hui (1 929 277 octets, 2 pages) et ne l'accepte que si **son SHA-256 est celui de l'inventaire** : c'est le cas.
+- **Lu en texte extrait seulement, pas en image.** Le PDF gardé par le workflow n'est pas téléchargeable depuis la session (stockage refusé par le proxy). Trois formes du texte ont été lues : le texte brut, le texte rangé par position des lettres, et ce même texte par blocs. **Le plan de la réserve et les photos n'ont pas été vus.** Le texte est de l'hébreu normal ; seuls les nombres changent de place dans le texte brut. Méthode notée `manual_read_of_extracted_official_pdf_text`.
+- Chaque citation figure dans le texte brut de sa page et dans le texte par blocs (contrôle par script), les trois noms de stations aussi. Nombres publiés, tous retrouvés dans les deux formes : 28 km, 770 m, 395 m, environ 1 500 m³ par jour, 1970, IIe siècle avant l'ère commune, 1919, Josué 18, 23, IVe siècle, 330, 614, années 1990, environ 500 m.
+- Deux limites de lecture. La phrase sur les moines qui se retrouvent « בימי שבת וראשון » finit en bas d'une colonne, et le mot « לתפילה » ouvre le bloc suivant : le raccord est fait d'après le texte, sans voir la page. Les versets de Jérémie (13, 3–5) en tête de brochure sortent abîmés (voyelles) : la fiche les décrit, elle ne les cite pas.
+- La brochure porte la mention « 3.18 » (sans doute mars 2018).
+
+### Sélection publiée
+
+| Élément | Page | Citation qui le prouve |
+| --- | --- | --- |
+| עין פרת (עין פארה), la plus grande des trois sources principales, qui coulent toute l'année ; elle donne son nom au נחל ; les deux autres : עין מבוע et עין קלט ; trois tronçons aux noms arabes (ואדי פארה, ואדי פוואר, ואדי אל־קלט) ; le נחל traverse le nord du désert de Judée, de Jérusalem à Jéricho, sur 28 km, de 770 m au-dessus de la mer à 395 m au-dessous ; canyons et falaises dans le calcaire ; les versets de Jérémie 13 en tête de brochure | 1 | « נחל פרת זורם לכל רוחבו של צפון מדבר יהודה, מירושלים ליריחו » |
+| Pourquoi les sources sont abondantes : la pluie des monts de Judée s'infiltre et coule vers l'est depuis la ligne de partage des eaux (נווה אילן – רמת רזיאל) ; l'eau sort là où la suite des couches est coupée ; עין פרת jaillit dans un bassin naturel, environ 1 500 m³ par jour ; plus bas, עין מבוע (עין פוואר) et עין קלט ; végétation d'eau, poissons, mollusques | 1 | « עין פרת נובע אל תוך בריכה טבעית בסלע » |
+| L'ouvrage d'eau des Britanniques : pompage, bassins de décantation et de filtrage, pompe électrique vers Jérusalem (nord et est de la ville) ; arrêt du pompage en 1970, quand Jérusalem-Est reçoit l'eau des sources du Yarkon ; restes des stations de pompage et du tuyau ; la station centrale, rénovée, abrite les bureaux de la réserve **selon la brochure** ; le bois d'eucalyptus planté par les Britanniques | 1 | « בנו הבריטים. הם שאבו את מי המעיינות, העבירו אותם בסדרה » |
+| Les vestiges : aqueduc en éléments de pierre taillée, de l'époque hasmonéenne (IIe siècle avant l'ère commune), vers les « ארמונות החורף » des Hasmonéens près de Jéricho ; utilisé aux époques romaine et byzantine ; au VIIe siècle, un large conduit en tuyaux de terre cuite sur ses fondations ; en 1919, un aqueduc en béton de la famille אל־חוסייני ; le tell חורבת פארה (Bronze ancien : tessons, grande muraille, zone de tombes) ; **il a été proposé** d'y voir « הפרה » de Benjamin (Josué 18, 23) ; moulins à eau | 1 | « אמת מים הבנויה מחוליות אבן מסותתות, שנבנתה בתקופה » |
+| Les monastères : ce qui attire les moines (Jérusalem toute proche, grottes près des sources, forteresses abandonnées) ; des ermites isolés à la vie commune ; מנזר פארן, « ראשון המנזרים של מדבר יהודה » ; חריטון, né en Asie Mineure, pèlerin au début du IVe siècle ; **selon la tradition chrétienne**, les brigands, la grotte, le serpent et le vin ; fondé en 330 **selon la brochure** ; réunion le samedi et le dimanche ; les Perses en 614 ; l'Église russe ; abandon dans les années 1980 ; le moine אנופרי dans les années 1990 | 2 | « ייסד אותו הנזיר המפורסם חריטון, שהקים עוד שני מנזרים באזור » |
+| Conseil : le parcours court en boucle vers le monastère et la source (environ 500 m, une demi-heure à une heure) : sentier bleu, station de pompage rénovée, escalier du monastère (visite sur rendez-vous), aqueduc de terre cuite et moulin, « מערת השבר », « מערת הענבל », puis עין פרת, source la plus haute, limite ouest de la zone ouverte ; règles : grottes interdites (tiques), ne pas boire l'eau, pêche interdite, sentiers seulement, pas de feu | 2 | « הגענו אל עין פרת, הנביעה העליונה בנחל » |
+
+Stations (parcours court, page 2 ; elles ne sont pas numérotées dans la brochure) : בית המשאבות ; מנזר פארן ; עין פרת. Les trois exercices s'appuient sur le repère 1, puis les repères 2, 3 et 4, puis le repère 5 et le conseil.
+
+### Comparaison avec le cours (Drive)
+
+Lu dans le Drive (texte seulement) : le texte de guidage `180-16- נחל פרת.docx`. Relus aussi, les contenus du cours déjà dans le dépôt : l'aide-mémoire sur עין פארה (`content/ezer/out/out-4.json`, `ez093`), le récit de route du סיור des monts de Judée (`content/exam/jerusalem_hills.src.json`), les questions de רישוי sur le christianisme. **Non rouverts à ce passage** : la leçon 20 (lue au passage précédent pour מנזר אבתימיוס) et les gros documents sur l'époque byzantine.
+
+Ils concordent avec la fiche : les trois sources (עין פארה, עין פואר, עין קלט) ; l'eau qui s'infiltre dans les monts de Judée et ressort ici ; l'aqueduc hasmonéen en éléments de pierre, vers la région de Jéricho ; la station de pompage des Britanniques pour monter l'eau à Jérusalem, aujourd'hui entrée de la réserve ; les restes d'un moulin ; חירבת פארה ; חריטון en 330 (« לפי המסורת » dans l'aide-mémoire) ; la laure de פארן (seuls la semaine, ensemble à la fin de la semaine).
+
+**Écarté parce que les documents du cours ne sont pas d'accord entre eux — à trancher par Lionel :**
+
+- **L'année du début du pompage vers Jérusalem.** La brochure : « משנת 1927 ». Le récit de route du סיור : עין פרת 1927, עין פואר 1931. Le résumé de l'enregistrement du même סיור : 1926–1928 (contradiction déjà notée dans `jerusalem_hills.src.json`). **La fiche dit que les Britanniques ont construit l'ouvrage, sans année de début** ; elle garde 1970 pour l'arrêt.
+
+À savoir aussi :
+
+- Le texte de guidage du cours dit que מנזר פארן fut « המנזר הראשון בעולם » en laure ; la brochure dit « ראשון המנזרים של מדבר יהודה ». La fiche reprend les mots de la brochure.
+- La page de Wikipédia en anglais sur Wadi Qelt date la laure de la fin du IIIe siècle ; la brochure, celle de מנזר אבתימיוס et le cours disent 330. La fiche garde 330, « לפי העלון ».
+- « במאה השביעית » (le conduit de terre cuite) : la brochure ne précise pas l'ère ; la fiche non plus.
+
+Non repris non plus : l'idée que le lieu soit אפרת, près de la « מצבת קבורת רחל » (« קובור בני איסראיל ») — la phrase de la brochure n'est pas claire, alors que le cours en parle ; le tracé de l'aqueduc de 1919 ; le nombre de moines qui vivent aujourd'hui au monastère, leur mode de vie et la tombe de חריטון (état de 2018, qui peut avoir changé) ; les chapitres sur les plantes et les animaux ; le parcours long vers תל פארה (חורבת אבו־עוס, בריכת התמר, « מתקן פארשל ») ; les autres sentiers ; l'accès ; les heures et les téléphones.
+
+### Carte et conditions pratiques
+
+- Point de référence : 31.83391, 35.30138 — **la source עין פרת dans OpenStreetMap** (nœud 6575574085, avec l'étiquette Wikidata Q66023141), tel qu'il est déjà dans le calque « רחצה » du jeu (`public/swim/swim.json`). Lu dans le fichier du jeu ; la page d'OpenStreetMap n'est pas accessible depuis la session. Les pages de Wikipédia lues aujourd'hui (« Ein Farah », « Wadi Qelt », en anglais) ne donnent pas de coordonnées, et les pages en hébreu n'ont pas pu être ouvertes. **Nouveau : `www.openstreetmap.org` est ajouté à la liste des sources de coordonnées admises dans `tests/rtg-sites.test.mjs`** (elle n'avait que Wikipédia, עמוד ענן et la מועצה de עמק חפר). À dire si Lionel préfère une autre source. Ce n'est ni l'entrée ni le parking : c'est la source, au bout ouest de la zone ouverte.
+- Région : « מדבר יהודה וים המלח » (la brochure : le נחל traverse le nord du désert de Judée). Le classement automatique « מישור החוף » est corrigé dans `content/rtg/corrections.json`.
+- [Page officielle du lieu](https://www.parks.org.il/reserve-park/%d7%a9%d7%9e%d7%95%d7%a8%d7%aa-%d7%98%d7%91%d7%a2-%d7%a0%d7%97%d7%9c-%d7%a4%d7%a8%d7%aa-%d7%a2%d7%99%d7%9f-%d7%a4%d7%a8%d7%aa/) lue le 12 décembre 2026 par l'outil de lecture web (lecture de machine) : depuis le 1er janvier 2026, entrée sur inscription préalable seulement ; entrée par le village de עלמון (ענתות) ; chiens en laisse et muselés ; ni feu ni barbecue (un réchaud pour l'eau du café, près des bancs du bois seulement) ; baignade des pieds aux endroits permis, pas de maître-nageur à בריכת התמר (1,2 m) ; parcours fermés les jours de forte chaleur ou de risque de crue ; accessibilité ; **des sentiers fermés plus bas dans le נחל (vers עין מבוע et עין קלט) à cause d'une pollution de l'eau** — la fiche renvoie à la page officielle pour le détail ; visite de מנזר פארן sur rendez-vous seulement, tenue correcte. La fiche le reprend, avec les règles de la brochure. **Ni horaire, ni tarif, ni téléphone dans la fiche.**
+
+### Vérifications
+
+- Tests רט״ג : 66 sur 66 (`node --test tests/rtg-*.test.mjs`), dont un nouveau test pour ce lieu. Compteurs : 46 lieux, 59 documents associés, 55 fichiers de faits, 310 exercices, 102 documents prioritaires ; 4 sélections dans le désert de Judée (3 avant) ; 50 lieux dans le calque de la carte (inchangé) ; 192 documents reliés au jeu (193 avant : le lien vers Qumran est retiré).
+- `npm test` : 275 réussis, 53 en échec, qui demandent un serveur PostgreSQL, absent de la session : **non exécutés ici**.
+- `tests/rtg-browser.mjs` : relancé ; les 2 échecs connus (« lien officiel » et « nouvel onglet » sur la fiche d'un guide) sont toujours là, les mêmes que sur `main` ; le reste réussit.
+- Navigateur (Chromium, 390×844) : fiche du lieu, onglet résumé (haut de page vu en capture, texte entier relu), onglet guide et écran d'entraînement (texte relu). Pas de défilement horizontal, aucune erreur JavaScript de page (seulement des fonds de carte refusés par le proxy). L'encadré des dates ne reconnaît pas « לפסה״נ » : la fiche écrit « לפני הספירה » pour que le IIe siècle ne s'affiche pas sans son ère. Les questions n'ont pas été jouées à l'écran. **Pas vérifié sur un vrai téléphone.**
+- Fichiers publics régénérés par `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs`. Aucun JS ni CSS modifié. Aucun SQL, aucun accès à Supabase.
+
+### Limites
+
+Sélection partielle : le reste de la brochure n'est pas contrôlé. **La brochure n'a été lue qu'en texte extrait** : ni la mise en page, ni le plan, ni les photos n'ont été vus. La brochure date sans doute de 2018. Un seul document du cours a été relu dans le Drive à ce passage. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
@@ -852,8 +1677,8 @@ Sélection partielle, lue sur du texte extrait **et converti depuis une ancienne
 
 **La carte est épuisée** : sur 46 lieux, 24 ont leur propre fiche, 22 sont écartés (dont מערת המכפלה, sous lequel la carte affiche la fiche de תל חברון). Aucun ne reste à examiner.
 
-Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait), חורשת טל (fait ; son plan de camping écarté), ירקון (fait : fiche sur תל אפק, distincte de מקורות הירקון). Dans l'ordre, ensuite : כורזים (`f5e93e7c2977`), מגידו (`f2c2f399a654`), מעיין חרוד, עין חמד, עין עבדת, קומראן (`a5740160b045`), שבטה, תל חצור, תל ערד, puis les suivantes. Celles dont l'inventaire a un `driveId` (מגידו, עין חמד, קומראן, מכתש רמון, מנזר אותימיוס…) peuvent être vues en image ; les autres ne sont que dans les archives zip du Drive : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement ; les annotations d'une exécution se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`).
+Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait), חורשת טל (fait ; son plan de camping écarté), ירקון (fait : fiche sur תל אפק, distincte de מקורות הירקון). Faits le 9 décembre : כורזים, תל מגידו, מעיין חרוד, עין חמד, עין עבדת, קומראן. Faits le 10 décembre : שבטה, תל חצור. Faits le 12 décembre : תל ערד, מכתש רמון, מנזר אבתימיוס, עין פרת. Dans l'ordre, ensuite : יער יהודיה (`331a9d546a1e`), כוכב הירדן (`0a26bd209faa`), puis les suivantes. Il reste 14 brochures en hébreu sans fiche dans la liste : 2 documents écartés (בטיחה et le plan de חורשת טל), 2 brochures de lieux qui ont déjà leur fiche (אפולוניה, בית גוברין) et 10 lieux nouveaux (יער יהודיה, כוכב הירדן, נחל המערות, נחל שניר, עיינות צוקים, נחל אל־על, נחל גילבון, נחל עיון, עין אפק, אבטח). Aucune de ces dix n'a de `driveId` dans l'inventaire : elles ne sont que dans les archives zip du Drive : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement ; les annotations d'une exécution se lisent par `gh api repos/…/check-runs/<id de la tâche emit>/annotations`).
 
-**Texte déjà sorti pour le suivant** (exécution 48117847871 du 8 décembre, SHA-256 de l'inventaire) : כורזים, tâche `emit` 147660352530 (2 pages, 595 045 octets).
+**Pour le suivant (יער יהודיה, `331a9d546a1e`)** : pas de copie séparée dans la bibliothèque RTG du Drive (seulement dans `RTG_Partie_12_sur_14.zip`). **Chercher d'abord la brochure dans le Drive du cours** (recherche par titre : « יהודיה », « yahudiya », « 331a9d ») et comparer son SHA-256 à l'inventaire. Sinon : `tools/rtg/text_out_ids.txt` + `rtg-text-out.yml` (texte seulement ; fait pour עין פרת le 12 décembre : le texte sort en hébreu normal, les nombres se vérifient dans la lecture par position ; l'artefact `rtg-pdf` de l'exécution n'est pas téléchargeable depuis la session). Attention, `quality` 0,21 et `visualOrder` dans l'inventaire, et le lieu n'est pas identifié (« לא זוהה — לבדיקה ») : vérifier le titre en page 1. L'encadré des dates de la fiche ne reconnaît pas « לפסה״נ » : écrire « לפני הספירה » ou « לפנה״ס ». Le connecteur Drive enregistre le PDF tel quel dans un fichier de la session (pas de base64 à décoder). Quand une édition anglaise de la même brochure a une copie dans le Drive, le connecteur Drive en donne le texte : utile pour recouper les nombres. L'outil de lecture web refuse une adresse que personne n'a donnée, mais ouvre la page du parc quand une recherche web limitée à parks.org.il l'a renvoyée (fait pour תל ערד et מנזר אבתימיוס). Les morceaux `rtgtext` des annotations se recollent dans l'ordre de leur dernier numéro, puis base64 et gzip. **Pour un PDF scanné** (statut `ocr` dans l'inventaire, comme מנזר אבתימיוס) : rendre les pages à 200 points par pouce, découper par colonne, lire à l'écran, et passer `tesseract -l heb --psm 6` sur chaque colonne pour le contrôle des citations.
 
 **Brochures en ancienne police** (comme ירקון, `quality` proche de 0 dans l'inventaire) : le texte extrait n'est pas de l'hébreu normal. Conversion utilisée au 6e passage du 8 décembre : chaque signe est lu comme un octet MacRoman ; les octets E0 à FA sont les lettres א à ת ; U+E0F0 est la lettre נ ; les octets A0 à BF sont les signes ASCII correspondants (octet moins 0x80 : chiffres, ponctuation, parenthèses inversées). Le texte brut a ses lignes à l'envers et ses nombres à l'endroit ; la lecture par position (`vis`) a ses mots à l'endroit et ses nombres à l'envers. Vérifier chaque nombre dans les deux. L'outil de lecture web demande parfois une autorisation que personne ne peut donner pendant un passage automatique : ne pas compter dessus.

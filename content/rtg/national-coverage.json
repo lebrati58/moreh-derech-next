@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 34,
+    "groups": 46,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 47,
-    "sourceCheckedCoordinates": 34,
+    "associatedDocuments": 59,
+    "sourceCheckedCoordinates": 46,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 33,
+    "selectedPassagesChecked": 45,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 34,
+      "brochure": 46,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -60,26 +60,26 @@
       {
         "id": "jerusalem_hills",
         "label": "הרי ירושלים וסובב ירושלים",
-        "groups": 3,
-        "sourceCheckedCoordinates": 3,
+        "groups": 4,
+        "sourceCheckedCoordinates": 4,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 3
+        "selectedPassagesChecked": 4
       },
       {
         "id": "judean_desert",
         "label": "מדבר יהודה וים המלח",
-        "groups": 1,
-        "sourceCheckedCoordinates": 1,
+        "groups": 4,
+        "sourceCheckedCoordinates": 4,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 1
+        "selectedPassagesChecked": 4
       },
       {
         "id": "negev",
         "label": "הנגב הצפוני",
-        "groups": 3,
-        "sourceCheckedCoordinates": 3,
+        "groups": 4,
+        "sourceCheckedCoordinates": 4,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 3
+        "selectedPassagesChecked": 4
       },
       {
         "id": "judea_samaria",
@@ -100,10 +100,10 @@
       {
         "id": "valleys",
         "label": "העמקים, הגלבוע ובית שאן",
-        "groups": 2,
-        "sourceCheckedCoordinates": 2,
+        "groups": 4,
+        "sourceCheckedCoordinates": 4,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 2
+        "selectedPassagesChecked": 4
       },
       {
         "id": "lower_galilee",
@@ -116,10 +116,10 @@
       {
         "id": "upper_galilee",
         "label": "הגליל העליון והחולה",
-        "groups": 3,
-        "sourceCheckedCoordinates": 3,
+        "groups": 5,
+        "sourceCheckedCoordinates": 5,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 3
+        "selectedPassagesChecked": 5
       },
       {
         "id": "central",
@@ -132,10 +132,10 @@
       {
         "id": "negev_south",
         "label": "הנגב הדרומי",
-        "groups": 1,
-        "sourceCheckedCoordinates": 1,
+        "groups": 4,
+        "sourceCheckedCoordinates": 4,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 1
+        "selectedPassagesChecked": 4
       },
       {
         "id": "arava_eilat",
@@ -147,13 +147,13 @@
       }
     ]
   },
-  "catalogBuilt": "2026-12-08",
+  "catalogBuilt": "2026-12-12",
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 43,
-    "documentsLinkedToGame": 197,
-    "registryEntries": 48,
+    "documentsWithStructuredContent": 55,
+    "documentsLinkedToGame": 192,
+    "registryEntries": 50,
     "auditedSiteEntries": 0,
     "documentsByType": {
       "guide": 10,
@@ -183,11 +183,11 @@
     },
     "jerusalem": {
       "entries": 6,
-      "entriesWithProcessedDocuments": 0
+      "entriesWithProcessedDocuments": 1
     },
     "negev": {
-      "entries": 1,
-      "entriesWithProcessedDocuments": 1
+      "entries": 3,
+      "entriesWithProcessedDocuments": 3
     },
     "judea_samaria": {
       "entries": 4,
@@ -371,11 +371,6 @@
       "sourceDocumentIds": [
         "05006cbba25a",
         "7484daa8964e",
-        "f2c2f399a654",
-        "393d6fabdc5e",
-        "bafd94da80bd",
-        "cee6972fa1b0",
-        "f5307c696ee8",
         "bcc6e6a0ee55",
         "5fff06e8b1b5",
         "e342d66113d6",
@@ -429,7 +424,6 @@
       "region": "upper_galilee",
       "regionLabel": "הגליל העליון והחולה",
       "sourceDocumentIds": [
-        "f5e93e7c2977",
         "a4e274aabeaf",
         "a636abfd68ac"
       ],
@@ -756,12 +750,11 @@
       "region": "judean_desert",
       "regionLabel": "מדבר יהודה וים המלח",
       "sourceDocumentIds": [
+        "a5740160b045",
         "03b66af6bd03",
         "84d347146f52",
         "6e06ec1214cf",
-        "a5740160b045",
         "ef9051849be2",
-        "ff33a1e19a72",
         "5f16b8a71822",
         "76c910837228",
         "50dacfb2f4f6",
@@ -769,10 +762,11 @@
         "f9026a4ba12d"
       ],
       "processedDocumentIds": [
+        "a5740160b045",
         "03b66af6bd03"
       ],
-      "extractedItemsInLinkedDocuments": 21,
-      "questionsInLinkedDocuments": 10,
+      "extractedItemsInLinkedDocuments": 27,
+      "questionsInLinkedDocuments": 13,
       "coordinates": {
         "lat": 31.7419,
         "lon": 35.45994,
@@ -807,7 +801,6 @@
       "region": "golan_south",
       "regionLabel": "דרום רמת הגולן",
       "sourceDocumentIds": [
-        "f5e93e7c2977",
         "afa9c94e3d34"
       ],
       "processedDocumentIds": [],
@@ -847,6 +840,7 @@
       "region": "valleys",
       "regionLabel": "העמקים, הגלבוע ובית שאן",
       "sourceDocumentIds": [
+        "735fdb1dd8a1",
         "e60cb805a743",
         "ddc684d20674",
         "67b4cfa99ad3",
@@ -855,10 +849,11 @@
         "9c1c90b7978d"
       ],
       "processedDocumentIds": [
+        "735fdb1dd8a1",
         "e60cb805a743"
       ],
-      "extractedItemsInLinkedDocuments": 20,
-      "questionsInLinkedDocuments": 10,
+      "extractedItemsInLinkedDocuments": 26,
+      "questionsInLinkedDocuments": 13,
       "coordinates": {
         "lat": 32.54861,
         "lon": 35.35583,
@@ -1077,9 +1072,11 @@
       "sourceDocumentIds": [
         "a5740160b045"
       ],
-      "processedDocumentIds": [],
-      "extractedItemsInLinkedDocuments": 0,
-      "questionsInLinkedDocuments": 0,
+      "processedDocumentIds": [
+        "a5740160b045"
+      ],
+      "extractedItemsInLinkedDocuments": 6,
+      "questionsInLinkedDocuments": 3,
       "coordinates": {
         "lat": 31.77333,
         "lon": 35.20278,
@@ -1105,6 +1102,48 @@
       "coordinates": {
         "lat": 32.5,
         "lon": 34.89167,
+        "status": "existing_unverified"
+      },
+      "reviewStatus": "not_audited",
+      "note": "Document associations include mentions. Counts refer to full linked documents, not necessarily this site. No factual validation is inferred."
+    },
+    {
+      "key": "exam:negev:tel_arad_city",
+      "name": "תל ערד — העיר הכנענית מהברונזה הקדומה",
+      "region": "negev",
+      "regionLabel": "הנגב הצפוני",
+      "sourceDocumentIds": [
+        "cee6972fa1b0"
+      ],
+      "processedDocumentIds": [
+        "cee6972fa1b0"
+      ],
+      "extractedItemsInLinkedDocuments": 6,
+      "questionsInLinkedDocuments": 3,
+      "coordinates": {
+        "lat": 31.28083,
+        "lon": 35.125,
+        "status": "existing_unverified"
+      },
+      "reviewStatus": "not_audited",
+      "note": "Document associations include mentions. Counts refer to full linked documents, not necessarily this site. No factual validation is inferred."
+    },
+    {
+      "key": "exam:negev:arad_fortress",
+      "name": "מצודת ערד — מבצר ממלכת יהודה מימי בית ראשון",
+      "region": "negev",
+      "regionLabel": "הנגב הצפוני",
+      "sourceDocumentIds": [
+        "cee6972fa1b0"
+      ],
+      "processedDocumentIds": [
+        "cee6972fa1b0"
+      ],
+      "extractedItemsInLinkedDocuments": 6,
+      "questionsInLinkedDocuments": 3,
+      "coordinates": {
+        "lat": 31.28083,
+        "lon": 35.125,
         "status": "existing_unverified"
       },
       "reviewStatus": "not_audited",
@@ -1626,7 +1665,7 @@
       "id": "f5e93e7c2977",
       "title": "דפדפת גן לאומי כורזים",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2021/02/כורזים-עברית.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1642,7 +1681,7 @@
       "id": "f2c2f399a654",
       "title": "דפדפת גן לאומי מגידו",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/04/megido.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1666,7 +1705,7 @@
       "id": "735fdb1dd8a1",
       "title": "דפדפת גן לאומי מעין חרוד",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2020/06/maayan-harod_heb.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1690,7 +1729,7 @@
       "id": "34c2f675a074",
       "title": "דפדפת גן לאומי עין חמד",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-20.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1698,7 +1737,7 @@
       "id": "393d6fabdc5e",
       "title": "דפדפת גן לאומי עין עבדת",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/03/en-Avedat.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1738,7 +1777,7 @@
       "id": "a5740160b045",
       "title": "דפדפת גן לאומי קומראן - עברית",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2021/11/Qumran-heb.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1762,7 +1801,7 @@
       "id": "4edafd6a2d48",
       "title": "דפדפת גן לאומי שבטה",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1778,7 +1817,7 @@
       "id": "bafd94da80bd",
       "title": "דפדפת גן לאומי תל חצור",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2022/12/chatzor-heb.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1786,7 +1825,7 @@
       "id": "cee6972fa1b0",
       "title": "דפדפת גן לאומי תל ערד",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/03/tel-arad.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1826,7 +1865,7 @@
       "id": "f5307c696ee8",
       "title": "דפדפת מכתש רמון",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/03/ramon.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1834,7 +1873,7 @@
       "id": "7dc9a6404a54",
       "title": "דפדפת מנזר אבתימיוס",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2021/12/דפדפת-מנזר-אבתימיוס.pdf",
       "reviewStatus": "not_audited"
     },
@@ -1842,7 +1881,7 @@
       "id": "ff33a1e19a72",
       "title": "דפדפת עין פרת",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2020/06/דפדפת-עין-פרת-עברית.pdf",
       "reviewStatus": "not_audited"
     },

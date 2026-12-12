@@ -905,7 +905,7 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Lieux écartés sans fiche (ni brochure ni guide de רט״ג dont ils sont le sujet) : חניון גבעתי, חורבת קיאפה, עין קשתות, בת שלמה.
 - Couverture du module : 27 lieux, 26 sélections partielles, 0 audit intégral ; 40/102 sources prioritaires. Carte : 24 lieux faits sur 46, 12 écartés, 10 restent.
 - Tests רט״ג : 47/47. `npm test` : 233 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
-### 7 décembre 2026 (5e passage) — 🌿 Fiche רט״ג : תל חברון (Claude, branche `claude/rtg-quotidien`, PR #165 non fusionnée)
+### 7 décembre 2026 (5e passage) — 🌿 Fiche רט״ג : תל חברון (Claude, branche `claude/rtg-quotidien`, PR #165 fusionnée le 8 décembre)
 - La PR #156 étant fusionnée, la branche repart de `main`.
 - **La carte רט״ג est épuisée** : les dix derniers lieux ont été examinés ; aucun n'a de brochure ou de guide de רט״ג dont il est le sujet (היכל הספר, מערת המכפלה, שער שכם, החומה הרחבה, טיילת ארמון הנציב, רמת רחל, סטלה מאריס, סוסיתא, זכרון יעקב, מעלה לבונה). Les passages suivants prennent les brochures en hébreu de `national-coverage.json`, dans l'ordre.
 - ✅ אתר ארכיאולוגי תל חברון (תל רומיידה) : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, copie Drive au SHA-256 de l'inventaire, **pages vues en image**). Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
@@ -913,7 +913,7 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - ⚠️ Le point de la carte (31.52509, 35.10222) vient de Wikidata, déjà dans le dépôt depuis le 25 novembre ; il n'a pas pu être relu aujourd'hui (Wikipédia en hébreu inaccessible). Jours d'ouverture non publiés : la brochure et la page officielle ne disent pas la même chose.
 - Couverture du module : 28 lieux, 27 sélections partielles, 0 audit intégral ; 41/102 sources prioritaires. Carte : 24 lieux avec leur propre fiche, 22 écartés, 0 restant.
 - Tests רט״ג : 48/48. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
-### 8 décembre 2026 (1er passage) — 🌿 Fiche רט״ג : בית שערים (Claude, branche `claude/rtg-quotidien`, PR #165 non fusionnée)
+### 8 décembre 2026 (1er passage) — 🌿 Fiche רט״ג : בית שערים (Claude, branche `claude/rtg-quotidien`, PR #165 fusionnée le 8 décembre)
 - ✅ גן לאומי בית שערים : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 8 décembre, SHA-256 de l'inventaire). **Lu sur le texte extrait seulement, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
 - 🗺️ La brochure est reliée à la main au lieu « בית שערים — הנקרופוליס » du jeu : le calque רט״ג de la carte passe de 46 à 47 lieux. À dire par Lionel si ce marqueur ne convient pas.
 - ⏳ Écarté, à trancher par Lionel : où la Mishna a été close (ציפורי selon la brochure, בית שערים selon le résumé du cours) ; comment Zaïd a découvert le site (brèche dans une grotte selon la brochure, chapiteau trouvé en creusant selon le cours) ; date du bloc de verre (IXe siècle selon la brochure, VIIe selon le cours).
@@ -921,7 +921,7 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Écarté sans fiche : « בטיחה פלאייר » (annonce d'une page, pas une brochure de visite).
 - Couverture du module : 29 lieux, 28 sélections partielles, 0 audit intégral ; 42/102 sources prioritaires.
 - Tests רט״ג : 49/49. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglet résumé). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
-### 8 décembre 2026 (2e passage) — 🌿 Fiche רט״ג : פארק הבשור (אשכול) (Claude, branche `claude/rtg-quotidien`, PR #165 non fusionnée)
+### 8 décembre 2026 (2e passage) — 🌿 Fiche רט״ג : פארק הבשור (אשכול) (Claude, branche `claude/rtg-quotidien`, PR #165 fusionnée le 8 décembre)
 - ✅ גן לאומי פארק הבשור (אשכול) : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 8 décembre, SHA-256 de l'inventaire). **Lu sur du texte extrait, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
 - 🔧 `tools/rtg/text_out.py` sort maintenant, à côté du texte brut inchangé, une lecture où les caractères sont rangés d'après leur position sur la page : le texte brut de cette brochure sortait en morceaux, avec des chiffres déplacés. Le workflow ne commite toujours rien. Déjà sorti aussi pour בית אלפא et ארבל.
 - 🗺️ Pas de lieu du jeu pour ce parc : la fiche n'apparaît que dans la liste des lieux רט״ג, pas sur la carte du jeu (47 lieux, inchangé). Le lien automatique de la brochure vers תל באר שבע (simple mention « אתרים נוספים בקרבת מקום ») est retiré.
@@ -929,20 +929,20 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Aucun document du cours sur ce parc ; aucun fait écarté pour contradiction.
 - Couverture du module : 30 lieux, 29 sélections partielles, 0 audit intégral ; 43/102 sources prioritaires.
 - Tests רט״ג : 50/50. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, trois onglets). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
-### 8 décembre 2026 (3e passage) — 🌿 Fiche רט״ג : בית אלפא (Claude, branche `claude/rtg-quotidien`, PR #165 non fusionnée)
+### 8 décembre 2026 (3e passage) — 🌿 Fiche רט״ג : בית אלפא (Claude, branche `claude/rtg-quotidien`, PR #165 fusionnée le 8 décembre)
 - ✅ גן לאומי בית אלפא : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 8 décembre, SHA-256 de l'inventaire). **Lu sur du texte extrait, pages de l'édition en hébreu non vues en image** ; l'édition anglaise (copie Drive) a été regardée en image pour comparaison seulement. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
 - 🗺️ Nouveau marqueur רט״ג sur la carte : « בית הכנסת העתיק בית אלפא » (48 lieux). Le lien automatique de la brochure vers מעיין חרוד (simple mention en couverture) est retiré.
 - ⚠️ Non publié, à trancher par Lionel : l'année et les auteurs de la découverte (1928 ou 1929), les animaux du char d'Hélios (chevaux ou « שוורים » selon les documents du cours), la galerie des femmes, les années 517–528 données par la brochure pour Justin Ier.
 - Couverture du module : 31 lieux, 30 sélections partielles, 0 audit intégral ; 44/102 sources prioritaires.
 - Tests רט״ג : 51/51. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
-### 8 décembre 2026 (4e passage) — 🌿 Fiche רט״ג : ארבל (Claude, branche `claude/rtg-quotidien`, PR #165 non fusionnée)
+### 8 décembre 2026 (4e passage) — 🌿 Fiche רט״ג : ארבל (Claude, branche `claude/rtg-quotidien`, PR #165 fusionnée le 8 décembre)
 - ✅ גן לאומי ושמורת טבע ארבל : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 8 décembre, SHA-256 de l'inventaire). **Lu sur du texte extrait, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
 - 🗺️ Pas de lieu du jeu pour ארבל : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Région « הגליל התחתון » provisoire.
 - ⚠️ Non publié, à trancher par Lionel : les références que la brochure donne pour מקבים et pour Josèphe (« קדמוניות יב 421 »), non recoupées. Aucun document du cours sur ce parc ; aucun fait écarté pour contradiction.
 - ℹ️ Page officielle lue le 8 décembre : l'entrée de la synagogue est interdite à cause d'une fouille ; la fiche le dit.
 - Couverture du module : 32 lieux, 31 sélections partielles, 0 audit intégral ; 45/102 sources prioritaires.
 - Tests רט״ג : 52/52. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglet résumé et page du document). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
-### 8 décembre 2026 (5e passage) — 🌿 Fiche רט״ג : חורשת טל (Claude, branche `claude/rtg-quotidien`, PR #165 non fusionnée)
+### 8 décembre 2026 (5e passage) — 🌿 Fiche רט״ג : חורשת טל (Claude, branche `claude/rtg-quotidien`, PR #165 fusionnée le 8 décembre)
 - ✅ גן לאומי חורשת טל : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 8 décembre, SHA-256 de l'inventaire). **Lu sur du texte extrait, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
 - 🗺️ Pas de lieu du jeu pour חורשת טל : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Région « הגליל העליון והחולה » vérifiée dans la brochure. Le plan du camping (`0765cccde748`) n'est pas une source.
 - ⚠️ Non publié, à trancher par Lionel : l'âge des chênes (brochure : moins de 200 ans ; page « מסלול » de רט״ג : environ 350 ans, peut-être 400). Aucun document du cours sur ce parc.
@@ -950,13 +950,110 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 33 lieux, 32 sélections partielles, 0 audit intégral ; 46/102 sources prioritaires.
 - Tests רט״ג : 53/53. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé, guide et entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
-### 8 décembre 2026 (6e passage) — 🌿 Fiche רט״ג : תל אפק (אנטיפטריס) (Claude, branche `claude/rtg-quotidien`, PR #165 non fusionnée)
+### 8 décembre 2026 (6e passage) — 🌿 Fiche רט״ג : תל אפק (אנטיפטריס) (Claude, branche `claude/rtg-quotidien`, PR #165 fusionnée le 8 décembre)
 - ✅ גן לאומי ירקון – תל אפק (אנטיפטריס) : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle du parc (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 8 décembre, SHA-256 de l'inventaire). **Lu sur du texte extrait et converti depuis une ancienne police, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
 - 🗺️ Nouvelle fiche, distincte de « מקורות הירקון » (qui vient du guide officiel et n'est pas touchée) : la brochure traite les deux ensembles du parc, la fiche seulement תל אפק. **À confirmer par Lionel.** Pas de lieu du jeu : la fiche n'est pas sur la carte du jeu (48 lieux, inchangé). Région « מרכז הארץ » provisoire.
 - ⚠️ Non publié, à trancher par Lionel (brochure et cours ne s'accordent pas) : le nom turc de la forteresse (« בינאר באשי » / « מינאר באשי »), l'époque du palais égyptien (bronze récent / bronze moyen), l'époque du cardo (ville romaine tardive / ville d'Hérode).
 - ℹ️ Point de la carte repris du calque תנ״ך (récupéré le 25 novembre), pas relu aujourd'hui ; page officielle du parc non lue (outil de lecture web sans autorisation pendant le passage automatique) : ni horaire ni tarif.
 - Couverture du module : 34 lieux, 33 sélections partielles, 0 audit intégral ; 47/102 sources prioritaires.
 - Tests רט״ג : 54/54. `npm test` : 249 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide, accueil de l'entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 9 décembre 2026 (1er passage) — 🌿 Fiche רט״ג : כורזים (Claude, branche `claude/rtg-quotidien` recréée depuis `main`, PR #179 non fusionnée)
+- ✅ גן לאומי כורזים : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé de parks.org.il par `rtg-text-out` le 8 décembre, SHA-256 de l'inventaire). **Lu sur du texte extrait, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour כורזים : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Région « הגליל העליון והחולה » provisoire. Deux liens automatiques de la brochure (ראש פינה, עין קשתות : simples mentions) retirés.
+- ⚠️ Non publié, à trancher par Lionel : l'âge du basalte de רמת כורזים (brochure : environ 700 000 ans ; quatre âges différents dans le cours). Aucun document du cours sur le site lui-même.
+- ℹ️ Page officielle du parc lue le 9 décembre (outil de lecture web) : inscription à l'avance, entrée fermée une heure avant la fermeture. Ni horaire ni tarif publiés.
+- Couverture du module : 35 lieux, 34 sélections partielles, 0 audit intégral ; 48/102 sources prioritaires.
+- Tests רט״ג : 55/55. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 9 décembre 2026 (2e passage) — 🌿 Fiche רט״ג : תל מגידו (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי תל מגידו : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, copie de la bibliothèque RTG du Drive, SHA-256 de l'inventaire). **Pages vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour מגידו (seulement un point d'ancrage) : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Région « העמקים, הגלבוע ובית שאן » vérifiée dans la brochure. Lien automatique vers תל באר שבע (simple mention UNESCO) retiré.
+- ⚠️ Non publié, à trancher par Lionel (brochure et cours ne s'accordent pas) : le nombre de marches du système d'eau (187 et 77 / 183 ou 180 et 80), le nombre de lettres d'el-Amarna (six / sept ou cinq), qui a bâti les écuries, la porte israélite et le système d'eau.
+- ℹ️ Point de la carte repris du calque תנ״ך (récupéré le 25 novembre), pas relu aujourd'hui ; page officielle du parc non lue (outil de lecture web sans autorisation pendant le passage automatique) : ni horaire ni tarif.
+- Couverture du module : 36 lieux, 35 sélections partielles, 0 audit intégral ; 49/102 sources prioritaires.
+- Tests רט״ג : 56/56. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
+### 9 décembre 2026 (3e passage) — 🌿 Fiche רט״ג : מעיין חרוד (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי מעיין חרוד : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF téléchargé par `rtg-text-out`, SHA-256 de l'inventaire). **Texte extrait seulement, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ La fiche est reliée au lieu du jeu `exam:valleys:ein_harod` (lien ajouté à la main) : elle apparaît sur la carte du jeu (48 lieux, inchangé). Région « העמקים, הגלבוע ובית שאן » vérifiée dans la brochure.
+- ⚠️ Non publié, à trancher par Lionel (brochure et cours ne s'accordent pas) : le débit de la source (360 m³/h dans la brochure ; à sec et alimentée par un tuyau d'après le cours), le type de source (failles / « מעיינות שכבה »), les années de construction de la maison Hankin (1932–1936 / début des années 1940).
+- ℹ️ La brochure n'a pas de stations numérotées : les trois arrêts (מערת גדעון, בית חנקין, אחוזת הקבר) sont des noms de lieux de son texte. Point de la carte repris du calque תנ״ך (25 novembre), pas relu aujourd'hui ; page officielle du parc non lue : ni horaire ni tarif.
+- Couverture du module : 37 lieux, 36 sélections partielles, 0 audit intégral ; 50/102 sources prioritaires.
+- Tests רט״ג : 57/57. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
+### 9 décembre 2026 (4e passage) — 🌿 Fiche רט״ג : עין חמד (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי עין חמד : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, copie de la bibliothèque RTG du Drive, SHA-256 de l'inventaire). **Les deux pages vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour עין חמד : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Région « הרי ירושלים וסובב ירושלים » vérifiée dans la brochure.
+- ⚠️ Non publié, à trancher par Lionel : à quoi servait le bâtiment croisé (brochure : ferme fortifiée, peut-être maison de convalescence des Hospitaliers ; cours : « מנזר נשים צלבני »). Non publiés non plus, la brochure semblant se tromper : les dimensions imprimées (« 63X72 מ׳ ») et le roi associé aux années 1140–1160.
+- ℹ️ La brochure n'a pas de stations numérotées : les trois arrêts viennent du texte de sa promenade. Point de la carte repris du calque עתיקות (7 décembre), pas relu aujourd'hui ; page du parc non lue : ni horaire ni tarif. Réservation à l'avance d'après la page « המלצה למסלול » de רט״ג (lecture de machine).
+- Couverture du module : 38 lieux, 37 sélections partielles, 0 audit intégral ; 51/102 sources prioritaires.
+- Tests רט״ג : 58/58. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
+### 9 décembre 2026 (5e passage) — 🌿 Fiche רט״ג : עין עבדת (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי עין עבדת : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF officiel téléchargé par `rtg-text-out`, SHA-256 de l'inventaire). **Texte extrait seulement, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour עין עבדת : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Lieu distinct de עבדת. Lien automatique vers תל באר שבע retiré (simple mention). Région « הנגב הדרומי », comme עבדת.
+- ⚠️ Non publié, à trancher par Lionel : la roche de רמת עבדת (brochure : calcaire éocène dur et silex sur des argiles et marnes tendres ; cours : craie tendre) et le nom de la source haute (brochure et page du parc : עין מעריף ; cours : « עין עריף »).
+- ℹ️ Brochure ancienne (marquée 3.18) : ni horaire ni tarif. Page du parc lue le 9 décembre (lecture de machine) : le sentier de la grotte des moines est fermé ; la fiche le dit. Point de la carte : Wikipédia en anglais, copie du 4 septembre 2026 ; ce n'est pas une entrée.
+- Couverture du module : 39 lieux, 38 sélections partielles, 0 audit intégral ; 52/102 sources prioritaires.
+- Tests רט״ג : 59/59. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
+### 9 décembre 2026 (6e passage) — 🌿 Fiche רט״ג : קומראן (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי קומראן : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, copie de la bibliothèque RTG du Drive, SHA-256 de l'inventaire). **Les deux pages vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ La fiche est sur la carte du jeu, sous le lieu « קומראן » (lien automatique existant ; 48 lieux, inchangé). Elle s'affiche aussi sous היכל הספר (lien automatique laissé tel quel, simple mention : à dire s'il faut le retirer). Région « מדבר יהודה וים המלח » vérifiée dans la brochure.
+- ⚠️ À trancher par Lionel : l'identité des habitants (la brochure affirme « les Esséniens » ; le cours dit « opinion admise, mais pas la seule » ; la fiche écrit « העלון מזהה… »). Non publiés : qui a reconstruit après le séisme de 31 av. J.-C. (brochure : sous Archélaos ; cours : Hérode), les logements (cabanes, tentes, grottes), le cimetière, la garnison romaine au temps de Bar Kokhba.
+- ℹ️ Page du parc lue le 9 décembre (lecture de machine) : inscription à l'avance, site en travaux ; ni horaire ni tarif. Point de la carte : celui déjà dans le jeu (Wikipédia en hébreu), pas relu aujourd'hui.
+- Couverture du module : 40 lieux, 39 sélections partielles, 0 audit intégral ; 53/102 sources prioritaires.
+- Tests רט״ג : 60/60. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
+### 10 décembre 2026 (1er passage) — 🌿 Fiche רט״ג : שבטה (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי שבטה : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF officiel téléchargé par `rtg-text-out`, SHA-256 de l'inventaire). **Texte extrait seulement, pages non vues en image.** Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour שבטה : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Région « הנגב הדרומי » **provisoire** (la brochure ne situe pas le lieu) : à confirmer par Lionel.
+- ⚠️ À trancher par Lionel : la hauteur de la tour de « בית המושל » (la brochure imprime « environ 21 m », sans doute « 12 » inversé) : non publiée. Non publiés non plus : le passage de Pline sur « סבוטה », l'hypothèse d'un Néguev plus humide. À relire sur la brochure : l'aqueduc « venu du nord-est » (texte extrait en morceaux à cet endroit).
+- ℹ️ Le cours n'a aucun document sur שבטה (seulement des mentions d'une ligne) : aucune contradiction trouvée. Page du parc lue le 10 décembre (lecture de machine) : pas de réservation ; ni horaire ni tarif dans la fiche. Point de la carte : celui du calque עתיקות (Wikipédia en hébreu, 7 décembre), pas relu aujourd'hui.
+- Couverture du module : 41 lieux, 40 sélections partielles, 0 audit intégral ; 54/102 sources prioritaires.
+- Tests רט״ג : 61/61. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
+### 10 décembre 2026 (2e passage) — 🌿 Fiche רט״ג : תל חצור (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי תל חצור : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages, PDF officiel téléchargé par `rtg-text-out`, SHA-256 de l'inventaire). **Texte extrait seulement, pages non vues en image** ; nombres recoupés avec l'édition anglaise (copie Drive, lecture de machine). Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour תל חצור : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu (48 lieux, inchangé). Lien automatique vers תל באר שבע retiré (194 documents reliés au jeu, 195 avant). Région « הגליל העליון והחולה », vérifiée dans la brochure.
+- ⚠️ À trancher par Lionel : la surface de חצור (brochure : environ 800 dounams ; question du campus : environ 790) : non publiée. Le nombre de chambres de la porte (brochure : six ; fiche d'aide du cours : « שלוש תאים ») : la fiche écrit « שלושה מול שלושה ». La fiche d'aide du cours écrit « 732 לספירה » par erreur ; la fiche garde 732 av. J.-C.
+- ℹ️ Page du parc non lue. D'après la page « המלצה למסלול » de רט״ג (lecture de machine, 10 décembre) : système d'eau et musée fermés pour raisons de sécurité, date de l'avis inconnue ; la fiche le dit, « à vérifier ». Ni horaire ni tarif. Point de la carte : celui du calque תנ״ך (Wikipédia en hébreu, 25 novembre), pas relu aujourd'hui.
+- Couverture du module : 42 lieux, 41 sélections partielles, 0 audit intégral ; 55/102 sources prioritaires.
+- Tests רט״ג : 62/62. `npm test` : 257 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
+### 12 décembre 2026 (1er passage) — 🌿 Fiche רט״ג : תל ערד (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ גן לאומי תל ערד : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages). PDF lu : la copie du dossier du סיור dans le Drive du cours, **au SHA-256 de l'inventaire** ; **les deux pages vues en image**. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ La fiche est sur la carte du jeu, sous « תל ערד – העיר » et « מצודת ערד » (liens ajoutés à la main ; calque à 50 lieux, 48 avant). Lien automatique vers תל באר שבע retiré. Région provisoire « הנגב הצפוני » (la brochure écrit « בנגב המזרחי »).
+- ⚠️ À trancher par Lionel, rien n'est publié sur ces points : largeur de la muraille cananéenne (brochure 2,4 m ; cours 1 à 2 m), surface de la ville (100 ou 120 dounams), dates de la ville, date du puits, pierre de la maison d'Arad (pilier ou pierre de culte), nombre d'ostraca, phases de la forteresse (la brochure se contredit : quatre ou sept couches ; cours : six), origine de l'eau des citernes, nombre de stèles du דביר (une ou deux).
+- ℹ️ Page du parc lue le 12 décembre (lecture de machine) : inscription à l'avance, entrée fermée une heure avant la fermeture, chiens en laisse et muselés. Ni horaire ni tarif. Point de la carte : celui du calque תנ״ך (Wikipédia en hébreu, 25 novembre), pas relu aujourd'hui.
+- Couverture du module : 43 lieux, 42 sélections partielles, 0 audit intégral ; 56/102 sources prioritaires.
+- 🔀 `main` fusionné dans la branche (conflit sur `public/trails/trails.json`, fichier généré : version de `main` gardée).
+- Tests רט״ג : 63/63. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
+### 12 décembre 2026 (2e passage) — 🌿 Fiche רט״ג : מכתש רמון (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ מכתש רמון : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure officielle (2 pages). PDF lu : la copie de la bibliothèque RTG du Drive, **au SHA-256 de l'inventaire** ; **les passages retenus vus en image** (la grande carte de la page 2 seulement en vue d'ensemble). Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour מכתש רמון : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu. Lien automatique vers תל באר שבע retiré (193 documents reliés au jeu, 194 avant). Région « הנגב הדרומי », comme עבדת et עין עבדת.
+- ⚠️ À trancher par Lionel, rien n'est publié sur ces points : les âges en millions d'années des étapes de formation (brochure et cours ne concordent pas), l'âge des roches les plus anciennes (la brochure écrit 220 millions en page 1 et environ 200 en page 2), le nom de la crête (« רכס רמון » dans la brochure et la leçon 12, « רכס מחמל » dans l'aide-mémoire du cours), les dates des Nabatéens, le nombre d'onagres (phrase coupée dans la brochure).
+- ℹ️ Page du centre des visiteurs lue le 12 décembre (lecture de machine, copie du 11 décembre) : visite sur inscription à l'avance, dernier départ une heure avant la fermeture, chiens interdits. Ni horaire ni tarif dans la fiche.
+- Couverture du module : 44 lieux, 43 sélections partielles, 0 audit intégral ; 57/102 sources prioritaires.
+- Tests רט״ג : 64/64. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
+### 12 décembre 2026 (3e passage) — 🌿 Fiche רט״ג : מנזר אבתימיוס (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ מנזר אבתימיוס (ח׳אן אלאחמר) : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure du lieu (2 pages). PDF lu : la copie de la bibliothèque RTG du Drive, **au SHA-256 de l'inventaire**. C'est un scan sans texte : **tous les blocs de texte lus en image** ; citations contrôlées par script sur un texte tiré des images (reconnaissance de caractères). Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- ℹ️ La brochure est donnée par רט״ג sur la page officielle du lieu (« מנזר אותימיוס »), mais elle est éditée par קצין מטה ארכיאולוגיה (המינהל האזרחי). À dire si Lionel ne veut pas de ces brochures comme source.
+- 🗺️ Pas de lieu du jeu pour ce monastère : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu. Région « מדבר יהודה וים המלח ».
+- ⚠️ À trancher par Lionel, rien n'est publié sur ces points, car la brochure se contredit : le début des fouilles (1928 en page 1, « les années soixante-dix » en page 2), le siècle des conquêtes (milieu du VIIe en page 1, début du VIe en page 2), l'âge d'אבתימיוס (29 et 97 ans écrits, 28 et 96 d'après ses propres années).
+- ℹ️ Page officielle lue le 12 décembre (lecture de machine) : ouvert seulement sur rendez-vous, pour des groupes de 30 personnes ou plus, 48 heures à l'avance. Ni horaire, ni tarif, ni téléphone dans la fiche.
+- Couverture du module : 45 lieux, 44 sélections partielles, 0 audit intégral ; 58/102 sources prioritaires. Prochain lieu : עין פרת.
+- Tests רט״ג : 65/65. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
+### 12 décembre 2026 (4e passage) — 🌿 Fiche רט״ג : עין פרת (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ שמורת טבע עין פרת : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure du lieu (2 pages). PDF téléchargé depuis parks.org.il par le workflow `rtg-text-out` (exécution 48973905545), **au SHA-256 de l'inventaire**. **Lu en texte extrait seulement, pas en image** ; citations et nombres contrôlés par script. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour עין פרת : la fiche est dans la liste des lieux רט״ג, pas sur la carte du jeu. Région « מדבר יהודה וים המלח ». Le lien automatique de la brochure vers « קומראן » est retiré (simple mention dans la liste des lieux voisins).
+- ⚠️ À trancher par Lionel, non publié : l'année du début du pompage vers Jérusalem (1927 dans la brochure et le récit de route du סיור, 1926–1928 dans le résumé de l'enregistrement).
+- ℹ️ Point de la carte : la source עין פרת d'OpenStreetMap, déjà dans le calque « רחצה » du jeu ; `www.openstreetmap.org` est ajouté aux sources de coordonnées admises par le test. À dire si une autre source est préférée.
+- ℹ️ Page officielle lue le 12 décembre (lecture de machine) : entrée sur inscription préalable depuis le 1er janvier 2026 ; des sentiers fermés plus bas dans le נחל à cause d'une pollution de l'eau. Ni horaire, ni tarif, ni téléphone dans la fiche.
+- Couverture du module : 46 lieux, 45 sélections partielles, 0 audit intégral ; 59/102 sources prioritaires. Prochain lieu : יער יהודיה.
+- Tests רט״ג : 66/66. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé, guide et entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
 ## 3. À faire / idées (par priorité)
 
