@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T13:36:21.187Z",
+ "generatedAt": "2026-12-13T13:52:01.978Z",
  "demo": true,
  "method": "Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.",
  "license": "© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)",
@@ -459,8 +459,8 @@
    "wp": null,
    "text": "מנזר גורני נמצא בעין כרם, ובו מתגוררות נזירות רוסיות אורתודוקסיות. כמו מתחמים רבים אחרים ששייכים לכנסייה האורתודוקסית הרוסית בארץ ישראל, הוא מוכר גם בשמו מתקופת השלטון הטורקי: \"מוסקובּיה\".",
    "textSrc": "ויקיפדיה",
-   "ele": null,
-   "eleSrc": null
+   "ele": 691,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   }
  ]
 }
