@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 53,
+    "groups": 54,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 66,
-    "sourceCheckedCoordinates": 53,
+    "associatedDocuments": 67,
+    "sourceCheckedCoordinates": 54,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 52,
+    "selectedPassagesChecked": 53,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 53,
+      "brochure": 54,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -116,10 +116,10 @@
       {
         "id": "upper_galilee",
         "label": "הגליל העליון והחולה",
-        "groups": 6,
-        "sourceCheckedCoordinates": 6,
+        "groups": 7,
+        "sourceCheckedCoordinates": 7,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 6
+        "selectedPassagesChecked": 7
       },
       {
         "id": "central",
@@ -151,7 +151,7 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 62,
+    "documentsWithStructuredContent": 63,
     "documentsLinkedToGame": 192,
     "registryEntries": 50,
     "auditedSiteEntries": 0,
@@ -2049,7 +2049,7 @@
       "id": "1773119b64b0",
       "title": "דפדפת שמורת טבע נחל עיון",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2022/05/nachal-ayun-heb.pdf",
       "reviewStatus": "not_audited"
     },

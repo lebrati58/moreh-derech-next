@@ -1131,6 +1131,14 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 53 lieux, 52 sélections partielles, 0 audit intégral ; 66/102 sources prioritaires. Prochain lieu : נחל עיון. Il reste 3 lieux nouveaux dans la liste (נחל עיון, עין אפק, אבטח).
 - Tests רט״ג : 73/73. `npm test` : 290 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 13 décembre 2026 (6e passage) — 🌿 Fiche רט״ג : נחל עיון (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ שמורת טבע נחל עיון (התנור) : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure du lieu. PDF téléchargé depuis parks.org.il par le workflow `rtg-text-out`, **au SHA-256 de l'inventaire** ; **les deux pages lues en texte extrait seulement, pas en image**. Citations contrôlées par script ; chaque nombre recoupé avec la page de la réserve ou un article de רט״ג. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour נחל עיון : la fiche n'est pas sur la carte du jeu. Région corrigée : « הגליל העליון והחולה ». Point de référence : עמוד ענן (pied de מפל התנור), pas un parking.
+- ⚠️ À trancher par Lionel, non publié : le débit en hiver et la longueur des poissons חפף (nombres imprimés à l'envers dans la brochure), la longueur du canyon sous מפל עיון (200 m ou environ 70 m), l'heure de fermeture du parcours long. À relire : longueur du ravin, מפלי האשד, baignade.
+- ℹ️ Le cours n'a pas de document sur la réserve ; une question de רישוי du jeu s'accorde avec la brochure. Ni horaire, ni tarif, ni téléphone.
+- Couverture du module : 54 lieux, 53 sélections partielles, 0 audit intégral ; 67/102 sources prioritaires. Prochain lieu : עין אפק. Il reste 2 lieux nouveaux dans la liste (עין אפק, אבטח).
+- Tests רט״ג : 74/74. `npm test` : 290 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.
