@@ -1,0 +1,41 @@
+name: Données פנורמה חיה (altitudes)
+# Robot de données : régénère public/panorama/panorama.json quand son outil ou un calque source change, ou à la main.
+# --online complète les altitudes hors du relief de Jérusalem 3D (OpenTopoData SRTM 30 m, sinon Open-Meteo).
+# Rien n'est publié sans les tests du module.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - tools/build-panorama.mjs
+      - public/panorama/geo.js
+      - tests/panorama.test.mjs
+      - public/views/views.json
+      - public/worship/worship.json
+      - public/antiq/antiq.json
+permissions:
+  contents: write
+concurrency:
+  group: panorama-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Construire (avec altitudes en ligne)
+        run: node tools/build-panorama.mjs --online | tee /tmp/panorama.log
+      - name: Contrôle
+        run: node --test tests/panorama.test.mjs
+      - name: Résumé
+        if: always()
+        run: tail -3 /tmp/panorama.log | while IFS= read -r l; do echo "::notice title=panorama::$l"; done
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/panorama/panorama.json
+          git diff --cached --quiet -- public/panorama/panorama.json || { git -c core.quotepath=off diff --cached --stat; git commit -m "data(panorama): altitudes et données du module פנורמה חיה"; git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; }

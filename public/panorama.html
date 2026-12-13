@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="פנורמה חיה — שמות האתרים על מסך המצלמה (ניסוי)">
+<title>🔭 פנורמה חיה — Moreh Derech NEXT</title>
+<link rel="icon" href="assets/moreh-derech-next-driver.webp" type="image/webp">
+<link rel="stylesheet" href="panorama/panorama.css?v=1">
+</head>
+<body>
+<!-- Écran d'accueil -->
+<section id="start" class="page">
+  <nav><a href="map.html">🗺️ למפה</a><a href="index.html">🏠 ראשי</a></nav>
+  <h1>🔭 פנורמה חיה</h1>
+  <p class="lead">מכוונים את הטלפון אל הנוף, והשמות של האתרים מופיעים על המסך עם חץ אל המבנה.</p>
+  <div class="warn" role="note">
+    <b>⚗️ אב־טיפוס בניסוי.</b> המיקום של כל שם מחושב מהמצפן, מהמיקום ומהכיול שלכם. המצפן לבדו טועה לעיתים ב־10° עד 20°, ולכן מתחילים תמיד בכיול על אתר שאתם מזהים בוודאות.
+    אתר שמופיע על המסך לא בהכרח נראה מכאן: ייתכן שמבנה אחר מסתיר אותו. רק אתם יכולים לאשר.
+  </div>
+  <h2>1. מאיפה מסתכלים?</h2>
+  <div id="vpList" class="choices"></div>
+  <h2>2. מה מצלמים?</h2>
+  <div class="choices two">
+    <label class="choice"><input type="radio" name="src" value="camera" checked><span>📱 המצלמה, בזמן אמת</span></label>
+    <label class="choice"><input type="radio" name="src" value="photo"><span>🖼️ תמונה שצילמתי (בדיקה על תמונה, בלי חיישנים)</span></label>
+  </div>
+  <input type="file" id="photoInput" accept="image/*" hidden>
+  <button id="go" class="big">התחלה ▶</button>
+  <p id="startMsg" class="msg" role="status"></p>
+  <details class="about"><summary>🔒 פרטיות ומקור הנתונים</summary>
+    <p>הווידאו מעובד בטלפון בלבד. שום תמונה לא נשלחת לשרת ושום תמונה לא נשמרת, אלא אם תלחצו על 📸 (ואז הקובץ נשמר אצלכם בטלפון).</p>
+    <p>המיקומים של האתרים לקוחים מהמפה הפתוחה (OpenStreetMap) ומוויקינתונים, וגובה הקרקע ממודל הקרקע SRTM. גובה המבנים לא ידוע: החץ מצביע על בסיס המבנה. אלה נתוני הדגמה ולא נבדקו בשטח.</p>
+  </details>
+</section>
+
+<!-- Vue caméra -->
+<section id="ar" hidden>
+  <video id="video" playsinline muted autoplay></video>
+  <img id="photo" alt="" hidden>
+  <canvas id="lines"></canvas>
+  <div id="labels" aria-live="off"></div>
+  <div id="cross" aria-hidden="true"></div>
+  <div id="edgeL" class="edge"></div><div id="edgeR" class="edge"></div>
+  <header id="bar">
+    <button id="bBack" title="חזרה">✕</button>
+    <span id="state" class="chip">…</span>
+    <span class="sp"></span>
+    <button id="bCal" title="כיול">🎯</button>
+    <button id="bPause" title="הקפאה">⏸</button>
+    <button id="bShot" title="צילום עם השמות">📸</button>
+    <button id="bFilter" title="סינון ומצב מדריך">☰</button>
+    <button id="bStats" title="מדדים">📊</button>
+  </header>
+  <div id="banner" class="banner" hidden></div>
+  <div id="sheet" class="sheet" hidden></div>
+  <pre id="stats" hidden></pre>
+</section>
+<script type="module" src="panorama/app.js?v=1"></script>
+</body>
+</html>

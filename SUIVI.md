@@ -32,6 +32,15 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-13 — 🔭 « פנורמה חיה » : réalité augmentée des monuments, prototype (Claude) — branche `claude/panorama-live`
+- **Demande de Lionel** : viser un paysage avec le téléphone et voir les noms des monuments, avec des flèches (comme sa photo annotée du mont des Oliviers), qui restent sur les bâtiments quand on bouge. Module séparé, intégrable plus tard.
+- **Ce que voit l'élève** : `panorama.html` — choix du point de vue (גגות גליציה, מצפור רחבעם, ou son GPS) et de la source (caméra, ou une photo à lui pour tester sans capteurs). Calibration 🎯 obligatoire sur un monument reconnu (image figée, on touche le monument ; 2ᵉ monument = angle de l'objectif). Étiquettes « ≈ » (direction seulement), bleues (recalées), ✔ (confirmées par l'élève), ⛰️? (base cachée par le relief). Fiche avec texte Wikipédia sourcé, ✔/✖, lecture à voix haute, lien vers la carte. Filtres catégorie/période, mode guide, pause, capture annotée, panneau de mesures. « הכיוון אבד » quand le capteur se tait, que l'écran tourne ou qu'on bouge de 25 m. Interface en hébreu seulement.
+- **Choix technique** : application web (pas de WebXR AR sur iPhone ; ARKit géo limité à certaines villes ; ARCore Geospatial possible plus tard sur Android, à tester sur place). Étude et précision attendue : `docs/panorama-live.md`.
+- **Données** (`tools/build-panorama.mjs` → `public/panorama/panorama.json`, `demo: true`) : 2 points de vue et 14 monuments repris par identifiant des calques תצפיות / בתי תפילה / עתיקות ; altitude du relief SRTM de Jérusalem 3D. **Manques** : altitude de 4 monuments du mont des Oliviers (hors relief) → robot `panorama.yml` avec `--online` ; hauteur des bâtiments inconnue (flèche sur la base) ; point visé = centre du contour OSM (el-Aqsa : pas la coupole) ; noms français vides ; aucune visibilité vérifiée sur place. L'endroit exact de la photo de référence n'est pas connu.
+- **Lien** : bouton « 🔭 פנורמה חיה » dans la fiche des 2 points de vue sur la carte. SW v176.
+- Tests : `npm run test:panorama` (12 tests de calcul) ; `npm run e2e:panorama` (fausse caméra, capteurs simulés) vert : flèches à 0,8 px du vrai point après calibration et après mouvement, angle de l'objectif retrouvé en mode photo. **Simulation en navigateur, pas un vrai téléphone.**
+- ⏳ **Étape 4 à faire par Lionel ou un élève** : essai sur place avec Android et iPhone (procédure §6 de la doc), puis coller les mesures (📊 → « 📋 העתקת המדדים ») ici.
+
 ### 2026-12-11 — 🔗 Carte : partager la carte avec ses filtres dans le lien (Claude) — branche `claude/lien-filtres`
 - **Demande de Lionel** : « que chacun puisse partager avec ses propres filtres intégrés dans l'URL ».
 - **Ce que voit l'élève** : l'adresse de `map.html` suit ce qu'il fait (calques, sous-filtres, région, thème, recherche, position et zoom ; la fiche ouverte reste dans `#p=` / `#t=`). Nouveau bouton **🔗 שיתוף המפה עם הסינונים שלי** dans le menu ⋯ : partage du téléphone, sinon copie du lien + message.

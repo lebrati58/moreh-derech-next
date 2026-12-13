@@ -1,5 +1,8 @@
 > 📋 **Journal de suivi du projet : [SUIVI.md](SUIVI.md)** — état actuel, sessions, prochaines étapes.
 
+## 🔭 « פנורמה חיה » — noms des monuments sur l'image de la caméra (prototype, 13 décembre 2026)
+Page `panorama.html` : on vise le paysage, les noms des monuments apparaissent avec une flèche et restent accrochés quand on tourne le téléphone. Web mobile (Android et iPhone), calibration par l'utilisateur sur un monument reconnu, trois niveaux de confiance (« dans la direction », « recalé », « confirmé »). Données reprises des calques de la carte, sans coordonnée saisie à la main. **Testé en navigateur avec des capteurs simulés seulement.** Détails, étude technique, précision et procédure d'essai : [`docs/panorama-live.md`](docs/panorama-live.md).
+
 ## 🏆 « אלוף הקורס » — jeu de campus en direct, façon Kahoot (3 novembre 2026)
 
 - Page : `public/campus.html` (tuile en tête de « לשחק » sur l'accueil, 4 langues). Logique pure : `public/campus/campus-core.js` ; réseau : `public/campus/campus-net.js` ; interface : `public/campus/campus-app.js`.
