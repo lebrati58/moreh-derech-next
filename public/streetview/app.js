@@ -150,7 +150,7 @@ function draw() {
     let y=p.y-30;for(const prev of positions)if(Math.abs(prev.x-p.x)<175&&Math.abs(prev.y-y)<45)y=prev.y-50;
     if(y<75)y=p.y+65;positions.push({x:p.x,y});
     const b=document.createElement('button');b.type='button';b.textContent=t.name.he;b.style.left=p.x+'px';b.style.top=y+'px';b.onclick=()=>info(t);labels.append(b);
-    const ns='http://www.w3.org/2000/svg',path=document.createElementNS(ns,'path');path.setAttribute('d',`M ${p.x} ${y} L ${p.x} ${p.y}`);lines.append(path);
+    const ns='http://www.w3.org/2000/svg';if(!lines.querySelector('defs')){const defs=document.createElementNS(ns,'defs'),marker=document.createElementNS(ns,'marker'),tip=document.createElementNS(ns,'path');marker.id='sv-arrow-tip';marker.setAttribute('viewBox','0 0 10 10');marker.setAttribute('refX','9');marker.setAttribute('refY','5');marker.setAttribute('markerWidth','7');marker.setAttribute('markerHeight','7');marker.setAttribute('orient','auto');tip.setAttribute('d','M 0 0 L 10 5 L 0 10 z');tip.setAttribute('fill','#e9bd71');marker.append(tip);defs.append(marker);lines.append(defs);}const path=document.createElementNS(ns,'path');path.setAttribute('marker-end','url(#sv-arrow-tip)');path.setAttribute('d',`M ${p.x} ${y} L ${p.x} ${p.y}`);lines.append(path);
     const c=document.createElementNS(ns,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',4);lines.append(c);
   }
 }
@@ -174,7 +174,7 @@ async function open(place) {
   try{
     if(!window.MDL_GMAPS_KEY)throw new Error('missing-key');
     await window.MDGMaps.loadApi();
-    catalog ||= await fetch('panorama/panorama.json?v=2').then(r=>{if(!r.ok)throw new Error('data');return r.json();});
+    catalog ||= await fetch('panorama/panorama.json?v=3').then(r=>{if(!r.ok)throw new Error('data');return r.json();});
     await loadTours();
     if(authFailed||id!==request)return;
     activeTour=tourData.tours.find(t=>t.id===place.tourId||t.viewpointId===place.viewpointId)||null;

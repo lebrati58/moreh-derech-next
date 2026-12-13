@@ -77,9 +77,17 @@
     },
     {
       "viewpointId": "w655718796",
-      "status": "pending",
+      "status": "ready",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "tourId": "view-w655718796",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRHFoWm1VMkFF",
+        "imageDate": "2013-12",
+        "anchors": 1,
+        "method": "visual-image-review"
+      }
     },
     {
       "viewpointId": "n10804880205",
@@ -103,9 +111,17 @@
     },
     {
       "viewpointId": "n1390118219",
-      "status": "pending",
+      "status": "ready",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "tourId": "view-n1390118219",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRfdG5BbHdF",
+        "imageDate": "2019-03",
+        "anchors": 1,
+        "method": "visual-image-review"
+      }
     },
     {
       "viewpointId": "n14336855467",
@@ -189,9 +205,17 @@
     },
     {
       "viewpointId": "n10018108615",
-      "status": "pending",
+      "status": "ready",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "tourId": "view-n10018108615",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQzJ2OHJiWEE.",
+        "imageDate": "2022-05",
+        "anchors": 1,
+        "method": "visual-image-review"
+      }
     },
     {
       "viewpointId": "n12604141201",

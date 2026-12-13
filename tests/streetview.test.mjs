@@ -51,3 +51,15 @@ test('image clicks round trip to the same pixel across pitch, yaw wrap, zoom and
   }
  }
 });
+
+test('every shared visit has source-linked, unique anchors and a distinct source viewpoint',()=>{
+ assert.equal(new Set(tours.tours.map(t=>t.id)).size,tours.tours.length);
+ assert.equal(new Set(tours.tours.map(t=>t.viewpointId)).size,tours.tours.length);
+ const views=JSON.parse(readFileSync(new URL('../public/views/views.json',import.meta.url))).places;
+ for(const t of tours.tours){
+  assert.ok(views.some(v=>v.id===t.viewpointId));assert.ok(t.anchors.length>0);
+  assert.equal(new Set(t.anchors.map(a=>a.targetId)).size,t.anchors.length);
+  assert.equal(anchorsFor(t.anchors,t,targets.map(x=>x.id)).length,t.anchors.length);
+  for(const a of t.anchors){assert.ok(a.reviewedAt);assert.ok(targets.some(x=>x.id===a.targetId));}
+ }
+});
