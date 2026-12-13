@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 49,
+    "groups": 50,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 62,
-    "sourceCheckedCoordinates": 49,
+    "associatedDocuments": 63,
+    "sourceCheckedCoordinates": 50,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 48,
+    "selectedPassagesChecked": 49,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 49,
+      "brochure": 50,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -116,10 +116,10 @@
       {
         "id": "upper_galilee",
         "label": "הגליל העליון והחולה",
-        "groups": 5,
-        "sourceCheckedCoordinates": 5,
+        "groups": 6,
+        "sourceCheckedCoordinates": 6,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 5
+        "selectedPassagesChecked": 6
       },
       {
         "id": "central",
@@ -151,7 +151,7 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 58,
+    "documentsWithStructuredContent": 59,
     "documentsLinkedToGame": 192,
     "registryEntries": 50,
     "auditedSiteEntries": 0,
@@ -1961,7 +1961,7 @@
       "id": "e3d5ccf57917",
       "title": "דפדפת שמורת הטבע נחל שניר",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/03/snir.pdf",
       "reviewStatus": "not_audited"
     },

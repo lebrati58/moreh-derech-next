@@ -1077,6 +1077,13 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - ℹ️ « Seul site au monde avec Néandertaliens et premiers hommes modernes » : donné « לפי העלון ». Page officielle lue le 13 décembre (lecture de machine) : arriver par גבע כרמל, chiens interdits. Ni horaire, ni tarif, ni téléphone dans la fiche.
 - Couverture du module : 49 lieux, 48 sélections partielles, 0 audit intégral ; 62/102 sources prioritaires. Prochain lieu : נחל שניר.
 - Tests רט״ג : 69/69. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé, guide et entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+### 13 décembre 2026 (2e passage) — 🌿 Fiche רט״ג : נחל שניר (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ שמורת טבע נחל שניר (חצבני) : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure du lieu (2 pages). PDF téléchargé depuis parks.org.il par le workflow `rtg-text-out`, **au SHA-256 de l'inventaire** ; **lu en texte extrait seulement, pas en image**. Citations et nombres contrôlés par script. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour נחל שניר : la fiche n'est pas sur la carte du jeu. Région corrigée : « הגליל העליון והחולה ». Point de référence : l'aire de pique-nique de la réserve (OpenStreetMap, déjà dans `public/field/field.json`), pas l'entrée.
+- ⚠️ À trancher par Lionel, non publié : la date de la frontière du mandat (1922 dans la brochure ; 1920 puis 1924 dans le résumé du סיור 20 ; 1923 dans une question du cours). Tout le paragraphe de la brochure sur la frontière est laissé de côté.
+- ℹ️ Années de מטולה, כפר גלעדי, חמארה et מעיין ברוך : brochure seule, écrites « לפי העלון ». Page officielle lue le 13 décembre (lecture de machine) : chiens interdits, canyon inaccessible. Ni horaire, ni tarif, ni téléphone dans la fiche.
+- Couverture du module : 50 lieux, 49 sélections partielles, 0 audit intégral ; 63/102 sources prioritaires. Prochain lieu : עיינות צוקים.
+- Tests רט״ג : 70/70. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé, guide et entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
 ## 3. À faire / idées (par priorité)
 
