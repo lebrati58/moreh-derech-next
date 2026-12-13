@@ -1085,6 +1085,14 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 50 lieux, 49 sélections partielles, 0 audit intégral ; 63/102 sources prioritaires. Prochain lieu : עיינות צוקים.
 - Tests רט״ג : 70/70. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé, guide et entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 13 décembre 2026 (3e passage) — 🌿 Fiche רט״ג : עיינות צוקים (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ שמורת טבע עיינות צוקים (עין פשחה) : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure du lieu (2 pages). PDF téléchargé depuis parks.org.il par le workflow `rtg-text-out`, **au SHA-256 de l'inventaire** ; **lu en texte extrait seulement, pas en image**. Citations et nombres contrôlés par script. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour עיינות צוקים : la fiche n'est pas sur la carte du jeu. Région corrigée : « מדבר יהודה וים המלח ». Point de référence : Wikipédia en anglais (« Ein Feshkha »), pas l'entrée.
+- ⚠️ À trancher par Lionel, non publié : le niveau de la mer Morte (430 m dans la brochure, environ 438 m dans le cours) ; la fin de אגם הלשון (10 000 ans dans la brochure, 14 000 dans le cours) ; l'ouverture du rift (« 5 millions d'années » ne désigne pas la même étape dans la brochure et dans le cours). À relire : l'année de la première fouille (1958 dans la brochure, non publiée).
+- ℹ️ Baume : écrit « לדעת פרופ׳ הירשפלד », avec l'autre avis (vin ou miel de dattes). Page officielle lue le 13 décembre (lecture de machine) : inscription préalable, chiens interdits, rivage inaccessible. Ni horaire, ni tarif, ni téléphone dans la fiche.
+- Couverture du module : 51 lieux, 50 sélections partielles, 0 audit intégral ; 64/102 sources prioritaires. Prochain lieu : נחל אל־על (PDF scanné : à voir si le texte sort).
+- Tests רט״ג : 71/71. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé, guide et entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.

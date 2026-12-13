@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 50,
+    "groups": 51,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 63,
-    "sourceCheckedCoordinates": 50,
+    "associatedDocuments": 64,
+    "sourceCheckedCoordinates": 51,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 49,
+    "selectedPassagesChecked": 50,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 50,
+      "brochure": 51,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -68,10 +68,10 @@
       {
         "id": "judean_desert",
         "label": "מדבר יהודה וים המלח",
-        "groups": 4,
-        "sourceCheckedCoordinates": 4,
+        "groups": 5,
+        "sourceCheckedCoordinates": 5,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 4
+        "selectedPassagesChecked": 5
       },
       {
         "id": "negev",
@@ -151,7 +151,7 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 59,
+    "documentsWithStructuredContent": 60,
     "documentsLinkedToGame": 192,
     "registryEntries": 50,
     "auditedSiteEntries": 0,
@@ -1977,7 +1977,7 @@
       "id": "ecf21b0f48b7",
       "title": "דפדפת שמורת הטבע עיינות צוקים",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2025/03/einot-tzukim.pdf",
       "reviewStatus": "not_audited"
     },

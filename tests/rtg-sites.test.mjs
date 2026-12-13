@@ -2,16 +2,16 @@ import {test} from 'node:test';import assert from 'node:assert/strict';import fs
 const root=new URL('../',import.meta.url),read=p=>JSON.parse(fs.readFileSync(new URL(p,root),'utf8'));
 const data=read('public/rtg/sites.json'),catalog=read('public/rtg/catalog.json'),docs=new Map(catalog.docs.map(d=>[d.id,d]));
 test('primary guides and brochure groups exclude reports and mere mentions',()=>{
- assert.equal(data.sites.length,50);assert.equal(new Set(data.sites.map(s=>s.id)).size,50);const included=[];
+ assert.equal(data.sites.length,51);assert.equal(new Set(data.sites.map(s=>s.id)).size,51);const included=[];
  for(const s of data.sites){assert.ok(s.sources.some(d=>d.id===s.primaryDocumentId&&(s.guideId?d.type==='guide':d.type==='brochure')));assert.ok(['extraction_to_review','selected_passages_checked'].includes(s.contentStatus));assert.equal(s.fullyAudited,false);for(const d of s.sources){assert.ok(docs.has(d.id));assert.equal(docs.get(d.id).gs,s.id);assert.ok(['guide','brochure','map'].includes(d.type));assert.equal(d.associationStatus,'source_identity_checked');assert.match(d.evidence.pdfSha256,/^[a-f0-9]{64}$/);assert.ok(d.evidence.page>0);assert.equal(new URL(d.evidence.source).hostname.endsWith('parks.org.il'),true);included.push(d.id);}}
- assert.equal(new Set(included).size,63);assert.ok(!included.includes('efad1c0e33c3'),'Nahal Prat activity mentioning Apollonia is not a primary source');
+ assert.equal(new Set(included).size,64);assert.ok(!included.includes('efad1c0e33c3'),'Nahal Prat activity mentioning Apollonia is not a primary source');
 });
 test('map coordinates carry explicit evidence and are never represented as entrances',()=>{
- const checked=data.sites.filter(s=>s.coordinate);assert.equal(checked.length,50);for(const s of checked){let c=s.coordinate;assert.equal(c.status,'published_source_checked');assert.equal(c.purpose,'site_reference_not_entrance');assert.ok(c.lat>=29&&c.lat<=34&&c.lon>=34&&c.lon<=36.8);assert.ok(c.evidence&&c.checkedAt&&c.source);assert.ok(['en.wikipedia.org','he.wikipedia.org','amudanan.co.il','www.hefer.org.il','www.openstreetmap.org'].includes(new URL(c.source).hostname));}
+ const checked=data.sites.filter(s=>s.coordinate);assert.equal(checked.length,51);for(const s of checked){let c=s.coordinate;assert.equal(c.status,'published_source_checked');assert.equal(c.purpose,'site_reference_not_entrance');assert.ok(c.lat>=29&&c.lat<=34&&c.lon>=34&&c.lon<=36.8);assert.ok(c.evidence&&c.checkedAt&&c.source);assert.ok(['en.wikipedia.org','he.wikipedia.org','amudanan.co.il','www.hefer.org.il','www.openstreetmap.org'].includes(new URL(c.source).hostname));}
  assert.equal(data.sites.filter(s=>!s.coordinate).length,0);assert.equal(data.sites.find(s=>s.id==='apollonia').navigation.query,'גן לאומי מבצר אפולוניה חניה');
 });
 test('regional coverage exposes zero coverage and separates geographic checks from content audit',()=>{
- const c=data.coverage;assert.equal(c.groups,50);assert.equal(c.associatedDocuments,63);assert.equal(c.priorityDocumentsTotal,102);assert.equal(c.sourceCheckedCoordinates,50);assert.equal(c.fullyAuditedContent,0);assert.equal(c.regions.reduce((n,r)=>n+r.groups,0),50);assert.ok(c.regions.find(r=>r.id==='jerusalem').groups===0);assert.ok(c.regions.every(r=>r.fullyAuditedContent===0));
+ const c=data.coverage;assert.equal(c.groups,51);assert.equal(c.associatedDocuments,64);assert.equal(c.priorityDocumentsTotal,102);assert.equal(c.sourceCheckedCoordinates,51);assert.equal(c.fullyAuditedContent,0);assert.equal(c.regions.reduce((n,r)=>n+r.groups,0),51);assert.ok(c.regions.find(r=>r.id==='jerusalem').groups===0);assert.ok(c.regions.every(r=>r.fullyAuditedContent===0));
  assert.deepEqual(read('content/rtg/national-coverage.json').reviewedCoverage,c);
 });
 test('verified regional corrections persist independently of automatic reclassification',()=>{
@@ -32,8 +32,8 @@ test('north and south expansions distinguish Avdat from Ein Avdat and remove the
  assert.equal(avdat.region,'negev_south');assert.equal(dan.region,'upper_galilee');
  assert.ok(!avdat.sources.some(s=>s.id==='393d6fabdc5e'));
  assert.ok(!docs.get('08d4706c710e').ln);assert.equal(docs.get('989314676c9f').rg,'הנגב הדרומי');
- assert.deepEqual(data.coverage.associatedDocumentsByType,{guide:10,brochure:50,map:3});
- assert.equal(data.coverage.selectedPassagesChecked,49);
+ assert.deepEqual(data.coverage.associatedDocumentsByType,{guide:10,brochure:51,map:3});
+ assert.equal(data.coverage.selectedPassagesChecked,50);
 });
 test('new summaries and answers carry bounded page evidence, without a whole-document verification claim',()=>{
  for(const id of ['08d4706c710e','989314676c9f','04fbdfd52b59','11e950d9cf0b','9b6c301b71c8','159ca3f67084']){
@@ -90,9 +90,9 @@ test('four guide reference points distinguish beach, khan and internal station i
  assert.equal(data.sites.filter(s=>s.guideId&&s.contentStatus==='extraction_to_review').length,0);
 });
 test('regional map totals do not turn geographic completion into national content coverage',()=>{
- assert.equal(data.coverage.sourceCheckedCoordinates,50);assert.equal(data.coverage.missingCoordinates,0);assert.equal(data.coverage.regions.find(r=>r.id==='coast').sourceCheckedCoordinates,6);
+ assert.equal(data.coverage.sourceCheckedCoordinates,51);assert.equal(data.coverage.missingCoordinates,0);assert.equal(data.coverage.regions.find(r=>r.id==='coast').sourceCheckedCoordinates,6);
  assert.equal(data.coverage.regions.find(r=>r.id==='central').sourceCheckedCoordinates,3);assert.equal(data.coverage.regions.find(r=>r.id==='jerusalem_hills').sourceCheckedCoordinates,4);
- assert.equal(data.coverage.selectedPassagesChecked,49);assert.equal(data.coverage.fullyAuditedContent,0);assert.equal(data.coverage.regions.filter(r=>r.groups===0).length,1);
+ assert.equal(data.coverage.selectedPassagesChecked,50);assert.equal(data.coverage.fullyAuditedContent,0);assert.equal(data.coverage.regions.filter(r=>r.groups===0).length,1);
  const corr=read('content/rtg/corrections.json').documents;for(const id of ['694d7c79feee','4e67c0fdb83d','40132a61a194']){assert.equal(docs.get(id).rg,corr[id].regionVerified);assert.equal(corr[id].regionEvidence.scope,'region_only');}
 });
 
@@ -102,7 +102,7 @@ test('new valley and Lower Galilee groups distinguish station markers, editions 
   for(const id of ids){assert.equal(docs.get(id).gs,slug);assert.equal(docs.get(id).rga,null);assert.ok(!docs.get(id).sitea);assert.equal(docs.get(id).ty,'brochure');assert.ok(docs.get(id).ln.every(l=>l.region===region));}
   const r=data.coverage.regions.find(x=>x.id===region);const n=region==='valleys'?5:3;assert.deepEqual([r.groups,r.sourceCheckedCoordinates,r.selectedPassagesChecked,r.fullyAuditedContent],[n,n,n,0]);
  }
- assert.equal(data.coverage.associatedDocumentsByType.brochure,50);assert.equal(data.coverage.regions.filter(r=>r.groups===0).length,1);assert.equal(data.coverage.fullyAuditedContent,0);
+ assert.equal(data.coverage.associatedDocumentsByType.brochure,51);assert.equal(data.coverage.regions.filter(r=>r.groups===0).length,1);assert.equal(data.coverage.fullyAuditedContent,0);
 });
 
 test('place reader shows course-review limits for new manual brochures and retains legacy links only for separate selections',async()=>{
@@ -177,7 +177,7 @@ test('Ein Gedi daily sheet keeps the reserve brochure as its only source and lea
  assert.ok(!/המאה השישית|המאה השביעית|614|5,000|429|700|68|8:00|16:00|17:00|15:30/.test(text),'end and start of the settlement are disputed by the course documents; numbers whose place in the extracted text is uncertain and opening hours are not taken from the brochure');
  assert.deepEqual(docs.get(id).ln.map(l=>l.site),['ein_gedi_synagogue']);assert.ok(docs.get(id).ln.every(l=>l.auto===false));
  const place=read('public/rtg/places.json').places.find(p=>p.key==='exam:judean_desert:ein_gedi_synagogue');assert.equal(place.docs[0].id,id);assert.equal(place.docs[0].fx,true);assert.equal(place.docs[0].gs,'ein-gedi');
- assert.equal(data.coverage.regions.find(r=>r.id==='judean_desert').selectedPassagesChecked,4);
+ assert.equal(data.coverage.regions.find(r=>r.id==='judean_desert').selectedPassagesChecked,5);
 });
 
 test('Caesarea daily sheet keeps the park brochure as its only source, serves both map places and leaves out details disputed by the course',()=>{
@@ -446,7 +446,7 @@ test('Qumran daily sheet keeps the Hebrew park brochure (read as rendered pages)
  const places=read('public/rtg/places.json').places;assert.equal(places.length,50);const place=places.find(p=>p.key==='exam:judean_desert:qumran');assert.equal(place.docs[0].id,id);assert.equal(place.docs[0].fx,true);assert.equal(place.docs[0].gs,'qumran');
  assert.ok(docs.get(id).ln.every(l=>l.auto===true),'the automatic links of the brochure are left unchanged');
  for(const other of ['84d347146f52','6e06ec1214cf','ef9051849be2','5f16b8a71822','03b66af6bd03'])assert.ok(!docs.get(other).gs,'other-language editions and the children booklet are not sources of the sheet');
- const r=data.coverage.regions.find(x=>x.id==='judean_desert');assert.deepEqual([r.groups,r.sourceCheckedCoordinates,r.selectedPassagesChecked,r.fullyAuditedContent],[4,4,4,0]);
+ const r=data.coverage.regions.find(x=>x.id==='judean_desert');assert.deepEqual([r.groups,r.sourceCheckedCoordinates,r.selectedPassagesChecked,r.fullyAuditedContent],[5,5,5,0]);
 });
 
 test('Shivta daily sheet keeps the Hebrew park brochure (extracted text only) as its only source, is not placed on the game map, keeps a provisional region and leaves out the tower height of the governor house, the Pliny passage, hours and phone numbers',()=>{
@@ -538,7 +538,7 @@ test('Euthymius monastery daily sheet keeps the Hebrew brochure (Drive library c
  assert.equal(docs.get(id).ln,undefined,'the game has no exam place for the monastery');
  const places=read('public/rtg/places.json').places;assert.equal(places.length,50);assert.ok(!places.some(p=>p.docs.some(d=>d.id===id)),'the sheet is not shown under another place of the map');
  for(const other of ['qumran','ein-gedi','nebi-samuel'])assert.ok(!data.sites.find(x=>x.id===other).sources.some(x=>x.id===id),'the monastery stays a separate place');
- const r=data.coverage.regions.find(x=>x.id==='judean_desert');assert.deepEqual([r.groups,r.sourceCheckedCoordinates,r.selectedPassagesChecked,r.fullyAuditedContent],[4,4,4,0]);
+ const r=data.coverage.regions.find(x=>x.id==='judean_desert');assert.deepEqual([r.groups,r.sourceCheckedCoordinates,r.selectedPassagesChecked,r.fullyAuditedContent],[5,5,5,0]);
 });
 
 test('Ein Prat daily sheet keeps the Hebrew reserve brochure (extracted text only) as its only source, is not placed on the game map, drops the automatic Qumran link and leaves out the first year of the British pumping, on which the course documents disagree, as well as hours and phone numbers',()=>{
@@ -558,7 +558,7 @@ test('Ein Prat daily sheet keeps the Hebrew reserve brochure (extracted text onl
  const places=read('public/rtg/places.json').places;assert.equal(places.length,50);assert.ok(!places.some(p=>p.docs.some(d=>d.id===id)),'the sheet is not shown under another place of the map');
  for(const other of ['75634f93b441','4f493ca84e2d'])assert.ok(!docs.get(other).gs,'the English edition and the map of the whole Nahal Prat reserve are not sources of the sheet');
  for(const other of ['qumran','euthymius','ein-gedi'])assert.ok(!data.sites.find(x=>x.id===other).sources.some(x=>x.id===id),'Ein Prat stays a separate place');
- const r=data.coverage.regions.find(x=>x.id==='judean_desert');assert.deepEqual([r.groups,r.sourceCheckedCoordinates,r.selectedPassagesChecked,r.fullyAuditedContent],[4,4,4,0]);
+ const r=data.coverage.regions.find(x=>x.id==='judean_desert');assert.deepEqual([r.groups,r.sourceCheckedCoordinates,r.selectedPassagesChecked,r.fullyAuditedContent],[5,5,5,0]);
 });
 
 test('Yehudiya Forest daily sheet keeps the Hebrew reserve brochure (extracted text only) as its only source, is not placed on the game map, and leaves out the two waterfall heights on which the brochure contradicts itself, trail durations, the dog rule, hours and phone numbers',()=>{
@@ -636,4 +636,23 @@ test('Nahal Snir daily sheet keeps the Hebrew reserve brochure (extracted text o
  assert.ok(!docs.get('428cbb96965b').gs,'the children booklet is not a source of the sheet');
  for(const other of ['tel-dan','horshat-tal','banias'])assert.ok(!data.sites.find(x=>x.id===other).sources.some(x=>x.id===id),'Nahal Snir stays a separate place');
  const r=data.coverage.regions.find(x=>x.id==='upper_galilee');assert.deepEqual([r.groups,r.sourceCheckedCoordinates,r.selectedPassagesChecked,r.fullyAuditedContent],[6,6,6,0]);
+});
+
+test('Einot Tzukim daily sheet keeps the Hebrew reserve brochure (extracted text only) as its only source, is not placed on the game map, and leaves out the Dead Sea level, the end of Lake Lisan and the opening of the rift on which the brochure and the course differ, the year of the first dig, hours, prices and phone numbers',()=>{
+ const id='ecf21b0f48b7',s=data.sites.find(x=>x.id==='einot-tzukim'),f=read('content/rtg/facts/'+id+'.json');
+ assert.deepEqual(f,read('public/rtg/facts/'+id+'.json'));assert.deepEqual(s.sources.map(x=>x.id),[id]);assert.equal(s.name,'שמורת טבע עיינות צוקים (עין פשחה)');assert.equal(s.region,'judean_desert');assert.equal(s.regionStatus,'source_checked');assert.equal(s.fullyAudited,false);assert.equal(s.contentStatus,'selected_passages_checked');
+ assert.equal(s.sources[0].evidence.pdfSha256.slice(0,12),id);assert.equal(s.sources[0].evidence.retrieval,'official_pdf_downloaded_by_github_workflow_with_inventory_sha256_match');assert.match(s.sources[0].evidence.retrievalNote,/לא הוצגו כתמונה/);assert.equal(s.sources[0].driveComparison.status,'not_compared_brochure_only_inside_library_zip');
+ assert.equal(docs.get(id).ty,'brochure');assert.equal(docs.get(id).site,'שמורת טבע עיינות צוקים (עין פשחה)');assert.ok(!docs.get(id).sitea);assert.equal(docs.get(id).rg,'מדבר יהודה וים המלח');assert.equal(docs.get(id).rga,null);assert.equal(read('content/rtg/corrections.json').documents[id].regionEvidence.scope,'region_only');assert.equal(docs.get(id).gs,'einot-tzukim');assert.equal(docs.get(id).fx,true);
+ assert.deepEqual([s.coordinate.lat,s.coordinate.lon],[31.7144,35.4533]);assert.equal(s.coordinate.purpose,'site_reference_not_entrance');assert.equal(new URL(s.coordinate.source).hostname,'en.wikipedia.org');assert.match(s.coordinate.evidence,/עותק שמור/);assert.match(s.coordinate.identityEvidence,/לא שער הכניסה ולא מגרש החניה/);assert.match(s.coordinate.identityEvidence,/אין אימות כניסה, חניה או מסלול/);
+ assert.match(s.practicalNotice.text,/לא שער הכניסה ולא מגרש החניה/);assert.match(s.practicalNotice.text,/נקרא ב־13\.12\.2026/);assert.match(s.practicalNotice.text,/ברישום מראש בלבד/);assert.match(s.practicalNotice.text,/כניסת כלבים אסורה/);assert.match(s.practicalNotice.text,/הגישה אל ים המלח אסורה/);assert.match(s.practicalNotice.text,/הרחצה באגמים אסורה/);assert.match(s.practicalNotice.text,/אין תאריך הדפסה/);assert.ok(!/\d{1,2}:\d{2}|02-|9942355|9947815|3639|₪|@/.test(s.practicalNotice.text),'no hours, prices, phone numbers or e-mail');
+ assert.equal(f.review.method,'manual_read_of_extracted_official_pdf_text');assert.deepEqual(f.review.pages,[1,2]);assert.equal(f.items.filter(x=>x.kind==='fact').length,5);assert.equal(f.items.filter(x=>x.kind==='tip').length,1);assert.deepEqual(f.stations.map(x=>x.he),['האתר הארכיאולוגי','בריכת תמר','השמורה החבויה']);assert.deepEqual(f.stations.map(x=>x.page),[1,2,2]);assert.deepEqual(f.questions.map(q=>q.level),[1,2,3]);
+ assert.deepEqual(f.items.map(x=>x.page),[1,1,1,1,2,2]);for(const x of f.items){assert.equal(x.reviewStatus,'source_passage_checked');assert.ok(x.quote);assert.match(x.he,/^לפי העלון/);}
+ for(const q of f.questions){assert.equal(q.reviewStatus,'answer_source_checked');assert.ok(q.expected.length>0);for(const i of q.evidenceItems)assert.ok(q.refs.includes(f.items[i].page));}
+ const text=JSON.stringify(f);assert.match(f.items[0].he,/6\.5 ק״מ/);assert.match(f.items[0].he,/״מבוקע״ או ״סדוק״/);assert.match(f.items[0].he,/השמורה הנמוכה ביותר בעולם/);assert.match(f.items[1].he,/הבקע הסורי־אפריקאי/);assert.match(f.items[1].he,/כ־70,000 שנים/);assert.match(f.items[1].he,/אגם הלשון/);assert.match(f.items[2].he,/390 מטרים מתחת לפני הים/);assert.match(f.items[2].he,/70 מיליון מ״ק/);assert.match(f.items[2].he,/כמטר בשנה/);assert.match(f.items[2].he,/מיקרו־קניונים/);assert.match(f.items[3].he,/יזהר הירשפלד/);assert.match(f.items[3].he,/חווה חקלאית/);assert.match(f.items[3].he,/66–70 לספירה/);assert.match(f.items[3].he,/132–135 לספירה/);assert.match(f.items[3].he,/לדעת פרופ׳ הירשפלד/);assert.match(f.items[3].he,/יין תמרים או דבש תמרים/);assert.match(f.items[4].he,/ארבע חגורות/);assert.match(f.items[4].he,/יש המזהים אותה עם הערבה/);assert.match(f.items[4].he,/נאווית ים המלח/);assert.match(f.items[4].he,/הנמלה האורגת/);assert.match(f.items[5].he,/בין חצי שעה לשעה וחצי/);assert.match(f.items[5].he,/בליווי מדריך/);
+ assert.ok(!/430|438|10,000|14 אלף|5 מיליון|1958|1956|1969|1985|לפסה״נ|\d{1,2}:\d{2}|02-|9942355|3639|@/.test(text),'the Dead Sea level, the end of Lake Lisan and the opening of the rift (the brochure and the course differ), the year of the first dig, hours and phone numbers are not published');
+ assert.equal(docs.get(id).ln,undefined,'the game has no exam place for Einot Tzukim');
+ const places=read('public/rtg/places.json').places;assert.equal(places.length,50);assert.ok(!places.some(p=>p.docs.some(d=>d.id===id)),'the sheet is not shown under another place of the map');
+ for(const other of ['101ad2817c8d','68e4f34a6aa9','c34e967b9f91'])assert.ok(!docs.get(other).gs,'the English map and the children booklets are not sources of the sheet');
+ for(const other of ['qumran','ein-gedi'])assert.ok(!data.sites.find(x=>x.id===other).sources.some(x=>x.id===id),'Einot Tzukim stays a separate place');
+ const r=data.coverage.regions.find(x=>x.id==='judean_desert');assert.deepEqual([r.groups,r.sourceCheckedCoordinates,r.selectedPassagesChecked,r.fullyAuditedContent],[5,5,5,0]);
 });
