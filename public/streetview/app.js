@@ -136,7 +136,7 @@ function nativeMetrics(width,height){
   if(!left||!right)return null;
   const f=(right.x-left.x)*Math.cos(pitch)/(2*Math.tan(step));
   const cy=(left.y+right.y)/2+f*Math.tan(pitch),cx=(left.x+right.x)/2;
-  return Number.isFinite(f)&&f>width*.05&&f<width*100&&Math.abs(cx-width/2)<width*.15&&Math.abs(cy-height/2)<height*.15?{f,cx,cy}:null;
+  return Number.isFinite(f)&&f>width*.05&&f<width*100&&Math.abs(cx-width/2)<width*.15&&Math.abs(cy-height/2)<height*.15?{f,cx:width/2,cy:height/2}:null;
 }
 function draw() {
   if(!root)return;
