@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T08:14:54.034Z",
+ "generatedAt": "2026-12-13T08:27:41.327Z",
  "demo": true,
  "method": "Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.",
  "license": "© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)",
@@ -186,8 +186,8 @@
    "wp": null,
    "text": "כנסיית אבינו שבשמים היא כנסייה קתולית בחסות צרפתית השוכנת במרומי הר הזיתים ומשמרת את זיכרון תפילתו של ישו. במתחם הכנסייה שוכנים שרידים של שתי כנסיות נוספות: כנסיית העלייה לשמים הביזנטית \"אלאונה\", ויסודות כנסייה חדשה שלא הושלמה \"כנסיית הלב הקדוש\".",
    "textSrc": "ויקיפדיה",
-   "ele": null,
-   "eleSrc": null
+   "ele": 798,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
    "id": "n12805705801",
@@ -207,8 +207,8 @@
    "wp": "he:כנסיית העלייה הרוסית",
    "text": "כנסיית העלייה הרוסית היא כנסייה ומנזר על הר הזיתים בירושלים המשמרים את זכר עלייתו של ישו לשמים. לכנסייה מגדל פעמונים הבולט למרחקים והיא שייכת לכנסייה הרוסית הגולה.",
    "textSrc": "ויקיפדיה (he:כנסיית העלייה הרוסית)",
-   "ele": null,
-   "eleSrc": null
+   "ele": 810,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
    "id": "w156839219",
@@ -228,8 +228,8 @@
    "wp": "en:Chapel of the Ascension (Jerusalem)",
    "text": "כנסיית העלייה, כיפת העלייה או מסגד העלייה הם שמות שונים לכנסייה על הר הזיתים המשמרת את זיכרון עליית ישו השמימה ארבעים יום לאחר תחייתו. מאז הכיבוש המוסלמי של צלאח א-דין נמצאת הכנסייה בידיים מוסלמיות אם כי מאפשרים לנוצרים לבקר במקום ואף לערוך בו פולחן, בהתאם לכללי הסטטוס קוו.",
    "textSrc": "ויקיפדיה (en:Chapel of the Ascension (Jerusalem))",
-   "ele": null,
-   "eleSrc": null
+   "ele": 810,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
    "id": "w280394876",
@@ -249,8 +249,8 @@
    "wp": "de:Viri-Galilaei-Kirche",
    "text": "כנסיית וִירִי גַלִילֵאי היא כנסייה קטנה ומעון הקיץ של הפטריארך היווני-אורתודוקסי. הכנסייה שוכנת על פסגת הר הזיתים בירושלים, ממערב לבית החולים אל מקאסד.",
    "textSrc": "ויקיפדיה (de:Viri-Galilaei-Kirche)",
-   "ele": null,
-   "eleSrc": null
+   "ele": 808,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
    "id": "w137729554",
