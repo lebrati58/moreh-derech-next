@@ -128,14 +128,17 @@ function saveAngle(angle,method){
   const ok=persist();fill();draw();status(ok?'הסימון נשמר במכשיר הזה. בדקו שהנקודה על המבנה.':'הסימון מוצג כעת, אבל הדפדפן חסם שמירה.');
 }
 function save(){if(viewer)saveAngle(viewer.getPov(),'user-aligned-centre');}
-// Google's own panorama link exposes its horizontal field of view. The optical
-// centre stays at the canvas centre at every pitch; OverlayView's geographic
-// projection must not be used as a panorama camera projection.
+// Estimate focal length from native horizontal projections only. Geographic
+// overlay Y coordinates are not the panorama optical centre. The Maps link's
+// `y` field is not a documented camera FOV and must not calibrate annotations.
 function nativeMetrics(width,height){
- const href=q('.sv-canvas a[href*="/maps/@"]')?.href||'';
- const match=href.match(/,([\d.]+)y,/),fov=match?Number(match[1]):null;
- const f=fov>0&&fov<175?width/(2*Math.tan(fov*Math.PI/360)):width*2**viewer.getZoom()/3;
- return {f,cx:width/2,cy:height/2};
+ const projection=projectionHelper?.getProjection();if(!projection||!meta)return null;
+ const pov=viewer.getPov(),step=5*Math.PI/180,pitch=pov.pitch*Math.PI/180;
+ const left=projection.fromLatLngToDivPixel(new google.maps.LatLng(destination(meta,pov.heading-5)));
+ const right=projection.fromLatLngToDivPixel(new google.maps.LatLng(destination(meta,pov.heading+5)));
+ if(!left||!right)return null;
+ const f=(right.x-left.x)*Math.cos(pitch)/(2*Math.tan(step));
+ return Number.isFinite(f)&&f>width*.05&&f<width*100?{f,cx:width/2,cy:height/2}:null;
 }
 
 function draw() {
