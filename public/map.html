@@ -238,6 +238,7 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 .rain-names{margin:0;font-size:14.5px;font-weight:800;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(min-width:900px){.rain-key{height:36px;padding:0 14px;font-size:15px}}
 </style>
+<link rel="stylesheet" href="streetview/style.css?v=1">
 </head>
 <body>
 <div class="loading" id="loading"><div><img src="assets/moreh-derech-next-driver.webp" alt="">טוען את מפת ישראל…</div></div>
@@ -458,6 +459,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function renderPoiSheet(p){
   var k=p.layer,o=p.p,P=POI[k],t=poiT(k,o),box=function(title,body){return '<div class="tk-ref" style="border-inline-start-color:'+t.c+'"><b>'+title+'</b>'+body+'</div>';},h='';
   $('sheetHead').innerHTML='<span class="tnum" style="--c:'+t.c+'">'+t.i+'</span><div style="min-width:0"><div class="sub">'+esc(P.he)+(P.T?' · '+esc(t.he):'')+(o.tn?' (לפי השם)':'')+'</div><h2 id="sheetTitle">'+esc(o.n.he)+'</h2>'+(o.city?'<div class="sub">'+esc(o.city)+'</div>':'')+'</div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
+  if(k==='views')h+='<button type="button" id="md-sv-open" data-streetview data-lat="'+Number(p.lat)+'" data-lon="'+Number(p.lon)+'">🔭 תצוגת רחוב עם שמות המבנים</button><p class="notice">התמונה נפתחת בתוך המפה. מסמנים את המבנים על התמונה עצמה.</p>';
   h+=fImg(o)+fText(o,t.c,o.wk&&o.wk.by==='subject'?'מה מונצח כאן':'על המקום');
   if(k==='swim'&&o.hot){
     h+=box('♨️ '+hotHe(o),(o.temp?'<p><b>🌡️ טמפרטורה:</b> '+esc(o.temp)+'</p>':'')+(o.water?'<p>'+esc(o.water)+'</p>':''));
@@ -1373,6 +1375,7 @@ window.addEventListener('resize',function(){syncTop();if(current){measure();setS
 syncTop();
 })();
 </script>
+<script type="module" src="streetview/app.js?v=1"></script>
 <script src="feedback.js" data-float="0"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
 </body>
