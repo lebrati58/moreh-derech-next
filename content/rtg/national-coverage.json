@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 51,
+    "groups": 52,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 64,
-    "sourceCheckedCoordinates": 51,
+    "associatedDocuments": 65,
+    "sourceCheckedCoordinates": 52,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 50,
+    "selectedPassagesChecked": 51,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 51,
+      "brochure": 52,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -20,10 +20,10 @@
       {
         "id": "golan_south",
         "label": "דרום רמת הגולן",
-        "groups": 1,
-        "sourceCheckedCoordinates": 1,
+        "groups": 2,
+        "sourceCheckedCoordinates": 2,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 0
+        "selectedPassagesChecked": 1
       },
       {
         "id": "golan_north",
@@ -151,7 +151,7 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 60,
+    "documentsWithStructuredContent": 61,
     "documentsLinkedToGame": 192,
     "registryEntries": 50,
     "auditedSiteEntries": 0,
@@ -2033,7 +2033,7 @@
       "id": "98746d240150",
       "title": "דפדפת שמורת טבע נחל אל-על",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2022/07/שמורת-טבע-נחל-אל-על.pdf",
       "reviewStatus": "not_audited"
     },
