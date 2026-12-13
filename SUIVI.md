@@ -28,9 +28,19 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 | **Jeu de campus « 🏆 אלוף הקורס »** | 🟡 tests navigateur OK, à essayer en vrai | `campus.html` — Kahoot du cours, code + QR, podium (voir §2, 3 novembre) |
 | **Accueil en 4 modes (Amateur / Explorateur / Doctorant / Guide)** | ✅ test navigateur S24 + ordinateur | PR #78 corrigée et reprise dans la PR « modes + Confort » (voir §2, 8 novembre) |
 | **Mode Confort ♿** | ✅ test navigateur S24 + ordinateur · 🟡 voix réelle à écouter sur téléphone | `comfort.js` sur 11 pages (voir §2, 8 novembre) |
-| Langues | 🟡 | accueil en 4 langues ; **les pages de jeu et de suivi sont en hébreu seulement** (questions en hébreu) |
+| Langues | 🟡 | accueil en 4 langues ; **français : interface de 19 pages traduite** (carte, frise, circuit guidé, jeux, mon parcours…), le reste des pages et le contenu (questions, fiches, noms de lieux) en hébreu ; en et ru à venir. Voir `docs/traduction.md` |
 
 ## 2. Journal des sessions
+
+### 2026-12-13 — 🇫🇷 Traduction de l'interface en français, première tranche (Claude) — branche `claude/traduction-francais`
+- **Demande de Lionel** : quand il choisit une langue (menu en haut de l'accueil), qu'aucune autre langue ne s'affiche, sur toutes les pages. On commence par le français.
+- **Mécanisme** (`public/i18n.js`, premier script de chacune des 42 pages) : lit la langue choisie à l'accueil (`mdl_mode_lang`). En hébreu : ne fait rien. En français : charge `i18n/fr/common.js` + `i18n/fr/<page>.js`, passe la page en `lang="fr" dir="ltr"`, traduit le texte visible, les `placeholder`/`title`/`aria-label`/`alt` et les `alert`/`confirm`/`prompt`, et surveille la page pour traduire ce que les scripts ajoutent plus tard. Gère les textes avec nombres (`{0} שאלות` ↔ « 12 שאלות »), les listes « a · b · c » et retourne les flèches ← → pour la lecture de gauche à droite. Un texte sans traduction reste en hébreu (jamais de blanc).
+- **Dictionnaires** : `content/i18n/fr/<page>.json` (source) → `npm run build:i18n` → `public/i18n/fr/*.js`. **Quand un dictionnaire change, monter `VER` dans `public/i18n.js` ET `i18n.js?v=` dans les pages** (cache mobile), sinon les téléphones gardent l'ancien.
+- **Traduit** : partie commune (menus, barre du bas, mode confort, formulaire d'idées, noms des 22 circuits, de leurs étapes, régions et thèmes) + carte (≈ 840 textes : filtres, fiches de lieux, météo, sentiers, pluie) + frise/quiz, circuit guidé, jeu LIVE, modes, mon parcours, concours de la classe, installation, récits de route, guide, quiz du bus, catalogue des circuits, bibliothèque communautaire, fiches de révision, examen de Beni, modération, document communautaire.
+- **Pas encore traduit** (reste en hébreu en français) : pages exam, sadna, admin, jerusalem3d, campus, tiyul, hadracha, community, rtg, rtg-sites, parcours, mamilla, sepulchre3d, world3d, architecture, solo, contribute, inbox, parta, create, site3d (≈ 2 500 textes, `npm run i18n:todo`). Et le **contenu** : questions (1 363), fiches de guide, événements de la frise (126), résumés Wikipédia, noms de lieux sur la carte (pays, villes, libellés de la carte de fond). Les noms de lieux demandent Wikidata, bloqué dans l'environnement de travail : prévoir un robot GitHub comme pour `places.yml`.
+- **Outils** : `tools/i18n-extract.mjs` (liste ce qui manque), `i18n-show.mjs` / `i18n-apply.mjs` / `i18n-add.mjs` (traduire par lots), `tests/i18n-browser.mjs fr [pages] [--todo]` (ouvre chaque page en français et liste ce qui reste en hébreu à l'écran), `npm run test:i18n`.
+- Tests : `test:i18n` vert ; `npm test` : 53 échecs, les mêmes que sur `main` (Postgres). Navigateur en téléphone simulé (carte, frise, circuit guidé, mon parcours), **pas un vrai téléphone**. SW v176.
+- ⏳ Reste : tranches suivantes (voir ci-dessus), puis en / ru.
 
 ### 2026-12-11 — 🔗 Carte : partager la carte avec ses filtres dans le lien (Claude) — branche `claude/lien-filtres`
 - **Demande de Lionel** : « que chacun puisse partager avec ses propres filtres intégrés dans l'URL ».
