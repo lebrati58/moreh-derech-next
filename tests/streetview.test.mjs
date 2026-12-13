@@ -41,3 +41,13 @@ test('rollout queue covers the actual viewpoints without counting planned work a
  const pending=p.items.filter(x=>x.status==='pending');for(const r of pending){assert.ok(r.plannedDay>=1&&r.plannedDay<=15);assert.ok(r.plannedDate<='2026-12-28');assert.equal(r.reviewedAt,undefined);}
  assert.equal(p.dailyRequiredForWholeCatalog,Math.ceil(pending.length/15));
 });
+
+import {unproject} from '../public/streetview/core.js';
+test('image clicks round trip to the same pixel across pitch, yaw wrap, zoom and viewport shapes',()=>{
+ for(const [w,h] of [[390,844],[1363,936],[844,390]])for(const pov of [{heading:359,pitch:0},{heading:42,pitch:25},{heading:180,pitch:-30}])for(const z of [1,2,3]){
+  const metrics={f:w*2**(z-2),cx:w/2,cy:h/2};
+  for(const [x,y] of [[w/2,h/2],[w*.3,h*.4],[w*.7,h*.6]]){
+   const a=unproject(x,y,pov,z,w,h,metrics),p=project(a,pov,z,w,h,metrics);assert.ok(p);assert.ok(Math.abs(p.x-x)<1e-8);assert.ok(Math.abs(p.y-y)<1e-8);
+  }
+ }
+});

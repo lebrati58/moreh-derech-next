@@ -17,3 +17,13 @@ export function replaceAnchor(records,anchor){return records.filter(a=>a.panoId!
 
 export function combineAnchors(shared,personal){return personal.reduce((all,a)=>replaceAnchor(all,a),shared.slice());}
 export function destination(origin,heading,metres=100000){const d=metres/6371000,p=origin.lat*rad,b=heading*rad,l=origin.lon*rad,q=Math.asin(Math.sin(p)*Math.cos(d)+Math.cos(p)*Math.sin(d)*Math.cos(b));return {lat:q/rad,lng:(l+Math.atan2(Math.sin(b)*Math.sin(d)*Math.cos(p),Math.cos(d)-Math.sin(p)*Math.sin(q)))/rad};}
+
+// Inverse of project(): an editor click becomes a ray in this exact panorama.
+export function unproject(x,y,pov,zoom,width,height,metrics=null){
+ const f=metrics?.f || width*2**(Math.max(1,zoom)-2),cx=metrics?.cx ?? width/2,cy=metrics?.cy ?? height/2;
+ const rx=(x-cx)/f,ry=(cy-y)/f,h=pov.heading*rad,p=pov.pitch*rad;
+ const east=rx*Math.cos(h)-ry*Math.sin(p)*Math.sin(h)+Math.cos(p)*Math.sin(h);
+ const north=-rx*Math.sin(h)-ry*Math.sin(p)*Math.cos(h)+Math.cos(p)*Math.cos(h);
+ const up=ry*Math.cos(p)+Math.sin(p);
+ return {heading:(Math.atan2(east,north)/rad+360)%360,pitch:Math.atan2(up,Math.hypot(east,north))/rad};
+}
