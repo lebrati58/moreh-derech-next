@@ -1070,6 +1070,14 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 48 lieux, 47 sélections partielles, 0 audit intégral ; 61/102 sources prioritaires. Prochain lieu : נחל המערות.
 - Tests רט״ג : 68/68. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé, guide et entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 13 décembre 2026 (1er passage) — 🌿 Fiche רט״ג : נחל מערות (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ שמורת טבע נחל מערות : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure du lieu (2 pages). PDF téléchargé depuis parks.org.il par le workflow `rtg-text-out`, **au SHA-256 de l'inventaire** ; **lu en texte extrait seulement, pas en image**. Citations contrôlées par script. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour נחל מערות : la fiche n'est pas sur la carte du jeu. Deux liens automatiques retirés (la brochure ne fait que citer באר שבע et נחל תנינים). Région corrigée : « חיפה והכרמל ». Nom de la brochure : « נחל מערות » (le site de רט״ג écrit « נחל המערות »).
+- ⚠️ À trancher par Lionel, non publié : la fin de la culture natoufienne (10 000 ans page 1, environ 11 000 ans page 2) ; la durée de la culture aurignacienne et la coupure de l'occupation de מערת הנחל (le compte de la page 2 ne tombe pas juste).
+- ℹ️ « Seul site au monde avec Néandertaliens et premiers hommes modernes » : donné « לפי העלון ». Page officielle lue le 13 décembre (lecture de machine) : arriver par גבע כרמל, chiens interdits. Ni horaire, ni tarif, ni téléphone dans la fiche.
+- Couverture du module : 49 lieux, 48 sélections partielles, 0 audit intégral ; 62/102 sources prioritaires. Prochain lieu : נחל שניר.
+- Tests רט״ג : 69/69. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé, guide et entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.
