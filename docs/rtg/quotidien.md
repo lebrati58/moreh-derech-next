@@ -2158,7 +2158,7 @@ Passage automatique du 13 décembre 2026, vers 20 h 32 UTC. La PR #179 est ouver
 
 | Élément | Page | Citation qui le prouve |
 | --- | --- | --- |
-| Au pied de מטולה, un ravin profond aux parois droites, avec au moins quatre cascades ; la première, מפל התנור, a donné son surnom à la réserve ; le נחל a creusé sa gorge dans le col entre עמק עיון, plus haut, et עמק החולה | 1 | « למרגלות המושבה מטולה בוקע את הסלעים ערוץ עמוק » |
+| Au pied de מטולה, un ravin profond aux parois droites, avec au moins quatre cascades ; la plus célèbre, מפל התנור (« ראש וראשון בהם » dans la brochure : la fiche écrit « המפורסם שבהם », car c'est la dernière du parcours), a donné son surnom à la réserve ; le נחל a creusé sa gorge dans le col entre עמק עיון, plus haut, et עמק החולה | 1 | « למרגלות המושבה מטולה בוקע את הסלעים ערוץ עמוק » |
 | Le נחל naît dans עמק עיון (מרג׳ עיון), au sud du Liban, à environ sept kilomètres au nord de מטולה ; nom arabe ואדי דרדרה (« הנחל המתופף », selon la brochure) ; en été l'eau des sources sert à l'irrigation, et רט״ג fait couler de l'eau du נחל דן ; en hiver, le débit peut être multiplié par dix et plus | 1 | « הנחל מכונה בפי תושבי העמק הערבים בשם ואדי דרדרה » |
 | Dans la littérature talmudique : « נקובתא דעיון » ; l'ancien chemin de עמק החולה à עמק עיון ; la région fait partie des « תחומים שהחזיקו בהם עולי בבל » (מצוות התלויות בארץ) | 1 | « כלומר, חבל ארץ שיושביו היהודים » |
 | Le parcours long part du parking haut, au nord-est de מטולה, près de גשר עיון ; le pont a sauté pendant « ליל הגשרים » (juin 1946), a été réparé, puis a sauté de nouveau à la veille de la création de l'État ; מפל עיון : 9,2 m, petit mur de béton et bassin utilisé par les Britanniques dans les années quarante | 2 | « ארץ ישראל לשכנותיה. הגשר שופץ אך פוצץ » |
