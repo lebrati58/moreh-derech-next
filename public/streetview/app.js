@@ -1,5 +1,7 @@
-import {project,bearing,distance,anchorsFor,replaceAnchor,combineAnchors,destination} from './core.js';
+import {project,bearing,distance,anchorsFor,replaceAnchor,combineAnchors,destination,unproject} from './core.js';
 const STORE='mdl_streetview_anchors_v1';
+const AUTHOR=new URLSearchParams(location.search).get('author')==='1';
+let sourceCatalog=null,sourcePromise=null,currentPlace=null,pointArmed=false;
 let records=[];
 try { records=JSON.parse(localStorage.getItem(STORE)||'[]'); if(!Array.isArray(records)) records=[]; } catch {}
 let root,viewer,projectionHelper,meta=null,catalog=null,tourData=null,activeTour=null;
@@ -43,13 +45,14 @@ function build() {
     <div class="sv-focus" aria-hidden="true" hidden></div>
     <div class="sv-top"><button type="button" data-close aria-label="חזרה למפה">✕ למפה</button>
       <strong data-title>🔭 סיור מהבית</strong><button type="button" data-labels>הסתרת שמות</button></div>
+    <section class="sv-author" hidden><select data-source aria-label="תצפית לעריכה"></select><button type="button" data-next>התצפית הבאה</button><details><summary>נתוני התמונה</summary><output data-source-meta></output></details></section>
     <section class="sv-panel"><p class="sv-status" role="status" aria-live="polite">טוען תמונת רחוב…</p>
       <nav class="sv-sites" aria-label="מבנים בסיור"></nav>
       <div class="sv-row sv-main-actions"><button type="button" data-home>לתצפית המוכנה</button>
         <button type="button" data-guide>על התצפית</button><button type="button" data-edit aria-pressed="false">עריכת סימונים</button></div>
       <p class="sv-hint" data-visit-note>אפשר לסייר מכאן, מכל מקום. אין צורך להגיע לאתר או להפעיל את המצלמה.</p>
       <section class="sv-edit" hidden><div class="sv-row"><select aria-label="בחירת מבנה לסימון"></select>
-        <button type="button" data-aim>כיוון למבנה</button><button type="button" data-save class="sv-save">שמירת סימון במרכז</button></div>
+        <button type="button" data-aim>כיוון למבנה</button><button type="button" data-save class="sv-save">שמירת סימון במרכז</button><button type="button" data-point>סימון בנגיעה בתמונה</button></div>
         <p class="sv-hint">עריכה בלבד: בחרו שם, כוונו את המבנה לעיגול הלבן ושמרו. השינוי נשמר רק במכשיר הזה.</p>
         <div class="sv-row"><button type="button" data-export>ייצוא הסימונים שלי</button><button type="button" data-remove>איפוס הסימון שלי</button></div>
       </section>
@@ -58,8 +61,12 @@ function build() {
   document.body.append(root);
   q('[data-close]').onclick=close;
   root.addEventListener('cancel',e=>{e.preventDefault();close();});
-  q('select').onchange=e=>{selected=targets.find(t=>t.id===e.target.value);};
+  q('.sv-edit select').onchange=e=>{selected=targets.find(t=>t.id===e.target.value);};
   q('[data-aim]').onclick=aim;q('[data-save]').onclick=save;
+  q('[data-point]').onclick=()=>{if(!meta||!selected||authFailed)return;pointArmed=true;root.classList.add('sv-point-mode');status('לחצו על המבנה '+selected.name.he+' בתמונה.');};
+  q('.sv-canvas').addEventListener('pointerdown',e=>{if(pointArmed){e.preventDefault();e.stopImmediatePropagation();}},true);
+  q('.sv-canvas').addEventListener('pointerup',e=>{if(!pointArmed)return;e.preventDefault();e.stopImmediatePropagation();pointArmed=false;root.classList.remove('sv-point-mode');const box=q('.sv-canvas').getBoundingClientRect();const angle=unproject(e.clientX-box.left,e.clientY-box.top,viewer.getPov(),viewer.getZoom(),box.width,box.height,nativeMetrics(box.width,box.height));saveAngle(angle,'editor-image-click');},true);
+  if(AUTHOR){q('.sv-author').hidden=false;q('[data-source]').onchange=e=>openSource(e.target.value);q('[data-next]').onclick=()=>{const select=q('[data-source]');if(select.selectedIndex<select.options.length-1){select.selectedIndex++;openSource(select.value);}};}
   q('[data-labels]').onclick=e=>{shown=!shown;e.target.textContent=shown?'הסתרת שמות':'הצגת שמות';draw();};
   q('[data-home]').onclick=()=>{if(activeTour)open({tourId:activeTour.id});};
   q('[data-guide]').onclick=()=>showInfo('תצפית מהבית',activeTour?.review||'תמונת רחוב בסביבת התצפית שבחרתם. הסימונים קיימים רק בתמונות שנבדקו.');
@@ -75,17 +82,18 @@ function build() {
   };
   new ResizeObserver(()=>{if(viewer){google.maps.event.trigger(viewer,'resize');draw();}}).observe(q('.sv-canvas'));
 }
-function setEditing(value){editing=value;q('.sv-edit').hidden=!value;q('.sv-focus').hidden=!value;q('[data-edit]').setAttribute('aria-pressed',String(value));q('[data-edit]').textContent=value?'סיום עריכה':'עריכת סימונים';}
+function setEditing(value){pointArmed=false;root.classList.remove('sv-point-mode');editing=value;q('.sv-edit').hidden=!value;q('.sv-focus').hidden=!value;q('[data-edit]').setAttribute('aria-pressed',String(value));q('[data-edit]').textContent=value?'סיום עריכה':'עריכת סימונים';}
 function currentAnchors() {
   if(!meta) return [];
   const shared=(tourData?.tours||[]).flatMap(t=>t.anchors);
   return anchorsFor(combineAnchors(shared,records),meta,targets.map(t=>t.id));
 }
 function fill() {
-  const anchors=currentAnchors();q('select').replaceChildren();
-  for(const t of targets){const o=document.createElement('option');o.value=t.id;o.textContent=t.name.he+(anchors.some(a=>a.targetId===t.id)?' · מסומן':' · ללא סימון');q('select').append(o);}
+  const anchors=currentAnchors();q('.sv-edit select').replaceChildren();
+  for(const t of targets){const o=document.createElement('option');o.value=t.id;o.textContent=t.name.he+(anchors.some(a=>a.targetId===t.id)?' · מסומן':' · ללא סימון');q('.sv-edit select').append(o);}
   if(!selected||!targets.some(t=>t.id===selected.id))selected=targets[0]||null;
-  if(selected)q('select').value=selected.id;
+  if(selected)q('.sv-edit select').value=selected.id;
+  q('[data-point]').disabled=authFailed||!selected||!meta;
   q('[data-save]').disabled=authFailed||!selected||!meta;q('[data-aim]').disabled=authFailed||!selected||!meta;
   q('[data-home]').disabled=!activeTour;
   q('.sv-sites').replaceChildren();
@@ -101,6 +109,7 @@ async function syncMeta() {
     meta={panoId,imageDate:data.imageDate||'',lat:p.lat(),lon:p.lng()};
     targets=(catalog?.targets||[]).filter(t=>t.name?.he&&distance(meta,t)<8000);
     fill();draw();
+    if(AUTHOR){setEditing(true);q('[data-source-meta]').textContent=JSON.stringify({...meta,viewpointId:currentPlace?.viewpointId,title:currentPlace?.title,pov:viewer.getPov(),zoom:viewer.getZoom()});}
     const count=currentAnchors().length;
     status(count?`${count} מבנים מסומנים מראש · מסובבים את הנוף או נוגעים בשם`:'לתמונה הזאת אין עדיין סימונים מוכנים. לחצו על ״לתצפית המוכנה״ או בחרו סיור מוכן במפה.');
   }catch{meta=null;draw();fill();status('לא ניתן לאמת את פרטי התמונה. הסימונים הוסתרו.');}
@@ -112,12 +121,12 @@ function aim() {
   viewer.setZoom(Math.max(1,viewer.getZoom()));
   status(a?'הסימון ממורכז על המבנה. אפשר לגעת בשם לקבלת הסבר.':'כיוון כללי בלבד. אין עדיין סימון מוכן למבנה הזה בתמונה הזאת.');
 }
-function save() {
-  if(authFailed||!meta||!selected)return;
-  const pov=viewer.getPov();if(!Number.isFinite(pov.heading)||!Number.isFinite(pov.pitch))return;
-  records=replaceAnchor(records,{...meta,targetId:selected.id,heading:pov.heading,pitch:pov.pitch,method:'user-aligned-centre',savedAt:new Date().toISOString()});
-  const ok=persist();fill();draw();status(ok?'העריכה נשמרה במכשיר הזה.':'העריכה מוצגת כעת, אבל הדפדפן חסם שמירה.');
+function saveAngle(angle,method){
+  if(authFailed||!meta||!selected||!Number.isFinite(angle.heading)||!Number.isFinite(angle.pitch))return;
+  records=replaceAnchor(records,{...meta,viewpointId:currentPlace?.viewpointId||activeTour?.viewpointId,viewpointTitle:currentPlace?.title||activeTour?.title,targetId:selected.id,heading:angle.heading,pitch:angle.pitch,method,savedAt:new Date().toISOString()});
+  const ok=persist();fill();draw();status(ok?'הסימון נשמר במכשיר הזה. בדקו שהנקודה על המבנה.':'הסימון מוצג כעת, אבל הדפדפן חסם שמירה.');
 }
+function save(){if(viewer)saveAngle(viewer.getPov(),'user-aligned-centre');}
 // Match Google's current viewport projection instead of assuming a fixed zoom/FOV curve.
 function nativeMetrics(width,height){
   const projection=projectionHelper?.getProjection();if(!projection||!meta)return null;
@@ -155,7 +164,7 @@ function showInfo(title,text,wp) {
 }
 function info(t){showInfo(t.name.he,t.text||'אין עדיין תיאור במאגר.',t.wp);}
 async function open(place) {
-  build();if(opening)return;opening=true;authFailed=false;
+  build();if(opening)return;opening=true;authFailed=false;currentPlace=place;pointArmed=false;root.classList.remove('sv-point-mode');
   if(window.gm_authFailure!==authFailureHandler)previousAuthFailure=window.gm_authFailure;
   authFailureHandler=()=>{authFailed=true;meta=null;viewer?.setVisible(false);draw();fill();status('');previousAuthFailure?.();};
   window.gm_authFailure=authFailureHandler;
@@ -170,7 +179,8 @@ async function open(place) {
     if(authFailed||id!==request)return;
     activeTour=tourData.tours.find(t=>t.id===place.tourId||t.viewpointId===place.viewpointId)||null;
     if(place.tourId&&!activeTour)throw new Error('unknown-tour');
-    q('[data-title]').textContent=activeTour?'🔭 '+activeTour.title:'🔭 סיור מהבית — תמונת רחוב';
+    q('[data-title]').textContent=activeTour?'🔭 '+activeTour.title:'🔭 '+(place.title||'סיור מהבית — תמונת רחוב');
+    if(AUTHOR){await loadSources();const select=q('[data-source]');if(!select.options.length)for(const v of sourceCatalog){const o=document.createElement('option');o.value=v.id;o.textContent=v.n.he;select.append(o);}if(place.viewpointId)select.value=place.viewpointId;}
     const query=activeTour?{pano:activeTour.panoId}:{location:{lat:place.lat,lng:place.lon},radius:100,preference:google.maps.StreetViewPreference.NEAREST};
     const result=await new google.maps.StreetViewService().getPanorama(query);
     if(authFailed||id!==request)return;
@@ -196,6 +206,8 @@ function close() {
   if(window.gm_authFailure===authFailureHandler)window.gm_authFailure=previousAuthFailure;
   ++request;opening=false;viewer?.setVisible(false);root.close();document.body.classList.remove('sv-is-open');oldFocus?.focus();
 }
+function loadSources(){if(sourceCatalog)return Promise.resolve(sourceCatalog);sourcePromise ||= Promise.all([fetch('views/views.json').then(r=>r.json()),fetch('streetview/progress.json?v=1').then(r=>r.json())]).then(([views,progress])=>{const order=new Map(progress.items.filter(x=>x.status!=='ready').map((x,i)=>[x.viewpointId,i]));sourceCatalog=views.places.slice().sort((a,b)=>(order.get(a.id)??99999)-(order.get(b.id)??99999));return sourceCatalog;});return sourcePromise;}
+async function openSource(id){const list=await loadSources(),v=list.find(v=>v.id===id);if(!v)return;await open({lat:v.lat,lon:v.lon,viewpointId:v.id,title:v.n.he});}
 window.MDStreetView={open,close};
 document.addEventListener('click',e=>{
   const ready=e.target.closest('[data-readytour]');if(ready){open({tourId:ready.dataset.readytour});return;}
@@ -206,3 +218,6 @@ document.addEventListener('click',e=>{
 const initialTour=new URLSearchParams(location.search).get('sv');
 renderReadyMenu();
 if(initialTour&&/^[a-z0-9_-]{1,80}$/.test(initialTour))open({tourId:initialTour});
+
+const initialSource=new URLSearchParams(location.search).get('source');
+if(AUTHOR&&initialSource)openSource(initialSource);
