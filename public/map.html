@@ -377,6 +377,7 @@ var POI={swim:{file:'swim/swim.json',icon:'🏊',he:'רחצה',unit:'מקומו�
   memorials:{file:'memorials/memorials.json',icon:'🎗️',he:'אנדרטאות',unit:'אנדרטאות',c:'#ff9d9d',T:{war:{he:'נופלים ומלחמות',i:'🎖️',c:'#9bc27a'},shoah:{he:'שואה',i:'🕯️',c:'#b0b6c8'},terror:{he:'נפגעי טרור',i:'🎗️',c:'#ff9d9d'},statue:{he:'פסלים',i:'🗽',c:'#e8c27a'},stone:{he:'גלעדים ואבני זיכרון',i:'🗿',c:'#c9b79a'},plaque:{he:'לוחות זיכרון',i:'📜',c:'#9be3ff'},monument:{he:'מונומנטים',i:'🏛️',c:'#f0b44c'},other:{he:'אנדרטאות אחרות',i:'📍',c:'#d8d8d8'}},order:['war','shoah','terror','monument','statue','stone','plaque','other']},
   /* גיאולוגיה : seulement ce que dit le cours (Drive) ; coordonnées Wikipédia — tools/build-geology.mjs */
   geo:{file:'geology/geology.json',icon:'🪨',he:'גיאולוגיה',unit:'אתרים גיאולוגיים',c:'#d9a066',T:{magma:{he:'געש וסלעים מגמתיים',i:'🌋',c:'#ff8a65'},sed:{he:'סלעי משקע',i:'🪨',c:'#e8d27a'},meta:{he:'סלעים מותמרים',i:'💎',c:'#c9a7ff'},tect:{he:'קימוט ושבירה',i:'⛰️',c:'#8fb7ff'},karst:{he:'קארסט',i:'🕳️',c:'#7fd6b0'},soil:{he:'קרקע',i:'🟤',c:'#c8915f'},coast:{he:'מישור החוף',i:'🏖️',c:'#4fc3f7'},other:{he:'אחר',i:'🪨',c:'#c9c9c9'}},order:['magma','sed','meta','tect','karst','soil','coast']}};
+var PANO_VP={w655718796:1,n2696108582:1}; /* points de vue du module panorama.html (public/panorama/panorama.json) */
 var POIK=['swim','coffee','views','field','worship','memorials','antiq','geo'],poiD={},poiP={},poiL={},poiOn={};POIK.forEach(function(k){try{poiOn[k]=JSON.parse(store.get('mdl_map_'+k+'_t')||'null')||{};}catch(e){poiOn[k]={};}});
 function poiT(k,o){var P=POI[k],t=P.T?(P.T[o.t]||P.T.other):{he:P.he,i:P.icon,c:P.c};return k==='swim'&&o.hot?{he:t.he+' · '+hotHe(o),i:'♨️',c:'#ff8a65'}:t;}
 function hotHe(o){return o.hot===2?'מים חמים':'מים חמימים';}
@@ -472,6 +473,7 @@ function renderPoiSheet(p){
     var ex=[];if(o.fee===1)ex.push('בתשלום');if(o.fee===0)ex.push('ללא תשלום');if(o.sep)ex.push('רחצה נפרדת');if(o.dog)ex.push('מותר עם כלבים');if(ex.length)h+=box('ℹ️ פרטים','<p>'+ex.join(' · ')+'</p>');}
   if(k==='worship'&&o.den)h+=box('✝️ זרם','<p>'+esc(o.den)+' (לפי OpenStreetMap).</p>');
   if(k==='views'&&o.dir)h+=box('🧭 כיוון המבט','<p>'+esc(o.dir)+' (לפי OpenStreetMap).</p>');
+  if(k==='views'&&PANO_VP[o.id])h+=box('🔭 פנורמה חיה','<p><a href="panorama.html?vp='+encodeURIComponent(o.id)+'">שמות האתרים על מסך המצלמה, מנקודת התצפית הזאת (ניסוי) ↗</a></p>');
   if(k==='field')h+='<div class="tk-ref" style="border-inline-start-color:#ffd878"><b>⚠️ מידע מהקהילה – לא מידע בדוק</b><p>הנקודה מגיעה מ־OpenStreetMap ולא נבדקה במקום: ייתכן שהמקום סגור, נעול או לא מתוחזק. כדאי לתכנן גם חלופה.</p></div>';
   if(k==='coffee'&&o.kosher)h+=box('✡️ כשרות','<p>כשר (לפי OpenStreetMap).</p>');
   if(k==='geo'){var gs={};(poiD.geo.sources||[]).forEach(function(x){gs[x.id]=x;});var used={},gw=o.wp&&/^(\w+):(.+)$/.exec(o.wp);
