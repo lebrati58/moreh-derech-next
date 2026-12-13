@@ -26,7 +26,8 @@
         "panoId": "TLuC5VOcznEUwyhS_LaSbQ",
         "imageDate": "2011-12",
         "anchors": 4,
-        "method": "visual-image-review"
+        "method": "visual-image-review",
+        "opticalReview": "rechecked after native horizontal FOV projection correction, 2026-12-13"
       }
     },
     {
@@ -40,7 +41,8 @@
         "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREVzcV9zUnc.",
         "imageDate": "2016-12",
         "anchors": 1,
-        "method": "visual-image-review"
+        "method": "visual-image-review",
+        "opticalReview": "rechecked after native horizontal FOV projection correction, 2026-12-13"
       }
     },
     {
@@ -54,26 +56,42 @@
         "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJREVfWV93NndF",
         "imageDate": "2018-02",
         "anchors": 1,
-        "method": "visual-image-review"
+        "method": "visual-image-review",
+        "opticalReview": "rechecked after native horizontal FOV projection correction, 2026-12-13"
       }
     },
     {
       "viewpointId": "n2915690864",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "note_he": "תמונת הקרבה נבדקה, אך לא זוהה בה מבנה מהקטלוג בוודאות מספקת.",
+        "method": "nearest-panorama-visual-review"
+      }
     },
     {
       "viewpointId": "n7056322958",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "note_he": "תמונת הקרבה נפתחת במדרגות ובחצר; נדרשת תמונה מתאימה אחרת.",
+        "method": "nearest-panorama-visual-review"
+      }
     },
     {
       "viewpointId": "n9351478033",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "note_he": "תמונת הקרבה שנבדקה כוללת עצים ומנורה שמסתירים חלק מהנוף; אין סימון מוכן מאומת.",
+        "method": "nearest-panorama-visual-review"
+      }
     },
     {
       "viewpointId": "w655718796",
@@ -86,7 +104,8 @@
         "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRHFoWm1VMkFF",
         "imageDate": "2013-12",
         "anchors": 1,
-        "method": "visual-image-review"
+        "method": "visual-image-review",
+        "opticalReview": "rechecked after native horizontal FOV projection correction, 2026-12-13"
       }
     },
     {
@@ -100,14 +119,20 @@
         "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDAzNy02dndF",
         "imageDate": "2019-11",
         "anchors": 2,
-        "method": "visual-image-review"
+        "method": "visual-image-review",
+        "opticalReview": "rechecked after native horizontal FOV projection correction, 2026-12-13"
       }
     },
     {
       "viewpointId": "n561090383",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "note_he": "בתמונה שנבדקה נראה הצד המזרחי של הר הצופים; נדרשים מבנים מזוהים נוספים לקטלוג.",
+        "method": "nearest-panorama-visual-review"
+      }
     },
     {
       "viewpointId": "n1390118219",
@@ -120,14 +145,20 @@
         "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRfdG5BbHdF",
         "imageDate": "2019-03",
         "anchors": 1,
-        "method": "visual-image-review"
+        "method": "visual-image-review",
+        "opticalReview": "rechecked after native horizontal FOV projection correction, 2026-12-13"
       }
     },
     {
       "viewpointId": "n14336855467",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "note_he": "נקודה סמוכה מאוד למצפור תומר n1390118219; נדרשת בדיקת כפילות לפני יצירת סיור נוסף.",
+        "method": "nearest-panorama-visual-review"
+      }
     },
     {
       "viewpointId": "n7056388960",
@@ -140,7 +171,8 @@
         "panoId": "MiWnoQMrsk_f2auXwTUFNA",
         "imageDate": "2011-10",
         "anchors": 1,
-        "method": "visual-image-review"
+        "method": "visual-image-review",
+        "opticalReview": "rechecked after native horizontal FOV projection correction, 2026-12-13"
       }
     },
     {
@@ -154,7 +186,8 @@
         "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ0VrSUhUWHc.",
         "imageDate": "2017-03",
         "anchors": 3,
-        "method": "visual-image-review"
+        "method": "visual-image-review",
+        "opticalReview": "rechecked after native horizontal FOV projection correction, 2026-12-13"
       }
     },
     {
@@ -168,7 +201,8 @@
         "panoId": "JdVjVLtvTiF_Kj5UORnIIw",
         "imageDate": "2011-10",
         "anchors": 1,
-        "method": "visual-image-review"
+        "method": "visual-image-review",
+        "opticalReview": "rechecked after native horizontal FOV projection correction, 2026-12-13"
       }
     },
     {
@@ -182,7 +216,8 @@
         "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREo5cWFBUWc.",
         "imageDate": "2023-07",
         "anchors": 1,
-        "method": "visual-image-review"
+        "method": "visual-image-review",
+        "opticalReview": "rechecked after native horizontal FOV projection correction, 2026-12-13"
       }
     },
     {
@@ -214,7 +249,8 @@
         "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQzJ2OHJiWEE.",
         "imageDate": "2022-05",
         "anchors": 1,
-        "method": "visual-image-review"
+        "method": "visual-image-review",
+        "opticalReview": "rechecked after native horizontal FOV projection correction, 2026-12-13"
       }
     },
     {
