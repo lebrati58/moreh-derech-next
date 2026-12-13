@@ -1,0 +1,4722 @@
+{
+  "version": 1,
+  "source": "views/views.json",
+  "createdAt": "2026-12-13",
+  "targetDate": "2026-12-28",
+  "days": 15,
+  "dailyRequiredForWholeCatalog": 53,
+  "dailyUserMinimumGoal": 5,
+  "dailyUserPreferredGoal": 10,
+  "statusDefinitions": {
+    "pending": "טרם נבדק",
+    "ready": "סיור מסומן שנבדק ופורסם",
+    "no_panorama": "לא נמצאה תמונת רחוב מתאימה לאחר בדיקה",
+    "unsuitable_view": "התמונה אינה מציגה את התצפית כנדרש",
+    "needs_review": "נדרשת בדיקת זיהוי או דיוק",
+    "blocked": "העבודה חסומה; סיבת החסימה נרשמה"
+  },
+  "note": "תכנון עבודה בלבד. שורה מתוכננת אינה ביקור שבוצע. אין הבטחה לכיסוי גוגל או להשלמת הקטלוג במועד.",
+  "items": [
+    {
+      "viewpointId": "n2696108582",
+      "status": "ready",
+      "tourId": "rehavam",
+      "reviewedAt": "2026-12-13",
+      "evidence": "streetview/tours.json: panorama ID, capture date and four visually aligned anchors; published in PR #190"
+    },
+    {
+      "viewpointId": "n12805705801",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "w324193641",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n2915690864",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n7056322958",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n9351478033",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "w655718796",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n10804880205",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n561090383",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n1390118219",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n14336855467",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n7056388960",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n14107854676",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n562633299",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n13890571744",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n4111176290",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n9121003017",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n13197000137",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n10018108615",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n12604141201",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n11607457469",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n13444958713",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n12247807101",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n6336940986",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n5154780521",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n1252332575",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n14066658864",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n7807299285",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n13111079852",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n705129013",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n1369989504",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n9521163266",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n14405863444",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "w759977545",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n14445751531",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n4562119512",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n933500190",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n933265039",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n14342380277",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n13872020201",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n13049679202",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n1559470820",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n7312199042",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n8831312717",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n9853084811",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n5902467696",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n11861531669",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n4942435977",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n13395133801",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "w604139879",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n13185633715",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n364753416",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n11241751637",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n6336960685",
+      "status": "pending",
+      "plannedDay": 1,
+      "plannedDate": "2026-12-14"
+    },
+    {
+      "viewpointId": "n8648093532",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n12041212469",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n9367411059",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n5351252338",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n703379483",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n8525890917",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n12591604225",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n10093450671",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n14123841584",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n8129114417",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n5907578759",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n4375306175",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n2156431602",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n3640489658",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n6642684687",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n6372072102",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n12148475318",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n1212457265",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n11888260169",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n13593342102",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n2627434939",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n738336346",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n961534932",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n7940340285",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n6082380485",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n10742848505",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n11942719669",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n12879322901",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n10289183609",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n5122423665",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n8633153917",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n2831689859",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n13137508002",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n7282613708",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n9324766518",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n2675806771",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n1028765062",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n11889277772",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n7694254985",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n11432433330",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n12509012764",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n7497271586",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n4178464554",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n14403784814",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n7502711160",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n3213732571",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n13159359201",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n10123295972",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n8526943317",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n7919013685",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n1387607582",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n5691715573",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n6815152707",
+      "status": "pending",
+      "plannedDay": 2,
+      "plannedDate": "2026-12-15"
+    },
+    {
+      "viewpointId": "n2948008987",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n6190696585",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n13411414018",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n2232466518",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n1083561728",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n10777255507",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n4905300395",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n4563119448",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n2232469781",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n4905300393",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n9597015817",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n14342380278",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n13936428501",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n2855578442",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n1137591153",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n12709702201",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n4563119982",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n2384638307",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n13874543198",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n12411923602",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n3090438490",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n11038665698",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n5737070821",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n2907335101",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n10676131907",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n12053269234",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n9162480017",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n6854597175",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n10572990810",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n11905523470",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n11005712405",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n5022053267",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n1258388551",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n1239967939",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n1303917635",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n13098754901",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n14164704210",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n11964899969",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n10160142317",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n1005375203",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n5022315363",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n7300347991",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n1684403382",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n10580926852",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n4949495909",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n7300347992",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n11905012469",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n8371022645",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n432184438",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n1128495785",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n10160128817",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n8168054189",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n12306837102",
+      "status": "pending",
+      "plannedDay": 3,
+      "plannedDate": "2026-12-16"
+    },
+    {
+      "viewpointId": "n4172995826",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n14011467638",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n9986337738",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n9550879013",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n11160629839",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n9600875117",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n4807412324",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n8757857817",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n2319681766",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n8224732937",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n742674169",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n508055214",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n10826326788",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n3629222806",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n366498752",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n13722536403",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n2928866216",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n10692140605",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n13643681863",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n3611314738",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n13026282308",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n13228488201",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n4427838639",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n13753503995",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n12361662801",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n13228481601",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "w1355762800",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n8305298547",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n4053615069",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n9581338417",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n10235933809",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n14086316170",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n14086316171",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n6441347181",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n14086316168",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n13227671157",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n14086321909",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n10570545413",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n11076745288",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "w1421546882",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n14344103209",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n12192464401",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n1854834873",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "w1329439340",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n7296847385",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n11687416970",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n9790129917",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n14460879914",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n694763123",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n4329451003",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n9557660973",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n3874256771",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n9557660980",
+      "status": "pending",
+      "plannedDay": 4,
+      "plannedDate": "2026-12-17"
+    },
+    {
+      "viewpointId": "n704292005",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n5370359198",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n14430122490",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n12299210592",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n13769321101",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n13916795393",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n9521853661",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n14472181501",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n9125900517",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n7252174749",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "w1569616129",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n7300347990",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n12623346701",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n821867052",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n14105613207",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n7065846468",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n3437893447",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n14105613205",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n14105613206",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n12021276369",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n5490826885",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n14105613208",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n3011921229",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n12640881683",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n11374901600",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n14070518996",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n13757986803",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n12197228903",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n4916303894",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n11964085228",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n2440684136",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n2398403036",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n5688825922",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n11755572269",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n11738320169",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n4366760415",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n2519561835",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n7507406846",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n11483131469",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n12124436001",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n5602221467",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n5223262956",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n9356463601",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n2522398688",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n10702544406",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n2482487603",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n4366702284",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n14085609616",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n10946819005",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n4030987016",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n9124662917",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n12595638201",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n12230401638",
+      "status": "pending",
+      "plannedDay": 5,
+      "plannedDate": "2026-12-18"
+    },
+    {
+      "viewpointId": "n2940194495",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n14436509301",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n5471543714",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n1752582842",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n7023814710",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n7023811683",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n907899983",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n913527022",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n1392658074",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n11107838306",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n2477590094",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n10765812349",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n9983062144",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n2193125889",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n907968560",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n11455272141",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n9983581717",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n11455272140",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n9983568517",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n5471543715",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n10694885888",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n942344987",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n10765812354",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n10090524317",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n10765812348",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n10765812355",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n11786776776",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n8082215621",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n13427512151",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n3913452483",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n2587877200",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n4439643391",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n6165765685",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n12609832901",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n9440542072",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n2254375002",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n8311759417",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n4736566861",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n3649102820",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n1839884811",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n989241279",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n13713262101",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n4724554913",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n2659421882",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n8289597117",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n1047541128",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n14436781543",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n8155802718",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n10610587405",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n11486365469",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n12629818901",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n10959540126",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n13588381289",
+      "status": "pending",
+      "plannedDay": 6,
+      "plannedDate": "2026-12-19"
+    },
+    {
+      "viewpointId": "n14380828302",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n3137326227",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n6462014710",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n2687802557",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n6781187877",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n2949879203",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n11804060474",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n278473036",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n12299439601",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n9391495324",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n6419586614",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n12703588759",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n8312911961",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n13410898601",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n9528346417",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n9503897102",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n8384065819",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n2916479977",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n2916479997",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n14018652969",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n5494983622",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n1927557339",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n7298359586",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n2940167385",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n11017355808",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n278478717",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n8312832717",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n3982866312",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n4336560589",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n13528818459",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n13528818487",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n278478447",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n2494337273",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n12627912001",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n4643782677",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n2971703079",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n10199607992",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n6646338085",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n1021140076",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n1021140233",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n2848325281",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n2493232309",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n12403280157",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n5942989086",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n10895812605",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n4336560489",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n12439486755",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n12497878201",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n12439486620",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n4337153689",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n12439486694",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n13383323026",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n8419710317",
+      "status": "pending",
+      "plannedDay": 7,
+      "plannedDate": "2026-12-20"
+    },
+    {
+      "viewpointId": "n1018961201",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n8616856783",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n4473373462",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n12392549578",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n4589079035",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n5379943221",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n4227184317",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n14004233701",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n9169443017",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n10675731405",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n10675852705",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n12151691080",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n278473300",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n13532383401",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n1668780719",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n11021420110",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n10767101405",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n5422345121",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n1475118701",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n1027853687",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n674647942",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n5155619059",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "w375687085",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n7799377485",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n7799385385",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n2847521927",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n3186808582",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n808385861",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n13050485501",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n9113625325",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n10042362517",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n2313286924",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n13436277330",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n11576070588",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n11459576069",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n12759624701",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n1668736293",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n7292030385",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n6211055503",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n4717100943",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n5543808322",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n13472311521",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n6457890799",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n8083672649",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n11000967775",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n2656642533",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n5737015524",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n1450786276",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n11731393569",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n1450786277",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n4401707000",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n13456066401",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n5155099633",
+      "status": "pending",
+      "plannedDay": 8,
+      "plannedDate": "2026-12-21"
+    },
+    {
+      "viewpointId": "n11291938569",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n10755510706",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n10677633105",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n11807021269",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n6366944201",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n278478612",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n2930867612",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n12875789701",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n703387708",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n3912724531",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n14207238371",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n8787171217",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n13342553902",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n1736681707",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n8551741325",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n8281802517",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n14207238372",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n2968719712",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n278477117",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n1044964182",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n3482514561",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n4516957983",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n11881264969",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n14357003601",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n7040022385",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n13137915385",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n13232947301",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n12637974201",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n2947586878",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "w1574227913",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n13690634502",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n9560043417",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n12806464155",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n1015614321",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n4252302841",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n2181875730",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n12192795873",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n7788437385",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n3718349743",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n278474608",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n10118653745",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n12186546301",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n10674304505",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n3867337197",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n1738910163",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n8314129117",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n6395670837",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n3724314434",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n9680368540",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n502867726",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n3800740740",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n13531616401",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n7797183289",
+      "status": "pending",
+      "plannedDay": 9,
+      "plannedDate": "2026-12-22"
+    },
+    {
+      "viewpointId": "n3461676883",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n1081746474",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n3800723609",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n3800724217",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n4309554840",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n9546686317",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n11928084082",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n12401673201",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n12336632288",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n10041337517",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n6357614572",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n13411415229",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n1509493792",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n12526207801",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n10599739541",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n2274235473",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n4171424247",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n2902301826",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n13411415230",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n3406841274",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n11922189869",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "w1033458840",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n4927200662",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n760193978",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n9105235275",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n3101625902",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n12306907201",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n4743648562",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n4548815454",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n4452367025",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n833181797",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n1425189593",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n5961552284",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n5024349295",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n5614731121",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n1509493830",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n5116024883",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n11454119276",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n12757761901",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n12977599101",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n10057800737",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n10841680929",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "w1475166050",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n7716382486",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n2944283364",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n3836215926",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n14124770619",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n14107140446",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n4717819409",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n7600781632",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n8954773368",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n14391056420",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n3568625112",
+      "status": "pending",
+      "plannedDay": 10,
+      "plannedDate": "2026-12-23"
+    },
+    {
+      "viewpointId": "n1362590341",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n4171332210",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n5598295995",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n4717819411",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "w67227526",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n2720468087",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "w1422604697",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n4417977156",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n3431846135",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n10779349252",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n10285494396",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n746938110",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n9428916117",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n9565662393",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n9070800134",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n8745460917",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n2546650693",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n12753894682",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n6892226385",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n5016280657",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n13511775601",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n7082359885",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n7798386585",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n2289131887",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n1600668454",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n10291962384",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n278474137",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n8226559722",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n4434638835",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n7591899785",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n366510331",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n8677519123",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n4557151656",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n7837196085",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n10580028847",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n2157542240",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n10588689805",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n2089885925",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n3437920672",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n7411298613",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n3101798878",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n12809217165",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n1737676812",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n8448178317",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n13285252834",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n935748801",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n3642313545",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n9785619817",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n9546797217",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n13722817261",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n4938536357",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n13121018202",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n3797406797",
+      "status": "pending",
+      "plannedDay": 11,
+      "plannedDate": "2026-12-24"
+    },
+    {
+      "viewpointId": "n5516031377",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n11300962794",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n8493382917",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n10311664335",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n10311664334",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n5331566540",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n12996086577",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2009043919",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n9685608617",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n5569881160",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n9794660519",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2056786939",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2056786929",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2056786952",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2056740228",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n5600031734",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2830821248",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2063879191",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2056841707",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2063843490",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2056819895",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2056841708",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n6349014385",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2056786931",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n9676548717",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n12593083301",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n6349008085",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n11203753832",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n703396413",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n13566187401",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n9786077742",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n3843412973",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n509246831",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n278470749",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n5649594782",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n5318499450",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n5649594781",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n278476863",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n6122076187",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n1100955120",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n12765721601",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n6122076188",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2300388652",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n2117626003",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n4043998452",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n9693424987",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n3277593399",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n13156057880",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n10795103558",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n6875179849",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n3110075156",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n12754636901",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n1596309807",
+      "status": "pending",
+      "plannedDay": 12,
+      "plannedDate": "2026-12-25"
+    },
+    {
+      "viewpointId": "n1596309758",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n14344103210",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n13374177501",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n1770217757",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n751830937",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n3614928787",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n8421510801",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n2242667877",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n1326940098",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n9882814318",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n8035468285",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n13436348926",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n13436349944",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n1339056252",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n13844721101",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n3144241001",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n8849590717",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n951560262",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n278473715",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n8550821024",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n9109826102",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n4119166194",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n9726353217",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n679353264",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n5561586734",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n8758532917",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n6747284486",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n9109830886",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n2591512433",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n4194110629",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n5952354185",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n3060763148",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n1062321321",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n10760596034",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n5079715940",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n3778082843",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n13962754301",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n1410296787",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n12211640901",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n999306434",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n4908235421",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n9168926917",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n10720721707",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n12103165013",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n5611628754",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n12134698122",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n5611649898",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n12435590201",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n10811597305",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n1062326219",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n14377658085",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n5158717022",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n5172617309",
+      "status": "pending",
+      "plannedDay": 13,
+      "plannedDate": "2026-12-26"
+    },
+    {
+      "viewpointId": "n5172618074",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n12413984009",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n4893283445",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n1758966280",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n278474937",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n3346666388",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n520511215",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n857613304",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n857613430",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n520511691",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n857612695",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n7559025085",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n495945515",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n9026541617",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n2242516799",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n4497041936",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n3338669433",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n5569880647",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n1042520884",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n2078438192",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n14277452202",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n1239504179",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n4966858937",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n4497042120",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n7579834486",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n366503480",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n14185618630",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n5681138121",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n7294442791",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n9480928077",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n4428941864",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n9869685535",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n9155397918",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n7235354485",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n10204132917",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n4306961117",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n278473225",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n13724246055",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n6649044785",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n1238709589",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n1528108726",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n4303278166",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n13665297919",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n1031324526",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n14246486499",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n9066861753",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n924980784",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n7116250439",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n11073716713",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n6265899801",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n4455739496",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n1767786950",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n520410438",
+      "status": "pending",
+      "plannedDay": 14,
+      "plannedDate": "2026-12-27"
+    },
+    {
+      "viewpointId": "n520426252",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n861204256",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n520452901",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n1077154166",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n7652861031",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n13739429401",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n343450051",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n1077154595",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n343428547",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n6150163598",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n13397134354",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n4264865330",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n4908235525",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n3888207329",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n9482991017",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n11196303699",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n5336542665",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n11196060736",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n4497239232",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n5339733821",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n10254990409",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n8576972017",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n8576967917",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n6163281586",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n8327623117",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n11283851609",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n1060394004",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n4171587112",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n7075909285",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n11669984069",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n10574988488",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n278478670",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n4171464870",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n4218135883",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n3227767361",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n2175394681",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n7266310080",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n12362078801",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "n8399418318",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    },
+    {
+      "viewpointId": "w14405908",
+      "status": "pending",
+      "plannedDay": 15,
+      "plannedDate": "2026-12-28"
+    }
+  ],
+  "workflowOwner": "chatgpt",
+  "ownershipNote": "Claude ne reprend que sur instruction explicite de Lionel et passe workflowOwner à claude. Les tâches ChatGPT doivent alors cesser toute mutation."
+}
