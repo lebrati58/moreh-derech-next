@@ -1,0 +1,119 @@
+// Construit public/panorama/panorama.json : données du module « פנורמה חיה » (réalité augmentée, prototype).
+// Aucune coordonnée saisie à la main : chaque point de vue et chaque monument est repris, par son identifiant,
+// d'un calque déjà construit de la carte (OpenStreetMap / Wikidata / Wikipédia), avec sa source.
+// Altitude du sol : relief SRTM 30 m de Jérusalem 3D (public/jerusalem3d/geo.json) quand le point est dans sa zone ;
+// sinon, avec --online : OpenTopoData (SRTM 30 m), puis repli Open-Meteo (Copernicus GLO-90). Sinon : null (le module l'affiche).
+// Hauteur du bâtiment au-dessus du sol : inconnue (null) tant qu'aucune source ne la donne. On ne l'invente pas.
+// Masquage par le relief (pas par les bâtiments) : calculé quand le relief couvre tout le trajet ; sinon « unknown ».
+// Usage : node tools/build-panorama.mjs [--online]
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { terrainCheck, demHeight } from '../public/panorama/geo.js';
+
+const pub = p => new URL('../public/' + p, import.meta.url);
+const ONLINE = process.argv.includes('--online');
+
+// Points de vue du prototype (identifiants du calque תצפיות) et monuments à annoter (identifiant + calque).
+// Le choix « quels monuments regarder depuis où » est une sélection de démonstration, PAS une preuve de visibilité.
+export const VIEWPOINTS = [
+  { id: 'w655718796', layer: 'views', look: 'מבט מזרחה: הר הבית והר הזיתים',
+    targets: ['w4709536', 'w280309331', 'w280347366', 'w280345343', 'n2772835990', 'n12805705801', 'w156839219', 'w280394876', 'w137729554', 'q331729', 'w126864879'] },
+  { id: 'n2696108582', layer: 'views', look: 'מבט מערבה: הר הבית והעיר העתיקה',
+    targets: ['w4709536', 'w280309331', 'w1022672085', 'r3925223', 'w290821793', 'w126864879', 'w137729554', 'q331729', 'w280347366', 'w280345343'] },
+];
+export const TARGET_LAYERS = { w4709536: 'worship', w280309331: 'worship', w280347366: 'worship', w280345343: 'worship', n2772835990: 'worship',
+  n12805705801: 'views', w156839219: 'worship', w280394876: 'worship', w137729554: 'worship', q331729: 'antiq', w126864879: 'worship',
+  w1022672085: 'worship', r3925223: 'worship', w290821793: 'worship', w45081545: 'worship', q134821: 'antiq', q2912191: 'antiq', w254156485: 'worship' };
+
+// Catégorie d'affichage (filtre) à partir du type du calque. Inconnu → 'other'.
+export function category(layer, t, name = '') {
+  if (!t && /כנסי/.test(name)) return 'christian'; // pas de type dans le calque : le nom dit « église »
+  if (t === 'jewish') return 'jewish';
+  if (t === 'christian') return 'christian';
+  if (t === 'muslim') return 'muslim';
+  if (layer === 'antiq' || t === 'tomb') return 'antiquity';
+  return 'other';
+}
+// Année de construction : seulement le champ « הוקם » de l'infobox Wikipédia (fiche-wiki), et seulement si c'est une année nette.
+export function builtYear(wk) {
+  const f = wk && Array.isArray(wk.f) ? wk.f.find(x => x[0] === 'הוקם') : null;
+  if (!f) return null;
+  const m = String(f[1]).trim().match(/^(\d{3,4})$/);
+  return m ? +m[1] : null;
+}
+// Période historique (découpage usuel du cours) à partir de l'année. Pas d'année → null.
+export function period(year) {
+  if (year == null) return null;
+  if (year < 638) return 'ancient';
+  if (year < 1099) return 'early-muslim';
+  if (year < 1291) return 'crusader';
+  if (year < 1517) return 'mamluk';
+  if (year < 1917) return 'ottoman';
+  if (year < 1948) return 'mandate';
+  return 'israel';
+}
+
+async function json(p) { return JSON.parse(await readFile(pub(p), 'utf8')); }
+async function getJSON(u) { const r = await fetch(u, { headers: { 'user-agent': 'moreh-derech-next (panorama robot)' } }); if (!r.ok) throw new Error(r.status + ' ' + u); return r.json(); }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function onlineHeights(pts) {
+  try {
+    const j = await getJSON('https://api.opentopodata.org/v1/srtm30m?locations=' + pts.map(p => p.lat.toFixed(5) + ',' + p.lon.toFixed(5)).join('|'));
+    return { h: j.results.map(x => x.elevation == null ? null : Math.round(x.elevation)), src: 'SRTM 30 m (NASA), via OpenTopoData' };
+  } catch (e) {
+    console.log('OpenTopoData indisponible :', e.message); await sleep(500);
+    const j = await getJSON('https://api.open-meteo.com/v1/elevation?latitude=' + pts.map(p => p.lat.toFixed(5)).join(',') + '&longitude=' + pts.map(p => p.lon.toFixed(5)).join(','));
+    return { h: j.elevation.map(x => Math.round(x)), src: 'Copernicus GLO-90 (ESA), via Open-Meteo' };
+  }
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const layers = {};
+  for (const l of ['views', 'worship', 'antiq']) layers[l] = new Map((await json(l + '/' + l + '.json')).places.map(p => [p.id, p]));
+  const geo = await json('jerusalem3d/geo.json');
+  const dem = geo.dem;
+  const pick = (layer, id) => { const p = layers[layer].get(id); if (!p) throw new Error('introuvable : ' + layer + ' ' + id); return p; };
+
+  const points = [];
+  const vps = VIEWPOINTS.map(v => { const p = pick(v.layer, v.id); const o = { id: v.id, layer: v.layer, name: { he: p.n.he, fr: null }, lat: p.lat, lon: p.lon, look: v.look, eye: 1.6, targets: v.targets.slice() }; points.push(o); return o; });
+  const tgs = Object.entries(TARGET_LAYERS).map(([id, layer]) => {
+    const p = pick(layer, id);
+    const y = builtYear(p.wk);
+    const o = { id, layer, name: { he: p.n.he, fr: null }, cat: category(layer, p.t, p.n.he), lat: p.lat, lon: p.lon,
+      anchor: id[0] === 'n' ? 'נקודה במפה הפתוחה (OSM)' : 'מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה',
+      anchorH: null, year: y, period: period(y), wd: p.wd || null, wp: p.wp || null,
+      text: p.wk && p.wk.x ? p.wk.x : (p.f && p.f.desc) || null,
+      textSrc: p.wk && p.wk.x ? 'ויקיפדיה' + (p.wp ? ' (' + p.wp + ')' : '') : (p.f && p.f.desc ? 'OpenStreetMap' : null) };
+    points.push(o); return o;
+  });
+
+  // Altitudes
+  for (const p of points) { const h = demHeight(dem, p.lat, p.lon); if (h != null) { p.ele = Math.round(h); p.eleSrc = dem.source + ' (Jérusalem 3D)'; } else { p.ele = null; p.eleSrc = null; } }
+  const miss = points.filter(p => p.ele == null);
+  if (miss.length && ONLINE) {
+    const { h, src } = await onlineHeights(miss);
+    miss.forEach((p, i) => { if (h[i] != null) { p.ele = h[i]; p.eleSrc = src; } });
+  }
+
+  // Masquage par le relief, par paire point de vue → monument
+  const byId = new Map(tgs.map(t => [t.id, t]));
+  for (const v of vps) {
+    v.terrain = {};
+    for (const id of v.targets) {
+      const t = byId.get(id);
+      v.terrain[id] = (v.ele == null || t.ele == null) ? 'unknown' : terrainCheck(dem, { lat: v.lat, lon: v.lon, h: v.ele + v.eye }, { lat: t.lat, lon: t.lon, h: t.ele + (t.anchorH || 0) });
+    }
+  }
+
+  const out = {
+    generatedAt: new Date().toISOString(),
+    demo: true,
+    method: 'Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.',
+    license: '© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)',
+    viewpoints: vps, targets: tgs,
+  };
+  await mkdir(pub('panorama/'), { recursive: true });
+  await writeFile(pub('panorama/panorama.json'), JSON.stringify(out, null, 1) + '\n');
+  console.log('points de vue', vps.length, '; monuments', tgs.length, '; sans altitude', points.filter(p => p.ele == null).map(p => p.name.he).join(', ') || 'aucun');
+  for (const v of vps) console.log(v.name.he, '→ relief :', Object.entries(v.terrain).map(([id, s]) => byId.get(id).name.he + '=' + s).join(' | '));
+}

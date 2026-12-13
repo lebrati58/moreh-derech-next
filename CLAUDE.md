@@ -34,4 +34,4 @@ Pour vérifier une interface visuellement, utilise le skill **playwright** du d�
 - Cache mobile : quand un JS ou un CSS change, mets à jour le paramètre de version dans son lien.
 - Lionel travaille aussi avec ChatGPT sur ce dépôt. Lis `SUIVI.md` et les PR ouvertes avant de commencer, et ne réécris pas le travail d'un autre agent sans le signaler.
 - Ne dis jamais qu'une chose est testée si elle ne l'a pas été. Distingue « testé en navigateur » de « vérifié sur un vrai téléphone ».
-- Tout nouveau texte d'interface en hébreu doit être correct et compréhensible par un élève. Les pages de jeu restent en hébreu.
+- Tout nouveau texte d'interface en hébreu doit être correct et compréhensible par un élève. L'interface se traduit par `public/i18n.js` + `content/i18n/<langue>/` (voir `docs/traduction.md`) : tout nouveau texte visible doit recevoir sa traduction, une langue à la fois à l'écran. Les questions et les fiches restent en hébreu tant qu'elles n'ont pas leur dictionnaire.

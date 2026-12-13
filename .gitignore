@@ -12,3 +12,5 @@ sites/tiyul/dist/
 
 # Version ordinateur (.exe) — fichiers générés
 desktop/dist/
+
+tmp/

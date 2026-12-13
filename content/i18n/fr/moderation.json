@@ -1,0 +1,16 @@
+{
+ "בדיקת מסמכים": "Vérification des documents",
+ "בדיקת מסמכים לפני פרסום": "Vérification des documents avant publication",
+ "יש לבדוק את התוכן מול מקורות הקורס ב-Drive לפני אישור. קישור חיצוני אינו הוכחה לאמינות.": "Il faut vérifier le contenu par rapport aux sources du cours sur le Drive avant d'approuver. Un lien externe n'est pas une preuve de fiabilité.",
+ "כניסת מנהל": "Connexion administrateur",
+ "מקורות הקורס": "Sources du cours",
+ "רענון": "Actualiser",
+ "יש להתחבר כמנהל תחילה.": "Il faut d'abord se connecter en tant qu'administrateur.",
+ "אין הרשאת מנהל או שהשירות אינו זמין.": "Pas d'autorisation d'administrateur, ou le service n'est pas disponible.",
+ "ממתינים לבדיקה:": "En attente de vérification :",
+ "פתיחת מקור (קישור חיצוני)": "Ouvrir la source (lien externe)",
+ "אישור לאחר בדיקת מקור": "Approuver après vérification de la source",
+ "דחייה": "Rejeter",
+ "הפעולה נכשלה או שהמסמך כבר נבדק.": "L'action a échoué ou le document a déjà été vérifié.",
+ "יש להתחבר כמנהל מחדש.": "Il faut se reconnecter en tant qu'administrateur."
+}

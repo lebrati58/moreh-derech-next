@@ -1,0 +1,411 @@
+{
+  "version": 1,
+  "tours": [
+    {
+      "id": "rehavam",
+      "viewpointId": "n2696108582",
+      "title": "מצפור רחבעם — ירושלים מהבית",
+      "panoId": "TLuC5VOcznEUwyhS_LaSbQ",
+      "imageDate": "2011-12",
+      "lat": 31.7758637540962,
+      "lon": 35.242841432991185,
+      "heading": 289,
+      "pitch": 0,
+      "zoom": 1,
+      "review": "ארבעה מבנים זוהו חזותית על תמונת הרחוב הזאת; אין אימות גאודטי. התמונה מדצמבר 2011, ולא תצוגה חיה.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=TLuC5VOcznEUwyhS_LaSbQ",
+      "anchors": [
+        {
+          "panoId": "TLuC5VOcznEUwyhS_LaSbQ",
+          "imageDate": "2011-12",
+          "lat": 31.7758637540962,
+          "lon": 35.242841432991185,
+          "targetId": "w4709536",
+          "heading": 288.5915767877965,
+          "pitch": 0.9665895082537759,
+          "method": "editor-visual-alignment",
+          "savedAt": "2026-12-13T11:28:55.776Z",
+          "reviewedAt": "2026-12-13"
+        },
+        {
+          "panoId": "TLuC5VOcznEUwyhS_LaSbQ",
+          "imageDate": "2011-12",
+          "lat": 31.7758637540962,
+          "lon": 35.242841432991185,
+          "targetId": "w280309331",
+          "heading": 272.6309063796938,
+          "pitch": -0.42031243043244615,
+          "method": "editor-visual-alignment",
+          "savedAt": "2026-12-13T11:30:10.084Z",
+          "reviewedAt": "2026-12-13"
+        },
+        {
+          "panoId": "TLuC5VOcznEUwyhS_LaSbQ",
+          "imageDate": "2011-12",
+          "lat": 31.7758637540962,
+          "lon": 35.242841432991185,
+          "targetId": "w280347366",
+          "heading": 331.3622414020054,
+          "pitch": -3.777491674245539,
+          "method": "editor-visual-alignment",
+          "savedAt": "2026-12-13T11:31:05.576Z",
+          "reviewedAt": "2026-12-13"
+        },
+        {
+          "panoId": "TLuC5VOcznEUwyhS_LaSbQ",
+          "imageDate": "2011-12",
+          "lat": 31.7758637540962,
+          "lon": 35.242841432991185,
+          "targetId": "r3925223",
+          "heading": 251.7782715632968,
+          "pitch": 2.2058269570463693,
+          "method": "editor-visual-alignment",
+          "savedAt": "2026-12-13T11:31:41.938Z",
+          "reviewedAt": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "viewpointId": "w324193641",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJREVfWV93NndF",
+      "imageDate": "2018-02",
+      "lat": 31.7741883203039,
+      "lon": 35.236103295696495,
+      "id": "view-w324193641",
+      "title": "תצפית בית הצופה — סיור מהבית",
+      "heading": 175.878861512806,
+      "pitch": 13.080627833751114,
+      "zoom": 1,
+      "review": "1 מבנים סומנו בבדיקה חזותית על התמונה הזאת. זהו צילום מוקלט, לא שידור חי; אין אימות גאודטי.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJREVfWV93NndF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJREVfWV93NndF",
+          "imageDate": "2018-02",
+          "lat": 31.7741883203039,
+          "lon": 35.236103295696495,
+          "viewpointId": "w324193641",
+          "viewpointTitle": "תצפית בית הצופה",
+          "targetId": "w280309331",
+          "heading": 175.878861512806,
+          "pitch": 13.080627833751114,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-13T14:16:36.316Z",
+          "reviewedAt": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "viewpointId": "n10804880205",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDAzNy02dndF",
+      "imageDate": "2019-11",
+      "lat": 31.789987109161714,
+      "lon": 35.24386923907328,
+      "id": "view-n10804880205",
+      "title": "מצפה המשואות — סיור מהבית",
+      "heading": 210.05597595328703,
+      "pitch": -0.44415149043615754,
+      "zoom": 2,
+      "review": "2 מבנים סומנו בבדיקה חזותית על התמונה הזאת. זהו צילום מוקלט, לא שידור חי; אין אימות גאודטי.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDAzNy02dndF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDAzNy02dndF",
+          "imageDate": "2019-11",
+          "lat": 31.789987109161714,
+          "lon": 35.24386923907328,
+          "viewpointId": "n10804880205",
+          "viewpointTitle": "מצפה המשואות",
+          "targetId": "w4709536",
+          "heading": 210.05597595328703,
+          "pitch": -0.44415149043615754,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-13T14:15:29.055Z",
+          "reviewedAt": "2026-12-13"
+        },
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDAzNy02dndF",
+          "imageDate": "2019-11",
+          "lat": 31.789987109161714,
+          "lon": 35.24386923907328,
+          "viewpointId": "n10804880205",
+          "viewpointTitle": "מצפה המשואות",
+          "targetId": "w280309331",
+          "heading": 205.04092162729165,
+          "pitch": -0.9473993689590687,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-13T14:15:29.776Z",
+          "reviewedAt": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "viewpointId": "n14107854676",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ0VrSUhUWHc.",
+      "imageDate": "2017-03",
+      "lat": 31.755595319223524,
+      "lon": 35.23116426769801,
+      "id": "view-n14107854676",
+      "title": "מצפה חטיבת ירושלים — סיור מהבית",
+      "heading": 15.430864885434687,
+      "pitch": 4.030795212581468,
+      "zoom": 2,
+      "review": "3 מבנים סומנו בבדיקה חזותית על התמונה הזאת. זהו צילום מוקלט, לא שידור חי; אין אימות גאודטי.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ0VrSUhUWHc.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ0VrSUhUWHc.",
+          "imageDate": "2017-03",
+          "lat": 31.755595319223524,
+          "lon": 35.23116426769801,
+          "viewpointId": "n14107854676",
+          "viewpointTitle": "מצפה חטיבת ירושלים",
+          "targetId": "w4709536",
+          "heading": 15.430864885434687,
+          "pitch": 4.030795212581468,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-13T14:14:34.810Z",
+          "reviewedAt": "2026-12-13"
+        },
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ0VrSUhUWHc.",
+          "imageDate": "2017-03",
+          "lat": 31.755595319223524,
+          "lon": 35.23116426769801,
+          "viewpointId": "n14107854676",
+          "viewpointTitle": "מצפה חטיבת ירושלים",
+          "targetId": "w280309331",
+          "heading": 14.888021757640786,
+          "pitch": 3.572352371251032,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-13T14:14:35.510Z",
+          "reviewedAt": "2026-12-13"
+        },
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ0VrSUhUWHc.",
+          "imageDate": "2017-03",
+          "lat": 31.755595319223524,
+          "lon": 35.23116426769801,
+          "viewpointId": "n14107854676",
+          "viewpointTitle": "מצפה חטיבת ירושלים",
+          "targetId": "r3925223",
+          "heading": 0.7762493606153953,
+          "pitch": 4.7090787261497375,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-13T14:14:36.205Z",
+          "reviewedAt": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "viewpointId": "n13890571744",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREo5cWFBUWc.",
+      "imageDate": "2023-07",
+      "lat": 31.748352073183064,
+      "lon": 35.23043190139121,
+      "id": "view-n13890571744",
+      "title": "מצפה אריאל — סיור מהבית",
+      "heading": 15.858574872731594,
+      "pitch": -6.055174000235694,
+      "zoom": 3,
+      "review": "1 מבנים סומנו בבדיקה חזותית על התמונה הזאת. זהו צילום מוקלט, לא שידור חי; אין אימות גאודטי.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJREo5cWFBUWc.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREo5cWFBUWc.",
+          "imageDate": "2023-07",
+          "lat": 31.748352073183064,
+          "lon": 35.23043190139121,
+          "viewpointId": "n13890571744",
+          "viewpointTitle": "מצפה אריאל",
+          "targetId": "w4709536",
+          "heading": 15.858574872731594,
+          "pitch": -6.055174000235694,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-13T14:15:46.535Z",
+          "reviewedAt": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "viewpointId": "n7056388960",
+      "panoId": "MiWnoQMrsk_f2auXwTUFNA",
+      "imageDate": "2011-10",
+      "lat": 31.771442142745396,
+      "lon": 35.22424802711242,
+      "id": "view-n7056388960",
+      "title": "רחבת תצפית \"תקוותו של גי\" — סיור מהבית",
+      "heading": 81.55239022652627,
+      "pitch": 5.016934088735809,
+      "zoom": 2,
+      "review": "1 מבנים סומנו בבדיקה חזותית על התמונה הזאת. זהו צילום מוקלט, לא שידור חי; אין אימות גאודטי.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=MiWnoQMrsk_f2auXwTUFNA",
+      "anchors": [
+        {
+          "panoId": "MiWnoQMrsk_f2auXwTUFNA",
+          "imageDate": "2011-10",
+          "lat": 31.771442142745396,
+          "lon": 35.22424802711242,
+          "viewpointId": "n7056388960",
+          "viewpointTitle": "רחבת תצפית \"תקוותו של גי\" — סיור מהבית",
+          "targetId": "r3925223",
+          "heading": 81.55239022652627,
+          "pitch": 5.016934088735809,
+          "method": "user-aligned-centre",
+          "savedAt": "2026-12-13T13:57:53.361Z",
+          "reviewedAt": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "viewpointId": "n562633299",
+      "panoId": "JdVjVLtvTiF_Kj5UORnIIw",
+      "imageDate": "2011-10",
+      "lat": 31.75471469953991,
+      "lon": 35.23124701059966,
+      "id": "view-n562633299",
+      "title": "טיילת האס — סיור מהבית",
+      "heading": 354.38362486704045,
+      "pitch": -0.21547947272811624,
+      "zoom": 3,
+      "review": "1 מבנים סומנו בבדיקה חזותית על התמונה הזאת. זהו צילום מוקלט, לא שידור חי; אין אימות גאודטי.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=JdVjVLtvTiF_Kj5UORnIIw",
+      "anchors": [
+        {
+          "panoId": "JdVjVLtvTiF_Kj5UORnIIw",
+          "imageDate": "2011-10",
+          "lat": 31.75471469953991,
+          "lon": 35.23124701059966,
+          "viewpointId": "n562633299",
+          "viewpointTitle": "טיילת האס",
+          "targetId": "r3925223",
+          "heading": 354.38362486704045,
+          "pitch": -0.21547947272811624,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-13T14:16:02.031Z",
+          "reviewedAt": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "viewpointId": "n12805705801",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREVzcV9zUnc.",
+      "imageDate": "2016-12",
+      "lat": 31.778955482407188,
+      "lon": 35.24760442129631,
+      "id": "view-n12805705801",
+      "title": "מגדל הכנסיה הרוסית הלבנה — סיור מהבית",
+      "heading": 13.943037661090841,
+      "pitch": 37.26969231075943,
+      "zoom": 1,
+      "review": "תמונה מקרבת בסיס המגדל; אין כאן צילום מגג המגדל. 1 מבנים סומנו בבדיקה חזותית על התמונה הזאת. זהו צילום מוקלט, לא שידור חי; אין אימות גאודטי.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJREVzcV9zUnc.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREVzcV9zUnc.",
+          "imageDate": "2016-12",
+          "lat": 31.778955482407188,
+          "lon": 35.24760442129631,
+          "viewpointId": "n12805705801",
+          "viewpointTitle": "מגדל הכנסיה הרוסית הלבנה",
+          "targetId": "n12805705801",
+          "heading": 13.943037661090841,
+          "pitch": 37.26969231075943,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-13T13:28:12.909Z",
+          "reviewedAt": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "viewpointId": "w655718796",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRHFoWm1VMkFF",
+      "imageDate": "2013-12",
+      "lat": 31.77672583065974,
+      "lon": 35.231141884345675,
+      "id": "view-w655718796",
+      "title": "גגות גליציה — סיור מהבית",
+      "heading": 319.6180118010908,
+      "pitch": 13.563711516375228,
+      "zoom": 2,
+      "review": "מינרט מסגד עומר סומן בבדיקה חזותית על התמונה הזאת. צילום מוקלט; אין אימות גאודטי.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRHFoWm1VMkFF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRHFoWm1VMkFF",
+          "imageDate": "2013-12",
+          "lat": 31.77672583065974,
+          "lon": 35.231141884345675,
+          "viewpointId": "w655718796",
+          "viewpointTitle": "גגות גליציה",
+          "targetId": "w290821793",
+          "heading": 319.6180118010908,
+          "pitch": 13.563711516375228,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-13T14:16:51.618Z",
+          "reviewedAt": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "viewpointId": "n1390118219",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRfdG5BbHdF",
+      "imageDate": "2019-03",
+      "lat": 31.783462686135103,
+      "lon": 35.2270104175352,
+      "id": "view-n1390118219",
+      "title": "מצפור תומר — סיור מהבית",
+      "heading": 147.9822209484209,
+      "pitch": 2.7555385914669097,
+      "zoom": 3,
+      "review": "1 מבנים סומנו בבדיקה חזותית על התמונה הזאת. זהו צילום מוקלט, לא שידור חי; אין אימות גאודטי.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDRfdG5BbHdF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRfdG5BbHdF",
+          "imageDate": "2019-03",
+          "lat": 31.783462686135103,
+          "lon": 35.2270104175352,
+          "viewpointId": "n1390118219",
+          "viewpointTitle": "מצפור תומר",
+          "targetId": "w1022672085",
+          "heading": 147.9822209484209,
+          "pitch": 2.7555385914669097,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-13T14:16:17.096Z",
+          "reviewedAt": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "viewpointId": "n10018108615",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQzJ2OHJiWEE.",
+      "imageDate": "2022-05",
+      "lat": 31.762575956876894,
+      "lon": 35.15790125208304,
+      "id": "view-n10018108615",
+      "title": "תצפית מנזר גורני — סיור מהבית",
+      "heading": 345.43153746402555,
+      "pitch": -6.080953355021886,
+      "zoom": 1,
+      "review": "1 מבנים סומנו בבדיקה חזותית על התמונה הזאת. זהו צילום מוקלט, לא שידור חי; אין אימות גאודטי.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQzJ2OHJiWEE.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQzJ2OHJiWEE.",
+          "imageDate": "2022-05",
+          "lat": 31.762575956876894,
+          "lon": 35.15790125208304,
+          "viewpointId": "n10018108615",
+          "viewpointTitle": "תצפית מנזר גורני",
+          "targetId": "w254156485",
+          "heading": 345.43153746402555,
+          "pitch": -6.080953355021886,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-13T13:35:36.445Z",
+          "reviewedAt": "2026-12-13"
+        }
+      ]
+    }
+  ]
+}
