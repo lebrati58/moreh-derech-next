@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "tours": [
+    {
+      "id": "rehavam",
+      "viewpointId": "n2696108582",
+      "title": "מצפור רחבעם — ירושלים מהבית",
+      "panoId": "TLuC5VOcznEUwyhS_LaSbQ",
+      "imageDate": "2011-12",
+      "lat": 31.7758637540962,
+      "lon": 35.242841432991185,
+      "heading": 289,
+      "pitch": 0,
+      "zoom": 1,
+      "review": "ארבעה מבנים זוהו חזותית על תמונת הרחוב הזאת; אין אימות גאודטי. התמונה מדצמבר 2011, ולא תצוגה חיה.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=TLuC5VOcznEUwyhS_LaSbQ",
+      "anchors": [
+        {
+          "panoId": "TLuC5VOcznEUwyhS_LaSbQ",
+          "imageDate": "2011-12",
+          "lat": 31.7758637540962,
+          "lon": 35.242841432991185,
+          "targetId": "w4709536",
+          "heading": 288.5915767877965,
+          "pitch": 0.9665895082537759,
+          "method": "editor-visual-alignment",
+          "savedAt": "2026-12-13T11:28:55.776Z",
+          "reviewedAt": "2026-12-13"
+        },
+        {
+          "panoId": "TLuC5VOcznEUwyhS_LaSbQ",
+          "imageDate": "2011-12",
+          "lat": 31.7758637540962,
+          "lon": 35.242841432991185,
+          "targetId": "w280309331",
+          "heading": 272.6309063796938,
+          "pitch": -0.42031243043244615,
+          "method": "editor-visual-alignment",
+          "savedAt": "2026-12-13T11:30:10.084Z",
+          "reviewedAt": "2026-12-13"
+        },
+        {
+          "panoId": "TLuC5VOcznEUwyhS_LaSbQ",
+          "imageDate": "2011-12",
+          "lat": 31.7758637540962,
+          "lon": 35.242841432991185,
+          "targetId": "w280347366",
+          "heading": 331.3622414020054,
+          "pitch": -3.777491674245539,
+          "method": "editor-visual-alignment",
+          "savedAt": "2026-12-13T11:31:05.576Z",
+          "reviewedAt": "2026-12-13"
+        },
+        {
+          "panoId": "TLuC5VOcznEUwyhS_LaSbQ",
+          "imageDate": "2011-12",
+          "lat": 31.7758637540962,
+          "lon": 35.242841432991185,
+          "targetId": "r3925223",
+          "heading": 251.7782715632968,
+          "pitch": 2.2058269570463693,
+          "method": "editor-visual-alignment",
+          "savedAt": "2026-12-13T11:31:41.938Z",
+          "reviewedAt": "2026-12-13"
+        }
+      ]
+    }
+  ]
+}

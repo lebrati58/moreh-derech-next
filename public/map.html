@@ -238,7 +238,7 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 .rain-names{margin:0;font-size:14.5px;font-weight:800;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(min-width:900px){.rain-key{height:36px;padding:0 14px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="streetview/style.css?v=1">
+<link rel="stylesheet" href="streetview/style.css?v=2">
 </head>
 <body>
 <div class="loading" id="loading"><div><img src="assets/moreh-derech-next-driver.webp" alt="">טוען את מפת ישראל…</div></div>
@@ -269,6 +269,7 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
   </div>
   <div class="chips" id="chips" role="group" aria-label="סינון" hidden></div>
   <div class="layers" id="layers" role="group" aria-label="מה מציגים במפה"></div>
+  <div id="svReady" hidden><button type="button" data-readytour="rehavam">🔭 סיור מהבית: מצפור רחבעם · שמות מוכנים</button></div>
   <div class="tk-bar sc-tabs" id="scTabs" role="tablist" aria-label="סינון לפי ספר: באיזה טקסט" hidden></div>
   <div class="tk-bar" id="tkBooks" role="group" aria-label="תנ״ך: סינון לפי ספר" hidden></div>
   <div class="tk-bar" id="tkJourneys" role="group" aria-label="תנ״ך: מסעות" hidden></div>
@@ -390,7 +391,7 @@ function buildPoi(k){var P=POI[k],b=$('poiBar_'+k);if(!P.T||!b)return syncPoi();
   b.innerHTML='<span class="lbl">'+P.icon+' סוג:</span>'+order.map(function(t){var x=P.T[t];return '<button type="button" data-pt="'+t+'" aria-pressed="'+(poiOn[k][t]!==false)+'" style="--c:'+x.c+'">'+x.i+' '+esc(x.he)+' · '+c[t]+'</button>';}).join('')+(poiD[k].hotCount?'<button type="button" data-pt="_hot" aria-pressed="'+(poiOn[k]._hot===true)+'" style="--c:#ff8a65">♨️ רק מים חמים · '+poiD[k].hotCount+'</button>':'')+(poiD[k].accCount?'<button type="button" data-pt="_acc" aria-pressed="'+(poiOn[k]._acc===true)+'" style="--c:#9be3ff">♿ רק נגיש · '+poiD[k].accCount+'</button>':'');
   b.addEventListener('click',function(e){var x=e.target.closest('[data-pt]');if(!x)return;var t=x.dataset.pt;if(t==='_acc'){poiOn[k]._acc=poiOn[k]._acc!==true;x.setAttribute('aria-pressed',String(poiOn[k]._acc));}else if(t==='_hot'){poiOn[k]._hot=poiOn[k]._hot!==true;x.setAttribute('aria-pressed',String(poiOn[k]._hot));}else{poiOn[k][t]=poiOn[k][t]===false;x.setAttribute('aria-pressed',String(poiOn[k][t]!==false));}store.set('mdl_map_'+k+'_t',JSON.stringify(poiOn[k]));render(false);});
   syncPoi();}
-function syncPoi(){POIK.forEach(function(k){var b=$('poiBar_'+k);if(!b)return;var h=!(on(k)&&poiD[k]);if(b.hidden!==h){b.hidden=h;syncTop();}});}
+function syncPoi(){if($('svReady')&&$('svReady').hidden===on('views')){$('svReady').hidden=!on('views');syncTop();}POIK.forEach(function(k){var b=$('poiBar_'+k);if(!b)return;var h=!(on(k)&&poiD[k]);if(b.hidden!==h){b.hidden=h;syncTop();}});}
 function poiAll(){var a=[];POIK.forEach(function(k){a=a.concat(poiP[k]||[]);});return a;}
 /* ----- fiche de guide : photo, texte, faits, alentours (communs à קברים, מוזיאונים, רחצה, עגלות קפה) ----- */
 var F_SURF={sand:'חול',pebbles:'חלוקי אבן',shingle:'חלוקי אבן',rock:'סלע',gravel:'חצץ',grass:'דשא',concrete:'בטון'};
@@ -459,7 +460,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function renderPoiSheet(p){
   var k=p.layer,o=p.p,P=POI[k],t=poiT(k,o),box=function(title,body){return '<div class="tk-ref" style="border-inline-start-color:'+t.c+'"><b>'+title+'</b>'+body+'</div>';},h='';
   $('sheetHead').innerHTML='<span class="tnum" style="--c:'+t.c+'">'+t.i+'</span><div style="min-width:0"><div class="sub">'+esc(P.he)+(P.T?' · '+esc(t.he):'')+(o.tn?' (לפי השם)':'')+'</div><h2 id="sheetTitle">'+esc(o.n.he)+'</h2>'+(o.city?'<div class="sub">'+esc(o.city)+'</div>':'')+'</div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
-  if(k==='views')h+='<button type="button" id="md-sv-open" data-streetview data-lat="'+Number(p.lat)+'" data-lon="'+Number(p.lon)+'">🔭 תצוגת רחוב עם שמות המבנים</button><p class="notice">התמונה נפתחת בתוך המפה. מסמנים את המבנים על התמונה עצמה.</p>';
+  if(k==='views')h+='<button type="button" id="md-sv-open" data-streetview data-viewpoint-id="'+esc(o.id)+'" data-lat="'+Number(p.lat)+'" data-lon="'+Number(p.lon)+'">🔭 סיור מהבית בתצפית הזאת</button>'+(o.id!=='n2696108582'?'<button type="button" class="play alt" data-readytour="rehavam">סיור מסומן ומוכן: מצפור רחבעם</button>':'')+'<p class="notice">אפשר לצפות מכל מקום, בלי מצלמה. כרגע סיור מסומן מראש זמין במצפור רחבעם.</p>';
   h+=fImg(o)+fText(o,t.c,o.wk&&o.wk.by==='subject'?'מה מונצח כאן':'על המקום');
   if(k==='swim'&&o.hot){
     h+=box('♨️ '+hotHe(o),(o.temp?'<p><b>🌡️ טמפרטורה:</b> '+esc(o.temp)+'</p>':'')+(o.water?'<p>'+esc(o.water)+'</p>':''));
@@ -475,7 +476,7 @@ function renderPoiSheet(p){
     var ex=[];if(o.fee===1)ex.push('בתשלום');if(o.fee===0)ex.push('ללא תשלום');if(o.sep)ex.push('רחצה נפרדת');if(o.dog)ex.push('מותר עם כלבים');if(ex.length)h+=box('ℹ️ פרטים','<p>'+ex.join(' · ')+'</p>');}
   if(k==='worship'&&o.den)h+=box('✝️ זרם','<p>'+esc(o.den)+' (לפי OpenStreetMap).</p>');
   if(k==='views'&&o.dir)h+=box('🧭 כיוון המבט','<p>'+esc(o.dir)+' (לפי OpenStreetMap).</p>');
-  if(k==='views'&&PANO_VP[o.id])h+=box('🔭 פנורמה חיה','<p><a href="panorama.html?vp='+encodeURIComponent(o.id)+'">שמות האתרים על מסך המצלמה, מנקודת התצפית הזאת (ניסוי) ↗</a></p>');
+  if(k==='views'&&PANO_VP[o.id])h+=box('📱 כשנמצאים במקום: מצלמה חיה (ניסוי)','<p><a href="panorama.html?vp='+encodeURIComponent(o.id)+'">שמות האתרים על מסך המצלמה, מנקודת התצפית הזאת (ניסוי) ↗</a></p>');
   if(k==='field')h+='<div class="tk-ref" style="border-inline-start-color:#ffd878"><b>⚠️ מידע מהקהילה – לא מידע בדוק</b><p>הנקודה מגיעה מ־OpenStreetMap ולא נבדקה במקום: ייתכן שהמקום סגור, נעול או לא מתוחזק. כדאי לתכנן גם חלופה.</p></div>';
   if(k==='coffee'&&o.kosher)h+=box('✡️ כשרות','<p>כשר (לפי OpenStreetMap).</p>');
   if(k==='geo'){var gs={};(poiD.geo.sources||[]).forEach(function(x){gs[x.id]=x;});var used={},gw=o.wp&&/^(\w+):(.+)$/.exec(o.wp);
@@ -1375,7 +1376,7 @@ window.addEventListener('resize',function(){syncTop();if(current){measure();setS
 syncTop();
 })();
 </script>
-<script type="module" src="streetview/app.js?v=1"></script>
+<script type="module" src="streetview/app.js?v=2"></script>
 <script src="feedback.js" data-float="0"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
 </body>
