@@ -12,14 +12,14 @@ const q=s=>root.querySelector(s);
 
 function loadTours(){
   if(tourData)return Promise.resolve(tourData);
-  if(!tourPromise)tourPromise=fetch('streetview/tours.json?v=2').then(r=>{if(!r.ok)throw new Error('data');return r.json();}).then(data=>{tourData=data;return data;}).catch(e=>{tourPromise=null;throw e;});
+  if(!tourPromise)tourPromise=fetch('streetview/tours.json?v=3').then(r=>{if(!r.ok)throw new Error('data');return r.json();}).then(data=>{tourData=data;return data;}).catch(e=>{tourPromise=null;throw e;});
   return tourPromise;
 }
 async function renderReadyMenu(){
   const holder=document.getElementById('svReady');if(!holder)return;
   try{
     const data=await loadTours();
-    const progress=await fetch('streetview/progress.json?v=1').then(r=>r.ok?r.json():null).catch(()=>null);
+    const progress=await fetch('streetview/progress.json?v=2').then(r=>r.ok?r.json():null).catch(()=>null);
     holder.replaceChildren();
     const count=document.createElement('span');count.className='sv-ready-count';
     count.textContent=(data.tours.length===1?'סיור אחד מוכן מהבית':data.tours.length+' סיורים מוכנים מהבית')+(progress?.items?.length?' מתוך '+progress.items.length+' תצפיות':'');holder.append(count);
@@ -188,13 +188,13 @@ async function open(place) {
     if(activeTour&&(result.data.location.pano!==activeTour.panoId||result.data.imageDate!==activeTour.imageDate))throw new Error('changed-image');
     const pov=activeTour?{heading:activeTour.heading,pitch:activeTour.pitch}:{heading:270,pitch:0};
     if(!viewer){
-      viewer=new google.maps.StreetViewPanorama(q('.sv-canvas'),{pano:result.data.location.pano,pov,zoom:1,clickToGo:false,linksControl:false,motionTracking:false,motionTrackingControl:false,fullscreenControl:false,addressControl:true});
+      viewer=new google.maps.StreetViewPanorama(q('.sv-canvas'),{pano:result.data.location.pano,pov,zoom:activeTour?.zoom||1,clickToGo:false,linksControl:false,motionTracking:false,motionTrackingControl:false,fullscreenControl:false,addressControl:true});
       for(const event of ['pov_changed','zoom_changed'])viewer.addListener(event,()=>{if(viewer.getZoom()<1)viewer.setZoom(1);draw();});
       viewer.addListener('pano_changed',()=>{meta=null;draw();fill();syncMeta();});
       viewer.addListener('position_changed',syncMeta);
       class ProjectionHelper extends google.maps.OverlayView{onAdd(){}onRemove(){}draw(){draw();}}
       projectionHelper=new ProjectionHelper();projectionHelper.setMap(viewer);
-    }else{viewer.setPano(result.data.location.pano);viewer.setPov(pov);viewer.setZoom(1);}
+    }else{viewer.setPano(result.data.location.pano);viewer.setPov(pov);viewer.setZoom(activeTour?.zoom||1);}
     viewer.setVisible(true);requestAnimationFrame(()=>{google.maps.event.trigger(viewer,'resize');syncMeta();});
   }catch(e){
     if(authFailed||id!==request)return;
@@ -206,7 +206,7 @@ function close() {
   if(window.gm_authFailure===authFailureHandler)window.gm_authFailure=previousAuthFailure;
   ++request;opening=false;viewer?.setVisible(false);root.close();document.body.classList.remove('sv-is-open');oldFocus?.focus();
 }
-function loadSources(){if(sourceCatalog)return Promise.resolve(sourceCatalog);sourcePromise ||= Promise.all([fetch('views/views.json').then(r=>r.json()),fetch('streetview/progress.json?v=1').then(r=>r.json())]).then(([views,progress])=>{const order=new Map(progress.items.filter(x=>x.status!=='ready').map((x,i)=>[x.viewpointId,i]));sourceCatalog=views.places.slice().sort((a,b)=>(order.get(a.id)??99999)-(order.get(b.id)??99999));return sourceCatalog;});return sourcePromise;}
+function loadSources(){if(sourceCatalog)return Promise.resolve(sourceCatalog);sourcePromise ||= Promise.all([fetch('views/views.json').then(r=>r.json()),fetch('streetview/progress.json?v=2').then(r=>r.json())]).then(([views,progress])=>{const order=new Map(progress.items.filter(x=>x.status!=='ready').map((x,i)=>[x.viewpointId,i]));sourceCatalog=views.places.slice().sort((a,b)=>(order.get(a.id)??99999)-(order.get(b.id)??99999));return sourceCatalog;});return sourcePromise;}
 async function openSource(id){const list=await loadSources(),v=list.find(v=>v.id===id);if(!v)return;await open({lat:v.lat,lon:v.lon,viewpointId:v.id,title:v.n.he});}
 window.MDStreetView={open,close};
 document.addEventListener('click',e=>{
