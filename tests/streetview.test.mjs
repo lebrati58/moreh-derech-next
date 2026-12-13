@@ -30,3 +30,14 @@ test('geodesic references for native viewport measurements retain their requeste
  const origin={lat:31.7758637540962,lon:35.242841432991185};
  for(const h of [0,5,90,180,270,355]){const d=destination(origin,h),p={lat:d.lat,lon:d.lng};assert.ok(Math.abs(wrap(bearing(origin,p)-h))<1e-7);assert.ok(distance(origin,p)>99000);}
 });
+
+test('rollout queue covers the actual viewpoints without counting planned work as ready',()=>{
+ const p=JSON.parse(readFileSync(new URL('../public/streetview/progress.json',import.meta.url)));
+ const views=JSON.parse(readFileSync(new URL('../public/views/views.json',import.meta.url))).places;
+ assert.equal(p.items.length,views.length);assert.equal(new Set(p.items.map(x=>x.viewpointId)).size,views.length);
+ assert.deepEqual(new Set(p.items.map(x=>x.viewpointId)),new Set(views.map(x=>x.id)));
+ const ready=p.items.filter(x=>x.status==='ready');assert.equal(ready.length,tours.tours.length);
+ for(const r of ready)assert.ok(tours.tours.some(t=>t.id===r.tourId&&t.viewpointId===r.viewpointId));
+ const pending=p.items.filter(x=>x.status==='pending');for(const r of pending){assert.ok(r.plannedDay>=1&&r.plannedDay<=15);assert.ok(r.plannedDate<='2026-12-28');assert.equal(r.reviewedAt,undefined);}
+ assert.equal(p.dailyRequiredForWholeCatalog,Math.ceil(pending.length/15));
+});

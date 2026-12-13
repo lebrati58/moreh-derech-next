@@ -3,9 +3,33 @@ const STORE='mdl_streetview_anchors_v1';
 let records=[];
 try { records=JSON.parse(localStorage.getItem(STORE)||'[]'); if(!Array.isArray(records)) records=[]; } catch {}
 let root,viewer,projectionHelper,meta=null,catalog=null,tourData=null,activeTour=null;
+let tourPromise=null;
 let targets=[],selected=null,opening=false,shown=true,editing=false,request=0,oldFocus;
 let authFailed=false,previousAuthFailure,authFailureHandler;
 const q=s=>root.querySelector(s);
+
+function loadTours(){
+  if(tourData)return Promise.resolve(tourData);
+  if(!tourPromise)tourPromise=fetch('streetview/tours.json?v=2').then(r=>{if(!r.ok)throw new Error('data');return r.json();}).then(data=>{tourData=data;return data;}).catch(e=>{tourPromise=null;throw e;});
+  return tourPromise;
+}
+async function renderReadyMenu(){
+  const holder=document.getElementById('svReady');if(!holder)return;
+  try{
+    const data=await loadTours();
+    const progress=await fetch('streetview/progress.json?v=1').then(r=>r.ok?r.json():null).catch(()=>null);
+    holder.replaceChildren();
+    const count=document.createElement('span');count.className='sv-ready-count';
+    count.textContent=(data.tours.length===1?'סיור אחד מוכן מהבית':data.tours.length+' סיורים מוכנים מהבית')+(progress?.items?.length?' מתוך '+progress.items.length+' תצפיות':'');holder.append(count);
+    if(!data.tours.length)return;
+    const select=document.createElement('select');select.setAttribute('aria-label','בחירת סיור מוכן מהבית');
+    for(const t of data.tours){const o=document.createElement('option');o.value=t.id;o.textContent=t.title;select.append(o);}holder.append(select);
+    const button=document.createElement('button');button.type='button';button.dataset.readytour=select.value;button.textContent='פתיחת הסיור מהבית';holder.append(button);
+    select.onchange=()=>button.dataset.readytour=select.value;
+    window.dispatchEvent(new Event('resize'));
+  }catch{/* Keep the initial ready-tour button when the catalog cannot be loaded. */}
+}
+
 function status(text) {
   q('.sv-status').textContent=authFailed?'גוגל דחתה את מפתח האתר. יש לאשר את הדומיין של מורה דרך בהגדרות המפתח.':text;
 }
@@ -142,9 +166,10 @@ async function open(place) {
     if(!window.MDL_GMAPS_KEY)throw new Error('missing-key');
     await window.MDGMaps.loadApi();
     catalog ||= await fetch('panorama/panorama.json?v=1').then(r=>{if(!r.ok)throw new Error('data');return r.json();});
-    tourData ||= await fetch('streetview/tours.json?v=2').then(r=>{if(!r.ok)throw new Error('data');return r.json();});
+    await loadTours();
     if(authFailed||id!==request)return;
     activeTour=tourData.tours.find(t=>t.id===place.tourId||t.viewpointId===place.viewpointId)||null;
+    if(place.tourId&&!activeTour)throw new Error('unknown-tour');
     q('[data-title]').textContent=activeTour?'🔭 '+activeTour.title:'🔭 סיור מהבית — תמונת רחוב';
     const query=activeTour?{pano:activeTour.panoId}:{location:{lat:place.lat,lng:place.lon},radius:100,preference:google.maps.StreetViewPreference.NEAREST};
     const result=await new google.maps.StreetViewService().getPanorama(query);
@@ -163,7 +188,7 @@ async function open(place) {
     viewer.setVisible(true);requestAnimationFrame(()=>{google.maps.event.trigger(viewer,'resize');syncMeta();});
   }catch(e){
     if(authFailed||id!==request)return;
-    const messages={'missing-key':'מפתח גוגל טרם הוגדר בפריסת מורה דרך.','data':'לא ניתן לטעון את מאגר הסיור.','changed-image':'גוגל החליפה את תמונת הסיור. הסימונים מוסתרים עד לבדיקה חדשה.'};
+    const messages={'unknown-tour':'הסיור המבוקש לא נמצא במאגר. בחרו סיור מוכן מהרשימה במפה.','missing-key':'מפתח גוגל טרם הוגדר בפריסת מורה דרך.','data':'לא ניתן לטעון את מאגר הסיור.','changed-image':'גוגל החליפה את תמונת הסיור. הסימונים מוסתרים עד לבדיקה חדשה.'};
     status(messages[e.message]||(e.code==='ZERO_RESULTS'||String(e.message).includes('ZERO_RESULTS')?'לא נמצאה תמונת רחוב מתאימה. הסיור לא הוחלף בתמונה אחרת.':'הטעינה נכשלה. בדקו את החיבור או נסו שוב.'));
   }finally{if(id===request)opening=false;}
 }
@@ -179,4 +204,5 @@ document.addEventListener('click',e=>{
   if(Number.isFinite(lat)&&Number.isFinite(lon))open({lat,lon,viewpointId:b.dataset.viewpointId});
 });
 const initialTour=new URLSearchParams(location.search).get('sv');
-if(initialTour==='rehavam')open({tourId:initialTour});
+renderReadyMenu();
+if(initialTour&&/^[a-z0-9_-]{1,80}$/.test(initialTour))open({tourId:initialTour});
