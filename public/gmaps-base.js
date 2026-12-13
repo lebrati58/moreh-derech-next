@@ -99,5 +99,5 @@
     if (saved === '1') show('roadmap'); else if (saved && TYPES[saved]) show(saved);
     return { isOn: function () { return on; }, type: function () { return type; }, isBusy: function () { return busy; }, show: show, back: back };
   }
-  window.MDGMaps = { attach: attach, NO_TEXT: NO_TEXT, TYPES: TYPES };
+  window.MDGMaps = { attach: attach, loadApi: loadApi, NO_TEXT: NO_TEXT, TYPES: TYPES };
 })();
