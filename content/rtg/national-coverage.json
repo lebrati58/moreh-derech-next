@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 52,
+    "groups": 53,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 65,
-    "sourceCheckedCoordinates": 52,
+    "associatedDocuments": 66,
+    "sourceCheckedCoordinates": 53,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 51,
+    "selectedPassagesChecked": 52,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 52,
+      "brochure": 53,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -28,10 +28,10 @@
       {
         "id": "golan_north",
         "label": "מרכז וצפון הגולן והחרמון",
-        "groups": 3,
-        "sourceCheckedCoordinates": 3,
+        "groups": 4,
+        "sourceCheckedCoordinates": 4,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 3
+        "selectedPassagesChecked": 4
       },
       {
         "id": "shfela",
@@ -151,7 +151,7 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 61,
+    "documentsWithStructuredContent": 62,
     "documentsLinkedToGame": 192,
     "registryEntries": 50,
     "auditedSiteEntries": 0,
@@ -2041,7 +2041,7 @@
       "id": "c94d126a79ec",
       "title": "דפדפת שמורת טבע נחל גילבון",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2022/07/שמורת-טבע-נחל-גילבון.pdf",
       "reviewStatus": "not_audited"
     },

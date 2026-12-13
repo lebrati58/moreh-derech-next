@@ -1122,6 +1122,15 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 52 lieux, 51 sélections partielles, 0 audit intégral ; 65/102 sources prioritaires. Prochain lieu : נחל גילבון (même type de PDF). Il reste 4 lieux nouveaux dans la liste.
 - Tests רט״ג : 72/72. `npm test` : 275 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé, guide et entraînement). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 13 décembre 2026 (5e passage) — 🌿 Fiche רט״ג : נחל ג׳ילבון (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ שמורת טבע נחל ג׳ילבון (« שמורת טבע מורדות הגולן » sur le site de רט״ג) : cinq repères, un conseil, trois stations, trois exercices, d'après le feuillet du lieu. PDF téléchargé depuis parks.org.il par le workflow `rtg-text-out`, **au SHA-256 de l'inventaire** ; **page 2 lue en texte extrait seulement ; la page 1 est une carte scannée qui n'a pas été vue**. Citations et nombres contrôlés par script. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🔀 `main` fusionné dans la branche avant la fiche : la PR était en conflit sur quatre fichiers de données générées (coffee, graves, museums) ; versions de `main` gardées.
+- 🗺️ Pas de lieu du jeu pour נחל ג׳ילבון : la fiche n'est pas sur la carte du jeu. Région corrigée : « מרכז וצפון הגולן והחרמון ». Point de référence : עמוד ענן, pas un parking.
+- ⚠️ À trancher par Lionel, non publié : la longueur du parcours long (environ 6 km dans le feuillet, 6,5 km sur la page du parcours de רט״ג) et sa durée (environ 5 heures ou 4 h 30 à 5 heures). À relire : parcours court dit « מעגלי » alors que le feuillet conseille d'avancer une voiture.
+- ℹ️ Le cours n'a qu'une phrase sur le נחל (limite entre le centre et le nord du Golan), sans contradiction. Ni horaire, ni tarif, ni téléphone.
+- Couverture du module : 53 lieux, 52 sélections partielles, 0 audit intégral ; 66/102 sources prioritaires. Prochain lieu : נחל עיון. Il reste 3 lieux nouveaux dans la liste (נחל עיון, עין אפק, אבטח).
+- Tests רט״ג : 73/73. `npm test` : 290 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.
