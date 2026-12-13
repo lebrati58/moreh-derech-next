@@ -7,3 +7,26 @@ test('heading wraps around north and targets behind the camera disappear',()=>{a
 test('calibration never leaks to another panorama, image date or position',()=>{assert.equal(anchorsFor([a],meta,['dome']).length,1);for(const m of [{...meta,panoId:'pano-two'},{...meta,imageDate:'2026-02'},{...meta,lat:31.8}])assert.equal(anchorsFor([a],m,['dome']).length,0);assert.equal(anchorsFor([a],meta,['other']).length,0);});
 test('invalid or corrupt stored coordinates cannot draw a label',()=>{for(const bad of [{pitch:NaN},{heading:Infinity},{pitch:95},{lat:null},{lon:'35'}])assert.equal(anchorsFor([{...a,...bad}],meta,['dome']).length,0);});
 test('editing one anchor preserves other buildings and viewpoints',()=>{const other={...a,panoId:'pano-two'},second={...a,targetId:'other'};const rows=replaceAnchor([a,other,second],{...a,heading:280});assert.equal(rows.length,3);assert.equal(rows.find(x=>x.panoId==='pano-one'&&x.targetId==='dome').heading,280);});
+
+import {readFileSync} from 'node:fs';
+import {combineAnchors,destination,bearing,distance} from '../public/streetview/core.js';
+const tours=JSON.parse(readFileSync(new URL('../public/streetview/tours.json',import.meta.url)));
+const targets=JSON.parse(readFileSync(new URL('../public/panorama/panorama.json',import.meta.url))).targets;
+test('ready tour has four source-linked building anchors on exactly one reviewed image',()=>{
+ const t=tours.tours.find(t=>t.id==='rehavam');assert.ok(t);assert.equal(t.viewpointId,'n2696108582');assert.equal(t.anchors.length,4);
+ assert.equal(anchorsFor(t.anchors,t,targets.map(x=>x.id)).length,4);
+ for(const a of t.anchors){assert.equal(a.method,'editor-visual-alignment');assert.ok(targets.some(x=>x.id===a.targetId));assert.equal(a.panoId,t.panoId);assert.equal(a.imageDate,t.imageDate);}
+ assert.equal(anchorsFor(t.anchors,{...t,imageDate:'2030-01'},targets.map(x=>x.id)).length,0);
+});
+test('a local correction replaces one shared anchor without hiding the remaining ready labels',()=>{
+ const shared=tours.tours[0].anchors,personal={...shared[0],heading:123};
+ const merged=combineAnchors(shared,[personal]);assert.equal(merged.length,4);assert.equal(merged.find(x=>x.targetId===personal.targetId).heading,123);
+ assert.notEqual(shared[0].heading,123);
+});
+test('native projection metrics preserve the anchor centre across non-square screens',()=>{
+ const p=project({heading:10,pitch:5},{heading:10,pitch:5},2,390,844,{f:800,cx:190,cy:420});assert.deepEqual(p,{x:190,y:420});
+});
+test('geodesic references for native viewport measurements retain their requested bearings',()=>{
+ const origin={lat:31.7758637540962,lon:35.242841432991185};
+ for(const h of [0,5,90,180,270,355]){const d=destination(origin,h),p={lat:d.lat,lon:d.lng};assert.ok(Math.abs(wrap(bearing(origin,p)-h))<1e-7);assert.ok(distance(origin,p)>99000);}
+});
