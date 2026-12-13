@@ -22,7 +22,7 @@ export const VIEWPOINTS = [
 ];
 export const TARGET_LAYERS = { w4709536: 'worship', w280309331: 'worship', w280347366: 'worship', w280345343: 'worship', n2772835990: 'worship',
   n12805705801: 'views', w156839219: 'worship', w280394876: 'worship', w137729554: 'worship', q331729: 'antiq', w126864879: 'worship',
-  w1022672085: 'worship', r3925223: 'worship', w290821793: 'worship' };
+  w1022672085: 'worship', r3925223: 'worship', w290821793: 'worship', w45081545: 'worship', q134821: 'antiq', q2912191: 'antiq' };
 
 // Catégorie d'affichage (filtre) à partir du type du calque. Inconnu → 'other'.
 export function category(layer, t, name = '') {

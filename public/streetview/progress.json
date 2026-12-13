@@ -4,7 +4,7 @@
   "createdAt": "2026-12-13",
   "targetDate": "2026-12-28",
   "days": 15,
-  "dailyRequiredForWholeCatalog": 53,
+  "dailyRequiredForWholeCatalog": 52,
   "dailyUserMinimumGoal": 5,
   "dailyUserPreferredGoal": 10,
   "statusDefinitions": {
@@ -22,19 +22,40 @@
       "status": "ready",
       "tourId": "rehavam",
       "reviewedAt": "2026-12-13",
-      "evidence": "streetview/tours.json: panorama ID, capture date and four visually aligned anchors; published in PR #190"
+      "evidence": {
+        "panoId": "TLuC5VOcznEUwyhS_LaSbQ",
+        "imageDate": "2011-12",
+        "anchors": 4,
+        "method": "visual-image-review"
+      }
     },
     {
       "viewpointId": "n12805705801",
-      "status": "pending",
+      "status": "ready",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "tourId": "view-n12805705801",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREVzcV9zUnc.",
+        "imageDate": "2016-12",
+        "anchors": 1,
+        "method": "visual-image-review"
+      }
     },
     {
       "viewpointId": "w324193641",
-      "status": "pending",
+      "status": "ready",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "tourId": "view-w324193641",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJREVfWV93NndF",
+        "imageDate": "2018-02",
+        "anchors": 1,
+        "method": "visual-image-review"
+      }
     },
     {
       "viewpointId": "n2915690864",
@@ -62,9 +83,17 @@
     },
     {
       "viewpointId": "n10804880205",
-      "status": "pending",
+      "status": "ready",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "tourId": "view-n10804880205",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDAzNy02dndF",
+        "imageDate": "2019-11",
+        "anchors": 2,
+        "method": "visual-image-review"
+      }
     },
     {
       "viewpointId": "n561090383",
@@ -86,27 +115,59 @@
     },
     {
       "viewpointId": "n7056388960",
-      "status": "pending",
+      "status": "ready",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "tourId": "view-n7056388960",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "panoId": "MiWnoQMrsk_f2auXwTUFNA",
+        "imageDate": "2011-10",
+        "anchors": 1,
+        "method": "visual-image-review"
+      }
     },
     {
       "viewpointId": "n14107854676",
-      "status": "pending",
+      "status": "ready",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "tourId": "view-n14107854676",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ0VrSUhUWHc.",
+        "imageDate": "2017-03",
+        "anchors": 3,
+        "method": "visual-image-review"
+      }
     },
     {
       "viewpointId": "n562633299",
-      "status": "pending",
+      "status": "ready",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "tourId": "view-n562633299",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "panoId": "JdVjVLtvTiF_Kj5UORnIIw",
+        "imageDate": "2011-10",
+        "anchors": 1,
+        "method": "visual-image-review"
+      }
     },
     {
       "viewpointId": "n13890571744",
-      "status": "pending",
+      "status": "ready",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "tourId": "view-n13890571744",
+      "reviewedAt": "2026-12-13",
+      "evidence": {
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREo5cWFBUWc.",
+        "imageDate": "2023-07",
+        "anchors": 1,
+        "method": "visual-image-review"
+      }
     },
     {
       "viewpointId": "n4111176290",
