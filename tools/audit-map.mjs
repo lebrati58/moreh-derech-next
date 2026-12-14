@@ -178,6 +178,7 @@ function auditAntiq(places, data, err, warn) {
     if (!ANTIQ_TYPES.includes(p.t)) err('type', 'type inconnu « ' + p.t + ' » : ' + tag); c[p.t] = (c[p.t] || 0) + 1;
     if (!/^[nwrq]\d+$/.test(p.id)) err('id', 'identifiant inattendu : ' + tag);
     if (p.per != null && (!Array.isArray(p.per) || !p.per.length || p.per.some(x => typeof x !== 'string' || !HE.test(x) || AR.test(x) || x.length > 40))) err('fiche', 'période invalide ou pas en hébreu : ' + tag);
+    if (p.fd != null && (!Array.isArray(p.fd) || !p.fd.length || p.fd.length > 12 || p.fd.some(x => !x || typeof x.he !== 'string' || !HE.test(x.he) || AR.test(x.he) || /[A-Za-z]{2,}/.test(x.he) || x.he.length > 80 || ['k', 'm', 'd'].some(f => x[f] != null && (typeof x[f] !== 'string' || /[A-Za-z]{2,}/.test(x[f])))))) err('fiche', 'liste de ממצאים invalide : ' + tag);
     if (p.wk?.by && p.wk.by !== 'name') err('fiche', 'origine de fiche inconnue : ' + tag);
     if (eastOfBorder(p.lat, p.lon)) err('zone', 'à l’est de la frontière (Jordanie) : ' + tag + ' ' + p.lat + ',' + p.lon);
     if (/[A-Za-z]{3,}/.test(p.n.he)) warn('langue', 'lettres latines dans le nom : ' + tag); }

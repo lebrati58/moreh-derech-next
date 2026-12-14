@@ -4,6 +4,7 @@
 // la fiche renvoie vers eux par un lien. Le texte de la fiche est ajouté ensuite par tools/fiche-wiki.mjs (début de l'article Wikipédia, faits Wikidata).
 // Seulement avec un nom hébreu (la carte est en hébreu). Zone : Israël, Judée-Samarie, Golan ; hors zone : Gaza, Jordanie, Liban (tools/geo-zone.mjs).
 // Usage : node tools/build-antiq.mjs   (Internet ; exécuté par .github/workflows/antiq.yml)
+import { buildFinds } from './antiq-finds.mjs';
 import { writeFile, mkdir, readFile } from 'node:fs/promises';
 import { HE, UA, sleep, overpass, elPos, inZone, eastOfBorder, distM, sameSkel } from './geo-zone.mjs';
 import { osmFacts } from './osm-facts.mjs';
@@ -133,6 +134,28 @@ for (const o of out) {
   kept.push(o); same.push(o); byName.set(k, same);
 }
 kept.sort((a, b) => a.n.he.localeCompare(b.n.he, 'he') || a.id.localeCompare(b.id));
+// Objets trouvés sur le site (Wikidata P189 « lieu de découverte »). Seulement les objets qui ont un nom en hébreu ; la rubrique n'existe que pour les sites qui en ont.
+// Si Wikidata ne répond pas, on garde les objets de la version précédente (jamais de perte silencieuse).
+{
+  const qs = [...new Set(kept.map(o => o.wd).filter(Boolean))]; let finds = {}, okFinds = qs.length > 0, nChunks = 0;
+  for (let i = 0; i < qs.length && okFinds; i += 120) {
+    const q = `SELECT ?site ?obj ?he ?tl ?inc ?cl WHERE { VALUES ?site { ${qs.slice(i, i + 120).map(x => 'wd:' + x).join(' ')} } ?obj wdt:P189 ?site .
+  ?obj rdfs:label ?he . FILTER(LANG(?he) = "he")
+  OPTIONAL { ?obj wdt:P31 ?type . ?type rdfs:label ?tl . FILTER(LANG(?tl) = "he") }
+  OPTIONAL { ?obj wdt:P571 ?inc }
+  OPTIONAL { ?obj wdt:P195 ?col . ?col rdfs:label ?cl . FILTER(LANG(?cl) = "he") } }`;
+    let R = null;
+    for (let t = 0; t < 3 && !R; t++) { try { const r = await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q), { headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' }, signal: AbortSignal.timeout(120000) }); if (r.ok) R = await r.json(); else { console.log('Wikidata (objets) HTTP', r.status); await sleep(10000); } } catch (e) { console.log('Wikidata (objets)', e.message); await sleep(10000); } }
+    if (!R) { okFinds = false; break; }
+    Object.assign(finds, buildFinds(R.results.bindings)); nChunks++;
+  }
+  if (!okFinds) {
+    console.log('::warning title=antiq::objets trouvés : Wikidata injoignable, on garde ceux de la version précédente');
+    try { const prev = JSON.parse(await readFile(new URL('../public/antiq/antiq.json', import.meta.url), 'utf8')); const pf = new Map(prev.places.filter(o => o.fd).map(o => [o.wd, o.fd])); for (const o of kept) if (o.wd && pf.has(o.wd)) o.fd = pf.get(o.wd); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  } else for (const o of kept) if (o.wd && finds[o.wd]) o.fd = finds[o.wd];
+  console.log('objets trouvés : sites avec une liste', kept.filter(o => o.fd).length, ', objets', kept.reduce((n, o) => n + (o.fd ? o.fd.length : 0), 0));
+}
+
 const counts = {}; for (const o of kept) counts[o.t] = (counts[o.t] || 0) + 1;
 
 try { const prev = JSON.parse(await readFile(new URL('../public/antiq/antiq.json', import.meta.url), 'utf8')); const osmN = a => a.filter(o => o.id[0] !== 'q').length; if (osmN(kept) < osmN(prev.places) * 0.9) { console.error('::error title=antiq::liste OpenStreetMap incomplète (' + osmN(kept) + ' contre ' + osmN(prev.places) + ')'); process.exit(1); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
