@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 55,
+    "groups": 56,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 68,
-    "sourceCheckedCoordinates": 55,
+    "associatedDocuments": 69,
+    "sourceCheckedCoordinates": 56,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 54,
+    "selectedPassagesChecked": 55,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 55,
+      "brochure": 56,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -60,10 +60,10 @@
       {
         "id": "jerusalem_hills",
         "label": "הרי ירושלים וסובב ירושלים",
-        "groups": 4,
-        "sourceCheckedCoordinates": 4,
+        "groups": 5,
+        "sourceCheckedCoordinates": 5,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 4
+        "selectedPassagesChecked": 5
       },
       {
         "id": "judean_desert",
@@ -151,7 +151,7 @@
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 64,
+    "documentsWithStructuredContent": 65,
     "documentsLinkedToGame": 191,
     "registryEntries": 50,
     "auditedSiteEntries": 0,
@@ -2000,7 +2000,7 @@
       "id": "8bcb392094bc",
       "title": "דפדפת שמורת טבע מערת הנטיפים",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-22.pdf",
       "reviewStatus": "not_audited"
     },

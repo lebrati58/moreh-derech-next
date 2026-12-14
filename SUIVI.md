@@ -1147,6 +1147,16 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 55 lieux, 54 sélections partielles, 0 audit intégral ; 68/102 sources prioritaires. Prochain lieu : אבטח, le dernier de la liste (noté « carte », une page : peut-être à écarter).
 - Tests רט״ג : 75/75. `npm test` : 290 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 14 décembre 2026 (2e passage) — 🌿 Fiche רט״ג : מערת הנטיפים (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- 🚫 **אבטח écarté** : le document (`d3402bbc8f85`, 1 page) est une annonce sur la déclaration d'une réserve **marine** (règles pour les pêcheurs, légende de carte). Ni histoire, ni parcours, ni stations. Rien écrit pour ce lieu.
+- ✅ שמורת טבע מערת הנטיפים : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure du lieu. PDF téléchargé depuis parks.org.il par le workflow `rtg-text-out`, **au SHA-256 de l'inventaire** ; **les trois pages lues en texte extrait seulement, pas en image**, et converties depuis un **ancien gabarit de police hébraïque**. Chaque citation contrôlée par script dans trois formes de lecture ; chaque nombre relu dans le flux brut. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🔤 **Langue corrigée** : l'import avait classé cette brochure hébraïque en anglais (`lg` = `en`) à cause de la police. Corrigée en `he` dans `content/rtg/corrections.json`. C'est ce contrôle, prévu au passage précédent, qui a fait apparaître un dernier lieu nouveau.
+- 🗺️ Pas de lieu du jeu pour מערת הנטיפים : la fiche n'est pas sur la carte du jeu, et le document n'avait aucun lien automatique. Région « הרי ירושלים וסובב ירושלים », provisoire. Point de référence : עמוד ענן, pas un parking.
+- ⚠️ À relire : altitude de l'entrée (385 m dans la brochure, « environ 400 m » dans le dossier pour les enseignants, 405 m sur עמוד ענן) ; température (22 °C dans la brochure, 22–23 °C aujourd'hui) ; surface (180 dounams, sans seconde source officielle) ; la brochure décrit une visite **guidée en groupe**, la page officielle décrit aujourd'hui une visite **libre** — les conditions pratiques de la fiche viennent de la page officielle.
+- 🏁 **Plus aucun lieu nouveau à faire** : les 46 documents prioritaires restants sont des éditions étrangères, des cartes, des lieux déjà faits ou des documents écartés. Lionel doit dire s'il veut arrêter la tâche quotidienne ou la faire porter sur autre chose.
+- Couverture du module : 56 lieux, 55 sélections partielles, 0 audit intégral ; 69/102 sources prioritaires.
+- Tests רט״ג : 76/76. `npm test` : 290 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL), comme sur `main`. Testé en navigateur (Chromium, 390×844, onglets résumé et guidage). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.
