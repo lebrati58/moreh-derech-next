@@ -55,3 +55,20 @@ test('carte : calque תנ״ך branché et données dans le cache hors ligne', ()
   assert.ok(/id="searchRow"[^>]*hidden/.test(map) && map.includes('id="searchBtn"'), 'grande barre de recherche repliée derrière le bouton 🔎');
   assert.ok(readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8').includes("'./tanakh/places.json'"));
 });
+
+test('texte complet du תנ״ך (recherche « בכל התנ״ך »)', async () => {
+  const { BOOKS, clean } = await import('../tools/build-tanakh-text.mjs');
+  assert.equal(BOOKS.length, 39, '39 livres');
+  assert.equal(BOOKS.reduce((n, b) => n + b[2], 0), 929, '929 chapitres');
+  assert.equal(clean('וַיֵּ֨לֶךְ <b>הַמֶּ֤לֶךְ</b> {פ}'), 'וַיֵּלֶךְ הַמֶּלֶךְ', 'טעמים, HTML et {פ} enlevés, ניקוד gardé');
+  const F = new URL('../public/tanakh/text.json', import.meta.url);
+  if (!existsSync(F)) return; // construit par le robot tanakh-text.yml
+  const T = JSON.parse(readFileSync(F, 'utf8'));
+  assert.equal(T.books.length, 39);
+  assert.equal(T.books.reduce((n, b) => n + b.ch.length, 0), 929);
+  const nv = T.books.reduce((n, b) => n + b.ch.reduce((m, c) => m + c.length, 0), 0);
+  assert.ok(nv > 23000 && nv < 23300, 'environ 23 200 versets : ' + nv);
+  const all = T.books.flatMap(b => b.ch.flat()).map(strip).join(' ');
+  assert.ok(all.includes('פארן') && all.includes('ירושלם'), 'פארן et ירושלם présents');
+  assert.ok(T.version && T.license, 'version et licence indiquées');
+});

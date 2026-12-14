@@ -32,6 +32,14 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-14 — 📜 Carte : recherche « בכל התנ״ך » dans le texte complet (Claude) — branche `claude/tanakh-texte-complet`
+- **Demande de Lionel** : en cherchant « פארן », rien ne sortait (le lieu n'est pas parmi les 50 du calque). Il a choisi de chercher dans **tout le texte** du תנ״ך.
+- **Données** : `tools/build-tanakh-text.mjs` + robot `.github/workflows/tanakh-text.yml` → `public/tanakh/text.json` : 39 livres, 929 chapitres, 23 206 versets, Sefaria « Miqra according to the Masorah » (CC BY-SA), la même version que les versets du calque. ניקוד et מקף gardés, טעמים enlevés. 4,8 Mo (≈ 1 Mo compressé), chargé seulement à la première recherche, pas mis dans le cache hors ligne du SW.
+- **Écran** : sous les résultats « 📍 במפה », une section « 📜 בכל התנ״ך » : nombre de versets, référence en hébreu (« במדבר י, יב »), extrait avec le mot surligné ; toucher un verset le déplie en entier avec un lien vers ספריא. 100 versets affichés, bouton « ⬇️ עוד פסוקים ». Respecte le filtre de livre. כתיב מלא/חסר : dès 3 lettres sans י/ו, ירושלים trouve aussi ירושלם (625 versets), les résultats exacts d'abord.
+- Exemples vérifiés en navigateur avec le vrai texte : פארן 11 versets, מדבר צין 8, חברון 71.
+- Traductions françaises ajoutées, `i18n.js` v8, SW v190.
+- Tests : `test:tanakh` (+1 test : 39 livres, 929 chapitres, ~23 200 versets, פארן et ירושלם présents) ; `e2e:map` vert ; `npm test` : 53 échecs, les mêmes que sur `main` (Postgres). Téléphone simulé en hébreu et en français, **pas un vrai téléphone**.
+
 ### 2026-12-14 — 🔎 Audit de toutes les questions : lieu/période dans la phrase + 2 clés de réponse corrigées (Claude) — branche `claude/questions-audit`
 - **Demande de Lionel** : les questions comptent souvent sur le titre affiché au-dessus (lieu, période), donc la phrase seule laisse un doute. Quiz de classe mercredi 16/12 → tout vérifier.
 - **Méthode** : banque du jeu de classe chargée comme `MDCampus.buildBank` (2 803 questions : 1 363 סיורים, 950 cours, 235 frise, 255 architecture). Relecture une par une des 711 questions de סיורים qui ne citent pas leur lieu, des 125 du cours « סיור 12.11 » (sans nom de lieu : חדר הסעודה, גת שמנים…), du Moyen Âge (133) et des cas signalés dans les autres cours.
