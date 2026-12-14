@@ -1,0 +1,32 @@
+name: Texte complet du תנ״ך (Sefaria)
+# Construit public/tanakh/text.json (39 livres, 929 chapitres) pour la recherche « בכל התנ״ך » de la carte.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - tools/build-tanakh-text.mjs
+      - .github/workflows/tanakh-text.yml
+permissions:
+  contents: write
+concurrency:
+  group: tanakh-text-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build-tanakh-text.mjs
+      # Garde-fou : on ne commite que si les tests du calque passent (dont le contrôle du texte complet).
+      - name: Vérifier
+        run: node --test tests/tanakh.test.mjs
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/tanakh/text.json
+          git diff --cached --quiet || git commit -m "data(tanakh): texte complet du תנ״ך (Sefaria)"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
