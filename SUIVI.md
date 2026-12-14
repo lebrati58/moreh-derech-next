@@ -32,6 +32,13 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-14 — 📝 מבחן אמצע מועד ב׳ de Benny ajouté à l'אתגר המבחן (Claude) — branche `claude/moed-bet-beni`
+- **Demande de Lionel** : photo du sujet « מבחן אמצע מועד ב׳ – קורס יובל » (3 questions, une au choix : לו״ז + 5 courtes + 1 longue), à ajouter avec la solution.
+- ✅ 3 missions « 📝 » (`source: prof`), énoncés recopiés : **je4** ירושלים בימי בית ראשון (longue : מפעלי המים בעיר דוד), **gn3** קריית שמונה → רמת מגשימים (longue : קלעת נמרוד), **hc3** עתלית → יקנעם (longue : הדרוזים בדליית אל-כרמל). Solution = lieu modèle par unité + explication + pièges + conseils pratiques + ordre proposé, tirés des faits déjà sourcés du cours.
+- ⚠️ Sans page dans le cours (signalé dans la mission, `best: null`) : קבר דוד, הבניאס, אתר מהמרד הגדול (גמלא) ; רמת רחל est dans la région « הרי ירושלים ». Départs ajoutés : יקנעם (coordonnées Wikipédia reprises du fichier הגליל העליון), רמת מגשימים (en:Ramat Magshimim, aussi dans `geo-cache.json`). Pas de temps de trajet OSRM pour ces 2 départs.
+- 🔧 **Correction d'un risque** : les missions du מועד א׳ (js3, va3, jd3) et leurs départs n'existaient que dans `public/exam/`, pas dans `content/exam/*.src.json` : une reconstruction par le robot `exam-regions.yml` les aurait effacées. Elles sont maintenant aussi dans les sources (copie à l'identique).
+- Tests : `exam`, `repertoire`, `ezer` verts (27/27). Navigateur (Chromium 390×844) : les 3 missions et leur page d'impression s'ouvrent, pas de débordement, pas d'erreur JS (seules les tuiles de carte externes sont bloquées dans la session). Pas vérifié sur un vrai téléphone.
+
 ### 2026-12-14 — 🏰 Campus : banque « ימי הביניים » complétée, 53 → 133 questions (Claude) — branche `claude/campus-moyen-age`
 - **Demande de Lionel** : cette semaine le jeu campus porte sur la période צלבנים / איובים / ממלוכים. On complète d'abord le Moyen Âge.
 - **Sources lues (Drive)** : שיעור 32, שיעור 33, סיכום שיעור 2, סיכום שיעור 3 (nouvelles sources s4–s7 dans `content/campus/medieval.json`). Les PDF de diapositives et « טבלאות שינון » ne sont pas lus.
