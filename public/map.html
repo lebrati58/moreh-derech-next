@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=6"></script>
+<script src="i18n.js?v=7"></script>
 <script src="comfort.js" data-scope="read"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -194,6 +194,7 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 .layers{margin-top:8px}
 .lg-row,.lg-sub{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px;padding-bottom:2px}.lg-row::-webkit-scrollbar,.lg-sub::-webkit-scrollbar{display:none}
 .lg-sub{margin-top:7px}.lg-sub[hidden]{display:none}
+.lyr#searchBtn{position:relative;padding:0 12px;font-size:16px}.lyr#searchBtn[aria-expanded=true]{background:var(--teal);color:#0d2a33;border-color:#fff}.lyr#searchBtn .on-dot{top:3px;inset-inline-end:3px;width:9px;height:9px}
 .lyr.grp .n{min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:var(--c,#fff);color:#0f1740;font-size:11.5px;line-height:19px;text-align:center}.lyr.grp .n[hidden]{display:none}
 .lyr.grp .ar{font-size:10px;opacity:.8;transition:transform .15s}.lyr.grp[aria-expanded=true] .ar{transform:rotate(180deg)}
 .lyr.grp.has{border-color:var(--c,#fff)}.lyr.grp[aria-expanded=true]{background:#24347a;border-color:#fff;color:#fff}
@@ -213,6 +214,18 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 .hil-bar button{flex:none;display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:52px;padding:5px 12px;border-radius:14px;border:1px solid #8a7444;background:#1d1a2ef2;color:#fff3d6;font:inherit;text-align:start;white-space:nowrap;cursor:pointer}
 .hil-bar .hw{font-size:11.5px;font-weight:800;color:#ffd24d}.hil-bar .hn{font-size:14px;font-weight:900}.hil-bar .hd{font-size:11.5px;color:#d9d2bd}
 .hil-bar button.first{background:#ffd24d;color:#141c45;border-color:#fff}.hil-bar button.first .hw,.hil-bar button.first .hd{color:#141c45}.hil-bar button.first .hn{font-size:16.5px}
+.sc-find{margin-top:6px}
+.sc-find .sc-in{display:flex;gap:6px;align-items:center}
+.sc-find input{flex:1;min-width:0;height:38px;border-radius:12px;border:1px solid var(--sc,#e8c27a);background:#101a40f2;padding:0 12px;font:inherit;font-size:16px;font-weight:700;color:#fff}
+.sc-find input::-webkit-search-cancel-button{display:none}
+.sc-find input::placeholder{color:#8f9fca}
+.sc-find .sc-x{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#1d1a2ef2;color:#fff;font-size:15px}
+.sc-res{margin-top:6px;max-height:38vh;overflow-y:auto;border-radius:12px;background:#0c1434f5;border:1px solid var(--line)}.sc-res:empty{display:none}
+.sc-res .n{padding:7px 12px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.sc-res button{display:block;width:100%;text-align:start;padding:8px 12px;border:0;border-top:1px solid var(--line);background:transparent;color:#fff;font:inherit;cursor:pointer}
+.sc-res button b{display:block;font-size:14px;color:var(--sc,#e8c27a)}.sc-res button span{display:block;font-size:13.5px;line-height:1.45;color:#dfe5ff}
+mark{background:#ffd24a;color:#1b1530;border-radius:3px;padding:0 1px}
+.tk-ref.hit{box-shadow:0 0 0 2px #ffd24a}
 .tk-bar .lbl{flex:none;align-self:center;font-size:12px;font-weight:800;color:var(--sc,#e8c27a)}
 .tk-bar button{flex:none;height:30px;padding:0 10px;border-radius:30px;border:1px solid #8a7444;background:#1d1a2ef2;color:#fff3d6;font:inherit;font-size:12.5px;font-weight:800;white-space:nowrap;cursor:pointer}
 .tk-bar button[aria-pressed=true]{background:var(--c,#e8c27a);color:#1b1530;border-color:#fff}
@@ -263,7 +276,7 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
     <button type="button" data-feedback>💡 רעיון, בעיה או טעות?</button>
   </nav>
   <div id="shareToast" role="status" hidden style="position:fixed;inset-inline:16px;bottom:72px;z-index:3000;padding:12px 16px;border-radius:14px;background:#14203f;color:#fff;font-weight:700;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.4)">🔗 הקישור הועתק — מי שיפתח אותו יראה את המפה בדיוק כמו אצלכם</div>
-  <div class="row search-row">
+  <div class="row search-row" id="searchRow" hidden>
     <div class="search"><label class="sr" for="q">חיפוש</label><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="חפשו אתר, סיור, מספר או כל מקום…"><span class="mag" aria-hidden="true">🔎</span></div>
     <button type="button" class="icon-btn filt" id="filtBtn" aria-expanded="false" aria-controls="chips" aria-label="סינון לפי אזור ונושא" title="סינון">🎚️<b class="on-dot" hidden></b></button>
   </div>
@@ -272,10 +285,13 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
   <div id="svReady" hidden><button type="button" data-readytour="rehavam">🔭 סיור מהבית: מצפור רחבעם · שמות מוכנים</button></div>
   <div class="tk-bar sc-tabs" id="scTabs" role="tablist" aria-label="סינון לפי ספר: באיזה טקסט" hidden></div>
   <div class="tk-bar" id="tkBooks" role="group" aria-label="תנ״ך: סינון לפי ספר" hidden></div>
+  <div class="sc-find" id="tkFind" hidden></div>
   <div class="tk-bar" id="tkJourneys" role="group" aria-label="תנ״ך: מסעות" hidden></div>
   <div class="tk-bar" id="qrBooks" role="group" aria-label="קוראן: סינון לפי סורה" style="--sc:#7fd6b0" hidden></div>
+  <div class="sc-find" id="qrFind" style="--sc:#7fd6b0" hidden></div>
   <div class="tk-bar" id="qrJourneys" role="group" aria-label="קוראן: מסעות" style="--sc:#7fd6b0" hidden></div>
   <div class="tk-bar" id="ntBooks" role="group" aria-label="הברית החדשה: סינון לפי ספר" style="--sc:#b9a6ff" hidden></div>
+  <div class="sc-find" id="ntFind" style="--sc:#b9a6ff" hidden></div>
   <div class="tk-bar" id="ntJourneys" role="group" aria-label="הברית החדשה: מסעות" style="--sc:#b9a6ff" hidden></div>
   <div class="tk-bar" id="grBar" role="group" aria-label="קברים: סינון לפי דת" style="--sc:#c9a7ff" hidden></div>
   <div class="hil-bar" id="hilBar" role="group" aria-label="הילולות קרובות" hidden></div>
@@ -524,7 +540,7 @@ function urlSync(now){if(!urlReady)return;clearTimeout(urlT);var go=function(){t
 function applyUrlFilters(){if(!params.has('f'))return;
   var r=params.get('r');if(r&&places.regions[r]){filter.region=r;$('chips').querySelectorAll('[data-region]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.region===r));});}
   var th=params.get('th');if(th&&places.themes[th]){filter.theme=th;$('theme').value=th;}
-  var q=params.get('q');if(q){$('q').value=q;filter.q=norm(q);}filterDot();}
+  var q=params.get('q');if(q){$('q').value=q;filter.q=norm(q);$('searchRow').hidden=false;if($('searchBtn'))$('searchBtn').setAttribute('aria-expanded','true');}filterDot();}
 function applyUrlView(){var v=(params.get('v')||'').split(',').map(Number);
   if(v.length===3&&v.every(isFinite)&&Math.abs(v[0])<=90&&Math.abs(v[1])<=180)map.setView([v[0],v[1]],Math.max(5,Math.min(18,Math.round(v[2]))),{animate:false});
   map.on('moveend',function(){urlSync();});}
@@ -534,10 +550,10 @@ function shareMap(){urlSync(true);var url=urlState().href,done=function(){var t=
   else prompt('העתיקו את הקישור:',url);}
 $('shareBtn').addEventListener('click',function(){toggle($('moreBtn'),$('morePanel'),false);shareMap();});
 /* calques des textes : תנ״ך, קוראן, ברית חדשה — même mécanique (lieux, filtre par livre, un parcours à la fois) */
-var SC={tanakh:{p:'tk',file:'tanakh/places.json',icon:'📖',c:'#e8c27a',name:'תנ״ך',bookLbl:'📖 ספר:',count:'מקומות בתנ״ך'},
-  quran:{p:'qr',file:'quran/places.json',icon:'🕌',c:'#7fd6b0',name:'קוראן',bookLbl:'🕌 סורה:',count:'מקומות בקוראן ובתולדות האסלאם'},
-  nt:{p:'nt',file:'nt/places.json',icon:'✝️',c:'#b9a6ff',name:'הברית החדשה',bookLbl:'✝️ ספר:',count:'מקומות בברית החדשה ובתולדות הנצרות'}};
-var SCK=Object.keys(SC),scFocus=null;SCK.forEach(function(k){var s=SC[k];s.id=k;s.d=null;s.places=null;s.loading=null;s.book='all';s.journey=null;s.layer=null;});
+var SC={tanakh:{p:'tk',file:'tanakh/places.json',icon:'📖',c:'#e8c27a',name:'תנ״ך',ph:'חיפוש מילה או מקום בתנ״ך…',bookLbl:'📖 ספר:',count:'מקומות בתנ״ך'},
+  quran:{p:'qr',file:'quran/places.json',icon:'🕌',c:'#7fd6b0',name:'קוראן',ph:'חיפוש מילה או מקום בקוראן…',bookLbl:'🕌 סורה:',count:'מקומות בקוראן ובתולדות האסלאם'},
+  nt:{p:'nt',file:'nt/places.json',icon:'✝️',c:'#b9a6ff',name:'הברית החדשה',ph:'חיפוש מילה או מקום בברית החדשה…',bookLbl:'✝️ ספר:',count:'מקומות בברית החדשה ובתולדות הנצרות'}};
+var SCK=Object.keys(SC),scFocus=null;SCK.forEach(function(k){var s=SC[k];s.id=k;s.d=null;s.places=null;s.loading=null;s.book='all';s.journey=null;s.layer=null;s.find=false;s.fq='';s.hits=null;});
 /* ----- calque 💧 « לאן זורם הגשם » : modèle calculé par tools/build-rain.mjs (relief SRTM + נחלים d'OpenStreetMap), lu par rain/rain-core.js.
    On touche un point de la carte : le trajet de la goutte se dessine jusqu'à son arrivée. Ce n'est pas une donnée vérifiée : la fiche le dit. ----- */
 var RAIN_END={M:{he:'הים התיכון',to:'אל הים התיכון',c:'#4f9dff',rgb:[79,157,255],i:'🌊'},D:{he:'ים המלח',to:'אל ים המלח',c:'#ffb84d',rgb:[255,184,77],i:'🧂'},R:{he:'ים סוף',to:'אל ים סוף',c:'#ff6f91',rgb:[255,111,145],i:'🐠'},X:{he:'יוצא מגבולות המפה',to:'יוצא מגבולות המפה',c:'#aab3cc',rgb:[170,179,204],i:'🧭'}};
@@ -814,7 +830,7 @@ function syncGroups(){LGROUPS.forEach(function(g){var b=document.querySelector('
 function buildLayers(){
   var byId={};LAYERS.forEach(function(l){byId[l.id]=l;});var used={};LGROUPS.forEach(function(g){g.ids.forEach(function(k){used[k]=true;});});
   var rest=LAYERS.filter(function(l){return !used[l.id];});/* un calque oublié dans les groupes reste visible, à côté des groupes */
-  $('layers').innerHTML='<div class="lg-row">'+LGROUPS.map(function(g){return '<button type="button" class="lyr grp" data-group="'+g.id+'" aria-expanded="false" aria-controls="lg_'+g.id+'" style="--c:'+g.c+'">'+g.icon+' '+g.label+'<b class="n" hidden></b><span class="ar" aria-hidden="true">▼</span></button>';}).join('')+rest.map(lyrBtn).join('')+'</div>'+
+  $('layers').innerHTML='<div class="lg-row"><button type="button" class="lyr filt" id="searchBtn" aria-expanded="'+String(!$('searchRow').hidden)+'" aria-controls="searchRow" aria-label="חיפוש במפה" title="חיפוש">🔎<b class="on-dot"'+($('q').value.trim()?'':' hidden')+'></b></button>'+LGROUPS.map(function(g){return '<button type="button" class="lyr grp" data-group="'+g.id+'" aria-expanded="false" aria-controls="lg_'+g.id+'" style="--c:'+g.c+'">'+g.icon+' '+g.label+'<b class="n" hidden></b><span class="ar" aria-hidden="true">▼</span></button>';}).join('')+rest.map(lyrBtn).join('')+'</div>'+
     LGROUPS.map(function(g){return '<div class="lg-sub" id="lg_'+g.id+'" role="group" aria-label="'+g.label+'" hidden>'+g.ids.map(function(k){return byId[k]?lyrBtn(byId[k]):'';}).join('')+'</div>';}).join('');
   syncGroups();
   $('layers').addEventListener('click',function(e){var gb=e.target.closest('[data-group]');
@@ -941,11 +957,52 @@ function scLoad(s){if(!on(s.id)||s.places||s.loading)return;
     s.places=(j.places||[]).map(function(p){return {kind:s.id,sc:s,key:s.p+':'+p.id,id:s.p+':'+p.id,p:p,title:p.he,lat:p.lat,lon:p.lon,books:p.refs.map(function(r){return r.book;}),
       placed:[{name:p.he,lat:p.lat,lon:p.lon}],search:norm(p.he+' '+(p.wiki&&p.wiki.title||'')+' '+p.refs.map(function(r){return r.label+' '+r.he;}).join(' '))};});
     scBuild(s);render(false);}).catch(function(){s.places=[];});}
+/* ----- 🔎 recherche d'un mot ou d'un lieu dans un texte (תנ״ך, ברית חדשה, קוראן) : noms des lieux, résumés, références et texte des פסוקים ----- */
+var SC_FIN={'\u05DD':'\u05DE','\u05DF':'\u05E0','\u05E5':'\u05E6','\u05E3':'\u05E4','\u05DA':'\u05DB'};
+// lettres seules (sans ניקוד, טעמים ni signes arabes), le מקף sépare deux mots ; « loose » enlève aussi י et ו (כתיב חסר : ירושלם = ירושלים)
+function scFold(str,loose){var o=[],m=[];str=String(str||'');for(var i=0;i<str.length;i++){var c=str[i],cc=str.charCodeAt(i);
+  if(cc===0x5BE||/[\s\-–—]/.test(c)){if(o.length&&o[o.length-1]!==' '){o.push(' ');m.push(i);}continue;}
+  if((cc>=0x591&&cc<=0x5C7)||(cc>=0x64B&&cc<=0x65F)||cc===0x670||cc===0x34F||cc===0x200E||cc===0x200F||cc===0x640||/[׳״'"`.,:;!?()\[\]{}״׃׀“”‘’]/.test(c))continue;
+  var l=c.toLowerCase();if(loose&&(l==='\u05D9'||l==='\u05D5'))continue;o.push(SC_FIN[l]||l);m.push(i);}
+  while(o.length&&o[o.length-1]===' '){o.pop();m.pop();}return {t:o.join(''),m:m};}
+function scQ(raw){var a=scFold(raw,false).t.trim(),b=scFold(raw,true).t.trim();return a?{a:a,b:b.length>=2?b:''}:null;}
+// cherche q dans str ; rend la position dans le texte d'origine (avec ניקוד) ou null
+function scMatch(str,q){if(!q||!str)return null;var f=scFold(str,false),i=f.t.indexOf(q.a),n=q.a.length;
+  if(i<0&&q.b){f=scFold(str,true);i=f.t.indexOf(q.b);n=q.b.length;}if(i<0)return null;
+  var a=f.m[i],e=f.m[i+n-1]+1;while(e<str.length){var cc=str.charCodeAt(e);if((cc>=0x591&&cc<=0x5C7&&cc!==0x5BE)||cc===0x34F||(cc>=0x64B&&cc<=0x65F))e++;else break;}return {a:a,e:e};}
+function scMark(str,q,cut){var r=scMatch(str,q);if(!r)return esc(str);var a=0,e=str.length;
+  if(cut){a=Math.max(0,r.a-cut);e=Math.min(str.length,r.e+cut);if(a>0){var sp=str.indexOf(' ',a);if(sp>=0&&sp<r.a)a=sp+1;}if(e<str.length){var sq=str.lastIndexOf(' ',e);if(sq>r.e)e=sq;}}
+  return (a>0?'… ':'')+esc(str.slice(a,r.a))+'<mark>'+esc(str.slice(r.a,r.e))+'</mark>'+esc(str.slice(r.e,e))+(e<str.length?' …':'');}
+function scFindBuild(s){var F=$(s.p+'Find');
+  F.innerHTML='<div class="sc-in"><label class="sr" for="'+s.p+'FindQ">'+esc(s.ph)+'</label><input id="'+s.p+'FindQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="'+esc(s.ph)+'"><button type="button" class="sc-x" aria-label="ניקוי החיפוש" title="ניקוי">✕</button></div><div class="sc-res" role="list" aria-live="polite"></div>';
+  var I=F.querySelector('input'),t;
+  I.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){s.fq=I.value;scFind(s,true);},250);});
+  I.addEventListener('focus',function(){F.querySelector('.sc-res').hidden=false;syncTop();});
+  I.addEventListener('keydown',function(e){if(e.key==='Enter')I.blur();});
+  F.querySelector('.sc-x').addEventListener('click',function(){I.value='';s.fq='';scFind(s,true);I.focus();});
+  F.querySelector('.sc-res').addEventListener('click',function(e){var b=e.target.closest('[data-hit]');if(!b)return;var h=s.res[+b.dataset.hit];if(!h)return;
+    F.querySelector('.sc-res').hidden=true;I.blur();syncTop();openPlace(h.x,{ref:h.r?h.r.r:null,q:s.fq});});}
+function scFindOpen(s,v){s.find=v;var b=$(s.p+'Books').querySelector('[data-find]');if(b)b.setAttribute('aria-pressed',String(v));
+  if(!v&&s.fq){$(s.p+'FindQ').value='';s.fq='';scFind(s,true);}
+  syncSc();if(v)setTimeout(function(){$(s.p+'FindQ').focus();},30);}
+function scFind(s,fit){var q=scQ(s.fq),R=$(s.p+'Find').querySelector('.sc-res');s.res=[];
+  if(!q){s.hits=null;R.innerHTML='';R.hidden=false;syncTop();render(false);return;}
+  var hits={},res=[],names=s.d.books;
+  s.places.forEach(function(x){var P=x.p;
+    if(scMatch(P.he,q)||(P.wiki&&scMatch(P.wiki.title,q))){hits[P.id]=1;res.push({x:x,r:null,t:esc(P.he),d:P.wiki&&P.wiki.title&&P.wiki.title!==P.he?scMark(P.wiki.title,q):''});}
+    P.refs.forEach(function(r){if(s.book!=='all'&&r.book!==s.book)return;var d='';
+      if(scMatch(r.he,q))d=scMark(r.he,q);else if(scMatch(r.verse,q))d=scMark(r.verse,q,60);else if(scMatch(r.label,q)||scMatch(names[r.book],q))d=esc(r.he);else return;
+      hits[P.id]=1;res.push({x:x,r:r,t:esc(P.he)+' · '+esc(r.label),d:d});});});
+  s.hits=hits;s.res=res;var np=Object.keys(hits).length,MAX=60;
+  var h='<div class="n">'+(res.length?(res.length===1?'תוצאה אחת':res.length+' תוצאות')+' · '+(np===1?'מקום אחד':np+' מקומות')+(res.length>MAX?' · מוצגות '+MAX+' הראשונות':''):'לא נמצא. נסו מילה אחרת, בלי ניקוד.')+'</div>';
+  res.slice(0,MAX).forEach(function(r,i){h+='<button type="button" role="listitem" data-hit="'+i+'"><b>'+scIcon(r.x)+' '+r.t+'</b>'+(r.d?'<span>'+r.d+'</span>':'')+'</button>';});
+  R.innerHTML=h;R.hidden=false;syncTop();render(!!fit&&np>0);}
 function scBooks(s){return Object.keys(s.d.books).filter(function(b){return s.places.some(function(p){return p.books.indexOf(b)>=0;});});}
 function scBuild(s){var B=$(s.p+'Books'),J=$(s.p+'Journeys');
-  B.innerHTML='<span class="lbl">'+s.bookLbl+'</span><button type="button" data-b="all" aria-pressed="true">הכול</button>'+scBooks(s).map(function(b){return '<button type="button" data-b="'+esc(b)+'" aria-pressed="false">'+esc(s.d.books[b])+'</button>';}).join('');
+  B.innerHTML='<button type="button" data-find aria-pressed="false" aria-controls="'+s.p+'Find">🔎 חיפוש</button><span class="lbl">'+s.bookLbl+'</span><button type="button" data-b="all" aria-pressed="true">הכול</button>'+scBooks(s).map(function(b){return '<button type="button" data-b="'+esc(b)+'" aria-pressed="false">'+esc(s.d.books[b])+'</button>';}).join('');
   J.innerHTML='<span class="lbl">🧭 מסע:</span>'+(s.d.journeys||[]).map(function(j){return '<button type="button" data-j="'+esc(j.id)+'" aria-pressed="false" style="--c:'+esc(j.color)+'">'+esc(j.he)+'</button>';}).join('');
-  B.addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(!b)return;s.book=b.dataset.b;B.querySelectorAll('[data-b]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});render(true);});
+  B.addEventListener('click',function(e){if(e.target.closest('[data-find]')){scFindOpen(s,!s.find);return;}var b=e.target.closest('[data-b]');if(!b)return;s.book=b.dataset.b;B.querySelectorAll('[data-b]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});if(s.fq)scFind(s,false);render(true);});
+  scFindBuild(s);
   J.addEventListener('click',function(e){var b=e.target.closest('[data-j]');if(!b)return;setJourney(s,s.journey===b.dataset.j?null:b.dataset.j,true);});
   syncSc();
 }
@@ -954,7 +1011,7 @@ function syncSc(){
   var act=SCK.filter(function(k){return on(k)&&SC[k].d;});if(act.indexOf(scFocus)<0)scFocus=act[act.length-1]||null;
   var T=$('scTabs');T.hidden=act.length<2;
   T.innerHTML=act.length<2?'':'<span class="lbl">סינון:</span>'+act.map(function(k){return '<button type="button" role="tab" data-sct="'+k+'" aria-selected="'+(k===scFocus)+'" aria-pressed="'+(k===scFocus)+'" style="--c:'+SC[k].c+'">'+SC[k].icon+' '+esc(SC[k].name)+'</button>';}).join('');
-  SCK.forEach(function(k){var s=SC[k],show=on(k)&&!!s.d&&k===scFocus;$(s.p+'Books').hidden=!show;$(s.p+'Journeys').hidden=!show||!(s.d.journeys||[]).length;if(!on(k)&&s.journey)setJourney(s,null);});syncTop&&syncTop();}
+  SCK.forEach(function(k){var s=SC[k],show=on(k)&&!!s.d&&k===scFocus;$(s.p+'Books').hidden=!show;$(s.p+'Find').hidden=!show||!s.find;$(s.p+'Journeys').hidden=!show||!(s.d.journeys||[]).length;if(!on(k)&&s.journey)setJourney(s,null);});syncTop&&syncTop();}
 $('scTabs').addEventListener('click',function(e){var b=e.target.closest('[data-sct]');if(!b)return;scFocus=b.dataset.sct;syncSc();});
 function journey(s,id){return s.d&&(s.d.journeys||[]).filter(function(j){return j.id===id;})[0];}
 function anyJourney(){return SCK.some(function(k){return on(k)&&SC[k].journey;});}
@@ -968,7 +1025,7 @@ function setJourney(s,id,fit){s.journey=id;$(s.p+'Journeys').querySelectorAll('[
   restyle();}
 function visSc(s){return on(s.id)&&s.places?s.places.filter(function(x){var j=journey(s,s.journey);
   if(j&&!j.stops.some(function(y){return y.p===x.p.id;}))return false;
-  if(s.book!=='all'&&x.books.indexOf(s.book)<0)return false;return !filter.q||x.search.indexOf(filter.q)>=0;}):[];}
+  if(s.book!=='all'&&x.books.indexOf(s.book)<0)return false;if(s.hits&&!s.hits[x.p.id])return false;return !filter.q||x.search.indexOf(filter.q)>=0;}):[];}
 function scAll(){return [].concat.apply([],SCK.map(function(k){return SC[k].places||[];}));}
 function scIcon(p){return ((p.sc.d.kinds||{})[p.p.kind]||{}).icon||p.sc.icon;}
 function visExam(){return on('exam')&&examSites?examSites.filter(function(s){return !filter.q||s.search.indexOf(filter.q)>=0;}):[];}
@@ -985,7 +1042,7 @@ function buildChips(){
   $('chips').addEventListener('click',function(e){var b=e.target.closest('[data-region]');if(!b)return;filter.region=b.dataset.region;
     $('chips').querySelectorAll('[data-region]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});filterDot();render(true);});
   $('theme').addEventListener('change',function(e){filter.theme=e.target.value;filterDot();render(true);});
-  var t;$('q').addEventListener('input',function(e){clearTimeout(t);t=setTimeout(function(){var v=e.target.value;filter.q=norm(v);
+  var t;$('q').addEventListener('input',function(e){qDot();clearTimeout(t);t=setTimeout(function(){var v=e.target.value;filter.q=norm(v);
     // phrase ou question reconnue (« בתי כנסת בית שני ירושלים », « איפה… ») : la carte montre les résultats numérotés, sans zoom intermédiaire
     var kw=window.MDPlaceSearch&&window.MDPlaceSearch.isKw&&window.MDPlaceSearch.isKw(v);
     render(!kw&&filter.q.length>=3);},kwDelay());});
@@ -993,7 +1050,10 @@ function buildChips(){
 }
 /* menu « ⋯ » et filtres repliables : l'en-tête tient sur deux rangées */
 function toggle(btn,panel,open){open=open==null?panel.hidden:open;panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));syncTop&&syncTop();}
-$('moreBtn').addEventListener('click',function(){toggle($('moreBtn'),$('morePanel'));if(!$('morePanel').hidden)toggle($('filtBtn'),$('chips'),false);});
+function qDot(){var b=$('searchBtn');if(b)b.querySelector('.on-dot').hidden=!$('q').value.trim();}
+// 🔎 (premier bouton de la barre des calques) : la grande barre de recherche ne s'ouvre qu'à la demande
+document.addEventListener('click',function(e){if(!e.target.closest('#searchBtn'))return;toggle($('searchBtn'),$('searchRow'));qDot();if(!$('searchRow').hidden){toggle($('moreBtn'),$('morePanel'),false);$('q').focus();}else toggle($('filtBtn'),$('chips'),false);});
+$('moreBtn').addEventListener('click',function(){toggle($('moreBtn'),$('morePanel'));if(!$('morePanel').hidden&&$('searchBtn'))toggle($('searchBtn'),$('searchRow'),false);if(!$('morePanel').hidden)toggle($('filtBtn'),$('chips'),false);});
 $('filtBtn').addEventListener('click',function(){toggle($('filtBtn'),$('chips'));if(!$('chips').hidden)toggle($('moreBtn'),$('morePanel'),false);});
 document.addEventListener('click',function(e){if(!$('morePanel').hidden&&!e.target.closest('#morePanel,#moreBtn'))toggle($('moreBtn'),$('morePanel'),false);});
 function kwDelay(){return 250;}
@@ -1196,7 +1256,7 @@ function focusTour(t,stop){
 function openPlaceKey(key,opt){var p=findPlace(key);if(p)openPlace(p,opt);else{var w=function(){var q=findPlace(key);if(q)openPlace(q,opt);};(examLoading||Promise.resolve()).then(function(){return rtgLoading;}).then(function(){return Promise.all(SCK.map(function(k){return SC[k].loading;}).concat([grLoading,muLoading,rainLoading,trLoading]).concat(POIK.map(function(k){return poiL[k];})));}).then(w);}}
 function openPlace(p,opt){
   opt=opt||{};meRelease();var first=!current;current=p;openStop=null;
-  renderPlaceSheet(p);measure();setSheet(window.innerWidth>=900&&p.kind!=='rain'?'full':'peek');
+  renderPlaceSheet(p,opt);measure();setSheet(window.innerWidth>=900&&p.kind!=='rain'?'full':'peek');
   var h='#p='+encodeURIComponent(p.id);if(location.hash!==h){if(opt.replace||!first)history.replaceState({place:p.id},'',h);else history.pushState({place:p.id},'',h);}
   if(document.body.classList.contains('list-view'))setSheet('full');
   restyle();
@@ -1206,8 +1266,8 @@ function openPlace(p,opt){
   if(map&&!document.body.classList.contains('list-view'))map.flyToBounds(L.latLngBounds([[p.lat,p.lon],[p.lat,p.lon]]).pad(.02),{paddingTopLeft:[30,($('top').offsetHeight||140)+10],paddingBottomRight:[30,(window.innerWidth>=900?30:Math.min(sheet.offsetHeight,peekHeight())+30)],maxZoom:14,duration:.6});
 }
 function docLink(d){return '<a class="'+(d.ty==='guide'?'g':'')+'" href="rtg.html#/d/'+esc(d.id)+'">'+(d.ty==='guide'?'📗':'📄')+' '+esc(d.t)+'<small>'+esc({guide:'מדריך למדריך',brochure:'עלון',map:'מפה',activity:'פעילות',article:'מאמר',other:'מסמך'}[d.ty]||'מסמך')+(d.pages?' · עמ׳ '+d.pages.join(', '):'')+(d.fx?' · ✔ נוסחה כרטיסייה וחידון':'')+'</small></a>';}
-function renderPlaceSheet(p){
-  if(p.sc)return renderScSheet(p);
+function renderPlaceSheet(p,opt){
+  if(p.sc)return renderScSheet(p,opt);
   if(p.kind==='graves')return renderGrSheet(p);
   if(p.kind==='museums')return renderMuSheet(p);
   if(p.kind==='poi')return renderPoiSheet(p);
@@ -1245,7 +1305,8 @@ function renderPlaceSheet(p){
   $('sheetBody').innerHTML=h;
   $('closeSheet').addEventListener('click',function(){closeSheet();});
 }
-function renderScSheet(p){
+function renderScSheet(p,opt){
+  opt=opt||{};var fq=opt.q?scQ(opt.q):null;
   var s=p.sc,D=s.d,P=p.p,k=(D.kinds||{})[P.kind]||{},nv=P.refs.filter(function(r){return r.book!=='history';}).length,nh=P.refs.length-nv;
   var cnt=[];if(nv)cnt.push(nv+' '+(nv===1?'פסוק':'פסוקים'));if(nh)cnt.push(nh+' '+(nh===1?'אירוע':'אירועים'));
   $('sheetHead').innerHTML='<span class="tnum" style="--c:'+s.c+'">'+(k.icon||s.icon)+'</span><div style="min-width:0"><div class="sub">'+esc(s.name)+' · '+esc(k.he||'')+'</div><h2 id="sheetTitle">'+esc(P.he)+'</h2><div class="sub">'+cnt.join(' · ')+'</div></div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
@@ -1257,7 +1318,8 @@ function renderScSheet(p){
   P.refs.slice().sort(function(a,b){return order.indexOf(a.book)-order.indexOf(b.book)||(a.year||0)-(b.year||0);}).forEach(function(r){
     if(r.book!==last){h+='<div class="tk-book" style="--sc:'+s.c+'">'+esc(D.books[r.book]||r.book)+'</div>';last=r.book;}
     var lang=r.lang||'he',sum=r.book==='history'?'מה כתוב בוויקיפדיה':lang==='ar'?'הפסוק בערבית':lang==='en'?'הפסוק (תרגום אנגלי)':'הפסוק';
-    h+='<div class="tk-ref" style="border-inline-start-color:'+s.c+'"><b>'+esc(r.label)+'</b><p>'+esc(r.he)+'</p><details><summary>'+sum+'</summary><q lang="'+esc(lang)+'" dir="'+(lang==='en'?'ltr':'rtl')+'">'+esc(r.verse)+'</q>'+
+    var hit=opt.ref&&opt.ref===r.r,inV=hit&&fq&&!scMatch(r.he,fq)&&scMatch(r.verse,fq);
+    h+='<div class="tk-ref'+(hit?' hit':'')+'" style="border-inline-start-color:'+s.c+'"><b>'+esc(r.label)+'</b><p>'+(hit&&fq?scMark(r.he,fq):esc(r.he))+'</p><details'+(inV?' open':'')+'><summary>'+sum+'</summary><q lang="'+esc(lang)+'" dir="'+(lang==='en'?'ltr':'rtl')+'">'+(hit&&fq?scMark(r.verse,fq):esc(r.verse))+'</q>'+
       '<span class="src">'+esc(r.version||'')+(r.url?' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener">מקור ↗</a>':'')+'</span></details></div>';});
   if(P.wiki){h+='<div class="sec-title">🗺️ זיהוי המקום</div><p class="notice">'+(P.wiki.extract?esc(P.wiki.extract)+' ':'')+'<a href="'+esc(P.wiki.url)+'" target="_blank" rel="noopener">ויקיפדיה: '+esc(P.wiki.title)+' ↗</a></p>';}
   var foot=D.footHe;if(!foot){var vers={};P.refs.forEach(function(r){vers[r.version+(r.license?' · '+r.license:'')]=1;});
@@ -1265,7 +1327,8 @@ function renderScSheet(p){
   h+='<p class="foot">'+esc(foot)+'</p>';
   $('sheetBody').innerHTML=h;
   $('closeSheet').addEventListener('click',function(){closeSheet();});
-  $('sheetBody').querySelectorAll('[data-scgo]').forEach(function(b){b.addEventListener('click',function(){var id=b.dataset.scgo;setJourney(s,s.journey===id?null:id,true);renderScSheet(p);});});
+  $('sheetBody').querySelectorAll('[data-scgo]').forEach(function(b){b.addEventListener('click',function(){var id=b.dataset.scgo;setJourney(s,s.journey===id?null:id,true);renderScSheet(p,opt);});});
+  var hb=$('sheetBody').querySelector('.tk-ref.hit');if(hb)setTimeout(function(){hb.scrollIntoView({block:'nearest',behavior:'smooth'});},350);
 }
 function closeSheet(fromPop){
   if(!current)return;if(current.kind==='nav')navClear();current=null;openStop=null;setSheet('closed');restyle();

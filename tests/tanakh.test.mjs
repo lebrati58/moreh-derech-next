@@ -51,5 +51,7 @@ test('carte : calque תנ״ך branché et données dans le cache hors ligne', ()
   assert.ok(map.includes("{id:'tanakh',icon:'📖'"), 'bouton du calque');
   assert.ok(map.includes("file:'tanakh/places.json'") && map.includes('MDTours.getJSON(s.file)'), 'chargement à la première activation');
   assert.ok(/id="tkBooks"/.test(map) && /id="tkJourneys"/.test(map), 'filtres livre et parcours');
+  assert.ok(/id="tkFind"/.test(map) && /id="qrFind"/.test(map) && /id="ntFind"/.test(map) && map.includes('function scFind('), '🔎 recherche d’un mot ou d’un lieu dans chaque texte');
+  assert.ok(/id="searchRow"[^>]*hidden/.test(map) && map.includes('id="searchBtn"'), 'grande barre de recherche repliée derrière le bouton 🔎');
   assert.ok(readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8').includes("'./tanakh/places.json'"));
 });
