@@ -32,6 +32,15 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-14 — 🔎 Audit de toutes les questions : lieu/période dans la phrase + 2 clés de réponse corrigées (Claude) — branche `claude/questions-audit`
+- **Demande de Lionel** : les questions comptent souvent sur le titre affiché au-dessus (lieu, période), donc la phrase seule laisse un doute. Quiz de classe mercredi 16/12 → tout vérifier.
+- **Méthode** : banque du jeu de classe chargée comme `MDCampus.buildBank` (2 803 questions : 1 363 סיורים, 950 cours, 235 frise, 255 architecture). Relecture une par une des 711 questions de סיורים qui ne citent pas leur lieu, des 125 du cours « סיור 12.11 » (sans nom de lieu : חדר הסעודה, גת שמנים…), du Moyen Âge (133) et des cas signalés dans les autres cours.
+- **Corrigé (≈ 115 phrases)** : on ajoute seulement le **lieu ou la période déjà donnés par le titre de l'étape / la source** (ex. « מה פגע בעיר ב-749 ? » → « …בעיר בית שאן בשנת 749 לספירה ? »). Aucun fait nouveau. Fichiers sources : `content/drive-questions/tourXX.json` (N…), `public/guided-quiz.json` (S/TOUR/D/PN), `content/site-questions/pater-noster.json`, `content/campus/{har_hazeitim,medieval}.json` → `node tools/build-campus-lessons.mjs`, `public/return-bus/2026-11-12.json`.
+- **2 vraies erreurs de clé** dans le cours 12.11 (jeu de campus) : « מי בנה את חדר הסעודה האחרונה ? » avait pour bonne réponse *les Byzantins* alors que l'explication dit *Croisés* ; « באיזו שנה הוצב השלט העות׳מאני ? » avait *1187* alors que l'explication dit *1524*. Corrigé (le quiz du bus avait déjà la bonne clé).
+- **Pas touché** : frise (« מה קרה בשנת … ? » : la réponse est unique parmi les 4 options, leurres ≥ 5 ans), architecture (la définition est dans la phrase), les questions « לפי הסיכום » (renvoient au document du cours, pas ambiguës sur le lieu). Les banques `exam`, `parta`/`rishui`, `ezer` (hors jeu de classe) ne sont pas dans cet audit.
+- **Test** : `tests/question-clarity.test.mjs` (lieu dans la phrase pour des cas types, 2 clés, aucune question qui finit par « באתר ? / במקום ? »). `npm test` : mêmes 53 échecs qu'avant (ceux qui exigent Postgres, absent ici), rien de nouveau. Cache `mdl-next-v189-questions-claires`.
+- **À vérifier par Lionel** : relire quelques phrases reformulées sur téléphone ; si une reformulation lui semble trop lourde, on la raccourcit.
+
 ### 2026-12-14 — 🏰 Campus : banque « ימי הביניים » complétée, 53 → 133 questions (Claude) — branche `claude/campus-moyen-age`
 - **Demande de Lionel** : cette semaine le jeu campus porte sur la période צלבנים / איובים / ממלוכים. On complète d'abord le Moyen Âge.
 - **Sources lues (Drive)** : שיעור 32, שיעור 33, סיכום שיעור 2, סיכום שיעור 3 (nouvelles sources s4–s7 dans `content/campus/medieval.json`). Les PDF de diapositives et « טבלאות שינון » ne sont pas lus.
