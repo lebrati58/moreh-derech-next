@@ -21,7 +21,7 @@
   var cur = document.currentScript, base = '';
   if (cur && cur.src) base = cur.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
-  var VER = '8';
+  var VER = '9';
   window.MDI18N_D = window.MDI18N_D || {};   // texte exact hébreu -> traduction
   window.MDI18N_R = window.MDI18N_R || [];   // [regex en texte, remplacement] pour les textes avec nombres
   ['common', page].forEach(function (n) {
