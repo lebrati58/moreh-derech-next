@@ -104,7 +104,10 @@ await page.click('#layers [data-group="study"]'); // on referme tous les groupes
 ok(await page.locator('#layers [data-layer]:visible').count() === 0, 'groupes refermés : la barre ne montre plus que les boutons de groupe');
 await page.waitForTimeout(300);
 
-// 3. Recherche → ouverture d'un סיור
+// 3. Recherche → ouverture d'un סיור (la barre de recherche est repliée derrière le bouton 🔎)
+ok(await page.locator('#searchRow').isHidden(), 'barre de recherche repliée par défaut');
+await page.click('#searchBtn');
+ok(await page.locator('#q').isVisible(), 'bouton 🔎 : la barre de recherche s’ouvre');
 await page.fill('#q', 'מגידו');
 await page.waitForTimeout(400);
 ok((await page.locator('#countPill').textContent()).startsWith('1 '), 'recherche « מגידו » : 1 סיור');
@@ -257,6 +260,7 @@ await page.click('.itl-open');
 // 📍 recherche de n'importe quel endroit (OpenStreetMap / Nominatim, réponse simulée) + nos arrêts
 let nomCalls = 0;
 await page.route(/nominatim\.openstreetmap\.org/, r => { nomCalls++; r.fulfill({ json: [{ name: 'עין כרם', display_name: 'עין כרם, ירושלים, מחוז ירושלים, ישראל', lat: '31.768', lon: '35.160', boundingbox: ['31.760', '31.776', '35.150', '35.170'] }] }); });
+if (await page.locator('#searchRow').isHidden()) await page.click('#searchBtn');
 await page.fill('#q', 'סטף'); await page.waitForSelector('#psr:not([hidden]) button', { timeout: 10000 });
 ok((await page.textContent('#psr')).includes('בסיורים שלנו') && (await page.textContent('#psr')).includes('סטף'), 'recherche : nos arrêts en tête (סטף)');
 await page.fill('#q', 'עין כרם'); await page.press('#q', 'Enter');

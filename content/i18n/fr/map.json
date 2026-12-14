@@ -694,5 +694,18 @@
  "המקום שחיפשתם": "Le lieu recherché",
  "אין עדיין אירוע מתוארך בקורס לתקופה הזו": "Aucun événement daté dans le cours pour cette période",
  "רעידות אדמה": "Séismes",
- "מסע בני ישראל במפות": "Le voyage des enfants d'Israël sur les cartes"
+ "מסע בני ישראל במפות": "Le voyage des enfants d'Israël sur les cartes",
+ "חיפוש במפה": "Rechercher sur la carte",
+ "🔎 חיפוש": "🔎 Rechercher",
+ "חיפוש מילה או מקום בתנ״ך…": "Chercher un mot ou un lieu dans la Bible hébraïque…",
+ "חיפוש מילה או מקום בקוראן…": "Chercher un mot ou un lieu dans le Coran…",
+ "חיפוש מילה או מקום בברית החדשה…": "Chercher un mot ou un lieu dans le Nouveau Testament…",
+ "ניקוי החיפוש": "Effacer la recherche",
+ "ניקוי": "Effacer",
+ "{0} תוצאות": "{0} résultats",
+ "תוצאה אחת": "1 résultat",
+ "{0} מקומות": "{0} lieux",
+ "מקום אחד": "1 lieu",
+ "מוצגות {0} הראשונות": "les {0} premiers affichés",
+ "לא נמצא. נסו מילה אחרת, בלי ניקוד.": "Rien trouvé. Essayez un autre mot, sans voyelles."
 }
