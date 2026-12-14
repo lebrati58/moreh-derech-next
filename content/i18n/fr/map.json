@@ -707,5 +707,22 @@
  "{0} מקומות": "{0} lieux",
  "מקום אחד": "1 lieu",
  "מוצגות {0} הראשונות": "les {0} premiers affichés",
- "לא נמצא. נסו מילה אחרת, בלי ניקוד.": "Rien trouvé. Essayez un autre mot, sans voyelles."
+ "לא נמצא. נסו מילה אחרת, בלי ניקוד.": "Rien trouvé. Essayez un autre mot, sans voyelles.",
+ "📍 במפה: אין מקום כזה": "📍 Sur la carte : aucun lieu de ce nom",
+ "📍 במפה:": "📍 Sur la carte :",
+ "📜 מחפשים בכל התנ״ך…": "📜 Recherche dans toute la Bible hébraïque…",
+ "📜 הטקסט המלא של התנ״ך לא נטען": "📜 Le texte complet de la Bible hébraïque n’a pas pu être chargé",
+ "📜 בכל התנ״ך:": "📜 Dans toute la Bible hébraïque :",
+ "📜 בכל התנ״ך: לא נמצא. נסו מילה אחרת, בלי ניקוד.": "📜 Dans toute la Bible hébraïque : rien trouvé. Essayez un autre mot, sans voyelles.",
+ "פסוק אחד": "1 verset",
+ "{0} פסוקים": "{0} versets",
+ "מוצגים {0} הראשונים": "les {0} premiers affichés",
+ "ספריא ↗": "Sefaria ↗",
+ "נוסח: ספריא": "Texte : Sefaria",
+ "📍 במפה": "📍 Sur la carte",
+ "אין מקום כזה": "aucun lieu de ce nom",
+ "📜 בכל התנ״ך": "📜 Dans toute la Bible hébraïque",
+ "נוסח הפסוקים: ספריא": "Texte des versets : Sefaria",
+ "מקרא על פי המסורה": "Miqra selon la Massorah",
+ "⬇️ עוד פסוקים": "⬇️ Plus de versets"
 }

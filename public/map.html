@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=7"></script>
+<script src="i18n.js?v=8"></script>
 <script src="comfort.js" data-scope="read"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -979,18 +979,20 @@ var TKF={v:null,loading:null,err:false,loose:false,ver:''};
 var GEMV=[[400,'\u05EA'],[300,'\u05E9'],[200,'\u05E8'],[100,'\u05E7'],[90,'\u05E6'],[80,'\u05E4'],[70,'\u05E2'],[60,'\u05E1'],[50,'\u05E0'],[40,'\u05DE'],[30,'\u05DC'],[20,'\u05DB'],[10,'\u05D9'],[9,'\u05D8'],[8,'\u05D7'],[7,'\u05D6'],[6,'\u05D5'],[5,'\u05D4'],[4,'\u05D3'],[3,'\u05D2'],[2,'\u05D1'],[1,'\u05D0']];
 function gemN(n){var x=n%100===15||n%100===16?n%100:0,o='';n-=x;GEMV.forEach(function(g){while(n>=g[0]){o+=g[1];n-=g[0];}});return o+(x===15?'\u05D8\u05D5':x===16?'\u05D8\u05D6':'');}
 function tkfLoad(s){if(TKF.v||TKF.loading||TKF.err)return;
-  TKF.loading=MDTours.getJSON('tanakh/text.json').then(function(j){var v=[];TKF.ver=(j.version||'')+(j.license?' · '+j.license:'');
+  TKF.loading=MDTours.getJSON('tanakh/text.json').then(function(j){var v=[];TKF.ver='<span>'+esc(j.version==='Miqra according to the Masorah'?'מקרא על פי המסורה':j.version||'')+'</span>'+(j.license?' · '+esc(j.license.replace(/-/g,' ')):'');
     j.books.forEach(function(b){b.ch.forEach(function(c,ci){c.forEach(function(t,vi){v.push({b:b.id,bh:b.he,c:ci+1,n:vi+1,t:t,f:scFold(t,false).t,l:null});});});});
     TKF.v=v;scFind(s,false);}).catch(function(){TKF.err=true;TKF.loading=null;scFind(s,false);});}
-function tkfSearch(s,q){if(!TKF.v)return null;var B=s.book,a=q.a,r=TKF.v.filter(function(x){return (B==='all'||x.b===B)&&x.f.indexOf(a)>=0;});
-  if(!r.length&&q.b){if(!TKF.loose){TKF.v.forEach(function(x){x.l=scFold(x.t,true).t;});TKF.loose=true;}r=TKF.v.filter(function(x){return (B==='all'||x.b===B)&&x.l.indexOf(q.b)>=0;});}
-  return r;}
+// כתיב מלא / חסר : dès 3 lettres sans י ni ו, ירושלים trouve aussi ירושלם (les résultats exacts d'abord)
+function tkfSearch(s,q){if(!TKF.v)return null;var B=s.book,a=q.a,lb=q.b&&q.b.replace(/ /g,'').length>=3?q.b:'';
+  if(lb&&!TKF.loose){TKF.v.forEach(function(x){x.l=scFold(x.t,true).t;});TKF.loose=true;}
+  var ex=[],lo=[];TKF.v.forEach(function(x){if(B!=='all'&&x.b!==B)return;if(x.f.indexOf(a)>=0)ex.push(x);else if(lb&&x.l.indexOf(lb)>=0)lo.push(x);});
+  return ex.concat(lo);}
 function tkfLabel(x){return x.bh+' '+gemN(x.c)+', '+gemN(x.n);}
 function tkfLink(x){return 'https://www.sefaria.org.il/'+encodeURIComponent(x.b.replace(/ /g,'_'))+'.'+x.c+'.'+x.n+'?lang=he';}
 function scFindBuild(s){var F=$(s.p+'Find');
   F.innerHTML='<div class="sc-in"><label class="sr" for="'+s.p+'FindQ">'+esc(s.ph)+'</label><input id="'+s.p+'FindQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="'+esc(s.ph)+'"><button type="button" class="sc-x" aria-label="ניקוי החיפוש" title="ניקוי">✕</button></div><div class="sc-res" role="list" aria-live="polite"></div>';
   var I=F.querySelector('input'),t;
-  I.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){s.fq=I.value;scFind(s,true);},250);});
+  I.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){s.fq=I.value;s.fullN=100;scFind(s,true);},250);});
   I.addEventListener('focus',function(){F.querySelector('.sc-res').hidden=false;syncTop();});
   I.addEventListener('keydown',function(e){if(e.key==='Enter')I.blur();});
   F.querySelector('.sc-x').addEventListener('click',function(){I.value='';s.fq='';scFind(s,true);I.focus();});
@@ -998,6 +1000,7 @@ function scFindBuild(s){var F=$(s.p+'Find');
   F.querySelector('.sc-res').addEventListener('click',function(e){if(e.target.closest('a'))return;var fb=e.target.closest('[data-full]');
     if(fb){var x=s.full[+fb.dataset.full],sp=fb.querySelector('span');if(!x||!sp)return;var open=fb.getAttribute('aria-expanded')==='true';
       sp.innerHTML=open?scMark(x.t,scQ(s.fq),60):scMark(x.t,scQ(s.fq))+' <a href="'+tkfLink(x)+'" target="_blank" rel="noopener">ספריא ↗</a>';fb.setAttribute('aria-expanded',String(!open));return;}
+    if(e.target.closest('[data-more]')){s.fullN=(s.fullN||100)+200;scFind(s,false);return;}
     var b=e.target.closest('[data-hit]');if(!b)return;var h=s.res[+b.dataset.hit];if(!h)return;
     F.querySelector('.sc-res').hidden=true;I.blur();syncTop();openPlace(h.x,{ref:h.r?h.r.r:null,q:s.fq});});}
 function scFindOpen(s,v){s.find=v;var b=$(s.p+'Books').querySelector('[data-find]');if(b)b.setAttribute('aria-pressed',String(v));
@@ -1012,14 +1015,15 @@ function scFind(s,fit){var q=scQ(s.fq),R=$(s.p+'Find').querySelector('.sc-res');
       if(scMatch(r.he,q))d=scMark(r.he,q);else if(scMatch(r.verse,q))d=scMark(r.verse,q,60);else if(scMatch(r.label,q)||scMatch(names[r.book],q))d=esc(r.he);else return;
       hits[P.id]=1;res.push({x:x,r:r,t:esc(P.he)+' · '+esc(r.label),d:d});});});
   s.hits=hits;s.res=res;var np=Object.keys(hits).length,MAX=60;
-  var full=s.id==='tanakh',h='<div class="n">'+(res.length?(full?'📍 במפה: ':'')+(res.length===1?'תוצאה אחת':res.length+' תוצאות')+' · '+(np===1?'מקום אחד':np+' מקומות')+(res.length>MAX?' · מוצגות '+MAX+' הראשונות':''):full?'📍 במפה: אין מקום כזה':'לא נמצא. נסו מילה אחרת, בלי ניקוד.')+'</div>';
+  var full=s.id==='tanakh',h='<div class="n">'+(res.length?(full?'<span>📍 במפה</span> · ':'')+(res.length===1?'תוצאה אחת':res.length+' תוצאות')+' · '+(np===1?'מקום אחד':np+' מקומות')+(res.length>MAX?' · מוצגות '+MAX+' הראשונות':''):full?'<span>📍 במפה</span> · <span>אין מקום כזה</span>':'לא נמצא. נסו מילה אחרת, בלי ניקוד.')+'</div>';
   res.slice(0,MAX).forEach(function(r,i){h+='<button type="button" role="listitem" data-hit="'+i+'"><b>'+scIcon(r.x)+' '+r.t+'</b>'+(r.d?'<span>'+r.d+'</span>':'')+'</button>';});
   s.full=[];
-  if(full&&q.a.replace(/ /g,'').length>=2){var fr=tkfSearch(s,q),FM=100;
+  if(full&&q.a.replace(/ /g,'').length>=2){var fr=tkfSearch(s,q),FM=s.fullN||100;
     if(!fr){tkfLoad(s);h+='<div class="n">'+(TKF.err?'📜 הטקסט המלא של התנ״ך לא נטען':'📜 מחפשים בכל התנ״ך…')+'</div>';}
-    else{s.full=fr;h+='<div class="n">'+(fr.length?'📜 בכל התנ״ך: '+(fr.length===1?'פסוק אחד':fr.length+' פסוקים')+(fr.length>FM?' · מוצגים '+FM+' הראשונים':''):'📜 בכל התנ״ך: לא נמצא. נסו מילה אחרת, בלי ניקוד.')+'</div>';
+    else{s.full=fr;h+='<div class="n">'+'<span>📜 בכל התנ״ך</span> · '+(fr.length?'<span>'+(fr.length===1?'פסוק אחד':fr.length+' פסוקים')+'</span>'+(fr.length>FM?' · <span>מוצגים '+FM+' הראשונים</span>':''):'<span>לא נמצא. נסו מילה אחרת, בלי ניקוד.</span>')+'</div>';
       fr.slice(0,FM).forEach(function(x,i){h+='<div class="fi" role="button" tabindex="0" data-full="'+i+'" aria-expanded="false"><b>📜 '+esc(tkfLabel(x))+'</b><span>'+scMark(x.t,q,60)+'</span></div>';});
-      if(fr.length)h+='<div class="n">נוסח: ספריא ('+esc(TKF.ver)+')</div>';}}
+      if(fr.length>FM)h+='<button type="button" data-more>⬇️ עוד פסוקים</button>';
+      if(fr.length)h+='<div class="n"><span>נוסח הפסוקים: ספריא</span> · '+TKF.ver+'</div>';}}
   R.innerHTML=h;R.hidden=false;syncTop();render(!!fit&&np>0);}
 function scBooks(s){return Object.keys(s.d.books).filter(function(b){return s.places.some(function(p){return p.books.indexOf(b)>=0;});});}
 function scBuild(s){var B=$(s.p+'Books'),J=$(s.p+'Journeys');
