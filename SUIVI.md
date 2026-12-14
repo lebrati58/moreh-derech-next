@@ -1139,6 +1139,14 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Couverture du module : 54 lieux, 53 sélections partielles, 0 audit intégral ; 67/102 sources prioritaires. Prochain lieu : עין אפק. Il reste 2 lieux nouveaux dans la liste (עין אפק, אבטח).
 - Tests רט״ג : 74/74. `npm test` : 290 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
 
+### 14 décembre 2026 (1er passage) — 🌿 Fiche רט״ג : עין אפק (Claude, branche `claude/rtg-quotidien`, PR #179 non fusionnée)
+- ✅ שמורת טבע עין אפק : cinq repères, un conseil, trois stations, trois exercices, d'après la brochure du lieu. PDF téléchargé depuis parks.org.il par le workflow `rtg-text-out`, **au SHA-256 de l'inventaire** ; **les deux pages lues en texte extrait seulement, pas en image**. Citations contrôlées par script ; une partie des nombres recoupée avec la page de la réserve et la page du parcours de רט״ג. Détail : [docs/rtg/quotidien.md](docs/rtg/quotidien.md).
+- 🗺️ Pas de lieu du jeu pour עין אפק : la fiche n'est pas sur la carte du jeu. Lien automatique vers « שמורת החולה » retiré (simple mention des ג׳מוסים). Région « מישור החוף », provisoire (la brochure dit « עמק עכו »). Point de référence : Wikipédia en anglais, pas un parking.
+- ⚠️ À trancher par Lionel, non publié : le début de l'habitat sur תל אפק (Bronze moyen dans la brochure, Bronze ancien sur le site de רט״ג) ; l'identification du tell (sûre en page 1, discutée en page 2 : la fiche garde « החוקרים חלוקים »). À relire : barrage (625 m ou 600 m), quel moulin à quel ordre, 660 dounams, région.
+- ℹ️ Le cours n'a pas de document sur la réserve. Ni horaire, ni tarif, ni téléphone.
+- Couverture du module : 55 lieux, 54 sélections partielles, 0 audit intégral ; 68/102 sources prioritaires. Prochain lieu : אבטח, le dernier de la liste (noté « carte », une page : peut-être à écarter).
+- Tests רט״ג : 75/75. `npm test` : 290 réussis ; 53 tests SQL non exécutés (pas de PostgreSQL). Testé en navigateur (Chromium, 390×844, onglets résumé et guide). Pas vérifié sur un vrai téléphone. Aucun SQL, aucun changement Supabase.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.

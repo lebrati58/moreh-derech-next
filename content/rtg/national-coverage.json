@@ -1,18 +1,18 @@
 {
   "version": 2,
   "reviewedCoverage": {
-    "groups": 54,
+    "groups": 55,
     "primaryGuides": 10,
     "primaryGuidesSelectedPassagesChecked": 10,
     "primaryGuidesExtractionToReview": 0,
-    "associatedDocuments": 67,
-    "sourceCheckedCoordinates": 54,
+    "associatedDocuments": 68,
+    "sourceCheckedCoordinates": 55,
     "missingCoordinates": 0,
     "fullyAuditedContent": 0,
-    "selectedPassagesChecked": 53,
+    "selectedPassagesChecked": 54,
     "associatedDocumentsByType": {
       "guide": 10,
-      "brochure": 54,
+      "brochure": 55,
       "map": 3
     },
     "priorityDocumentsTotal": 102,
@@ -92,10 +92,10 @@
       {
         "id": "coast",
         "label": "מישור החוף",
-        "groups": 6,
-        "sourceCheckedCoordinates": 6,
+        "groups": 7,
+        "sourceCheckedCoordinates": 7,
         "fullyAuditedContent": 0,
-        "selectedPassagesChecked": 6
+        "selectedPassagesChecked": 7
       },
       {
         "id": "valleys",
@@ -147,12 +147,12 @@
       }
     ]
   },
-  "catalogBuilt": "2026-12-13",
+  "catalogBuilt": "2026-12-14",
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 63,
-    "documentsLinkedToGame": 192,
+    "documentsWithStructuredContent": 64,
+    "documentsLinkedToGame": 191,
     "registryEntries": 50,
     "auditedSiteEntries": 0,
     "documentsByType": {
@@ -286,7 +286,6 @@
       "sourceDocumentIds": [
         "04fbdfd52b59",
         "563d230b8eb1",
-        "044e46fb0bc3",
         "0e629ccff520",
         "1723bc74bbc3",
         "58f140cba51d",
@@ -2057,7 +2056,7 @@
       "id": "044e46fb0bc3",
       "title": "דפדפת שמורת טבע עין אפק",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2017/08/brochure-1-5.pdf",
       "reviewStatus": "not_audited"
     },
