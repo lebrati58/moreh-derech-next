@@ -32,6 +32,14 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-14 — 🔎 Carte : recherche d'un mot ou d'un lieu dans le תנ״ך + grande barre de recherche repliée (Claude) — branche `claude/tanakh-recherche`
+- **Demande de Lionel** : quand le calque תנ״ך est allumé, pouvoir chercher un mot ou un endroit ; et enlever la grande barre de recherche du haut.
+- **Recherche dans les textes** (`map.html`, même mécanique pour תנ״ך, ברית חדשה et קוראן) : bouton « 🔎 חיפוש » en tête de la barre des livres → champ « חיפוש מילה או מקום בתנ״ך… ». Cherche dans le nom du lieu, son identification Wikipédia, la référence (« בראשית יב »), le résumé et **le texte du פסוק**, sans tenir compte du ניקוד ni des טעמים ; le מקף sépare les mots, et le כתיב חסר est accepté (ירושלים trouve ירושלם). Respecte le filtre de livre. Liste des résultats (60 max) avec le mot surligné ; la carte ne garde que les lieux trouvés. Toucher un résultat ouvre la fiche du lieu sur le bon פסוק, encadré, mot surligné, verset déplié.
+- **Limite** : on ne cherche que dans les פסוקים déjà rattachés aux lieux de la carte (103 pour le תנ״ך, 50 lieux), pas dans tout le תנ״ך.
+- **Grande barre de recherche** : plus affichée par défaut. Elle s'ouvre avec le bouton 🔎, premier bouton de la barre des calques (point jaune si une recherche est active ; ouverte d'office si le lien contient `q=`). Rien n'a été supprimé : la recherche par mots-clés et OpenStreetMap marche comme avant.
+- Traduction française des nouveaux textes (`content/i18n/fr/map.json`), `i18n.js` v7 sur toutes les pages, SW v189.
+- Tests : `test:tanakh` (+2 contrôles), `e2e:map` adapté (barre repliée, ouverture par 🔎) vert, `map-layers-browser` et `map-rain-browser` verts ; `npm test` : 53 échecs, les mêmes que sur `main` (Postgres). Navigateur en téléphone simulé, en hébreu et en français ; **pas un vrai téléphone**.
+
 ### 2026-12-14 — 🏰 Campus : banque « ימי הביניים » complétée, 53 → 133 questions (Claude) — branche `claude/campus-moyen-age`
 - **Demande de Lionel** : cette semaine le jeu campus porte sur la période צלבנים / איובים / ממלוכים. On complète d'abord le Moyen Âge.
 - **Sources lues (Drive)** : שיעור 32, שיעור 33, סיכום שיעור 2, סיכום שיעור 3 (nouvelles sources s4–s7 dans `content/campus/medieval.json`). Les PDF de diapositives et « טבלאות שינון » ne sont pas lus.
