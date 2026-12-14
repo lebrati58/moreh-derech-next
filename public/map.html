@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=8"></script>
+<script src="i18n.js?v=9"></script>
 <script src="comfort.js" data-scope="read"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -988,6 +988,20 @@ function tkfSearch(s,q){if(!TKF.v)return null;var B=s.book,a=q.a,lb=q.b&&q.b.rep
   var ex=[],lo=[];TKF.v.forEach(function(x){if(B!=='all'&&x.b!==B)return;if(x.f.indexOf(a)>=0)ex.push(x);else if(lb&&x.l.indexOf(lb)>=0)lo.push(x);});
   return ex.concat(lo);}
 function tkfLabel(x){return x.bh+' '+gemN(x.c)+', '+gemN(x.n);}
+/* « התכוונתם ל…? » : quand rien n'est trouvé, le mot du תנ״ך le plus proche (une lettre inversée, en trop, en moins ou changée) */
+var TKW=null;
+function tkfWords(){if(TKW)return TKW;var c={};TKF.v.forEach(function(x){x.f.split(' ').forEach(function(w){if(w.length>1)c[w]=(c[w]||0)+1;});});TKW=c;return c;}
+// distance de Damerau-Levenshtein (transpositions comprises), arrêtée au-delà de max
+function tkfDist(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;var p2=null,p=[],i,j;for(j=0;j<=b.length;j++)p.push(j);
+  for(i=1;i<=a.length;i++){var c=[i],lo=i;for(j=1;j<=b.length;j++){var v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);c.push(v);if(v<lo)lo=v;}
+    if(lo>max)return max+1;p2=p;p=c;}return p[b.length];}
+function tkfFinal(w){var F={'\u05DE':'\u05DD','\u05E0':'\u05DF','\u05E6':'\u05E5','\u05E4':'\u05E3','\u05DB':'\u05DA'};return w.length>1&&F[w.slice(-1)]?w.slice(0,-1)+F[w.slice(-1)]:w;}
+function tkfSuggest(q){var W=tkfWords(),words=q.a.split(' '),changed=false;
+  var out=words.map(function(w){if(W[w]||w.length<3)return w;var max=w.length>=6?2:1,best=null,bd=max+1,bc=0;
+    for(var k in W){var d=tkfDist(w,k,max);if(d<=max&&(d<bd||(d===bd&&W[k]>bc))){best=k;bd=d;bc=W[k];}}
+    if(best){changed=true;return best;}return w;});
+  return changed?out.map(tkfFinal).join(' '):null;}
 function tkfLink(x){return 'https://www.sefaria.org.il/'+encodeURIComponent(x.b.replace(/ /g,'_'))+'.'+x.c+'.'+x.n+'?lang=he';}
 function scFindBuild(s){var F=$(s.p+'Find');
   F.innerHTML='<div class="sc-in"><label class="sr" for="'+s.p+'FindQ">'+esc(s.ph)+'</label><input id="'+s.p+'FindQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="'+esc(s.ph)+'"><button type="button" class="sc-x" aria-label="ניקוי החיפוש" title="ניקוי">✕</button></div><div class="sc-res" role="list" aria-live="polite"></div>';
@@ -1000,6 +1014,7 @@ function scFindBuild(s){var F=$(s.p+'Find');
   F.querySelector('.sc-res').addEventListener('click',function(e){if(e.target.closest('a'))return;var fb=e.target.closest('[data-full]');
     if(fb){var x=s.full[+fb.dataset.full],sp=fb.querySelector('span');if(!x||!sp)return;var open=fb.getAttribute('aria-expanded')==='true';
       sp.innerHTML=open?scMark(x.t,scQ(s.fq),60):scMark(x.t,scQ(s.fq))+' <a href="'+tkfLink(x)+'" target="_blank" rel="noopener">ספריא ↗</a>';fb.setAttribute('aria-expanded',String(!open));return;}
+    var sb=e.target.closest('[data-sugg]');if(sb){I.value=sb.dataset.sugg;s.fq=I.value;s.fullN=100;scFind(s,true);return;}
     if(e.target.closest('[data-more]')){s.fullN=(s.fullN||100)+200;scFind(s,false);return;}
     var b=e.target.closest('[data-hit]');if(!b)return;var h=s.res[+b.dataset.hit];if(!h)return;
     F.querySelector('.sc-res').hidden=true;I.blur();syncTop();openPlace(h.x,{ref:h.r?h.r.r:null,q:s.fq});});}
@@ -1021,6 +1036,7 @@ function scFind(s,fit){var q=scQ(s.fq),R=$(s.p+'Find').querySelector('.sc-res');
   if(full&&q.a.replace(/ /g,'').length>=2){var fr=tkfSearch(s,q),FM=s.fullN||100;
     if(!fr){tkfLoad(s);h+='<div class="n">'+(TKF.err?'📜 הטקסט המלא של התנ״ך לא נטען':'📜 מחפשים בכל התנ״ך…')+'</div>';}
     else{s.full=fr;h+='<div class="n">'+'<span>📜 בכל התנ״ך</span> · '+(fr.length?'<span>'+(fr.length===1?'פסוק אחד':fr.length+' פסוקים')+'</span>'+(fr.length>FM?' · <span>מוצגים '+FM+' הראשונים</span>':''):'<span>לא נמצא. נסו מילה אחרת, בלי ניקוד.</span>')+'</div>';
+      if(!fr.length){var sg=tkfSuggest(q);if(sg)h+='<button type="button" data-sugg="'+esc(sg)+'"><b>💡 <span>התכוונתם ל:</span> '+esc(sg)+'?</b></button>';}
       fr.slice(0,FM).forEach(function(x,i){h+='<div class="fi" role="button" tabindex="0" data-full="'+i+'" aria-expanded="false"><b>📜 '+esc(tkfLabel(x))+'</b><span>'+scMark(x.t,q,60)+'</span></div>';});
       if(fr.length>FM)h+='<button type="button" data-more>⬇️ עוד פסוקים</button>';
       if(fr.length)h+='<div class="n"><span>נוסח הפסוקים: ספריא</span> · '+TKF.ver+'</div>';}}

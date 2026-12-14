@@ -32,6 +32,11 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-14 — 💡 Recherche « בכל התנ״ך » : « התכוונתם ל…? » (Claude) — branche `claude/tanakh-suggestion`
+- **Demande de Lionel** : il a tapé « פראן » (au lieu de פארן) et rien ne sortait.
+- Quand aucun verset n'est trouvé, la carte propose le mot du תנ״ך le plus proche (une lettre inversée, en trop, en moins ou changée ; deux erreurs dès 6 lettres ; à égalité, le mot le plus fréquent). Toucher la suggestion relance la recherche. פראן → פארן (11 versets).
+- Traduction française, `i18n.js` v9, SW v191. Tests : `test:tanakh` vert, navigateur en téléphone simulé (hébreu et français), pas un vrai téléphone.
+
 ### 2026-12-14 — 📜 Carte : recherche « בכל התנ״ך » dans le texte complet (Claude) — branche `claude/tanakh-texte-complet`
 - **Demande de Lionel** : en cherchant « פארן », rien ne sortait (le lieu n'est pas parmi les 50 du calque). Il a choisi de chercher dans **tout le texte** du תנ״ך.
 - **Données** : `tools/build-tanakh-text.mjs` + robot `.github/workflows/tanakh-text.yml` → `public/tanakh/text.json` : 39 livres, 929 chapitres, 23 206 versets, Sefaria « Miqra according to the Masorah » (CC BY-SA), la même version que les versets du calque. ניקוד et מקף gardés, טעמים enlevés. 4,8 Mo (≈ 1 Mo compressé), chargé seulement à la première recherche, pas mis dans le cache hors ligne du SW.
