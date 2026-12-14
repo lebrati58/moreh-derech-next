@@ -508,6 +508,8 @@ function renderPoiSheet(p){
     if(!o.ins&&!(o.wk&&(o.wk.x||o.wk.d))&&!(o.f&&o.f.desc))h+=box('ℹ️ אין עדיין הסבר','<p>במקורות הפתוחים יש כרגע רק את השם והמיקום של האנדרטה הזאת.</p>');}
   if(k==='antiq'){
     if(o.per)h+=box('⏳ תקופה','<p>'+o.per.map(esc).join(' · ')+'</p><p style="font-size:12px;color:var(--muted)">לפי OpenStreetMap.</p>');
+    if(o.fd&&o.fd.length)h+=box('🏺 ממצאים מהאתר','<ul style="margin:0;padding:0 18px 0 0;line-height:1.7">'+o.fd.map(function(x){var m=[x.k,x.d,x.m?'במוזיאון: '+x.m:''].filter(Boolean).map(esc).join(' · ');return '<li><b>'+esc(x.he)+'</b>'+(m?' <span style="font-size:12.5px;color:var(--muted)">('+m+')</span>':'')+'</li>';}).join('')+'</ul><p style="font-size:12px;color:var(--muted)">הרשימה חלקית: רק ממצאים מפורסמים שיש להם ערך בוויקינתונים ושמקום גילויים מסומן בו.</p>');
+    else h+=box('🏺 ממצאים מהאתר','<p>אין עדיין רשימת ממצאים מהאתר הזה במקורות הפתוחים. הדוחות המלאים נמצאים בקישורים למטה.</p>');
     if(!(o.wk&&(o.wk.x||o.wk.d))&&!(o.f&&o.f.desc))h+=box('ℹ️ אין עדיין הסבר','<p>במקורות הפתוחים יש כרגע רק את השם, הסוג והמיקום של האתר הזה.</p>');
     h+=box('📚 דוחות חפירה','<p>דוחות החפירות והסקרים מתפרסמים באתרי רשות העתיקות. מחפשים שם לפי שם האתר:</p><p><a href="https://hadashot.iaa.org.il/" target="_blank" rel="noopener">חדשות ארכיאולוגיות ↗</a> · <a href="http://www.antiquities.org.il/survey/new/" target="_blank" rel="noopener">הסקר הארכיאולוגי של ישראל ↗</a></p>');}
   if(o.f&&o.f.oh)h+=muHours({oh:o.f.oh},t.c);

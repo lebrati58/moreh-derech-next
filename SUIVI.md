@@ -32,6 +32,13 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-14 — 🏺 Calque עתיקות : liste des objets trouvés sur le site (Claude) — branche `claude/antiq-objets`
+- **Demande de Lionel** : vérifier si la liste des objets trouvés est dans le filtre des fouilles ; sinon la mettre pour ce qui existe, même partiellement. Constat : elle n'y était pas (nom, type, période, explication, liens vers les rapports seulement).
+- **Fait** : `tools/antiq-finds.mjs` + étape dans `tools/build-antiq.mjs` : objets Wikidata dont le **lieu de découverte (P189)** est le site, avec nom **en hébreu seulement**, nature, date approximative, musée. Max 12 par site, champ `fd` dans `antiq.json`. Fiche : rubrique « 🏺 ממצאים מהאתר » (liste, ou message « pas encore de liste » ; mention que la liste est partielle).
+- **Garde-fous** : si Wikidata ne répond pas, les listes de la version précédente sont gardées ; `audit-map.mjs` refuse une liste vide, trop longue ou pas en hébreu ; test `tests/antiq.test.mjs`.
+- ⛔ **Les données n'y sont pas encore** : cet environnement n'a pas accès à Wikidata. Le robot `antiq.yml` les remplit (il se lance quand `tools/build-antiq.mjs` change, ou à la main). Tant qu'il n'a pas tourné, les fiches affichent « pas encore de liste ». À vérifier après son passage : combien de sites ont une liste.
+- Limites : Wikidata ne connaît les objets que pour une minorité de sites (Qumrân, Tel Dan, Lakhish…) ; rien n'est inventé. Les rapports complets restent chez רשות העתיקות (liens sur la fiche).
+- Testé en navigateur (390×800) avec des données de test injectées, 0 erreur JS ; 🟡 pas sur un vrai téléphone. Cache `sw.js` v189.
 ### 2026-12-14 — 💡 Recherche « בכל התנ״ך » : « התכוונתם ל…? » (Claude) — branche `claude/tanakh-suggestion`
 - **Demande de Lionel** : il a tapé « פראן » (au lieu de פארן) et rien ne sortait.
 - Quand aucun verset n'est trouvé, la carte propose le mot du תנ״ך le plus proche (une lettre inversée, en trop, en moins ou changée ; deux erreurs dès 6 lettres ; à égalité, le mot le plus fréquent). Toucher la suggestion relance la recherche. פראן → פארן (11 versets).
