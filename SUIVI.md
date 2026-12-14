@@ -32,6 +32,14 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ## 2. Journal des sessions
 
+### 2026-12-14 — 🏰 Campus : banque « ימי הביניים » complétée, 53 → 133 questions (Claude) — branche `claude/campus-moyen-age`
+- **Demande de Lionel** : cette semaine le jeu campus porte sur la période צלבנים / איובים / ממלוכים. On complète d'abord le Moyen Âge.
+- **Sources lues (Drive)** : שיעור 32, שיעור 33, סיכום שיעור 2, סיכום שיעור 3 (nouvelles sources s4–s7 dans `content/campus/medieval.json`). Les PDF de diapositives et « טבלאות שינון » ne sont pas lus.
+- **80 questions** : ordres militaires, société et communes, côté musulman (Zengi → Saladin), 3ᵉ croisade, Ayyoubides, croisades 4–9, Mamelouks et Baybars. Aucun doublon avec `medieval-001..053`.
+- **Points écartés (documents qui se contredisent)** : date de fin des Ayyoubides (1250/1260), traité Jaffa/Ramla, étendue de la bande côtière, siècle de fondation de l'ordre Teutonique, cause de l'échec devant Jérusalem.
+- **Vérifié** : validation SPEC (0 erreur), `npm run test:campus` vert, `lessons.json` reconstruit. 🟡 Pas de test navigateur ni sur vrai téléphone.
+- Cache `sw.js` v188.
+
 ### 2026-12-13 — 🇫🇷 Traduction de l'interface en français, première tranche (Claude) — branche `claude/traduction-francais`
 - **Demande de Lionel** : quand il choisit une langue (menu en haut de l'accueil), qu'aucune autre langue ne s'affiche, sur toutes les pages. On commence par le français.
 - **Mécanisme** (`public/i18n.js`, premier script de chacune des 42 pages) : lit la langue choisie à l'accueil (`mdl_mode_lang`). En hébreu : ne fait rien. En français : charge `i18n/fr/common.js` + `i18n/fr/<page>.js`, passe la page en `lang="fr" dir="ltr"`, traduit le texte visible, les `placeholder`/`title`/`aria-label`/`alt` et les `alert`/`confirm`/`prompt`, et surveille la page pour traduire ce que les scripts ajoutent plus tard. Gère les textes avec nombres (`{0} שאלות` ↔ « 12 שאלות »), les listes « a · b · c » et retourne les flèches ← → pour la lecture de gauche à droite. Un texte sans traduction reste en hébreu (jamais de blanc).
