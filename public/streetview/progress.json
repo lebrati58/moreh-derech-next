@@ -4,7 +4,7 @@
   "createdAt": "2026-12-13",
   "targetDate": "2026-12-28",
   "days": 15,
-  "dailyRequiredForWholeCatalog": 52,
+  "dailyRequiredForWholeCatalog": 51,
   "dailyUserMinimumGoal": 5,
   "dailyUserPreferredGoal": 10,
   "statusDefinitions": {
@@ -222,21 +222,45 @@
     },
     {
       "viewpointId": "n4111176290",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-15",
+      "evidence": {
+        "method": "official-streetview-browser-review",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ0NuS1dpdGdF",
+        "imageDate": "2020-08",
+        "lat": 31.804386526519846,
+        "lon": 35.19371156944993,
+        "note_he": "נבדק הכיוון הפותח בלבד: שביל ועצים, ללא מבנה מזוהה בוודאות. לא בוצעה סקירת 360 מעלות ולא נשמרו סימונים."
+      }
     },
     {
       "viewpointId": "n9121003017",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-15",
+      "evidence": {
+        "method": "official-streetview-browser-review",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש הקרבה הרשמי של StreetViewService לא נמצאה תמונה ברדיוס 100 מטר. הודעת הממשק: לא נמצאה תמונת רחוב מתאימה. זו אינה הוכחה שאין צילום מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n13197000137",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-15",
+      "evidence": {
+        "method": "official-streetview-browser-review",
+        "panoId": "XN0N71Zg-jbvQCJ4lN_zzQ",
+        "imageDate": "2011-11",
+        "lat": 31.774295591810905,
+        "lon": 35.17270175566163,
+        "note_he": "נבדק הכיוון הפותח בלבד: רחבה, עצים ופסל. טרם זוהו מבני נוף; נדרשת סקירת זוויות נוספות. אין סימונים מוכנים."
+      }
     },
     {
       "viewpointId": "n10018108615",
@@ -255,9 +279,15 @@
     },
     {
       "viewpointId": "n12604141201",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-15",
+      "evidence": {
+        "method": "official-streetview-browser-review",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש הקרבה הרשמי של StreetViewService לא נמצאה תמונה ברדיוס 100 מטר. התמונה והמטא-נתונים שנותרו ברקע שייכים לנקודה הקודמת ואינם ראיה לתצפית זו."
+      }
     },
     {
       "viewpointId": "n11607457469",
@@ -543,9 +573,18 @@
     },
     {
       "viewpointId": "n3640489658",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-15",
+      "evidence": {
+        "method": "official-streetview-browser-review",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ20wOUdqLUFF",
+        "imageDate": "2022-01",
+        "lat": 31.843914289900013,
+        "lon": 35.41356332419166,
+        "note_he": "קיימת תמונת קניון. נבדק הכיוון הפותח בלבד; המנזר טרם זוהה וסומן. רשימת המבנים לעריכה ריקה באזור זה ונדרשת הרחבת הקטלוג עם מקורות."
+      }
     },
     {
       "viewpointId": "n6642684687",
