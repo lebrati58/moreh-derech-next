@@ -270,7 +270,10 @@ map.on('zoomend moveend', spaceStops);
 map.on('resize', () => {
   if (S?.demo && !placing) fit();
 });
+let thumbnails = [];
 function drawMarks() {
+  thumbnails.forEach((u) => URL.revokeObjectURL(u));
+  thumbnails = [];
   pins.clearLayers();
   markers = [];
   active = -1;
@@ -280,7 +283,7 @@ function drawMarks() {
   $('count').textContent = S.marks.length;
   $('list').classList.toggle('demo-list', !!S.demo);
   S.marks.forEach((m, i) => {
-    let p = m.site || position(S.pts, m.t);
+    let p = m.site || (m.photo ? m.photoGps : position(S.pts, m.t));
     if (p) {
       const mk = L.marker(p, {
         icon:
@@ -326,6 +329,18 @@ function drawMarks() {
       }
     };
     item.lastChild.onclick = () => editMark(m);
+    if (m.photo) {
+      const thumb = document.createElement('button'),
+        img = new Image();
+      thumb.className = 'shot';
+      thumb.setAttribute('aria-label', 'Voir la photo de ' + clock(m.t));
+      img.src = URL.createObjectURL(m.photo);
+      thumbnails.push(img.src);
+      img.alt = '';
+      thumb.appendChild(img);
+      thumb.onclick = () => openPhoto(m, i);
+      item.insertBefore(thumb, item.lastChild);
+    }
     $('list').appendChild(item);
     if (!live)
       $('ticks').insertAdjacentHTML(
@@ -384,6 +399,9 @@ function sync() {
   if (p && S.demo && Math.abs(t - 6 * Math.round(t / 6)) < 0.4) p = null;
   if (p && focusPt) focusPt.setLatLng(p);
   else if (p || focusPt) updatePos(p);
+  $('mapLink').hidden = !!S.demo || !p;
+  if (p && !S.demo) $('mapLink').href = mapsLink(p);
+  else $('mapLink').removeAttribute('href');
   $('location').textContent = S.demo
     ? S.marks[Math.max(i, 0)]?.desc || 'Simulation'
     : timeOf(S.start + t * 1000) + ' · ' + (p ? coords(p) : 'Position inconnue');
@@ -417,6 +435,20 @@ audio.onplay = audio.onpause = () => {
 };
 function heading() {
   $('restart').hidden = !S.demo;
+  const first = S.pts[0];
+  $('firstGPS').hidden = !!S.demo || !first;
+  if (first) {
+    $('firstGPS').textContent =
+      (S.embeddedGPS ? 'GPS intégré au son' : 'Trace GPS') +
+      ' · 1er point à ' +
+      clock(first[2]) +
+      (Number.isFinite(first[4]) ? ' ±' + first[4] + ' m' : '');
+    $('firstGPS').onclick = () => {
+      jump(first[2]);
+      map.setView(first.slice(0, 2), 15);
+    };
+  }
+  $('save').textContent = S.demo ? 'Exporter' : 'Exporter / Drive';
   $('add').hidden = !!S.demo;
   $('eyebrow').textContent = S.demo ? 'Néguev   /   Démo audio' : 'Mon siour   /   ' + dateOf(S.start);
   $('title').textContent = S.title;
@@ -535,6 +567,7 @@ function editMark(m, isNew = false) {
   };
   if (!isNew)
     $('del').onclick = () => {
+      if (m.photo && !confirm('Supprimer la photo et son repère de cette sortie ?')) return;
       S.marks.splice(S.marks.indexOf(m), 1);
       drawMarks();
       persist();
@@ -611,6 +644,20 @@ $('importBtn').onclick = () => {
       localTime(Date.now()) +
       '"></label><p id="hint">Vérifie la date et l’heure à la seconde. Un enregistrement continu donne le meilleur résultat.</p><label>Nom de la sortie<input id="trip" placeholder="Ex. Beer-Sheva – Mitspe Ramon"></label><button id="load" class="primary">Ouvrir sur la carte</button><button id="restore">Ouvrir une sauvegarde ZIP</button><input hidden type="file" id="zip" accept=".zip">',
   );
+  $('aud').onchange = async (e) => {
+    const b = e.target.files[0];
+    if (!b) return;
+    const gps = await embeddedTrack(b);
+    if (!dlg.open || !$('aud') || file('aud') !== b) return;
+    if (gps) {
+      if (!file('track')) $('start').value = localTime(gps.start);
+      $('trip').value = gps.title;
+      $('hint').textContent =
+        'Trajet intégré au son · ' + gps.pts.length + ' points. Un GPX séparé remplacera cette trace.';
+    } else
+      $('hint').textContent =
+        'Aucun trajet Moreh Derech détecté. Vérifie le début du son ou ajoute un GPX.';
+  };
   $('track').onchange = async () => {
     try {
       let pts = readGPX(await file('track').text());
@@ -627,6 +674,11 @@ $('importBtn').onclick = () => {
     if (!b || !isFinite(start)) throw Error('Choisis ton audio et précise son heure de départ.');
     let d = await duration(b),
       pts = [];
+    const embedded = await embeddedTrack(b);
+    if (embedded && !file('track')) {
+      start = embedded.start;
+      pts = clipped(embedded.pts, d);
+    }
     if (file('track')) {
       let raw = readGPX(await file('track').text()).map((p) => [
         p[0],
@@ -653,7 +705,9 @@ $('importBtn').onclick = () => {
       };
     begin(
       {
-        title: input('trip') || 'Siour du ' + dateOf(start),
+        title: input('trip') || embedded?.title || 'Siour du ' + dateOf(start),
+        embeddedGPS: !!embedded && !file('track'),
+        tzOffset: embedded?.tzOffset,
         start,
         duration: d,
         pts,
@@ -670,10 +724,10 @@ $('importBtn').onclick = () => {
           filter: (f) =>
             f.size === f.originalSize &&
             f.originalSize < 500000000 &&
-            /^(sortie.json|audio\.\w+)$/.test(f.name),
+            /^(sortie\.json|audio\.\w+|Audio\/[^/]+\.\w+|Photos\/[^/]+\.jpg)$/i.test(f.name),
         }),
         s = JSON.parse(fflate.strFromU8(zip['sortie.json'])),
-        key = Object.keys(zip).find((k) => k.startsWith('audio.'));
+        key = Object.keys(zip).find((k) => k.startsWith('audio.') || k.startsWith('Audio/'));
       if (
         !key ||
         typeof s.title !== 'string' ||
@@ -699,11 +753,30 @@ $('importBtn').onclick = () => {
       )
         throw Error();
       const mime = typeof s.mime === 'string' && s.mime.startsWith('audio/') ? s.mime : 'audio/webm';
-      let b = new File([zip[key]], key, { type: mime });
+      let b = new File([zip[key]], key.split('/').pop(), { type: mime });
+      const photos = new Set();
+      for (const m of s.marks) {
+        delete m.photo;
+        if (!m.photoPath) continue;
+        const bytes = zip[m.photoPath];
+        if (
+          !m.photoPath.startsWith('Photos/') ||
+          photos.has(m.photoPath) ||
+          bytes?.[0] !== 255 ||
+          bytes[1] !== 216 ||
+          (m.photoGps && !pointOK(m.photoGps))
+        )
+          throw Error();
+        photos.add(m.photoPath);
+        m.photo = new Blob([bytes], { type: 'image/jpeg' });
+        delete m.photoPath;
+      }
       begin(
         {
           id: makeId(),
           start: s.start,
+          tzOffset: Number.isInteger(s.tzOffset) && Math.abs(s.tzOffset) <= 840 ? s.tzOffset : undefined,
+          embeddedGPS: !!s.embeddedGPS && !!(await embeddedTrack(b)),
           pts: s.pts,
           marks: s.marks,
           title: s.title,
@@ -725,40 +798,113 @@ function download(b, name) {
   setTimeout(() => URL.revokeObjectURL(u), 60000);
 }
 $('save').onclick = () => {
+  const ext =
+    blob?.name?.match(/\.(mp3|m4a|webm|wav|ogg|opus|aac|3gp|flac|mp4)$/i)?.[1] ||
+    { 'audio/mp4': 'm4a', 'audio/mpeg': 'mp3', 'audio/wav': 'wav', 'audio/ogg': 'ogg' }[
+      blob?.type.split(';')[0]
+    ] ||
+    (blob ? 'webm' : 'mp3');
+  const filename = audioName(S, ext),
+    base = captureName(S);
+  const hasGPS = !!S.pts.length && !S.demo;
+  const photos = S.marks.filter((m) => m.photo);
+  const share = blob && !S.demo && navigator.share && navigator.canShare;
   modal(
     'Exporter la sortie',
-    '<p>Conserve une copie personnelle. Le trajet et la voix restent privés tant que tu ne partages pas le fichier.</p><button class="primary" id="all">Sauvegarde complète ZIP</button><button id="voice">Audio seul</button>' +
-      (S.pts.length && !S.demo ? '<button id="gpx">Trace GPX</button>' : '') +
+    '<p>' +
+      esc(S.title) +
+      ' · ' +
+      photos.length +
+      ' photo(s)</p><p>' +
+      (S.demo
+        ? 'Démonstration avec trajet simulé.'
+        : S.embeddedGPS
+          ? 'Le fichier audio contient le trajet GPS.'
+          : hasGPS
+            ? 'Le GPS est séparé du son. Garde le ZIP pour conserver le trajet.'
+            : 'Aucune position GPS enregistrée.') +
+      ' Les fichiers peuvent révéler tes déplacements.</p>' +
+      (share
+        ? '<button id="drive" class="primary">Partager vers Drive</button><p>Choisis Drive, puis un dossier privé pour le son et les photos. Le ZIP contient aussi les repères et la trace.</p>'
+        : '<p>Pour Drive, télécharge le ZIP puis importe-le dans un dossier privé.</p>') +
+      '<button class="primary" id="all">Sauvegarde complète ZIP</button><button id="voice">' +
+      (S.embeddedGPS ? 'Audio avec GPS' : 'Audio seul') +
+      '</button>' +
+      (hasGPS ? '<button id="gpx">Trace GPX</button>' : '') +
       '<button id="json">Repères et horaires JSON</button>',
   );
   async function data() {
     return blob || (await (await fetch('siour.mp3')).blob());
   }
-  const ext = () =>
-    blob?.name?.match(/\.(mp3|m4a|webm|wav|ogg|opus|aac|3gp|flac|mp4)$/i)?.[1] ||
-    { 'audio/mp4': 'm4a', 'audio/mpeg': 'mp3', 'audio/wav': 'wav', 'audio/ogg': 'ogg' }[blob?.type] ||
-    (blob ? 'webm' : 'mp3');
-  const meta = () =>
-    JSON.stringify({
-      ...S,
-      mime: blob?.type || 'audio/mpeg',
-      marks: S.marks.map((m) => ({ ...m, bus: position(S.pts, m.t) })),
+  const marks = S.marks.map(({ photo, ...m }, i) => ({
+    ...m,
+    bus: position(S.pts, m.t),
+    photoPath: photo ? 'Photos/' + photoName(m, i) : undefined,
+  }));
+  const meta = JSON.stringify({ ...S, mime: blob?.type || 'audio/mpeg', marks });
+  const notes = [
+    S.title,
+    dateOf(S.start) + ' · ' + timeOf(S.start),
+    hasGPS
+      ? 'Premier point GPS à ' + clock(S.pts[0][2]) + ' · ' + mapsLink(S.pts[0])
+      : S.demo
+        ? 'Trajet simulé'
+        : 'Sans GPS',
+    ...marks.map((m) =>
+      [
+        clock(m.t),
+        m.title,
+        m.desc,
+        m.photoPath,
+        m.site && 'Lieu choisi ou proposé · ' + mapsLink(m.site),
+        m.photoGps
+          ? 'Photo · ' + mapsLink(m.photoGps)
+          : m.bus && !S.demo
+            ? 'Trajet · ' + mapsLink(m.bus)
+            : '',
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    ),
+  ].join('\n');
+  if (share)
+    action('drive', async () => {
+      const files = [
+        new File([blob], filename, { type: blob.type.split(';')[0] }),
+        ...S.marks.flatMap((m, i) =>
+          m.photo ? [new File([m.photo], photoName(m, i), { type: 'image/jpeg' })] : [],
+        ),
+      ];
+      if (hasGPS && !S.embeddedGPS)
+        files.push(new File([writeGPX(S)], base + '.gpx', { type: 'application/gpx+xml' }));
+      try {
+        if (!navigator.canShare({ files })) throw Error();
+        await navigator.share({ files, title: S.title });
+      } catch (e) {
+        if (e.name === 'AbortError') return;
+        throw Error(
+          'Ce téléphone ne peut pas partager ce lot. Télécharge le ZIP, puis importe-le dans Drive.',
+        );
+      }
     });
-  action('voice', async () => download(await data(), 'audio.' + ext()));
-  $('json').onclick = () => download(new Blob([meta()], { type: 'application/json' }), 'sortie.json');
+  action('voice', async () => download(await data(), filename));
+  $('json').onclick = () => download(new Blob([meta], { type: 'application/json' }), base + '.json');
   if ($('gpx'))
     $('gpx').onclick = () =>
-      download(new Blob([writeGPX(S)], { type: 'application/gpx+xml' }), 'trajet.gpx');
+      download(new Blob([writeGPX(S)], { type: 'application/gpx+xml' }), base + '.gpx');
   action('all', async () => {
-    let b = await data(),
-      files = {
-        'sortie.json': fflate.strToU8(meta()),
-        ['audio.' + ext()]: new Uint8Array(await b.arrayBuffer()),
-      };
-    if (S.pts.length && !S.demo) files['trajet.gpx'] = fflate.strToU8(writeGPX(S));
+    const audioBlob = await data();
+    const files = {
+      'sortie.json': fflate.strToU8(meta),
+      'Lieux.txt': fflate.strToU8(notes),
+      ['Audio/' + filename]: new Uint8Array(await audioBlob.arrayBuffer()),
+    };
+    for (const [i, m] of S.marks.entries())
+      if (m.photo) files[marks[i].photoPath] = new Uint8Array(await m.photo.arrayBuffer());
+    if (hasGPS) files['trajet.gpx'] = fflate.strToU8(writeGPX(S));
     download(
       new Blob([fflate.zipSync(files, { level: 0 })], { type: 'application/zip' }),
-      'Siour-' + (S.demo ? 'demo' : localTime(S.start).replaceAll(':', '-')) + '.zip',
+      base + '.zip',
     );
   });
 };
@@ -784,6 +930,11 @@ $('library').onclick = async () => {
       timeOf(s.start) +
       ' · ' +
       clock(s.duration) +
+      ' · ' +
+      s.pts.length +
+      ' pts GPS · ' +
+      s.marks.filter((m) => m.photo).length +
+      ' photo(s)' +
       '</button><button class="circle danger" aria-label="Supprimer">×</button>';
     row.firstChild.onclick = async () => {
       let b = await db('audio', 'get', s.id);
@@ -793,7 +944,7 @@ $('library').onclick = async () => {
       } else $('err').textContent = 'Audio introuvable.';
     };
     row.lastChild.onclick = async () => {
-      if (confirm('Supprimer cette sortie et son audio de cet appareil ?')) {
+      if (confirm('Supprimer cette sortie, ses photos et son audio de cet appareil ?')) {
         await db('meta', 'delete', s.id);
         await db('audio', 'delete', s.id);
         if (S.id === s.id) demo();
@@ -806,12 +957,12 @@ $('library').onclick = async () => {
 $('help').onclick = () =>
   modal(
     'Sur la route 40',
-    '<p><b>En direct</b> · Avec l’accord du prof, ouvre cette page dans Chrome, autorise le micro et la localisation, et garde l’écran allumé. Évite de lancer un autre dictaphone en même temps.</p><p><b>Marquer le lieu</b> ajoute un repère à la seconde où tu touches le bouton. À la fin, le crayon permet de changer le nom, le site ou la note.</p><p><b>Importer</b> permet de charger un audio existant et une trace GPX. Sans GPS, tu peux positionner chaque repère à la main.</p><p>Le tracé se coupe lors des pertes GPS prolongées. Sur le trajet de démonstration, les lieux proches du bus sont suggérés avec un point d’interrogation. Une position du bus ne confirme pas le sujet du cours. La démo utilise six extraits synthétiques et des positions simulées.</p><p><b>Exporter</b> permet de conserver ton travail hors du navigateur. Les données peuvent disparaître si tu effaces son stockage.</p>',
+    '<p><b>En direct</b> · Avec l’accord du prof, ouvre cette page dans Chrome, autorise le micro et la localisation, et garde l’écran allumé. Évite de lancer un autre dictaphone en même temps.</p><p><b>Repère</b> ajoute un repère à la seconde où tu touches le bouton. À la fin, le crayon permet de changer le nom, le site ou la note.</p><p><b>Photo</b> enregistre une image pendant le cours. Touche sa miniature pour la revoir ou écouter ce passage. La position est inscrite dans la photo si le GPS est récent.</p><p>Sur un WebM compatible, le trajet est inscrit dans le fichier. Importe ce son pour le retrouver ou le ZIP pour récupérer aussi les photos et repères.</p><p><b>Importer</b> permet de charger un audio existant et une trace GPX. Sans GPS, tu peux positionner chaque repère à la main.</p><p>Le tracé se coupe lors des pertes GPS prolongées. Sur le trajet de démonstration, les lieux proches du bus sont suggérés avec un point d’interrogation. Une position du bus ne confirme pas le sujet du cours. La démo utilise six extraits synthétiques et des positions simulées.</p><p><b>Exporter</b> permet de conserver ton travail hors du navigateur. Les données peuvent disparaître si tu effaces son stockage.</p>',
   );
 $('credits').onclick = () =>
   modal(
     'Sources et confidentialité',
-    '<p>Les enregistrements et les positions restent dans ce navigateur. Seul le fond détaillé facultatif demande des tuiles à OpenStreetMap.</p><p>Points indicatifs de Moreh Derech, Wikidata, <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> et <a href="https://www.geonames.org/">GeoNames</a> (cities.json, CC BY 4.0). Démo schématique, hors navigation.</p><p><a href="https://en.parks.org.il/reserve-park/en-avdat-national-park-2/">Parc national d’Ein Avdat</a> · <a href="https://en.parks.org.il/reserve-park/avdat-national-park/">Avdat</a></p><p><a href="Leaflet-LICENSE.txt">Leaflet</a> · <a href="fflate-LICENSE.txt">fflate</a> · <a href="fix-LICENSE.txt">fix-webm-duration</a> · Voix meSpeak</p>',
+    '<p>Le son, les photos et le GPS restent sur cet appareil jusqu’au partage. Les fichiers peuvent contenir ta position. Le fond détaillé demande des tuiles à OpenStreetMap. Ouvrir un lien Google Maps transmet le point choisi à Google.</p><p>Points indicatifs de Moreh Derech, Wikidata, <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> et <a href="https://www.geonames.org/">GeoNames</a> (cities.json, CC BY 4.0). Démo schématique, hors navigation.</p><p><a href="https://en.parks.org.il/reserve-park/en-avdat-national-park-2/">Parc national d’Ein Avdat</a> · <a href="https://en.parks.org.il/reserve-park/avdat-national-park/">Avdat</a></p><p><a href="Leaflet-LICENSE.txt">Leaflet</a> · <a href="fflate-LICENSE.txt">fflate</a> · <a href="fix-LICENSE.txt">fix-webm-duration</a> · Voix meSpeak</p>',
   );
 const elapsed = () => Math.max(0, (performance.now() - live.base) / 1000);
 async function wake() {
@@ -847,10 +998,20 @@ async function finish(s, parts, mime) {
   if (!parts.length) throw Error('Aucun son enregistré. Vérifie le micro ou importe ton dictaphone.');
   let b = new Blob(parts, { type: mime || 'audio/webm' });
   if (b.type.includes('webm')) b = await ysFixWebmDuration(b, s.duration * 1000, { logger: false });
+  try {
+    const tagged = await tagRecording(b, s);
+    if (tagged !== b && (await embeddedTrack(tagged))) {
+      b = tagged;
+      s.embeddedGPS = true;
+    }
+  } catch {
+    // Always keep playable audio and the separate local track.
+    s.embeddedGPS = false;
+  }
   const named = namedSite(s.title);
-  if (!s.pts.length && named && s.marks[0] && !s.marks[0].site) {
+  if (named && s.marks[0] && !s.marks[0].site) {
     s.marks[0].site = named;
-    s.marks[0].desc = 'Lieu proposé, à vérifier';
+    s.marks[0].desc = 'Lieu du cours · à vérifier';
   }
   if (!s.partial && s.pts.length > 1)
     for (const m of suggest(s.pts)) {
@@ -862,8 +1023,12 @@ async function finish(s, parts, mime) {
         !first.site &&
         (first.title === s.title || (named && meters(m.site, named) < 100))
       ) {
+        if (s.chosenTitle && named && meters(m.site, named) >= 100) {
+          s.marks.push(m);
+          continue;
+        }
         first.site = m.site;
-        first.title = m.title;
+        if (!s.chosenTitle) first.title = m.title;
         first.desc = m.desc;
         continue;
       }
@@ -903,20 +1068,24 @@ $('recordBtn').onclick = () => {
   audio.pause();
   modal(
     'Enregistrer le siour',
-    '<label>Nom de la sortie<input id="trip" placeholder="Ex. Beer-Sheva – Mitspe Ramon"></label><p>Avec l’accord du prof, autorise le micro et le GPS. Garde cette page ouverte et l’écran allumé. Si ton dictaphone tourne déjà, continue avec lui et utilise Importer.</p><p>Le son reste sur cet appareil. Le GPS peut être interrompu en arrière-plan.</p><button id="startLive" class="primary">Démarrer le micro et le GPS</button>',
+    '<label>Lieu du cours ou nom de la sortie<input dir="auto" maxlength="120" id="trip" placeholder="Ex. Parc national d’Ein Avdat"></label><p>Avec l’accord du prof, autorise le micro et le GPS. Garde cette page ouverte et l’écran allumé. Si ton dictaphone tourne déjà, continue avec lui et utilise Importer.</p><p>Le son et les photos restent sur ton appareil. Quand le format le permet, le trajet GPS est inclus dans le son et la position dans chaque photo. Attention avant de partager.</p><button id="startLive" class="primary">Démarrer le micro et le GPS</button>',
   );
   action('startLive', async () => {
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
       throw Error('Ouvre dans Chrome ou utilise le dictaphone et la fonction Importer.');
     let stream, rec;
-    const title = input('trip') || 'Siour du ' + dateOf(Date.now());
+    const chosenTitle = input('trip'),
+      title = chosenTitle || 'Siour du ' + dateOf(Date.now());
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!dlg.open || !$('startLive')) {
         stream.getTracks().forEach((t) => t.stop());
         return;
       }
-      rec = new MediaRecorder(stream, { audioBitsPerSecond: 64000 });
+      const options = { audioBitsPerSecond: 64000 };
+      if (MediaRecorder.isTypeSupported?.('audio/webm;codecs=opus'))
+        options.mimeType = 'audio/webm;codecs=opus';
+      rec = new MediaRecorder(stream, options);
       rec.start(4000);
     } catch {
       stream?.getTracks().forEach((t) => t.stop());
@@ -928,7 +1097,9 @@ $('recordBtn').onclick = () => {
     S = {
       id: makeId(),
       title,
+      chosenTitle: !!chosenTitle,
       start: Date.now(),
+      tzOffset: new Date().getTimezoneOffset(),
       duration: 0,
       pts: [],
       marks: [{ t: 0, title, desc: 'Départ du cours' }],
@@ -946,13 +1117,15 @@ $('recordBtn').onclick = () => {
     rec.onstop = async () => {
       l.ending = true;
       clearInterval(l.timer);
+      if (dlg.open) dlg.close();
+      if (l.savingPhoto) await l.savingPhoto.catch(() => {});
       if (l.gps != null) navigator.geolocation.clearWatch(l.gps);
       l.lock?.release();
       stream.getTracks().forEach((t) => t.stop());
       S.duration = elapsed();
       live = null;
       $('gps').textContent = 'Finalisation du son…';
-      $('pinLive').disabled = true;
+      $('photoLive').disabled = $('pinLive').disabled = true;
       try {
         const saved = await finish(S, l.parts, rec.mimeType);
         if (saved)
@@ -969,7 +1142,7 @@ $('recordBtn').onclick = () => {
         document.body.classList.remove('busy');
         $('live').hidden = true;
         $('stop').disabled = false;
-        $('pinLive').disabled = false;
+        $('photoLive').disabled = $('pinLive').disabled = false;
         map.invalidateSize();
       }
     };
@@ -1008,7 +1181,7 @@ $('recordBtn').onclick = () => {
           let last = S.pts.at(-1);
           if (r > 100 || !Number.isFinite(r) || t < 0 || t > elapsed() + 5 || (last && t <= last[2]))
             return;
-          let p = [y, x, t, l.seg];
+          let p = [y, x, t, l.seg, Math.round(r)];
           if (!pointOK(p)) return;
           S.pts.push(p);
           $('gps').textContent =
@@ -1029,6 +1202,98 @@ $('recordBtn').onclick = () => {
         { enableHighAccuracy: true, maximumAge: 0, timeout: 16000 },
       );
   });
+};
+function photoName(m, i) {
+  return captureName(S) + '_' + clock(m.t).replaceAll(':', '-') + '_' + (i + 1) + '.jpg';
+}
+function openPhoto(m, i) {
+  const imgUrl = URL.createObjectURL(m.photo);
+  modal(
+    m.title,
+    '<img class="preview" alt="Photo du cours"><p>' +
+      clock(m.t) +
+      ' · ' +
+      (m.photoGps
+        ? '<a target="_blank" rel="noopener noreferrer" href="' +
+          mapsLink(m.photoGps) +
+          '">' +
+          coords(m.photoGps) +
+          ' ↗</a>'
+        : 'Sans GPS') +
+      '</p>' +
+      (!live ? '<button class="primary" id="listen">Écouter ce passage</button>' : '') +
+      '<button id="jpg">Télécharger la photo</button>',
+  );
+  $('content').querySelector('img').src = imgUrl;
+  dlg.addEventListener('close', () => URL.revokeObjectURL(imgUrl), { once: true });
+  if ($('listen'))
+    $('listen').onclick = () => {
+      dlg.close();
+      jump(m.t, true);
+    };
+  $('jpg').onclick = () => download(m.photo, photoName(m, i));
+}
+$('photoLive').onclick = async () => {
+  const session = live;
+  if (!session || session.ending || session.savingPhoto) return;
+  modal(
+    'Photo du cours',
+    '<video autoplay muted playsinline class="preview" id="camera"></video><p id="status">Ouverture de la caméra… Le micro reste actif.</p><button class="primary" id="shoot" disabled>Prendre la photo</button>',
+  );
+  const video = $('camera');
+  let stream;
+  const release = () => stream?.getTracks().forEach((t) => t.stop());
+  dlg.addEventListener('close', release, { once: true });
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 } },
+      audio: false,
+    });
+    if (!dlg.open || video !== $('camera') || session !== live || session.ending) return release();
+    video.onloadeddata = () => {
+      if ($('camera') !== video) return;
+      $('shoot').disabled = false;
+      $('status').textContent = 'Le micro reste actif. La photo sera liée à ce passage.';
+    };
+    video.srcObject = stream;
+    await video.play();
+    if (!dlg.open || video !== $('camera')) return release();
+    action('shoot', async () => {
+      if (session !== live || session.ending || !video.videoWidth) return;
+      const t = elapsed(),
+        fix = recentFix(S.pts, t),
+        p = fix?.[3] === session.seg ? fix.slice(0, 2) : null;
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      session.savingPhoto = (async () => {
+        const image = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+        if (!image) throw Error('Photo indisponible. Réessaie.');
+        const photo = await jpegWithGps(image, p, S.start + t * 1000);
+        S.marks.push({
+          t,
+          photo,
+          photoGps: p,
+          title: 'Photo · ' + clock(t),
+          desc: p ? nearby(p) + ' · ±' + fix[4] + ' m' : 'Photo sans GPS récent',
+        });
+        drawMarks();
+        if (dlg.open && video === $('camera')) dlg.close();
+        say(p ? 'Photo liée au son et au GPS' : 'Photo liée au son · GPS absent ou trop ancien');
+        await checkpoint();
+      })();
+      try {
+        await session.savingPhoto;
+      } finally {
+        session.savingPhoto = null;
+      }
+    });
+  } catch {
+    release();
+    if (dlg.open && video === $('camera'))
+      $('status').textContent = 'Caméra indisponible. Vérifie son autorisation. Le micro reste actif.';
+  }
 };
 $('pinLive').onclick = () => {
   if (!live) return;

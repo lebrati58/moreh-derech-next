@@ -49,3 +49,54 @@ test('Route 40 · les six étapes sont accessibles dès le départ', () => {
   assert.match(file('siour/index.html'), /id="restart"/);
   assert.doesNotMatch(app, /audio\.currentTime\s*=\s*18\b|value="Ein Avdat/);
 });
+
+const media = vm.runInNewContext(
+  file('siour/core.js') +
+    '\n' +
+    file('siour/geotags.js') +
+    '\n;({tagRecording,embeddedTrack,jpegWithGps,recentFix,audioName,element,combine})',
+  { Blob, TextEncoder, TextDecoder },
+);
+const trip = { start: 1700000000000, tzOffset: -120, title: 'עבדת / Avdat', pts: points };
+const webm = new Blob(
+  [
+    media.element(
+      [0x18, 0x53, 0x80, 0x67],
+      media.element([0x16, 0x54, 0xae, 0x6b]),
+      media.element([0x1f, 0x43, 0xb6, 0x75], [7, 8, 9]),
+    ),
+  ],
+  { type: 'audio/webm;codecs=opus' },
+);
+test('WebM · le trajet GPS, les interruptions et le nom du lieu se relisent depuis le son seul', async () => {
+  const tagged = await media.tagRecording(webm, trip);
+  const data = await media.embeddedTrack(tagged);
+  assert.equal(data.title, trip.title);
+  assert.equal(data.start, trip.start);
+  assert.deepEqual(JSON.parse(JSON.stringify(data.pts)), trip.pts);
+  assert.equal(geo.position(data.pts, 20), null);
+  assert.deepEqual([...new Uint8Array(await tagged.slice(-3).arrayBuffer())], [7, 8, 9]);
+  assert.match(media.audioName(data, 'webm'), /עבדת-Avdat_GPS_30.82600_34.76000.webm$/);
+  assert.equal(await media.tagRecording(tagged, trip), tagged);
+});
+test('Sans GPS, en démo ou pour un autre format, le son reste intact', async () => {
+  assert.equal(await media.tagRecording(webm, { ...trip, pts: [] }), webm);
+  assert.equal(await media.tagRecording(webm, { ...trip, demo: true }), webm);
+  const mp4 = new Blob([webm], { type: 'audio/mp4' });
+  assert.equal(await media.tagRecording(mp4, trip), mp4);
+  assert.equal(await media.embeddedTrack(webm), null);
+  assert.equal(await media.embeddedTrack(webm.slice(2, 4)), null);
+});
+test('Photo · coordonnées EXIF uniquement avec un relevé récent', async () => {
+  const jpg = new Blob([new Uint8Array([255, 216, 255, 217])], { type: 'image/jpeg' });
+  const stale = media.recentFix(points, 55);
+  assert.equal(stale, null);
+  assert.equal(await media.jpegWithGps(jpg, stale, trip.start), jpg);
+  const tagged = await media.jpegWithGps(jpg, media.recentFix(points, 50), trip.start);
+  const bytes = new Uint8Array(await tagged.arrayBuffer());
+  assert.equal(new TextDecoder().decode(bytes.slice(6, 10)), 'Exif');
+  const view = new DataView(bytes.buffer, 12);
+  assert.equal(view.getUint16(22, true), 0x8825);
+  assert.equal(view.getUint32(124, true), 30);
+  assert.equal(view.getUint32(148, true), 34);
+});
