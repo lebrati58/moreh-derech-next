@@ -1,0 +1,48 @@
+#otd{--deep:#0e1835;--edge:#35456b;--low:#bdcbe8;--mint:#7cebd6;--sun:#ffda80;box-sizing:border-box;position:fixed;z-index:2350;inset:auto auto max(16px,env(safe-area-inset-bottom)) 16px;width:min(415px,calc(100vw - 32px));max-height:min(83dvh,850px);display:flex;flex-direction:column;background:var(--deep);border:1px solid var(--edge);border-radius:22px;box-shadow:0 14px 55px #04092166;overflow:hidden;color:#f4f7ff;font:15px/1.48 system-ui,sans-serif;isolation:isolate}
+#otd *{box-sizing:border-box;min-width:0}#otd [hidden],#otd[hidden]{display:none!important}
+#otd :is(button,select,input,a){font:inherit;color:inherit;cursor:pointer;background:#1a294c;border:1px solid var(--edge);border-radius:11px;padding:9px 11px;text-decoration:none}
+#otd input{cursor:text}#otd a{display:inline-block;overflow-wrap:anywhere}#otd button:hover,#otd a:hover{border-color:var(--mint)}
+#otd :focus-visible{outline:2px solid var(--sun);outline-offset:-2px}
+#otd .ot-head,#otd .ot-line,#otd .ot-foot{display:flex;align-items:center;gap:7px}
+#otd .ot-head{background:linear-gradient(115deg,#183e52,#17254b);padding:13px 16px;flex-shrink:0}
+#otd .ot-head strong{flex:1;font-size:18px;letter-spacing:-.3px}
+#otd .ot-head button{padding:4px 9px;font-size:19px;background:#08153060}
+#otd .ot-head select{font-size:13px;max-width:68px;padding:7px}
+#otd .ot-body{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:14px 16px 20px}
+#otd .ot-date{color:var(--sun);font-weight:720;font-size:17px}
+#otd .ot-controls{display:grid;gap:9px;margin-block:12px}
+#otd .ot-controls :is(select,input){width:100%;font-size:14px;min-height:42px}
+#otd .ot-controls input[type=search]{background:#0b1430;font-size:16px}
+#otd .ot-controls .ot-three>*{flex:1}#otd .ot-controls .ot-three select:nth-child(2){flex:1.65}
+#otd small,#otd .ot-sub{color:var(--low);font-size:13px}
+#otd .ot-line{justify-content:space-between}#otd .ot-wrap{flex-wrap:wrap;justify-content:flex-start}
+#otd .ot-wrap :is(button,a){font-size:13px;font-weight:600}
+#otd .ot-primary{background:var(--mint);color:#0e2541;font-weight:750;border-color:transparent}
+#otd details{border-block-start:1px solid var(--edge);padding-block:10px}
+#otd summary{cursor:pointer;font-weight:600;color:var(--mint);font-size:14px}
+#otd label{display:flex;align-items:center;gap:7px;margin-block:10px;font-size:14px}
+#otd label input{accent-color:var(--mint);width:18px;height:18px}
+#otd .ot-row{width:100%;text-align:start;padding:13px 12px;display:flex;align-items:center;gap:12px;margin-block:8px;background:#172545;border:1px solid #2a3b61;border-radius:15px}
+#otd .ot-page{width:65px;flex:none;text-align:center;font-size:12px;color:var(--sun);background:#101b36;border:1px solid #3d4963;padding:6px 2px;border-radius:10px;line-height:1.3}
+#otd .ot-page b{display:block;font-size:20px}
+#otd .ot-row strong{font-size:16px;display:block}#otd .ot-row small{display:block;margin-top:3px}
+#otd .ot-row>span:nth-child(2){flex:1}#otd .ot-badge{color:var(--mint);font-size:12px;font-weight:650}
+#otd .ot-flag{color:#ffbe89}#otd h2{font-size:23px;line-height:1.2;margin:12px 0 4px}#otd h3{font-size:16px;margin:4px 0}
+#otd p{margin:8px 0 12px}#otd .ot-note{border-inline-start:3px solid var(--sun);padding-inline:10px;color:#dce7fd}
+#otd .ot-stop{border:1px solid var(--edge);padding:12px;border-radius:14px;margin:12px 0;background:#131f40}
+#otd .ot-stop .ot-line{margin-top:9px}
+#otd .ot-refs a{display:block;background:none;padding:5px 0;border:0;color:var(--mint);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#otd .ot-foot{flex:none;padding:10px 15px;justify-content:space-between;border-block-start:1px solid var(--edge);background:#142242}
+#otd .ot-foot button{font-size:14px;font-weight:650}
+#otd.ot-mini{width:auto;max-width:calc(100% - 24px);border-radius:15px;bottom:86px;z-index:1150}
+#otd.ot-mini :is(.ot-body,.ot-foot,select){display:none}#otd.ot-mini .ot-head{padding:7px 10px;cursor:pointer}
+.ot-pin>span{display:grid;place-items:center;height:100%;color:#122041;font:800 16px system-ui;background:#ffda80;border:2px solid #122041;border-radius:50%;box-shadow:0 2px 8px #0006}
+.ot-pin.ot-group>span{background:#7cebd6}
+@media(max-width:600px){#otd{left:6px;bottom:max(6px,env(safe-area-inset-bottom));width:calc(100vw - 12px);max-height:88dvh}#otd .ot-body{padding:12px}#otd .ot-head{padding:11px 12px}#otd .ot-head strong{font-size:16px}#otd .ot-controls select{padding-inline:7px}}
+
+#otd:not(.ot-mini){height:min(83dvh,850px)}
+#otd .ot-body{flex:1}
+#otd .ot-foot button{white-space:normal}
+#otd .ot-controls #ot-kind{flex:1.3}
+#otd .ot-controls #ot-range{flex:1}
+@media(max-width:600px){#otd:not(.ot-mini){height:88dvh}}
