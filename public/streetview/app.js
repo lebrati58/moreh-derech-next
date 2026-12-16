@@ -4,7 +4,7 @@ const AUTHOR=new URLSearchParams(location.search).get('author')==='1';
 let sourceCatalog=null,sourcePromise=null,currentPlace=null,pointArmed=false;
 let records=[];
 try { records=JSON.parse(localStorage.getItem(STORE)||'[]'); if(!Array.isArray(records)) records=[]; } catch {}
-let root,viewer,projectionHelper,meta=null,catalog=null,tourData=null,activeTour=null;
+let root,viewer,projectionHelper,meta=null,catalog=null,tourData=null,activeTour=null,expectedPano=null;
 let tourPromise=null;
 let targets=[],selected=null,opening=false,shown=true,editing=false,request=0,oldFocus;
 let authFailed=false,previousAuthFailure,authFailureHandler;
@@ -90,6 +90,7 @@ function currentAnchors() {
   return anchorsFor(combineAnchors(shared,records),meta,targets.map(t=>t.id));
 }
 function fill() {
+  if(!meta&&AUTHOR)q('[data-source-meta]').textContent='';
   const anchors=currentAnchors();q('.sv-edit select').replaceChildren();
   for(const t of targets){const o=document.createElement('option');o.value=t.id;o.textContent=t.name.he+(anchors.some(a=>a.targetId===t.id)?' · מסומן':' · ללא סימון');q('.sv-edit select').append(o);}
   if(!selected||!targets.some(t=>t.id===selected.id))selected=targets[0]||null;
@@ -102,10 +103,10 @@ function fill() {
   q('[data-image-date]').textContent=meta?.imageDate?'תאריך צילום התמונה: '+meta.imageDate+'. זו תמונה מוקלטת, לא שידור חי.':'';
 }
 async function syncMeta() {
-  const panoId=viewer?.getPano();if(!panoId)return;const req=request;
+  const panoId=viewer?.getPano();if(!panoId||panoId!==expectedPano)return;const req=request;
   try{
     const result=await new google.maps.StreetViewService().getPanorama({pano:panoId});
-    if(authFailed||req!==request||viewer.getPano()!==panoId||!root.open)return;
+    if(authFailed||req!==request||viewer.getPano()!==panoId||panoId!==expectedPano||!root.open)return;
     const data=result.data,p=data.location.latLng;
     meta={panoId,imageDate:data.imageDate||'',lat:p.lat(),lon:p.lng()};
     targets=(catalog?.targets||[]).filter(t=>t.name?.he&&distance(meta,t)<8000);
@@ -113,7 +114,7 @@ async function syncMeta() {
     if(AUTHOR){setEditing(true);q('[data-source-meta]').textContent=JSON.stringify({...meta,viewpointId:currentPlace?.viewpointId,title:currentPlace?.title,pov:viewer.getPov(),zoom:viewer.getZoom()});}
     const count=currentAnchors().length;
     status(count?`${count} מבנים מסומנים מראש · מסובבים את הנוף או נוגעים בשם`:'לתמונה הזאת אין עדיין סימונים מוכנים. לחצו על ״לתצפית המוכנה״ או בחרו סיור מוכן במפה.');
-  }catch{meta=null;draw();fill();status('לא ניתן לאמת את פרטי התמונה. הסימונים הוסתרו.');}
+  }catch{if(req!==request||panoId!==expectedPano)return;meta=null;draw();fill();status('לא ניתן לאמת את פרטי התמונה. הסימונים הוסתרו.');}
 }
 function aim() {
   if(!selected||!meta||authFailed)return;
@@ -173,7 +174,7 @@ async function open(place) {
   window.gm_authFailure=authFailureHandler;
   const id=++request;oldFocus=document.activeElement;
   if(!root.open)root.showModal();document.body.classList.add('sv-is-open');
-  meta=null;draw();q('.sv-info').hidden=true;setEditing(false);fill();status('טוען סיור מהבית…');
+  expectedPano=null;meta=null;draw();q('.sv-info').hidden=true;setEditing(false);fill();status('טוען סיור מהבית…');
   try{
     if(!window.MDL_GMAPS_KEY)throw new Error('missing-key');
     await window.MDGMaps.loadApi();
@@ -189,6 +190,7 @@ async function open(place) {
     if(authFailed||id!==request)return;
     // A curated visit must never silently switch to a nearby, uncalibrated image.
     if(activeTour&&(result.data.location.pano!==activeTour.panoId||result.data.imageDate!==activeTour.imageDate))throw new Error('changed-image');
+    expectedPano=result.data.location.pano;
     const pov=activeTour?{heading:activeTour.heading,pitch:activeTour.pitch}:{heading:270,pitch:0};
     if(!viewer){
       viewer=new google.maps.StreetViewPanorama(q('.sv-canvas'),{pano:result.data.location.pano,pov,zoom:activeTour?.zoom||1,clickToGo:false,linksControl:false,motionTracking:false,motionTrackingControl:false,fullscreenControl:false,addressControl:true});
