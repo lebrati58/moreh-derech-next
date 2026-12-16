@@ -574,7 +574,7 @@ D'après la diapo du cours (photo de Lionel) : צלבנית ראשונה 1099–
 
 ### 29 novembre 2026 — Carte : calque « 🪦 קברים » (branche `claude/kevarim`)
 - Demande de Lionel : tous les קברים, avec la religion précisée pour chacun.
-- `tools/build-graves.mjs` (robot `.github/workflows/graves.yml`) → `public/graves/graves.json` : **OpenStreetMap** (historic=tomb + lieux dont le nom commence par « קבר / קברי / ציון / מקאם / נבי / Tomb of / Kever / مقام… ») + **Wikidata** (tombeaux et mausolées ; cénotaphes et mémoriaux exclus). Zone : Israël, Judée-Samarie, Golan. Cimetières exclus.
+- `tools/build-graves.mjs` (robot `.github/workflows/graves.yml`) → `public/graves/graves.json` : **OpenStreetMap** (historic=tomb + lieux dont le nom commence par « קבר / קברי / ציון / מקאם / נבי / Tomb of / Kever / maqam… ») + **Wikidata** (tombeaux et mausolées ; cénotaphes et mémoriaux exclus). Zone : Israël, Judée-Samarie, Golan. Cimetières exclus.
 - Résultat : 254 tombes — juives 150, musulmanes 52, chrétiennes 7, druzes 8, non précisées 37.
 - **Religion** : tag OSM ou Wikidata (y compris la religion de la personne inhumée, P119), sinon déduite du nom et affichée « (לפי השם) » ; sinon « לא צוין ». Les noms hébreux « קבר … » sans indice musulman ou chrétien sont classés juifs (déduit).
 - `map.html` : bouton 🪦 קברים, filtres par religion avec compteurs (mémorisés), épingles colorées, liste (400 premiers, recherche par nom), fiche (religion et son origine, type de tombe, liens OSM / Wikipédia / Wikidata). `sw.js` : cache `v109`. `tests/map-browser.mjs` : 9 calques.
