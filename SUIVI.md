@@ -6,6 +6,10 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ---
 
+## 16 décembre 2026 · היום בהיסטוריה · version locale
+
+Calque sous מורשת. 118 fiches, 88 dates dont 6 masquées par défaut, 5 adresses et 33 sites issus de la carte. Aucun tracé de rue validé. Tests ciblés et parcours Chromium réussis. Aucun déploiement. [Méthode et limites](docs/on-this-day.md).
+
 ## 1. État actuel du jeu (24 octobre 2026)
 
 | Domaine | État | Détail |

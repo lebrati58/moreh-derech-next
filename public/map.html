@@ -253,6 +253,7 @@ mark{background:#ffd24a;color:#1b1530;border-radius:3px;padding:0 1px}
 @media(min-width:900px){.rain-key{height:36px;padding:0 14px;font-size:15px}}
 </style>
 <link rel="stylesheet" href="streetview/style.css?v=4">
+<link rel="stylesheet" href="on-this-day/style.css?v=1">
 </head>
 <body>
 <div class="loading" id="loading"><div><img src="assets/moreh-derech-next-driver.webp" alt="">טוען את מפת ישראל…</div></div>
@@ -367,10 +368,12 @@ var LEVELS=[{n:1,icon:'🌱',label:'קל'},{n:2,icon:'⭐',label:'בינוני'}
 
 var catalog,places,counts,road,tours=[],filter={q:'',region:'all',theme:'all'},current=null,openStop=null,map,cluster,focusLayer,markers=[],roadLayer=null;
 /* ----- calques : une seule carte, on coche ce qu'on veut voir (le choix est mémorisé) ----- */
-var LAYERS=[{id:'quiz',icon:'🎯',label:'חידונים',c:'#ffd878'},{id:'exam',icon:'📝',label:'מבחן',c:'#9be3ff'},{id:'rtg',icon:'🌿',label:'רט״ג',c:'#5fd18b'},{id:'tanakh',icon:'📖',label:'תנ״ך',c:'#e8c27a'},{id:'nt',icon:'✝️',label:'ברית חדשה',c:'#b9a6ff'},{id:'quran',icon:'🕌',label:'קוראן',c:'#7fd6b0'},{id:'graves',icon:'🪦',label:'קברים',c:'#c9a7ff'},{id:'memorials',icon:'🎗️',label:'אנדרטאות',c:'#ff9d9d'},{id:'antiq',icon:'🏺',label:'עתיקות',c:'#e0b072'},{id:'museums',icon:'🖼️',label:'מוזיאונים',c:'#ffb36b'},{id:'swim',icon:'🏊',label:'רחצה',c:'#4fc3f7'},{id:'coffee',icon:'☕',label:'עגלות קפה',c:'#c8915f'},{id:'field',icon:'🚻',label:'שירותים ומים',c:'#7fd6ff'},{id:'views',icon:'🔭',label:'תצפיות',c:'#ffb36b'},{id:'worship',icon:'🕍',label:'בתי תפילה',c:'#b9a7ff'},{id:'geo',icon:'🪨',label:'גיאולוגיה',c:'#d9a066'},{id:'trails',icon:'🥾',label:'שבילים',c:'#ff8c1a'},{id:'rain',icon:'💧',label:'לאן זורם הגשם',c:'#6fc3ff'},{id:'d3',icon:'🏛️',label:'3D',c:'#f0b44c'}];
+var historyLang=store.get('mdl_mode_lang')||store.get('mdl_lang')||'he';
+var historyTitle=({fr:'Ce jour dans l’histoire',en:'Today in history',ru:'Этот день в истории'})[historyLang]||'היום בהיסטוריה';
+var LAYERS=[{id:'quiz',icon:'🎯',label:'חידונים',c:'#ffd878'},{id:'exam',icon:'📝',label:'מבחן',c:'#9be3ff'},{id:'rtg',icon:'🌿',label:'רט״ג',c:'#5fd18b'},{id:'tanakh',icon:'📖',label:'תנ״ך',c:'#e8c27a'},{id:'nt',icon:'✝️',label:'ברית חדשה',c:'#b9a6ff'},{id:'quran',icon:'🕌',label:'קוראן',c:'#7fd6b0'},{id:'today',icon:'📅',label:historyTitle,c:'#6ff0d4'},{id:'graves',icon:'🪦',label:'קברים',c:'#c9a7ff'},{id:'memorials',icon:'🎗️',label:'אנדרטאות',c:'#ff9d9d'},{id:'antiq',icon:'🏺',label:'עתיקות',c:'#e0b072'},{id:'museums',icon:'🖼️',label:'מוזיאונים',c:'#ffb36b'},{id:'swim',icon:'🏊',label:'רחצה',c:'#4fc3f7'},{id:'coffee',icon:'☕',label:'עגלות קפה',c:'#c8915f'},{id:'field',icon:'🚻',label:'שירותים ומים',c:'#7fd6ff'},{id:'views',icon:'🔭',label:'תצפיות',c:'#ffb36b'},{id:'worship',icon:'🕍',label:'בתי תפילה',c:'#b9a7ff'},{id:'geo',icon:'🪨',label:'גיאולוגיה',c:'#d9a066'},{id:'trails',icon:'🥾',label:'שבילים',c:'#ff8c1a'},{id:'rain',icon:'💧',label:'לאן זורם הגשם',c:'#6fc3ff'},{id:'d3',icon:'🏛️',label:'3D',c:'#f0b44c'}];
 /* מסלול 67 : plus de bouton dans la barre (demande de Lionel, 2026-12-03). Le parcours reste dans la liste et la recherche des סיורים ; son tracé n'est dessiné que quand sa fiche est ouverte. */
 /* boutons dépliants : chaque groupe ouvre ses calques (un seul groupe ouvert à la fois quand on touche) */
-var LGROUPS=[{id:'study',icon:'🎓',label:'לימוד',c:'#ffd878',ids:['quiz','exam','d3']},{id:'books',icon:'📖',label:'כתבי קודש',c:'#e8c27a',ids:['tanakh','nt','quran']},{id:'heritage',icon:'🏺',label:'מורשת',c:'#c9a7ff',ids:['graves','worship','memorials','antiq','museums']},{id:'nature',icon:'🌿',label:'טבע',c:'#5fd18b',ids:['rtg','geo','trails','rain']},{id:'leisure',icon:'☕',label:'פנאי',c:'#4fc3f7',ids:['swim','coffee']},{id:'field',icon:'🚌',label:'שטח',c:'#7fd6ff',ids:['views','field']}];
+var LGROUPS=[{id:'study',icon:'🎓',label:'לימוד',c:'#ffd878',ids:['quiz','exam','d3']},{id:'books',icon:'📖',label:'כתבי קודש',c:'#e8c27a',ids:['tanakh','nt','quran']},{id:'heritage',icon:'🏺',label:'מורשת',c:'#c9a7ff',ids:['today','graves','worship','memorials','antiq','museums']},{id:'nature',icon:'🌿',label:'טבע',c:'#5fd18b',ids:['rtg','geo','trails','rain']},{id:'leisure',icon:'☕',label:'פנאי',c:'#4fc3f7',ids:['swim','coffee']},{id:'field',icon:'🚌',label:'שטח',c:'#7fd6ff',ids:['views','field']}];
 var lgOpen={};try{(JSON.parse(store.get('mdl_map_groups')||'null')||[]).forEach(function(k){lgOpen[k]=true;});}catch(e){lgOpen={};}
 var layers={};try{(JSON.parse(store.get('mdl_map_layers')||'null')||['quiz']).forEach(function(k){layers[k]=true;});}catch(e){layers={quiz:true};}
 /* lien partagé (?f=…) : exactement les calques de celui qui partage, sans toucher à ses propres réglages mémorisés */
@@ -844,7 +847,21 @@ function buildLayers(){
     ensureLayers();render(true);});
 }
 // les données d'un calque ne sont chargées qu'à la première activation
+var historyLayer, historyLoading;
+function syncHistory(){
+  if(historyLayer){historyLayer.toggle(on('today'));return;}
+  if(!on('today')||historyLoading)return;
+  historyLoading=import('./on-this-day/app.js?v=1').then(function(m){
+    return m.mount({map:map,showMap:function(){setView('map');},close:function(){
+      if(on('today'))document.querySelector('[data-layer="today"]').click();
+    }});
+  }).then(function(ui){historyLayer=ui;ui.toggle(on('today'));}).catch(function(err){
+    historyLoading=null;console.error(err);
+    if(on('today')){document.querySelector('[data-layer="today"]').click();alert(({fr:'Chargement impossible. Réessayez.',en:'Unable to load. Please retry.',ru:'Не удалось загрузить. Повторите попытку.'})[historyLang]||'לא ניתן לטעון את לוח ההיסטוריה. נסו שוב.');}
+  });
+}
 function ensureLayers(){
+  syncHistory();
   if(on('exam')&&!examSites&&!examLoading){examLoading=MDTours.getJSON('exam/regions.json').then(function(rg){
     return Promise.all((rg.regions||[]).filter(function(r){return r.file;}).map(function(r){return MDTours.getJSON('exam/'+r.file).then(function(d){
       return (d.sites||[]).filter(function(s){return Number.isFinite(s.lat)&&Number.isFinite(s.lon);}).map(function(s){return {kind:'exam',key:'exam:'+r.id+':'+s.id,id:'exam:'+r.id+':'+s.id,region:r.id,regionHe:r.he,emoji:r.emoji||'📝',site:s,title:s.short||s.he,lat:s.lat,lon:s.lon,
@@ -1253,7 +1270,7 @@ function render(fit){
   if(on('trails'))h+='<div class="sec-title">🥾 שבילים מסומנים</div><p class="notice">עוברים לתצוגת המפה 🗺️ ונוגעים בשביל כדי לראות את שמו, את צבע הסימון ואת אורכו.</p>';
   if(on('rain'))h+='<div class="sec-title">💧 לאן זורם הגשם</div><p class="notice">עוברים לתצוגת המפה 🗺️ ונוגעים בנקודה: המפה מראה לאן זורמים משם מי הגשם, ודרך אילו נחלים.</p>';
   $('cards').insertAdjacentHTML('beforeend',h);
-  if(!vis.length&&!ex.length&&!rt.length&&!scTot&&!grv.length&&!muv.length&&!poiTot&&!on('rain')&&!on('trails'))$('cards').innerHTML='<p class="empty">'+(Object.keys(layers).some(on)?'לא נמצא דבר. נסו מילה אחרת או בטלו את הסינון.':'בחרו למעלה מה להציג: חידונים, מבחן, רט״ג…')+'</p>';
+  if(!vis.length&&!ex.length&&!rt.length&&!scTot&&!grv.length&&!muv.length&&!poiTot&&!on('rain')&&!on('trails')&&!on('today'))$('cards').innerHTML='<p class="empty">'+(Object.keys(layers).some(on)?'לא נמצא דבר. נסו מילה אחרת או בטלו את הסינון.':'בחרו למעלה מה להציג: חידונים, מבחן, רט״ג…')+'</p>';
   if(map)drawMarkers(fit);
   urlSync();
 }

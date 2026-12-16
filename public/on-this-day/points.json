@@ -1,0 +1,101 @@
+[
+  {
+    "person": "דוד בן-גוריון",
+    "code": "5000",
+    "label": "שדרות בן גוריון",
+    "kind": "point",
+    "path": [
+      [
+        32.08537,
+        34.77172
+      ]
+    ],
+    "sources": [
+      "https://bg-house.org/en/product/test/",
+      "https://www.streetsigns.co.il/signDetails.asp?lng=2&s=805",
+      "https://commons.wikimedia.org/wiki/File:Hakeren_Hakayemet_LeIsrael_street_was_renamed_after_the_founder_of_the_state,_David_Ben_Gurion_(FL45795691).jpg",
+      "https://mapcarta.com/35457266",
+      "https://www.openstreetmap.org/node/412398150"
+    ],
+    "note": "בית בן־גוריון, שדרות בן גוריון 17, תל אביב. ב־29 בנובמבר 1974 נערך ליד הבית טקס שינוי שם השדרה מקרן קיימת לישראל לשמו של דוד בן־גוריון."
+  },
+  {
+    "person": "דוד בן-גוריון",
+    "code": "4000",
+    "label": "שד בן גוריון",
+    "kind": "point",
+    "path": [
+      [
+        32.82217,
+        34.992166
+      ]
+    ],
+    "sources": [
+      "https://www.haifa.muni.il/event/reference/",
+      "https://www.haifa.muni.il/place/the-german-colony/",
+      "https://www.haifa.muni.il/place/city-museum/",
+      "https://www.outdooractive.com/en/poi/haifa/haifa-city-museum/27513410/",
+      "https://commons.wikimedia.org/wiki/Category:Haifa_City_Museum"
+    ],
+    "note": "מוזיאון העיר חיפה, שדרות דוד בן־גוריון 11. השדרה הקרויה על שמו של דוד בן־גוריון חוצה את המושבה הגרמנית בחיפה."
+  },
+  {
+    "person": "חיים נחמן ביאליק",
+    "code": "5000",
+    "label": "ביאליק",
+    "kind": "point",
+    "path": [
+      [
+        32.072889,
+        34.771008
+      ]
+    ],
+    "sources": [
+      "https://www.tel-aviv.gov.il/Forms/%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%94%D7%A8%D7%97%D7%95%D7%91%D7%95%D7%AA%20-%20%D7%94%D7%90%D7%95%D7%AA%D7%99%D7%95%D7%AA%20%D7%91%27-%D7%92%27.pdf#page=8",
+      "https://www.wikidata.org/wiki/Q4902448",
+      "https://commons.wikimedia.org/wiki/File:109547_tel_aviv_-_beit_bialik_PikiWiki_Israel.jpg"
+    ],
+    "note": "בית ביאליק, רחוב ביאליק 22, תל אביב. הרחוב נקרא על שמו של חיים נחמן ביאליק בשנת 1924, עוד בחייו."
+  },
+  {
+    "person": "אברהם יצחק הכהן קוק",
+    "code": "3000",
+    "label": "הרב קוק",
+    "kind": "point",
+    "path": [
+      [
+        31.78352,
+        35.2202
+      ]
+    ],
+    "sources": [
+      "https://commons.wikimedia.org/wiki/File:StreetSignRavKookStreetJerusalem.jpg",
+      "https://www.beit-harav.org.il/component/content/article/images/my/my126.pdf",
+      "https://mercazharav.org.il/רבותינו/מרן-הרב-אברהם-יצחק-הכהן-קוק/",
+      "https://mapcarta.com/W288744187",
+      "https://commons.wikimedia.org/wiki/File:שער_הכניסה_לבית_הרב_קוק.JPG",
+      "https://www.openstreetmap.org/way/288744187"
+    ],
+    "note": "בית הרב, רחוב הרב קוק 9, ירושלים. שלט הרחוב מציין את שמו המלא של הרב אברהם יצחק הכהן קוק. ביתו הפך למוזיאון לזכרו."
+  },
+  {
+    "person": "בנימין זאב הרצל",
+    "code": "3000",
+    "label": "שד הרצל",
+    "kind": "point",
+    "path": [
+      [
+        31.77237,
+        35.18153
+      ]
+    ],
+    "sources": [
+      "https://herzl.haifa.ac.il/images/mitzuv_hazikaron2.pdf#page=99",
+      "https://www.herzl.org.il/index.php?cs=3000&dir=site&page=content",
+      "https://mapcarta.com/W244544996",
+      "https://commons.wikimedia.org/wiki/Category:The_Herzl_Museum",
+      "https://www.openstreetmap.org/way/244544996"
+    ],
+    "note": "מוזיאון הרצל, שדרות הרצל, ירושלים. בשנת 1949 החליטה מועצת העיר לקרוא לדרך המובילה לקברו של בנימין זאב הרצל על שמו. הנקודה מסמנת את המוזיאון."
+  }
+]
