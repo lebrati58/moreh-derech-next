@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Carnet de siour · Moreh Derech</title>
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#113f40" />
+    <link rel="stylesheet" href="../vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a href="../index.html" class="brand" aria-label="Accueil Moreh Derech"
+          ><svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#105853" />
+            <path
+              d="M7 22v-4m5 10V12m5 20V8m5 19V13m5 10v-6m5 4v-2"
+              stroke="white"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+            <circle cx="31" cy="10" r="3.3" fill="#ffb55e" />
+          </svg>
+          <div>Moreh Derech<small>Carnet de siour</small></div></a
+        ><span class="spacer"></span><button id="library">Mes sorties</button
+        ><button id="help" class="circle" aria-label="Mode d’emploi">?</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="top">
+        <div>
+          <div id="eyebrow"></div>
+          <h1 id="title"></h1>
+          <div id="sub"></div>
+        </div>
+        <div id="actions" class="row">
+          <button id="importBtn">Importer</button
+          ><button class="primary" id="recordBtn"><i></i>Enregistrer</button>
+        </div>
+      </section>
+      <div id="recover" hidden></div>
+      <section id="live" hidden>
+        <strong id="timer">00:00</strong><span id="gps"></span>
+        <div class="row">
+          <button id="pinLive">Marquer le lieu</button><button id="stop">Terminer</button>
+        </div>
+        <small id="backup"></small>
+      </section>
+      <div class="layout">
+        <div class="left">
+          <div id="surface">
+            <div id="map" aria-label="Carte interactive du parcours"></div>
+            <div id="mapbar">
+              <button id="detail">Fond détaillé</button
+              ><button id="fit" aria-label="Recentrer le trajet">Centrer</button>
+            </div>
+            <div id="caption"></div>
+          </div>
+          <div id="player">
+            <div class="row">
+              <button class="circle" id="play" aria-label="Lire"></button>
+              <div class="spacer"><strong id="now"></strong><small id="location"></small></div>
+              <button id="speed">1×</button>
+            </div>
+            <div class="timeline">
+              <div id="ticks"></div>
+              <input
+                id="seek"
+                aria-label="Position dans l’enregistrement"
+                type="range"
+                min="0"
+                step="0.01"
+                value="0"
+              />
+            </div>
+            <div class="row" id="times">
+              <span id="cur">00:00</span><span class="spacer"></span><span id="length"></span>
+            </div>
+            <div class="row" id="tools">
+              <button id="rew" aria-label="Reculer de dix secondes">−10 s</button
+              ><button id="add">Ajouter un repère</button
+              ><button id="fwd" aria-label="Avancer de dix secondes">+10 s</button>
+            </div>
+          </div>
+        </div>
+        <aside>
+          <div class="row">
+            <h2>Repères <span id="count"></span></h2>
+            <span class="spacer"></span><button id="save">Exporter</button>
+          </div>
+          <div id="list"></div>
+          <div id="foot"></div>
+        </aside>
+      </div>
+      <footer>
+        Audio et trajet conservés sur cet appareil.
+        <button id="credits">Sources et confidentialité</button>
+      </footer>
+    </main>
+    <audio id="audio" preload="metadata"></audio>
+    <dialog id="dialog">
+      <div class="row">
+        <h2 id="dtitle"></h2>
+        <span class="spacer"></span><button id="close" aria-label="Fermer" class="circle">×</button>
+      </div>
+      <div id="content"></div>
+      <div id="err" role="alert"></div>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+    <script src="../vendor/leaflet/leaflet.js"></script>
+    <script src="fflate.js"></script>
+    <script src="fix.js"></script>
+    <script src="data.js"></script>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
