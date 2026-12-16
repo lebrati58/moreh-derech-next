@@ -63,3 +63,24 @@ test('every shared visit has source-linked, unique anchors and a distinct source
   for(const a of t.anchors){assert.ok(a.reviewedAt);assert.ok(targets.some(x=>x.id===a.targetId));}
  }
 });
+
+import vm from 'node:vm';
+const appSource=readFileSync(new URL('../public/streetview/app.js',import.meta.url),'utf8');
+const syncSource=appSource.slice(appSource.indexOf('async function syncMeta()'),appSource.indexOf('function aim()'));
+function metaHarness(){
+ let resolve,reject,calls=0;
+ const response=new Promise((a,b)=>{resolve=a;reject=b;});
+ const ctx=vm.createContext({expectedPano:'new',request:2,authFailed:false,root:{open:true},meta:null,viewer:{getPano:()=> 'old'},google:{maps:{StreetViewService:class {getPanorama(){calls++;return response;}}}},catalog:{targets:[]},AUTHOR:false,fill(){},draw(){},status(){},currentAnchors:()=>[],distance:()=>0});
+ vm.runInContext(syncSource,ctx);return {ctx,resolve,reject,calls:()=>calls};
+}
+test('a previous viewer image cannot be attached to the newly selected viewpoint',async()=>{
+ const h=metaHarness();await h.ctx.syncMeta();assert.equal(h.calls(),0);assert.equal(h.ctx.meta,null);
+ h.ctx.viewer.getPano=()=> 'new';const pending=h.ctx.syncMeta();
+ h.resolve({data:{imageDate:'2026-01',location:{latLng:{lat:()=>31, lng:()=>35}}}});
+ await pending;assert.equal(h.ctx.meta.panoId,'new');assert.equal(h.ctx.meta.lat,31);
+});
+test('an old metadata failure cannot clear a newer viewpoint',async()=>{
+ const h=metaHarness();h.ctx.viewer.getPano=()=> 'new';const pending=h.ctx.syncMeta();
+ h.ctx.request=3;h.ctx.expectedPano='third';h.ctx.meta={panoId:'third'};
+ h.reject(new Error('old request failed'));await pending;assert.equal(h.ctx.meta.panoId,'third');
+});

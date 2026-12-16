@@ -4,7 +4,7 @@
   "createdAt": "2026-12-13",
   "targetDate": "2026-12-28",
   "days": 15,
-  "dailyRequiredForWholeCatalog": 51,
+  "dailyRequiredForWholeCatalog": 48,
   "dailyUserMinimumGoal": 5,
   "dailyUserPreferredGoal": 10,
   "statusDefinitions": {
@@ -291,285 +291,614 @@
     },
     {
       "viewpointId": "n11607457469",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n13444958713",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n12247807101",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n6336940986",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n5154780521",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n1252332575",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n14066658864",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n7807299285",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n13111079852",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n705129013",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n1369989504",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n9521163266",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n14405863444",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "w759977545",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n14445751531",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n4562119512",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n933500190",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n933265039",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n14342380277",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n13872020201",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n13049679202",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n1559470820",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n7312199042",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n8831312717",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n9853084811",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n5902467696",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n11861531669",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n4942435977",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n13395133801",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "w604139879",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n13185633715",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n364753416",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n11241751637",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n6336960685",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 1,
-      "plannedDate": "2026-12-14"
+      "plannedDate": "2026-12-14",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n8648093532",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n12041212469",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n9367411059",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n5351252338",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n703379483",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n8525890917",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n12591604225",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n10093450671",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n14123841584",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n8129114417",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n5907578759",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n4375306175",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n2156431602",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n3640489658",
@@ -588,39 +917,81 @@
     },
     {
       "viewpointId": "n6642684687",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n6372072102",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n12148475318",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n1212457265",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "החיפוש החזיר תמונה, אך התאמתה למיקום וזיהוי המבנים לא אומתו. זוהה מרוץ אסינכרוני במטא-נתוני העורך, ולכן לא נשמרו מזהי תמונה ולא נוצר סיור מוכן."
+      }
     },
     {
       "viewpointId": "n11888260169",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n13593342102",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-16",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "חיפוש רשמי ברדיוס 100 מטר החזיר הודעת היעדר תמונה. אין בכך הוכחה שאין כיסוי מחוץ לרדיוס."
+      }
     },
     {
       "viewpointId": "n2627434939",
