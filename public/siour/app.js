@@ -94,6 +94,7 @@ let S,
   tiles;
 const map = L.map('map', {
   zoomControl: false,
+  zoomSnap: 0.1,
   attributionControl: true,
   minZoom: 2,
   maxZoom: 19,
@@ -142,6 +143,11 @@ function backdrop() {
     if (!box.contains(c.slice(0, 2)) || c[2].length > 23) continue;
     const xy = pixel(c);
     if (
+      S.demo &&
+      used.slice(0, S.marks.length).some((p) => Math.abs(p.x - xy.x) < 175 && Math.abs(p.y - xy.y) < 48)
+    )
+      continue;
+    if (
       used.some(
         (p) => Math.abs(p.x - xy.x) < (z < 10 ? 125 : 105) && Math.abs(p.y - xy.y) < (z < 10 ? 55 : 38),
       )
@@ -162,8 +168,8 @@ function fit() {
   if (!a.length) a = S.marks.filter((m) => m.site).map((m) => m.site);
   if (a.length)
     map.fitBounds(a, {
-      paddingTopLeft: [42, 60],
-      paddingBottomRight: [42, 44],
+      paddingTopLeft: S.demo ? [28, 76] : [42, 60],
+      paddingBottomRight: S.demo ? [28, 62] : [42, 44],
       maxZoom: 16,
       animate: false,
     });
@@ -228,6 +234,42 @@ function drawRoute() {
       });
   }
 }
+// Keep the numbered buttons clear of the road and of each other.
+// The small round anchor always remains at the geographic point.
+function routeIcon(m, i) {
+  const side = i % 2 === 0 ? 'east' : 'west';
+  return L.divIcon({
+    className: 'route-stop ' + side,
+    iconSize: [10, 10],
+    html:
+      '<span class="stop-name"><b>' +
+      (i + 1) +
+      '</b><span dir="auto">' +
+      esc(m.title) +
+      '</span></span>',
+  });
+}
+function spaceStops() {
+  if (!S?.demo) return;
+  const last = [-Infinity, -Infinity];
+  markers.forEach((marker, i) => {
+    const el = marker?.getElement();
+    if (!el?.classList.contains('route-stop')) return;
+    const side = i % 2;
+    const y = map.latLngToContainerPoint(marker.getLatLng()).y;
+    const next = markers[i + 2];
+    const otherY = next ? map.latLngToContainerPoint(next.getLatLng()).y : Infinity;
+    const offset = Math.max(last[side] + 44 - y, Math.min(0, (otherY - y - 44) / 2));
+    last[side] = y + offset;
+    el.style.setProperty('--lift', offset + 'px');
+    el.style.setProperty('--angle', Math.atan2(offset, side ? -20 : 20) + 'rad');
+    el.style.setProperty('--length', Math.hypot(offset, 20) + 'px');
+  });
+}
+map.on('zoomend moveend', spaceStops);
+map.on('resize', () => {
+  if (S?.demo && !placing) fit();
+});
 function drawMarks() {
   pins.clearLayers();
   markers = [];
@@ -236,11 +278,15 @@ function drawMarks() {
   $('ticks').innerHTML = '';
   S.marks.sort((a, b) => a.t - b.t);
   $('count').textContent = S.marks.length;
+  $('list').classList.toggle('demo-list', !!S.demo);
   S.marks.forEach((m, i) => {
     let p = m.site || position(S.pts, m.t);
     if (p) {
       const mk = L.marker(p, {
-        icon: L.divIcon({ className: 'pin', iconSize: [29, 29], html: String(i + 1) }),
+        icon:
+          S.demo && S.marks.length === DATA.demo.length
+            ? routeIcon(m, i)
+            : L.divIcon({ className: 'pin', iconSize: [29, 29], html: String(i + 1) }),
         title: m.title,
         keyboard: true,
       }).addTo(pins);
@@ -249,7 +295,7 @@ function drawMarks() {
         if (placing) setSite(mk.getLatLng());
         else if (!live) jump(m.t, true);
       });
-      if ((S.demo && i < 6) || S.marks.length <= 5)
+      if (S.marks.length <= 5)
         mk.bindTooltip(esc(m.title), {
           permanent: true,
           direction: i % 2 ? 'left' : 'right',
@@ -290,6 +336,7 @@ function drawMarks() {
   if (!S.marks.length)
     $('list').innerHTML = '<p class="empty">Marque un passage pour le retrouver sur la carte.</p>';
   backdrop();
+  spaceStops();
   if (!live) sync();
 }
 function updatePos(p) {
@@ -343,7 +390,7 @@ function sync() {
   $('caption').textContent = placing
     ? 'Touche la carte pour situer le lieu'
     : S.demo
-      ? 'Simulation · tracé schématique'
+      ? 'Tracé simulé · Touche un lieu pour l’écouter'
       : p
         ? 'Point orange · position du bus'
         : 'GPS absent à cet instant';
@@ -369,10 +416,12 @@ audio.onplay = audio.onpause = () => {
   $('play').setAttribute('aria-label', audio.paused ? 'Lire' : 'Pause');
 };
 function heading() {
+  $('restart').hidden = !S.demo;
+  $('add').hidden = !!S.demo;
   $('eyebrow').textContent = S.demo ? 'Néguev   /   Démo audio' : 'Mon siour   /   ' + dateOf(S.start);
   $('title').textContent = S.title;
   $('sub').textContent = S.demo
-    ? 'Route 40 · 6 lieux · 36 secondes · Voix de synthèse'
+    ? 'Route 40 · 6 étapes · 36 secondes · Voix de synthèse'
     : timeOf(S.start) + ' · ' + clock(S.duration) + ' · ' + S.pts.length + ' points GPS';
   $('foot').textContent = S.demo
     ? 'Touche un numéro ou le tracé pour écouter le passage correspondant. Les positions sont simulées.'
@@ -388,6 +437,7 @@ function show(s, b) {
   url = b ? URL.createObjectURL(b) : null;
   audio.src = url || 'siour.mp3';
   audio.load();
+  if (S.demo) audio.currentTime = 0;
   audio.onpause();
   $('speed').textContent = '1×';
   $('seek').max = S.duration;
@@ -397,6 +447,10 @@ function show(s, b) {
   drawMarks();
   fit();
 }
+$('restart').onclick = () => {
+  fit();
+  jump(0, true);
+};
 function demo() {
   show(
     {
@@ -497,7 +551,14 @@ map.on('click', (e) => {
   if (placing) setSite(e.latlng);
 });
 $('add').onclick = () => editMark({ t: audio.currentTime, title: '' }, true);
-const EIN = [30.82639, 34.76667];
+function namedSite(title) {
+  const normalized = title.toLocaleLowerCase().trim();
+  return DATA.demo
+    .find(([, , fr, he]) =>
+      [fr, he, fr + ' · ' + he].some((label) => label.toLocaleLowerCase() === normalized),
+    )
+    ?.slice(0, 2);
+}
 function suggest(pts) {
   return DATA.demo.flatMap(([y, x, name, he]) => {
     const site = [y, x],
@@ -507,16 +568,6 @@ function suggest(pts) {
       ? [{ t, title: name + ' ?', desc: he + ' · GPS à vérifier', site }]
       : [];
   });
-}
-function ein() {
-  demo();
-  audio.currentTime = 18;
-  sync();
-  map.setView(EIN, 12, { animate: false });
-  $('title').textContent = 'Ein Avdat · עין עבדת';
-  $('sub').textContent = 'Route 40 · Canyon du Néguev · Voix de synthèse';
-  $('foot').textContent =
-    'Repère 4 · Ein Avdat, le canyon. Le repère 5 correspond à la cité antique d’Avdat. Touche un numéro pour écouter.';
 }
 function file(id) {
   return $(id).files[0];
@@ -558,7 +609,7 @@ $('importBtn').onclick = () => {
     'Importer une sortie',
     '<label>Enregistrement audio<input type="file" id="aud" accept="audio/*,.m4a,.webm,.mp3,.wav"></label><label>Trace GPX horodatée (facultatif)<input id="track" type="file" accept=".gpx,.xml"></label><label>Début réel de l’audio · heure du téléphone<input type="datetime-local" step="1" id="start" value="' +
       localTime(Date.now()) +
-      '"></label><p id="hint">Vérifie la date et l’heure à la seconde. Un enregistrement continu donne le meilleur résultat.</p><label>Nom de la sortie<input id="trip" value="Ein Avdat · עין עבדת"></label><button id="load" class="primary">Ouvrir sur la carte</button><button id="restore">Ouvrir une sauvegarde ZIP</button><input hidden type="file" id="zip" accept=".zip">',
+      '"></label><p id="hint">Vérifie la date et l’heure à la seconde. Un enregistrement continu donne le meilleur résultat.</p><label>Nom de la sortie<input id="trip" placeholder="Ex. Beer-Sheva – Mitspe Ramon"></label><button id="load" class="primary">Ouvrir sur la carte</button><button id="restore">Ouvrir une sauvegarde ZIP</button><input hidden type="file" id="zip" accept=".zip">',
   );
   $('track').onchange = async () => {
     try {
@@ -593,9 +644,24 @@ $('importBtn').onclick = () => {
     }
     const marks = [{ t: 0, title: 'Début du cours' }];
     if (pts.length) marks.push(...suggest(pts));
-    else if (/ein avdat|עין עבדת/i.test(input('trip')))
-      marks[0] = { t: 0, title: input('trip'), desc: 'Lieu proposé, à vérifier', site: EIN };
-    begin({ title: input('trip') || 'Néguev', start, duration: d, pts, marks, id: makeId() }, b);
+    else if (namedSite(input('trip')))
+      marks[0] = {
+        t: 0,
+        title: input('trip'),
+        desc: 'Lieu proposé, à vérifier',
+        site: namedSite(input('trip')),
+      };
+    begin(
+      {
+        title: input('trip') || 'Siour du ' + dateOf(start),
+        start,
+        duration: d,
+        pts,
+        marks,
+        id: makeId(),
+      },
+      b,
+    );
   });
   $('restore').onclick = () => $('zip').click();
   $('zip').onchange = async () => {
@@ -700,11 +766,11 @@ $('library').onclick = async () => {
   let list = (await db('meta', 'getAll').catch(() => [])).filter((s) => !s.partial);
   modal(
     'Mes sorties',
-    '<button id="demo">Démo · Ein Avdat</button><p>Sur cet appareil, dans ce navigateur uniquement.</p>',
+    '<button id="demo">Démo · Les 6 étapes de la route 40</button><p>Sur cet appareil, dans ce navigateur uniquement.</p>',
   );
   $('demo').onclick = () => {
     dlg.close();
-    ein();
+    demo();
   };
   for (let s of list.sort((a, b) => b.start - a.start)) {
     let row = document.createElement('div');
@@ -730,7 +796,7 @@ $('library').onclick = async () => {
       if (confirm('Supprimer cette sortie et son audio de cet appareil ?')) {
         await db('meta', 'delete', s.id);
         await db('audio', 'delete', s.id);
-        if (S.id === s.id) ein();
+        if (S.id === s.id) demo();
         row.remove();
       }
     };
@@ -781,8 +847,9 @@ async function finish(s, parts, mime) {
   if (!parts.length) throw Error('Aucun son enregistré. Vérifie le micro ou importe ton dictaphone.');
   let b = new Blob(parts, { type: mime || 'audio/webm' });
   if (b.type.includes('webm')) b = await ysFixWebmDuration(b, s.duration * 1000, { logger: false });
-  if (!s.pts.length && /ein avdat|עין עבדת/i.test(s.title) && s.marks[0]) {
-    s.marks[0].site = EIN;
+  const named = namedSite(s.title);
+  if (!s.pts.length && named && s.marks[0] && !s.marks[0].site) {
+    s.marks[0].site = named;
     s.marks[0].desc = 'Lieu proposé, à vérifier';
   }
   if (!s.partial && s.pts.length > 1)
@@ -792,10 +859,11 @@ async function finish(s, parts, mime) {
         m.t < 8 &&
         first &&
         first.t === 0 &&
-        /ein avdat|עין עבדת/i.test(first.title) &&
-        meters(m.site, EIN) < 100
+        !first.site &&
+        (first.title === s.title || (named && meters(m.site, named) < 100))
       ) {
         first.site = m.site;
+        first.title = m.title;
         first.desc = m.desc;
         continue;
       }
@@ -835,13 +903,13 @@ $('recordBtn').onclick = () => {
   audio.pause();
   modal(
     'Enregistrer le siour',
-    '<label>Nom de la sortie<input id="trip" value="Ein Avdat · עין עבדת"></label><p>Avec l’accord du prof, autorise le micro et le GPS. Garde cette page ouverte et l’écran allumé. Si ton dictaphone tourne déjà, continue avec lui et utilise Importer.</p><p>Le son reste sur cet appareil. Le GPS peut être interrompu en arrière-plan.</p><button id="startLive" class="primary">Démarrer le micro et le GPS</button>',
+    '<label>Nom de la sortie<input id="trip" placeholder="Ex. Beer-Sheva – Mitspe Ramon"></label><p>Avec l’accord du prof, autorise le micro et le GPS. Garde cette page ouverte et l’écran allumé. Si ton dictaphone tourne déjà, continue avec lui et utilise Importer.</p><p>Le son reste sur cet appareil. Le GPS peut être interrompu en arrière-plan.</p><button id="startLive" class="primary">Démarrer le micro et le GPS</button>',
   );
   action('startLive', async () => {
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
       throw Error('Ouvre dans Chrome ou utilise le dictaphone et la fonction Importer.');
     let stream, rec;
-    const title = input('trip') || 'Siour du Néguev';
+    const title = input('trip') || 'Siour du ' + dateOf(Date.now());
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!dlg.open || !$('startLive')) {
@@ -895,7 +963,7 @@ $('recordBtn').onclick = () => {
           );
       } catch (e) {
         say(e.message);
-        ein();
+        demo();
         recovery();
       } finally {
         document.body.classList.remove('busy');
@@ -915,7 +983,7 @@ $('recordBtn').onclick = () => {
     $('caption').textContent = 'En attente du GPS';
     $('eyebrow').textContent = 'Enregistrement en cours';
     $('title').textContent = title;
-    $('sub').textContent = 'Néguev · Route 40';
+    $('sub').textContent = 'Enregistrement audio et GPS';
     $('foot').textContent = 'Nomme les repères après la sortie.';
     routes.clearLayers();
     pins.clearLayers();
@@ -923,7 +991,7 @@ $('recordBtn').onclick = () => {
     updatePos(null);
     drawMarks();
     map.invalidateSize();
-    map.setView(EIN, 11);
+    fit();
     wake();
     window.scrollTo(0, 0);
     l.timer = setInterval(() => {
@@ -977,5 +1045,5 @@ $('stop').onclick = () => {
     live.rec.stop();
   }
 };
-ein();
+demo();
 recovery();

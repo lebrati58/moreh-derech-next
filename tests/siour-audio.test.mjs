@@ -31,3 +31,21 @@ test('Les trous GPS et les segments distincts restent séparés', () => {
   assert.equal(geo.paths(points).length, 3);
   assert.match(geo.writeGPX({ start: 0, pts: points }), /1970-01-01T00:00:05.000Z/);
 });
+test('Route 40 · les six étapes sont accessibles dès le départ', () => {
+  const { demo, pts } = vm.runInNewContext(
+    file('siour/data.js') + '\n' + file('siour/core.js') + '\n;({demo:DATA.demo,pts:sample(DATA.demo)})',
+  );
+  const names = ['Beer-Sheva', 'Tlalim', 'Sdé Boker', 'Ein Avdat', 'Avdat', 'Mitspe Ramon'];
+  assert.deepEqual(
+    Array.from(demo, (place) => place[2]),
+    names,
+  );
+  names.forEach((_, i) => {
+    const pos = geo.position(pts, 6 * i);
+    assert.equal(geo.meters(pos, demo[i]), 0);
+  });
+  const app = file('siour/app.js');
+  assert.match(app, /\ndemo\(\);\s*recovery\(\);\s*$/);
+  assert.match(file('siour/index.html'), /id="restart"/);
+  assert.doesNotMatch(app, /audio\.currentTime\s*=\s*18\b|value="Ein Avdat/);
+});

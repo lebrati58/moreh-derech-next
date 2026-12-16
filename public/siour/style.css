@@ -692,3 +692,97 @@ body.busy #pinLive {
     font-size: 13px;
   }
 }
+
+.route-stop {
+  background: #106859;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px white;
+  color: #103e3d;
+}
+.route-stop::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 4px;
+  width: var(--length, 20px);
+  height: 2px;
+  background: #106859;
+  transform-origin: 0 50%;
+  transform: rotate(var(--angle, 0rad));
+}
+.stop-name {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  top: calc(50% + var(--lift, 0px));
+  transform: translateY(-50%);
+  background: #fff;
+  border: 1px solid #8ea89e;
+  border-radius: 12px;
+  gap: 6px;
+  width: max-content;
+  padding: 6px 9px 6px 6px;
+  font-size: 14px;
+  font-weight: 680;
+  line-height: 1.12;
+  box-shadow: 0 2px 5px #52290013;
+}
+.stop-name span {
+  max-width: min(25vw, 140px);
+  overflow-wrap: break-word;
+}
+.stop-name b {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  background: #e2f2ea;
+  border-radius: 50%;
+  font-size: 13px;
+}
+.route-stop.east .stop-name {
+  left: 23px;
+}
+.route-stop.west .stop-name {
+  right: 23px;
+  flex-direction: row-reverse;
+  padding: 6px 6px 6px 9px;
+}
+.route-stop.active .stop-name,
+.route-stop:hover .stop-name {
+  background: #106859;
+  color: white;
+  border-color: white;
+}
+.route-stop.active .stop-name b,
+.route-stop:hover .stop-name b {
+  color: #103e3d;
+  background: white;
+}
+.route-stop:focus-visible .stop-name {
+  outline: 3px solid #cf8020;
+}
+#player #restart {
+  flex: 1;
+  background: #fbfdf9;
+  color: #103e3d;
+}
+.demo-list .edit {
+  display: none;
+}
+@media (max-width: 420px) {
+  .stop-name {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .stop-name span {
+    max-width: calc(46vw - 69px);
+  }
+  #mapbar button {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  #caption {
+    font-size: 11.5px;
+  }
+}
