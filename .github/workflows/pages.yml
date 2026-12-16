@@ -61,6 +61,9 @@ jobs:
         with:
           path: public
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      # L'index des artefacts Pages peut être en retard juste après l'envoi.
+      - name: Attendre l’indexation de l’archive Pages
+        run: sleep 10
       - id: deployment
         uses: actions/deploy-pages@v4
         with:
