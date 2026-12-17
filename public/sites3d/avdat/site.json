@@ -31,6 +31,7 @@
   "hi": "#ead0a4"
  },
  "otherSites": {
+  "mamshit": {"he": "ממשית", "fr": "Mamshit", "en": "Mamshit", "ru": "Мамшит"}, "shivta": {"he": "שבטה", "fr": "Shivta", "en": "Shivta", "ru": "Шивта"},
   "masada": {
    "he": "מצדה",
    "fr": "Massada",
