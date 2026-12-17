@@ -406,6 +406,36 @@
           "reviewedAt": "2026-12-13"
         }
       ]
+    },
+    {
+      "id": "view-n3640489658",
+      "viewpointId": "n3640489658",
+      "title": "תצפית על מנזר סנט ג'ורג' — סיור מהבית",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ20wOUdqLUFF",
+      "imageDate": "2022-01",
+      "lat": 31.843914289900013,
+      "lon": 35.41356332419166,
+      "heading": 256.5187050300948,
+      "pitch": -15.819605571693167,
+      "zoom": 1,
+      "review": "מבט מן התצפית אל מנזר סנט ג'ורג' שבמצוק נחל פרת. הסימון מצביע על חזית המנזר בתמונת ינואר 2022 ונבדק לאחר סיבוב והגדלה.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQ20wOUdqLUFF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ20wOUdqLUFF",
+          "imageDate": "2022-01",
+          "lat": 31.843914289900013,
+          "lon": 35.41356332419166,
+          "viewpointId": "n3640489658",
+          "viewpointTitle": "תצפית על מנזר סנט ג'ורג'",
+          "targetId": "n976504072",
+          "heading": 256.5187050300948,
+          "pitch": -15.819605571693167,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-17T06:46:53.589Z",
+          "reviewedAt": "2026-12-17"
+        }
+      ]
     }
   ]
 }
