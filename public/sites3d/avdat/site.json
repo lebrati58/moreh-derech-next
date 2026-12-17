@@ -1,0 +1,967 @@
+{
+ "site": "avdat",
+ "title": {
+  "he": "עבדת",
+  "fr": "Avdat",
+  "en": "Avdat",
+  "ru": "Авдат"
+ },
+ "defaultPeriod": 3,
+ "translationStatus": "draft",
+ "scaleNote": {
+  "he": "שחזור משוער · המיקומים בקירוב",
+  "fr": "Volumes et positions approximatifs",
+  "en": "Approximate forms and positions",
+  "ru": "Условная реконструкция"
+ },
+ "home": {
+  "at": {
+   "off": "o:south",
+   "dx": 14,
+   "dz": -24
+  },
+  "dist": 245,
+  "mobileDist": 278,
+  "from": 253,
+  "elev": 42
+ },
+ "terrain": {
+  "lo": "#af8057",
+  "mid": "#c9a36c",
+  "hi": "#ead0a4"
+ },
+ "otherSites": {
+  "masada": {
+   "he": "מצדה",
+   "fr": "Massada",
+   "en": "Masada",
+   "ru": "Масада"
+  },
+  "caesarea": {
+   "he": "קיסריה",
+   "fr": "Césarée",
+   "en": "Caesarea",
+   "ru": "Кесария"
+  },
+  "beitshean": {
+   "he": "בית שאן",
+   "fr": "Beit Shean",
+   "en": "Beit She'an",
+   "ru": "Бейт-Шеан"
+  },
+  "herodium": {
+   "he": "הרודיון",
+   "fr": "Hérodion",
+   "en": "Herodium",
+   "ru": "Иродион"
+  },
+  "megiddo": {
+   "he": "תל מגידו",
+   "fr": "Tel Megiddo",
+   "en": "Tel Megiddo",
+   "ru": "Тель Мегиддо"
+  },
+  "tzippori": {
+   "he": "ציפורי",
+   "fr": "Tsippori",
+   "en": "Sepphoris",
+   "ru": "Ципори"
+  },
+  "gamla": {
+   "he": "גמלא",
+   "fr": "Gamla",
+   "en": "Gamla",
+   "ru": "Гамла"
+  },
+  "arad": {
+   "he": "תל ערד",
+   "fr": "Tel Arad",
+   "en": "Tel Arad",
+   "ru": "Тель Арад"
+  },
+  "beersheba": {
+   "he": "תל באר שבע",
+   "fr": "Tel Beer-Sheva",
+   "en": "Tel Be'er Sheva",
+   "ru": "Тель Беэр-Шева"
+  },
+  "qumran": {
+   "he": "קומראן",
+   "fr": "Qumrân",
+   "en": "Qumran",
+   "ru": "Кумран"
+  },
+  "banias": {
+   "he": "בניאס",
+   "fr": "Banias",
+   "en": "Banias",
+   "ru": "Баниас"
+  },
+  "nimrod": {
+   "he": "מבצר נמרוד",
+   "fr": "Forteresse de Nimrod",
+   "en": "Nimrod Fortress",
+   "ru": "Крепость Нимрод"
+  },
+  "beitguvrin": {
+   "he": "בית גוברין ומרשה",
+   "fr": "Beit Guvrin et Marésha",
+   "en": "Beit Guvrin & Maresha",
+   "ru": "Бейт-Гуврин и Мареша"
+  },
+  "lachish": {
+   "he": "תל לכיש",
+   "fr": "Tel Lakhish",
+   "en": "Tel Lachish",
+   "ru": "Тель Лахиш"
+  },
+  "qeiyafa": {
+   "he": "חורבת קייאפה",
+   "fr": "Khirbet Qeiyafa",
+   "en": "Khirbet Qeiyafa",
+   "ru": "Хирбет-Кейафа"
+  },
+  "beitshearim": {
+   "he": "בית שערים",
+   "fr": "Beit Shearim",
+   "en": "Beit She'arim",
+   "ru": "Бейт-Шеарим"
+  },
+  "apollonia": {
+   "he": "אפולוניה",
+   "fr": "Apollonia",
+   "en": "Apollonia",
+   "ru": "Аполлония"
+  },
+  "eingedi": {
+   "he": "עין גדי",
+   "fr": "Ein Gedi",
+   "en": "Ein Gedi",
+   "ru": "Эйн-Геди"
+  },
+  "beitalpha": {
+   "he": "בית אלפא",
+   "fr": "Beit Alpha",
+   "en": "Beit Alpha",
+   "ru": "Бейт-Альфа"
+  },
+  "baram": {
+   "he": "ברעם",
+   "fr": "Baram",
+   "en": "Bar'am",
+   "ru": "Барам"
+  },
+  "nazareth": {
+   "he": "נצרת",
+   "fr": "Nazareth",
+   "en": "Nazareth",
+   "ru": "Назарет"
+  },
+  "tabor": {
+   "he": "הר תבור",
+   "fr": "Mont Thabor",
+   "en": "Mount Tabor",
+   "ru": "Гора Фавор"
+  },
+  "kafrkanna": {
+   "he": "כפר כנא",
+   "fr": "Kafr Kanna",
+   "en": "Kafr Kanna",
+   "ru": "Кафр-Кана"
+  }
+ },
+ "certainty": {
+  "attested": {
+   "color": "#3fbf8a",
+   "name": {
+    "he": "שריד מתועד · צורה משוערת",
+    "fr": "Vestige attesté, forme estimée",
+    "en": "Attested remains, estimated form",
+    "ru": "Подтверждённые руины, форма условна"
+   }
+  },
+  "reconstruction": {
+   "color": "#f0b44c",
+   "name": {
+    "he": "שחזור מבוסס",
+    "fr": "Reconstruction argumentée",
+    "en": "Reasoned reconstruction",
+    "ru": "Обоснованная реконструкция"
+   }
+  },
+  "hypothesis": {
+   "color": "#e0607e",
+   "name": {
+    "he": "השערה",
+    "fr": "Hypothèse",
+    "en": "Hypothesis",
+    "ru": "Гипотеза"
+   }
+  }
+ },
+ "periods": [
+  {
+   "n": 1,
+   "era": "hellenistic",
+   "name": {
+    "he": "עבדת הנבטית",
+    "fr": "Avdat nabatéenne",
+    "en": "Nabataean Avdat",
+    "ru": "Набатейская Авдат"
+   },
+   "dates": {
+    "he": "סוף המאה ה־1 לפנה״ס",
+    "fr": "Fin du Ier s. av. J.-C.",
+    "en": "Late 1st c. BCE",
+    "ru": "Конец I в. до н. э."
+   },
+   "home": {
+    "at": {
+     "off": "o:north",
+     "dx": 48,
+     "dz": -21
+    },
+    "dist": 95,
+    "mobileDist": 144,
+    "from": 205,
+    "elev": 32
+   }
+  },
+  {
+   "n": 2,
+   "era": "roman",
+   "name": {
+    "he": "שלטון רומא",
+    "fr": "Sous Rome",
+    "en": "Roman rule",
+    "ru": "Римская эпоха"
+   },
+   "dates": {
+    "he": "סוף המאה ה־3 לספירה",
+    "fr": "Fin du IIIᵉ siècle",
+    "en": "Late 3rd c. CE",
+    "ru": "Конец III в. н. э."
+   },
+   "home": {
+    "at": {
+     "off": "o:settlement",
+     "dx": 14,
+     "dz": -35
+    },
+    "dist": 338,
+    "mobileDist": 530,
+    "from": 204,
+    "elev": 45
+   }
+  },
+  {
+   "n": 3,
+   "era": "byzantine",
+   "name": {
+    "he": "העיר הביזנטית",
+    "fr": "Ville byzantine",
+    "en": "Byzantine town",
+    "ru": "Византийский город"
+   },
+   "dates": {
+    "he": "המאה ה־6 לספירה",
+    "fr": "VIᵉ siècle",
+    "en": "6th c. CE",
+    "ru": "VI в. н. э."
+   }
+  },
+  {
+   "n": 4,
+   "era": "today",
+   "name": {
+    "he": "שרידים כיום",
+    "fr": "Vestiges actuels",
+    "en": "Remains today",
+    "ru": "Руины сегодня"
+   },
+   "dates": {
+    "he": "המחשה סכמטית",
+    "fr": "Vue schématique",
+    "en": "Schematic view",
+    "ru": "Схема"
+   }
+  }
+ ],
+ "monuments": [
+  {
+   "id": "avdat_caravan",
+   "certainty": "hypothesis",
+   "pri": 3,
+   "from": 1,
+   "to": 2,
+   "name": {
+    "he": "שיירת גמלים",
+    "fr": "Caravane",
+    "en": "Camel caravan",
+    "ru": "Караван"
+   },
+   "text": {
+    "he": "עבדת שירתה את שיירות דרך הבשמים. עצירה כאן אפשרה לסוחרים להצטייד ולתת לגמלים לנוח לפני המשך המסע לעזה.",
+    "fr": "Les caravanes de la route de l’encens faisaient halte à Avdat pour se ravitailler et laisser reposer les dromadaires avant de poursuivre vers Gaza.",
+    "en": "Incense Route caravans stopped at Avdat for supplies and rested their camels before continuing to Gaza.",
+    "ru": "В Авдате караваны на Пути благовоний пополняли запасы и давали верблюдам отдохнуть перед дорогой в Газу."
+   },
+   "placementNote": {
+    "he": "השיירה ממחישה את המסחר. מספר הגמלים ומסלול ההליכה להמחשה בלבד.",
+    "fr": "La caravane illustre les échanges. Son effectif et son tracé sont fictifs.",
+    "en": "The number of camels and the path are illustrative.",
+    "ru": "Число верблюдов и путь показаны условно."
+   },
+   "shape": {
+    "type": "avdat",
+    "part": "caravan",
+    "at": {
+     "off": "o:north",
+     "dx": 62,
+     "dz": -19
+    },
+    "bearing": 32
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1ZStXepDLx8tZkAQq7Fc-BRwGBI2zpalN/view",
+     "label": "רשות הטבע והגנים · דפדפת גן לאומי עבדת · דרך הבשמים"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.parks.org.il/wp-content/uploads/2026/01/ovdat.pdf#page=2",
+     "label": "Avdat National Park · דרך הבשמים"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.openstreetmap.org/node/4716996551",
+     "label": "OpenStreetMap · north"
+    }
+   ]
+  },
+  {
+   "id": "avdat_temple",
+   "certainty": "hypothesis",
+   "pri": 4,
+   "from": 1,
+   "to": 2,
+   "name": {
+    "he": "המקדש הנבטי",
+    "fr": "Temple nabatéen",
+    "en": "Nabataean temple",
+    "ru": "Набатейский храм"
+   },
+   "text": {
+    "he": "שרידי המקדש באקרופוליס מעידים על פולחן נבטי. סמוך למקדש נמצאה כתובת המזכירה את אפרודיטה. זיהויה עם האלה הנבטית אל־עוזה הוא השערה.",
+    "fr": "Les vestiges du sanctuaire témoignent du culte nabatéen sur l’acropole. Une inscription voisine mentionne Aphrodite. Son assimilation à la déesse nabatéenne al-Uzza reste une hypothèse.",
+    "en": "The acropolis sanctuary attests to Nabataean worship. A nearby inscription mentions Aphrodite. Identifying her with al-Uzza is a hypothesis.",
+    "ru": "Руины святилища на акрополе свидетельствуют о набатейском культе. В надписи упомянута Афродита. Её отождествление с аль-Уззой остаётся гипотезой."
+   },
+   "placementNote": {
+    "he": "מיקום מקורב לפי תחנה 17. התכנית והחזית הן הצעה להמחשה. שער 21 הוא שריד נפרד במפה.",
+    "fr": "Zone estimée d’après le point 17. Plan et façade hypothétiques. La porte 21 est un vestige distinct sur le plan.",
+    "en": "Approximate position from stop 17. The plan and façade are conjectural. Gate 21 is a separate feature on the map.",
+    "ru": "Положение по точке 17. План и фасад условны. Ворота 21 обозначены отдельно."
+   },
+   "shape": {
+    "type": "avdat",
+    "part": "temple",
+    "at": {
+     "off": "o:west",
+     "dx": -17,
+     "dz": 27
+    },
+    "bearing": 28
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1ZStXepDLx8tZkAQq7Fc-BRwGBI2zpalN/view",
+     "label": "רשות הטבע והגנים · דפדפת גן לאומי עבדת · 17, 21"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.parks.org.il/wp-content/uploads/2026/01/ovdat.pdf#page=2",
+     "label": "Avdat National Park · 17, 21"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.openstreetmap.org/way/1125133962",
+     "label": "OpenStreetMap · west"
+    }
+   ]
+  },
+  {
+   "id": "avdat_settlement",
+   "certainty": "reconstruction",
+   "pri": 0,
+   "from": 2,
+   "to": 4,
+   "name": {
+    "he": "היישוב הנבטי",
+    "fr": "Quartier nabatéen",
+    "en": "Nabataean settlement",
+    "ru": "Набатейское поселение"
+   },
+   "text": {
+    "he": "בשנת 106 לספירה סיפחה רומא את הממלכה הנבטית. שרידי היישוב מתקופת השלטון הרומי ממחישים את המשך הנוכחות הנבטית באזור.",
+    "fr": "Rome annexe le royaume nabatéen en 106. Les vestiges d’habitat d’époque romaine témoignent de la présence nabatéenne après l’annexion.",
+    "en": "Rome annexed the Nabataean kingdom in 106 CE. Roman-period dwellings attest to a continued Nabataean presence.",
+    "ru": "Рим присоединил Набатейское царство в 106 году. Жилая застройка указывает на продолжение набатейского присутствия."
+   },
+   "placementNote": {
+    "he": "המיקום לפי מיפוי השרידים. הגובה, הקירוי ופרטי הבנייה משוערים.",
+    "fr": "Position issue du relevé cartographique. Hauteurs, couvertures et détails sont proposés à titre indicatif.",
+    "en": "Mapped position. Heights, roofing and construction details are illustrative.",
+    "ru": "Положение по карте. Высота, кровля и детали показаны условно."
+   },
+   "shape": {
+    "type": "avdat",
+    "part": "settlement",
+    "at": "o:settlement",
+    "bearing": 36
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1ZStXepDLx8tZkAQq7Fc-BRwGBI2zpalN/view",
+     "label": "רשות הטבע והגנים · דפדפת גן לאומי עבדת · 8"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.parks.org.il/wp-content/uploads/2026/01/ovdat.pdf#page=2",
+     "label": "Avdat National Park · 8"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.openstreetmap.org/way/478486166",
+     "label": "OpenStreetMap · settlement"
+    }
+   ]
+  },
+  {
+   "id": "avdat_camp",
+   "certainty": "reconstruction",
+   "pri": 5,
+   "from": 2,
+   "to": 4,
+   "name": {
+    "he": "המחנה הרומי",
+    "fr": "Camp romain",
+    "en": "Roman camp",
+    "ru": "Римский лагерь"
+   },
+   "text": {
+    "he": "מצפון לעיר נראה מתחם מוקף חומה שהפארק מזהה כמחנה צבאי רומי. השוו בין צורתו הריבועית לבין הרובע הבנוי על המדרון.",
+    "fr": "Au nord, le parc identifie cette enceinte presque carrée comme un camp romain. Comparez son plan régulier à celui du quartier sur la pente.",
+    "en": "The park identifies the enclosure north of town as a Roman camp. Compare its regular plan with the hillside quarter.",
+    "ru": "Ограду к северу от города парк определяет как римский лагерь. Сравните его правильную форму с кварталом на склоне."
+   },
+   "placementNote": {
+    "he": "קווי המתאר לפי המפה. מיקום השער והמבנים הפנימיים משוער. שיוך המחנה לתקופה הוא כללי.",
+    "fr": "Enceinte calée sur la carte. Porte et bâtiments intérieurs hypothétiques. Datation indicative.",
+    "en": "Mapped enclosure with a conjectural gate and interior. The period is approximate.",
+    "ru": "Контур по карте. Ворота, внутренние строения и датировка условны."
+   },
+   "shape": {
+    "type": "avdat",
+    "part": "camp",
+    "at": "o:camp",
+    "bearing": 21
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1ZStXepDLx8tZkAQq7Fc-BRwGBI2zpalN/view",
+     "label": "רשות הטבע והגנים · דפדפת גן לאומי עבדת · 9"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.parks.org.il/wp-content/uploads/2026/01/ovdat.pdf#page=2",
+     "label": "Avdat National Park · 9"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.openstreetmap.org/way/478486167",
+     "label": "OpenStreetMap · camp"
+    }
+   ]
+  },
+  {
+   "id": "avdat_tower",
+   "certainty": "attested",
+   "pri": 1,
+   "from": 2,
+   "to": 4,
+   "name": {
+    "he": "המגדל הרומי",
+    "fr": "Tour romaine",
+    "en": "Roman tower",
+    "ru": "Римская башня"
+   },
+   "text": {
+    "he": "על המשקוף חקוקה כתובת יוונית. לפי דפדפת הפארק, השנה הנזכרת בה היא 188 למניין הפרובינקיה ערביה, כלומר שנת 294 לספירה.",
+    "fr": "Le linteau porte une inscription grecque. La brochure du parc situe l’an 188 de l’ère de la province d’Arabie en 294 de notre ère.",
+    "en": "The lintel bears a Greek inscription. The park guide equates year 188 of the era of Arabia with 294 CE.",
+    "ru": "На перемычке сохранилась греческая надпись. Путеводитель соотносит 188 год эры Аравии с 294 годом н. э."
+   },
+   "placementNote": {
+    "he": "המיקום לפי מיפוי השרידים. הגובה, הקירוי ופרטי הבנייה משוערים.",
+    "fr": "Position issue du relevé cartographique. Hauteurs, couvertures et détails sont proposés à titre indicatif.",
+    "en": "Mapped position. Heights, roofing and construction details are illustrative.",
+    "ru": "Положение по карте. Высота, кровля и детали показаны условно."
+   },
+   "shape": {
+    "type": "avdat",
+    "part": "tower",
+    "at": "o:tower",
+    "bearing": 32
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1ZStXepDLx8tZkAQq7Fc-BRwGBI2zpalN/view",
+     "label": "רשות הטבע והגנים · דפדפת גן לאומי עבדת · 2"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.parks.org.il/wp-content/uploads/2026/01/ovdat.pdf#page=2",
+     "label": "Avdat National Park · 2"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.openstreetmap.org/node/4716996525",
+     "label": "OpenStreetMap · tower"
+    }
+   ]
+  },
+  {
+   "id": "avdat_farm",
+   "certainty": "reconstruction",
+   "pri": 0,
+   "from": 2,
+   "to": 4,
+   "name": {
+    "he": "גת החווה",
+    "fr": "Pressoir de la ferme",
+    "en": "Farm winepress",
+    "ru": "Давильня у фермы"
+   },
+   "text": {
+    "he": "בבית החווה התגלתה עצם שכמה של גמל ועליה חשבונות ביוונית. אחד הרישומים עוסק בהובלת ענבים מן הכרם לגת על גב חמור.",
+    "fr": "Sur une omoplate de dromadaire retrouvée à la ferme, des comptes en grec évoquent le transport du raisin à dos d’âne du vignoble au pressoir.",
+    "en": "Greek accounts on a camel shoulder blade from the farm mention carrying grapes by donkey from vineyard to press.",
+    "ru": "На лопатке верблюда из усадьбы сохранились греческие записи о доставке винограда на осле к давильне."
+   },
+   "placementNote": {
+    "he": "המיקום לפי מיפוי השרידים. הגובה, הקירוי ופרטי הבנייה משוערים.",
+    "fr": "Position issue du relevé cartographique. Hauteurs, couvertures et détails sont proposés à titre indicatif.",
+    "en": "Mapped position. Heights, roofing and construction details are illustrative.",
+    "ru": "Положение по карте. Высота, кровля и детали показаны условно."
+   },
+   "shape": {
+    "type": "avdat",
+    "part": "farm",
+    "at": "o:farm",
+    "bearing": 40
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1ZStXepDLx8tZkAQq7Fc-BRwGBI2zpalN/view",
+     "label": "רשות הטבע והגנים · דפדפת גן לאומי עבדת · 10"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.parks.org.il/wp-content/uploads/2026/01/ovdat.pdf#page=2",
+     "label": "Avdat National Park · 10"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.openstreetmap.org/way/478486165",
+     "label": "OpenStreetMap · farm"
+    }
+   ]
+  },
+  {
+   "id": "avdat_fort",
+   "certainty": "reconstruction",
+   "pri": 4,
+   "from": 3,
+   "to": 4,
+   "name": {
+    "he": "המצודה",
+    "fr": "Citadelle",
+    "en": "Citadel",
+    "ru": "Цитадель"
+   },
+   "text": {
+    "he": "היכנסו דרך השער אל החצר. מן המגדל הדרום־מזרחי ניתן להשקיף לעבר המחנה הרומי ודרך הבשמים. מצאו את בור המים בחצר.",
+    "fr": "Depuis la tour sud-est, le regard porte vers le camp romain et la route de l’encens. Retrouvez la citerne dans la cour.",
+    "en": "The southeast tower overlooks the camp and the Incense Route. Find the cistern in the courtyard.",
+    "ru": "С юго-восточной башни видны лагерь и Путь благовоний. Найдите цистерну во дворе."
+   },
+   "placementNote": {
+    "he": "המתאר מבוסס על ארבע פינות ממופות. השער, הגבהים, הריצוף ומבני הסביבה הם המחשה משוערת.",
+    "fr": "Enceinte estimée à partir de quatre angles cartographiés. Porte, hauteurs, dallage et bâtiments voisins sont schématiques.",
+    "en": "Plan estimated from four mapped corners. The gate, heights, paving and adjoining buildings are illustrative.",
+    "ru": "Контур по четырём точкам. Ворота, высота стен, мощение и соседние строения условны."
+   },
+   "shape": {
+    "type": "avdat",
+    "part": "fort",
+    "at": {
+     "off": "o:lookout",
+     "dx": -38,
+     "dz": -2
+    },
+    "bearing": 31
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1ZStXepDLx8tZkAQq7Fc-BRwGBI2zpalN/view",
+     "label": "רשות הטבע והגנים · דפדפת גן לאומי עבדת · 11, 15"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.parks.org.il/wp-content/uploads/2026/01/ovdat.pdf#page=2",
+     "label": "Avdat National Park · 11, 15"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.openstreetmap.org/way/478486168",
+     "label": "OpenStreetMap · lookout"
+    }
+   ]
+  },
+  {
+   "id": "avdat_water",
+   "certainty": "reconstruction",
+   "pri": 0,
+   "from": 3,
+   "to": 4,
+   "name": {
+    "he": "תעלה ובור מים",
+    "fr": "Canal et citerne",
+    "en": "Channel and cistern",
+    "ru": "Канал и цистерна"
+   },
+   "text": {
+    "he": "הגשם ירד על הגגות ועל הרחובות. תעלות הובילו את הנגר אל בור אגירה סמוך למגדל. כך נאספו מים גם כשהגשם ירד לזמן קצר.",
+    "fr": "L’eau tombée sur les toits et les rues ruisselait vers des canaux qui alimentaient une citerne près de la tour. Une averse brève pouvait ainsi être mise à profit.",
+    "en": "Channels collected runoff from roofs and streets in a cistern near the tower, making even brief rain useful.",
+    "ru": "Каналы отводили сток с крыш и улиц в цистерну возле башни, позволяя использовать даже короткий дождь."
+   },
+   "placementNote": {
+    "he": "מיקום משוער לפי תחנות 12 ו־13. מוצגים פתח הבור ותעלה להמחשה. נפח הבור אינו ידוע מהדגם.",
+    "fr": "Position estimée d’après les points 12 et 13. L’ouverture et le canal sont schématiques. Le volume ne peut pas se déduire du modèle.",
+    "en": "Estimated from stops 12 and 13. The opening and channel are illustrative. The model does not show capacity.",
+    "ru": "Положение по точкам 12 и 13. Горловина и канал условны. Объём не показан."
+   },
+   "shape": {
+    "type": "avdat",
+    "part": "water",
+    "at": {
+     "off": "o:lookout",
+     "dx": -23,
+     "dz": -4
+    },
+    "bearing": 31
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1ZStXepDLx8tZkAQq7Fc-BRwGBI2zpalN/view",
+     "label": "רשות הטבע והגנים · דפדפת גן לאומי עבדת · 12, 13"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.parks.org.il/wp-content/uploads/2026/01/ovdat.pdf#page=2",
+     "label": "Avdat National Park · 12, 13"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.openstreetmap.org/way/478486168",
+     "label": "OpenStreetMap · lookout"
+    }
+   ],
+   "guide": {
+    "min": 3,
+    "he": [
+     [
+      "התבוננות (דקה)",
+      "עמדו מול החצר. אילו משטחים יכולים לאסוף מי גשם? חפשו את שפת הבור ואת התעלה המגיעה אליה."
+     ],
+     [
+      "מסלול הטיפה (דקה)",
+      "דמיינו טיפה על הגג. היא זורמת למרזב, משם לתעלה ולבסוף לבור. שימו לב כיצד השיפוע מאפשר את הזרימה."
+     ],
+     [
+      "שאלה לקבוצה (דקה)",
+      "מה ההבדל בין בור לבאר? כאן מאחסנים נגר עילי. בבאר מגיעים למי התהום."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "avdat_north",
+   "certainty": "attested",
+   "pri": 2,
+   "from": 3,
+   "to": 4,
+   "name": {
+    "he": "הכנסייה הצפונית",
+    "fr": "Église nord",
+    "en": "Northern church",
+    "ru": "Северная церковь"
+   },
+   "text": {
+    "he": "זו הקדומה בשתי הכנסיות. בסמוך לה נמצאו שני אגני טבילה, גדול למבוגרים וקטן לתינוקות.",
+    "fr": "C’est la plus ancienne des deux églises. Deux cuves baptismales voisines étaient destinées aux adultes et aux nourrissons.",
+    "en": "This is the earlier of the two churches. Two nearby baptismal fonts served adults and infants.",
+    "ru": "Это более ранняя из двух церквей. Рядом нашли две купели для взрослых и младенцев."
+   },
+   "placementNote": {
+    "he": "המיקום לפי מיפוי השרידים. הגובה, הקירוי ופרטי הבנייה משוערים.",
+    "fr": "Position issue du relevé cartographique. Hauteurs, couvertures et détails sont proposés à titre indicatif.",
+    "en": "Mapped position. Heights, roofing and construction details are illustrative.",
+    "ru": "Положение по карте. Высота, кровля и детали показаны условно."
+   },
+   "shape": {
+    "type": "avdat",
+    "part": "north",
+    "at": "o:north",
+    "bearing": 32
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1ZStXepDLx8tZkAQq7Fc-BRwGBI2zpalN/view",
+     "label": "רשות הטבע והגנים · דפדפת גן לאומי עבדת · 19, 20"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.parks.org.il/wp-content/uploads/2026/01/ovdat.pdf#page=2",
+     "label": "Avdat National Park · 19, 20"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.openstreetmap.org/node/4716996551",
+     "label": "OpenStreetMap · north"
+    }
+   ]
+  },
+  {
+   "id": "avdat_south",
+   "certainty": "attested",
+   "pri": 3,
+   "from": 3,
+   "to": 4,
+   "name": {
+    "he": "כנסיית תיאודורוס",
+    "fr": "Saint-Théodore",
+    "en": "St Theodore’s",
+    "ru": "Св. Феодор"
+   },
+   "text": {
+    "he": "הכנסייה הדרומית שימשה מנזר. ברצפתה מצבות שיש עם כתובות מהשנים 541–618 לספירה. אחת מהן מזכירה את תיאודורוס.",
+    "fr": "L’église sud desservait un monastère. Des inscriptions sur des dalles funéraires en marbre datent des années 541 à 618. L’une mentionne Théodore.",
+    "en": "The southern church served a monastery. Its marble funerary inscriptions date from 541 to 618 CE. One mentions Theodore.",
+    "ru": "Южная церковь служила монастырю. На мраморных плитах сохранились надписи 541–618 годов. Одна упоминает Феодора."
+   },
+   "placementNote": {
+    "he": "המיקום לפי מיפוי השרידים. הגובה, הקירוי ופרטי הבנייה משוערים.",
+    "fr": "Position issue du relevé cartographique. Hauteurs, couvertures et détails sont proposés à titre indicatif.",
+    "en": "Mapped position. Heights, roofing and construction details are illustrative.",
+    "ru": "Положение по карте. Высота, кровля и детали показаны условно."
+   },
+   "shape": {
+    "type": "avdat",
+    "part": "south",
+    "at": "o:south",
+    "bearing": 27
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1ZStXepDLx8tZkAQq7Fc-BRwGBI2zpalN/view",
+     "label": "רשות הטבע והגנים · דפדפת גן לאומי עבדת · 18"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.parks.org.il/wp-content/uploads/2026/01/ovdat.pdf#page=2",
+     "label": "Avdat National Park · 18"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.openstreetmap.org/way/1125133965",
+     "label": "OpenStreetMap · south"
+    }
+   ]
+  },
+  {
+   "id": "avdat_press",
+   "certainty": "attested",
+   "pri": 2,
+   "from": 3,
+   "to": 4,
+   "name": {
+    "he": "הגת המרכזית",
+    "fr": "Pressoir central",
+    "en": "Main winepress",
+    "ru": "Главная давильня"
+   },
+   "text": {
+    "he": "חפשו שלושה מפלסים. מן התאים הועברו הענבים למשטח הדריכה, וממנו זרם התירוש אל בורות האיגום. בכרמים שבנחלי צין ועבדת גדלו ענבי יין.",
+    "fr": "Repérez les compartiments, le fouloir puis les cuves en contrebas où coulait le moût. La vigne poussait dans les vallées du Zin et de l’Avdat.",
+    "en": "Find the storage cells, treading floor and lower vats that collected the must. Vines grew in the Zin and Avdat valleys.",
+    "ru": "Найдите отсеки, площадку для давки и нижние чаны для сусла. Виноград выращивали в долинах Цин и Авдат."
+   },
+   "placementNote": {
+    "he": "המיקום לפי מיפוי השרידים. הגובה, הקירוי ופרטי הבנייה משוערים.",
+    "fr": "Position issue du relevé cartographique. Hauteurs, couvertures et détails sont proposés à titre indicatif.",
+    "en": "Mapped position. Heights, roofing and construction details are illustrative.",
+    "ru": "Положение по карте. Высота, кровля и детали показаны условно."
+   },
+   "shape": {
+    "type": "avdat",
+    "part": "press",
+    "at": "o:press",
+    "bearing": 28
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1ZStXepDLx8tZkAQq7Fc-BRwGBI2zpalN/view",
+     "label": "רשות הטבע והגנים · דפדפת גן לאומי עבדת · 14"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.parks.org.il/wp-content/uploads/2026/01/ovdat.pdf#page=2",
+     "label": "Avdat National Park · 14"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.openstreetmap.org/node/4716996548",
+     "label": "OpenStreetMap · press"
+    }
+   ]
+  },
+  {
+   "id": "avdat_quarter",
+   "certainty": "reconstruction",
+   "pri": 1,
+   "from": 3,
+   "to": 4,
+   "name": {
+    "he": "רובע המגורים",
+    "fr": "Quartier résidentiel",
+    "en": "Residential quarter",
+    "ru": "Жилой квартал"
+   },
+   "text": {
+    "he": "קורות עץ ארוכות היו נדירות בנגב. קשתות אבן קיצרו את המפתח ואפשרו להניח מעליהן לוחות אבן לתקרה. חפשו גם את התעלות ברחוב.",
+    "fr": "Les longues poutres de bois étaient rares. Des arcs rapprochés réduisaient la portée des dalles de pierre du plafond. Cherchez les canaux dans la rue.",
+    "en": "Long wooden beams were scarce. Closely spaced arches reduced the span of the stone ceiling slabs. Look for channels in the street.",
+    "ru": "Длинные деревянные балки были редки. Каменные арки уменьшали пролёт плит перекрытия. Найдите каналы вдоль улицы."
+   },
+   "placementNote": {
+    "he": "המיקום לפי מיפוי השרידים. הגובה, הקירוי ופרטי הבנייה משוערים.",
+    "fr": "Position issue du relevé cartographique. Hauteurs, couvertures et détails sont proposés à titre indicatif.",
+    "en": "Mapped position. Heights, roofing and construction details are illustrative.",
+    "ru": "Положение по карте. Высота, кровля и детали показаны условно."
+   },
+   "shape": {
+    "type": "avdat",
+    "part": "quarter",
+    "at": "o:quarter",
+    "bearing": 32
+   },
+   "sources": [
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1ZStXepDLx8tZkAQq7Fc-BRwGBI2zpalN/view",
+     "label": "רשות הטבע והגנים · דפדפת גן לאומי עבדת · 3–6"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.parks.org.il/wp-content/uploads/2026/01/ovdat.pdf#page=2",
+     "label": "Avdat National Park · 3–6"
+    },
+    {
+     "kind": "online",
+     "url": "https://www.openstreetmap.org/node/4716996523",
+     "label": "OpenStreetMap · quarter"
+    }
+   ]
+  }
+ ],
+ "osm": {
+  "north": {
+   "osm": "node/4716996551"
+  },
+  "tower": {
+   "osm": "node/4716996525"
+  },
+  "quarter": {
+   "osm": "node/4716996523"
+  },
+  "press": {
+   "osm": "node/4716996548"
+  },
+  "stables": {
+   "osm": "node/4716996522"
+  },
+  "baptism": {
+   "osm": "node/4716996550"
+  },
+  "south": {
+   "osm": "way/1125133965"
+  },
+  "lookout": {
+   "osm": "way/478486168"
+  },
+  "west": {
+   "osm": "way/1125133962"
+  },
+  "southcorner": {
+   "osm": "way/1125133963"
+  },
+  "northcorner": {
+   "osm": "way/1125133961"
+  },
+  "settlement": {
+   "osm": "way/478486166"
+  },
+  "camp": {
+   "osm": "way/478486167"
+  },
+  "farm": {
+   "osm": "way/478486165"
+  }
+ },
+ "consultations": [
+  {
+   "provider": "drive",
+   "title": "דפדפת גן לאומי עבדת",
+   "url": "https://drive.google.com/file/d/1ZStXepDLx8tZkAQq7Fc-BRwGBI2zpalN/view",
+   "status": "checked"
+  },
+  {
+   "provider": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Avdat",
+   "status": "checked"
+  },
+  {
+   "provider": "grokipedia",
+   "status": "unavailable"
+  },
+  {
+   "provider": "Israel Nature and Parks Authority",
+   "url": "https://www.parks.org.il/wp-content/uploads/2026/01/ovdat.pdf#page=2",
+   "status": "checked"
+  }
+ ]
+}

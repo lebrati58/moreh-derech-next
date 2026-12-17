@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 const read = p => readFile(new URL('../' + p, import.meta.url), 'utf8');
 const SITES = Object.keys(JSON.parse(await read('tools/site3d-sites.json'))).filter(k => !k.startsWith('_') && existsSync(new URL(`../public/sites3d/${k}/site.json`, import.meta.url)));
 const LANGS = ['he', 'fr', 'en', 'ru'];
-const TYPES = new Set(['church', 'theater', 'bathhouse', 'grandbath', 'latrine', 'sigma', 'circus', 'amphi', 'casemate', 'wall', 'aqueduct', 'path', 'street', 'footprint', 'terraces', 'ramp', 'breakwater', 'pool', 'temple', 'storerooms', 'hall', 'basilica', 'mosque', 'facade', 'marker', 'tholos', 'tower', 'box', 'fortress', 'gate', 'stables', 'altar', 'silo', 'roundtower', 'synagogue']);
+const TYPES = new Set(['avdat', 'church', 'theater', 'bathhouse', 'grandbath', 'latrine', 'sigma', 'circus', 'amphi', 'casemate', 'wall', 'aqueduct', 'path', 'street', 'footprint', 'terraces', 'ramp', 'breakwater', 'pool', 'temple', 'storerooms', 'hall', 'basilica', 'mosque', 'facade', 'marker', 'tholos', 'tower', 'box', 'fortress', 'gate', 'stables', 'altar', 'silo', 'roundtower', 'synagogue']);
 
 for (const s of SITES) {
   test(`${s} : périodes, fiches 4 langues, sources, certitude`, async () => {
@@ -84,4 +84,28 @@ test('frise du temps : chaque époque a son ère et sa couleur, jamais deux vois
     for (let i = 1; i < c.length; i++) assert.notEqual(c[i], c[i - 1], `${f} : époques ${i} et ${i + 1} de même couleur`);
   }
   assert.equal(new Set(Object.values(ERA_COLORS)).size, Object.keys(ERA_COLORS).length, 'une couleur par ère');
+});
+
+test('Avdat · carte, accès par période, reconstitution et cache de terrain', async () => {
+  const site = JSON.parse(await read('public/sites3d/avdat/site.json'));
+  const geo = JSON.parse(await read('public/sites3d/avdat/geo.json'));
+  const map = await read('public/map.html'), sw = await read('public/sw.js');
+  const scene = await read('public/sites3d/avdat/scene.js');
+  assert.deepEqual(site.periods.map(p => p.n), [1,2,3,4]);
+  assert.match(site.scaleNote.he, /משוער/);
+  assert.match(map, /geo:'sites3d\/avdat\/geo.json',anchor:'avdat',href:'site3d.html\?site=avdat'/);
+  const {lat,lon,osm} = geo.anchors.avdat;
+  assert.deepEqual(geo.shapes.find(s => s.osm === osm).pts[0], [lat,lon]);
+  assert.ok(geo.dem.heights.every(h => Number.isFinite(h) && h > 0));
+  const parts = n => site.monuments.filter(m => m.from <= n && n <= m.to).map(m => m.shape.part);
+  assert.ok(parts(1).includes('caravan') && parts(1).includes('temple'));
+  assert.ok(parts(2).includes('camp') && !parts(2).includes('north'));
+  for (const key of ['north','south','fort','water','press']) assert.ok(parts(3).includes(key));
+  assert.ok(!parts(4).includes('caravan') && !parts(4).includes('temple'));
+  for (const m of site.monuments) {
+    assert.equal(m.shape.type,'avdat');
+    assert.ok(scene.includes("case '" + m.shape.part + "':"), m.id);
+    assert.ok(m.placementNote.he && m.sources.some(s=>s.kind === 'online'));
+  }
+  for (const f of ['site.json','geo.json','scene.js']) assert.ok(sw.includes('./sites3d/avdat/'+f));
 });

@@ -137,6 +137,10 @@ body.cinema #museumChip{display:none!important}
 .others{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
 .others b{color:var(--soft);font-weight:800;font-size:12px;padding:0 4px}
 .others a{display:flex;align-items:center;min-height:44px;padding:6px 10px;border-radius:12px;background:#1d2a56;color:var(--ink);text-decoration:none;font-weight:800;font-size:14px}
+body.avdat:has(.sheet.open) .cf-fab{bottom:calc(72dvh + 8px)!important;inset-inline-end:auto;left:calc(50% - 26px)}
+body.avdat .sheet li{overflow-wrap:anywhere}
+body.avdat .lb{box-shadow:0 1px 6px #28180744}
+@media(max-width:480px){body.avdat .strip.tl button{min-width:106px}body.avdat .strip.tl button small{font-size:10px}}
 </style>
 <script src="comfort.js" data-scope="read"></script>
 </head>
@@ -166,7 +170,7 @@ body.cinema #museumChip{display:none!important}
   <div class="strip" id="strip" role="group"></div>
 </section>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sTitle"><button type="button" class="x" id="sClose" aria-label="✕">✕</button><div id="sBody"></div></aside>
-<script type="module" src="sites3d/app.js?v=7"></script>
+<script type="module" src="sites3d/app.js?v=8"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
 <script src="history-link.js"></script>
 </body>

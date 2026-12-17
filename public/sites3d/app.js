@@ -32,6 +32,7 @@ let lang = store.get('mdl_mode_lang', store.get('mdl_lang', 'he')); if (!UI[lang
 const t = k => UI[lang][k] || UI.he[k] || k;
 const tx = o => (o && (o[lang] || o.he)) || '';
 
+let buildAvdat = null;
 let DATA = null, GEO = null, period = 0, selected = null;
 let quality = QS.get('q') || store.get('mdl_j3d_q', (window.matchMedia && matchMedia('(pointer:coarse)').matches) ? 'low' : 'high');
 let realistic = store.get('mdl_j3d_real', '1') === '1';
@@ -91,6 +92,12 @@ function applyUI() {
   $('bQual').querySelector('.ti').textContent = quality === 'high' ? 'HD' : 'SD'; $('bColors').setAttribute('aria-pressed', String(!realistic));
   if (!DATA) return;
   document.title = tx(DATA.title) + ' — Moreh Derech NEXT'; $('title').textContent = tx(DATA.title);
+  if (SITE === 'avdat') {
+    document.body.classList.add('avdat');
+    document.querySelector('[data-t="sub"]').textContent = tx(DATA.scaleNote);
+    const anchor = GEO?.anchors?.avdat;
+    if (anchor) $('back').href = 'map.html?f=d3&v=' + anchor.lat + ',' + anchor.lon + ',15';
+  }
   const C = DATA.certainty;
   $('legend').innerHTML = Object.keys(C).map(k => `<span><i style="background:${C[k].color}"></i><em>${esc(tx(C[k].name))}</em></span>`).join('') +
     `<span class="old"><i></i><em>${esc(t('old'))}</em></span><span class="more">${esc(t('exag'))}</span><span class="more attrl">${esc(t('attr') + ((GEO && GEO.dem && GEO.dem.source) || '—'))}</span>`;
@@ -124,6 +131,7 @@ function openSheet(id) {
     ${m.builder ? `<div class="box built">🏗️ <b>${esc(t('builtBy'))}:</b> ${esc(tx(m.builder))}</div>` : ''}<p>${esc(tx(m.text))}</p>${sec('function', m.function)}${sec('events', m.events)}${sec('dims', m.dims)}${sec('remains', m.remains)}${sec('debate', m.debate, 'debate')}${sec('other', m.otherView, 'other')}${m.guide && m.guide[lang] ? `<div class="box guide"><b>🎒 ${esc(t('guide'))}${m.guide.min ? ` · ${m.guide.min} ${esc(t('min'))}` : ''}</b><ol>${m.guide[lang].map(([h, x]) => `<li><b>${esc(h)}</b> ${esc(x)}</li>`).join('')}</ol></div>` : ''}${sec('note', m.placementNote, 'note')}${m.schematic ? `<div class="box note">📐 ${esc(t('schem'))}</div>` : ''}
     <div class="k">${esc(t('sources'))}</div><ul>${m.sources.map(s => `<li>${srcIcon(s.kind)} <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a> <small style="color:var(--soft)">(${esc(t(s.kind))})</small></li>`).join('')}</ul>
     ${placed.has(id) ? `<div class="acts"><button type="button" id="sShow">${esc(t('show'))}</button></div>` : `<div class="box note">${esc(t('noPos'))}</div>`}`;
+  $('sheet').scrollTop = 0;
   $('sheet').classList.add('open');
   const b = $('sShow'); if (b) b.onclick = () => { $('sheet').classList.remove('open'); flyTo(id); };
   updateLabelSel();
@@ -135,11 +143,12 @@ function openList() {
     return `<button type="button" ${m ? `data-id="${m.id}"` : 'disabled'}><i style="background:${m ? '#ffd24d' : '#5a6488'}"></i><span>${i + 1}. ${esc(tx(s.name))}<small>${s.min} ${esc(t('min'))}${m ? (rdy ? ' · ✅ ' + esc(t('ready')) : '') : ' · ' + esc(t('soon'))}</small></span></button>`; };
   const tourHtml = T && T.stops ? `<div class="k">🎒 ${esc(t('tour'))}${T.date ? ' · ' + esc(T.date) : ''}</div><div class="list">${T.stops.map(tourRow).join('')}</div>` : '';
   $('sBody').innerHTML = `${tourHtml}<h2 id="sTitle">${esc(t('all'))}</h2><div class="list">${items.filter(isNow).map(row).join('')}${items.filter(m => !isNow(m)).length ? `<div class="k">${esc(t('old'))}</div>` + items.filter(m => !isNow(m)).map(row).join('') : ''}</div>`;
+  $('sheet').scrollTop = 0;
   $('sheet').classList.add('open');
   $('sBody').querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const m = DATA.monuments.find(x => x.id === b.dataset.id); if (m && !inPeriod(m)) { period = m.from; store.set('mdl_s3d_period_' + SITE, String(period)); renderPeriod(); } openSheet(b.dataset.id); });
 }
 $('sClose').onclick = () => { $('sheet').classList.remove('open'); selected = null; updateLabelSel(); };
-function goPeriod(n) { if (!DATA.periods.some(p => p.n === n)) return; period = n; store.set('mdl_s3d_period_' + SITE, String(period)); $('sheet').classList.remove('open'); selected = null; closePick(); renderPeriod(); const cur = $('strip').querySelector('[aria-pressed=true]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+function goPeriod(n) { if (!DATA.periods.some(p => p.n === n)) return; period = n; store.set('mdl_s3d_period_' + SITE, String(period)); $('sheet').classList.remove('open'); selected = null; closePick(); renderPeriod(); if (buildAvdat) homeView(true); const cur = $('strip').querySelector('[aria-pressed=true]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' }); }
 $('strip').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) goPeriod(Number(b.dataset.p)); });
 function closePick() { $('pPick').hidden = true; $('pBig').setAttribute('aria-expanded', 'false'); document.querySelector('.periods').classList.remove('picking'); }
 $('pBig').onclick = () => { if (!$('pPick').hidden) return closePick();
@@ -178,6 +187,10 @@ function init3d() {
   scene.add(new THREE.HemisphereLight('#eef4ff', '#8a7356', 0.35));
   sun = new THREE.DirectionalLight('#fff0d8', 3.2); sun.position.copy(sp).multiplyScalar(3000); sun.castShadow = true;
   const sm = hi ? 4096 : 2048; sun.shadow.mapSize.set(sm, sm); Object.assign(sun.shadow.camera, { left: -900, right: 900, top: 900, bottom: -900, near: 200, far: 8000 });
+  if (buildAvdat) {
+    Object.assign(sun.shadow.camera, {left:-390,right:390,top:390,bottom:-390});
+    sun.shadow.camera.updateProjectionMatrix();
+  }
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.8; scene.add(sun, sun.target);
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.48; controls.minDistance = 20; controls.maxDistance = 6000; controls.screenSpacePanning = false;
@@ -243,7 +256,7 @@ function buildTrees(v, d, Sth, E) {
   const g = new THREE.Group(); kinds.forEach((k, i) => g.add(SM.trees(out[i], k))); return g;
 }
 function homeView(anim) {
-  const h = DATA.home || {}, c = wpt(h.at) || [0, 0], dist = h.dist || 900, el = (h.elev || 35) * Math.PI / 180, [bx, bz] = bearingVec(h.from ?? 200);
+  const h = DATA.periods.find(p => p.n === period)?.home || DATA.home || {}, c = wpt(h.at) || [0, 0], dist = (h.mobileDist && innerWidth < innerHeight ? h.mobileDist : h.dist) || 900, el = (h.elev || 35) * Math.PI / 180, [bx, bz] = bearingVec(h.from ?? 200);
   const ty = ground(c[0], c[1]) + (h.lift || 0), eye = new THREE.Vector3(c[0] + bx * dist * Math.cos(el), ty + dist * Math.sin(el), c[1] + bz * dist * Math.cos(el));
   if (anim) tween(eye, new THREE.Vector3(c[0], ty, c[1])); else { camera.position.copy(eye); controls.target.set(c[0], ty, c[1]); controls.update(); }
 }
@@ -252,7 +265,7 @@ function tween(eye, target, dur = 1100) { tw = { t0: performance.now(), dur, e0:
 function objectsOf(id) { const out = []; world.traverse(o => { if (o.userData && o.userData.id === id && o.parent === world) out.push(o); }); return out; }
 function boundsOf(id) { const b = new THREE.Box3(); objectsOf(id).forEach(o => b.expandByObject(o)); return b; }
 function flyTo(id) {
-  const b = boundsOf(id); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), r = Math.max(40, Math.max(s.x, s.z) * 1.2, s.y * 1.6);
+  const b = boundsOf(id); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), r = Math.max(40, Math.max(s.x, s.z) * (buildAvdat ? Math.max(1.2,1.31/camera.aspect) : 1.2), s.y * 1.6);
   const dir = camera.position.clone().sub(controls.target).setY(0).normalize(); tween(c.clone().add(dir.multiplyScalar(r)).setY(c.y + r * 0.7), c);
 }
 function disposeTree(o) { o.traverse(c => { if (c.geometry) c.geometry.dispose(); }); }
@@ -262,7 +275,7 @@ function add(obj, m, now) {
   if (!realistic || !now) {
     const colr = now ? DATA.certainty[m.certainty].color : '#bdb5a6', fm = flat(colr, m.certainty === 'hypothesis' && now ? { transparent: true, opacity: 0.6 } : {});
     if (!realistic || DATA.greyOld) obj.traverse(c => { if (c.isMesh && !c.userData.keep) c.material = fm; });
-  } else if (m.certainty === 'hypothesis') obj.traverse(c => { if (c.isMesh) { const mm = c.material.clone(); mm.transparent = true; mm.opacity = 0.72; c.material = mm; } });
+  } else if (m.certainty === 'hypothesis' && !buildAvdat) obj.traverse(c => { if (c.isMesh) { const mm = c.material.clone(); mm.transparent = true; mm.opacity = 0.72; c.material = mm; } });
   world.add(obj); placed.add(m.id); return obj;
 }
 function label(m, x, y, z, now) {
@@ -284,6 +297,7 @@ const lines = sh => (sh.lines ? sh.lines.map(L => L.map(wpt).filter(Boolean)) : 
 function buildModel(m, sh) {
   const at = wpt(sh.at || (m.anchor && 'a:' + m.anchor)), gyAt = at ? ground(at[0], at[1]) : 0, K = sh.kind || DATA.stone || 'ashlar';
   const F = sh.fit ? (() => { const P = biggest(sh.fit); return P ? fit(P) : null; })() : null;
+  if (buildAvdat && sh.type === 'avdat') return buildAvdat(sh, period, wpt, ground);
   switch (sh.type) {
     case 'theater': { // orientation et rayon déduits du contour OSM (demi-cercle) si disponible
       let c = at, bearing = sh.bearing ?? 0, R = sh.R || 40;
@@ -439,7 +453,10 @@ function loop(now) {
   labels.map(l => { vtmp.copy(l.p).project(camera); return { l, x: (vtmp.x + 1) / 2 * W, y: (1 - vtmp.y) / 2 * H, ok: vtmp.z < 1 && vtmp.z > -1, d: camera.position.distanceTo(l.p) }; })
     .sort((a, b) => (b.l.id === selected) - (a.l.id === selected) || b.l.pri - a.l.pri || a.d - b.d)
     .forEach(o => { const el = o.l.el; if (o.l.near && o.d > o.l.near && o.l.id !== selected) { el.style.display = 'none'; return; } if (!o.ok || o.x < -50 || o.x > W + 50 || o.y < 40 || o.y > H - 120) { el.style.display = 'none'; return; }
-      const w = el.offsetWidth || 90, h = el.offsetHeight || 24, bx = [o.x - w / 2, o.y - h, o.x + w / 2, o.y];
+      if (buildAvdat && !o.l.width) { el.style.display = ''; o.l.width = el.offsetWidth; o.l.height = el.offsetHeight; }
+      const w = o.l.width || el.offsetWidth || 90, h = o.l.height || el.offsetHeight || 24, bx = [o.x - w / 2, o.y - h, o.x + w / 2, o.y];
+      if (buildAvdat && bx[1]<220 && (lang==='he' ? bx[0]<60 : bx[2]>W-60)) { el.style.display='none'; return; }
+      if (buildAvdat && (bx[0]<3 || bx[2]>W-3 || bx[1]<56 || bx[3]>H-163)) { el.style.display='none'; return; }
       if (boxes.some(b => bx[0] < b[2] && bx[2] > b[0] && bx[1] < b[3] && bx[3] > b[1]) && o.l.id !== selected) { el.style.display = 'none'; return; }
       boxes.push(bx); el.style.display = ''; el.style.left = o.x + 'px'; el.style.top = o.y + 'px'; });
   if (!document.body.dataset.ready) { document.body.dataset.ready = '1'; $('msg').style.display = 'none';
@@ -462,8 +479,9 @@ window.MDSite3D = {
   applyUI(); $('msg').textContent = t('preparing');
   try {
     const [d, g] = await Promise.all([fetch(`sites3d/${SITE}/site.json`).then(r => { if (!r.ok) throw new Error('site'); return r.json(); }), fetch(`sites3d/${SITE}/geo.json`).then(r => r.ok ? r.json() : null).catch(() => null)]);
+    if (SITE === 'avdat') ({ buildAvdat } = await import('./avdat/scene.js'));
     DATA = d; GEO = g;
-    fetch(`sites3d/${SITE}/context.json`).then(r => r.ok ? r.json() : null).then(c => { CTX = c; syncContext(); }).catch(() => {});
+    if (SITE !== 'avdat') fetch(`sites3d/${SITE}/context.json`).then(r => r.ok ? r.json() : null).then(c => { CTX = c; syncContext(); }).catch(() => {});
   } catch (e) { $('msg').textContent = t('loadErr'); return; }
   period = Number(QS.get('period') || store.get('mdl_s3d_period_' + SITE, DATA.defaultPeriod || DATA.periods[0].n)); if (!DATA.periods.some(p => p.n === period)) period = DATA.defaultPeriod || DATA.periods[0].n;
   { const om = OPEN_ID && DATA.monuments.find(m => m.id === OPEN_ID); if (om && (period < om.from || period > om.to)) period = om.from; } // lien direct : on se place à une époque où le lieu existe
