@@ -2366,6 +2366,14 @@ Non repris, par prudence : le chapitre « שמירת טבע במערת הנטי�
 - Aucune réponse écrite de Lionel sur les trois suites proposées le 14 décembre n'a été trouvée dans le dépôt ni dans la session. Sa seule trace est la fusion de la PR #179 le 16 décembre.
 - Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
 
+## 17 décembre 2026, 8 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage**, pour la même raison que le passage de 5 h 23 : la carte est épuisée et la seule brochure restante sans fiche (חמת טבריה, `e37700b9fa58`, en anglais) attend la décision de Lionel.
+- **Recomptes sur `main`** (pas de mémoire) : 50 lieux, dont 30 avec fiche (`"fx": true`), 20 écartés ; 65 fichiers de faits ; 102 documents prioritaires, dont 56 avec fiche. Aucun brouillon de fiche n'attend dans la PR : les fiches déjà en ligne sont passées par la PR #179, fusionnée le 16 décembre.
+- **Brochures hébraïques restantes sans fiche** : aucune. Les 3 écartées (בטיחה, le plan du camping de חורשת טל, אבטח) restent écartées.
+- **Point à voir dans la PR** : la branche `claude/rtg-quotidien` porte quatre commits `data(...)` qui ne sont pas du travail RTG (`dfd59a1` panorama, `c5d17cb` antiq, `2e382b2` tanakh, `12be715` graves) et modifient des fichiers `public/*.json`. Ils ont été laissés tels quels : ils viennent d'un autre agent ou d'un workflow, à vérifier par Lionel avant la mise en ligne.
+- Moyen de lecture : aucun PDF ouvert à ce passage. Aucun code ni fichier public RTG modifié ; aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |

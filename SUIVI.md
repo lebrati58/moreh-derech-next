@@ -1211,6 +1211,10 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - ⚠️ **Lacune corrigée au journal** : **חמת טבריה** (brochure anglaise seule, `e37700b9fa58`) n'est ni faite ni écartée. Ce n'est pas une source hébraïque : **à trancher par Lionel**.
 - Couverture : 56/102 sources prioritaires avec fiche. Tests רט״ג non relancés (aucun code modifié). Aucun SQL.
 
+### 17 décembre 2026 (passage programmé, 8 h 23) — 🌿 Fiches רט״ג : aucune fiche écrite (Claude, branche `claude/rtg-quotidien`, PR #212 ouverte)
+- 🏁 Même constat qu'à 5 h 23 : 50 lieux, 30 avec fiche, 20 écartés ; aucune brochure hébraïque restante. חמת טבריה (anglais seul) attend toujours la décision de Lionel.
+- ⚠️ La branche porte 4 commits `data(...)` d'un autre agent ou d'un workflow (panorama, antiq, tanakh, graves) qui ne sont pas du RTG : laissés tels quels, à vérifier avant « yallah ».
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.
