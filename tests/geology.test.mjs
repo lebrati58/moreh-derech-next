@@ -75,7 +75,73 @@ test('appliquer les couleurs du service, refuser les canaux hors plage', () => {
 });
 test('les ressources de géologie sont prévues dans le cache de la carte', () => {
   const sw=readFileSync(new URL('../public/sw.js',import.meta.url),'utf8');
-  for(const name of ['field.js?v=1','field.css?v=1','terrain.js?v=1','geology.json']){
+  for(const name of ['field.js?v=2','field.css?v=2','terrain.js?v=1','geology.json']){
     assert.ok(sw.includes("'./geology/"+name+"'"));
   }
+});
+
+test('carte géologique · accès direct au point, GPS facultatif, filtres dans les options', async () => {
+  const {runInNewContext} = await import('node:vm');
+  const script = readFileSync(new URL('../public/geology/field.js',import.meta.url),'utf8');
+  const bar = {
+    children:[], contains(node){return this.children.includes(node);},
+    prepend(...nodes){this.children.unshift(...nodes);}
+  };
+  const sites = {append(node){this.filters=node;}}, filters = {};
+  const content = {querySelector(s){return s==='#geo-sites'?sites:null;}};
+  const dialog = {
+    querySelector(s){return s==='.geo-content'?content:{};},
+    showModal(){this.open=true;},close(){this.open=false;this.onclose();},
+    addEventListener(k,v){this['on'+k]=v;},setAttribute(){}
+  };
+  const map = {
+    createPane:()=>({style:{}}),attributionControl:{addAttribution(){},removeAttribution(){}},
+    on(){},off(){},getZoom:()=>9,getBounds:()=>({}),distance:()=>90000,setView(ll){this.ll=ll;}
+  };
+  let request, geoCalls=0, permit=false;
+  const env = {
+    document:{body:{append(){}},createElement:t=>t==='dialog'?dialog:{setAttribute(){}}},
+    L:{canvas(){},latLng:(lat,lng)=>({lat,lng}),circleMarker:()=>({addTo:()=>({remove(){}})})},
+    navigator:{onLine:true,geolocation:{getCurrentPosition(ok,fail){
+      geoCalls++;
+      if(!permit)return fail({code:1});
+      ok({coords:{latitude:30.83,longitude:34.77,accuracy:9}});
+    }}},
+    fetch:async url=>{
+      request = new URL(url).searchParams.get('geometry');
+      const properties = {code_geo50:195,name_heb:'מור',symbol:'symbol-test'};
+      return {ok:true,json:async()=>({features:[{properties}]})};
+    },AbortController,URLSearchParams,setTimeout,clearTimeout
+  };
+  runInNewContext(script,env);
+  const ui=env.MDGeology.mount(map,bar,()=>null,()=>{},filters);
+  ui.sync(true);ui.sync(true);
+  assert.equal(bar.children.length,3);
+  const [hint,gps,options]=bar.children;
+  assert.match(hint.textContent,/געו במפה/);
+  options.onclick();
+  assert.equal(sites.filters,filters);
+  assert.match(content.innerHTML,/תבליט 3D/);
+  dialog.close();
+  ui.identify({lat:31.2,lng:35.1});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(request,'35.1,31.2');
+  const [short,more]=content.innerHTML.split('<details><summary>מידע נוסף ומקורות');
+  assert.match(short,/קירטון ובו גושי צור/);
+  assert.doesNotMatch(short,/symbol-test|31.20000/);
+  assert.match(more,/symbol-test/);
+  dialog.close();
+  assert.equal(geoCalls,0);
+  gps.onclick();
+  assert.match(content.innerHTML,/בחירה במפה/);
+  assert.equal(request,'35.1,31.2');
+  dialog.close();
+  permit=true;
+  gps.onclick();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(request,'34.77,30.83');
+  assert.equal(map.ll.lat,30.83);
+  assert.match(content.innerHTML,/דיוק המיקום כ־9/);
+  ui.sync(false);
+  assert.equal(dialog.open,false);
 });
