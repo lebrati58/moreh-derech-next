@@ -2391,6 +2391,14 @@ Non repris, par prudence : le chapitre « שמירת טבע במערת הנטי�
 - **Aucune source ouverte** à ce passage : pas de PDF téléchargé, pas de workflow `rtg-text-out` lancé. Aucun code ni fichier public RTG modifié, donc aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
 - Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
 
+## 17 décembre 2026, 19 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage**, pour la même raison que les passages de 5 h 23, 8 h 23, 11 h 23 et 14 h 23 : la carte est épuisée et la seule brochure hébraïque restante sans fiche (חמת טבריה, `e37700b9fa58`, en anglais seul) attend la décision de Lionel.
+- **Recomptes sur `origin/main`** (pas de mémoire) : 50 lieux, dont 30 avec fiche (`"fx": true`) et 20 écartés ; 102 documents prioritaires, dont 56 avec fiche (`structured: true`) et 46 sans.
+- **Blocage relevé** : la PR #212 est toujours en conflit avec `main` (`mergeable_state: dirty`, base `5c293de`, `main` désormais à `577bd88`). Elle porte les quatre commits `data(...)` d'un autre agent. Non résolu ici, pour ne pas réécrire ce travail.
+- **Aucune source ouverte** à ce passage : pas de PDF téléchargé, pas de workflow `rtg-text-out` lancé. Aucun code ni fichier public RTG modifié, donc aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+- Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
