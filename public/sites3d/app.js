@@ -32,7 +32,7 @@ let lang = store.get('mdl_mode_lang', store.get('mdl_lang', 'he')); if (!UI[lang
 const t = k => UI[lang][k] || UI.he[k] || k;
 const tx = o => (o && (o[lang] || o.he)) || '';
 
-const isNegevTown = SITE === 'mamshit' || SITE === 'shivta';
+const isNegevTown = ['mamshit','shivta','haluza'].includes(SITE);
 let customBuilder = null;
 let DATA = null, GEO = null, period = 0, selected = null;
 let quality = QS.get('q') || store.get('mdl_j3d_q', (window.matchMedia && matchMedia('(pointer:coarse)').matches) ? 'low' : 'high');
@@ -99,6 +99,7 @@ function applyUI() {
     const anchor = GEO?.anchors?.[SITE];
     if (anchor) $('back').href = 'map.html?f=d3&v=' + anchor.lat + ',' + anchor.lon + ',15';
   }
+  if (QS.get('from') === 'incense' && (SITE === 'avdat' || isNegevTown)) $('back').href = 'map.html?f=incense#p=incense%3A'+SITE;
   const C = DATA.certainty;
   $('legend').innerHTML = Object.keys(C).map(k => `<span><i style="background:${C[k].color}"></i><em>${esc(tx(C[k].name))}</em></span>`).join('') +
     `<span class="old"><i></i><em>${esc(t('old'))}</em></span><span class="more">${esc(t('exag'))}</span><span class="more attrl">${esc(t('attr') + ((GEO && GEO.dem && GEO.dem.source) || '—'))}</span>`;
@@ -499,7 +500,7 @@ window.MDSite3D = {
   try {
     const [d, g] = await Promise.all([fetch(`sites3d/${SITE}/site.json`).then(r => { if (!r.ok) throw new Error('site'); return r.json(); }), fetch(`sites3d/${SITE}/geo.json`).then(r => r.ok ? r.json() : null).catch(() => null)]);
     if (SITE === 'avdat') ({ buildAvdat: customBuilder } = await import('./avdat/scene.js'));
-    if (isNegevTown) ({ buildNegev: customBuilder } = await import('./negev.js'));
+    if (isNegevTown) ({ buildNegev: customBuilder } = await import('./negev.js?v=2'));
     DATA = d; GEO = g;
     if (!customBuilder) fetch(`sites3d/${SITE}/context.json`).then(r => r.ok ? r.json() : null).then(c => { CTX = c; syncContext(); }).catch(() => {});
   } catch (e) { $('msg').textContent = t('loadErr'); return; }

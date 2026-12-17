@@ -1,0 +1,849 @@
+{
+ "site": "haluza",
+ "title": {
+  "he": "חלוצה",
+  "fr": "Haloutza",
+  "en": "Haluza",
+  "ru": "Халуца"
+ },
+ "defaultPeriod": 1,
+ "translationStatus": "draft",
+ "scaleNote": {
+  "he": "שחזור משוער על מישור · המיקומים בקירוב",
+  "fr": "Maquette sur terrain plat · positions approximatives",
+  "en": "Level model · approximate locations",
+  "ru": "Плоская модель · положение условно"
+ },
+ "home": {
+  "at": {
+   "off": "a:haluza",
+   "dx": 0,
+   "dz": 0
+  },
+  "from": 185,
+  "elev": 49,
+  "dist": 678,
+  "mobileDist": 810
+ },
+ "terrain": {
+  "lo": "#dab989"
+ },
+ "otherSites": {
+  "mamshit": {
+   "he": "ממשית",
+   "fr": "Mamshit",
+   "en": "Mamshit",
+   "ru": "Мамшит"
+  },
+  "shivta": {
+   "he": "שבטה",
+   "fr": "Shivta",
+   "en": "Shivta",
+   "ru": "Шивта"
+  },
+  "avdat": {
+   "he": "עבדת",
+   "fr": "Avdat",
+   "en": "Avdat",
+   "ru": "Авдат"
+  },
+  "masada": {
+   "he": "מצדה",
+   "fr": "Massada",
+   "en": "Masada",
+   "ru": "Масада"
+  },
+  "caesarea": {
+   "he": "קיסריה",
+   "fr": "Césarée",
+   "en": "Caesarea",
+   "ru": "Кесария"
+  },
+  "beitshean": {
+   "he": "בית שאן",
+   "fr": "Beit Shean",
+   "en": "Beit She'an",
+   "ru": "Бейт-Шеан"
+  },
+  "herodium": {
+   "he": "הרודיון",
+   "fr": "Hérodion",
+   "en": "Herodium",
+   "ru": "Иродион"
+  },
+  "megiddo": {
+   "he": "תל מגידו",
+   "fr": "Tel Megiddo",
+   "en": "Tel Megiddo",
+   "ru": "Тель Мегиддо"
+  },
+  "tzippori": {
+   "he": "ציפורי",
+   "fr": "Tsippori",
+   "en": "Sepphoris",
+   "ru": "Ципори"
+  },
+  "gamla": {
+   "he": "גמלא",
+   "fr": "Gamla",
+   "en": "Gamla",
+   "ru": "Гамла"
+  },
+  "arad": {
+   "he": "תל ערד",
+   "fr": "Tel Arad",
+   "en": "Tel Arad",
+   "ru": "Тель Арад"
+  },
+  "beersheba": {
+   "he": "תל באר שבע",
+   "fr": "Tel Beer-Sheva",
+   "en": "Tel Be'er Sheva",
+   "ru": "Тель Беэр-Шева"
+  },
+  "qumran": {
+   "he": "קומראן",
+   "fr": "Qumrân",
+   "en": "Qumran",
+   "ru": "Кумран"
+  },
+  "banias": {
+   "he": "בניאס",
+   "fr": "Banias",
+   "en": "Banias",
+   "ru": "Баниас"
+  },
+  "nimrod": {
+   "he": "מבצר נמרוד",
+   "fr": "Forteresse de Nimrod",
+   "en": "Nimrod Fortress",
+   "ru": "Крепость Нимрод"
+  },
+  "beitguvrin": {
+   "he": "בית גוברין ומרשה",
+   "fr": "Beit Guvrin et Marésha",
+   "en": "Beit Guvrin & Maresha",
+   "ru": "Бейт-Гуврин и Мареша"
+  },
+  "lachish": {
+   "he": "תל לכיש",
+   "fr": "Tel Lakhish",
+   "en": "Tel Lachish",
+   "ru": "Тель Лахиш"
+  },
+  "qeiyafa": {
+   "he": "חורבת קייאפה",
+   "fr": "Khirbet Qeiyafa",
+   "en": "Khirbet Qeiyafa",
+   "ru": "Хирбет-Кейафа"
+  },
+  "beitshearim": {
+   "he": "בית שערים",
+   "fr": "Beit Shearim",
+   "en": "Beit She'arim",
+   "ru": "Бейт-Шеарим"
+  },
+  "apollonia": {
+   "he": "אפולוניה",
+   "fr": "Apollonia",
+   "en": "Apollonia",
+   "ru": "Аполлония"
+  },
+  "eingedi": {
+   "he": "עין גדי",
+   "fr": "Ein Gedi",
+   "en": "Ein Gedi",
+   "ru": "Эйн-Геди"
+  },
+  "beitalpha": {
+   "he": "בית אלפא",
+   "fr": "Beit Alpha",
+   "en": "Beit Alpha",
+   "ru": "Бейт-Альфа"
+  },
+  "baram": {
+   "he": "ברעם",
+   "fr": "Baram",
+   "en": "Bar'am",
+   "ru": "Барам"
+  },
+  "nazareth": {
+   "he": "נצרת",
+   "fr": "Nazareth",
+   "en": "Nazareth",
+   "ru": "Назарет"
+  },
+  "tabor": {
+   "he": "הר תבור",
+   "fr": "Mont Thabor",
+   "en": "Mount Tabor",
+   "ru": "Гора Фавор"
+  },
+  "kafrkanna": {
+   "he": "כפר כנא",
+   "fr": "Kafr Kanna",
+   "en": "Kafr Kanna",
+   "ru": "Кафр-Кана"
+  }
+ },
+ "certainty": {
+  "attested": {
+   "color": "#3fbf8a",
+   "name": {
+    "he": "שריד מתועד · צורה משוערת",
+    "fr": "Vestige attesté, forme estimée",
+    "en": "Attested remains, estimated form",
+    "ru": "Подтверждённые руины, форма условна"
+   }
+  },
+  "reconstruction": {
+   "color": "#f0b44c",
+   "name": {
+    "he": "שחזור מבוסס",
+    "fr": "Reconstruction argumentée",
+    "en": "Reasoned reconstruction",
+    "ru": "Обоснованная реконструкция"
+   }
+  }
+ },
+ "periods": [
+  {
+   "n": 1,
+   "era": "byzantine",
+   "name": {
+    "he": "העיר הביזנטית",
+    "fr": "Ville byzantine",
+    "en": "Byzantine town",
+    "ru": "Византийский город"
+   },
+   "dates": {
+    "he": "סוף המאה החמישית לספירה",
+    "fr": "Fin du Vᵉ siècle",
+    "en": "Late 5th century CE",
+    "ru": "Конец V века н. э."
+   }
+  },
+  {
+   "n": 2,
+   "era": "today",
+   "name": {
+    "he": "תכנית השרידים",
+    "fr": "Plan des vestiges",
+    "en": "Archaeological plan",
+    "ru": "План руин"
+   },
+   "dates": {
+    "he": "חפירות וסקר גאופיזי",
+    "fr": "Fouilles et prospection",
+    "en": "Excavations and survey",
+    "ru": "Раскопки и съёмка"
+   }
+  }
+ ],
+ "monuments": [
+  {
+   "id": "haluza_elusaTheatre",
+   "shape": {
+    "type": "negev",
+    "at": {
+     "off": "a:haluza",
+     "dx": 112,
+     "dz": 207
+    },
+    "bearing": -12,
+    "part": "elusaTheatre"
+   },
+   "pri": 9,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "certainty": "reconstruction",
+   "name": {
+    "he": "התיאטרון הרומי",
+    "fr": "Théâtre romain",
+    "en": "Roman theatre",
+    "ru": "Римский театр"
+   },
+   "text": {
+    "he": "בקצה הדרום־מזרחי של העיר פנתה הבמה אל העיר. תרומה פרטית אפשרה את שיפוץ התיאטרון בשנת 454 או 455 לספירה.",
+    "fr": "Au sud-est, le bâtiment de scène se trouvait du côté de la ville. Un don privé a financé une rénovation en 454 ou 455.",
+    "en": "The stage building faced the city on its southeastern edge. A private gift financed renovations in 454 or 455 CE.",
+    "ru": "На юго-востоке здание сцены было обращено к городу. Частное пожертвование позволило обновить театр в 454 или 455 году."
+   },
+   "placementNote": {
+    "he": "מיקום יחסי לפי איור 15. הגבהים והבתים שברקע משוערים. תכנית השרידים כוללת גם ממצאים מתחת לפני הקרקע.",
+    "fr": "Position relative d’après la figure 15. Hauteurs et maisons voisines hypothétiques. Le plan inclut des structures enfouies.",
+    "en": "Relative position from figure 15. Heights and surrounding houses are conjectural. The plan includes buried features.",
+    "ru": "Положение по рис. 15. Высота и соседние дома условны. План включает подземные объекты."
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://publications.dainst.org/journals/aa/article/download/3580/7643/#page=15",
+     "label": "Heinzelmann et al. · Elusa · AA 2022/1 · Fig. 15 · theatre, Late Antiquity"
+    },
+    {
+     "kind": "online",
+     "url": "https://whc.unesco.org/en/list/1107/maps/",
+     "label": "UNESCO · Haluza 1107-002"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "רט״ג · דפדפת ממשית, עמ׳ 1 · הקשר אזורי בלבד, דרך הבשמים"
+    }
+   ]
+  },
+  {
+   "id": "haluza_elusaA",
+   "shape": {
+    "type": "negev",
+    "at": {
+     "off": "a:haluza",
+     "dx": 101,
+     "dz": 137
+    },
+    "bearing": 0,
+    "part": "elusaA"
+   },
+   "pri": 6,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "certainty": "reconstruction",
+   "name": {
+    "he": "הכנסייה המזרחית",
+    "fr": "Basilique orientale A",
+    "en": "Eastern basilica A",
+    "ru": "Восточная базилика A"
+   },
+   "text": {
+    "he": "ליד התיאטרון נחשפה בזיליקה בת שלוש ספינות עם חצר ממערב. הגודל ועיטורי השיש הובילו להצעה ששימשה כנסיית בישוף.",
+    "fr": "Près du théâtre, une cour précède les trois nefs à l’ouest. Le décor de marbre et la taille ont suggéré une fonction épiscopale.",
+    "en": "The three-aisled church near the theatre had a western courtyard. Size and marble decoration suggest an episcopal role.",
+    "ru": "Три нефа и западный двор находятся рядом с театром. Размер и мраморное убранство позволяют предположить епископский статус."
+   },
+   "placementNote": {
+    "he": "מיקום יחסי לפי איור 15. הגבהים והבתים שברקע משוערים. תכנית השרידים כוללת גם ממצאים מתחת לפני הקרקע.",
+    "fr": "Position relative d’après la figure 15. Hauteurs et maisons voisines hypothétiques. Le plan inclut des structures enfouies.",
+    "en": "Relative position from figure 15. Heights and surrounding houses are conjectural. The plan includes buried features.",
+    "ru": "Положение по рис. 15. Высота и соседние дома условны. План включает подземные объекты."
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://publications.dainst.org/journals/aa/article/download/3580/7643/#page=15",
+     "label": "Heinzelmann et al. · Elusa · AA 2022/1 · Fig. 15 · Basilica A"
+    },
+    {
+     "kind": "online",
+     "url": "https://whc.unesco.org/en/list/1107/maps/",
+     "label": "UNESCO · Haluza 1107-002"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "רט״ג · דפדפת ממשית, עמ׳ 1 · הקשר אזורי בלבד, דרך הבשמים"
+    }
+   ]
+  },
+  {
+   "id": "haluza_elusaB",
+   "shape": {
+    "type": "negev",
+    "at": {
+     "off": "a:haluza",
+     "dx": -105,
+     "dz": -115
+    },
+    "bearing": 1,
+    "part": "elusaB"
+   },
+   "pri": 7,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "certainty": "reconstruction",
+   "name": {
+    "he": "בזיליקה ב׳",
+    "fr": "Basilique B",
+    "en": "Basilica B",
+    "ru": "Базилика B"
+   },
+   "text": {
+    "he": "ממערב למרחצאות התגלתה כנסייה נוספת. בחפירה באפסיס נחשפו שרידי ספסלי הכמורה וריצוף שיש.",
+    "fr": "À l’ouest des thermes, les fouilles de l’abside ont révélé des bancs du clergé et un sol en marbre.",
+    "en": "West of the baths, the excavated apse revealed seating for clergy and marble paving.",
+    "ru": "К западу от терм в апсиде обнаружили скамьи духовенства и мраморный пол."
+   },
+   "placementNote": {
+    "he": "מיקום יחסי לפי איור 15. הגבהים והבתים שברקע משוערים. תכנית השרידים כוללת גם ממצאים מתחת לפני הקרקע.",
+    "fr": "Position relative d’après la figure 15. Hauteurs et maisons voisines hypothétiques. Le plan inclut des structures enfouies.",
+    "en": "Relative position from figure 15. Heights and surrounding houses are conjectural. The plan includes buried features.",
+    "ru": "Положение по рис. 15. Высота и соседние дома условны. План включает подземные объекты."
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://publications.dainst.org/journals/aa/article/download/3580/7643/#page=15",
+     "label": "Heinzelmann et al. · Elusa · AA 2022/1 · Fig. 17, 42–44"
+    },
+    {
+     "kind": "online",
+     "url": "https://whc.unesco.org/en/list/1107/maps/",
+     "label": "UNESCO · Haluza 1107-002"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "רט״ג · דפדפת ממשית, עמ׳ 1 · הקשר אזורי בלבד, דרך הבשמים"
+    }
+   ]
+  },
+  {
+   "id": "haluza_elusaBath",
+   "shape": {
+    "type": "negev",
+    "at": {
+     "off": "a:haluza",
+     "dx": -42,
+     "dz": -119
+    },
+    "bearing": 0,
+    "part": "elusaBath"
+   },
+   "pri": 8,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "certainty": "reconstruction",
+   "name": {
+    "he": "בית המרחץ הגדול",
+    "fr": "Grands thermes",
+    "en": "Great baths",
+    "ru": "Большие термы"
+   },
+   "text": {
+    "he": "בקצה רחוב העמודים עמד מתחם שאורכו כ־53 מטר ורוחבו כ־46 מטר. היו בו חדרי רחצה, חצר מוקפת עמודים ואזורי שירות.",
+    "fr": "Les thermes d’environ 53 × 46 m réunissaient salles de bain, cour à colonnes et locaux de service au bout de la rue.",
+    "en": "The roughly 53 × 46 m baths at the end of the street included bathing rooms, a colonnaded court and service areas.",
+    "ru": "В конце улицы находились термы размером около 53 × 46 м с купальнями, двором и служебными помещениями."
+   },
+   "placementNote": {
+    "he": "מיקום יחסי לפי איור 15. הגבהים והבתים שברקע משוערים. תכנית השרידים כוללת גם ממצאים מתחת לפני הקרקע.",
+    "fr": "Position relative d’après la figure 15. Hauteurs et maisons voisines hypothétiques. Le plan inclut des structures enfouies.",
+    "en": "Relative position from figure 15. Heights and surrounding houses are conjectural. The plan includes buried features.",
+    "ru": "Положение по рис. 15. Высота и соседние дома условны. План включает подземные объекты."
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://publications.dainst.org/journals/aa/article/download/3580/7643/#page=15",
+     "label": "Heinzelmann et al. · Elusa · AA 2022/1 · Fig. 17 · §34"
+    },
+    {
+     "kind": "online",
+     "url": "https://whc.unesco.org/en/list/1107/maps/",
+     "label": "UNESCO · Haluza 1107-002"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "רט״ג · דפדפת ממשית, עמ׳ 1 · הקשר אזורי בלבד, דרך הבשמים"
+    }
+   ]
+  },
+  {
+   "id": "haluza_elusaWay",
+   "shape": {
+    "type": "negev",
+    "at": {
+     "off": "a:haluza",
+     "dx": 65,
+     "dz": -104
+    },
+    "bearing": -4,
+    "part": "elusaWay"
+   },
+   "pri": 5,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "certainty": "reconstruction",
+   "name": {
+    "he": "רחוב העמודים",
+    "fr": "Rue à portiques",
+    "en": "Colonnaded street",
+    "ru": "Улица с портиками"
+   },
+   "text": {
+    "he": "חלק מהרחובות הראשיים לוו בסטווים. הריצוף והסטווים שנחפרו מתוארכים לאמצע המאה החמישית.",
+    "fr": "Des portiques bordaient certaines portions des grandes rues. Les tronçons fouillés ont été pavés vers le milieu du Vᵉ siècle.",
+    "en": "Porticoes lined parts of the major streets. Excavated paving and porticoes date to the mid-fifth century.",
+    "ru": "Часть главных улиц обрамляли портики. Мощение и портики датируют серединой V века."
+   },
+   "placementNote": {
+    "he": "מיקום יחסי לפי איור 15. הגבהים והבתים שברקע משוערים. תכנית השרידים כוללת גם ממצאים מתחת לפני הקרקע.",
+    "fr": "Position relative d’après la figure 15. Hauteurs et maisons voisines hypothétiques. Le plan inclut des structures enfouies.",
+    "en": "Relative position from figure 15. Heights and surrounding houses are conjectural. The plan includes buried features.",
+    "ru": "Положение по рис. 15. Высота и соседние дома условны. План включает подземные объекты."
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://publications.dainst.org/journals/aa/article/download/3580/7643/#page=15",
+     "label": "Heinzelmann et al. · Elusa · AA 2022/1 · Fig. 15, 17 · street network"
+    },
+    {
+     "kind": "online",
+     "url": "https://whc.unesco.org/en/list/1107/maps/",
+     "label": "UNESCO · Haluza 1107-002"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "רט״ג · דפדפת ממשית, עמ׳ 1 · הקשר אזורי בלבד, דרך הבשמים"
+    }
+   ]
+  },
+  {
+   "id": "haluza_elusaCourt",
+   "shape": {
+    "type": "negev",
+    "at": {
+     "off": "a:haluza",
+     "dx": 39,
+     "dz": 11
+    },
+    "bearing": 5,
+    "part": "elusaCourt"
+   },
+   "pri": 9,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "certainty": "reconstruction",
+   "name": {
+    "he": "מבנה הפריסטיל",
+    "fr": "Édifice à péristyle",
+    "en": "Peristyle building",
+    "ru": "Здание с перистилем"
+   },
+   "text": {
+    "he": "במפגש רחובות מרכזיים ניצב מבנה של כ־60 על 60 מטר. חצרו הוקפה עמודים מארבעה צדדים. שימושו המדויק אינו ודאי.",
+    "fr": "À un carrefour, cet édifice d’environ 60 m de côté s’organisait autour d’une cour à quatre portiques. Sa fonction précise reste incertaine.",
+    "en": "This building at a crossroads measured about 60 m on each side. Four porticoes enclosed its court. Its use remains uncertain.",
+    "ru": "Здание у перекрёстка со стороной около 60 м имело двор с четырьмя портиками. Назначение не установлено."
+   },
+   "placementNote": {
+    "he": "מיקום יחסי לפי איור 15. הגבהים והבתים שברקע משוערים. תכנית השרידים כוללת גם ממצאים מתחת לפני הקרקע.",
+    "fr": "Position relative d’après la figure 15. Hauteurs et maisons voisines hypothétiques. Le plan inclut des structures enfouies.",
+    "en": "Relative position from figure 15. Heights and surrounding houses are conjectural. The plan includes buried features.",
+    "ru": "Положение по рис. 15. Высота и соседние дома условны. План включает подземные объекты."
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://publications.dainst.org/journals/aa/article/download/3580/7643/#page=15",
+     "label": "Heinzelmann et al. · Elusa · AA 2022/1 · Fig. 28–29 · §30"
+    },
+    {
+     "kind": "online",
+     "url": "https://whc.unesco.org/en/list/1107/maps/",
+     "label": "UNESCO · Haluza 1107-002"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "רט״ג · דפדפת ממשית, עמ׳ 1 · הקשר אזורי בלבד, דרך הבשמים"
+    }
+   ]
+  },
+  {
+   "id": "haluza_elusaWell",
+   "shape": {
+    "type": "negev",
+    "at": {
+     "off": "a:haluza",
+     "dx": -139,
+     "dz": 122
+    },
+    "bearing": 0,
+    "part": "elusaWell"
+   },
+   "pri": 4,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "certainty": "reconstruction",
+   "name": {
+    "he": "באר בשולי העיר",
+    "fr": "Puits en périphérie",
+    "en": "Well on the outskirts",
+    "ru": "Колодец на окраине"
+   },
+   "text": {
+    "he": "במפת המחקר מסומנות בארות בשוליים המערביים והדרומיים של חלוצה. כאן מוצגת אחת מהן באופן סכמטי.",
+    "fr": "Le plan indique plusieurs puits en bordure ouest et sud de la ville. Celui-ci illustre l’un de ces points d’eau.",
+    "en": "The plan marks wells along the western and southern edges. This model illustrates one of them.",
+    "ru": "План отмечает колодцы на западе и юге города. Здесь условно показан один из них."
+   },
+   "placementNote": {
+    "he": "מיקום יחסי לפי איור 15. הגבהים והבתים שברקע משוערים. תכנית השרידים כוללת גם ממצאים מתחת לפני הקרקע.",
+    "fr": "Position relative d’après la figure 15. Hauteurs et maisons voisines hypothétiques. Le plan inclut des structures enfouies.",
+    "en": "Relative position from figure 15. Heights and surrounding houses are conjectural. The plan includes buried features.",
+    "ru": "Положение по рис. 15. Высота и соседние дома условны. План включает подземные объекты."
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://publications.dainst.org/journals/aa/article/download/3580/7643/#page=15",
+     "label": "Heinzelmann et al. · Elusa · AA 2022/1 · Fig. 15 · wells"
+    },
+    {
+     "kind": "online",
+     "url": "https://whc.unesco.org/en/list/1107/maps/",
+     "label": "UNESCO · Haluza 1107-002"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "רט״ג · דפדפת ממשית, עמ׳ 1 · הקשר אזורי בלבד, דרך הבשמים"
+    }
+   ]
+  }
+ ],
+ "osm": {},
+ "infill": {
+  "at": "a:haluza",
+  "part": "infill",
+  "bearing": 0,
+  "blocks": [
+   [
+    -144,
+    -169,
+    5,
+    4,
+    9
+   ],
+   [
+    -83,
+    -191,
+    6,
+    3,
+    4
+   ],
+   [
+    -27,
+    -188,
+    5,
+    4,
+    1
+   ],
+   [
+    31,
+    -183,
+    6,
+    4,
+    -8
+   ],
+   [
+    90,
+    -174,
+    6,
+    4,
+    3
+   ],
+   [
+    145,
+    -155,
+    5,
+    5,
+    9
+   ],
+   [
+    -157,
+    -112,
+    4,
+    6,
+    7
+   ],
+   [
+    -137,
+    -51,
+    7,
+    5,
+    -8
+   ],
+   [
+    -70,
+    -47,
+    6,
+    6,
+    -5
+   ],
+   [
+    -7,
+    -54,
+    6,
+    4,
+    -3
+   ],
+   [
+    55,
+    -49,
+    6,
+    4,
+    3
+   ],
+   [
+    118,
+    -49,
+    6,
+    4,
+    6
+   ],
+   [
+    173,
+    -53,
+    4,
+    5,
+    5
+   ],
+   [
+    -160,
+    10,
+    6,
+    5,
+    -5
+   ],
+   [
+    -96,
+    14,
+    7,
+    4,
+    -3
+   ],
+   [
+    -30,
+    10,
+    5,
+    5,
+    4
+   ],
+   [
+    106,
+    12,
+    5,
+    5,
+    3
+   ],
+   [
+    161,
+    14,
+    6,
+    5,
+    7
+   ],
+   [
+    -133,
+    75,
+    6,
+    5,
+    5
+   ],
+   [
+    -74,
+    72,
+    6,
+    5,
+    10
+   ],
+   [
+    -12,
+    72,
+    5,
+    5,
+    9
+   ],
+   [
+    46,
+    71,
+    6,
+    5,
+    9
+   ],
+   [
+    107,
+    74,
+    6,
+    5,
+    2
+   ],
+   [
+    161,
+    80,
+    5,
+    5,
+    1
+   ],
+   [
+    -88,
+    128,
+    7,
+    4,
+    6
+   ],
+   [
+    -22,
+    126,
+    7,
+    5,
+    4
+   ],
+   [
+    45,
+    125,
+    6,
+    4,
+    -2
+   ],
+   [
+    160,
+    135,
+    4,
+    4,
+    9
+   ],
+   [
+    -36,
+    178,
+    6,
+    4,
+    6
+   ],
+   [
+    27,
+    189,
+    6,
+    5,
+    -8
+   ],
+   [
+    56,
+    242,
+    4,
+    4,
+    -9
+   ],
+   [
+    181,
+    194,
+    4,
+    5,
+    4
+   ]
+  ]
+ },
+ "description": "Elusa · selected urban sectors. Background houses illustrate density only. No navigation or measured terrain."
+}

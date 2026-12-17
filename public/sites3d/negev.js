@@ -95,7 +95,7 @@ export function buildNegev(sh,period,point,ground) {
       const a=k*D/3, r=D/6-.32, high=ruin?(p==='south'?6.4:p==='north'?8:2.4):h+.05;
       if(!ruin)arch(west,a,D/3,2.65,2.15,Math.PI/2,.25);
       else for(const s of sides)B(west,.25,a+s*1.62,.74,1.4,.72);
-      if(k && (p==='nilus'||p==='martyrs')){room(east+1.9,a,4,D/3,h);continue}
+      if(k && (p==='nilus'||p==='martyrs'||p==='elusaB')){room(east+1.9,a,4,D/3,h);continue}
       C(east,.01,a,r+.33,.26,floor);
       for(let i=0;i<14;i++){
         const t=(i+.5)*Math.PI/14-Math.PI/2;
@@ -181,6 +181,77 @@ export function buildNegev(sh,period,point,ground) {
     case 'square':B(0,0,0,36,.12,29,floor);room(0,-12,22,6,4);for(const s of sides)B(s*11,0,0,.96,.7,16);break;
     case 'press':pool(0,0,14,12);B(0,.94,0,13.4,.17,11.3,trim);for(let j=-2;j<=2;j++)B(j*3,1,-4,.36,.85,3);for(const s of sides)pool(3*s,8,3,3);break;
     case 'vaults':B(0,0,0,9,.2,14,floor);for(let i=-2;i<=2;i++)arch(0,i*3,9,1.6,7);for(let i=0;i<6;i++)B(0,5.46,-6+i,9,.26,.97,trim);break;
+    case 'elusaTheatre': {
+      // Stage on the urban side. Segmented cavea with radial stairs.
+      const tiers=ruin?5:13;
+      for(let j=0;j<tiers;j++){
+        const radius=10+j*1.36, H=(j+1)*(ruin?.17:.63);
+        for(let i=0;i<44;i++){
+          if(ruin && (i+j*2)%11===0)continue;
+          const t=Math.PI*(i+.5)/44;
+          B(radius*Math.cos(t),0,radius*Math.sin(t),1.44,H,radius*.073,i%9===4?earth:trim,-t);
+        }
+      }
+      B(0,0,-3,45,ruin?.32:1.3,7,floor);
+      if(ruin)line(0,-7,46,1.45,1.6);
+      else {
+        for(let j=-5;j<=5;j++){
+          arch(j*4.1,-7,4.1,4.25,2.76,0,1.28);
+          col(j*4.1,-5.75,6.2,1.3);
+        }
+        B(0,7.27,-7,46,1.25,3.6,trim);
+        for(const s of sides)room(s*24,-3,5,10,9);
+      }
+      break;
+    }
+    case 'elusaWay':{
+      B(0,0,0,135,.12,15,floor);
+      for(const s of sides){
+        for(let j=-16;j<=16;j++)col(4*j,s*4.4,ruin?.37+rand():4.4,.12);
+        line(0,s*8,132,.55,4.5);
+        if(!ruin)B(0,4.52,s*6.25,132,.36,4.85,sand);
+      }break;
+    }
+    case 'elusaCourt':{
+      B(0,0,0,60,.12,60,floor);
+      for(const s of sides){
+        for(let i=-4;i<=4;i++){
+          col(i*4.22,s*18,ruin?.36+rand():4.8,.12);
+          col(s*19,i*4,ruin?.36+rand():4.8,.12);
+        }
+        for(let j=-3;j<=3;j++){
+          room(j*8.5,s*26.5,8.42,7,5.65);
+          room(s*27,j*6.4,6,6.32,5.65);
+        }
+        if(!ruin){B(0,4.92,s*20.6,49,.33,5.8,sand);B(s*21.7,4.92,0,6,.33,35.5,sand)}
+      }
+      break;
+    }
+    case 'elusaA':case 'elusaB':{
+      church();
+      const q=p==='elusaA'?18:21;
+      g.scale.set((p==='elusaA'?40:41)/38,1,q/17);break;
+    }
+    case 'elusaBath':{
+      B(0,0,0,53,.14,46,floor);
+      for(let i=-2;i<=2;i++){
+        room(i*10.5,-15,10.4,15,i%2?7:6);
+        if(!ruin && Math.abs(i)<2)put(new T.Mesh(new T.SphereGeometry(4.8,18,8,0,Math.PI*2,0,Math.PI/2),sand),i*10.5,i%2?7:6,-15);
+        for(const s of sides)col(i*4.2,7+s*9,ruin?.64:4);
+      }
+      for(const s of sides){
+        for(let j=-1;j<=1;j++){
+          room(20*s,7+j*10,12.8,9.9,4.95);
+          col(10*s,7+j*4.5,ruin?.72:4);
+        }
+        if(!ruin){B(s*11.8,4.2,7,4,.35,19,sand);B(0,4.2,7+s*11,27.5,.35,4,sand)}
+      }
+      line(0,22,27,.8,3.5);break;
+    }
+    case 'elusaWell':
+      C(0,0,0,5,.24,floor);C(0,.23,0,2,ruin?.35:1,trim);C(0,ruin?.59:1.24,0,1.52,.04,dark);
+      if(!ruin){for(const s of sides)B(s*2,0,0,.45,4,.45);B(0,4,0,5,.35,.5,dark)}
+      break;
     case 'infill':
       for(const [u,v,n,d,rot] of sh.blocks){
         const r=rot*Math.PI/180;
