@@ -6,7 +6,7 @@ Même format et même niveau de preuve que le lot 14 ([Mamshit et Hérodion](mam
 
 Ordre : la liste de `public/rtg/places.json` (46 lieux du calque רט״ג de la carte). Un lieu est « fait » quand un de ses documents porte `"fx": true`. Depuis le 5e passage du 7 décembre 2026, la carte est épuisée : on continue avec les brochures en hébreu de `content/rtg/national-coverage.json` (voir « Suite »).
 
-## Lieux en attente dans la PR
+## Lieux de la PR #179 (fusionnée le 16 décembre 2026)
 
 | Date | Lieu | Fiche | Source officielle | Pages | SHA-256 du PDF lu |
 | --- | --- | --- | --- | --- | --- |
@@ -2353,6 +2353,19 @@ Non repris, par prudence : le chapitre « שמירת טבע במערת הנטי�
 
 **Les pages n'ont été lues qu'en texte extrait, et converties depuis un ancien gabarit de police** ; la carte d'accès, le schéma et les photos n'ont pas été vus. La brochure n'est pas datée, et elle décrit une visite guidée en groupe qui ne correspond plus à la page officielle d'aujourd'hui : elle est donc ancienne. Les dimensions, la surface et la date de déclaration ne reposent que sur elle. Le cours n'a pas de document sur la grotte. Les deux autres documents de רט״ג ont été lus par une lecture de machine, qui résume. Sélection partielle : le reste de la brochure n'est pas contrôlé. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
 
+## 17 décembre 2026 — passage sans fiche (déclenchement automatique, vers 5 h 23)
+
+- **Aucune fiche écrite à ce passage.** La carte est épuisée et la liste prioritaire n'a plus de brochure en hébreu sans fiche.
+- **Comptes faits dans le dépôt sur `main`** (pas de mémoire) :
+  - `public/rtg/places.json` : 50 lieux, dont 30 avec un document `"fx": true`. Les 20 autres sont tous dans « Lieux sans source officielle ».
+  - `content/rtg/national-coverage.json` : 102 documents prioritaires, dont 56 avec fiche (`structured: true`) et 46 sans. Ces 46 sont 33 brochures et 13 cartes.
+  - Les 46 sans fiche : éditions en anglais, arabe, italien, français ou russe de lieux déjà faits ; cartes ; documents déjà écartés au 14 décembre.
+- **Correction de la « Suite » du 14 décembre.** La phrase « toutes de lieux déjà faits ou sans lieu identifié » est inexacte pour **חמת טבריה** : la brochure `e37700b9fa58` (« דפדפת חמת טבריה - באנגלית ») est **en anglais seulement**, le lieu n'est pas sur la carte, il n'a pas été écarté et il n'a pas de fiche. C'est le seul lieu restant de la liste prioritaire. Une fiche tirée d'une brochure anglaise sort de la règle « brochures en hébreu d'abord » : **à trancher par Lionel**.
+- Vérifiés, sans fiche à écrire : חי בר כרמל (brochure hébraïque `9b6c301b71c8`, déjà en fiche ; l'édition anglaise et l'arabe ne sont pas de nouveaux lieux), תל דן (brochure hébraïque `08d4706c710e`, déjà en fiche), גמלא (la brochure anglaise `5f3dda0a6f30` n'est pas une source de fiche ; le lieu est traité dans la fiche de יער יהודיה).
+- **Aucune source ouverte à ce passage** : pas de PDF téléchargé, pas de workflow `rtg-text-out` lancé. Aucun code ni fichier public modifié, donc aucun test רט״ג relancé. Aucun SQL, aucun changement Supabase.
+- Aucune réponse écrite de Lionel sur les trois suites proposées le 14 décembre n'a été trouvée dans le dépôt ni dans la session. Sa seule trace est la fusion de la PR #179 le 16 décembre.
+- Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
@@ -2394,7 +2407,7 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **10 en hébreu**, aucun exploitable comme lieu nouveau : 3 écartés après lecture (בטיחה `523e7810c433`, le plan du camping de חורשת טל `0765cccde748`, אבטח `d3402bbc8f85`) ; 5 documents de lieux **qui ont déjà leur fiche** (brochures de אפולוניה `c5c6df1c8fef` et de בית גוברין `7484daa8964e`, dépliant-carte de מגדל צדק `5be92ea21a0e`, cartes de נחל פרת `4f493ca84e2d` et de מערת הנטיפים `1904cfac519f`) ; 2 cartes qui ne sont pas des lieux (« מפת המסלול לשימושכם » `287c5f89d080`, « מפת חניוני לילה » `73b2a78b4ccb`).
 - **36 en langue étrangère ou indéterminée** : 30 éditions en anglais, 1 en arabe (חי בר כרמל) et 5 cartes sans langue claire, toutes de lieux déjà faits ou sans lieu identifié. Après le cas de מערת הנטיפים, les 5 cartes à langue indéterminée ont été regardées une par une : ce sont des cartes, pas des brochures ; aucune brochure hébraïque ne se cache parmi elles.
 
-**À dire à Lionel** : la tâche quotidienne a fait le tour de la bibliothèque. Trois suites possibles, à son choix — (1) arrêter la tâche ; (2) la faire porter sur les brochures en **langues étrangères** des lieux déjà faits, pour vérifier les fiches existantes ou préparer des versions traduites ; (3) la faire porter sur les documents de la bibliothèque qui ne sont ni brochures ni guides (articles de magazine, « מדריך למדריך » restants, études), avec un niveau de preuve à redéfinir. Sans sa réponse, **les prochains passages n'écriront rien de nouveau** et se contenteront de redire ce point.
+**À dire à Lionel** : la tâche quotidienne a fait le tour de la bibliothèque. Trois suites possibles, à son choix — (1) arrêter la tâche ; (2) la faire porter sur les brochures en **langues étrangères** des lieux déjà faits, pour vérifier les fiches existantes ou préparer des versions traduites ; (3) la faire porter sur les documents de la bibliothèque qui ne sont ni brochures ni guides (articles de magazine, « מדריך למדריך » restants, études), avec un niveau de preuve à redéfinir. Sans sa réponse, **les prochains passages n'écriront rien de nouveau** et se contenteront de redire ce point. Correction du 17 décembre : חמת טבריה (brochure anglaise seule) n'est ni faite ni écartée ; voir la section du 17 décembre.
 
 **Notes pour la suite.** Au 2e passage du 14 décembre (מערת הנטיפים) : la brochure est imprimée dans l'ancien gabarit de police ; la conversion MacRoman décrite plus bas marche bien, mais une colonne de la page sort éclatée lettre par lettre dans le flux brut — choisir les citations qui passent les trois formes de lecture (contrôle par script). Les nombres sont à l'endroit dans le flux brut et à l'envers dans la lecture par position. Attention aussi à l'encadré de dates de la fiche (`public/rtg-sheet.js`, `dateSpans`) : il lit « עד 1 » dans « עד 1.5 מטרים » et il ne reconnaît ni « מאי 1968 » seul ni les dates au format 16.3.1975 ; formuler « בשנת ... » quand on veut une puce de date, et éviter « עד » devant un nombre qui n'est pas une année. Au 1er passage du 14 décembre (עין אפק) : un lien automatique faux était à retirer dans `corrections.json` (`"links": []`) : regarder le champ `ln` du document dans `public/rtg/catalog.json` avant d'écrire ; `npm test` ne contient pas les tests רט״ג.
 
