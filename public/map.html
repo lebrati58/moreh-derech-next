@@ -194,6 +194,12 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 .layers{margin-top:8px}
 .lg-row,.lg-sub{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px;padding-bottom:2px}.lg-row::-webkit-scrollbar,.lg-sub::-webkit-scrollbar{display:none}
 .lg-sub{margin-top:7px}.lg-sub[hidden]{display:none}
+#lg_lodging:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));max-height:26dvh;overflow:auto;overscroll-behavior:contain;padding-bottom:6px}
+#lg_lodging .lyr{justify-content:center;padding:0 4px;min-height:36px;font-size:13px}
+#lg_lodging .lyr[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
+#countPill{max-width:calc(100vw - 94px);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+@media(max-width:370px){#lg_lodging:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .lyr#searchBtn{position:relative;padding:0 12px;font-size:16px}.lyr#searchBtn[aria-expanded=true]{background:var(--teal);color:#0d2a33;border-color:#fff}.lyr#searchBtn .on-dot{top:3px;inset-inline-end:3px;width:9px;height:9px}
 .lyr.grp .n{min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:var(--c,#fff);color:#0f1740;font-size:11.5px;line-height:19px;text-align:center}.lyr.grp .n[hidden]{display:none}
 .lyr.grp .ar{font-size:10px;opacity:.8;transition:transform .15s}.lyr.grp[aria-expanded=true] .ar{transform:rotate(180deg)}
@@ -299,6 +305,7 @@ mark{background:#ffd24a;color:#1b1530;border-radius:3px;padding:0 1px}
   <div class="tk-bar" id="grBar" role="group" aria-label="קברים: סינון לפי דת" style="--sc:#c9a7ff" hidden></div>
   <div class="hil-bar" id="hilBar" role="group" aria-label="הילולות קרובות" hidden></div>
   <div class="tk-bar" id="poiBar_swim" role="group" aria-label="רחצה: סינון לפי סוג" style="--sc:#4fc3f7" hidden></div>
+  <div class="tk-bar" id="poiBar_winery" role="group" aria-label="יקבים וסיורים" style="--sc:#eda3c7" hidden></div>
   <div class="tk-bar" id="poiBar_field" role="group" aria-label="שירותים ומים: סינון לפי סוג" style="--sc:#7fd6ff" hidden></div>
   <div class="tk-bar" id="poiBar_worship" role="group" aria-label="בתי תפילה: סינון לפי סוג" style="--sc:#b9a7ff" hidden></div>
   <div class="tk-bar" id="poiBar_memorials" role="group" aria-label="אנדרטאות: סינון לפי סוג" style="--sc:#ff9d9d" hidden></div>
@@ -372,15 +379,22 @@ var catalog,places,counts,road,tours=[],filter={q:'',region:'all',theme:'all'},c
 /* ----- calques : une seule carte, on coche ce qu'on veut voir (le choix est mémorisé) ----- */
 var historyLang=store.get('mdl_mode_lang')||store.get('mdl_lang')||'he';
 var historyTitle=({fr:'Ce jour dans l’histoire',en:'Today in history',ru:'Этот день в истории'})[historyLang]||'היום בהיסטוריה';
-var LAYERS=[{id:'quiz',icon:'🎯',label:'חידונים',c:'#ffd878'},{id:'exam',icon:'📝',label:'מבחן',c:'#9be3ff'},{id:'rtg',icon:'🌿',label:'רט״ג',c:'#5fd18b'},{id:'tanakh',icon:'📖',label:'תנ״ך',c:'#e8c27a'},{id:'nt',icon:'✝️',label:'ברית חדשה',c:'#b9a6ff'},{id:'quran',icon:'🕌',label:'קוראן',c:'#7fd6b0'},{id:'today',icon:'📅',label:historyTitle,c:'#6ff0d4'},{id:'graves',icon:'🪦',label:'קברים',c:'#c9a7ff'},{id:'memorials',icon:'🎗️',label:'אנדרטאות',c:'#ff9d9d'},{id:'antiq',icon:'🏺',label:'עתיקות',c:'#e0b072'},{id:'museums',icon:'🖼️',label:'מוזיאונים',c:'#ffb36b'},{id:'swim',icon:'🏊',label:'רחצה',c:'#4fc3f7'},{id:'coffee',icon:'☕',label:'עגלות קפה',c:'#c8915f'},{id:'field',icon:'🚻',label:'שירותים ומים',c:'#7fd6ff'},{id:'views',icon:'🔭',label:'תצפיות',c:'#ffb36b'},{id:'worship',icon:'🕍',label:'בתי תפילה',c:'#b9a7ff'},{id:'geo',icon:'🪨',label:'גיאולוגיה',c:'#d9a066'},{id:'trails',icon:'🥾',label:'שבילים',c:'#ff8c1a'},{id:'rain',icon:'💧',label:'לאן זורם הגשם',c:'#6fc3ff'},{id:'d3',icon:'🏛️',label:'3D',c:'#f0b44c'}];
+var STAYS=[["hotel", "מלונות", "🏨", "#95caff"], ["apartment", "דירות נופש", "🏢", "#b3b6ff"], ["hostel", "אכסניות", "🛏️", "#9de2d0"], ["camp", "קמפינג", "⛺", "#f2c16d"], ["zimmer", "צימרים", "🛖", "#f2b5dc"], ["guest", "בתי הארחה", "🏠", "#c9dc8d"], ["resort", "כפרי נופש", "🌴", "#8edbad"], ["khan", "חאנים", "🐪", "#e9af73"], ["caravan", "חניוני קרוואנים", "🚐", "#f3a8a6"], ["motel", "מוטלים", "🛎️", "#9ce2f6"], ["fieldschool", "בתי ספר שדה", "🥾", "#b0df94"]];
+var STAY_KEYS=STAYS.map(function(x){return x[0];});
+var LAYERS=[{id:'quiz',icon:'🎯',label:'חידונים',c:'#ffd878'},{id:'exam',icon:'📝',label:'מבחן',c:'#9be3ff'},{id:'rtg',icon:'🌿',label:'רט״ג',c:'#5fd18b'},{id:'tanakh',icon:'📖',label:'תנ״ך',c:'#e8c27a'},{id:'nt',icon:'✝️',label:'ברית חדשה',c:'#b9a6ff'},{id:'quran',icon:'🕌',label:'קוראן',c:'#7fd6b0'},{id:'today',icon:'📅',label:historyTitle,c:'#6ff0d4'},{id:'graves',icon:'🪦',label:'קברים',c:'#c9a7ff'},{id:'memorials',icon:'🎗️',label:'אנדרטאות',c:'#ff9d9d'},{id:'antiq',icon:'🏺',label:'עתיקות',c:'#e0b072'},{id:'museums',icon:'🖼️',label:'מוזיאונים',c:'#ffb36b'},{id:'swim',icon:'🏊',label:'רחצה',c:'#4fc3f7'},{id:'winery',icon:'🍷',label:'יקבים',c:'#eda3c7'},{id:'coffee',icon:'☕',label:'עגלות קפה',c:'#c8915f'},{id:'field',icon:'🚻',label:'שירותים ומים',c:'#7fd6ff'},{id:'views',icon:'🔭',label:'תצפיות',c:'#ffb36b'},{id:'worship',icon:'🕍',label:'בתי תפילה',c:'#b9a7ff'},{id:'geo',icon:'🪨',label:'גיאולוגיה',c:'#d9a066'},{id:'trails',icon:'🥾',label:'שבילים',c:'#ff8c1a'},{id:'rain',icon:'💧',label:'לאן זורם הגשם',c:'#6fc3ff'},{id:'d3',icon:'🏛️',label:'3D',c:'#f0b44c'}];
 /* מסלול 67 : plus de bouton dans la barre (demande de Lionel, 2026-12-03). Le parcours reste dans la liste et la recherche des סיורים ; son tracé n'est dessiné que quand sa fiche est ouverte. */
 /* boutons dépliants : chaque groupe ouvre ses calques (un seul groupe ouvert à la fois quand on touche) */
-var LGROUPS=[{id:'study',icon:'🎓',label:'לימוד',c:'#ffd878',ids:['quiz','exam','d3']},{id:'books',icon:'📖',label:'כתבי קודש',c:'#e8c27a',ids:['tanakh','nt','quran']},{id:'heritage',icon:'🏺',label:'מורשת',c:'#c9a7ff',ids:['today','graves','worship','memorials','antiq','museums']},{id:'nature',icon:'🌿',label:'טבע',c:'#5fd18b',ids:['rtg','geo','trails','rain']},{id:'leisure',icon:'☕',label:'פנאי',c:'#4fc3f7',ids:['swim','coffee']},{id:'field',icon:'🚌',label:'שטח',c:'#7fd6ff',ids:['views','field']}];
+STAYS.forEach(function(x){LAYERS.push({id:x[0],label:x[1],icon:x[2],c:x[3]});});
+var LGROUPS=[{id:'study',icon:'🎓',label:'לימוד',c:'#ffd878',ids:['quiz','exam','d3']},{id:'books',icon:'📖',label:'כתבי קודש',c:'#e8c27a',ids:['tanakh','nt','quran']},{id:'heritage',icon:'🏺',label:'מורשת',c:'#c9a7ff',ids:['today','graves','worship','memorials','antiq','museums']},{id:'nature',icon:'🌿',label:'טבע',c:'#5fd18b',ids:['rtg','geo','trails','rain']},{id:'leisure',icon:'☕',label:'פנאי',c:'#4fc3f7',ids:['swim','coffee','winery']},{id:'lodging',icon:'🛏️',label:'לינה',c:'#95caff',ids:STAY_KEYS},{id:'field',icon:'🚌',label:'שטח',c:'#7fd6ff',ids:['views','field']}];
 var lgOpen={};try{(JSON.parse(store.get('mdl_map_groups')||'null')||[]).forEach(function(k){lgOpen[k]=true;});}catch(e){lgOpen={};}
 var layers={};try{(JSON.parse(store.get('mdl_map_layers')||'null')||['quiz']).forEach(function(k){layers[k]=true;});}catch(e){layers={quiz:true};}
 /* lien partagé (?f=…) : exactement les calques de celui qui partage, sans toucher à ses propres réglages mémorisés */
 if(params.has('f')){layers={};params.get('f').split(',').forEach(function(k){if(/^[a-z0-9_]+$/.test(k))layers[k]=true;});}
 if(params.get('layers'))params.get('layers').split(',').forEach(function(k){layers[k]=true;});
+if(params.has('f')||params.has('layers')){
+  if(STAY_KEYS.some(function(k){return layers[k];}))lgOpen={lodging:true};
+  else if(layers.winery)lgOpen={leisure:true};
+}
 if(/p=rain(:|%3A)/i.test(location.hash))layers.rain=true;
 if(/p=trail(:|%3A)/i.test(location.hash))layers.trails=true; // lien direct vers un sentier : le calque 🥾 s'allume
  // lien direct vers un trajet de goutte : le calque 💧 s'allume
@@ -391,6 +405,8 @@ var GR_TOMB={'rock-cut':'קבר חצוב בסלע',tumulus:'תל קבורה',mau
 /* ----- calque מוזיאונים (OpenStreetMap + ויקינתונים) : filtre par type ----- */
 /* ----- calques simples (OpenStreetMap) : רחצה, עגלות קפה ----- */
 var POI={swim:{file:'swim/swim.json',icon:'🏊',he:'רחצה',unit:'מקומות רחצה',c:'#4fc3f7',T:{sea:{he:'ים',i:'🌊',c:'#4fc3f7'},kinneret:{he:'כנרת',i:'⛵',c:'#6fa8ff'},deadsea:{he:'ים המלח',i:'🧂',c:'#e8d27a'},spring:{he:'מעיינות וגבים',i:'💧',c:'#5fd18b'},pool:{he:'בריכות',i:'🏊',c:'#7fd6ff'},other:{he:'אחר',i:'🏖️',c:'#c9c9c9'}},order:['sea','kinneret','deadsea','spring','pool','other']},
+  winery:{file:'places/winery.json',icon:'🍷',he:'יקבים',unit:'יקבים',c:'#eda3c7',
+    T:{visit:{he:'עם קישור לביקור',i:'🍷',c:'#f9b3d7'},cellar:{he:'ביקור טעון בירור',i:'🍇',c:'#c3a4f6'}},order:['visit','cellar']},
   coffee:{file:'coffee/coffee.json',icon:'☕',he:'עגלות קפה',unit:'עגלות קפה',c:'#c8915f'},
   /* שטח : ce qu'un guide cherche sur le terrain ; OpenStreetMap, non vérifié — tools/build-field.mjs. Un point sans nom porte le nom de sa sorte. */
   /* בתי תפילה : lieux de culte qui comptent pour un guide + monastères + communautés druze, bahaïe, samaritaine — tools/build-worship.mjs */
@@ -402,12 +418,15 @@ var POI={swim:{file:'swim/swim.json',icon:'🏊',he:'רחצה',unit:'מקומו�
   /* גיאולוגיה : seulement ce que dit le cours (Drive) ; coordonnées Wikipédia — tools/build-geology.mjs */
   geo:{file:'geology/geology.json',icon:'🪨',he:'גיאולוגיה',unit:'אתרים גיאולוגיים',c:'#d9a066',T:{magma:{he:'געש וסלעים מגמתיים',i:'🌋',c:'#ff8a65'},sed:{he:'סלעי משקע',i:'🪨',c:'#e8d27a'},meta:{he:'סלעים מותמרים',i:'💎',c:'#c9a7ff'},tect:{he:'קימוט ושבירה',i:'⛰️',c:'#8fb7ff'},karst:{he:'קארסט',i:'🕳️',c:'#7fd6b0'},soil:{he:'קרקע',i:'🟤',c:'#c8915f'},coast:{he:'מישור החוף',i:'🏖️',c:'#4fc3f7'},other:{he:'אחר',i:'🪨',c:'#c9c9c9'}},order:['magma','sed','meta','tect','karst','soil','coast']}};
 var PANO_VP={w655718796:1,n2696108582:1}; /* points de vue du module panorama.html (public/panorama/panorama.json) */
-var POIK=['swim','coffee','views','field','worship','memorials','antiq','geo'],poiD={},poiP={},poiL={},poiOn={};POIK.forEach(function(k){try{poiOn[k]=JSON.parse(store.get('mdl_map_'+k+'_t')||'null')||{};}catch(e){poiOn[k]={};}});
+STAYS.forEach(function(x){
+  POI[x[0]]={file:'places/'+x[0]+'.json',he:x[1],unit:x[1],icon:x[2],c:x[3]};
+});
+var POIK=['swim','coffee','winery','views','field','worship','memorials','antiq','geo'].concat(STAY_KEYS),poiD={},poiP={},poiL={},poiOn={};POIK.forEach(function(k){try{poiOn[k]=JSON.parse(store.get('mdl_map_'+k+'_t')||'null')||{};}catch(e){poiOn[k]={};}});
 function poiT(k,o){var P=POI[k],t=P.T?(P.T[o.t]||P.T.other):{he:P.he,i:P.icon,c:P.c};return k==='swim'&&o.hot?{he:t.he+' · '+hotHe(o),i:'♨️',c:'#ff8a65'}:t;}
 function hotHe(o){return o.hot===2?'מים חמים':'מים חמימים';}
 function loadPoi(){POIK.forEach(function(k){if(on(k)&&!poiP[k]&&!poiL[k]){poiL[k]=MDTours.getJSON(POI[k].file).then(function(j){poiD[k]=j;
-  poiP[k]=(j.places||[]).map(function(o){var t=poiT(k,o);if(!o.n)o.n={he:t.he};return {kind:'poi',layer:k,key:k+':'+o.id,id:k+':'+o.id,p:o,title:o.n.he,lat:o.lat,lon:o.lon,placed:[{name:o.n.he,lat:o.lat,lon:o.lon}],search:norm([o.n.he,o.city,POI[k].he,t.he,o.hot?'חם חמים מעיינות חמים מעיין חם':''].filter(Boolean).join(' '))};});
-  buildPoi(k);render(false);}).catch(function(){poiP[k]=[];});}});}
+  poiP[k]=(j.places||[]).map(function(o){var t=poiT(k,o);if(!o.n)o.n={he:t.he};return {kind:'poi',layer:k,key:k+':'+o.id,id:k+':'+o.id,p:o,title:o.n.he,lat:o.lat,lon:o.lon,placed:[{name:o.n.he,lat:o.lat,lon:o.lon}],search:norm([o.n.he,o.n.en,o.city,POI[k].he,t.he,k==='winery'?'יקב יקבים winery domaine cave':STAY_KEYS.indexOf(k)>=0?'לינה '+k:'',o.hot?'חם חמים מעיינות חמים מעיין חם':''].filter(Boolean).join(' '))};});
+  buildPoi(k);render(false);}).catch(function(){if(k==='winery'||STAY_KEYS.indexOf(k)>=0){poiL[k]=null;meMsg('טעינת '+POI[k].he+' נכשלה. כבו והפעילו את השכבה כדי לנסות שוב.');}else poiP[k]=[];});}});}
 function visPoi(k){return on(k)&&poiP[k]?poiP[k].filter(function(s){return (poiOn[k]._hot===true?!!s.p.hot:poiOn[k][s.p.t]!==false)&&(poiOn[k]._acc!==true||!!(s.p.f&&s.p.f.wc===1))&&(!filter.q||s.search.indexOf(filter.q)>=0);}):[];}
 function buildPoi(k){var P=POI[k],b=$('poiBar_'+k);if(!P.T||!b)return syncPoi();var c=poiD[k].counts||{},order=P.order.filter(function(t){return c[t];});
   b.innerHTML='<span class="lbl">'+P.icon+' סוג:</span>'+order.map(function(t){var x=P.T[t];return '<button type="button" data-pt="'+t+'" aria-pressed="'+(poiOn[k][t]!==false)+'" style="--c:'+x.c+'">'+x.i+' '+esc(x.he)+' · '+c[t]+'</button>';}).join('')+(poiD[k].hotCount?'<button type="button" data-pt="_hot" aria-pressed="'+(poiOn[k]._hot===true)+'" style="--c:#ff8a65">♨️ רק מים חמים · '+poiD[k].hotCount+'</button>':'')+(poiD[k].accCount?'<button type="button" data-pt="_acc" aria-pressed="'+(poiOn[k]._acc===true)+'" style="--c:#9be3ff">♿ רק נגיש · '+poiD[k].accCount+'</button>':'');
@@ -476,8 +495,8 @@ function wxFill(p,o,c,sea){if(!$('wxBox'))return;var q='latitude='+(+o.lat).toFi
 /* alentours : les lieux des autres calques à moins de 5 km (chargés une fois, à la première fiche ouverte) */
 var nearP=null;
 function nearLoad(){if(nearP)return nearP;var J=function(f){return MDTours.getJSON(f).catch(function(){return null;});};
-  nearP=Promise.all([J('graves/graves.json'),J('museums/museums.json'),J('swim/swim.json'),J('coffee/coffee.json'),J('rtg/places.json'),J('memorials/memorials.json'),J('antiq/antiq.json')]).then(function(a){var L=[],put=function(j,layer,pre,icon){((j&&j.places)||[]).forEach(function(o){L.push({l:layer,id:pre+o.id,t:o.n.he||o.n.name,lat:o.lat,lon:o.lon,i:icon});});};
-    put(a[0],'graves','gr:','🪦');put(a[1],'museums','mu:','🖼️');put(a[2],'swim','swim:','🏊');put(a[3],'coffee','coffee:','☕');put(a[5],'memorials','memorials:','🎗️');put(a[6],'antiq','antiq:','🏺');
+  nearP=Promise.all([J('graves/graves.json'),J('museums/museums.json'),J('swim/swim.json'),J('coffee/coffee.json'),J('rtg/places.json'),J('memorials/memorials.json'),J('antiq/antiq.json'),J(POI.winery.file),J(POI.hotel.file)]).then(function(a){var L=[],put=function(j,layer,pre,icon){((j&&j.places)||[]).forEach(function(o){L.push({l:layer,id:pre+o.id,t:o.n.he||o.n.name,lat:o.lat,lon:o.lon,i:icon});});};
+    put(a[0],'graves','gr:','🪦');put(a[1],'museums','mu:','🖼️');put(a[2],'swim','swim:','🏊');put(a[3],'coffee','coffee:','☕');put(a[5],'memorials','memorials:','🎗️');put(a[6],'antiq','antiq:','🏺');put(a[7],'winery','winery:','🍷');put(a[8],'hotel','hotel:','🏨');
     ((a[4]&&a[4].places)||[]).forEach(function(q){if(Number.isFinite(q.lat)&&Number.isFinite(q.lon))L.push({l:'rtg',id:q.key,t:q.short||q.he,lat:q.lat,lon:q.lon,i:'🌿'});});return L;});return nearP;}
 function nearFill(p){if(!$('nearBox'))return;nearLoad().then(function(L){var box=$('nearBox');if(!box||!current||current.id!==p.id)return;
   var N=L.filter(function(x){return x.id!==p.id&&x.id!==p.key;}).map(function(x){return {x:x,d:Math.hypot((x.lat-p.lat)*111000,(x.lon-p.lon)*94000)};}).filter(function(y){return y.d<=5000&&y.d>15;}).sort(function(a,b){return a.d-b.d;});
@@ -506,6 +525,15 @@ function renderPoiSheet(p){
   if(k==='views'&&o.dir)h+=box('🧭 כיוון המבט','<p>'+esc(o.dir)+' (לפי OpenStreetMap).</p>');
   if(k==='views'&&PANO_VP[o.id])h+=box('📱 כשנמצאים במקום: מצלמה חיה (ניסוי)','<p><a href="panorama.html?vp='+encodeURIComponent(o.id)+'">שמות האתרים על מסך המצלמה, מנקודת התצפית הזאת (ניסוי) ↗</a></p>');
   if(k==='field')h+='<div class="tk-ref" style="border-inline-start-color:#ffd878"><b>⚠️ מידע מהקהילה – לא מידע בדוק</b><p>הנקודה מגיעה מ־OpenStreetMap ולא נבדקה במקום: ייתכן שהמקום סגור, נעול או לא מתוחזק. כדאי לתכנן גם חלופה.</p></div>';
+  if(k==='winery'||STAY_KEYS.indexOf(k)>=0){
+    var note=k==='winery'?(o.visit?'מידע על ביקור מופיע בקישור של היקב. מומלץ לתאם מראש.':'קבלת קהל לא אומתה. יש לברר עם היקב לפני ההגעה.') :
+      (k==='camp'||k==='caravan'||k==='khan'?'לפני היציאה בדקו עם מפעיל האתר אם הלינה מותרת בתאריך המבוקש והאם נדרש תיאום.':'יש לבדוק מול המקום אם הוא פעיל ואם נותרו מקומות פנויים.');
+    h+=box(k==='winery'?'🍷 תכנון ביקור':'🛏️ תכנון לינה',
+      (o.n.en?'<p><bdi dir="ltr">'+esc(o.n.en)+'</bdi></p>':'')+
+      (o.visit?'<p><a href="'+esc(o.visit)+'" target="_blank" rel="noopener noreferrer">פרטי ביקור באתר היקב ↗</a></p>':'')+
+      '<p>'+note+'</p>'+(o.approx?'<p class="notice">הסימון מייצג את מתחם המקום. ייתכן שהכניסה נמצאת בנקודה אחרת.</p>':'')+
+      '<p>'+fNav(o)+'</p>');
+  }
   if(k==='coffee'&&o.kosher)h+=box('✡️ כשרות','<p>כשר (לפי OpenStreetMap).</p>');
   if(k==='geo'){var gs={};(poiD.geo.sources||[]).forEach(function(x){gs[x.id]=x;});var used={},gw=o.wp&&/^(\w+):(.+)$/.exec(o.wp);
     h+=box('📚 מה לומדים בקורס',o.facts.map(function(f){used[f.src]=1;return '<p>'+esc(f.text)+'</p>';}).join(''));
@@ -528,7 +556,7 @@ function renderPoiSheet(p){
   var gm='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(k==='field'?o.lat+','+o.lon:o.n.he+(o.city?' '+o.city:''));
   h+=box('📇 פרטים ויצירת קשר',(o.phone?'<p>📞 <a href="tel:'+esc(o.phone.tel)+'"><bdi dir="ltr">'+esc(o.phone.show)+'</bdi></a></p>':'')+(o.web?'<p>🌐 <a href="'+esc(o.web)+'" target="_blank" rel="noopener">אתר ↗</a></p>':'')+'<p>📍 <a href="'+gm+'" target="_blank" rel="noopener">'+(k==='field'?'המקום':k==='memorials'||k==='antiq'||k==='views'||k==='worship'?'תמונות ומידע נוסף':'שעות, טלפון ותמונות')+' בגוגל מפות ↗</a></p>');
   var wp=o.wp&&/^(\w+):(.+)$/.exec(o.wp);
-  h+='<div class="sec-title">🔗 קישורים</div><p class="notice">'+(wp?'<a href="https://'+esc(wp[1])+'.wikipedia.org/wiki/'+encodeURIComponent(wp[2])+'" target="_blank" rel="noopener">ויקיפדיה ↗</a> · ':'')+(o.id[0]==='q'?'<a href="https://www.wikidata.org/wiki/Q'+o.id.slice(1)+'" target="_blank" rel="noopener">ויקינתונים ↗</a> · ':/^hot-/.test(o.id)?'':'<a href="https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[o.id[0]]+'/'+o.id.slice(1)+'" target="_blank" rel="noopener">OpenStreetMap ↗</a> · ')+fNav(o)+'</p>';
+  h+='<div class="sec-title">🔗 קישורים</div><p class="notice">'+(wp?'<a href="https://'+esc(wp[1])+'.wikipedia.org/wiki/'+encodeURIComponent(wp[2])+'" target="_blank" rel="noopener">ויקיפדיה ↗</a> · ':'')+(o.id[0]==='q'?'<a href="https://www.wikidata.org/wiki/Q'+o.id.slice(1)+'" target="_blank" rel="noopener">ויקינתונים ↗</a> · ':/^hot-/.test(o.id)?'':'<a href="https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[o.id[0]]+'/'+o.id.slice(1)+'" target="_blank" rel="noopener">OpenStreetMap ↗</a> · ')+(k==='winery'||STAY_KEYS.indexOf(k)>=0?'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">ODbL</a>':fNav(o))+'</p>';
   h='<div>'+h.replace('<div class="sec-title">🔗 קישורים</div>','<div id="nearBox"></div><div class="sec-title">🔗 קישורים</div>')+'</div>';
   h+='<p class="foot">'+(o.id[0]==='q'?'מיקום ושם: ויקינתונים (CC0).':/^hot-/.test(o.id)?'מיקום: לפי המקורות שבכרטיס ו-OpenStreetMap.':'מיקום ושם: © תורמי OpenStreetMap (ODbL).')+'</p>';
   $('sheetBody').innerHTML=h;$('closeSheet').addEventListener('click',function(){closeSheet();});nearFill(p);wxFill(p,o,t.c,k==='swim'&&o.t==='sea');}
@@ -847,12 +875,14 @@ function buildLayers(){
   $('layers').innerHTML='<div class="lg-row"><button type="button" class="lyr filt" id="searchBtn" aria-expanded="'+String(!$('searchRow').hidden)+'" aria-controls="searchRow" aria-label="חיפוש במפה" title="חיפוש">🔎<b class="on-dot"'+($('q').value.trim()?'':' hidden')+'></b></button>'+LGROUPS.map(function(g){return '<button type="button" class="lyr grp" data-group="'+g.id+'" aria-expanded="false" aria-controls="lg_'+g.id+'" style="--c:'+g.c+'">'+g.icon+' '+g.label+'<b class="n" hidden></b><span class="ar" aria-hidden="true">▼</span></button>';}).join('')+rest.map(lyrBtn).join('')+'</div>'+
     LGROUPS.map(function(g){return '<div class="lg-sub" id="lg_'+g.id+'" role="group" aria-label="'+g.label+'" hidden>'+g.ids.map(function(k){return byId[k]?lyrBtn(byId[k]):'';}).join('')+'</div>';}).join('');
   syncGroups();
+  var openGroup=$('layers').querySelector('[data-group][aria-expanded="true"]');
+  if(openGroup)openGroup.scrollIntoView({block:'nearest',inline:'nearest'});
   $('layers').addEventListener('click',function(e){var gb=e.target.closest('[data-group]');
     if(gb){var gid=gb.dataset.group,was=!!lgOpen[gid];lgOpen={};if(!was)lgOpen[gid]=true;store.set('mdl_map_groups',JSON.stringify(Object.keys(lgOpen)));syncGroups();if(map)setTimeout(function(){map.invalidateSize();},0);return;}
     var b=e.target.closest('[data-layer]');if(!b)return;var k=b.dataset.layer;layers[k]=!layers[k];if(SC[k]&&layers[k])scFocus=k;
     b.setAttribute('aria-pressed',String(!!layers[k]));store.set('mdl_map_layers',JSON.stringify(Object.keys(layers).filter(on)));syncGroups();
-    if(current&&current.kind&&!on(current.kind))closeSheet();
-    ensureLayers();render(k!=='geo');});
+    if(current&&current.kind&&!on(current.layer||current.kind))closeSheet();
+    ensureLayers();render(k!=='geo'&&k!=='winery'&&STAY_KEYS.indexOf(k)<0);});
 }
 // les données d'un calque ne sont chargées qu'à la première activation
 var historyLayer, historyLoading;
