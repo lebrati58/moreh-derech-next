@@ -461,6 +461,28 @@
    "textSrc": "ויקיפדיה",
    "ele": 691,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n976504072",
+   "layer": "worship",
+   "name": {
+    "he": "מנזר סנט ג'ורג'",
+    "fr": null
+   },
+   "cat": "christian",
+   "lat": 31.84408,
+   "lon": 35.41178,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q14795053",
+   "wp": null,
+   "text": "מנזר יווני־אורתודוקסי פעיל במזרח נחל פרת, המכונה גם מר ג'ריס. בתמונה נראית חזית המנזר הבנויה בצלע המצוק מעל הערוץ.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/trip/prat-5/",
+   "ele": null,
+   "eleSrc": null
   }
  ]
 }

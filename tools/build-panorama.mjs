@@ -22,7 +22,7 @@ export const VIEWPOINTS = [
 ];
 export const TARGET_LAYERS = { w4709536: 'worship', w280309331: 'worship', w280347366: 'worship', w280345343: 'worship', n2772835990: 'worship',
   n12805705801: 'views', w156839219: 'worship', w280394876: 'worship', w137729554: 'worship', q331729: 'antiq', w126864879: 'worship',
-  w1022672085: 'worship', r3925223: 'worship', w290821793: 'worship', w45081545: 'worship', q134821: 'antiq', q2912191: 'antiq', w254156485: 'worship' };
+  w1022672085: 'worship', r3925223: 'worship', w290821793: 'worship', w45081545: 'worship', q134821: 'antiq', q2912191: 'antiq', w254156485: 'worship', n976504072: 'worship' };
 
 // Catégorie d'affichage (filtre) à partir du type du calque. Inconnu → 'other'.
 export function category(layer, t, name = '') {
@@ -84,6 +84,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       anchorH: null, year: y, period: period(y), wd: p.wd || null, wp: p.wp || null,
       text: p.wk && p.wk.x ? p.wk.x : (p.f && p.f.desc) || null,
       textSrc: p.wk && p.wk.x ? 'ויקיפדיה' + (p.wp ? ' (' + p.wp + ')' : '') : (p.f && p.f.desc ? 'OpenStreetMap' : null) };
+    if (id === 'n976504072') {
+      o.cat = 'christian';
+      o.text = "מנזר יווני־אורתודוקסי פעיל במזרח נחל פרת, המכונה גם מר ג'ריס. בתמונה נראית חזית המנזר הבנויה בצלע המצוק מעל הערוץ.";
+      o.textSrc = 'רשות הטבע והגנים';
+      o.textUrl = 'https://www.parks.org.il/trip/prat-5/';
+    }
     points.push(o); return o;
   });
 
