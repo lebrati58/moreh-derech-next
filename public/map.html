@@ -254,6 +254,7 @@ mark{background:#ffd24a;color:#1b1530;border-radius:3px;padding:0 1px}
 </style>
 <link rel="stylesheet" href="streetview/style.css?v=4">
 <link rel="stylesheet" href="on-this-day/style.css?v=1">
+<link rel="stylesheet" href="geology/field.css?v=1">
 </head>
 <body>
 <div class="loading" id="loading"><div><img src="assets/moreh-derech-next-driver.webp" alt="">טוען את מפת ישראל…</div></div>
@@ -344,6 +345,7 @@ mark{background:#ffd24a;color:#1b1530;border-radius:3px;padding:0 1px}
 <script src="kingdoms-map.js?v=1"></script>
 <script src="place-search.js?v=4"></script>
 <script src="trails-nav.js?v=1"></script>
+<script src="geology/field.js?v=1"></script>
 <script type="module" src="israel-timeline.js?v=7"></script>
 <script>
 (function(){
@@ -411,7 +413,13 @@ function buildPoi(k){var P=POI[k],b=$('poiBar_'+k);if(!P.T||!b)return syncPoi();
   b.innerHTML='<span class="lbl">'+P.icon+' סוג:</span>'+order.map(function(t){var x=P.T[t];return '<button type="button" data-pt="'+t+'" aria-pressed="'+(poiOn[k][t]!==false)+'" style="--c:'+x.c+'">'+x.i+' '+esc(x.he)+' · '+c[t]+'</button>';}).join('')+(poiD[k].hotCount?'<button type="button" data-pt="_hot" aria-pressed="'+(poiOn[k]._hot===true)+'" style="--c:#ff8a65">♨️ רק מים חמים · '+poiD[k].hotCount+'</button>':'')+(poiD[k].accCount?'<button type="button" data-pt="_acc" aria-pressed="'+(poiOn[k]._acc===true)+'" style="--c:#9be3ff">♿ רק נגיש · '+poiD[k].accCount+'</button>':'');
   b.addEventListener('click',function(e){var x=e.target.closest('[data-pt]');if(!x)return;var t=x.dataset.pt;if(t==='_acc'){poiOn[k]._acc=poiOn[k]._acc!==true;x.setAttribute('aria-pressed',String(poiOn[k]._acc));}else if(t==='_hot'){poiOn[k]._hot=poiOn[k]._hot!==true;x.setAttribute('aria-pressed',String(poiOn[k]._hot));}else{poiOn[k][t]=poiOn[k][t]===false;x.setAttribute('aria-pressed',String(poiOn[k][t]!==false));}store.set('mdl_map_'+k+'_t',JSON.stringify(poiOn[k]));render(false);});
   syncPoi();}
-function syncPoi(){if($('svReady')&&$('svReady').hidden===on('views')){$('svReady').hidden=!on('views');syncTop();}POIK.forEach(function(k){var b=$('poiBar_'+k);if(!b)return;var h=!(on(k)&&poiD[k]);if(b.hidden!==h){b.hidden=h;syncTop();}});}
+var geologyField;
+function syncPoi(){
+  if(map && window.MDGeology && on('geo') && !geologyField){
+    geologyField=MDGeology.mount(map,$('poiBar_geo'),function(){return poiD.geo;},function(){meRelease();setView('map');});
+  }
+  if(geologyField)geologyField.sync(on('geo'));
+  if($('svReady')&&$('svReady').hidden===on('views')){$('svReady').hidden=!on('views');syncTop();}POIK.forEach(function(k){var b=$('poiBar_'+k);if(!b)return;var h=!(on(k)&&(poiD[k]||(k==='geo'&&geologyField)));if(b.hidden!==h){b.hidden=h;syncTop();}});}
 function poiAll(){var a=[];POIK.forEach(function(k){a=a.concat(poiP[k]||[]);});return a;}
 /* ----- fiche de guide : photo, texte, faits, alentours (communs à קברים, מוזיאונים, רחצה, עגלות קפה) ----- */
 var F_SURF={sand:'חול',pebbles:'חלוקי אבן',shingle:'חלוקי אבן',rock:'סלע',gravel:'חצץ',grass:'דשא',concrete:'בטון'};
@@ -844,7 +852,7 @@ function buildLayers(){
     var b=e.target.closest('[data-layer]');if(!b)return;var k=b.dataset.layer;layers[k]=!layers[k];if(SC[k]&&layers[k])scFocus=k;
     b.setAttribute('aria-pressed',String(!!layers[k]));store.set('mdl_map_layers',JSON.stringify(Object.keys(layers).filter(on)));syncGroups();
     if(current&&current.kind&&!on(current.kind))closeSheet();
-    ensureLayers();render(true);});
+    ensureLayers();render(k!=='geo');});
 }
 // les données d'un calque ne sont chargées qu'à la première activation
 var historyLayer, historyLoading;
@@ -1172,7 +1180,8 @@ function initMap(){
     if(navPicking()&&e&&e.latlng){navPick(e.latlng);return;}
     // calque 💧 allumé : toucher un point de la zone dessine le trajet de la goutte
     if(on('rain')&&rain&&e&&e.latlng){var rp=rainPlace(e.latlng.lat,e.latlng.lng);if(rp){openPlace(rp);return;}}
-    if(current)setSheet('peek');else if(sheetState!=='closed')setSheet('closed');});
+    if(current)setSheet('peek');else if(sheetState!=='closed')setSheet('closed');
+    if(geologyField&&on('geo')&&e&&e.latlng)geologyField.identify(e.latlng);});
 }
 function drawMarkers(fit){
   cluster.clearLayers();focusLayer.clearLayers();markers=[];
