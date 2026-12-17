@@ -158,15 +158,17 @@ function draw() {
     const c=document.createElementNS(ns,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',4);lines.append(c);
   }
 }
-function showInfo(title,text,wp) {
+function showInfo(title,text,wp,sourceUrl,sourceLabel) {
   const el=q('.sv-info');el.replaceChildren();
   const b=document.createElement('button');b.type='button';b.textContent='סגירה';b.onclick=()=>el.hidden=true;el.append(b);
   const h=document.createElement('h2');h.textContent=title;el.append(h);
   const p=document.createElement('p');p.textContent=text;el.append(p);
-  if(wp?.startsWith('he:')){const a=document.createElement('a');a.href='https://he.wikipedia.org/wiki/'+encodeURIComponent(wp.slice(3));a.target='_blank';a.rel='noopener noreferrer';a.textContent='מקור: ויקיפדיה בעברית (CC BY-SA)';el.append(a);}
+  if(sourceUrl?.startsWith('https://')&&sourceLabel){
+    const a=document.createElement('a');a.href=sourceUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent='מקור: '+sourceLabel;el.append(a);
+  }else if(wp?.startsWith('he:')){const a=document.createElement('a');a.href='https://he.wikipedia.org/wiki/'+encodeURIComponent(wp.slice(3));a.target='_blank';a.rel='noopener noreferrer';a.textContent='מקור: ויקיפדיה בעברית (CC BY-SA)';el.append(a);}
   el.hidden=false;
 }
-function info(t){showInfo(t.name.he,t.text||'אין עדיין תיאור במאגר.',t.wp);}
+function info(t){showInfo(t.name.he,t.text||'אין עדיין תיאור במאגר.',t.wp,t.textUrl,t.textSrc);}
 async function open(place) {
   build();if(opening)return;opening=true;authFailed=false;currentPlace=place;pointArmed=false;root.classList.remove('sv-point-mode');
   if(window.gm_authFailure!==authFailureHandler)previousAuthFailure=window.gm_authFailure;
@@ -178,7 +180,7 @@ async function open(place) {
   try{
     if(!window.MDL_GMAPS_KEY)throw new Error('missing-key');
     await window.MDGMaps.loadApi();
-    catalog ||= await fetch('panorama/panorama.json?v=3').then(r=>{if(!r.ok)throw new Error('data');return r.json();});
+    catalog ||= await fetch('panorama/panorama.json?v=4').then(r=>{if(!r.ok)throw new Error('data');return r.json();});
     await loadTours();
     if(authFailed||id!==request)return;
     activeTour=tourData.tours.find(t=>t.id===place.tourId||t.viewpointId===place.viewpointId)||null;
