@@ -1,0 +1,973 @@
+{
+ "site": "mamshit",
+ "title": {
+  "he": "ממשית",
+  "fr": "Mamshit",
+  "en": "Mamshit",
+  "ru": "Мамшит"
+ },
+ "defaultPeriod": 1,
+ "translationStatus": "draft",
+ "scaleNote": {
+  "he": "שחזור משוער · מיקומים בקירוב, רקע סכמטי",
+  "fr": "Maquette indicative · quartiers schématiques",
+  "en": "Approximate model · schematic districts",
+  "ru": "Условная модель и кварталы"
+ },
+ "home": {
+  "at": {
+   "off": "a:mamshit",
+   "dx": 0,
+   "dz": 0
+  },
+  "dist": 348,
+  "mobileDist": 510,
+  "elev": 46,
+  "from": 197
+ },
+ "terrain": {
+  "lo": "#dab989"
+ },
+ "otherSites": {
+  "mamshit": {
+   "he": "ממשית",
+   "fr": "Mamshit",
+   "en": "Mamshit",
+   "ru": "Мамшит"
+  },
+  "shivta": {
+   "he": "שבטה",
+   "fr": "Shivta",
+   "en": "Shivta",
+   "ru": "Шивта"
+  },
+  "avdat": {
+   "he": "עבדת",
+   "fr": "Avdat",
+   "en": "Avdat",
+   "ru": "Авдат"
+  },
+  "masada": {
+   "he": "מצדה",
+   "fr": "Massada",
+   "en": "Masada",
+   "ru": "Масада"
+  },
+  "caesarea": {
+   "he": "קיסריה",
+   "fr": "Césarée",
+   "en": "Caesarea",
+   "ru": "Кесария"
+  },
+  "beitshean": {
+   "he": "בית שאן",
+   "fr": "Beit Shean",
+   "en": "Beit She'an",
+   "ru": "Бейт-Шеан"
+  },
+  "herodium": {
+   "he": "הרודיון",
+   "fr": "Hérodion",
+   "en": "Herodium",
+   "ru": "Иродион"
+  },
+  "megiddo": {
+   "he": "תל מגידו",
+   "fr": "Tel Megiddo",
+   "en": "Tel Megiddo",
+   "ru": "Тель Мегиддо"
+  },
+  "tzippori": {
+   "he": "ציפורי",
+   "fr": "Tsippori",
+   "en": "Sepphoris",
+   "ru": "Ципори"
+  },
+  "gamla": {
+   "he": "גמלא",
+   "fr": "Gamla",
+   "en": "Gamla",
+   "ru": "Гамла"
+  },
+  "arad": {
+   "he": "תל ערד",
+   "fr": "Tel Arad",
+   "en": "Tel Arad",
+   "ru": "Тель Арад"
+  },
+  "beersheba": {
+   "he": "תל באר שבע",
+   "fr": "Tel Beer-Sheva",
+   "en": "Tel Be'er Sheva",
+   "ru": "Тель Беэр-Шева"
+  },
+  "qumran": {
+   "he": "קומראן",
+   "fr": "Qumrân",
+   "en": "Qumran",
+   "ru": "Кумран"
+  },
+  "banias": {
+   "he": "בניאס",
+   "fr": "Banias",
+   "en": "Banias",
+   "ru": "Баниас"
+  },
+  "nimrod": {
+   "he": "מבצר נמרוד",
+   "fr": "Forteresse de Nimrod",
+   "en": "Nimrod Fortress",
+   "ru": "Крепость Нимрод"
+  },
+  "beitguvrin": {
+   "he": "בית גוברין ומרשה",
+   "fr": "Beit Guvrin et Marésha",
+   "en": "Beit Guvrin & Maresha",
+   "ru": "Бейт-Гуврин и Мареша"
+  },
+  "lachish": {
+   "he": "תל לכיש",
+   "fr": "Tel Lakhish",
+   "en": "Tel Lachish",
+   "ru": "Тель Лахиш"
+  },
+  "qeiyafa": {
+   "he": "חורבת קייאפה",
+   "fr": "Khirbet Qeiyafa",
+   "en": "Khirbet Qeiyafa",
+   "ru": "Хирбет-Кейафа"
+  },
+  "beitshearim": {
+   "he": "בית שערים",
+   "fr": "Beit Shearim",
+   "en": "Beit She'arim",
+   "ru": "Бейт-Шеарим"
+  },
+  "apollonia": {
+   "he": "אפולוניה",
+   "fr": "Apollonia",
+   "en": "Apollonia",
+   "ru": "Аполлония"
+  },
+  "eingedi": {
+   "he": "עין גדי",
+   "fr": "Ein Gedi",
+   "en": "Ein Gedi",
+   "ru": "Эйн-Геди"
+  },
+  "beitalpha": {
+   "he": "בית אלפא",
+   "fr": "Beit Alpha",
+   "en": "Beit Alpha",
+   "ru": "Бейт-Альфа"
+  },
+  "baram": {
+   "he": "ברעם",
+   "fr": "Baram",
+   "en": "Bar'am",
+   "ru": "Барам"
+  },
+  "nazareth": {
+   "he": "נצרת",
+   "fr": "Nazareth",
+   "en": "Nazareth",
+   "ru": "Назарет"
+  },
+  "tabor": {
+   "he": "הר תבור",
+   "fr": "Mont Thabor",
+   "en": "Mount Tabor",
+   "ru": "Гора Фавор"
+  },
+  "kafrkanna": {
+   "he": "כפר כנא",
+   "fr": "Kafr Kanna",
+   "en": "Kafr Kanna",
+   "ru": "Кафр-Кана"
+  }
+ },
+ "certainty": {
+  "attested": {
+   "color": "#3fbf8a",
+   "name": {
+    "he": "שריד מתועד · צורה משוערת",
+    "fr": "Vestige attesté, forme estimée",
+    "en": "Attested remains, estimated form",
+    "ru": "Подтверждённые руины, форма условна"
+   }
+  },
+  "reconstruction": {
+   "color": "#f0b44c",
+   "name": {
+    "he": "שחזור מבוסס",
+    "fr": "Reconstruction argumentée",
+    "en": "Reasoned reconstruction",
+    "ru": "Обоснованная реконструкция"
+   }
+  }
+ },
+ "periods": [
+  {
+   "n": 1,
+   "era": "byzantine",
+   "name": {
+    "he": "העיר הביזנטית",
+    "fr": "Ville byzantine",
+    "en": "Byzantine town",
+    "ru": "Византийский город"
+   },
+   "dates": {
+    "he": "המאה ה־6 לספירה",
+    "fr": "VIᵉ siècle",
+    "en": "6th c. CE",
+    "ru": "VI в. н. э."
+   }
+  },
+  {
+   "n": 2,
+   "era": "today",
+   "name": {
+    "he": "שרידים כיום",
+    "fr": "Vestiges actuels",
+    "en": "Remains today",
+    "ru": "Руины сегодня"
+   },
+   "dates": {
+    "he": "המחשה סכמטית",
+    "fr": "Vue schématique",
+    "en": "Schematic view",
+    "ru": "Схема"
+   }
+  }
+ ],
+ "monuments": [
+  {
+   "id": "mamshit_gate",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 5,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "שער העיר",
+    "fr": "Porte de la ville",
+    "en": "City gate",
+    "ru": "Городские ворота"
+   },
+   "text": {
+    "he": "שני מגדלים הגנו על השער הרומי המאוחר. חפשו אותם גם בפסיפס מידבא.",
+    "fr": "Deux tours gardaient cette porte romaine tardive. On les retrouve sur la mosaïque de Madaba.",
+    "en": "Two towers guarded this late Roman gate. Look for them on the Madaba mosaic.",
+    "ru": "Две башни охраняли позднеримские ворота. Они видны на мозаике из Мадабы."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "gate",
+    "at": {
+     "off": "a:mamshit",
+     "dx": 3,
+     "dz": -91
+    },
+    "bearing": -9
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/mamshit.pdf#page=2",
+     "label": "רשות הטבע והגנים · ממשית · 2"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/mamshit-national-park/",
+     "label": "Mamshit National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "דפדפת גן לאומי ממשית · 2"
+    }
+   ]
+  },
+  {
+   "id": "mamshit_wealthy",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 1,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "בית אמידים",
+    "fr": "Maison des notables",
+    "en": "Wealthy house",
+    "ru": "Богатый дом"
+   },
+   "text": {
+    "he": "חדרי הבית הקיפו חצר פנימית בשתי קומות.",
+    "fr": "Les pièces des deux étages entouraient une cour intérieure.",
+    "en": "Rooms on two levels surrounded an inner courtyard.",
+    "ru": "Комнаты на двух этажах окружали внутренний двор."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "villa",
+    "at": {
+     "off": "a:mamshit",
+     "dx": -34,
+     "dz": -54
+    },
+    "bearing": 14
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/mamshit.pdf#page=2",
+     "label": "רשות הטבע והגנים · ממשית · 3"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/mamshit-national-park/",
+     "label": "Mamshit National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "דפדפת גן לאומי ממשית · 3"
+    }
+   ]
+  },
+  {
+   "id": "mamshit_tower",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 2,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "המגדל",
+    "fr": "Tour",
+    "en": "Tower",
+    "ru": "Башня"
+   },
+   "text": {
+    "he": "המגדל המרובע התנשא במקור לשלוש קומות. קשתות נשאו את תקרת האבן.",
+    "fr": "La tour carrée avait trois niveaux. Des arcs soutenaient les dalles de pierre.",
+    "en": "The square tower had three levels. Arches supported stone slabs.",
+    "ru": "Квадратная башня имела три этажа. Арки поддерживали каменные плиты."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "tower",
+    "at": {
+     "off": "a:mamshit",
+     "dx": -65,
+     "dz": -28
+    },
+    "bearing": 8
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/mamshit.pdf#page=2",
+     "label": "רשות הטבע והגנים · ממשית · 4"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/mamshit-national-park/",
+     "label": "Mamshit National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "דפדפת גן לאומי ממשית · 4"
+    }
+   ]
+  },
+  {
+   "id": "mamshit_nilus",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 6,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "כנסיית נילוס",
+    "fr": "Église de Nilus",
+    "en": "Nilus Church",
+    "ru": "Церковь Нила"
+   },
+   "text": {
+    "he": "בפסיפס הכנסייה המערבית מופיעים עופות וכתובת המזכירה את נילוס.",
+    "fr": "Dans l’église occidentale, une mosaïque représente des oiseaux et une inscription nomme Nilus.",
+    "en": "The western church mosaic shows birds and an inscription naming Nilus.",
+    "ru": "На мозаике западной церкви есть птицы и надпись с именем Нила."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "nilus",
+    "at": {
+     "off": "a:mamshit",
+     "dx": -77,
+     "dz": 10
+    },
+    "bearing": 3
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/mamshit.pdf#page=2",
+     "label": "רשות הטבע והגנים · ממשית · 5"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/mamshit-national-park/",
+     "label": "Mamshit National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "דפדפת גן לאומי ממשית · 5"
+    }
+   ]
+  },
+  {
+   "id": "mamshit_house",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 1,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "בית המגורים",
+    "fr": "Maison à écurie",
+    "en": "House with stable",
+    "ru": "Дом с конюшней"
+   },
+   "text": {
+    "he": "מהחצר ובה בור מים עברו לאורוות.",
+    "fr": "Depuis la cour et sa citerne, un passage menait aux écuries.",
+    "en": "A passage linked the courtyard and its cistern to the stables.",
+    "ru": "Проход вёл от двора с цистерной к конюшням."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "stable",
+    "at": {
+     "off": "a:mamshit",
+     "dx": -42,
+     "dz": 10
+    },
+    "bearing": 7
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/mamshit.pdf#page=2",
+     "label": "רשות הטבע והגנים · ממשית · 6"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/mamshit-national-park/",
+     "label": "Mamshit National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "דפדפת גן לאומי ממשית · 6"
+    }
+   ]
+  },
+  {
+   "id": "mamshit_martyrs",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 8,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "כנסיית הקדושים המעונים",
+    "fr": "Église des Martyrs",
+    "en": "Martyrs’ Church",
+    "ru": "Церковь Мучеников"
+   },
+   "text": {
+    "he": "מדרגות עלו לחצר הכנסייה המזרחית. לצד אגן הטבילה בצורת צלב נמצא אגן קטן ומרובע.",
+    "fr": "L’escalier monte vers la cour de l’église orientale. Un petit bassin carré jouxtait la cuve baptismale en croix.",
+    "en": "Steps led to the eastern church courtyard. A small square font stood beside a cross-shaped one.",
+    "ru": "Лестница вела во двор восточной церкви. Рядом с крестообразной купелью находилась малая квадратная."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "martyrs",
+    "at": {
+     "off": "a:mamshit",
+     "dx": 49,
+     "dz": 91
+    },
+    "bearing": -14
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/mamshit.pdf#page=2",
+     "label": "רשות הטבע והגנים · ממשית · 7"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/mamshit-national-park/",
+     "label": "Mamshit National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "דפדפת גן לאומי ממשית · 7"
+    }
+   ]
+  },
+  {
+   "id": "mamshit_fort",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 4,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "המצודה",
+    "fr": "Forteresse",
+    "en": "Fortress",
+    "ru": "Крепость"
+   },
+   "text": {
+    "he": "המצודה עמדה בנקודה הגבוהה בעיר. בשנת 1936 הקימו הבריטים במקום תחנת משטרה.",
+    "fr": "La forteresse occupait le point haut de la ville. Les Britanniques y ont établi un poste de police en 1936.",
+    "en": "The fortress stood at the high point of the city. A British police post was built here in 1936.",
+    "ru": "Крепость стояла на высшей точке города. В 1936 году здесь построили британский полицейский пост."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "fort",
+    "at": {
+     "off": "a:mamshit",
+     "dx": -4,
+     "dz": 57
+    },
+    "bearing": 10
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/mamshit.pdf#page=2",
+     "label": "רשות הטבע והגנים · ממשית · 8"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/mamshit-national-park/",
+     "label": "Mamshit National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "דפדפת גן לאומי ממשית · 8"
+    }
+   ]
+  },
+  {
+   "id": "mamshit_market",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 3,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "רחוב השוק",
+    "fr": "Rue du marché",
+    "en": "Market street",
+    "ru": "Рыночная улица"
+   },
+   "text": {
+    "he": "שורות חדרים משני צדי הרחוב זוהו כחנויות. יש המציעים שימוש צבאי.",
+    "fr": "Les pièces qui bordent la rue ont été interprétées comme des boutiques. Un usage militaire a aussi été proposé.",
+    "en": "The rooms lining the street may have been shops. A military use has also been proposed.",
+    "ru": "Помещения по обе стороны улицы считают лавками. Предлагалось и военное назначение."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "street",
+    "at": {
+     "off": "a:mamshit",
+     "dx": 41,
+     "dz": 14
+    },
+    "bearing": -17
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/mamshit.pdf#page=2",
+     "label": "רשות הטבע והגנים · ממשית · 9"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/mamshit-national-park/",
+     "label": "Mamshit National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "דפדפת גן לאומי ממשית · 9"
+    }
+   ]
+  },
+  {
+   "id": "mamshit_nabatu",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 5,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "בית נבטו",
+    "fr": "Maison de Nabatu",
+    "en": "Nabatu House",
+    "ru": "Дом Набату"
+   },
+   "text": {
+    "he": "בבית הגדול בעיר נמצאו אורווה לשישה עשר סוסים ומטמון של כעשרת אלפים ושמונה מאות מטבעות כסף.",
+    "fr": "La plus grande maison de la ville possédait une écurie de seize chevaux. On y a découvert 10 800 pièces d’argent.",
+    "en": "The largest house had a stable for sixteen horses. A hoard of 10,800 silver coins was found here.",
+    "ru": "В самом большом доме нашли конюшню на шестнадцать лошадей и клад из 10 800 серебряных монет."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "nabatu",
+    "at": {
+     "off": "a:mamshit",
+     "dx": 85,
+     "dz": 24
+    },
+    "bearing": -11
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/mamshit.pdf#page=2",
+     "label": "רשות הטבע והגנים · ממשית · 10"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/mamshit-national-park/",
+     "label": "Mamshit National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "דפדפת גן לאומי ממשית · 10"
+    }
+   ]
+  },
+  {
+   "id": "mamshit_pool",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 4,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "המאגר העירוני",
+    "fr": "Réservoir public",
+    "en": "Public reservoir",
+    "ru": "Водохранилище"
+   },
+   "text": {
+    "he": "מי נגר מהגגות ומהרחובות זרמו לבריכה שאורכה שמונה עשר מטרים ורוחבה עשרה.",
+    "fr": "Les eaux des toits et des rues alimentaient ce bassin de 18 m sur 10.",
+    "en": "Runoff from roofs and streets fed this 18 by 10 m pool.",
+    "ru": "Вода с крыш и улиц поступала в бассейн размером 18 на 10 метров."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "pool",
+    "at": {
+     "off": "a:mamshit",
+     "dx": 31,
+     "dz": -56
+    },
+    "bearing": 14
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/mamshit.pdf#page=2",
+     "label": "רשות הטבע והגנים · ממשית · 11"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/mamshit-national-park/",
+     "label": "Mamshit National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "דפדפת גן לאומי ממשית · 11"
+    }
+   ]
+  },
+  {
+   "id": "mamshit_bath",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 2,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "בית המרחץ",
+    "fr": "Thermes",
+    "en": "Bathhouse",
+    "ru": "Термы"
+   },
+   "text": {
+    "he": "לצד המאגר נבנו חדר קר, חדר פושר וחדר חם.",
+    "fr": "Près du réservoir, les bains comprenaient des salles froide, tiède et chaude.",
+    "en": "Cold, warm and hot rooms stood beside the reservoir.",
+    "ru": "У водоёма располагались холодный, тёплый и горячий залы."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "bath",
+    "at": {
+     "off": "a:mamshit",
+     "dx": 54,
+     "dz": -60
+    },
+    "bearing": 22
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/mamshit.pdf#page=2",
+     "label": "רשות הטבע והגנים · ממשית · 12"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/mamshit-national-park/",
+     "label": "Mamshit National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1HS1PC9WRyJ-fmm86XEaw2paWslknzWOB/view",
+     "label": "דפדפת גן לאומי ממשית · 12"
+    }
+   ]
+  }
+ ],
+ "osm": {},
+ "infill": {
+  "at": "a:mamshit",
+  "part": "infill",
+  "bearing": 0,
+  "blocks": [
+   [
+    -8,
+    -51,
+    2,
+    5,
+    -5
+   ],
+   [
+    -72,
+    -55,
+    4,
+    2,
+    10
+   ],
+   [
+    -45,
+    -23,
+    2,
+    3,
+    8
+   ],
+   [
+    -15,
+    -10,
+    4,
+    4,
+    -6
+   ],
+   [
+    9,
+    -17,
+    2,
+    4,
+    -8
+   ],
+   [
+    17,
+    15,
+    2,
+    3,
+    2
+   ],
+   [
+    -21,
+    23,
+    4,
+    3,
+    -4
+   ],
+   [
+    -46,
+    48,
+    2,
+    4,
+    13
+   ],
+   [
+    -68,
+    44,
+    2,
+    3,
+    15
+   ],
+   [
+    28,
+    50,
+    3,
+    2,
+    4
+   ],
+   [
+    67,
+    58,
+    5,
+    2,
+    -9
+   ],
+   [
+    98,
+    -12,
+    2,
+    3,
+    -19
+   ],
+   [
+    73,
+    -28,
+    3,
+    3,
+    3
+   ],
+   [
+    45,
+    -23,
+    2,
+    2,
+    8
+   ],
+   [
+    12,
+    -72,
+    1,
+    2,
+    -9
+   ],
+   [
+    -27,
+    82,
+    4,
+    2,
+    6
+   ],
+   [
+    1,
+    94,
+    2,
+    3,
+    10
+   ],
+   [
+    -99,
+    -18,
+    3,
+    4,
+    7
+   ]
+  ]
+ }
+}

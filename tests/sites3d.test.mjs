@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 const read = p => readFile(new URL('../' + p, import.meta.url), 'utf8');
 const SITES = Object.keys(JSON.parse(await read('tools/site3d-sites.json'))).filter(k => !k.startsWith('_') && existsSync(new URL(`../public/sites3d/${k}/site.json`, import.meta.url)));
 const LANGS = ['he', 'fr', 'en', 'ru'];
-const TYPES = new Set(['avdat', 'church', 'theater', 'bathhouse', 'grandbath', 'latrine', 'sigma', 'circus', 'amphi', 'casemate', 'wall', 'aqueduct', 'path', 'street', 'footprint', 'terraces', 'ramp', 'breakwater', 'pool', 'temple', 'storerooms', 'hall', 'basilica', 'mosque', 'facade', 'marker', 'tholos', 'tower', 'box', 'fortress', 'gate', 'stables', 'altar', 'silo', 'roundtower', 'synagogue']);
+const TYPES = new Set(['negev', 'avdat', 'church', 'theater', 'bathhouse', 'grandbath', 'latrine', 'sigma', 'circus', 'amphi', 'casemate', 'wall', 'aqueduct', 'path', 'street', 'footprint', 'terraces', 'ramp', 'breakwater', 'pool', 'temple', 'storerooms', 'hall', 'basilica', 'mosque', 'facade', 'marker', 'tholos', 'tower', 'box', 'fortress', 'gate', 'stables', 'altar', 'silo', 'roundtower', 'synagogue']);
 
 for (const s of SITES) {
   test(`${s} : périodes, fiches 4 langues, sources, certitude`, async () => {
@@ -108,4 +108,27 @@ test('Avdat · carte, accès par période, reconstitution et cache de terrain', 
     assert.ok(m.placementNote.he && m.sources.some(s=>s.kind === 'online'));
   }
   for (const f of ['site.json','geo.json','scene.js']) assert.ok(sw.includes('./sites3d/avdat/'+f));
+});
+
+test('Mamshit et Shivta · ancrage, modèles, chronologie, carte et cache', async () => {
+  const sw = await read('public/sw.js'), map = await read('public/map.html');
+  const scene = await read('public/sites3d/negev.js');
+  assert.ok(sw.includes('./sites3d/negev.js'));
+  for (const s of ['mamshit','shivta']) {
+    const d = JSON.parse(await read('public/sites3d/'+s+'/site.json'));
+    const g = JSON.parse(await read('public/sites3d/'+s+'/geo.json'));
+    assert.ok(map.includes("geo:'sites3d/"+s+"/geo.json',anchor:'"+s+"',href:'site3d.html?site="+s+"'"));
+    for (const f of ['site.json','geo.json']) assert.ok(sw.includes('./sites3d/'+s+'/'+f));
+    assert.deepEqual(d.periods.map(p=>p.era),['byzantine','today']);
+    assert.equal(g.dem.schematic,true);
+    assert.equal(d.monuments.length,11);
+    for(const m of d.monuments) {
+      assert.ok(scene.includes("case '"+m.shape.part+"':"));
+      assert.ok(m.placementNote.he && m.sources.some(src=>src.url.startsWith('https://static.parks.org.il/')));
+    }
+    if(s==='shivta') {
+      assert.ok(g.anchors.north.lat>g.anchors.south.lat);
+      assert.equal(d.monuments.find(m=>m.shape.part==='mosque').from,2);
+    }
+  }
 });

@@ -1,0 +1,46 @@
+{
+ "site": "shivta",
+ "box": {
+  "s": 30.87537,
+  "n": 30.88737,
+  "w": 34.62382,
+  "e": 34.63782
+ },
+ "anchors": {
+  "shivta": {
+   "lat": 30.88137,
+   "lon": 34.63082,
+   "osm": "way/89820160",
+   "source": "https://mapcarta.com/W89820160"
+  },
+  "north": {
+   "lat": 30.88318,
+   "lon": 34.6311,
+   "osm": "way/262231338",
+   "source": "https://mapcarta.com/W262231338"
+  },
+  "south": {
+   "lat": 30.88077,
+   "lon": 34.63121,
+   "osm": "way/262231339",
+   "source": "https://mapcarta.com/W262231339"
+  }
+ },
+ "shapes": [],
+ "dem": {
+  "source": "Local schematic plane · no elevation measurements",
+  "schematic": true,
+  "rows": 2,
+  "cols": 2,
+  "heights": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "north": 30.88737,
+  "west": 34.62382,
+  "stepLat": 0.012,
+  "stepLon": 0.014
+ }
+}

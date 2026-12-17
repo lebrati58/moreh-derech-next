@@ -1,0 +1,1024 @@
+{
+ "site": "shivta",
+ "title": {
+  "he": "שבטה",
+  "fr": "Shivta",
+  "en": "Shivta",
+  "ru": "Шивта"
+ },
+ "defaultPeriod": 1,
+ "translationStatus": "draft",
+ "scaleNote": {
+  "he": "שחזור משוער · מיקומים בקירוב, רקע סכמטי",
+  "fr": "Maquette indicative · quartiers schématiques",
+  "en": "Approximate model · schematic districts",
+  "ru": "Условная модель и кварталы"
+ },
+ "home": {
+  "at": {
+   "off": "a:shivta",
+   "dx": -4,
+   "dz": -47
+  },
+  "dist": 456,
+  "mobileDist": 555,
+  "elev": 47,
+  "from": 184
+ },
+ "terrain": {
+  "lo": "#dab989"
+ },
+ "otherSites": {
+  "mamshit": {
+   "he": "ממשית",
+   "fr": "Mamshit",
+   "en": "Mamshit",
+   "ru": "Мамшит"
+  },
+  "shivta": {
+   "he": "שבטה",
+   "fr": "Shivta",
+   "en": "Shivta",
+   "ru": "Шивта"
+  },
+  "avdat": {
+   "he": "עבדת",
+   "fr": "Avdat",
+   "en": "Avdat",
+   "ru": "Авдат"
+  },
+  "masada": {
+   "he": "מצדה",
+   "fr": "Massada",
+   "en": "Masada",
+   "ru": "Масада"
+  },
+  "caesarea": {
+   "he": "קיסריה",
+   "fr": "Césarée",
+   "en": "Caesarea",
+   "ru": "Кесария"
+  },
+  "beitshean": {
+   "he": "בית שאן",
+   "fr": "Beit Shean",
+   "en": "Beit She'an",
+   "ru": "Бейт-Шеан"
+  },
+  "herodium": {
+   "he": "הרודיון",
+   "fr": "Hérodion",
+   "en": "Herodium",
+   "ru": "Иродион"
+  },
+  "megiddo": {
+   "he": "תל מגידו",
+   "fr": "Tel Megiddo",
+   "en": "Tel Megiddo",
+   "ru": "Тель Мегиддо"
+  },
+  "tzippori": {
+   "he": "ציפורי",
+   "fr": "Tsippori",
+   "en": "Sepphoris",
+   "ru": "Ципори"
+  },
+  "gamla": {
+   "he": "גמלא",
+   "fr": "Gamla",
+   "en": "Gamla",
+   "ru": "Гамла"
+  },
+  "arad": {
+   "he": "תל ערד",
+   "fr": "Tel Arad",
+   "en": "Tel Arad",
+   "ru": "Тель Арад"
+  },
+  "beersheba": {
+   "he": "תל באר שבע",
+   "fr": "Tel Beer-Sheva",
+   "en": "Tel Be'er Sheva",
+   "ru": "Тель Беэр-Шева"
+  },
+  "qumran": {
+   "he": "קומראן",
+   "fr": "Qumrân",
+   "en": "Qumran",
+   "ru": "Кумран"
+  },
+  "banias": {
+   "he": "בניאס",
+   "fr": "Banias",
+   "en": "Banias",
+   "ru": "Баниас"
+  },
+  "nimrod": {
+   "he": "מבצר נמרוד",
+   "fr": "Forteresse de Nimrod",
+   "en": "Nimrod Fortress",
+   "ru": "Крепость Нимрод"
+  },
+  "beitguvrin": {
+   "he": "בית גוברין ומרשה",
+   "fr": "Beit Guvrin et Marésha",
+   "en": "Beit Guvrin & Maresha",
+   "ru": "Бейт-Гуврин и Мареша"
+  },
+  "lachish": {
+   "he": "תל לכיש",
+   "fr": "Tel Lakhish",
+   "en": "Tel Lachish",
+   "ru": "Тель Лахиш"
+  },
+  "qeiyafa": {
+   "he": "חורבת קייאפה",
+   "fr": "Khirbet Qeiyafa",
+   "en": "Khirbet Qeiyafa",
+   "ru": "Хирбет-Кейафа"
+  },
+  "beitshearim": {
+   "he": "בית שערים",
+   "fr": "Beit Shearim",
+   "en": "Beit She'arim",
+   "ru": "Бейт-Шеарим"
+  },
+  "apollonia": {
+   "he": "אפולוניה",
+   "fr": "Apollonia",
+   "en": "Apollonia",
+   "ru": "Аполлония"
+  },
+  "eingedi": {
+   "he": "עין גדי",
+   "fr": "Ein Gedi",
+   "en": "Ein Gedi",
+   "ru": "Эйн-Геди"
+  },
+  "beitalpha": {
+   "he": "בית אלפא",
+   "fr": "Beit Alpha",
+   "en": "Beit Alpha",
+   "ru": "Бейт-Альфа"
+  },
+  "baram": {
+   "he": "ברעם",
+   "fr": "Baram",
+   "en": "Bar'am",
+   "ru": "Барам"
+  },
+  "nazareth": {
+   "he": "נצרת",
+   "fr": "Nazareth",
+   "en": "Nazareth",
+   "ru": "Назарет"
+  },
+  "tabor": {
+   "he": "הר תבור",
+   "fr": "Mont Thabor",
+   "en": "Mount Tabor",
+   "ru": "Гора Фавор"
+  },
+  "kafrkanna": {
+   "he": "כפר כנא",
+   "fr": "Kafr Kanna",
+   "en": "Kafr Kanna",
+   "ru": "Кафр-Кана"
+  }
+ },
+ "certainty": {
+  "attested": {
+   "color": "#3fbf8a",
+   "name": {
+    "he": "שריד מתועד · צורה משוערת",
+    "fr": "Vestige attesté, forme estimée",
+    "en": "Attested remains, estimated form",
+    "ru": "Подтверждённые руины, форма условна"
+   }
+  },
+  "reconstruction": {
+   "color": "#f0b44c",
+   "name": {
+    "he": "שחזור מבוסס",
+    "fr": "Reconstruction argumentée",
+    "en": "Reasoned reconstruction",
+    "ru": "Обоснованная реконструкция"
+   }
+  }
+ },
+ "periods": [
+  {
+   "n": 1,
+   "era": "byzantine",
+   "name": {
+    "he": "העיר הביזנטית",
+    "fr": "Ville byzantine",
+    "en": "Byzantine town",
+    "ru": "Византийский город"
+   },
+   "dates": {
+    "he": "המאה ה־6 לספירה",
+    "fr": "VIᵉ siècle",
+    "en": "6th c. CE",
+    "ru": "VI в. н. э."
+   }
+  },
+  {
+   "n": 2,
+   "era": "today",
+   "name": {
+    "he": "שרידים כיום",
+    "fr": "Vestiges actuels",
+    "en": "Remains today",
+    "ru": "Руины сегодня"
+   },
+   "dates": {
+    "he": "המחשה סכמטית",
+    "fr": "Vue schématique",
+    "en": "Schematic view",
+    "ru": "Схема"
+   }
+  }
+ ],
+ "monuments": [
+  {
+   "id": "shivta_stable",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 2,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "בית האורווה",
+    "fr": "Maison de l’écurie",
+    "en": "Stable House",
+    "ru": "Дом с конюшней"
+   },
+   "text": {
+    "he": "אבוסים ושקתות בקירות מסגירים את השימוש באגף לבעלי חיים.",
+    "fr": "Les mangeoires et abreuvoirs aménagés dans les murs révèlent où logeaient les animaux.",
+    "en": "Mangers and troughs built into the walls identify the livestock wing.",
+    "ru": "Ясли и поилки в стенах указывают на помещение для животных."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "stable",
+    "at": {
+     "off": "a:shivta",
+     "dx": -77,
+     "dz": 2
+    },
+    "bearing": 11
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf#page=2",
+     "label": "רשות הטבע והגנים · שבטה · 3"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/shivta-national-park/",
+     "label": "Shivta National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1EIPCGmEvrJkFKZ2Gjk57FUuDHrhumuNb/view",
+     "label": "RTG Catalogue · 16 · קישור לדפדפת שבטה"
+    }
+   ]
+  },
+  {
+   "id": "shivta_house",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 1,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "בית הבריכות",
+    "fr": "Maison des bassins",
+    "en": "Pool House",
+    "ru": "Дом у бассейнов"
+   },
+   "text": {
+    "he": "בפינת החצר נמצא פתח לבור מים פרטי.",
+    "fr": "Dans un angle de la cour s’ouvre une citerne privée.",
+    "en": "A private cistern opens in a corner of the courtyard.",
+    "ru": "В углу двора находится вход в частную цистерну."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "villa",
+    "at": {
+     "off": "a:shivta",
+     "dx": -37,
+     "dz": 22
+    },
+    "bearing": 9
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf#page=2",
+     "label": "רשות הטבע והגנים · שבטה · 4"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/shivta-national-park/",
+     "label": "Shivta National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1EIPCGmEvrJkFKZ2Gjk57FUuDHrhumuNb/view",
+     "label": "RTG Catalogue · 16 · קישור לדפדפת שבטה"
+    }
+   ]
+  },
+  {
+   "id": "shivta_pools",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 6,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "כיכר הבריכות",
+    "fr": "Place des bassins",
+    "en": "Pools Square",
+    "ru": "Площадь бассейнов"
+   },
+   "text": {
+    "he": "שתי בריכות ציבוריות קיבלו מי נגר באמצעות אמה ותעלות. בורות החצרות שימשו משפחות.",
+    "fr": "Un aqueduc et des canaux alimentaient les deux bassins publics. Les familles avaient leurs propres citernes.",
+    "en": "An aqueduct and channels supplied two public pools. Families also used private cisterns.",
+    "ru": "Акведук и каналы питали два общих бассейна. Семьи пользовались и своими цистернами."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "pools",
+    "at": {
+     "off": "a:shivta",
+     "dx": -11,
+     "dz": 58
+    },
+    "bearing": 15
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf#page=2",
+     "label": "רשות הטבע והגנים · שבטה · 5"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/shivta-national-park/",
+     "label": "Shivta National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1EIPCGmEvrJkFKZ2Gjk57FUuDHrhumuNb/view",
+     "label": "RTG Catalogue · 16 · קישור לדפדפת שבטה"
+    }
+   ]
+  },
+  {
+   "id": "shivta_south",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 8,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "הכנסייה הדרומית",
+    "fr": "Église sud",
+    "en": "Southern church",
+    "ru": "Южная церковь"
+   },
+   "text": {
+    "he": "שתי שורות עמודים חילקו את הבזיליקה. האולם המרכזי רוצף שיש והסיטראות באבן גיר.",
+    "fr": "Deux rangées de colonnes séparaient la nef pavée de marbre des bas-côtés en calcaire.",
+    "en": "Two rows of columns divided the marble nave from the limestone aisles.",
+    "ru": "Два ряда колонн отделяли мраморный неф от боковых проходов из известняка."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "south",
+    "at": "a:south",
+    "bearing": -5
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf#page=2",
+     "label": "רשות הטבע והגנים · שבטה · 6"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/shivta-national-park/",
+     "label": "Shivta National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1EIPCGmEvrJkFKZ2Gjk57FUuDHrhumuNb/view",
+     "label": "RTG Catalogue · 16 · קישור לדפדפת שבטה"
+    },
+    {
+     "kind": "online",
+     "url": "https://mapcarta.com/W262231339",
+     "label": "OpenStreetMap · Mapcarta"
+    }
+   ]
+  },
+  {
+   "id": "shivta_mosque",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 4,
+   "from": 2,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "המסגד",
+    "fr": "Mosquée",
+    "en": "Mosque",
+    "ru": "Мечеть"
+   },
+   "text": {
+    "he": "מצפון לבית הטבילה נחשפו שרידי מסגד מהתקופה המוסלמית הקדומה ובו שתי שורות של שלושה עמודים.",
+    "fr": "Au nord du baptistère, cette mosquée du début de la période islamique possédait deux rangées de trois colonnes.",
+    "en": "North of the baptistery, this early Islamic mosque had two rows of three columns.",
+    "ru": "К северу от баптистерия в раннеисламской мечети было два ряда по три колонны."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "mosque",
+    "at": {
+     "off": "a:shivta",
+     "dx": 34,
+     "dz": 44
+    },
+    "bearing": -4
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf#page=2",
+     "label": "רשות הטבע והגנים · שבטה · 7"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/shivta-national-park/",
+     "label": "Shivta National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1EIPCGmEvrJkFKZ2Gjk57FUuDHrhumuNb/view",
+     "label": "RTG Catalogue · 16 · קישור לדפדפת שבטה"
+    }
+   ]
+  },
+  {
+   "id": "shivta_governor",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 4,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "בית המושל",
+    "fr": "Maison du Gouverneur",
+    "en": "Governor’s House",
+    "ru": "Дом правителя"
+   },
+   "text": {
+    "he": "הכינוי ניתן לבית פרטי עם מגדל גבוה. אין בכך הוכחה שמושל התגורר כאן.",
+    "fr": "Cette maison privée se distingue par sa tour. Son surnom ne prouve pas qu’un gouverneur y vivait.",
+    "en": "A tall tower marks this private home. Its nickname does not establish a governor lived here.",
+    "ru": "Частный дом выделяется башней. Название не доказывает, что здесь жил правитель."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "governor",
+    "at": {
+     "off": "a:shivta",
+     "dx": 33,
+     "dz": 10
+    },
+    "bearing": 6
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf#page=2",
+     "label": "רשות הטבע והגנים · שבטה · 8"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/shivta-national-park/",
+     "label": "Shivta National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1EIPCGmEvrJkFKZ2Gjk57FUuDHrhumuNb/view",
+     "label": "RTG Catalogue · 16 · קישור לדפדפת שבטה"
+    }
+   ]
+  },
+  {
+   "id": "shivta_square",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 2,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "הכיכר הצפונית",
+    "fr": "Place nord",
+    "en": "Northern square",
+    "ru": "Северная площадь"
+   },
+   "text": {
+    "he": "ספסלי אבן בחצר הסמוכה עשויים להעיד על מקום התכנסות.",
+    "fr": "Les bancs de pierre de la cour voisine suggèrent un lieu de réunion.",
+    "en": "Stone benches in the adjacent courtyard suggest a meeting place.",
+    "ru": "Каменные скамьи в соседнем дворе указывают на возможное место собраний."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "square",
+    "at": {
+     "off": "a:shivta",
+     "dx": -15,
+     "dz": -159
+    },
+    "bearing": -6
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf#page=2",
+     "label": "רשות הטבע והגנים · שבטה · 10"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/shivta-national-park/",
+     "label": "Shivta National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1EIPCGmEvrJkFKZ2Gjk57FUuDHrhumuNb/view",
+     "label": "RTG Catalogue · 16 · קישור לדפדפת שבטה"
+    }
+   ]
+  },
+  {
+   "id": "shivta_north",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 8,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "הכנסייה הצפונית",
+    "fr": "Église nord",
+    "en": "Northern church",
+    "ru": "Северная церковь"
+   },
+   "text": {
+    "he": "דרך חצר מרובעת נכנסו לבזיליקה. בקפלה צדדית התגלה אגן טבילה בצורת צלב שחוצב מאבן אחת.",
+    "fr": "Une cour carrée précède la basilique. Dans une chapelle latérale, une cuve en croix a été taillée dans un seul bloc.",
+    "en": "A square courtyard led to the basilica. A side chapel held a cross-shaped font carved from one stone.",
+    "ru": "К базилике вёл квадратный двор. В боковой часовне была крестообразная купель из одного камня."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "north",
+    "at": "a:north",
+    "bearing": -6
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf#page=2",
+     "label": "רשות הטבע והגנים · שבטה · 11"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/shivta-national-park/",
+     "label": "Shivta National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1EIPCGmEvrJkFKZ2Gjk57FUuDHrhumuNb/view",
+     "label": "RTG Catalogue · 16 · קישור לדפדפת שבטה"
+    },
+    {
+     "kind": "online",
+     "url": "https://mapcarta.com/W262231338",
+     "label": "OpenStreetMap · Mapcarta"
+    }
+   ]
+  },
+  {
+   "id": "shivta_central",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 6,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "הכנסייה המרכזית",
+    "fr": "Église centrale",
+    "en": "Central church",
+    "ru": "Центральная церковь"
+   },
+   "text": {
+    "he": "שלושה פתחים הובילו במישרין מהרחוב אל אולם התפילה של הכנסייה הקטנה.",
+    "fr": "Trois portes ouvraient directement de la rue sur la salle de prière de cette petite église.",
+    "en": "Three entrances led straight from the street into this small church.",
+    "ru": "Три двери вели прямо с улицы в зал небольшой церкви."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "central",
+    "at": {
+     "off": "a:shivta",
+     "dx": 6,
+     "dz": -83
+    },
+    "bearing": -10
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf#page=2",
+     "label": "רשות הטבע והגנים · שבטה · 12"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/shivta-national-park/",
+     "label": "Shivta National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1EIPCGmEvrJkFKZ2Gjk57FUuDHrhumuNb/view",
+     "label": "RTG Catalogue · 16 · קישור לדפדפת שבטה"
+    }
+   ]
+  },
+  {
+   "id": "shivta_vaults",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 2,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "בית הקשתות",
+    "fr": "Maison aux arcs",
+    "en": "Vaulted house",
+    "ru": "Дом с арками"
+   },
+   "text": {
+    "he": "הביטו כיצד לוחות אבן מונחים על קשתות ונושאים את הגג.",
+    "fr": "Observez comment les arcs portent les dalles de pierre du toit.",
+    "en": "Notice how the arches support stone roof slabs.",
+    "ru": "Обратите внимание на арки, поддерживающие каменные плиты крыши."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "vaults",
+    "at": {
+     "off": "a:shivta",
+     "dx": -45,
+     "dz": -52
+    },
+    "bearing": 12
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf#page=2",
+     "label": "רשות הטבע והגנים · שבטה · 13"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/shivta-national-park/",
+     "label": "Shivta National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1EIPCGmEvrJkFKZ2Gjk57FUuDHrhumuNb/view",
+     "label": "RTG Catalogue · 16 · קישור לדפדפת שבטה"
+    }
+   ]
+  },
+  {
+   "id": "shivta_press",
+   "certainty": "attested",
+   "schematic": true,
+   "pri": 3,
+   "from": 1,
+   "to": 2,
+   "keep": true,
+   "name": {
+    "he": "הגת הגדולה",
+    "fr": "Grand pressoir",
+    "en": "Large winepress",
+    "ru": "Большая винодельня"
+   },
+   "text": {
+    "he": "תאים סביב משטח הדריכה אפשרו לכורמים להניח ענבים עד שהגיע תורם.",
+    "fr": "Les viticulteurs déposaient leurs raisins dans les compartiments autour de l’aire de foulage en attendant leur tour.",
+    "en": "Growers left grapes in bays around the treading floor while awaiting their turn.",
+    "ru": "Виноградари складывали виноград в ячейки вокруг давильной площадки, ожидая очереди."
+   },
+   "placementNote": {
+    "he": "לפי מפת רשות הטבע והגנים. מתאר המבנים, הגבהים ומצב השימור משוערים.",
+    "fr": "D’après le plan du parc. Formes, hauteurs et état de conservation approximatifs.",
+    "en": "Based on the park plan. Building outlines, heights and preservation are approximate.",
+    "ru": "По плану парка. Контуры, высоты и сохранность показаны условно."
+   },
+   "shape": {
+    "type": "negev",
+    "part": "press",
+    "at": {
+     "off": "a:shivta",
+     "dx": -132,
+     "dz": -56
+    },
+    "bearing": -13
+   },
+   "sources": [
+    {
+     "kind": "online",
+     "url": "https://static.parks.org.il/wp-content/uploads/2025/03/Shivtat.pdf#page=2",
+     "label": "רשות הטבע והגנים · שבטה · 14"
+    },
+    {
+     "kind": "online",
+     "url": "https://en.parks.org.il/reserve-park/shivta-national-park/",
+     "label": "Shivta National Park · INPA"
+    },
+    {
+     "kind": "drive",
+     "url": "https://drive.google.com/file/d/1EIPCGmEvrJkFKZ2Gjk57FUuDHrhumuNb/view",
+     "label": "RTG Catalogue · 16 · קישור לדפדפת שבטה"
+    }
+   ]
+  }
+ ],
+ "osm": {},
+ "infill": {
+  "at": "a:shivta",
+  "part": "infill",
+  "bearing": 0,
+  "blocks": [
+   [
+    -10,
+    -200,
+    3,
+    4,
+    -4
+   ],
+   [
+    2,
+    -230,
+    4,
+    2,
+    -8
+   ],
+   [
+    21,
+    -158,
+    3,
+    4,
+    -5
+   ],
+   [
+    45,
+    -158,
+    2,
+    3,
+    4
+   ],
+   [
+    -52,
+    -159,
+    3,
+    3,
+    13
+   ],
+   [
+    -25,
+    -126,
+    4,
+    3,
+    11
+   ],
+   [
+    18,
+    -121,
+    5,
+    3,
+    -7
+   ],
+   [
+    -21,
+    -87,
+    2,
+    5,
+    9
+   ],
+   [
+    35,
+    -83,
+    3,
+    4,
+    -10
+   ],
+   [
+    -59,
+    -95,
+    4,
+    4,
+    12
+   ],
+   [
+    -90,
+    -65,
+    3,
+    4,
+    10
+   ],
+   [
+    -8,
+    -46,
+    5,
+    4,
+    6
+   ],
+   [
+    31,
+    -38,
+    3,
+    5,
+    -11
+   ],
+   [
+    -58,
+    -25,
+    3,
+    2,
+    8
+   ],
+   [
+    -118,
+    -13,
+    5,
+    4,
+    9
+   ],
+   [
+    -84,
+    36,
+    5,
+    4,
+    12
+   ],
+   [
+    -45,
+    64,
+    4,
+    4,
+    4
+   ],
+   [
+    -114,
+    64,
+    3,
+    5,
+    14
+   ],
+   [
+    -73,
+    84,
+    2,
+    5,
+    13
+   ],
+   [
+    -36,
+    108,
+    5,
+    4,
+    5
+   ],
+   [
+    11,
+    100,
+    4,
+    3,
+    -2
+   ],
+   [
+    51,
+    102,
+    4,
+    4,
+    -8
+   ],
+   [
+    75,
+    60,
+    3,
+    4,
+    -7
+   ],
+   [
+    67,
+    14,
+    3,
+    4,
+    -8
+   ],
+   [
+    -8,
+    8,
+    3,
+    4,
+    -4
+   ]
+  ]
+ }
+}

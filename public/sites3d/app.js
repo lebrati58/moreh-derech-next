@@ -32,7 +32,8 @@ let lang = store.get('mdl_mode_lang', store.get('mdl_lang', 'he')); if (!UI[lang
 const t = k => UI[lang][k] || UI.he[k] || k;
 const tx = o => (o && (o[lang] || o.he)) || '';
 
-let buildAvdat = null;
+const isNegevTown = SITE === 'mamshit' || SITE === 'shivta';
+let customBuilder = null;
 let DATA = null, GEO = null, period = 0, selected = null;
 let quality = QS.get('q') || store.get('mdl_j3d_q', (window.matchMedia && matchMedia('(pointer:coarse)').matches) ? 'low' : 'high');
 let realistic = store.get('mdl_j3d_real', '1') === '1';
@@ -92,16 +93,19 @@ function applyUI() {
   $('bQual').querySelector('.ti').textContent = quality === 'high' ? 'HD' : 'SD'; $('bColors').setAttribute('aria-pressed', String(!realistic));
   if (!DATA) return;
   document.title = tx(DATA.title) + ' — Moreh Derech NEXT'; $('title').textContent = tx(DATA.title);
-  if (SITE === 'avdat') {
+  if (SITE === 'avdat' || isNegevTown) {
     document.body.classList.add('avdat');
     document.querySelector('[data-t="sub"]').textContent = tx(DATA.scaleNote);
-    const anchor = GEO?.anchors?.avdat;
+    const anchor = GEO?.anchors?.[SITE];
     if (anchor) $('back').href = 'map.html?f=d3&v=' + anchor.lat + ',' + anchor.lon + ',15';
   }
   const C = DATA.certainty;
   $('legend').innerHTML = Object.keys(C).map(k => `<span><i style="background:${C[k].color}"></i><em>${esc(tx(C[k].name))}</em></span>`).join('') +
     `<span class="old"><i></i><em>${esc(t('old'))}</em></span><span class="more">${esc(t('exag'))}</span><span class="more attrl">${esc(t('attr') + ((GEO && GEO.dem && GEO.dem.source) || '—'))}</span>`;
   $('others').innerHTML = `<b>${esc(t('otherSites'))}</b>` + [['jerusalem3d.html?period=5', { he: 'ירושלים', fr: 'Jérusalem', en: 'Jerusalem', ru: 'Иерусалим' }], ...Object.entries(DATA.otherSites || {}).filter(([k]) => k !== SITE).map(([k, n]) => ['site3d.html?site=' + k, n])].map(([h, n]) => `<a href="${h}">🏛️ ${esc(tx(n))}</a>`).join('');
+  if (isNegevTown) {
+    $('legend').querySelector('.attrl').textContent = '© OpenStreetMap contributors · INPA';
+  }
   renderStrip(); renderPeriod(); if (selected) openSheet(selected);
 }
 function renderStrip() {
@@ -148,7 +152,7 @@ function openList() {
   $('sBody').querySelectorAll('[data-id]').forEach(b => b.onclick = () => { const m = DATA.monuments.find(x => x.id === b.dataset.id); if (m && !inPeriod(m)) { period = m.from; store.set('mdl_s3d_period_' + SITE, String(period)); renderPeriod(); } openSheet(b.dataset.id); });
 }
 $('sClose').onclick = () => { $('sheet').classList.remove('open'); selected = null; updateLabelSel(); };
-function goPeriod(n) { if (!DATA.periods.some(p => p.n === n)) return; period = n; store.set('mdl_s3d_period_' + SITE, String(period)); $('sheet').classList.remove('open'); selected = null; closePick(); renderPeriod(); if (buildAvdat) homeView(true); const cur = $('strip').querySelector('[aria-pressed=true]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+function goPeriod(n) { if (!DATA.periods.some(p => p.n === n)) return; period = n; store.set('mdl_s3d_period_' + SITE, String(period)); $('sheet').classList.remove('open'); selected = null; closePick(); renderPeriod(); if (customBuilder) homeView(true); const cur = $('strip').querySelector('[aria-pressed=true]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' }); }
 $('strip').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) goPeriod(Number(b.dataset.p)); });
 function closePick() { $('pPick').hidden = true; $('pBig').setAttribute('aria-expanded', 'false'); document.querySelector('.periods').classList.remove('picking'); }
 $('pBig').onclick = () => { if (!$('pPick').hidden) return closePick();
@@ -187,7 +191,7 @@ function init3d() {
   scene.add(new THREE.HemisphereLight('#eef4ff', '#8a7356', 0.35));
   sun = new THREE.DirectionalLight('#fff0d8', 3.2); sun.position.copy(sp).multiplyScalar(3000); sun.castShadow = true;
   const sm = hi ? 4096 : 2048; sun.shadow.mapSize.set(sm, sm); Object.assign(sun.shadow.camera, { left: -900, right: 900, top: 900, bottom: -900, near: 200, far: 8000 });
-  if (buildAvdat) {
+  if (customBuilder) {
     Object.assign(sun.shadow.camera, {left:-390,right:390,top:390,bottom:-390});
     sun.shadow.camera.updateProjectionMatrix();
   }
@@ -265,7 +269,7 @@ function tween(eye, target, dur = 1100) { tw = { t0: performance.now(), dur, e0:
 function objectsOf(id) { const out = []; world.traverse(o => { if (o.userData && o.userData.id === id && o.parent === world) out.push(o); }); return out; }
 function boundsOf(id) { const b = new THREE.Box3(); objectsOf(id).forEach(o => b.expandByObject(o)); return b; }
 function flyTo(id) {
-  const b = boundsOf(id); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), r = Math.max(40, Math.max(s.x, s.z) * (buildAvdat ? Math.max(1.2,1.31/camera.aspect) : 1.2), s.y * 1.6);
+  const b = boundsOf(id); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), r = Math.max(40, Math.max(s.x, s.z) * (customBuilder ? Math.max(1.2,1.31/camera.aspect) : 1.2), s.y * 1.6);
   const dir = camera.position.clone().sub(controls.target).setY(0).normalize(); tween(c.clone().add(dir.multiplyScalar(r)).setY(c.y + r * 0.7), c);
 }
 function disposeTree(o) { o.traverse(c => { if (c.geometry) c.geometry.dispose(); }); }
@@ -275,7 +279,7 @@ function add(obj, m, now) {
   if (!realistic || !now) {
     const colr = now ? DATA.certainty[m.certainty].color : '#bdb5a6', fm = flat(colr, m.certainty === 'hypothesis' && now ? { transparent: true, opacity: 0.6 } : {});
     if (!realistic || DATA.greyOld) obj.traverse(c => { if (c.isMesh && !c.userData.keep) c.material = fm; });
-  } else if (m.certainty === 'hypothesis' && !buildAvdat) obj.traverse(c => { if (c.isMesh) { const mm = c.material.clone(); mm.transparent = true; mm.opacity = 0.72; c.material = mm; } });
+  } else if (m.certainty === 'hypothesis' && !customBuilder) obj.traverse(c => { if (c.isMesh) { const mm = c.material.clone(); mm.transparent = true; mm.opacity = 0.72; c.material = mm; } });
   world.add(obj); placed.add(m.id); return obj;
 }
 function label(m, x, y, z, now) {
@@ -297,7 +301,7 @@ const lines = sh => (sh.lines ? sh.lines.map(L => L.map(wpt).filter(Boolean)) : 
 function buildModel(m, sh) {
   const at = wpt(sh.at || (m.anchor && 'a:' + m.anchor)), gyAt = at ? ground(at[0], at[1]) : 0, K = sh.kind || DATA.stone || 'ashlar';
   const F = sh.fit ? (() => { const P = biggest(sh.fit); return P ? fit(P) : null; })() : null;
-  if (buildAvdat && sh.type === 'avdat') return buildAvdat(sh, period, wpt, ground);
+  if (customBuilder && sh.type === (isNegevTown ? 'negev' : 'avdat')) return customBuilder(sh, period, wpt, ground);
   switch (sh.type) {
     case 'theater': { // orientation et rayon déduits du contour OSM (demi-cercle) si disponible
       let c = at, bearing = sh.bearing ?? 0, R = sh.R || 40;
@@ -439,6 +443,12 @@ function rebuildScene0() {
     let r = null; try { r = buildModel(m, m.shape); } catch (e) { console.warn('modèle', m.id, e); }
     if (!r) continue; const [obj, lp, parts] = r; add(obj, m, now); label(m, lp[0], lp[1], lp[2], now); (parts || []).forEach(pt => partLabel(m, pt, now));
   }
+  if (isNegevTown && DATA.infill && realistic) {
+    const exclude = world.children.map(o => new THREE.Box3().setFromObject(o).expandByScalar(6.1));
+    const [fabric] = customBuilder({...DATA.infill,exclude}, period, wpt, ground);
+    fabric.traverse(o=>{ if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.raycast = () => {}; } });
+    world.add(fabric);
+  }
   updateLabelSel();
 }
 function frame() { if (composer) composer.render(); else renderer.render(scene, camera); }
@@ -453,10 +463,10 @@ function loop(now) {
   labels.map(l => { vtmp.copy(l.p).project(camera); return { l, x: (vtmp.x + 1) / 2 * W, y: (1 - vtmp.y) / 2 * H, ok: vtmp.z < 1 && vtmp.z > -1, d: camera.position.distanceTo(l.p) }; })
     .sort((a, b) => (b.l.id === selected) - (a.l.id === selected) || b.l.pri - a.l.pri || a.d - b.d)
     .forEach(o => { const el = o.l.el; if (o.l.near && o.d > o.l.near && o.l.id !== selected) { el.style.display = 'none'; return; } if (!o.ok || o.x < -50 || o.x > W + 50 || o.y < 40 || o.y > H - 120) { el.style.display = 'none'; return; }
-      if (buildAvdat && !o.l.width) { el.style.display = ''; o.l.width = el.offsetWidth; o.l.height = el.offsetHeight; }
+      if (customBuilder && !o.l.width) { el.style.display = ''; o.l.width = el.offsetWidth; o.l.height = el.offsetHeight; }
       const w = o.l.width || el.offsetWidth || 90, h = o.l.height || el.offsetHeight || 24, bx = [o.x - w / 2, o.y - h, o.x + w / 2, o.y];
-      if (buildAvdat && bx[1]<220 && (lang==='he' ? bx[0]<60 : bx[2]>W-60)) { el.style.display='none'; return; }
-      if (buildAvdat && (bx[0]<3 || bx[2]>W-3 || bx[1]<56 || bx[3]>H-163)) { el.style.display='none'; return; }
+      if (customBuilder && bx[1]<220 && (lang==='he' ? bx[0]<60 : bx[2]>W-60)) { el.style.display='none'; return; }
+      if (customBuilder && (bx[0]<3 || bx[2]>W-3 || bx[1]<56 || bx[3]>H-163)) { el.style.display='none'; return; }
       if (boxes.some(b => bx[0] < b[2] && bx[2] > b[0] && bx[1] < b[3] && bx[3] > b[1]) && o.l.id !== selected) { el.style.display = 'none'; return; }
       boxes.push(bx); el.style.display = ''; el.style.left = o.x + 'px'; el.style.top = o.y + 'px'; });
   if (!document.body.dataset.ready) { document.body.dataset.ready = '1'; $('msg').style.display = 'none';
@@ -479,9 +489,10 @@ window.MDSite3D = {
   applyUI(); $('msg').textContent = t('preparing');
   try {
     const [d, g] = await Promise.all([fetch(`sites3d/${SITE}/site.json`).then(r => { if (!r.ok) throw new Error('site'); return r.json(); }), fetch(`sites3d/${SITE}/geo.json`).then(r => r.ok ? r.json() : null).catch(() => null)]);
-    if (SITE === 'avdat') ({ buildAvdat } = await import('./avdat/scene.js'));
+    if (SITE === 'avdat') ({ buildAvdat: customBuilder } = await import('./avdat/scene.js'));
+    if (isNegevTown) ({ buildNegev: customBuilder } = await import('./negev.js'));
     DATA = d; GEO = g;
-    if (SITE !== 'avdat') fetch(`sites3d/${SITE}/context.json`).then(r => r.ok ? r.json() : null).then(c => { CTX = c; syncContext(); }).catch(() => {});
+    if (!customBuilder) fetch(`sites3d/${SITE}/context.json`).then(r => r.ok ? r.json() : null).then(c => { CTX = c; syncContext(); }).catch(() => {});
   } catch (e) { $('msg').textContent = t('loadErr'); return; }
   period = Number(QS.get('period') || store.get('mdl_s3d_period_' + SITE, DATA.defaultPeriod || DATA.periods[0].n)); if (!DATA.periods.some(p => p.n === period)) period = DATA.defaultPeriod || DATA.periods[0].n;
   { const om = OPEN_ID && DATA.monuments.find(m => m.id === OPEN_ID); if (om && (period < om.from || period > om.to)) period = om.from; } // lien direct : on se place à une époque où le lieu existe

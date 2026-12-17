@@ -1,0 +1,34 @@
+{
+ "site": "mamshit",
+ "box": {
+  "s": 31.01937,
+  "n": 31.03137,
+  "w": 35.057320000000004,
+  "e": 35.07132
+ },
+ "anchors": {
+  "mamshit": {
+   "lat": 31.02537,
+   "lon": 35.06432,
+   "osm": "way/305409531",
+   "source": "https://mapcarta.com/12935140"
+  }
+ },
+ "shapes": [],
+ "dem": {
+  "source": "Local schematic plane · no elevation measurements",
+  "schematic": true,
+  "rows": 2,
+  "cols": 2,
+  "heights": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "north": 31.03137,
+  "west": 35.057320000000004,
+  "stepLat": 0.012,
+  "stepLon": 0.014
+ }
+}
