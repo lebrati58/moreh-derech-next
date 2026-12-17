@@ -104,6 +104,7 @@ function applyUI() {
     `<span class="old"><i></i><em>${esc(t('old'))}</em></span><span class="more">${esc(t('exag'))}</span><span class="more attrl">${esc(t('attr') + ((GEO && GEO.dem && GEO.dem.source) || '—'))}</span>`;
   $('others').innerHTML = `<b>${esc(t('otherSites'))}</b>` + [['jerusalem3d.html?period=5', { he: 'ירושלים', fr: 'Jérusalem', en: 'Jerusalem', ru: 'Иерусалим' }], ...Object.entries(DATA.otherSites || {}).filter(([k]) => k !== SITE).map(([k, n]) => ['site3d.html?site=' + k, n])].map(([h, n]) => `<a href="${h}">🏛️ ${esc(tx(n))}</a>`).join('');
   if (isNegevTown) {
+    $('legend').querySelector('.more:not(.attrl)').remove();
     $('legend').querySelector('.attrl').textContent = '© OpenStreetMap contributors · INPA';
   }
   renderStrip(); renderPeriod(); if (selected) openSheet(selected);
@@ -172,17 +173,24 @@ document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang =
 // ---------- 3D ----------
 let renderer, composer = null, scene, camera, controls, world, sun, terrainMesh, labels = [], placed = new Set(), paused = false;
 const labelsEl = $('labels');
-function webglOK() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } }
+function webglOK() { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || (!isNegevTown && c.getContext('webgl')))); } catch (e) { return false; } }
 const SUN = { elevation: 36, azimuth: 235 };
-function init3d() {
-  const hi = quality === 'high';
+function init3d(software = null) {
+  const hi = !software && quality === 'high';
+  if (software) {
+    renderer = software;
+    $('bQual').hidden = true;
+    $('bQual').style.display = 'none';
+  } else {
   renderer = new THREE.WebGLRenderer({ antialias: !hi, powerPreference: hi ? 'high-performance' : 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, hi ? 2 : 1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.62;
+  }
   $('stage').appendChild(renderer.domElement);
   scene = new THREE.Scene(); scene.fog = new THREE.Fog('#dfe4e6', 3000, 12000);
   camera = new THREE.PerspectiveCamera(45, 1, 2, 40000);
+  if (!software) {
   const sky = new Sky(); sky.scale.setScalar(30000); scene.add(sky);
   const u = sky.material.uniforms; u.turbidity.value = 5.5; u.rayleigh.value = 1.4; u.mieCoefficient.value = 0.004; u.mieDirectionalG.value = 0.82;
   const sp = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - SUN.elevation), THREE.MathUtils.degToRad(SUN.azimuth)); u.sunPosition.value.copy(sp);
@@ -196,6 +204,7 @@ function init3d() {
     sun.shadow.camera.updateProjectionMatrix();
   }
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.8; scene.add(sun, sun.target);
+  }
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.48; controls.minDistance = 20; controls.maxDistance = 6000; controls.screenSpacePanning = false;
   controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
@@ -205,7 +214,7 @@ function init3d() {
     ao.updateGtaoMaterial({ radius: 6, distanceExponent: 1.6, thickness: 3, scale: 1, samples: 16 }); ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
     composer.addPass(ao); composer.addPass(new OutputPass()); composer.addPass(new SMAAPass(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio()));
   }
-  buildTerrain();
+  if (!software) buildTerrain();
   world = new THREE.Group(); scene.add(world);
   const ray = new THREE.Raycaster(), v = new THREE.Vector2(); let down = null;
   renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
@@ -451,8 +460,8 @@ function rebuildScene0() {
   }
   updateLabelSel();
 }
-function frame() { if (composer) composer.render(); else renderer.render(scene, camera); }
-function followSun() { const tg = controls.target; sun.target.position.copy(tg); sun.position.copy(tg).add(new THREE.Vector3().setFromSphericalCoords(3000, THREE.MathUtils.degToRad(90 - SUN.elevation), THREE.MathUtils.degToRad(SUN.azimuth))); sun.target.updateMatrixWorld(); }
+function frame() { if (renderer.software) renderer.render(world,camera); else if (composer) composer.render(); else renderer.render(scene, camera); }
+function followSun() { if (!sun) return; const tg = controls.target; sun.target.position.copy(tg); sun.position.copy(tg).add(new THREE.Vector3().setFromSphericalCoords(3000, THREE.MathUtils.degToRad(90 - SUN.elevation), THREE.MathUtils.degToRad(SUN.azimuth))); sun.target.updateMatrixWorld(); }
 const vtmp = new THREE.Vector3();
 function loop(now) {
   requestAnimationFrame(loop); if (paused) return; now = now || performance.now();
@@ -506,6 +515,13 @@ window.MDSite3D = {
     demH = demH.map((v, i) => sea[i] ? -6 : Math.max(v ?? 1, 1)); seaY = 0; } // sous la mer : fond à −6 m, surface au niveau 0
   demMin = Math.min(...demH.filter(v => v != null)); if (seaY != null) seaY = 0 - demMin; void valid;
   applyUI();
-  if (!webglOK()) { $('msg').textContent = t('noWebgl'); return; }
+  if (!webglOK()) {
+    if (isNegevTown) {
+      const { canvasRenderer } = await import('./negev-canvas.js');
+      init3d(canvasRenderer());
+      return;
+    }
+    $('msg').textContent = t('noWebgl'); return;
+  }
   init3d();
 })();
