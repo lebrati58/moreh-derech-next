@@ -18,12 +18,12 @@
   "at": {
    "off": "a:haluza",
    "dx": 0,
-   "dz": 0
+   "dz": 54
   },
   "from": 185,
   "elev": 49,
-  "dist": 678,
-  "mobileDist": 810
+  "dist": 805,
+  "mobileDist": 908
  },
  "terrain": {
   "lo": "#dab989"
