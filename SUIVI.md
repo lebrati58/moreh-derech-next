@@ -1215,6 +1215,10 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - 🏁 Même constat qu'à 5 h 23 : 50 lieux, 30 avec fiche, 20 écartés ; aucune brochure hébraïque restante. חמת טבריה (anglais seul) attend toujours la décision de Lionel.
 - ⚠️ La branche porte 4 commits `data(...)` d'un autre agent ou d'un workflow (panorama, antiq, tanakh, graves) qui ne sont pas du RTG : laissés tels quels, à vérifier avant « yallah ».
 
+### 17 décembre 2026 (passage programmé, 11 h 23) — 🌿 Fiches רט״ג : aucune fiche écrite (Claude, branche `claude/rtg-quotidien`, PR #212)
+- 🏁 Même constat : 50 lieux, 30 avec fiche, 20 écartés ; aucune brochure hébraïque restante ; חמת טבריה (anglais seul) attend la décision de Lionel.
+- ⛔ **PR #212 en conflit avec `main`** (`mergeable_state: dirty`) : à résoudre avant « yallah ». Non réécrite ici, pour ne pas toucher aux commits `data(...)` d'un autre agent.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.

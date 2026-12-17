@@ -2374,6 +2374,15 @@ Non repris, par prudence : le chapitre « שמירת טבע במערת הנטי�
 - **Point à voir dans la PR** : la branche `claude/rtg-quotidien` porte quatre commits `data(...)` qui ne sont pas du travail RTG (`dfd59a1` panorama, `c5d17cb` antiq, `2e382b2` tanakh, `12be715` graves) et modifient des fichiers `public/*.json`. Ils ont été laissés tels quels : ils viennent d'un autre agent ou d'un workflow, à vérifier par Lionel avant la mise en ligne.
 - Moyen de lecture : aucun PDF ouvert à ce passage. Aucun code ni fichier public RTG modifié ; aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
 
+## 17 décembre 2026, 11 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage**, pour la même raison que les passages de 5 h 23 et de 8 h 23 : la carte est épuisée et la seule brochure restante sans fiche (חמת טבריה, `e37700b9fa58`, en anglais seul) attend la décision de Lionel.
+- **Recomptes sur `main`** (pas de mémoire) : 50 lieux, dont 30 avec fiche (`"fx": true`) et 20 écartés ; 65 fichiers de faits dans `content/rtg/facts/` ; 102 documents prioritaires, dont 56 avec fiche et 46 sans.
+- **Brochures hébraïques restantes sans fiche** : aucune. Ont été revérifiées ce passage : אפולוניה (`c5c6df1c8fef`) et בית גוברין (`7484daa8964e`), toutes deux rattachées à des lieux qui ont déjà une fiche, donc pas de nouveau lieu.
+- **Aucune source ouverte** à ce passage : pas de PDF téléchargé, pas de workflow `rtg-text-out` lancé. Aucun code ni fichier public RTG modifié, donc aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+- **Blocage relevé dans la PR #212** : elle est en conflit avec `main` (`mergeable_state: dirty`, base `5c293de`). Je ne la réécris pas : elle porte aussi quatre commits `data(...)` d'un autre agent, à résoudre par Lionel ou par cet agent.
+- Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
