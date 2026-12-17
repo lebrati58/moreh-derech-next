@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T07:14:34.555Z",
+ "generatedAt": "2026-12-17T06:44:35.554Z",
  "demo": true,
  "method": "Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.",
  "license": "© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)",
@@ -481,8 +481,8 @@
    "text": "מנזר יווני־אורתודוקסי פעיל במזרח נחל פרת, המכונה גם מר ג'ריס. בתמונה נראית חזית המנזר הבנויה בצלע המצוק מעל הערוץ.",
    "textSrc": "רשות הטבע והגנים",
    "textUrl": "https://www.parks.org.il/trip/prat-5/",
-   "ele": null,
-   "eleSrc": null
+   "ele": -106,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   }
  ]
 }
