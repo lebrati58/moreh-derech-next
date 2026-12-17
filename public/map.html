@@ -249,6 +249,11 @@ mark{background:#ffd24a;color:#1b1530;border-radius:3px;padding:0 1px}
 .tk-ref .src{display:inline-block;margin-top:4px;font-size:12px;color:var(--muted)}
 .j3d-sign{display:flex;align-items:center;justify-content:center;width:34px;height:20px;border-radius:999px;background:linear-gradient(135deg,#ffd878,#f0b44c);color:#1c1f45;text-decoration:none;border:1.5px solid #fff6c9;box-shadow:0 2px 6px #0008;font-family:inherit;opacity:.95}
 .j3d-sign b{color:#1c1f45!important;font-size:11px;font-weight:900;line-height:1}
+.j3d-name{position:absolute;top:0;left:0;visibility:hidden;white-space:nowrap;width:max-content;padding:2px 8px;
+  border-radius:12px;border:1px solid #ffda83;background:#111a3df5;color:#fff;box-shadow:0 2px 5px #0007;
+  font:800 13px/17px system-ui,"Arial Hebrew",Arial,sans-serif}
+.j3d-name.placed{visibility:visible}
+.leaflet-zoom-anim .j3d-name.placed{visibility:hidden}
 /* calque 💧 לאן זורם הגשם : légende, goutte, arrivée */
 .rain-key{flex:none;display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:30px;border:1px solid #4a5a9c;background:#152150f2;color:#e3e9ff;font-size:12.5px;font-weight:800;white-space:nowrap}
 .rain-key i{flex:none;width:12px;height:12px;border-radius:4px;background:var(--c);box-shadow:0 0 0 2px #0006}.rain-key.line i{width:20px;height:3px;border-radius:2px;background:#fff;box-shadow:0 0 0 1.5px #06102b}
@@ -1294,26 +1299,87 @@ function syncRoad(){if(!roadLayer||!map)return;if(current&&current.road)roadLaye
 function restyle(){syncRoad();syncRain();syncTrails();if(map)drawMarkers(false);}
 
 /* ----- liste ----- */
-// Panneau « ירושלים בתלת-ממד » posé sur le mont du Temple (coordonnée Wikidata lue dans jerusalem3d/geo.json, jamais saisie à la main).
-// Hors des grappes de marqueurs, toujours visible, un toucher ouvre la 3D.
-// panneaux « 3D » : un petit badge doré sur chaque site modélisé (la liste grandit avec les sites)
+// Panneaux 3D hors des grappes du quiz. Un toucher sur le badge ou le nom ouvre la maquette.
 var SITES_3D=[{geo:'sites3d/haluza/geo.json',anchor:'haluza',href:'site3d.html?site=haluza',name:'חלוצה'},{geo:'sites3d/shivta/geo.json',anchor:'shivta',href:'site3d.html?site=shivta',name:'שבטה'},{geo:'sites3d/mamshit/geo.json',anchor:'mamshit',href:'site3d.html?site=mamshit',name:'ממשית'},{geo:'sites3d/avdat/geo.json',anchor:'avdat',href:'site3d.html?site=avdat',name:'עבדת'},{geo:'jerusalem3d/geo.json',anchor:'temple_mount',href:'jerusalem3d.html?period=5',name:'ירושלים העתיקה'},{geo:'sites3d/masada/geo.json',anchor:'masada',href:'site3d.html?site=masada',name:'מצדה'},{geo:'sites3d/caesarea/geo.json',anchor:'caesarea',href:'site3d.html?site=caesarea',name:'קיסריה'},{geo:'sites3d/beitshean/geo.json',anchor:'tel',href:'site3d.html?site=beitshean',name:'בית שאן'},{geo:'sites3d/herodium/geo.json',anchor:'herodium',href:'site3d.html?site=herodium',name:'הרודיון'},{geo:'sites3d/megiddo/geo.json',anchor:'megiddo',href:'site3d.html?site=megiddo',name:'תל מגידו'},{geo:'sites3d/tzippori/geo.json',anchor:'tzippori',href:'site3d.html?site=tzippori',name:'ציפורי'},{geo:'sites3d/gamla/geo.json',anchor:'gamla',href:'site3d.html?site=gamla',name:'גמלא'},{geo:'sites3d/arad/geo.json',anchor:'arad',href:'site3d.html?site=arad',name:'תל ערד'},{geo:'sites3d/beersheba/geo.json',anchor:'tel',href:'site3d.html?site=beersheba',name:'תל באר שבע'},{geo:'sites3d/qumran/geo.json',anchor:'qumran',href:'site3d.html?site=qumran',name:'קומראן'},{geo:'sites3d/banias/geo.json',anchor:'banias',href:'site3d.html?site=banias',name:'בניאס'},{geo:'sites3d/nimrod/geo.json',anchor:'nimrod',href:'site3d.html?site=nimrod',name:'מבצר נמרוד'},{geo:'sites3d/beitguvrin/geo.json',anchor:'np',href:'site3d.html?site=beitguvrin',name:'בית גוברין ומרשה'},{geo:'sites3d/lachish/geo.json',anchor:'lachish',href:'site3d.html?site=lachish',name:'תל לכיש'},{geo:'sites3d/qeiyafa/geo.json',anchor:'qeiyafa',href:'site3d.html?site=qeiyafa',name:'חורבת קייאפה'},{geo:'sites3d/beitshearim/geo.json',anchor:'necropolis',href:'site3d.html?site=beitshearim',name:'בית שערים'},{geo:'sites3d/apollonia/geo.json',anchor:'apollonia',href:'site3d.html?site=apollonia',name:'אפולוניה'},{geo:'sites3d/eingedi/geo.json',anchor:'synagogue',href:'site3d.html?site=eingedi',name:'עין גדי'},{geo:'sites3d/beitalpha/geo.json',anchor:'synagogue',href:'site3d.html?site=beitalpha',name:'בית אלפא'},{geo:'sites3d/baram/geo.json',anchor:'np',href:'site3d.html?site=baram',name:'ברעם'},{geo:'sites3d/nazareth/geo.json',anchor:'annunciation',href:'site3d.html?site=nazareth',name:'נצרת'},{geo:'sites3d/tabor/geo.json',anchor:'basilica',href:'site3d.html?site=tabor',name:'הר תבור'},{geo:'sites3d/kafrkanna/geo.json',anchor:'wedding',href:'site3d.html?site=kafrkanna',name:'כפר כנא'}];
 function addJerusalem3dSign(){
   // petit badge « 3D » posé À CÔTÉ du point (en haut à droite) et SOUS les épingles du quiz : il ne cache jamais une question.
-  // Vue pays : seul Jérusalem ; à partir du zoom 10, tous les sites 3D.
-  // calque « 🏛️ תלת-ממד » coché : tous les panneaux, à tout zoom ; décoché : aucun
-  var sync=syncSigns;
-  SITES_3D.forEach(function(S){
+  SITES_3D.forEach(function(S,index){
     fetch(S.geo).then(function(r){return r.ok?r.json():null;}).then(function(g){
       var a=g&&g.anchors&&g.anchors[S.anchor];if(!a)return;
-      var m=L.marker([a.lat,a.lon],{icon:L.divIcon({className:'',html:'<a class="j3d-sign" href="'+S.href+'" aria-label="'+S.name+' בתלת-ממד"><b><bdi dir="ltr">3D</bdi></b></a>',iconSize:[34,20],iconAnchor:[-20,44]}),zIndexOffset:-1000,keyboard:true,title:S.name+' בתלת-ממד'})
+      var m=L.marker([a.lat,a.lon],{icon:L.divIcon({className:'j3d-marker',html:'<a class="j3d-sign" href="'+esc(S.href)+'" aria-label="'+esc(S.name)+' בתלת-ממד"><b><bdi dir="ltr">3D</bdi></b><span class="j3d-name" dir="rtl" aria-hidden="true">'+esc(S.name)+'</span></a>',iconSize:[34,20],iconAnchor:[-20,44]}),zIndexOffset:-1000,keyboard:true,title:S.name+' בתלת-ממד'})
         .on('click',function(){location.href=S.href;});
-      signs.push({m:m,always:/jerusalem3d/.test(S.href)});sync();
+      // L'ordre du catalogue reste stable, même si les fichiers arrivent dans le désordre.
+      signs[index]=m;syncSigns();
     }).catch(function(){});
   });
-  map.on('zoomend',sync);
+  map.on('zoomend moveend resize layeradd layerremove',queueSignLayout);
+  if(window.ResizeObserver){
+    var observer=new ResizeObserver(queueSignLayout);
+    observer.observe($('top'));observer.observe($('countPill'));
+  }
+  document.addEventListener('transitionend',function(e){
+    if(e.target.matches('.sheet,.map-fab'))queueSignLayout();
+  });
+  if(document.fonts)document.fonts.ready.then(queueSignLayout);
 }
-function syncSigns(){if(!map)return;signs.forEach(function(o){var show=on('d3');if(show&&!map.hasLayer(o.m))o.m.addTo(map);if(!show&&map.hasLayer(o.m))map.removeLayer(o.m);});}
+function syncSigns(){
+  if(!map)return;
+  var show=on('d3');
+  signs.forEach(function(m){
+    if(show&&!map.hasLayer(m))m.addTo(map);
+    if(!show&&map.hasLayer(m))map.removeLayer(m);
+  });
+  queueSignLayout();
+}
+var signFrame=0;
+function queueSignLayout(){
+  if(!signFrame&&on('d3'))signFrame=requestAnimationFrame(layoutSignNames);
+}
+function layoutSignNames(){
+  signFrame=0;
+  if(!on('d3'))return;
+  // Vue d'ensemble : badges seuls. Plus près, mesurer le vrai texte hébreu avant de placer les noms.
+  if(map.getZoom()<9){
+    document.querySelectorAll('.j3d-name.placed').forEach(function(el){el.classList.remove('placed');});
+    return;
+  }
+  var view=map.getContainer().getBoundingClientRect(),blocked=[],items=[];
+  function inside(r){
+    return r.left>=view.left+4&&r.top>=view.top+4&&r.right<=view.right-4&&r.bottom<=view.bottom-4;
+  }
+  function hits(a,b){
+    return a.left<b.right+3&&a.right>b.left-3&&a.top<b.bottom+3&&a.bottom>b.top-3;
+  }
+  var controls='#top,.map-fab,.cf-fab,.count-pill,.itl,.itl-open,#sheet,#basePick,.leaflet-control,.leaflet-popup';
+  document.querySelectorAll(controls).forEach(function(el){
+    var r=el.getBoundingClientRect();if(r.width&&r.height)blocked.push(r);
+  });
+  var uiCount=blocked.length;
+  // Inclut les noms de localités, les pastilles 3D et les repères des autres calques.
+  map.getContainer().querySelectorAll('.leaflet-marker-icon,.leaflet-tooltip').forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.width&&r.height&&hits(r,view))blocked.push(r);
+  });
+  signs.forEach(function(m){
+    var icon=m.getElement();if(!icon)return;
+    var el=icon.querySelector('.j3d-name'),r=icon.getBoundingClientRect(),item={el:el};
+    items.push(item);
+    if(!inside(r)||blocked.slice(0,uiCount).some(function(b){return hits(r,b);}))return;
+    var size=el.getBoundingClientRect(),w=size.width,h=size.height;
+    var cx=(r.width-w)/2,cy=(r.height-h)/2;
+    [[r.width+3,cy],[-w-3,cy],[cx,r.height+3],[cx,-h-3]].some(function(pos){
+      var x=r.left+pos[0],y=r.top+pos[1],box={left:x,top:y,right:x+w,bottom:y+h};
+      if(!inside(box)||blocked.some(function(b){return hits(box,b);}))return false;
+      blocked.push(box);item.pos=pos;return true;
+    });
+  });
+  // Écrire après toutes les mesures pour éviter un recalcul de mise en page par repère.
+  items.forEach(function(item){
+    var el=item.el,p=item.pos;
+    if(p){el.style.left=p[0]+'px';el.style.top=p[1]+'px';}
+    el.classList.toggle('placed',!!p);
+  });
+}
 function render(fit){
   var vis=visible();
   $('cards').innerHTML=vis.length?vis.map(function(t){
