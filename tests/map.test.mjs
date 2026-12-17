@@ -100,3 +100,28 @@ test('carte : bouton ☀️/🌙 pour une carte claire, choix mémorisé', () =>
   assert.ok(map.includes('body.map-light .osm-dark{filter:none}'), 'tuiles en vraies couleurs');
   assert.ok(map.includes("store.set('mdl_map_light'"), 'choix mémorisé');
 });
+
+import { inZone, eastOfBorder } from '../tools/geo-zone.mjs';
+
+test('carte · une couche par hébergement et une pour les יקבים, sources et positions vérifiables', () => {
+  const keys = ['hotel','apartment','hostel','camp','zimmer','guest','resort','khan','caravan','motel','fieldschool'];
+  const map = read('map.html'), sw = read('sw.js'), ids = new Set();
+  const stays = JSON.parse(map.match(/var STAYS=(\[.*?\]);/)[1]);
+  assert.deepEqual(stays.map(row => row[0]).sort(), [...keys].sort());
+  assert.equal(new Set(stays.map(row => row[1])).size, keys.length);
+  for (const k of [...keys, 'winery']) {
+    const file = 'places/' + k + '.json', data = json(file);
+    assert.ok(sw.includes('./' + file), file);
+    assert.match(data.source, /OpenStreetMap/);
+    assert.ok(data.places.length, k);
+    for (const p of data.places) {
+      assert.match(p.id, /^[nw]\d+$/);
+      assert.ok(!ids.has(p.id), 'doublon ' + p.id);
+      ids.add(p.id);
+      assert.match(p.n.he, /[א-ת]/, p.id);
+      assert.ok(inZone(p.lat,p.lon) && !eastOfBorder(p.lat,p.lon), p.id);
+      for (const url of [p.web,p.visit].filter(Boolean)) assert.equal(new URL(url).protocol, 'https:');
+      if (k === 'winery') assert.equal(p.t, p.visit ? 'visit' : 'cellar', p.id);
+    }
+  }
+});
