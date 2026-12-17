@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const base = 'https://egozi.gsi.gov.il/arcgis/rest/services/Hosted/map50000lbl211026/FeatureServer/';
-  const gsi = 'https://www.gov.il/he/pages/map-1-50000';
+  const gsi = 'https://www.gov.il/en/pages/map-1-50000';
   const plateau = 'https://link.springer.com/article/10.1007/s41982-025-00208-3';
   const senonian = 'https://www.gov.il/BlobFolder/reports/reports-1991/he/report_1991_Minster-T-Carbon-Sulfur-Marine-Senonian-Organic-Rich-Iron-Poor-Sediments-Israel-GSI-Rep-MNI-1991.pdf#page=25';
   const ages = 'https://stratigraphy.org/chart';
@@ -107,6 +107,13 @@
       c.rows.map(([id,n,he,fr])=>'<i></i><div>'+(selected===id?'◀ ':'')+'<b>'+n+'</b> · '+he+'<small lang="fr" dir="ltr">'+fr+'</small></div>').join('')+
       '</div>'+link(c.src,'מקור לחתך')+'</details>';
   }
+  function fieldNote(ll,map){
+    if(map.distance(ll,[30.83,34.77])>2200)return '';
+    return '<details><summary>עין עבדת · מה רואים במצוק?</summary>'+
+      '<p>חפשו את פסי הצור הכהים בתוך הגיר הבהיר בחלק העליון של הקניון. יחידת הסלע בראש המצוק יכולה להיות שונה מזו שבקרקעית.</p>'+
+      '<p lang="fr" dir="ltr">Repère les lits sombres de silex dans le calcaire clair en haut des parois. La carte indique une unité en surface. À la verticale, le canyon en expose plusieurs.</p>'+
+      link('https://static.parks.org.il/wp-content/uploads/2018/06/en-avdat-eng.pdf#page=2','רשות הטבע והגנים')+'</details>';
+  }
   function courseNote(ll,data,map){
     if(!data)return '';
     const nearest=data.places.map(p=>({p,d:map.distance(ll,[p.lat,p.lon])})).sort((a,b)=>a.d-b.d)[0];
@@ -119,7 +126,7 @@
     const c=context(p);
     if(!c){
       const examples={
-        482:['קוורץ דיוריט רודד · סלע מגמתי','Diorite quartzique de Roded, roche magmatique. Une datation publiée pour cette unité donne 634 ± 5 millions d’années.','תיארוך שפורסם ליחידה · 634 ± 5 מיליון שנה','https://www.gov.il/BlobFolder/reports/winkler-report-2015/he/report_2015_Winkler-D-Silicate-Sediments-Dissolution-Interaction-Seawater-GSI-01-2015-MSc-Thesis-BGU.pdf#page=20'],
+        482:['קוורץ דיוריט רודד · סלע מגמתי','Diorite quartzique de Roded, roche magmatique. Une datation publiée pour cette unité donne 634 ± 5 millions d’années.','תיארוך שפורסם ליחידה · <bdi dir="ltr">634 ± 5</bdi> מיליון שנה','https://www.gov.il/BlobFolder/reports/winkler-report-2015/he/report_2015_Winkler-D-Silicate-Sediments-Dissolution-Interaction-Seawater-GSI-01-2015-MSc-Thesis-BGU.pdf#page=20'],
         139:['דולומיט בחתך מכתש רמון','Une couche de dolomie du Ramon est attribuée à l’Albien. Cet âge concerne le niveau étudié.','בחתך רמון תואר דולומיט מגיל אלביאן, בקרטיקון התחתון.','https://www.gov.il/BlobFolder/reports/sandler-et-al-report-2002/he/report_2002_18%20Sandler-A-K-Ar-Ar-Ar-Dating-Sedimentary-K-Bearing-Minerals-Mesozoic-Sequences-Israel-GSI-18-2002.pdf#page=16'],
         356:['צור בכרמל','Des affleurements de cette formation ont fourni du silex aux groupes préhistoriques du mont Carmel.','מחשופי התצורה שימשו מקור לצור לאדם הקדמון בכרמל.','https://www.sciencedirect.com/science/article/abs/pii/S2352409X20302017'],
         1:['משקעי שטח','Les alluvions sont transportées par l’eau. Les colluvions s’accumulent sur les pentes ou à leur pied.','אלוביום מוסע במים. קולוביום מצטבר במדרון או למרגלותיו.',base+'13'],
@@ -210,7 +217,11 @@
       status=(saved?'שמור · ':'')+(data.units.features.length?unique(data.units.features).length+' יחידות':'אין כיסוי');
       if(!data.faults)status+=' · ללא העתקים';
       paint();update();
-      if(dialog.open&&mode==='tools'&&!locating)tools();
+      if(dialog.open&&mode==='tools'&&!locating){
+        const keepOpen=content.querySelector('#geo-response')?.parentElement.open;
+        tools();
+        if(keepOpen)content.querySelector('#geo-response').parentElement.open=true;
+      }
     }
     function cancel(){
       clearTimeout(timer);ctrl?.abort();seq++;
@@ -290,7 +301,7 @@
             '<div dir="ltr">'+esc(unit.name_eng)+'</div><small>'+esc(unit.mapname_he)+' · <bdi dir="ltr">'+esc(unit.mapcode)+'</bdi></small></div>'+
             lesson(unit)+'<small>'+esc(unit.referenceh)+'</small>';
         }
-        html+=courseNote(ll,course(),map)+quiz(list.length===1?p:null)+
+        html+=fieldNote(ll,map)+courseNote(ll,course(),map)+quiz(list.length===1?p:null)+
           '<div class="row"><button data-do="tools">מקרא וכלים</button><button class="primary" data-do="close">חזרה למפה</button></div>';
         open('זיהוי מסלע',html,'point');
       }
