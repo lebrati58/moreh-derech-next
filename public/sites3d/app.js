@@ -134,7 +134,7 @@ function openSheet(id) {
   const alt = lang === 'he' ? m.name.fr : m.name.he;
   $('sBody').innerHTML = `<h2 id="sTitle">${esc(tx(m.name))}</h2>${lang === 'he' ? '' : `<div class="altname" lang="he" dir="rtl">${esc(alt)}</div>`}
     ${m.context ? '' : `<div class="badges"><span class="badge c" style="--c:${C.color}">${esc(tx(C.name))}</span><span class="badge">${esc(t('period'))}: ${esc(tx(p.name))} · ${esc(tx(p.dates))}</span></div>`}
-    ${m.builder ? `<div class="box built">🏗️ <b>${esc(t('builtBy'))}:</b> ${esc(tx(m.builder))}</div>` : ''}<p>${esc(tx(m.text))}</p>${sec('function', m.function)}${sec('events', m.events)}${sec('dims', m.dims)}${sec('remains', m.remains)}${sec('debate', m.debate, 'debate')}${sec('other', m.otherView, 'other')}${m.guide && m.guide[lang] ? `<div class="box guide"><b>🎒 ${esc(t('guide'))}${m.guide.min ? ` · ${m.guide.min} ${esc(t('min'))}` : ''}</b><ol>${m.guide[lang].map(([h, x]) => `<li><b>${esc(h)}</b> ${esc(x)}</li>`).join('')}</ol></div>` : ''}${sec('note', m.placementNote, 'note')}${m.schematic ? `<div class="box note">📐 ${esc(t('schem'))}</div>` : ''}
+    ${m.builder ? `<div class="box built">🏗️ <b>${esc(t('builtBy'))}:</b> ${esc(tx(m.builder))}</div>` : ''}<p>${esc(tx(m.text))}</p>${sec('function', m.function)}${sec('events', m.events)}${sec('dims', m.dims)}${sec('remains', m.remains)}${sec('debate', m.debate, 'debate')}${sec('other', m.otherView, 'other')}${m.guide && m.guide[lang] ? `<div class="box guide"><b>🎒 ${esc(t('guide'))}${m.guide.min ? ` · ${m.guide.min} ${esc(t('min'))}` : ''}</b><ol>${m.guide[lang].map(([h, x]) => `<li><b>${esc(h)}</b> ${esc(x)}</li>`).join('')}</ol></div>` : ''}${sec('note', m.placementNote, 'note')}${m.schematic && !isNegevTown ? `<div class="box note">📐 ${esc(t('schem'))}</div>` : ''}
     <div class="k">${esc(t('sources'))}</div><ul>${m.sources.map(s => `<li>${srcIcon(s.kind)} <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a> <small style="color:var(--soft)">(${esc(t(s.kind))})</small></li>`).join('')}</ul>
     ${placed.has(id) ? `<div class="acts"><button type="button" id="sShow">${esc(t('show'))}</button></div>` : `<div class="box note">${esc(t('noPos'))}</div>`}`;
   $('sheet').scrollTop = 0;
@@ -475,6 +475,16 @@ function loop(now) {
     .forEach(o => { const el = o.l.el; if (o.l.near && o.d > o.l.near && o.l.id !== selected) { el.style.display = 'none'; return; } if (!o.ok || o.x < -50 || o.x > W + 50 || o.y < 40 || o.y > H - 120) { el.style.display = 'none'; return; }
       if (customBuilder && !o.l.width) { el.style.display = ''; o.l.width = el.offsetWidth; o.l.height = el.offsetHeight; }
       const w = o.l.width || el.offsetWidth || 90, h = o.l.height || el.offsetHeight || 24, bx = [o.x - w / 2, o.y - h, o.x + w / 2, o.y];
+      if (SITE === 'haluza') {
+        // Keep the seven stations readable on narrow screens without moving their anchors.
+        const collides = () => boxes.some(b => bx[0]<b[2]+3 && bx[2]>b[0]-3 && bx[1]<b[3]+3 && bx[3]>b[1]-3);
+        let shift=0;
+        while(collides() && shift<2*(h+5) && bx[1]-h-5>60){
+          shift+=h+5; bx[1]-=h+5; bx[3]-=h+5;
+        }
+        o.y-=shift;
+        el.style.setProperty('--connector',shift+'px');
+      }
       if (customBuilder && bx[1]<220 && (lang==='he' ? bx[0]<60 : bx[2]>W-60)) { el.style.display='none'; return; }
       if (customBuilder && (bx[0]<3 || bx[2]>W-3 || bx[1]<56 || bx[3]>H-163)) { el.style.display='none'; return; }
       if (boxes.some(b => bx[0] < b[2] && bx[2] > b[0] && bx[1] < b[3] && bx[3] > b[1]) && o.l.id !== selected) { el.style.display = 'none'; return; }
