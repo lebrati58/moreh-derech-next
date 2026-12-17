@@ -1,5 +1,17 @@
-#poiBar_geo .geo-launch{display:flex;align-items:center;gap:7px;background:#ffe2a6;color:#241d30;border:1px solid #fff2d9;min-height:34px}
-.geo-launch:before{content:"";width:17px;height:17px;border-radius:50%;background:linear-gradient(152deg,#28545e 37%,#f4c785 38% 55%,#af5b4c 56% 70%,#50283a 71%)}
+#poiBar_geo:not([hidden]){display:flex;align-items:center;gap:6px;overflow:visible;background:#111c36f5;color:#fff;border:1px solid #566486;border-radius:16px;box-shadow:0 3px 12px #07112733;width:100%;max-width:490px;box-sizing:border-box;margin-inline:auto;padding:4px 8px 4px 4px}
+#poiBar_geo .geo-hint{flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.18;text-wrap:balance}
+#poiBar_geo button{display:flex;justify-content:center;align-items:center;height:auto;min-height:42px;border-radius:12px;padding:0 11px;font-size:14px;line-height:1.15}
+#poiBar_geo .geo-gps{background:#ffe2a6;color:#241d30;border:1px solid #fff2d9}
+#poiBar_geo .geo-launch{background:#253960;color:#f6f8ff;border:1px solid #526286}
+@media(max-width:380px){#poiBar_geo button{font-size:13px;padding:0 7px}#poiBar_geo .geo-hint{font-size:13px}}
+@media(max-width:310px){#poiBar_geo:not([hidden]){flex-wrap:wrap}#poiBar_geo .geo-hint{flex-basis:100%;text-align:center}#poiBar_geo button{flex:1}}
+#geo-field .geo-filters{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px}
+#geo-field .geo-filters .lbl{display:none}
+#geo-field .geo-filters button{flex:auto}
+#geo-field .geo-filters button[aria-pressed=true]::before{content:"✓ ";color:#86e5cf}
+#geo-field .geo-filters:empty::before{content:"אין כרגע אתרים זמינים לסינון"}
+#geo-field .geo-content>details>summary{line-height:1.6;min-height:32px}
+#geo-field .geo-content>.geo-card h3{font-size:21px;margin:0}
 #geo-field{position:fixed;inset:auto 0 0;margin:0 auto;padding:0;width:min(100%,460px);max-width:100%;max-height:min(76vh,720px);max-height:min(76dvh,720px);border-radius:22px 22px 0 0;border:1px solid #526286;color:#f6f8ff;background:#111c36;font:inherit;font-size:15px;box-shadow:0 -10px 48px #05092055;overscroll-behavior:contain;line-height:1.45}
 #geo-field::backdrop{background:#070e2350}
 #geo-field *{box-sizing:border-box}

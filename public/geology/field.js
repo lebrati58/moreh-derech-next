@@ -154,29 +154,37 @@
       '<p>'+esc(q)+'</p><div class="row">'+[1,2,0].map((_,j)=>(j+i+1)%3).map(n=>'<button data-answer="'+(n===0)+'">'+esc(a[n])+'</button>').join('')+'</div><output aria-live="polite"></output>').join('')+'</details>';
   }
 
-  function mount(map,bar,course,prepare){
+  function mount(map,bar,course,prepare,filters){
     const L=root.L;
     const dialog=document.createElement('dialog');
     dialog.id='geo-field'; dialog.dir='rtl';dialog.setAttribute('aria-labelledby','geo-title');
     dialog.innerHTML='<header><h2 id="geo-title"></h2><button data-do="close" aria-label="סגירה">✕</button></header><div class="geo-content"></div>';
     document.body.append(dialog);
     const content=dialog.querySelector('.geo-content'), launch=document.createElement('button');
-    launch.type='button'; launch.className='geo-launch'; launch.setAttribute('aria-haspopup','dialog');
+    const hint=document.createElement('span'), gps=document.createElement('button');
+    hint.className='geo-hint';hint.textContent='געו במפה לזיהוי סלע';
+    launch.type=gps.type='button';
+    gps.className='geo-gps';gps.textContent='⌖ במיקום שלי';
+    gps.setAttribute('aria-label','זיהוי סלע במיקום שלי');
+    gps.setAttribute('aria-haspopup','dialog');
+    launch.className='geo-launch';launch.textContent='אפשרויות';
+    launch.setAttribute('aria-haspopup','dialog');
+    const privacy='בזיהוי מקוון הנקודה נשלחת למכון הגיאולוגי לישראל.';
+    gps.title=privacy;
     const pane=map.createPane('geo-units');
     pane.style.zIndex='350'; pane.style.pointerEvents='none';
     const canvas=L.canvas({pane:'geo-units',padding:.1});
     const faultsCanvas=L.canvas({pane:'geo-units',padding:.1});
     const credit=link(gsi,'המכון הגיאולוגי לישראל · 1:50,000');
-    let locating=false, active=false, show=true, faults=true, alpha=62, status='בחרו אזור', focus='', mode='', data, saved=false;
+    let active=false, show=true, faults=true, alpha=62, status='בחרו אזור', focus='', mode='', data, saved=false;
     let polygons, lines, marker, ctrl, timer, pointCtrl, seq=0, pointSeq=0, colors, dispose;
-    const statusText=()=>show?status:'הצגת מסלע';
+    const statusText=()=>show?status:'צבעי המפה כבויים';
     function update(){
-      launch.textContent='מפת סלעים · '+statusText();
       const msg=content.querySelector('[data-status]');
       if(msg) msg.textContent=statusText();
     }
     function open(title,html,view){
-      locating=false;if(dispose){dispose();dispose=null;}
+      if(dispose){dispose();dispose=null;}
       mode=view;
       dialog.querySelector('h2').textContent=title;
       content.innerHTML=html;
@@ -217,11 +225,7 @@
       status=(saved?'שמור · ':'')+(data.units.features.length?unique(data.units.features).length+' יחידות':'אין כיסוי');
       if(!data.faults)status+=' · ללא העתקים';
       paint();update();
-      if(dialog.open&&mode==='tools'&&!locating){
-        const keepOpen=content.querySelector('#geo-response')?.parentElement.open;
-        tools();
-        if(keepOpen)content.querySelector('#geo-response').parentElement.open=true;
-      }
+      if(dialog.open&&mode==='tools')tools();
     }
     function cancel(){
       clearTimeout(timer);ctrl?.abort();seq++;
@@ -263,58 +267,93 @@
       pointSeq++;pointCtrl?.abort();
       const list=data?unique(data.units.features):[];
       const btn=(act,t,pressed)=>'<button data-do="'+act+'" '+(pressed==null?'':'aria-pressed="'+pressed+'"')+'>'+t+'</button>';
-      open('מפת סלעים', '<small>'+link(gsi,'המכון הגיאולוגי לישראל')+' · <bdi>1:50,000</bdi> · <span data-status aria-live="polite">'+statusText()+'</span></small>'+
-        '<div class="row">'+btn('units','יחידות סלע',show)+btn('faults','העתקים',faults)+btn('terrain','תבליט 3D')+'</div>'+
-        '<label class="range">אטימות<input dir="ltr" type="range" min="0" max="100" value="'+alpha+'"><output>'+alpha+'%</output></label>'+
-        '<div class="row"><button class="primary" data-do="gps">איזו יחידה ממופה כאן? ⌖</button>'+btn('center','מרכז המפה')+'</div>'+
-        '<p class="note">נוגעים במפה לזיהוי. בקנה מידה זה גם מיקום מדויק אינו מזהה אבן בודדת. הזיהוי המקוון שולח נקודה למכון הגיאולוגי.</p>'+
-        '<h3>קפיצה לאזור</h3><div class="row">'+presets.map(([t],i)=>btn('go'+i,t)).join('')+'</div>'+
-        (list.length?'<details><summary>מקרא אינטראקטיבי · '+list.length+' יחידות</summary>'+
+      const refresh=dialog.open&&mode==='tools', scroll=refresh?dialog.scrollTop:0;
+      const expanded=refresh?[...content.querySelectorAll('details[open]')].map(d=>d.id):[];
+      const previous=refresh&&document.activeElement?.dataset.do;
+      open('אפשרויות גיאולוגיה',
+        '<div class="row">'+btn('center','זיהוי במרכז המפה')+btn('terrain','תבליט 3D')+'</div>'+
+        '<details id="geo-sites"><summary>סינון אתרי הקורס</summary></details>'+
+        '<details id="geo-areas"><summary>מעבר לאזור אחר</summary><div class="row">'+presets.map(([t],i)=>btn('go'+i,t)).join('')+'</div></details>'+
+        (list.length?'<details id="geo-legend"><summary>צבעי הסלעים במפה</summary>'+
         (data.faults?'<p><i class="faultline"></i>העתק · מקווקו משוער או מכוסה</p>':'')+
         (!Object.keys(data.colors).length?'<p>צבעי המקרא אינם זמינים.</p>':'')+
         '<small>לחיצה מדגישה יחידה. לחיצה נוספת מחזירה את כולן.</small>'+
         list.map(p=>'<button class="unit" data-unit="'+esc(key(p))+'" aria-pressed="'+(focus===key(p))+'">'+swatch(p)+code(p)+' · '+name(p)+'</button>').join('')+'</details>':'')+
-        '<details><summary>שמירה במכשיר</summary><p class="note">שמירת מסלע והעתקים של התצוגה הנוכחית תחליף את האזור הקודם. מפות רקע ותבליט דורשים חיבור.</p>'+
+        '<details id="geo-display"><summary>הגדרות תצוגה</summary>'+
+        '<div class="row">'+btn('units','צבעי סלעים',show)+btn('faults','העתקים',faults)+'</div>'+
+        '<label class="range">עוצמת הצבע<input dir="ltr" type="range" min="0" max="100" value="'+alpha+'"><output>'+alpha+'%</output></label></details>'+
+        '<details id="geo-offline"><summary>שמירה במכשיר</summary><p class="note">שמירת מסלע והעתקים של התצוגה הנוכחית תחליף את האזור הקודם. מפות רקע ותבליט דורשים חיבור.</p>'+
         '<div class="row">'+(list.length&&!saved?btn('save','שמירת האזור'):'')+btn('restore','פתיחת אזור שמור')+btn('remove','מחיקת השמירה')+'</div><output id="geo-response" aria-live="polite"></output></details>'+
-        '<div class="row">'+btn('retry',saved?'חזרה למפה מקוונת':'טעינה מחדש')+'</div>'+
-        '<small>מקור הנתונים · '+link(base+'13','יחידות')+' · '+link(base+'5','העתקים')+' · '+link('https://gmap.israelgmap.com/','Gmap')+'</small>','tools');
+        '<div class="row"><small data-status aria-live="polite">'+statusText()+'</small>'+btn('retry',saved?'חזרה למפה מקוונת':'טעינה מחדש')+'</div>'+
+        '<small>'+privacy+'</small><details id="geo-sources"><summary>מקורות</summary>'+credit+' · '+link(base+'13','יחידות')+' · '+link(base+'5','העתקים')+' · '+link('https://gmap.israelgmap.com/','Gmap')+'</details>'+
+        '<div class="row"><button class="primary" data-do="close">חזרה למפה</button></div>','tools');
+      if(filters)content.querySelector('#geo-sites').append(filters);
+      for(const id of expanded)content.querySelector('#'+id)?.setAttribute('open','');
+      if(previous)content.querySelector('[data-do="'+previous+'"]')?.focus({preventScroll:true});
+      dialog.scrollTop=scroll;
     }
     launch.onclick=tools;
+    gps.onclick=locate;
+    function locate(){
+      const id=++pointSeq;
+      const failed=err=>{
+        if(id!==pointSeq||!active||!dialog.open)return;
+        const reason=err?.code===1?'אין הרשאה למיקום.':'המיקום לא זמין כרגע.';
+        open('המיקום שלי','<p>'+reason+' אפשר לגעת בכל נקודה במפה לזיהוי הסלע.</p>'+
+          '<div class="row"><button class="primary" data-do="close">בחירה במפה</button><button data-do="gps">נסו שוב</button></div>','gps');
+      };
+      open('המיקום שלי','<p role="status">מאתר מיקום…</p><small>'+privacy+'</small>','gps');
+      if(!navigator.geolocation)return failed();
+      navigator.geolocation.getCurrentPosition(({coords})=>{
+        if(id!==pointSeq||!active||!dialog.open)return;
+        const ll=L.latLng(coords.latitude,coords.longitude);
+        prepare();show=true;map.setView(ll,15,{animate:false});paint();schedule();identify(ll,coords.accuracy);
+      },failed,{timeout:12000,enableHighAccuracy:true,maximumAge:10000});
+    }
     function identify(ll,accuracy){
-      if(!active||!show)return;
+      if(!active)return;
       pointCtrl?.abort();
       const id=++pointSeq;
       marker?.remove();
       marker=L.circleMarker(ll,{interactive:false,radius:7,color:'#fff',fillColor:'#152d44',fillOpacity:1,weight:3}).addTo(map);
-      const label='<small><bdi dir="ltr">'+ll.lat.toFixed(5)+', '+ll.lng.toFixed(5)+'</bdi>'+
-        (accuracy?' · דיוק GPS כ־'+Math.round(accuracy)+' מ׳':'')+'</small>';
+      const label='<small><bdi dir="ltr">'+ll.lat.toFixed(5)+', '+ll.lng.toFixed(5)+'</bdi></small>';
       const fallback=()=>data&&inside(data.box,ll.lng,ll.lat)?data.units.features.filter(f=>contains(f.geometry,ll.lng,ll.lat)):[];
       function finish(matches,rough){
         if(id!==pointSeq||!active)return;
         const list=unique(matches), p=list[0];
-        let html=label;
-        if(rough)html+='<p class="note">זיהוי משוער לפי גבולות מפושטים בתצוגה המקומית.</p>';
-        if(!p)html+='<p>'+(rough?'הזיהוי לא זמין. נסו שוב בחיבור לרשת.':'לא נמצאה יחידה בנקודה הזאת.')+'</p>';
-        if(list.length>1)html+='<p>ייתכן גבול בין יחידות. מוצגות כל התוצאות.</p>';
+        let html='';
+        if(!p)html+='<p>'+(rough?'אין כרגע נתונים לנקודה הזו. בדקו את החיבור או חזרו לאזור ששמרתם.':'אין מידע בנקודה הזו. נסו נקודה סמוכה.')+'</p>';
+        if(p&&rough)html+='<p class="note">זיהוי משוער לפי המפה שבמכשיר.</p>';
+        if(list.length>1)html+='<p>הנקודה סמוכה לגבול בין כמה יחידות סלע.</p>';
         for(const unit of list){
-          html+='<div class="geo-card"><h3>'+(data&&data.colors[key(unit)]?swatch(unit):'')+name(unit)+' · '+code(unit)+'</h3>'+
-            '<div dir="ltr">'+esc(unit.name_eng)+'</div><small>'+esc(unit.mapname_he)+' · <bdi dir="ltr">'+esc(unit.mapcode)+'</bdi></small></div>'+
-            lesson(unit)+'<small>'+esc(unit.referenceh)+'</small>';
+          const c=context(unit);
+          html+='<div class="geo-card"><h3>'+(data&&data.colors[key(unit)]?swatch(unit):'')+
+            (c?c.r[2]:name(unit))+'</h3>'+(c?'<p>'+name(unit)+' · '+c.age.split(' · ')[0]+'</p>':'')+'</div>';
         }
-        html+=fieldNote(ll,map)+courseNote(ll,course(),map)+quiz(list.length===1?p:null)+
-          '<div class="row"><button data-do="tools">מקרא וכלים</button><button class="primary" data-do="close">חזרה למפה</button></div>';
-        open('זיהוי מסלע',html,'point');
+        if(p)html+='<small>המפה מתארת את הסלעים באזור. לזיהוי אבן בודדת נדרשת בדיקה בשטח.</small>';
+        if(accuracy)html+='<small>דיוק המיקום כ־'+Math.round(accuracy)+' מ׳</small>';
+        html+='<div class="row"><button class="primary" data-do="close">חזרה למפה</button><button data-do="tools">אפשרויות</button></div>';
+        if(p){
+          html+='<details><summary>מידע נוסף ומקורות</summary>'+label;
+          for(const unit of list){
+            html+='<p>'+name(unit)+' · '+code(unit)+'</p><div dir="ltr">'+esc(unit.name_eng)+'</div>'+
+              '<small>'+esc(unit.mapname_he)+' · <bdi dir="ltr">'+esc(unit.mapcode)+'</bdi></small>'+
+              lesson(unit)+'<small>'+esc(unit.referenceh)+'</small>';
+          }
+          html+=credit+fieldNote(ll,map)+courseNote(ll,course(),map)+quiz(list.length===1?p:null)+'</details>';
+        }
+        open('מה יש כאן?',html,'point');
       }
       if(saved||!navigator.onLine)return finish(fallback(),true);
-      open('זיהוי מסלע',label+'<p role="status">מחפש במפה הגיאולוגית…</p>','point');
+      open('מה יש כאן?','<p role="status">מחפש במפה הגיאולוגית…</p><small>'+privacy+'</small>','point');
       pointCtrl=new AbortController();
       const request=pointCtrl, timeout=setTimeout(()=>request.abort(),12000);
       json(query(13,[+ll.lng.toFixed(6),+ll.lat.toFixed(6)]),request.signal)
-        .then(j=>finish(j.features,false),()=>finish(fallback(),true)).finally(()=>clearTimeout(timeout));
+        .then(j=>{if(dialog.open)finish(j.features,false);},()=>{if(dialog.open)finish(fallback(),true);}).finally(()=>clearTimeout(timeout));
     }
     dialog.addEventListener('close',()=>{
       if(dialog.open)return;
-      locating=false;pointSeq++;pointCtrl?.abort();marker?.remove();dispose?.();dispose=null;mode='';
+      pointSeq++;pointCtrl?.abort();marker?.remove();dispose?.();dispose=null;mode='';
     });
     dialog.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation();});
     dialog.addEventListener('input',e=>{
@@ -336,6 +375,7 @@
         dialog.querySelectorAll('[data-unit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.unit===focus)));
         return;
       }
+      if(!act)return; // course filters handle their own clicks
       if(act==='close')return dialog.close();
       if(act==='tools')return tools();
       if(act==='units'){show=!show;if(!show){cancel();clear();}else{paint();schedule();}update();return tools();}
@@ -346,16 +386,7 @@
         prepare();dialog.close();saved=false;show=true;map.setView([lat,lng],13,{animate:false});schedule();return;
       }
       if(act==='center'){if(!show){show=true;paint();schedule();}return identify(map.getCenter());}
-      if(act==='gps'){
-        if(!navigator.geolocation){btn.textContent='אין גישה למיקום';return;}
-        const id=++pointSeq;locating=true;btn.disabled=true;btn.textContent='מאתר מיקום…';
-        navigator.geolocation.getCurrentPosition(({coords})=>{
-          if(id!==pointSeq||!active||!dialog.open)return;
-          locating=false;const ll=L.latLng(coords.latitude,coords.longitude);
-          prepare();show=true;map.setView(ll,15,{animate:false});paint();schedule();identify(ll,coords.accuracy);
-        },()=>{locating=false;btn.disabled=false;btn.textContent='אין מיקום · נסו שוב';},{timeout:12000,enableHighAccuracy:true,maximumAge:10000});
-        return;
-      }
+      if(act==='gps')return locate();
       if(act==='terrain'){
         open('תבליט סביב מרכז המפה','<p role="status">טוען נתוני גובה…</p><button data-do="tools">חזרה</button>','terrain');
         const id=++pointSeq;
@@ -382,7 +413,7 @@
       }catch{if(response)response.textContent='הפעולה לא הצליחה. בדקו מקום פנוי והרשאות אחסון.';}
     });
     function sync(next){
-      if(next&&!bar.contains(launch))bar.prepend(launch);
+      if(next&&!bar.contains(launch))bar.prepend(hint,gps,launch);
       if(active===next)return;
       active=next;
       if(active){
