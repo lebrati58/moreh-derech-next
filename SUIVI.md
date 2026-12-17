@@ -1236,3 +1236,7 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Site : https://lebrati58.github.io/moreh-derech-next/ (déployé automatiquement à chaque push sur `main`).
 - Sur le téléphone : Accueil → « ☀️ אתגר היום » → répondre aux 5 questions → « 📈 המסע שלי » → « 🔁 טעויות לתיקון ».
 - Tests : `npm test` (Postgres local requis pour les tests SQL) ; `CHROME=/chemin/chrome node tests/journey-browser.mjs`.
+### 17 décembre 2026 (programmé, 22 h 23) — 🌿 Fiches רט״ג : aucune fiche écrite (Claude, branche `claude/rtg-quotidien`, PR #212)
+
+- Carte épuisée (30 lieux avec fiche, 20 écartés, 0 restant, recomptés sur main). Brochure restante en anglais : חמת טבריה, attend la décision de Lionel. PR #212 toujours en conflit avec main. Aucune source lue, aucun code modifié.
+
