@@ -2383,6 +2383,14 @@ Non repris, par prudence : le chapitre « שמירת טבע במערת הנטי�
 - **Blocage relevé dans la PR #212** : elle est en conflit avec `main` (`mergeable_state: dirty`, base `5c293de`). Je ne la réécris pas : elle porte aussi quatre commits `data(...)` d'un autre agent, à résoudre par Lionel ou par cet agent.
 - Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
 
+## 17 décembre 2026, 14 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage**, pour la même raison que les passages de 5 h 23, 8 h 23 et 11 h 23 : la carte est épuisée et la seule brochure restante sans fiche (חמת טבריה, `e37700b9fa58`, en anglais seul) attend la décision de Lionel.
+- **Recomptes sur `main`** (pas de mémoire) : 50 lieux, dont 30 avec fiche (`"fx": true`) et 20 écartés ; 102 documents prioritaires, dont 56 avec fiche et 46 sans. Parmi les 46 sans fiche, les brochures hébraïques (`lg` = he dans `public/rtg/catalog.json`) sont 5 : 3 écartées et 2 rattachées à des lieux déjà faits (אפולוניה, בית גוברין). Aucune brochure hébraïque ouverte.
+- **Blocage relevé** : la PR #212 est toujours en conflit avec `main` (vérifié par `git merge-tree`). Elle porte les quatre commits `data(...)` d'un autre agent. Non résolu ici, pour ne pas réécrire ce travail.
+- **Aucune source ouverte** à ce passage : pas de PDF téléchargé, pas de workflow `rtg-text-out` lancé. Aucun code ni fichier public RTG modifié, donc aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+- Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |
