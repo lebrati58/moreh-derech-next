@@ -1,0 +1,34 @@
+{
+ "site": "haluza",
+ "box": {
+  "n": 31.104666666666663,
+  "s": 31.088666666666665,
+  "w": 34.64572222222222,
+  "e": 34.66372222222222
+ },
+ "anchors": {
+  "haluza": {
+   "lat": 31.096666666666664,
+   "lon": 34.65472222222222,
+   "source": "https://whc.unesco.org/en/list/1107/maps/",
+   "component": "1107-002"
+  }
+ },
+ "shapes": [],
+ "dem": {
+  "schematic": true,
+  "source": "Local level plane",
+  "north": 31.104666666666663,
+  "west": 34.64572222222222,
+  "rows": 2,
+  "cols": 2,
+  "stepLat": 0.016,
+  "stepLon": 0.018,
+  "heights": [
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}
