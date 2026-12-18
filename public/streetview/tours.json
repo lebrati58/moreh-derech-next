@@ -436,6 +436,66 @@
           "reviewedAt": "2026-12-17"
         }
       ]
+    },
+    {
+      "id": "view-n2056786929",
+      "viewpointId": "n2056786929",
+      "title": "תצפית המגדלור — סיור מהבית",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDZ3YnJzaHdF",
+      "imageDate": "2021-10",
+      "lat": 32.91941602713841,
+      "lon": 35.06619363034639,
+      "heading": 89.90540307896572,
+      "pitch": 15.126244019918204,
+      "zoom": 1,
+      "review": "מבט מן התצפית אל מגדלור עכו. הסימון מכוון לפס הלבן בגוף המגדלור בתמונת אוקטובר 2021.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDZ3YnJzaHdF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDZ3YnJzaHdF",
+          "imageDate": "2021-10",
+          "lat": 32.91941602713841,
+          "lon": 35.06619363034639,
+          "viewpointId": "n2056786929",
+          "viewpointTitle": "תצפית המגדלור",
+          "targetId": "w816172806",
+          "heading": 89.90540307896572,
+          "pitch": 15.126244019918204,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-18T06:45:13.618Z",
+          "reviewedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "view-w759977545",
+      "viewpointId": "w759977545",
+      "title": "אנדרטת חטיבת הראל — סיור מהבית",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRfdkhELXdF",
+      "imageDate": "2018-07",
+      "lat": 31.82371267780605,
+      "lon": 35.130264002934084,
+      "heading": 218.14966494013143,
+      "pitch": -8.606546749159872,
+      "zoom": 1,
+      "review": "תצפית מתוך מרפסת מגדל ההנצחה לחטיבת הראל. הסימון מצביע על עמוד הבטון התומך במשטח העליון בתמונת יולי 2018.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDRfdkhELXdF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRfdkhELXdF",
+          "imageDate": "2018-07",
+          "lat": 31.82371267780605,
+          "lon": 35.130264002934084,
+          "viewpointId": "w759977545",
+          "viewpointTitle": "אנדרטת חטיבת הראל",
+          "targetId": "w759977545",
+          "heading": 218.14966494013143,
+          "pitch": -8.606546749159872,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-18T06:46:25.983Z",
+          "reviewedAt": "2026-12-18"
+        }
+      ]
     }
   ]
 }

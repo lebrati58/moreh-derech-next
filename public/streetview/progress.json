@@ -4,7 +4,7 @@
   "createdAt": "2026-12-13",
   "targetDate": "2026-12-28",
   "days": 15,
-  "dailyRequiredForWholeCatalog": 46,
+  "dailyRequiredForWholeCatalog": 44,
   "dailyUserMinimumGoal": 5,
   "dailyUserPreferredGoal": 10,
   "statusDefinitions": {
@@ -65,10 +65,12 @@
       "status": "needs_review",
       "plannedDay": 1,
       "plannedDate": "2026-12-14",
-      "reviewedAt": "2026-12-13",
+      "reviewedAt": "2026-12-18",
       "evidence": {
-        "note_he": "תמונת הקרבה נבדקה, אך לא זוהה בה מבנה מהקטלוג בוודאות מספקת.",
-        "method": "nearest-panorama-visual-review"
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "partial",
+        "note_he": "בתמונה נראית כניסה מקושתת בין קירות אבן. לא זוהה בוודאות הקטע של הכותל הדרומי."
       }
     },
     {
@@ -76,10 +78,12 @@
       "status": "needs_review",
       "plannedDay": 1,
       "plannedDate": "2026-12-14",
-      "reviewedAt": "2026-12-13",
+      "reviewedAt": "2026-12-18",
       "evidence": {
-        "note_he": "תמונת הקרבה נפתחת במדרגות ובחצר; נדרשת תמונה מתאימה אחרת.",
-        "method": "nearest-panorama-visual-review"
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "partial",
+        "note_he": "בכיוון ליד אבשלום נראים מדרגות וקיר קרוב. לא זוהה המונומנט בתצלום שנבדק."
       }
     },
     {
@@ -128,10 +132,12 @@
       "status": "needs_review",
       "plannedDay": 1,
       "plannedDate": "2026-12-14",
-      "reviewedAt": "2026-12-13",
+      "reviewedAt": "2026-12-18",
       "evidence": {
-        "note_he": "בתמונה שנבדקה נראה הצד המזרחי של הר הצופים; נדרשים מבנים מזוהים נוספים לקטלוג.",
-        "method": "nearest-panorama-visual-review"
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "partial",
+        "note_he": "בכיוון לכיפת הסלע נראו רחבה, כביש וצמחייה. אין זיהוי מספיק של מבנה."
       }
     },
     {
@@ -385,12 +391,12 @@
       "status": "needs_review",
       "plannedDay": 1,
       "plannedDate": "2026-12-14",
-      "reviewedAt": "2026-12-17",
+      "reviewedAt": "2026-12-18",
       "evidence": {
         "method": "official-streetview-coverage-query-browser",
         "radiusMeters": 100,
         "visualIdentification": "not_checked",
-        "note_he": "הממשק דיווח על תמונה אך לא התקבלו מטא-נתונים שניתן לקשור לנקודה בבדיקה הזאת. נדרשת בדיקה חוזרת."
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
       }
     },
     {
@@ -460,16 +466,21 @@
     },
     {
       "viewpointId": "w759977545",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 1,
       "plannedDate": "2026-12-14",
-      "reviewedAt": "2026-12-17",
+      "reviewedAt": "2026-12-18",
       "evidence": {
-        "method": "official-streetview-coverage-query-browser",
-        "radiusMeters": 100,
-        "visualIdentification": "not_checked",
-        "note_he": "התקבלו מטא-נתונים המשויכים לנקודה. נדרשת בדיקה חזותית של התאמת התמונה וזיהוי המבנים."
-      }
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRfdkhELXdF",
+        "imageDate": "2018-07",
+        "lat": 31.82371267780605,
+        "lon": 35.130264002934084,
+        "anchors": 1,
+        "method": "editor-image-click",
+        "opticalReview": "הסימון הוצב על המבנה בתמונה ונבדק בסיבוב ובהגדלה",
+        "source": "https://www.har-adar.muni.il/53/"
+      },
+      "tourId": "view-w759977545"
     },
     {
       "viewpointId": "n14445751531",
@@ -502,16 +513,12 @@
       "status": "needs_review",
       "plannedDay": 1,
       "plannedDate": "2026-12-14",
-      "reviewedAt": "2026-12-17",
+      "reviewedAt": "2026-12-18",
       "evidence": {
         "method": "official-streetview-coverage-query-browser",
         "radiusMeters": 100,
-        "visualIdentification": "partial",
-        "note_he": "נבדקה חזותית רחבת העץ ושרידי הבנייה בהרודיון. לא נקבע איזה חלק בתמונה הוא שריד קבר הורדוס.",
-        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQzZycWk5ZGc.",
-        "imageDate": "2021-09",
-        "lat": 31.666218333383366,
-        "lon": 35.24246700396981
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
       }
     },
     {
@@ -519,12 +526,12 @@
       "status": "needs_review",
       "plannedDay": 1,
       "plannedDate": "2026-12-14",
-      "reviewedAt": "2026-12-17",
+      "reviewedAt": "2026-12-18",
       "evidence": {
         "method": "official-streetview-coverage-query-browser",
         "radiusMeters": 100,
         "visualIdentification": "not_checked",
-        "note_he": "התקבלו מטא-נתונים המשויכים לנקודה. נדרשת בדיקה חזותית של התאמת התמונה וזיהוי המבנים."
+        "note_he": "לא התקבלו פרטי צילום שאומתו בבדיקה זו. נדרשת בדיקה חוזרת."
       }
     },
     {
@@ -649,12 +656,12 @@
       "status": "needs_review",
       "plannedDay": 1,
       "plannedDate": "2026-12-14",
-      "reviewedAt": "2026-12-17",
+      "reviewedAt": "2026-12-18",
       "evidence": {
         "method": "official-streetview-coverage-query-browser",
         "radiusMeters": 100,
         "visualIdentification": "not_checked",
-        "note_he": "התקבלו מטא-נתונים המשויכים לנקודה. נדרשת בדיקה חזותית של התאמת התמונה וזיהוי המבנים."
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
       }
     },
     {
@@ -675,12 +682,12 @@
       "status": "needs_review",
       "plannedDay": 1,
       "plannedDate": "2026-12-14",
-      "reviewedAt": "2026-12-17",
+      "reviewedAt": "2026-12-18",
       "evidence": {
         "method": "official-streetview-coverage-query-browser",
         "radiusMeters": 100,
-        "visualIdentification": "not_checked",
-        "note_he": "התקבלו מטא-נתונים המשויכים לנקודה. נדרשת בדיקה חזותית של התאמת התמונה וזיהוי המבנים."
+        "visualIdentification": "partial",
+        "note_he": "בכיוון הפותח נראו קורות עץ וקירות אבן ליד השביל. לא זוהתה השומרה בוודאות."
       }
     },
     {
@@ -883,12 +890,12 @@
       "status": "needs_review",
       "plannedDay": 2,
       "plannedDate": "2026-12-15",
-      "reviewedAt": "2026-12-17",
+      "reviewedAt": "2026-12-18",
       "evidence": {
         "method": "official-streetview-coverage-query-browser",
         "radiusMeters": 100,
-        "visualIdentification": "not_checked",
-        "note_he": "התקבלו מטא-נתונים המשויכים לנקודה. נדרשת בדיקה חזותית של התאמת התמונה וזיהוי המבנים."
+        "visualIdentification": "partial",
+        "note_he": "התקבל צילום מאפריל 2019 וקוד תמונה CAoSF0NJSE0wb2dLRUlDQWdJRDRfc21Cd0FF. בכיוון הפותח לא זוהו שרידי החורבה."
       }
     },
     {
@@ -970,12 +977,12 @@
       "status": "needs_review",
       "plannedDay": 2,
       "plannedDate": "2026-12-15",
-      "reviewedAt": "2026-12-17",
+      "reviewedAt": "2026-12-18",
       "evidence": {
         "method": "official-streetview-coverage-query-browser",
         "radiusMeters": 100,
         "visualIdentification": "not_checked",
-        "note_he": "התקבלו מטא-נתונים המשויכים לנקודה. נדרשת בדיקה חזותית של התאמת התמונה וזיהוי המבנים."
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
       }
     },
     {
@@ -1279,207 +1286,445 @@
     },
     {
       "viewpointId": "n7497271586",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n4178464554",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n14403784814",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n7502711160",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n3213732571",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n13159359201",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n10123295972",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n8526943317",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n7919013685",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n1387607582",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n5691715573",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n6815152707",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 2,
-      "plannedDate": "2026-12-15"
+      "plannedDate": "2026-12-15",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n2948008987",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n6190696585",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n13411414018",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n2232466518",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n1083561728",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n10777255507",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n4905300395",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n4563119448",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n2232469781",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n4905300393",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n9597015817",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n14342380278",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n13936428501",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n2855578442",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "לא התקבלו פרטי צילום שאומתו בבדיקה זו. נדרשת בדיקה חוזרת."
+      }
     },
     {
       "viewpointId": "n1137591153",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n12709702201",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n4563119982",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "לא התקבלו פרטי צילום שאומתו בבדיקה זו. נדרשת בדיקה חוזרת."
+      }
     },
     {
       "viewpointId": "n2384638307",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n13874543198",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "השירות הרשמי לא מצא תמונה ברדיוס 100 מטר. הכיסוי מחוץ לרדיוס לא נבדק."
+      }
     },
     {
       "viewpointId": "n12411923602",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n3090438490",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n11038665698",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n5737070821",
@@ -2431,9 +2676,16 @@
     },
     {
       "viewpointId": "n942344987",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 6,
-      "plannedDate": "2026-12-19"
+      "plannedDate": "2026-12-19",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "לא התקבלו פרטי צילום שאומתו בבדיקה זו. נדרשת בדיקה חוזרת."
+      }
     },
     {
       "viewpointId": "n10765812354",
@@ -2491,9 +2743,16 @@
     },
     {
       "viewpointId": "n4439643391",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 6,
-      "plannedDate": "2026-12-19"
+      "plannedDate": "2026-12-19",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "not_checked",
+        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
+      }
     },
     {
       "viewpointId": "n6165765685",
@@ -2683,9 +2942,16 @@
     },
     {
       "viewpointId": "n6419586614",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 7,
-      "plannedDate": "2026-12-20"
+      "plannedDate": "2026-12-20",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "partial",
+        "note_he": "בתצלום שנבדק, בכיוון הפתיחה נראו קירות מצוק ואדם סמוך. לא זוהה המבצר."
+      }
     },
     {
       "viewpointId": "n12703588759",
@@ -3523,9 +3789,16 @@
     },
     {
       "viewpointId": "n1738910163",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 9,
-      "plannedDate": "2026-12-22"
+      "plannedDate": "2026-12-22",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "partial",
+        "note_he": "בתצלום יולי 2015 נראים הנוף והמעקה מן המרפסת. לא סומן מבנה בתמונה."
+      }
     },
     {
       "viewpointId": "n8314129117",
@@ -3994,16 +4267,12 @@
       "status": "needs_review",
       "plannedDay": 11,
       "plannedDate": "2026-12-24",
-      "reviewedAt": "2026-12-17",
+      "reviewedAt": "2026-12-18",
       "evidence": {
         "method": "official-streetview-coverage-query-browser",
         "radiusMeters": 100,
         "visualIdentification": "partial",
-        "note_he": "בכיוון הפותח נראית מרפסת עם מבקרים. לא זוהה מבנה לסימון. נדרש סיבוב ובדיקה נוספת.",
-        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREVudURuTWc.",
-        "imageDate": "2018-06",
-        "lat": 32.811521419678726,
-        "lon": 34.98520883313072
+        "note_he": "בכיוונים שנבדקו נראו מרפסת, מדרגות וקירות. לא זוהה המקדש בתצלום זה."
       }
     },
     {
@@ -4296,9 +4565,21 @@
     },
     {
       "viewpointId": "n2056786929",
-      "status": "pending",
+      "status": "ready",
       "plannedDay": 12,
-      "plannedDate": "2026-12-25"
+      "plannedDate": "2026-12-25",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDZ3YnJzaHdF",
+        "imageDate": "2021-10",
+        "lat": 32.91941602713841,
+        "lon": 35.06619363034639,
+        "anchors": 1,
+        "method": "editor-image-click",
+        "opticalReview": "הסימון הוצב על המבנה בתמונה ונבדק בסיבוב ובהגדלה",
+        "source": "https://www.akko.org.il/route/the-walls-route/"
+      },
+      "tourId": "view-n2056786929"
     },
     {
       "viewpointId": "n2056786952",
@@ -4518,9 +4799,16 @@
     },
     {
       "viewpointId": "n6875179849",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 12,
-      "plannedDate": "2026-12-25"
+      "plannedDate": "2026-12-25",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "partial",
+        "note_he": "צילום ינואר 2022 התקבל, קוד CAoSFkNJSE0wb2dLRUlDQWdJQ21yX0tPYWc. נראו אבני בנייה בנוף גמלא, ללא זיהוי מספק של קטע המגדל."
+      }
     },
     {
       "viewpointId": "n3110075156",
@@ -4536,9 +4824,16 @@
     },
     {
       "viewpointId": "n1596309807",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 12,
-      "plannedDate": "2026-12-25"
+      "plannedDate": "2026-12-25",
+      "reviewedAt": "2026-12-18",
+      "evidence": {
+        "method": "official-streetview-coverage-query-browser",
+        "radiusMeters": 100,
+        "visualIdentification": "partial",
+        "note_he": "מן המצפור נראים המעקה ומדרונות הנחל בכיוונים שנבדקו. לא זוהו שרידי מבנים בוודאות."
+      }
     },
     {
       "viewpointId": "n1596309758",
