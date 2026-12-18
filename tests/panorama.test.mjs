@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { azEl, dirFromAzEl, azElFromDir, eulerToMatrix, cameraMatrix, project, unproject, angleBetween, focalFromFov, fovFromFocal,
   yawFromHeading, forwardAz, calibrate, layoutLabels, terrainCheck, demHeight, parallaxError, apply } from '../public/panorama/geo.js';
-import { builtYear, period, category, VIEWPOINTS, TARGET_LAYERS } from '../tools/build-panorama.mjs';
+import { builtYear, period, category, VIEWPOINTS, TARGET_LAYERS, SOURCED_TARGETS } from '../tools/build-panorama.mjs';
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg || ''} ${a} ≉ ${b} (±${tol})`);
 
@@ -115,10 +115,17 @@ test('panorama.json : tout vient des calques de la carte, rien d’inventé', ()
   assert.equal(d.demo, true, 'données de démonstration marquées');
   const layer = l => new Map(JSON.parse(readFileSync(new URL(`../public/${l}/${l}.json`, import.meta.url), 'utf8')).places.map(p => [p.id, p]));
   const L = { views: layer('views'), worship: layer('worship'), antiq: layer('antiq') };
-  assert.equal(d.viewpoints.length, VIEWPOINTS.length); assert.equal(d.targets.length, Object.keys(TARGET_LAYERS).length);
+  assert.equal(d.viewpoints.length, VIEWPOINTS.length); assert.equal(d.targets.length, Object.keys(TARGET_LAYERS).length + SOURCED_TARGETS.length);
   for (const p of [...d.viewpoints, ...d.targets]) {
-    const src = L[p.layer].get(p.id); assert.ok(src, 'source introuvable : ' + p.id);
-    assert.equal(p.lat, src.lat); assert.equal(p.lon, src.lon); assert.equal(p.name.he, src.n.he);
+    if (p.layer === 'osm') {
+      const src = SOURCED_TARGETS.find(t => t.id === p.id);
+      assert.ok(src, 'source OSM introuvable : ' + p.id);
+      assert.equal(p.geoUrl, 'https://www.openstreetmap.org/way/' + p.id.slice(1));
+      assert.equal(p.lat, src.lat); assert.equal(p.lon, src.lon); assert.equal(p.name.he, src.name.he);
+    } else {
+      const src = L[p.layer].get(p.id); assert.ok(src, 'source introuvable : ' + p.id);
+      assert.equal(p.lat, src.lat); assert.equal(p.lon, src.lon); assert.equal(p.name.he, src.n.he);
+    }
     assert.doesNotMatch(p.name.he, /[؀-ۿ]/, 'jamais d’arabe');
     if (p.ele != null) assert.ok(p.eleSrc, 'altitude sans source : ' + p.id); else assert.equal(p.eleSrc, null);
   }

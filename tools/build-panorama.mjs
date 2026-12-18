@@ -22,7 +22,19 @@ export const VIEWPOINTS = [
 ];
 export const TARGET_LAYERS = { w4709536: 'worship', w280309331: 'worship', w280347366: 'worship', w280345343: 'worship', n2772835990: 'worship',
   n12805705801: 'views', w156839219: 'worship', w280394876: 'worship', w137729554: 'worship', q331729: 'antiq', w126864879: 'worship',
-  w1022672085: 'worship', r3925223: 'worship', w290821793: 'worship', w45081545: 'worship', q134821: 'antiq', q2912191: 'antiq', w254156485: 'worship', n976504072: 'worship' };
+  w1022672085: 'worship', r3925223: 'worship', w290821793: 'worship', w45081545: 'worship', q134821: 'antiq', q2912191: 'antiq', w254156485: 'worship', n976504072: 'worship', w759977545: 'views' };
+
+// Contour du phare, OpenStreetMap way 816172806 (centre arrondi à 5 décimales).
+export const SOURCED_TARGETS = [{
+  id: 'w816172806', layer: 'osm', name: { he: 'מגדלור עכו', fr: null }, cat: 'other',
+  lat: 32.91932, lon: 35.06643,
+  anchor: 'מרכז קו המתאר במפה הפתוחה (OSM)', anchorH: null, year: null, period: null,
+  wd: 'Q2891457', wp: 'he:מגדלור עכו',
+  geoUrl: 'https://www.openstreetmap.org/way/816172806',
+  text: 'המגדלור מסמן לספינות את הפינה הדרום־מערבית של עכו העתיקה. בתמונה נראים הגוף הצבוע שחור ולבן ותא האור בראשו.',
+  textSrc: 'החברה לפיתוח עכו העתיקה',
+  textUrl: 'https://www.akko.org.il/route/the-walls-route/',
+}];
 
 // Catégorie d'affichage (filtre) à partir du type du calque. Inconnu → 'other'.
 export function category(layer, t, name = '') {
@@ -90,8 +102,18 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       o.textSrc = 'רשות הטבע והגנים';
       o.textUrl = 'https://www.parks.org.il/trip/prat-5/';
     }
+    if (id === 'w759977545') {
+      o.text = 'מגדל התצפית הוא חלק מאתר ההנצחה לחטיבת הראל בגבעת הרדאר. בתמונה רואים את הנוף מתוך מרפסת המגדל, מתחת למשטח הבטון העליון.';
+      o.textSrc = 'המועצה המקומית הר אדר';
+      o.textUrl = 'https://www.har-adar.muni.il/53/';
+    }
     points.push(o); return o;
   });
+  for (const target of SOURCED_TARGETS) {
+    const row = { ...target };
+    tgs.push(row);
+    points.push(row);
+  }
 
   // Altitudes
   for (const p of points) { const h = demHeight(dem, p.lat, p.lon); if (h != null) { p.ele = Math.round(h); p.eleSrc = dem.source + ' (Jérusalem 3D)'; } else { p.ele = null; p.eleSrc = null; } }

@@ -180,7 +180,7 @@ async function open(place) {
   try{
     if(!window.MDL_GMAPS_KEY)throw new Error('missing-key');
     await window.MDGMaps.loadApi();
-    catalog ||= await fetch('panorama/panorama.json?v=4').then(r=>{if(!r.ok)throw new Error('data');return r.json();});
+    catalog ||= await fetch('panorama/panorama.json?v=5').then(r=>{if(!r.ok)throw new Error('data');return r.json();});
     await loadTours();
     if(authFailed||id!==request)return;
     activeTour=tourData.tours.find(t=>t.id===place.tourId||t.viewpointId===place.viewpointId)||null;
