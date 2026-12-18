@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-17T06:44:37.825Z",
+ "generatedAt": "2026-12-18T06:43:20.344Z",
  "demo": true,
  "method": "Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.",
  "license": "© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)",
@@ -503,8 +503,8 @@
    "text": "מגדל התצפית הוא חלק מאתר ההנצחה לחטיבת הראל בגבעת הרדאר. בתמונה רואים את הנוף מתוך מרפסת המגדל, מתחת למשטח הבטון העליון.",
    "textSrc": "המועצה המקומית הר אדר",
    "textUrl": "https://www.har-adar.muni.il/53/",
-   "ele": null,
-   "eleSrc": null
+   "ele": 876,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
    "id": "w816172806",
@@ -526,8 +526,8 @@
    "text": "המגדלור מסמן לספינות את הפינה הדרום־מערבית של עכו העתיקה. בתמונה נראים הגוף הצבוע שחור ולבן ותא האור בראשו.",
    "textSrc": "החברה לפיתוח עכו העתיקה",
    "textUrl": "https://www.akko.org.il/route/the-walls-route/",
-   "ele": null,
-   "eleSrc": null
+   "ele": 6,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   }
  ]
 }
