@@ -2407,6 +2407,15 @@ Non repris, par prudence : le chapitre « שמירת טבע במערת הנטי�
 - **Aucune source ouverte** à ce passage : pas de PDF téléchargé, pas de workflow `rtg-text-out` lancé. Aucun code ni fichier public RTG modifié, donc aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
 - Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
 
+## 18 décembre 2026, 5 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** La seule candidate restante est **חמת טבריה** (`e37700b9fa58`, « דפדפת חמת טבריה - באנגלית », brochure anglaise seule, 2 pages). Ce n'est pas un lieu déjà fait ni écarté, mais la règle de Lionel dit « brochures en hébreu d'abord » : le passage l'a laissée à trancher par Lionel, comme le 17 décembre.
+- **Recomptes sur `claude/rtg-quotidien`** (pas de mémoire) : 50 lieux, dont 30 avec une fiche (`"fx": true`) ; 65 fichiers dans `content/rtg/facts/` ; 102 documents prioritaires, dont 56 avec fiche (`structured: true`) et 46 sans.
+- **Moyen de lecture tenté** : la brochure est dans l'archive `RTG_Partie_11_sur_14.zip` du Drive (82 Mo). Le connecteur Drive refuse les fichiers de plus de 10 Mo : téléchargement impossible. Le PDF seul n'existe pas dans le Drive ; le document « Hamat Tiberias NP Family Ceremony » (423 Ko) est un autre document, qui n'est pas la source de l'inventaire. Reste le workflow `rtg-text-out` (`tools/rtg/text_out_ids.txt`, secours parks.org.il avec contrôle SHA-256) : il n'a **pas** été lancé, car il faut pousser sur la branche PR déjà en conflit. Aucun PDF n'a donc été vu, ni en image ni en texte.
+- **Blocage relevé** : la PR #212 est en conflit avec `main` (`mergeable_state: dirty`) uniquement sur `public/panorama/panorama.json`, dans le commit `data(panorama)` d'un autre agent. Non résolu ici, pour ne pas réécrire ce travail.
+- **Aucune source ouverte, aucun code ni fichier public RTG modifié, aucun test רט״ג relancé.** Aucun SQL, aucun accès à Supabase.
+- Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |

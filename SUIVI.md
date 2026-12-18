@@ -1240,3 +1240,6 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 
 - Carte épuisée (30 lieux avec fiche, 20 écartés, 0 restant, recomptés sur main). Brochure restante en anglais : חמת טבריה, attend la décision de Lionel. PR #212 toujours en conflit avec main. Aucune source lue, aucun code modifié.
 
+### 18 décembre 2026 (programmé, 5 h 23) — 🌿 Fiches רט״ג : aucune fiche écrite (Claude, branche `claude/rtg-quotidien`, PR #212)
+
+- Carte épuisée (50 lieux : 30 avec fiche, 20 écartés, 0 restant). Brochure restante en anglais : חמת טבריה (`e37700b9fa58`), à trancher par Lionel ; le PDF est dans une archive Drive de 82 Mo que le connecteur ne télécharge pas. PR #212 toujours en conflit avec `main` (seulement `public/panorama/panorama.json`, commit `data(panorama)` d'un autre agent). Détail dans `docs/rtg/quotidien.md`.
