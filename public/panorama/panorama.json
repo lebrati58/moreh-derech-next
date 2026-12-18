@@ -483,6 +483,51 @@
    "textUrl": "https://www.parks.org.il/trip/prat-5/",
    "ele": -106,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "w759977545",
+   "layer": "views",
+   "name": {
+    "he": "אנדרטת חטיבת הראל",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 31.8237,
+   "lon": 35.13025,
+   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "מגדל התצפית הוא חלק מאתר ההנצחה לחטיבת הראל בגבעת הרדאר. בתמונה רואים את הנוף מתוך מרפסת המגדל, מתחת למשטח הבטון העליון.",
+   "textSrc": "המועצה המקומית הר אדר",
+   "textUrl": "https://www.har-adar.muni.il/53/",
+   "ele": null,
+   "eleSrc": null
+  },
+  {
+   "id": "w816172806",
+   "layer": "osm",
+   "name": {
+    "he": "מגדלור עכו",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.91932,
+   "lon": 35.06643,
+   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q2891457",
+   "wp": "he:מגדלור עכו",
+   "geoUrl": "https://www.openstreetmap.org/way/816172806",
+   "text": "המגדלור מסמן לספינות את הפינה הדרום־מערבית של עכו העתיקה. בתמונה נראים הגוף הצבוע שחור ולבן ותא האור בראשו.",
+   "textSrc": "החברה לפיתוח עכו העתיקה",
+   "textUrl": "https://www.akko.org.il/route/the-walls-route/",
+   "ele": null,
+   "eleSrc": null
   }
  ]
 }
