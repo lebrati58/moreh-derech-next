@@ -528,6 +528,28 @@
    "textUrl": "https://www.akko.org.il/route/the-walls-route/",
    "ele": 6,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n933265036",
+   "layer": "antiq",
+   "name": {
+    "he": "מבנה קבר הורדוס",
+    "fr": null
+   },
+   "cat": "antiquity",
+   "lat": 31.66631,
+   "lon": 35.2425,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "ממבנה הקבורה המיוחס להורדוס נותר חלק מהבסיס הבנוי אבני גזית בהירות. משלחת החפירות חשפה את שרידיו ב־2007 במדרון הצפון־מזרחי של ההר.",
+   "textSrc": "משלחת חפירות הרודיון — האוניברסיטה העברית בירושלים",
+   "textUrl": "https://herodium.org/places/9/",
+   "ele": null,
+   "eleSrc": null
   }
  ]
 }

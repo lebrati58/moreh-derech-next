@@ -527,7 +527,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function renderPoiSheet(p){
   var k=p.layer,o=p.p,P=POI[k],t=poiT(k,o),box=function(title,body){return '<div class="tk-ref" style="border-inline-start-color:'+t.c+'"><b>'+title+'</b>'+body+'</div>';},h='';
   $('sheetHead').innerHTML='<span class="tnum" style="--c:'+t.c+'">'+t.i+'</span><div style="min-width:0"><div class="sub">'+esc(P.he)+(P.T?' · '+esc(t.he):'')+(o.tn?' (לפי השם)':'')+'</div><h2 id="sheetTitle">'+esc(o.n.he)+'</h2>'+(o.city?'<div class="sub">'+esc(o.city)+'</div>':'')+'</div><button type="button" class="close" id="closeSheet" aria-label="סגירה">✕</button>';
-  if(k==='views')h+='<button type="button" id="md-sv-open" data-streetview data-viewpoint-id="'+esc(o.id)+'" data-lat="'+Number(p.lat)+'" data-lon="'+Number(p.lon)+'">🔭 סיור מהבית בתצפית הזאת</button>'+(o.id!=='n2696108582'?'<button type="button" class="play alt" data-readytour="rehavam">סיור מסומן ומוכן: מצפור רחבעם</button>':'')+'<p class="notice">אפשר לצפות מכל מקום, בלי מצלמה. כרגע סיור מסומן מראש זמין במצפור רחבעם.</p>';
+  if(k==='views')h+='<button type="button" id="md-sv-open" data-streetview data-viewpoint-id="'+esc(o.id)+'" data-lat="'+Number(p.lat)+'" data-lon="'+Number(p.lon)+'">🔭 סיור מהבית בתצפית הזאת</button>'+(o.id!=='n2696108582'?'<button type="button" class="play alt" data-readytour="rehavam">סיור לדוגמה: מצפור רחבעם</button>':'')+'<p class="notice">אפשר לצפות מכל מקום, בלי מצלמה.</p>';
   h+=fImg(o)+fText(o,t.c,o.wk&&o.wk.by==='subject'?'מה מונצח כאן':'על המקום');
   if(k==='swim'&&o.hot){
     h+=box('♨️ '+hotHe(o),(o.temp?'<p><b>🌡️ טמפרטורה:</b> '+esc(o.temp)+'</p>':'')+(o.water?'<p>'+esc(o.water)+'</p>':''));
@@ -1640,7 +1640,7 @@ window.addEventListener('resize',function(){syncTop();if(current){measure();setS
 syncTop();
 })();
 </script>
-<script type="module" src="streetview/app.js?v=13"></script>
+<script type="module" src="streetview/app.js?v=14"></script>
 <script src="feedback.js" data-float="0"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
 </body>

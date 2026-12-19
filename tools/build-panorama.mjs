@@ -22,7 +22,7 @@ export const VIEWPOINTS = [
 ];
 export const TARGET_LAYERS = { w4709536: 'worship', w280309331: 'worship', w280347366: 'worship', w280345343: 'worship', n2772835990: 'worship',
   n12805705801: 'views', w156839219: 'worship', w280394876: 'worship', w137729554: 'worship', q331729: 'antiq', w126864879: 'worship',
-  w1022672085: 'worship', r3925223: 'worship', w290821793: 'worship', w45081545: 'worship', q134821: 'antiq', q2912191: 'antiq', w254156485: 'worship', n976504072: 'worship', w759977545: 'views' };
+  w1022672085: 'worship', r3925223: 'worship', w290821793: 'worship', w45081545: 'worship', q134821: 'antiq', q2912191: 'antiq', w254156485: 'worship', n976504072: 'worship', w759977545: 'views', n933265036: 'antiq' };
 
 // Contour du phare, OpenStreetMap way 816172806 (centre arrondi à 5 décimales).
 export const SOURCED_TARGETS = [{
@@ -106,6 +106,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       o.text = 'מגדל התצפית הוא חלק מאתר ההנצחה לחטיבת הראל בגבעת הרדאר. בתמונה רואים את הנוף מתוך מרפסת המגדל, מתחת למשטח הבטון העליון.';
       o.textSrc = 'המועצה המקומית הר אדר';
       o.textUrl = 'https://www.har-adar.muni.il/53/';
+    }
+    if (id === 'n933265036') {
+      o.text = 'ממבנה הקבורה המיוחס להורדוס נותר חלק מהבסיס הבנוי אבני גזית בהירות. משלחת החפירות חשפה את שרידיו ב־2007 במדרון הצפון־מזרחי של ההר.';
+      o.textSrc = 'משלחת חפירות הרודיון — האוניברסיטה העברית בירושלים';
+      o.textUrl = 'https://herodium.org/places/9/';
     }
     points.push(o); return o;
   });
