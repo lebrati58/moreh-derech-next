@@ -496,6 +496,36 @@
           "reviewedAt": "2026-12-18"
         }
       ]
+    },
+    {
+      "id": "view-n933500190",
+      "viewpointId": "n933500190",
+      "title": "תצפית קבר הורדוס — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQzZycWk5ZGc.",
+      "imageDate": "2021-09",
+      "lat": 31.666218333383366,
+      "lon": 35.24246700396981,
+      "heading": 273.3480840878918,
+      "pitch": -9.676124450640716,
+      "zoom": 1,
+      "review": "תמונת ספטמבר 2021 צולמה מרחבת העץ מול מתחם הקבר בהרודיון. הסימון מצביע על אבן גזית בחזית בסיס המאוזוליאום, מעל הפס האופקי המגולף ומאחורי מעקה העץ.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQzZycWk5ZGc.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQzZycWk5ZGc.",
+          "imageDate": "2021-09",
+          "lat": 31.666218333383366,
+          "lon": 35.24246700396981,
+          "viewpointId": "n933500190",
+          "viewpointTitle": "תצפית קבר הורדוס",
+          "targetId": "n933265036",
+          "heading": 273.3480840878918,
+          "pitch": -9.676124450640716,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-19T07:02:12.900Z",
+          "reviewedAt": "2026-12-19"
+        }
+      ]
     }
   ]
 }

@@ -4,7 +4,7 @@
   "createdAt": "2026-12-13",
   "targetDate": "2026-12-28",
   "days": 15,
-  "dailyRequiredForWholeCatalog": 44,
+  "dailyRequiredForWholeCatalog": 40,
   "dailyUserMinimumGoal": 5,
   "dailyUserPreferredGoal": 10,
   "statusDefinitions": {
@@ -510,16 +510,22 @@
     },
     {
       "viewpointId": "n933500190",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 1,
       "plannedDate": "2026-12-14",
-      "reviewedAt": "2026-12-18",
+      "reviewedAt": "2026-12-19",
       "evidence": {
-        "method": "official-streetview-coverage-query-browser",
-        "radiusMeters": 100,
-        "visualIdentification": "not_checked",
-        "note_he": "התקבלו נתוני תמונה לנקודה. התאמת הכיסוי והמבנים בתמונה עדיין דורשת בדיקה חזותית."
-      }
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQzZycWk5ZGc.",
+        "imageDate": "2021-09",
+        "lat": 31.666218333383366,
+        "lon": 35.24246700396981,
+        "anchors": 1,
+        "method": "editor-image-click",
+        "opticalReview": "אבן הגזית שבחזית בסיס המאוזוליאום זוהתה לפי שורת האבנים המסותתת, הפס המגולף, מעקה העץ והשלט הצהוב. קצה הסימון נבדק בהגדלה ובסיבוב התמונה.",
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQzZycWk5ZGc.",
+        "identificationSource": "https://herodium.org/places/9/"
+      },
+      "tourId": "view-n933500190"
     },
     {
       "viewpointId": "n933265039",
@@ -1746,9 +1752,20 @@
     },
     {
       "viewpointId": "n12053269234",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDRfcG5TSnc.",
+        "imageDate": "2018-03",
+        "lat": 31.846147849850162,
+        "lon": 34.94002813872473,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDRfcG5TSnc.",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n9162480017",
@@ -1764,9 +1781,20 @@
     },
     {
       "viewpointId": "n10572990810",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDRfcEg5QWc.",
+        "imageDate": "2018-08",
+        "lat": 31.94899219077023,
+        "lon": 34.99396216848035,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDRfcEg5QWc.",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n11905523470",
@@ -1824,15 +1852,35 @@
     },
     {
       "viewpointId": "n10160142317",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 31.49328,
+        "queryLon": 35.16374,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n1005375203",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ0czdExhUFE.",
+        "imageDate": "2021-10",
+        "lat": 31.667328518946466,
+        "lon": 34.92264839667894,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ0czdExhUFE.",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n5022315363",
@@ -1854,9 +1902,18 @@
     },
     {
       "viewpointId": "n10580926852",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 31.50143,
+        "queryLon": 35.37146,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n4949495909",
@@ -1896,9 +1953,18 @@
     },
     {
       "viewpointId": "n10160128817",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 3,
-      "plannedDate": "2026-12-16"
+      "plannedDate": "2026-12-16",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 31.47507,
+        "queryLon": 35.17155,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n8168054189",
@@ -2004,9 +2070,18 @@
     },
     {
       "viewpointId": "n13722536403",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 4,
-      "plannedDate": "2026-12-17"
+      "plannedDate": "2026-12-17",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 31.8535,
+        "queryLon": 34.86493,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n2928866216",
@@ -2094,9 +2169,18 @@
     },
     {
       "viewpointId": "n10235933809",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 4,
-      "plannedDate": "2026-12-17"
+      "plannedDate": "2026-12-17",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 31.43142,
+        "queryLon": 35.18317,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n14086316170",
@@ -2136,9 +2220,20 @@
     },
     {
       "viewpointId": "n10570545413",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 4,
-      "plannedDate": "2026-12-17"
+      "plannedDate": "2026-12-17",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "4gJTBRf1YC3Hq7BSDbbJsw",
+        "imageDate": "2012-09",
+        "lat": 32.12051284546751,
+        "lon": 35.13154097331232,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=4gJTBRf1YC3Hq7BSDbbJsw",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n11076745288",
@@ -2184,9 +2279,18 @@
     },
     {
       "viewpointId": "n11687416970",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 4,
-      "plannedDate": "2026-12-17"
+      "plannedDate": "2026-12-17",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 31.63896,
+        "queryLon": 34.82679,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n9790129917",
@@ -2695,9 +2799,20 @@
     },
     {
       "viewpointId": "n10090524317",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 6,
-      "plannedDate": "2026-12-19"
+      "plannedDate": "2026-12-19",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "YKeQledjOw0ZPaLYxRJHBA",
+        "imageDate": "2015-06",
+        "lat": 31.338014344085675,
+        "lon": 35.03307123350889,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=YKeQledjOw0ZPaLYxRJHBA",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n10765812348",
@@ -2834,9 +2949,20 @@
     },
     {
       "viewpointId": "n1047541128",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 6,
-      "plannedDate": "2026-12-19"
+      "plannedDate": "2026-12-19",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRE8zTVdyblFF",
+        "imageDate": "2022-06",
+        "lat": 31.254170469372223,
+        "lon": 35.23136999305761,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRE8zTVdyblFF",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n14436781543",
@@ -2852,9 +2978,18 @@
     },
     {
       "viewpointId": "n10610587405",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 6,
-      "plannedDate": "2026-12-19"
+      "plannedDate": "2026-12-19",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 32.21831,
+        "queryLon": 34.90982,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n11486365469",
@@ -3105,9 +3240,18 @@
     },
     {
       "viewpointId": "n10199607992",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 7,
-      "plannedDate": "2026-12-20"
+      "plannedDate": "2026-12-20",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 31.57305,
+        "queryLon": 34.53776,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n6646338085",
@@ -3117,15 +3261,37 @@
     },
     {
       "viewpointId": "n1021140076",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 7,
-      "plannedDate": "2026-12-20"
+      "plannedDate": "2026-12-20",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ2lsc1BueUFF",
+        "imageDate": "2020-10",
+        "lat": 31.148309426690858,
+        "lon": 35.34748898130446,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQ2lsc1BueUFF",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n1021140233",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 7,
-      "plannedDate": "2026-12-20"
+      "plannedDate": "2026-12-20",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRHEzZkxGNmdF",
+        "imageDate": "2017-04",
+        "lat": 31.14789770779489,
+        "lon": 35.351164891559584,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRHEzZkxGNmdF",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n2848325281",
@@ -3207,9 +3373,20 @@
     },
     {
       "viewpointId": "n1018961201",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 8,
-      "plannedDate": "2026-12-21"
+      "plannedDate": "2026-12-21",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRHEzYUxDOHdF",
+        "imageDate": "2016-11",
+        "lat": 31.085509706679872,
+        "lon": 35.388638540432375,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRHEzYUxDOHdF",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n8616856783",
@@ -3261,15 +3438,33 @@
     },
     {
       "viewpointId": "n10675731405",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 8,
-      "plannedDate": "2026-12-21"
+      "plannedDate": "2026-12-21",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 32.48761,
+        "queryLon": 35.10888,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n10675852705",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 8,
-      "plannedDate": "2026-12-21"
+      "plannedDate": "2026-12-21",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 32.48776,
+        "queryLon": 35.10666,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n12151691080",
@@ -3315,15 +3510,37 @@
     },
     {
       "viewpointId": "n1475118701",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 8,
-      "plannedDate": "2026-12-21"
+      "plannedDate": "2026-12-21",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDR6TkxjU2c.",
+        "imageDate": "2016-02",
+        "lat": 32.49710201291184,
+        "lon": 35.497337023804896,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDR6TkxjU2c.",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n1027853687",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 8,
-      "plannedDate": "2026-12-21"
+      "plannedDate": "2026-12-21",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRfdW1tM0FF",
+        "imageDate": "2019-02",
+        "lat": 31.430643961691416,
+        "lon": 34.466058921796176,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDRfdW1tM0FF",
+        "radiusMeters": 100,
+        "note_he": "התצוגה הראשונית פונה לעצים ולחניה. יש לסובב את התמונה ולוודא שמבני בארי הישנה גלויים ושהצילום מתאים לתצפית."
+      }
     },
     {
       "viewpointId": "n674647942",
@@ -3339,9 +3556,20 @@
     },
     {
       "viewpointId": "w375687085",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 8,
-      "plannedDate": "2026-12-21"
+      "plannedDate": "2026-12-21",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ2gzYldraVFF",
+        "imageDate": "2023-02",
+        "lat": 32.50186221575084,
+        "lon": 35.47011033685636,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQ2gzYldraVFF",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n7799377485",
@@ -3387,9 +3615,20 @@
     },
     {
       "viewpointId": "n10042362517",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 8,
-      "plannedDate": "2026-12-21"
+      "plannedDate": "2026-12-21",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ2hvN2pHZlE.",
+        "imageDate": "2023-01",
+        "lat": 32.48737940196766,
+        "lon": 35.568380799323045,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ2hvN2pHZlE.",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n2313286924",
@@ -3399,9 +3638,18 @@
     },
     {
       "viewpointId": "n13436277330",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 8,
-      "plannedDate": "2026-12-21"
+      "plannedDate": "2026-12-21",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 32.53697,
+        "queryLon": 35.37329,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n11576070588",
@@ -3639,9 +3887,20 @@
     },
     {
       "viewpointId": "n1044964182",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 9,
-      "plannedDate": "2026-12-22"
+      "plannedDate": "2026-12-22",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "qbqO8SsGjut6P9iKkCVvBg",
+        "imageDate": "2015-06",
+        "lat": 30.946521662841494,
+        "lon": 35.02653724338544,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=qbqO8SsGjut6P9iKkCVvBg",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n3482514561",
@@ -3723,9 +3982,20 @@
     },
     {
       "viewpointId": "n1015614321",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 9,
-      "plannedDate": "2026-12-22"
+      "plannedDate": "2026-12-22",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ3N0cHZlVXc.",
+        "imageDate": "2020-02",
+        "lat": 32.64783740983326,
+        "lon": 35.07225375868917,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ3N0cHZlVXc.",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n4252302841",
@@ -3765,9 +4035,20 @@
     },
     {
       "viewpointId": "n10118653745",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 9,
-      "plannedDate": "2026-12-22"
+      "plannedDate": "2026-12-22",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJREVwczNmaEFF",
+        "imageDate": "2016-08",
+        "lat": 32.643620820756084,
+        "lon": 35.52493399040571,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJREVwczNmaEFF",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n12186546301",
@@ -3777,9 +4058,18 @@
     },
     {
       "viewpointId": "n10674304505",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 9,
-      "plannedDate": "2026-12-22"
+      "plannedDate": "2026-12-22",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 32.65153,
+        "queryLon": 34.98459,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n3867337197",
@@ -3904,9 +4194,18 @@
     },
     {
       "viewpointId": "n10041337517",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 10,
-      "plannedDate": "2026-12-23"
+      "plannedDate": "2026-12-23",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 32.67149,
+        "queryLon": 35.59889,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n6357614572",
@@ -3934,9 +4233,20 @@
     },
     {
       "viewpointId": "n10599739541",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 10,
-      "plannedDate": "2026-12-23"
+      "plannedDate": "2026-12-23",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ0c2WjJ5a1FF",
+        "imageDate": "2021-09",
+        "lat": 32.71520838505259,
+        "lon": 35.00204226316931,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQ0c2WjJ5a1FF",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n2274235473",
@@ -4090,9 +4400,20 @@
     },
     {
       "viewpointId": "n10057800737",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 10,
-      "plannedDate": "2026-12-23"
+      "plannedDate": "2026-12-23",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRGgxWW5sVGc.",
+        "imageDate": "2023-03",
+        "lat": 30.849685672266066,
+        "lon": 34.78890986532998,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRGgxWW5sVGc.",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n10841680929",
@@ -4150,9 +4471,18 @@
     },
     {
       "viewpointId": "n8954773368",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 10,
-      "plannedDate": "2026-12-23"
+      "plannedDate": "2026-12-23",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 32.7945,
+        "queryLon": 35.1383,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n14391056420",
@@ -4228,9 +4558,18 @@
     },
     {
       "viewpointId": "n10285494396",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 11,
-      "plannedDate": "2026-12-24"
+      "plannedDate": "2026-12-24",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 32.81921,
+        "queryLon": 35.27406,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n746938110",
@@ -4307,9 +4646,20 @@
     },
     {
       "viewpointId": "n7798386585",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 11,
-      "plannedDate": "2026-12-24"
+      "plannedDate": "2026-12-24",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "UmoePr9twO1dzsFEb2sD7Q",
+        "imageDate": "2015-08",
+        "lat": 32.81607271618255,
+        "lon": 35.52042777716853,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=UmoePr9twO1dzsFEb2sD7Q",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n2289131887",
@@ -4325,9 +4675,20 @@
     },
     {
       "viewpointId": "n10291962384",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 11,
-      "plannedDate": "2026-12-24"
+      "plannedDate": "2026-12-24",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRHFvNDdrOXdF",
+        "imageDate": "2021-03",
+        "lat": 32.82120820369946,
+        "lon": 34.977008394563576,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRHFvNDdrOXdF",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n278474137",
@@ -4379,9 +4740,18 @@
     },
     {
       "viewpointId": "n10580028847",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 11,
-      "plannedDate": "2026-12-24"
+      "plannedDate": "2026-12-24",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 32.84468,
+        "queryLon": 35.11013,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n2157542240",
@@ -4391,9 +4761,20 @@
     },
     {
       "viewpointId": "n10588689805",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 11,
-      "plannedDate": "2026-12-24"
+      "plannedDate": "2026-12-24",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRGE5cG1LaWdF",
+        "imageDate": "2021-08",
+        "lat": 32.84738669974415,
+        "lon": 35.11267761291249,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRGE5cG1LaWdF",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n2089885925",
@@ -4457,9 +4838,18 @@
     },
     {
       "viewpointId": "n9785619817",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 11,
-      "plannedDate": "2026-12-24"
+      "plannedDate": "2026-12-24",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 30.66824,
+        "queryLon": 35.26451,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n9546797217",
@@ -4511,15 +4901,33 @@
     },
     {
       "viewpointId": "n10311664335",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 12,
-      "plannedDate": "2026-12-25"
+      "plannedDate": "2026-12-25",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 32.88686,
+        "queryLon": 35.50466,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n10311664334",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 12,
-      "plannedDate": "2026-12-25"
+      "plannedDate": "2026-12-25",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 32.88718,
+        "queryLon": 35.50494,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n5331566540",
@@ -4855,9 +5263,20 @@
     },
     {
       "viewpointId": "n1770217757",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 13,
-      "plannedDate": "2026-12-26"
+      "plannedDate": "2026-12-26",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJREM4TWpxaEFF",
+        "imageDate": "2020-09",
+        "lat": 32.97185400652672,
+        "lon": 35.53357298274638,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJREM4TWpxaEFF",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n751830937",
@@ -5029,9 +5448,18 @@
     },
     {
       "viewpointId": "n1062321321",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 13,
-      "plannedDate": "2026-12-26"
+      "plannedDate": "2026-12-26",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 30.68199,
+        "queryLon": 34.49896,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n10760596034",
@@ -5131,9 +5559,20 @@
     },
     {
       "viewpointId": "n1062326219",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 13,
-      "plannedDate": "2026-12-26"
+      "plannedDate": "2026-12-26",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRHF3LWlXSWc.",
+        "imageDate": "2021-03",
+        "lat": 30.607522717892298,
+        "lon": 34.52826506436982,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRHF3LWlXSWc.",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n14377658085",
@@ -5203,9 +5642,20 @@
     },
     {
       "viewpointId": "n857613430",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "ctuy_VsaSC2KUeNhJwdHfw",
+        "imageDate": "2015-07",
+        "lat": 33.11477740065403,
+        "lon": 35.55675728582596,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ctuy_VsaSC2KUeNhJwdHfw",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n520511691",
@@ -5263,9 +5713,18 @@
     },
     {
       "viewpointId": "n1042520884",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 30.46438,
+        "queryLon": 34.66083,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n2078438192",
@@ -5359,9 +5818,18 @@
     },
     {
       "viewpointId": "n10204132917",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 30.31809,
+        "queryLon": 35.12104,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n4306961117",
@@ -5413,9 +5881,20 @@
     },
     {
       "viewpointId": "n1031324526",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRFc0ZUdiS1E.",
+        "imageDate": "2022-03",
+        "lat": 33.19890638208693,
+        "lon": 35.75404375960051,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRFc0ZUdiS1E.",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n14246486499",
@@ -5527,9 +6006,20 @@
     },
     {
       "viewpointId": "n6150163598",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRGh5ZDdtNlFF",
+        "imageDate": "2023-02",
+        "lat": 33.24514210505216,
+        "lon": 35.7524503970614,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRGh5ZDdtNlFF",
+        "radiusMeters": 100,
+        "note_he": "נמצאה תמונת חורף של התצפית, ובה נוף מושלג. דרוש זיהוי מבנים נוספים בתמונה."
+      }
     },
     {
       "viewpointId": "n13397134354",
@@ -5593,9 +6083,18 @@
     },
     {
       "viewpointId": "n10254990409",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 29.73007,
+        "queryLon": 34.91853,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n8576972017",
@@ -5629,9 +6128,18 @@
     },
     {
       "viewpointId": "n1060394004",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "queryLat": 29.64351,
+        "queryLon": 34.87865,
+        "response": "ZERO_RESULTS",
+        "radiusMeters": 100,
+        "note_he": "בחיפוש בממשק הרשמי של Street View לא נמצאה תמונה ברדיוס 100 מטר מנקודת התצפית."
+      }
     },
     {
       "viewpointId": "n4171587112",
@@ -5653,9 +6161,20 @@
     },
     {
       "viewpointId": "n10574988488",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDRfc240UVE.",
+        "imageDate": "2018-12",
+        "lat": 29.577067103176002,
+        "lon": 34.9573928775321,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDRfc240UVE.",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n278478670",
@@ -5677,9 +6196,20 @@
     },
     {
       "viewpointId": "n3227767361",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-19",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ3FxT1hpcUFF",
+        "imageDate": "2021-05",
+        "lat": 29.54703672828746,
+        "lon": 34.96711672885659,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQ3FxT1hpcUFF",
+        "radiusMeters": 100,
+        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+      }
     },
     {
       "viewpointId": "n2175394681",
