@@ -2504,3 +2504,12 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **Aucun code ni fichier public RTG modifié**, donc aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
 - Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
 - **Question pour Lionel** : (a) une brochure en anglais peut-elle ouvrir un nouveau lieu (חמת טבריה), ou arrête-t-on la tâche ? (b) si oui, lui faut-il une copie du PDF (hébreu ou anglais) déposée dans la bibliothèque du Drive, puisque la source n'est pas joignable depuis la session ? (c) résoudre le conflit de la PR #212 avant la mise en ligne.
+
+## 19 décembre 2026, 14 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** La seule candidate reste **חמת טבריה** (`e37700b9fa58`, « דפדפת חמת טבריה - באנגלית », brochure anglaise seule, 2 pages). Elle n'est ni faite ni écartée. La décision de Lionel (17 décembre : une brochure en anglais peut-elle ouvrir un nouveau lieu ?) est toujours attendue : aucune réponse dans l'issue #80 ni sur la PR #212 à ce passage. Rien n'est écrit sans elle.
+- **Source non lue** : même blocage qu'au passage de 11 h 23. Le PDF officiel est refusé par le proxy (403), et l'archive Drive `RTG_Partie_11_sur_14.zip` fait 82 Mo, au-delà de la limite de 10 Mo du connecteur. Le workflow `rtg-text-out` n'a pas été lancé : il faudrait modifier `tools/rtg/text_out_ids.txt` et pousser, ce qui suppose déjà la réponse de Lionel. Aucune page vue, ni en image ni en texte.
+- **Recomptes sur `origin/main` (f935935)** (pas de mémoire) : 50 lieux, dont 30 avec fiche et 20 écartés, 0 restant sur la carte ; 102 documents prioritaires, dont 56 avec fiche et 46 sans. Aucune brochure en hébreu nouvelle.
+- **Blocage relevé** : la PR #212 reste en conflit avec `main` (`mergeable_state: dirty`, base `5c293de`), à cause du commit `data(panorama)` d'un autre agent. Non résolu ici, pour ne pas réécrire ce travail.
+- **Aucun code ni fichier public RTG modifié**, donc aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+- Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
