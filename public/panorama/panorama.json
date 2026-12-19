@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T06:43:20.344Z",
+ "generatedAt": "2026-12-19T06:59:19.041Z",
  "demo": true,
  "method": "Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.",
  "license": "© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)",
@@ -507,6 +507,28 @@
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
+   "id": "n933265036",
+   "layer": "antiq",
+   "name": {
+    "he": "מבנה קבר הורדוס",
+    "fr": null
+   },
+   "cat": "antiquity",
+   "lat": 31.66631,
+   "lon": 35.2425,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "ממבנה הקבורה המיוחס להורדוס נותר חלק מהבסיס הבנוי אבני גזית בהירות. משלחת החפירות חשפה את שרידיו ב־2007 במדרון הצפון־מזרחי של ההר.",
+   "textSrc": "משלחת חפירות הרודיון — האוניברסיטה העברית בירושלים",
+   "textUrl": "https://herodium.org/places/9/",
+   "ele": 713,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
    "id": "w816172806",
    "layer": "osm",
    "name": {
@@ -528,28 +550,6 @@
    "textUrl": "https://www.akko.org.il/route/the-walls-route/",
    "ele": 6,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
-  },
-  {
-   "id": "n933265036",
-   "layer": "antiq",
-   "name": {
-    "he": "מבנה קבר הורדוס",
-    "fr": null
-   },
-   "cat": "antiquity",
-   "lat": 31.66631,
-   "lon": 35.2425,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "ממבנה הקבורה המיוחס להורדוס נותר חלק מהבסיס הבנוי אבני גזית בהירות. משלחת החפירות חשפה את שרידיו ב־2007 במדרון הצפון־מזרחי של ההר.",
-   "textSrc": "משלחת חפירות הרודיון — האוניברסיטה העברית בירושלים",
-   "textUrl": "https://herodium.org/places/9/",
-   "ele": null,
-   "eleSrc": null
   }
  ]
 }
