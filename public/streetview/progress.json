@@ -3522,7 +3522,10 @@
         "lon": 35.497337023804896,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDR6TkxjU2c.",
         "radiusMeters": 100,
-        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+        "note_he": "הוחזרה תמונה במרחק של כ־3,651 מטר מנקודת התצפית, מעבר לרדיוס המבוקש. נדרש לאמת אם התמונה מציגה את התצפית הרשומה.",
+        "queryLat": 32.49722,
+        "queryLon": 35.45841,
+        "offsetMetersApprox": 3651
       }
     },
     {
@@ -4658,7 +4661,10 @@
         "lon": 35.52042777716853,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=UmoePr9twO1dzsFEb2sD7Q",
         "radiusMeters": 100,
-        "note_he": "נמצאה פנורמה בקרבת נקודת התצפית. נדרשים אימות מיקום הצילום, זיהוי מבנים וסימון על התמונה."
+        "note_he": "הוחזרה תמונה במרחק של כ־274 מטר מנקודת התצפית, מעבר לרדיוס המבוקש. נדרש לאמת אם התמונה מציגה את התצפית הרשומה.",
+        "queryLat": 32.81516,
+        "queryLon": 35.51771,
+        "offsetMetersApprox": 274
       }
     },
     {
