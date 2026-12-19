@@ -2521,3 +2521,10 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **Blocage relevé** : la PR #212 reste en conflit avec `main` (`mergeable_state: dirty`, vérifié par `git merge-tree`). Le conflit vient du commit `data(panorama)` d'un autre agent. Non résolu ici, pour ne pas réécrire ce travail.
 - **Aucune source ouverte** à ce passage : pas de PDF téléchargé, pas de workflow `rtg-text-out` lancé. Aucun code ni fichier public RTG modifié, donc aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
 - Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
+
+## 19 décembre 2026, 22 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** La seule candidate reste **חמת טבריה** (`e37700b9fa58`, brochure anglaise seule). Elle n'est ni faite ni écartée ; la décision de Lionel (question du 17 décembre) n'est toujours pas arrivée : ni sur l'issue #80, ni sur la PR #212, ni dans SUIVI.md. Rien n'est écrit sans elle.
+- **Recomptes sur `origin/main`** (pas de mémoire) : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant sur la carte ; 65 fichiers dans `content/rtg/facts/` (identique sur la branche) ; aucune fiche en attente dans la PR.
+- **Blocage** : la PR #212 reste en conflit avec `main` (`mergeable_state: dirty`), à cause des commits `data(...)` d'un autre agent. Non résolu ici.
+- **Aucune source ouverte** à ce passage, aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
