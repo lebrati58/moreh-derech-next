@@ -2513,3 +2513,11 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **Blocage relevé** : la PR #212 reste en conflit avec `main` (`mergeable_state: dirty`, base `5c293de`), à cause du commit `data(panorama)` d'un autre agent. Non résolu ici, pour ne pas réécrire ce travail.
 - **Aucun code ni fichier public RTG modifié**, donc aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
 - Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
+
+## 19 décembre 2026, 19 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** La seule candidate reste **חמת טבריה** (`e37700b9fa58`, « דפדפת חמת טבריה - באנגלית », brochure anglaise seule). Elle n'est ni faite ni écartée ; la décision de Lionel est toujours attendue.
+- **Recomptes sur `origin/main` (f935935)** (pas de mémoire) : 50 lieux, dont 30 avec fiche et 20 écartés, 0 restant sur la carte ; 65 fichiers de faits dans `content/rtg/facts/` ; 102 documents prioritaires, dont 56 avec fiche (`structured: true`) et 46 sans.
+- **Blocage relevé** : la PR #212 reste en conflit avec `main` (`mergeable_state: dirty`, vérifié par `git merge-tree`). Le conflit vient du commit `data(panorama)` d'un autre agent. Non résolu ici, pour ne pas réécrire ce travail.
+- **Aucune source ouverte** à ce passage : pas de PDF téléchargé, pas de workflow `rtg-text-out` lancé. Aucun code ni fichier public RTG modifié, donc aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+- Lieux restants sur la carte à faire : **0**. Lieux restants de la liste prioritaire sans source hébraïque : **1** (חמת טבריה, en anglais).
