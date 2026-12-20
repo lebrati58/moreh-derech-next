@@ -22,7 +22,56 @@ export const VIEWPOINTS = [
 ];
 export const TARGET_LAYERS = { w4709536: 'worship', w280309331: 'worship', w280347366: 'worship', w280345343: 'worship', n2772835990: 'worship',
   n12805705801: 'views', w156839219: 'worship', w280394876: 'worship', w137729554: 'worship', q331729: 'antiq', w126864879: 'worship',
-  w1022672085: 'worship', r3925223: 'worship', w290821793: 'worship', w45081545: 'worship', q134821: 'antiq', q2912191: 'antiq', w254156485: 'worship', n976504072: 'worship', w759977545: 'views', n933265036: 'antiq' };
+  w1022672085: 'worship', r3925223: 'worship', w290821793: 'worship', w45081545: 'worship', q134821: 'antiq', q2912191: 'antiq', w254156485: 'worship', n976504072: 'worship', w759977545: 'views', n933265036: 'antiq',
+  n2156431602: 'views', n1005375203: 'views', n907899983: 'views', n7023811683: 'views', n7023814710: 'views', w737549503: 'antiq', w737549519: 'antiq', n913527022: 'views', w87684122: 'antiq' };
+
+const TARGET_DESCRIPTIONS = {
+  "n2156431602": [
+    "בראש הגבעה מעל ערוץ נחל פרת עומד צלב על גבי עמוד אבן מרובע. הצילום מראה את העמוד ואת המצוק שמעבר לו.",
+    "OpenStreetMap — נקודת התצפית",
+    "https://www.openstreetmap.org/node/2156431602"
+  ],
+  "n1005375203": [
+    "מגדל התצפית של קק״ל בפארק בריטניה משמש לאיתור שריפות. מן המצפה נשקפים שפלת יהודה ומישור החוף.",
+    "קרן קימת לישראל",
+    "https://www.kkl.org.il/travel/scenic_lookout_masuha/"
+  ],
+  "n907899983": [
+    "המדרגה העליונה של הארמון הצפוני במצדה שימשה אגף מגורים. לצד החדרים הייתה מרפסת חצי עגולה שממנה נשקף הנוף.",
+    "רשות הטבע והגנים",
+    "https://www.parks.org.il/article/masada-bama/"
+  ],
+  "n7023811683": [
+    "במדרגה התיכונה של הארמון הצפוני במצדה עמד אולם עגול ששימש לאירוח. יסודות המבנה הם השרידים שנשארו.",
+    "רשות הטבע והגנים",
+    "https://www.parks.org.il/article/masada-bama/"
+  ],
+  "n7023814710": [
+    "במרכז המדרגה התחתונה של הארמון הצפוני במצדה עמד אולם מוקף עמודים. קירותיו עוטרו בסטוקו ובציורי קיר.",
+    "רשות הטבע והגנים",
+    "https://www.parks.org.il/article/masada-bama/"
+  ],
+  "w737549503": [
+    "בית הכנסת במצדה שוכן ליד חומת הסוגרים המערבית. באולם התגלו ספסלים לאורך הקירות; המורדים השתמשו במבנה בתקופת המרד הגדול.",
+    "רשות הטבע והגנים",
+    "https://www.parks.org.il/article/masada-bama/"
+  ],
+  "w737549519": [
+    "בית המרחץ הגדול של מצדה כולל חדרי רחצה בדרגות חום שונות. רצפת החדר החם נשענה על עמודונים כדי שהאוויר החם יעבור מתחתיה.",
+    "רשות הטבע והגנים",
+    "https://www.parks.org.il/article/masada-bama/"
+  ],
+  "n913527022": [
+    "שער המים בחומת מצדה קישר בין במת ההר לשביל שבמצוק הצפון־מערבי, שממנו הגיעו אל בורות המים.",
+    "רשות הטבע והגנים",
+    "https://static-en.parks.org.il/wp-content/uploads/2018/06/massada_heb.pdf#page=2"
+  ],
+  "w87684122": [
+    "מחנה ג׳ הוא אחד ממחנות המצור הרומיים סביב מצדה. קירות האבן מסמנים את תחום המחנה על פני השטח.",
+    "רשות הטבע והגנים",
+    "https://static-en.parks.org.il/wp-content/uploads/2018/06/massada_heb.pdf#page=2"
+  ]
+};
 
 // Contour du phare, OpenStreetMap way 816172806 (centre arrondi à 5 décimales).
 export const SOURCED_TARGETS = [{
@@ -112,6 +161,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       o.textSrc = 'משלחת חפירות הרודיון — האוניברסיטה העברית בירושלים';
       o.textUrl = 'https://herodium.org/places/9/';
     }
+    if (TARGET_DESCRIPTIONS[id]) [o.text, o.textSrc, o.textUrl] = TARGET_DESCRIPTIONS[id];
     points.push(o); return o;
   });
   for (const target of SOURCED_TARGETS) {
