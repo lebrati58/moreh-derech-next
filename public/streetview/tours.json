@@ -526,6 +526,66 @@
           "reviewedAt": "2026-12-19"
         }
       ]
+    },
+    {
+      "id": "view-n2156431602",
+      "viewpointId": "n2156431602",
+      "title": "צלב מעל נחל פרת — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ20wNkhGTGc.",
+      "imageDate": "2022-01",
+      "lat": 31.83895499506103,
+      "lon": 35.4104786113213,
+      "heading": 7.795022510536569,
+      "pitch": 7.937566465693231,
+      "zoom": 1,
+      "review": "בתצלום מינואר 2022 נראה צלב בראש עמוד אבן מרובע מעל ערוץ נחל פרת. קצה הסימון מצביע על פני עמוד האבן שמתחת לצלב.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ20wNkhGTGc.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ20wNkhGTGc.",
+          "imageDate": "2022-01",
+          "lat": 31.83895499506103,
+          "lon": 35.4104786113213,
+          "viewpointId": "n2156431602",
+          "viewpointTitle": "צלב",
+          "targetId": "n2156431602",
+          "heading": 7.795022510536569,
+          "pitch": 7.937566465693231,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-20T06:31:14.994Z",
+          "reviewedAt": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "view-n907899983",
+      "viewpointId": "n907899983",
+      "title": "מצדה — דרגה עליונה בארמון הצפוני — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREU4X2FBVFE.",
+      "imageDate": "2019-03",
+      "lat": 31.318235901169537,
+      "lon": 35.354231498248915,
+      "heading": 286.5488954141943,
+      "pitch": -1.450335175585931,
+      "zoom": 1,
+      "review": "בתצלום ממרץ 2019, מן המדרגה העליונה של הארמון הצפוני במצדה, קצה הסימון מצביע על פני הקיר המטויח באחד מחדרי אגף המגורים.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJREU4X2FBVFE.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREU4X2FBVFE.",
+          "imageDate": "2019-03",
+          "lat": 31.318235901169537,
+          "lon": 35.354231498248915,
+          "viewpointId": "n907899983",
+          "viewpointTitle": "דרגה עליונה",
+          "targetId": "n907899983",
+          "heading": 286.5488954141943,
+          "pitch": -1.450335175585931,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-20T06:31:43.399Z",
+          "reviewedAt": "2026-12-20"
+        }
+      ]
     }
   ]
 }
