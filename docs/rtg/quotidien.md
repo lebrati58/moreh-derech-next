@@ -2564,3 +2564,13 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **Blocage, PR #212 en conflit avec `main`** (`mergeable_state: dirty`, base `5c293de`). Non résolu ici, comme aux passages précédents : ce sont des fichiers de données d'autres agents.
 - Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé (rien de nouveau à tester). Aucun SQL, aucun accès à Supabase.
 - **Prochain lieu** : aucun. La suite dépend de la réponse de Lionel (voir les questions de la PR #212).
+
+## 20 décembre 2026, 19 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (lieu ayant un document `"fx": true`), 20 écartés, 0 restant. Aucune brochure en hébreu nouvelle.
+- **Recomptes sur `origin/main` (73d233c)**, comptés dans le dépôt : 50 lieux (`public/rtg/places.json`), 65 fichiers dans `content/rtg/facts/`, 102 documents prioritaires dont 56 avec fiche et 46 sans.
+- **Candidate restante, hors carte et en anglais seul** : חמת טבריה (`e37700b9fa58`, « דפדפת חמת טבריה - באנגלית », 2 pages). Non écrite : la question posée à Lionel le 17 décembre (une brochure en anglais peut-elle ouvrir un lieu ?) n'a pas de réponse dans le dépôt.
+- **Source non lue** : le PDF officiel (`static.parks.org.il`) est refusé par le proxy de la session (HTTP 403, `connect_rejected`). Copie Drive non ouverte à ce passage. Aucune page vue, ni en image ni en texte.
+- **Blocage, PR #212 en conflit avec `main`** (`mergeable: false`, `mergeable_state: dirty`, base `5c293de`). Non résolu ici, pour ne pas réécrire le travail d'un autre agent.
+- Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+- **Prochain lieu** : aucun. La suite dépend de la réponse de Lionel.
