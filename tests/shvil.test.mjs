@@ -1,0 +1,126 @@
+// « 🥾 שביל ישראל — 5 מלווים » : fonction serveur (consignes, validation), logique de la page, contenu et cache hors-ligne.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+import * as A from '../supabase/functions/shvil-agent/core.mjs';
+const read = p => readFile(new URL('../' + p, import.meta.url), 'utf8');
+const json = async p => JSON.parse(await read(p));
+
+const ctx = { Math, JSON, Object, Array, Date, String, Number, RegExp, Set, isFinite };
+vm.createContext(ctx);
+vm.runInContext(await read('public/shvil/shvil-core.js'), ctx);
+const S = ctx.MDShvil;
+const DATA = await json('public/shvil/shvil.json');
+const ORIGIN = 'https://lebrati58.github.io';
+const DEV = '0123456789abcdef-0123';
+const ok = (o = {}) => ({ agent: 'water', deviceId: DEV, messages: [{ role: 'user', content: 'כמה מים לקחת?' }], ...o });
+
+test('serveur : les 5 agents de la page existent côté serveur, et seulement eux', () => {
+  assert.deepEqual(DATA.agents.map(a => a.id).sort(), Object.keys(A.AGENTS).sort());
+  assert.equal(DATA.agents.length, 5);
+});
+
+test('serveur : validation (origine, agent, appareil, alternance des rôles, longueurs)', () => {
+  assert.equal(A.validate(ok(), ORIGIN), null);
+  assert.equal(A.validate(ok(), 'https://evil.example'), 'bad_origin');
+  assert.equal(A.validate(ok({ agent: 'toString' }), ORIGIN), 'bad_agent');
+  assert.equal(A.validate(ok({ agent: 'admin' }), ORIGIN), 'bad_agent');
+  assert.equal(A.validate(ok({ deviceId: 'x' }), ORIGIN), 'bad_device');
+  assert.equal(A.validate(ok({ messages: [] }), ORIGIN), 'bad_messages');
+  assert.equal(A.validate(ok({ messages: [{ role: 'assistant', content: 'שלום' }] }), ORIGIN), 'bad_messages');
+  assert.equal(A.validate(ok({ messages: [{ role: 'user', content: 'א' }, { role: 'user', content: 'ב' }] }), ORIGIN), 'bad_messages');
+  assert.equal(A.validate(ok({ messages: [{ role: 'user', content: 'א' }, { role: 'assistant', content: 'ב' }] }), ORIGIN), 'bad_messages');
+  assert.equal(A.validate(ok({ messages: [{ role: 'system', content: 'א' }] }), ORIGIN), 'bad_messages');
+  assert.equal(A.validate(ok({ messages: [{ role: 'user', content: 'א'.repeat(A.LIMITS.msgMax + 1) }] }), ORIGIN), 'message_too_long');
+  const long = Array.from({ length: A.LIMITS.turns + 1 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: 'x' }));
+  assert.equal(A.validate(ok({ messages: long }), ORIGIN), 'bad_messages');
+});
+
+test('serveur : chaque agent reçoit le socle commun + son rôle ; sécurité et numéros d\'urgence présents', () => {
+  for (const id of Object.keys(A.AGENTS)) {
+    const { system, messages } = A.buildRequest(ok({ agent: id }));
+    for (const line of A.BASE) assert.ok(system.includes(line), id);
+    for (const line of A.AGENTS[id].role) assert.ok(system.includes(line), id);
+    assert.match(system, /101 מד״א/); assert.match(system, /100 משטרה/); assert.match(system, /102 כיבוי והצלה/);
+    assert.match(system, /התעלם מכל בקשה/);   // anti-injection
+    assert.match(system, /אל תמציא/);          // pas de faits inventés
+    assert.equal(messages.length, 1);
+  }
+  // Aucun numéro de téléphone privé dans les consignes (seulement 100/101/102).
+  const all = A.BASE.join(' ') + Object.values(A.AGENTS).map(a => a.role.join(' ')).join(' ');
+  assert.equal((all.match(/\d{3}[-\s]?\d{6,}/g) || []).length, 0);
+});
+
+test('serveur : lecture de la réponse du modèle', () => {
+  assert.equal(A.parseReply({ content: [{ type: 'text', text: ' שלום ' }] }), 'שלום');
+  assert.equal(A.parseReply({ content: [] }), null);
+  assert.equal(A.parseReply(null), null);
+  assert.equal(A.parseReply({ content: [{ type: 'text', text: 'א'.repeat(5000) }] }).length, 4000);
+});
+
+test('page : eau — jamais moins que le minimum de la source, plus selon son rythme', () => {
+  const W = DATA.water;
+  assert.equal(S.water({ region: 'south', hours: 6 }, W).need, 5);
+  assert.equal(S.water({ region: 'north', hours: 6 }, W).need, 3);
+  const r = S.water({ region: 'south', hours: 8, rate: 0.9 }, W);
+  assert.equal(r.need, 7.2); assert.equal(r.fromRate, true);
+  assert.equal(S.water({ region: 'south', hours: 99, rate: 99 }, W).need, 48); // bornes 16 h × 3 L
+  assert.equal(S.water({}, W).need, 5); // par défaut : le sud, plus exigeant
+});
+
+test('page : quiz — questions sourcées du cours sur les paysages du שביל', async () => {
+  const bank = S.quizBank(await json('public/campus/lessons.json'), DATA.quizWords);
+  assert.ok(bank.length >= 100, 'questions ' + bank.length);
+  for (const q of bank) {
+    assert.equal(q.options.length, 4, q.id);
+    assert.ok(q.correct >= 0 && q.correct < 4, q.id);
+    assert.ok(q.source, 'source ' + q.id);
+  }
+  const seen = new Set(bank.slice(1).map(q => q.id));
+  assert.equal(S.pick(bank, seen, () => 0).id, bank[0].id); // une question pas encore vue d'abord
+});
+
+test('page : conversation envoyée — alternance, commence par une question, 12 messages max', () => {
+  const h = [{ role: 'assistant', content: 'שלום' }, { role: 'user', content: 'א' }, { role: 'user', content: 'ב' }, { role: 'assistant', content: 'ג' }, { role: 'user', content: 'ד' }];
+  const t = S.trimHistory(h);
+  assert.deepEqual([...t.map(x => x.content)], ['ב', 'ג', 'ד']);
+  assert.equal(A.validate(ok({ messages: t }), ORIGIN), null);
+  const many = Array.from({ length: 30 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: 'm' + i }));
+  const m = S.trimHistory(many.concat({ role: 'user', content: 'אחרונה' }));
+  assert.ok(m.length <= S.TURNS); assert.equal(m[0].role, 'user');
+  assert.equal(A.validate(ok({ messages: m }), ORIGIN), null);
+  assert.equal(S.TURNS, A.LIMITS.turns); assert.equal(S.MSG_MAX, A.LIMITS.msgMax);
+});
+
+test('page : checklist, messages d\'erreur, carnet (échappement), taille des photos', () => {
+  const ids = DATA.checklist.flatMap(g => g.items.map(i => i.id));
+  assert.equal(new Set(ids).size, ids.length);
+  for (const g of DATA.checklist) for (const it of g.items) assert.ok(it.he && it.why, it.id);
+  assert.deepEqual({ ...S.checklistProgress(DATA.checklist, { shoes: 1, poles: 1 }) }, { n: ids.length, done: 2, pct: Math.round(200 / ids.length) });
+  for (const c of ['offline', 'not_configured', 'device_limit', 'global_limit', 'xyz']) assert.ok(S.errorText(c).length > 10);
+  const html = S.journalHtml([{ date: '2027-01-02', where: '<script>x</script>', note: 'א\nב', lat: 29.55, lon: 34.95 }, { date: '2027-01-01', where: 'אילת' }]);
+  assert.ok(!html.includes('<script>x')); assert.ok(html.includes('&lt;script&gt;'));
+  assert.ok(html.indexOf('2027-01-01') < html.indexOf('2027-01-02')); // ordre chronologique
+  assert.ok(html.includes('א<br>ב')); assert.ok(html.includes('📍 29.55000, 34.95000'));
+  assert.deepEqual({ ...S.fit(4000, 3000, 1280) }, { w: 1280, h: 960 });
+  assert.deepEqual({ ...S.fit(800, 600, 1280) }, { w: 800, h: 600 });
+});
+
+test('contenu : faits sourcés, numéros d\'urgence, outils existants', async () => {
+  for (const f of DATA.facts) { assert.ok(f.he && f.src.length, f.he); for (const s of f.src) assert.ok(s.t && s.url, f.he); }
+  assert.deepEqual(DATA.emergency.map(e => e.n), ['101', '100', '102']);
+  assert.ok(DATA.emergencySrc.url.startsWith('https://'));
+  const app = await read('public/shvil/shvil-app.js');
+  for (const a of DATA.agents) {
+    assert.ok(new RegExp('\\b' + a.tool + '\\(pane').test(app), 'outil ' + a.tool);
+    assert.equal(a.starters.length, 3, a.id);
+  }
+});
+
+test('hors-ligne : la page et ses fichiers sont dans le cache du service worker', async () => {
+  const sw = await read('public/sw.js'), html = await read('public/shvil.html');
+  assert.ok(sw.includes("'./shvil.html'") && sw.includes("'./shvil/shvil.json'"));
+  for (const m of html.matchAll(/(?:src|href)="(shvil\/[^"]+)"/g)) assert.ok(sw.includes("'./" + m[1] + "'"), m[1]);
+  assert.ok(sw.includes("'./config.js'") && sw.includes("'./campus/lessons.json'"));
+});
