@@ -227,7 +227,7 @@ $('bCine').onclick = () => { if (cine) stopCinema(); else startCinema(false); };
 $('bRec').onclick = () => { if (cine) stopCinema(); else startCinema(true); };
 $('cineStop').onclick = () => stopCinema();
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && cine) stopCinema(); });
-$('bQual').onclick = () => { store.set('mdl_j3d_q', quality === 'high' ? 'low' : 'high'); location.reload(); };
+$('bQual').onclick = () => { store.set('mdl_j3d_q', quality === 'high' ? 'low' : 'high'); store.set('mdl_j3d_autolow', '1'); location.reload(); };
 $('bColors').onclick = () => { realistic = !realistic; store.set('mdl_j3d_real', realistic ? '1' : '0'); $('bColors').setAttribute('aria-pressed', String(!realistic)); renderPeriod(); };
 function openCompare() {
   const W = DATA.monuments.filter(m => m.wall), C = DATA.certainty;
@@ -244,7 +244,7 @@ document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang =
 
 // ---------- scène 3D ----------
 // Qualité : « high » (ordinateur, télévision : occlusion ambiante GTAO + anticrénelage SMAA + ombres 4096) ou « low » (téléphone).
-let quality = new URLSearchParams(location.search).get('q') || store.get('mdl_j3d_q', (window.matchMedia && matchMedia('(pointer:coarse)').matches) ? 'low' : 'high');
+let quality = new URLSearchParams(location.search).get('q') || store.get('mdl_j3d_q', 'high'); // HD par défaut partout ; si l'appareil rame, le chien de garde (loop) repasse en SD une fois
 let realistic = store.get('mdl_j3d_real', '1') === '1';
 let showWater = store.get('mdl_j3d_water', '1') === '1'; // vallées et eau
 let wallX = Number(store.get('mdl_j3d_wallx', '2')) === 1 ? 1 : 2; // murailles : hauteur ×2 pour la lisibilité (indiqué dans la légende), ou hauteur réelle // matériaux réalistes ; sinon couleurs de certitude
@@ -1004,10 +1004,20 @@ function followSun() {
   const tg = controls.target; sun.target.position.copy(tg); sun.position.copy(tg).add(sky.material.uniforms.sunPosition.value.clone().multiplyScalar(2500)); sun.target.updateMatrixWorld();
   const span = THREE.MathUtils.clamp(camera.position.distanceTo(tg) * 0.9, 250, 1400), sc = sun.shadow.camera; if (Math.abs(sc.right - span) > 20) { sc.left = -span; sc.right = span; sc.top = span; sc.bottom = -span; sc.updateProjectionMatrix(); }
 }
+// chien de garde : en HD, si la moyenne descend sous 16 images/s pendant les 7 premières secondes d'affichage, on passe en SD (une seule fois, mémorisé)
+const FPS = { t0: 0, n: 0, done: quality !== 'high' || store.get('mdl_j3d_autolow', '0') === '1' || new URLSearchParams(location.search).has('q') || navigator.webdriver === true };
+function fpsGuard(now) {
+  if (FPS.done || mode2d || cine || document.hidden) return;
+  if (!FPS.t0) { FPS.t0 = now; FPS.n = 0; return; }
+  FPS.n++; const dt = now - FPS.t0;
+  if (dt < 7000) return;
+  FPS.done = true;
+  if (FPS.n / (dt / 1000) < 16) { store.set('mdl_j3d_q', 'low'); store.set('mdl_j3d_autolow', '1'); location.reload(); }
+}
 function loop() {
   raf = requestAnimationFrame(loop);
   if (paused) return;
-  const now = performance.now();
+  const now = performance.now(); fpsGuard(now);
   if (cine) cineFrame(now);
   else if (tw) { const k = Math.min(1, (now - tw.t0) / tw.dur), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; camera.position.lerpVectors(tw.e0, tw.e1, e); controls.target.lerpVectors(tw.t0v, tw.t1, e); if (k >= 1) tw = null; }
   if (mode2d) return;
