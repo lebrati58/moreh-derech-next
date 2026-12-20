@@ -2528,3 +2528,12 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **Recomptes sur `origin/main`** (pas de mémoire) : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant sur la carte ; 65 fichiers dans `content/rtg/facts/` (identique sur la branche) ; aucune fiche en attente dans la PR.
 - **Blocage** : la PR #212 reste en conflit avec `main` (`mergeable_state: dirty`), à cause des commits `data(...)` d'un autre agent. Non résolu ici.
 - **Aucune source ouverte** à ce passage, aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+
+## 20 décembre 2026, 5 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** La seule candidate reste **חמת טבריה** (`e37700b9fa58`, brochure anglaise seule). Elle n'est ni faite ni écartée ; la question posée à Lionel le 17 décembre (une brochure en anglais peut-elle ouvrir un nouveau lieu ?) n'a toujours pas de réponse dans le dépôt. Rien n'est écrit sans elle.
+- **Recomptes sur `origin/main` (f935935)**, comptés dans le dépôt : 50 lieux, dont 30 avec fiche (`"fx": true`) et 20 écartés, 0 restant sur la carte ; 65 fichiers dans `content/rtg/facts/` ; 102 documents prioritaires, dont 56 avec fiche et 46 sans ; 0 brochure en hébreu nouvelle.
+- **Source non lue** : le PDF de חמת טבריה est refusé par le proxy de la session. La voie `rtg-text-out` n'a pas été lancée, car elle suppose la réponse de Lionel sur les brochures en langue étrangère.
+- **Blocage 1, PR #212 en conflit avec `main`** (`mergeable_state: dirty`). Le seul fichier en conflit est `public/panorama/panorama.json`. La branche porte le commit `dfd59a1` « data(panorama) », posé par un autre agent ; `main` a déjà sa propre version (`68cf155`, même intitulé). Non résolu ici, pour ne pas réécrire ce travail. Proposition : garder la version de `main` pour ce fichier.
+- **Aucun code ni fichier public RTG modifié**, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+- **Questions pour Lionel** : (a) une brochure en anglais peut-elle ouvrir un nouveau lieu (חמת טבריה) ? Si oui, la fiche serait en hébreu avec des citations en anglais : cela s'écarte du niveau de preuve actuel, à valider. (b) Ou arrête-t-on la tâche ? (c) Feu vert pour résoudre le conflit de la PR #212 en gardant la version de `main` pour `panorama.json` ?
