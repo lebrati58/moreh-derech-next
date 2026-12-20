@@ -2554,3 +2554,13 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **Blocage, PR #212 en conflit avec `main`** (`mergeable_state: dirty`, base `5c293de`). Vérifié à ce passage par `git merge-tree` : trois fichiers en conflit, `public/panorama/panorama.json` (commit `dfd59a1`, déjà signalé) et, depuis le commit `data(graves)` de `main` (`12179b3`), `public/graves/graves.json` et `public/graves/wiki-template.json`. Ce sont des données d'autres agents. Non résolu ici, pour ne pas réécrire leur travail.
 - Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
 - **Questions pour Lionel** : (a) une brochure en anglais peut-elle ouvrir un nouveau lieu (חמת טבריה, גמלא, תל דן, חי בר כרמל) ? Si oui, la fiche serait écrite en hébreu avec des citations anglaises : écart au niveau de preuve actuel, à valider. (b) Sinon, arrête-t-on la tâche quotidienne ? (c) Feu vert pour résoudre le conflit de la PR #212 en gardant la version de `main` pour les trois fichiers de données, ou préfères-tu le faire toi-même ?
+
+## 20 décembre 2026, 14 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant. Aucune brochure en **hébreu** nouvelle : les 46 documents prioritaires sans fiche ont été passés en revue le 14 décembre, et recomptés à ce passage.
+- **Candidates restantes, uniquement en anglais, hors carte** : חמת טבריה (`e37700b9fa58`), גמלא (`5f3dda0a6f30`), שמורת תל דן (`26a06883880b`), חי בר כרמל (`ee084bcc4f9d` en anglais, `3fe1375b1177` en arabe). Non ouvertes à ce passage. La question posée à Lionel le 17 décembre (une brochure en anglais peut-elle ouvrir un nouveau lieu ?) n'a pas de réponse : ni sur l'issue #80, ni sur la PR #212 (seuls des bots y ont écrit depuis le 17 décembre). Rien n'est écrit sans elle.
+- **Source non lue** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé, aucune nouvelle tentative d'accès (selon le journal, le PDF de חמת טבריה a été refusé par le proxy aux passages précédents).
+- **Recomptes sur `origin/main` (73d233c)**, comptés dans le dépôt : 50 lieux, 30 avec fiche, 20 écartés, 0 restant ; 65 fichiers dans `content/rtg/facts/` ; 102 documents prioritaires, dont 56 avec fiche et 46 sans.
+- **Blocage, PR #212 en conflit avec `main`** (`mergeable_state: dirty`, base `5c293de`). Non résolu ici, comme aux passages précédents : ce sont des fichiers de données d'autres agents.
+- Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé (rien de nouveau à tester). Aucun SQL, aucun accès à Supabase.
+- **Prochain lieu** : aucun. La suite dépend de la réponse de Lionel (voir les questions de la PR #212).
