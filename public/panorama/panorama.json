@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T06:59:19.041Z",
+ "generatedAt": "2026-12-20T06:27:37.770Z",
  "demo": true,
  "method": "Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.",
  "license": "© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)",
@@ -529,6 +529,204 @@
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
+   "id": "n2156431602",
+   "layer": "views",
+   "name": {
+    "he": "צלב",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 31.83899,
+   "lon": 35.41053,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "בראש הגבעה מעל ערוץ נחל פרת עומד צלב על גבי עמוד אבן מרובע. הצילום מראה את העמוד ואת המצוק שמעבר לו.",
+   "textSrc": "OpenStreetMap — נקודת התצפית",
+   "textUrl": "https://www.openstreetmap.org/node/2156431602",
+   "ele": -26,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n1005375203",
+   "layer": "views",
+   "name": {
+    "he": "מצפה משואה",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 31.6673,
+   "lon": 34.92265,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": 1957,
+   "period": "israel",
+   "wd": "Q6582226",
+   "wp": "he:מצפה משואה",
+   "text": "מגדל התצפית של קק״ל בפארק בריטניה משמש לאיתור שריפות. מן המצפה נשקפים שפלת יהודה ומישור החוף.",
+   "textSrc": "קרן קימת לישראל",
+   "textUrl": "https://www.kkl.org.il/travel/scenic_lookout_masuha/",
+   "ele": 368,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n907899983",
+   "layer": "views",
+   "name": {
+    "he": "דרגה עליונה",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 31.31825,
+   "lon": 35.35429,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "המדרגה העליונה של הארמון הצפוני במצדה שימשה אגף מגורים. לצד החדרים הייתה מרפסת חצי עגולה שממנה נשקף הנוף.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/article/masada-bama/",
+   "ele": 9,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n7023811683",
+   "layer": "views",
+   "name": {
+    "he": "דרגה תיכונה",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 31.31846,
+   "lon": 35.3544,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "במדרגה התיכונה של הארמון הצפוני במצדה עמד אולם עגול ששימש לאירוח. יסודות המבנה הם השרידים שנשארו.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/article/masada-bama/",
+   "ele": -7,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n7023814710",
+   "layer": "views",
+   "name": {
+    "he": "דרגה תחתונה",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 31.31869,
+   "lon": 35.35441,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "במרכז המדרגה התחתונה של הארמון הצפוני במצדה עמד אולם מוקף עמודים. קירותיו עוטרו בסטוקו ובציורי קיר.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/article/masada-bama/",
+   "ele": -29,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "w737549503",
+   "layer": "antiq",
+   "name": {
+    "he": "בית הכנסת",
+    "fr": null
+   },
+   "cat": "antiquity",
+   "lat": 31.31744,
+   "lon": 35.35323,
+   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q6918814",
+   "wp": "he:בית הכנסת העתיק במצדה",
+   "text": "בית הכנסת במצדה שוכן ליד חומת הסוגרים המערבית. באולם התגלו ספסלים לאורך הקירות; המורדים השתמשו במבנה בתקופת המרד הגדול.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/article/masada-bama/",
+   "ele": 26,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "w737549519",
+   "layer": "antiq",
+   "name": {
+    "he": "בית מרחץ",
+    "fr": null
+   },
+   "cat": "antiquity",
+   "lat": 31.31774,
+   "lon": 35.35406,
+   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "בית המרחץ הגדול של מצדה כולל חדרי רחצה בדרגות חום שונות. רצפת החדר החם נשענה על עמודונים כדי שהאוויר החם יעבור מתחתיה.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/article/masada-bama/",
+   "ele": 43,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n913527022",
+   "layer": "views",
+   "name": {
+    "he": "שער המים",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 31.31775,
+   "lon": 35.35361,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "שער המים בחומת מצדה קישר בין במת ההר לשביל שבמצוק הצפון־מערבי, שממנו הגיעו אל בורות המים.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://static-en.parks.org.il/wp-content/uploads/2018/06/massada_heb.pdf#page=2",
+   "ele": 28,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "w87684122",
+   "layer": "antiq",
+   "name": {
+    "he": "מחנה ג'",
+    "fr": null
+   },
+   "cat": "antiquity",
+   "lat": 31.31534,
+   "lon": 35.36238,
+   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "מחנה ג׳ הוא אחד ממחנות המצור הרומיים סביב מצדה. קירות האבן מסמנים את תחום המחנה על פני השטח.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://static-en.parks.org.il/wp-content/uploads/2018/06/massada_heb.pdf#page=2",
+   "ele": -284,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
    "id": "w816172806",
    "layer": "osm",
    "name": {
@@ -550,204 +748,6 @@
    "textUrl": "https://www.akko.org.il/route/the-walls-route/",
    "ele": 6,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
-  },
-  {
-   "id": "n2156431602",
-   "layer": "views",
-   "name": {
-    "he": "צלב",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 31.83899,
-   "lon": 35.41053,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "בראש הגבעה מעל ערוץ נחל פרת עומד צלב על גבי עמוד אבן מרובע. הצילום מראה את העמוד ואת המצוק שמעבר לו.",
-   "textSrc": "OpenStreetMap — נקודת התצפית",
-   "textUrl": "https://www.openstreetmap.org/node/2156431602",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "n1005375203",
-   "layer": "views",
-   "name": {
-    "he": "מצפה משואה",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 31.6673,
-   "lon": 34.92265,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": 1957,
-   "period": "israel",
-   "wd": "Q6582226",
-   "wp": "he:מצפה משואה",
-   "text": "מגדל התצפית של קק״ל בפארק בריטניה משמש לאיתור שריפות. מן המצפה נשקפים שפלת יהודה ומישור החוף.",
-   "textSrc": "קרן קימת לישראל",
-   "textUrl": "https://www.kkl.org.il/travel/scenic_lookout_masuha/",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "n907899983",
-   "layer": "views",
-   "name": {
-    "he": "דרגה עליונה",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 31.31825,
-   "lon": 35.35429,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "המדרגה העליונה של הארמון הצפוני במצדה שימשה אגף מגורים. לצד החדרים הייתה מרפסת חצי עגולה שממנה נשקף הנוף.",
-   "textSrc": "רשות הטבע והגנים",
-   "textUrl": "https://www.parks.org.il/article/masada-bama/",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "n7023811683",
-   "layer": "views",
-   "name": {
-    "he": "דרגה תיכונה",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 31.31846,
-   "lon": 35.3544,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "במדרגה התיכונה של הארמון הצפוני במצדה עמד אולם עגול ששימש לאירוח. יסודות המבנה הם השרידים שנשארו.",
-   "textSrc": "רשות הטבע והגנים",
-   "textUrl": "https://www.parks.org.il/article/masada-bama/",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "n7023814710",
-   "layer": "views",
-   "name": {
-    "he": "דרגה תחתונה",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 31.31869,
-   "lon": 35.35441,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "במרכז המדרגה התחתונה של הארמון הצפוני במצדה עמד אולם מוקף עמודים. קירותיו עוטרו בסטוקו ובציורי קיר.",
-   "textSrc": "רשות הטבע והגנים",
-   "textUrl": "https://www.parks.org.il/article/masada-bama/",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "w737549503",
-   "layer": "antiq",
-   "name": {
-    "he": "בית הכנסת",
-    "fr": null
-   },
-   "cat": "antiquity",
-   "lat": 31.31744,
-   "lon": 35.35323,
-   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": "Q6918814",
-   "wp": "he:בית הכנסת העתיק במצדה",
-   "text": "בית הכנסת במצדה שוכן ליד חומת הסוגרים המערבית. באולם התגלו ספסלים לאורך הקירות; המורדים השתמשו במבנה בתקופת המרד הגדול.",
-   "textSrc": "רשות הטבע והגנים",
-   "textUrl": "https://www.parks.org.il/article/masada-bama/",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "w737549519",
-   "layer": "antiq",
-   "name": {
-    "he": "בית מרחץ",
-    "fr": null
-   },
-   "cat": "antiquity",
-   "lat": 31.31774,
-   "lon": 35.35406,
-   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "בית המרחץ הגדול של מצדה כולל חדרי רחצה בדרגות חום שונות. רצפת החדר החם נשענה על עמודונים כדי שהאוויר החם יעבור מתחתיה.",
-   "textSrc": "רשות הטבע והגנים",
-   "textUrl": "https://www.parks.org.il/article/masada-bama/",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "n913527022",
-   "layer": "views",
-   "name": {
-    "he": "שער המים",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 31.31775,
-   "lon": 35.35361,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "שער המים בחומת מצדה קישר בין במת ההר לשביל שבמצוק הצפון־מערבי, שממנו הגיעו אל בורות המים.",
-   "textSrc": "רשות הטבע והגנים",
-   "textUrl": "https://static-en.parks.org.il/wp-content/uploads/2018/06/massada_heb.pdf#page=2",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "w87684122",
-   "layer": "antiq",
-   "name": {
-    "he": "מחנה ג'",
-    "fr": null
-   },
-   "cat": "antiquity",
-   "lat": 31.31534,
-   "lon": 35.36238,
-   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "מחנה ג׳ הוא אחד ממחנות המצור הרומיים סביב מצדה. קירות האבן מסמנים את תחום המחנה על פני השטח.",
-   "textSrc": "רשות הטבע והגנים",
-   "textUrl": "https://static-en.parks.org.il/wp-content/uploads/2018/06/massada_heb.pdf#page=2",
-   "ele": null,
-   "eleSrc": null
   }
  ]
 }
