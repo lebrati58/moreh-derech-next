@@ -11,6 +11,12 @@ Page pour une personne qui marche le Shvil Israël d'Eilat à l'Hermon. Hébreu 
 | 📚 ידע ומשחק | explique chaque morceau du chemin | quiz : questions sourcées du cours (`campus/lessons.json`, géologie + lieux du שביל) |
 | 📓 יומן ותמונות | rédige le carnet avec elle | carnet (IndexedDB) avec photo réduite, position sur demande, sauvegarde HTML |
 
+## Réglages « super prof » (accueil, conversation et quiz ; gardés dans le téléphone)
+- **Niveau** 🌱 מתחילה / 🌿 בינונית / 🌳 מתקדמת : le quiz pioche dans les questions du niveau (51 / 82 / 46) ; les agents adaptent l'explication (`LEVELS` dans `core.mjs`). Après 5 bonnes réponses d'affilée, le quiz **propose** de monter d'un niveau.
+- **Points** : 🙂 sans points (seulement « X bonnes réponses sur Y ») ou 🎯 avec points (10 × niveau, +5 par série, record par niveau).
+- **ניקוד (voyelles)** : les agents répondent vocalisés ; dans le quiz, Claude vocalise la question à la demande (`kind: 'nikud'`), et la réponse est **refusée si, sans voyelles, elle n'est pas exactement le texte d'origine**. Gardée dans le téléphone ensuite ; sans réseau ou si refusée → texte sans voyelles et message. Signalé « ניקוד אוטומטי — עלול לטעות ».
+- Par défaut : débutante, sans points, sans voyelles.
+
 Consignes des agents : `supabase/functions/shvil-agent/core.mjs` (côté serveur, non modifiables depuis la page). Même texte pour un usage dans Claude/ChatGPT : `docs/shvil-prompt-he.md`.
 
 ## Mise en route de la conversation (une seule fois) ⛔

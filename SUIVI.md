@@ -6,12 +6,18 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ---
 
+## 20 décembre 2026 (suite) · 🥾 שביל ישראל : niveaux, points et ניקוד (Claude) — branche `claude/affectionate-faraday-5i8fer`
+- **Demande de Lionel** : « pour être un super prof », choisir le niveau, avec ou sans points, avec ou sans ניקוד (« les deux »).
+- **Fait** : réglages sur l'accueil, dans chaque conversation et dans le quiz (défaut : débutante, sans points, sans voyelles). Quiz par niveau, points facultatifs, proposition de monter de niveau après 5 bonnes réponses. Agents : niveau + réponse vocalisée. Quiz vocalisé par Claude, **refusé si le texte change** (contrôle serveur et page). Détails : [docs/shvil.md](docs/shvil.md).
+- **En ligne depuis la 1re partie** : page publiée (PR #232) ; fonction `shvil-agent` **déployée** (v2, `verify_jwt` désactivé car la clé `sb_publishable_` n'est pas un JWT ; protection par origine + quota). Elle répond `not_configured` : ⛔ **clé `ANTHROPIC_API_KEY` à enregistrer** dans Supabase et `supabase/ai_usage.sql` à exécuter si ce n'est pas fait (`grade-answer` n'a jamais été déployée non plus). Cette 2e partie demande de **redéployer** la fonction.
+- Tests : `test:shvil` 14/14 ; `e2e:shvil` 64 contrôles verts (S24 + ordinateur, Claude **simulé**). 🟡 Pas sur un vrai téléphone ; ניקוד réel non vu (clé absente). Cache `sw.js` v208, `?v=2`.
+
 ## 20 décembre 2026 · 🥾 שביל ישראל — 5 מלווים לדרך (Claude) — branche `claude/affectionate-faraday-5i8fer`
 - **Demande de Lionel** : 5 agents pour une marcheuse du שביל ישראל (Eilat → Hermon), consultables avec ou sans réseau : matériel, carte et « Waze ברגל », eau et sécurité, savoir et quiz, carnet et photos. **Hébreu d'abord**, autres langues après (dictionnaire français déjà prêt).
 - **Fait** : `public/shvil.html` + `public/shvil/` ; fonction `supabase/functions/shvil-agent/` (Claude, consignes côté serveur, quota du correcteur IA réutilisé) ; prompt en hébreu à coller ailleurs : `docs/shvil-prompt-he.md`. Détails : [docs/shvil.md](docs/shvil.md).
 - Faits sourcés, chiffres contradictoires écartés (longueur, nombre d'étapes) ; 101/100/102 confirmés ; eau 5 L sud / 3 L nord « à vérifier ».
 - Tests : `test:shvil` (10) vert ; `e2e:shvil` vert en navigateur S24 + ordinateur avec réponse de Claude **simulée** ; `npm test` : mêmes 53 échecs Postgres qu'avant. 🟡 Pas sur un vrai téléphone. Cache `sw.js` v207.
-- ⛔ **Déployer la fonction `shvil-agent`** (aucun nouveau SQL ; prérequis = ceux du correcteur IA). Sinon la conversation affiche « pas encore activé » et seuls les outils marchent.
+- ✅ Fonction `shvil-agent` déployée (voir la suite ci-dessus) ; ⛔ clé Claude encore absente.
 - ⏳ Lien depuis l'accueil ; relecture de l'hébreu par Lionel.
 
 ## 16 décembre 2026 · היום בהיסטוריה · version locale

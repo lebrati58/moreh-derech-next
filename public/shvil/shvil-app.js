@@ -20,13 +20,35 @@
   }
   addEventListener('online', showNet); addEventListener('offline', showNet); showNet();
 
-  async function ask(agent, messages) {
+  // ------------------------------------------------------------------ réglages « super prof »
+  const PREF_KEY = 'mdl_shvil_prefs';
+  const getPrefs = () => S.prefs(store.get(PREF_KEY, {}));
+  const LEVEL_HE = { easy: '🌱 מתחילה', medium: '🌿 בינונית', hard: '🌳 מתקדמת' };
+  function prefsHtml(score) {
+    const p = getPrefs();
+    const seg = (k, opts) => '<div class="seg" data-k="' + k + '">' + opts.map(o => '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (String(p[k]) === o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
+    return '<div class="prefs"><div class="field"><span>רמה</span>' + seg('level', [['easy', LEVEL_HE.easy], ['medium', LEVEL_HE.medium], ['hard', LEVEL_HE.hard]]) + '</div>' +
+      (score ? '<div class="field"><span>ספירת נקודות</span>' + seg('score', [['false', '🙂 בלי נקודות'], ['true', '🎯 עם נקודות']]) + '</div>' : '') +
+      '<div class="field"><span>ניקוד</span>' + seg('nikud', [['false', 'בלי ניקוד'], ['true', 'עִם נִקּוּד']]) + '</div></div>';
+  }
+  function bindPrefs(root, onChange) {
+    root.querySelectorAll('.prefs .seg button').forEach(b => b.onclick = () => {
+      const k = b.parentNode.dataset.k, p = getPrefs();
+      p[k] = k === 'level' ? b.dataset.v : b.dataset.v === 'true'; store.set(PREF_KEY, p);
+      b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      if (onChange) onChange(k);
+    });
+  }
+  const prefsLine = () => { const p = getPrefs(); return LEVEL_HE[p.level] + ' · ' + (p.nikud ? 'עִם נִקּוּד' : 'בלי ניקוד'); };
+
+  function ask(agent, messages) { const p = getPrefs(); return call({ agent, messages, level: p.level, nikud: p.nikud }); }
+  async function call(payload) {
     if (navigator.onLine === false) return { ok: false, error: 'offline' };
     const c = window.MDL_CONFIG; if (!c || !c.url) return { ok: false, error: 'not_configured' };
     try {
       const r = await fetch(c.url + '/functions/v1/shvil-agent', { method: 'POST',
         headers: { 'content-type': 'application/json', apikey: c.anonKey, authorization: 'Bearer ' + c.anonKey },
-        body: JSON.stringify({ agent, deviceId: device(), messages }) });
+        body: JSON.stringify(Object.assign({ deviceId: device() }, payload)) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok && typeof j.reply === 'string') return j;
       return { ok: false, error: j.error || (r.status === 404 ? 'not_configured' : 'http_' + r.status) };
@@ -48,6 +70,7 @@
     $app.innerHTML =
       '<h1>🥾 שביל ישראל — 5 מלווים לדרך</h1><p class="sub center">' + esc(d.about) + '</p>' +
       sosCard() +
+      '<div class="card"><h2>⚙️ איך נוח לך ללמוד?</h2><p class="sub">אפשר לשנות בכל רגע. למתחילות: רמה קלה, בלי נקודות.</p>' + prefsHtml(true) + '</div>' +
       '<div class="agents">' + d.agents.map(a =>
         '<a class="agent" href="#/a/' + a.id + '"><span class="ico" aria-hidden="true">' + a.emoji + '</span><span><b>' + esc(a.he) + '</b><small>' + esc(a.tag) + '</small></span></a>').join('') + '</div>' +
       '<div class="card"><h2>📴 כדי שיעבוד בלי רשת</h2><ul class="rules">' +
@@ -60,6 +83,7 @@
         f.src.map(s => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.t) + '</a>').join('') + '</div>').join('') +
       '</details>' +
       '<p class="small center">המלווים הם בינה מלאכותית ויכולים לטעות. בבטיחות — תמיד לעצור ולהתקשר 101.</p>';
+    bindPrefs($app);
   }
 
   function sosCard() {
@@ -87,12 +111,15 @@
   function chat(a, pane) {
     const key = 'mdl_shvil_chat_' + a.id;
     let hist = store.get(key, []);
-    pane.innerHTML = '<div class="card"><div class="chat" id="chat"></div><div class="chips" id="chips"></div>' +
+    pane.innerHTML = '<details class="card" id="pf"><summary>⚙️ <span id="pfsum"></span></summary>' + prefsHtml(false) + '<p class="small">המלווה יסביר לפי הרמה, ויכתוב בניקוד אם בחרת.</p></details>' +
+      '<div class="card"><div class="chat" id="chat"></div><div class="chips" id="chips"></div>' +
       '<div class="ask"><textarea id="q" rows="2" maxlength="' + S.MSG_MAX + '" placeholder="לכתוב שאלה…"></textarea><button class="btn" id="send" type="button">שליחה</button></div>' +
       '<div class="row"><button class="btn ghost" id="clear" type="button">🗑️ שיחה חדשה</button><a class="btn ghost" href="#/a/' + a.id + '/tool" style="text-decoration:none">' + esc(a.toolHe) + ' (בלי רשת)</a></div>' +
       '<p class="small">המלווה הוא בינה מלאכותית ויכול לטעות. מה שכתוב ״לבדוק״ — לבדוק. בבטיחות — תמיד 101.</p></div>';
     const $c = pane.querySelector('#chat'), $q = pane.querySelector('#q'), $s = pane.querySelector('#send');
     if (window.MDI18N) $q.placeholder = window.MDI18N.t($q.placeholder); // i18n.js ne touche pas aux <textarea>
+    const sum = () => { pane.querySelector('#pfsum').textContent = prefsLine(); };
+    sum(); bindPrefs(pane, sum);
     function draw(extra) {
       $c.innerHTML = (hist.length ? '' : '<div class="msg assistant">שלום! אני ' + esc(a.emoji + ' ' + a.he) + '. במה אפשר לעזור?</div>') +
         hist.map(m => '<div class="msg ' + (m.role === 'user' ? 'user' : m.role === 'note' ? 'note' : 'assistant') + '">' + esc(m.content) + '</div>').join('') + (extra || '');
@@ -183,23 +210,56 @@
         try { BANK = S.quizBank(await (await fetch('campus/lessons.json')).json(), DATA.quizWords); }
         catch (e) { pane.innerHTML = '<div class="card"><p>החידון צריך להיטען פעם אחת עם רשת. אחר כך הוא עובד גם בלי רשת.</p></div>'; return; }
       }
+      pane.innerHTML = '<details class="card" id="pf"><summary>⚙️ <span id="pfsum"></span></summary>' + prefsHtml(true) + '</details><div id="qz"></div>';
+      const $qz = pane.querySelector('#qz');
       const seenKey = 'mdl_shvil_seen', seen = new Set(store.get(seenKey, []));
-      let score = 0, total = 0;
+      const bestKey = 'mdl_shvil_best', best = store.get(bestKey, {});
+      let pts = 0, streak = 0, right = 0, total = 0;
+      const sum = () => { const p = getPrefs(); pane.querySelector('#pfsum').textContent = prefsLine() + ' · ' + (p.score ? '🎯 עם נקודות' : '🙂 בלי נקודות'); };
+      bindPrefs(pane, () => { sum(); pts = 0; streak = 0; right = 0; total = 0; next(); });
+      sum();
+      function head() {
+        const p = getPrefs();
+        return p.score ? '<p class="score">⭐ ' + pts + ' נקודות · 🔥 רצף ' + streak + ' · שיא ' + (best[p.level] || 0) + '</p>'
+          : '<p class="small">שאלות מחומרי הקורס על הנופים שבדרך · ' + LEVEL_HE[p.level] + '</p>';
+      }
       function next() {
-        const q = S.pick(BANK, seen); if (!q) { pane.innerHTML = '<div class="card"><p>אין שאלות.</p></div>'; return; }
+        const p = getPrefs(), pool = S.byLevel(BANK, p.level);
+        const q = S.pick(pool, seen); if (!q) { $qz.innerHTML = '<div class="card"><p>אין שאלות.</p></div>'; return; }
         const L = ['א', 'ב', 'ג', 'ד'];
-        pane.innerHTML = '<div class="card"><p class="small">שאלות מחומרי הקורס על הנופים שבדרך · ' + score + ' / ' + total + '</p>' +
-          '<div class="q">' + esc(q.q) + '</div>' + q.options.map((o, i) => '<button class="opt" type="button" data-i="' + i + '">' + L[i] + '. ' + esc(o) + '</button>').join('') +
-          '<div id="exp"></div></div>';
-        pane.querySelectorAll('.opt').forEach(b => b.onclick = () => {
-          if (pane.querySelector('.opt.ok')) return;
-          const i = +b.dataset.i, ok = i === q.correct; total++; if (ok) score++;
+        let exp = q.explanation || '';
+        $qz.innerHTML = '<div class="card">' + head() + '<div class="q">' + esc(q.q) + '</div>' +
+          q.options.map((o, i) => '<button class="opt" type="button" data-i="' + i + '">' + L[i] + '. <span>' + esc(o) + '</span></button>').join('') +
+          '<p class="small" id="nk"></p><div id="exp"></div></div>';
+        const $qEl = $qz.querySelector('.q');
+        if (p.nikud) vowels(q).then(v => {
+          if ($qz.querySelector('.q') !== $qEl) return; // déjà passé à une autre question
+          const $nk = $qz.querySelector('#nk');
+          if (!v) { $nk.textContent = navigator.onLine === false ? 'הניקוד צריך רשת. בינתיים — בלי ניקוד.' : 'הניקוד לא זמין כרגע. בינתיים — בלי ניקוד.'; return; }
+          $qz.querySelector('.q').textContent = v[0];
+          $qz.querySelectorAll('.opt span').forEach((x, i) => { x.textContent = v[i + 1]; });
+          if (q.explanation) exp = v[5];
+          $nk.textContent = 'אָ ניקוד אוטומטי (בינה מלאכותית) — עלול לטעות.';
+        });
+        $qz.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+          if ($qz.querySelector('.opt.ok')) return;
+          const i = +b.dataset.i, ok = i === q.correct, pr = getPrefs(); total++;
+          let gained = 0;
+          if (ok) { right++; streak++; gained = S.points(pr.level, streak); pts += gained; } else streak = 0;
+          if (pr.score && pts > (best[pr.level] || 0)) { best[pr.level] = pts; store.set(bestKey, best); }
           seen.add(q.id); store.set(seenKey, [...seen].slice(-400));
-          pane.querySelectorAll('.opt').forEach(x => { const j = +x.dataset.i; if (j === q.correct) x.classList.add('ok'); else if (j === i) x.classList.add('bad'); });
-          pane.querySelector('#exp').innerHTML = '<p>' + (ok ? '✅ נכון! ' : '❌ לא בדיוק. ') + esc(q.explanation || '') + '</p>' +
+          const $sc = $qz.querySelector('.score'); if ($sc) $sc.outerHTML = head();
+          $qz.querySelectorAll('.opt').forEach(x => { const j = +x.dataset.i; if (j === q.correct) x.classList.add('ok'); else if (j === i) x.classList.add('bad'); });
+          const up = ok && S.nextLevel(pr.level, streak);
+          $qz.querySelector('#exp').innerHTML = '<p>' + (ok ? (pr.score ? '✅ נכון! +' + gained : '✅ נכון!') : '❌ לא נורא, לומדים מזה.') + '</p>' + (exp ? '<p>' + esc(exp) + '</p>' : '') +
             (q.url ? '<p class="small">מקור: <a href="' + esc(q.url) + '" target="_blank" rel="noopener">' + esc(q.source || 'מסמך הקורס') + '</a></p>' : q.source ? '<p class="small">מקור: ' + esc(q.source) + '</p>' : '') +
+            (up ? '<div class="card up"><p>💪 5 תשובות נכונות ברצף! רוצה לעלות לרמה ' + LEVEL_HE[up] + '?</p><button class="btn ghost" id="lvup" type="button">כן, לעלות רמה</button></div>' : '') +
+            (pr.score ? '' : '<p class="small">ענית נכון על ' + right + ' מתוך ' + total + '.</p>') +
             '<div class="row"><button class="btn" id="nx" type="button">לשאלה הבאה ←</button></div>';
-          pane.querySelector('#nx').onclick = next;
+          $qz.querySelector('#nx').onclick = next;
+          const $up = $qz.querySelector('#lvup');
+          if ($up) $up.onclick = () => { const pp = getPrefs(); pp.level = up; store.set(PREF_KEY, pp); TOOLS.quiz(pane); };
+          $qz.querySelector('#exp').scrollIntoView && $qz.querySelector('#exp').scrollIntoView({ block: 'nearest' });
         });
       }
       next();
@@ -259,6 +319,18 @@
       }).catch(() => { $('#list').innerHTML = '<p class="small">היומן לא זמין בדפדפן הזה.</p>'; });
     }
   };
+
+  // Voyelles d'une question : demandées une fois au serveur, puis gardées dans le téléphone.
+  const NK_KEY = 'mdl_shvil_nikud';
+  async function vowels(q) {
+    const cache = store.get(NK_KEY, {});
+    if (cache[q.id]) return cache[q.id];
+    const parts = [q.q].concat(q.options, q.explanation ? [q.explanation] : []);
+    const r = await call({ kind: 'nikud', text: parts.join('\n') });
+    const v = r.ok ? S.nikudLines(parts, r.reply) : null;
+    if (v) { const ks = Object.keys(cache); if (ks.length > 300) delete cache[ks[0]]; cache[q.id] = v; store.set(NK_KEY, cache); }
+    return v;
+  }
 
   // Photo réduite (côté long 1280 px, JPEG) : le carnet reste léger dans le téléphone.
   function shrink(file) {

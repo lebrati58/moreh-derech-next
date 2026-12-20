@@ -16,6 +16,9 @@ const server = createServer(async (req, res) => {
   if (p === 'functions/v1/shvil-agent') { // fonction simulée
     let b = ''; for await (const c of req) b += c; const j = JSON.parse(b); calls.push(j);
     res.writeHead(200, { 'content-type': 'application/json' });
+    if (j.kind === 'nikud') { // voyelles simulées : un פתח après la première lettre de chaque ligne
+      res.end(JSON.stringify({ ok: true, reply: j.text.split('\n').map(l => l.replace(/([\u05D0-\u05EA])/, '$1\u05B7')).join('\n') })); return;
+    }
     res.end(JSON.stringify({ ok: true, reply: 'תשובה לבדיקה (' + j.agent + ', ' + j.messages.length + ' הודעות)' })); return;
   }
   try { res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream' }); res.end(await readFile(join(ROOT, p))); }
@@ -40,6 +43,9 @@ for (const [name, vp] of [['s24', { width: 360, height: 780 }], ['desktop', { wi
   ok(await page.locator('.agent').count() === 5, name + ' : 5 agents');
   ok(await page.locator('.sos .nums a[href="tel:101"]').count() === 1, name + ' : 101 cliquable');
   ok(/יש רשת/.test(await page.textContent('#net')), name + ' : état réseau');
+  ok(await page.getAttribute('.prefs [data-k=level] [data-v=easy]', 'aria-pressed') === 'true' &&
+     await page.getAttribute('.prefs [data-k=score] [data-v=false]', 'aria-pressed') === 'true' &&
+     await page.getAttribute('.prefs [data-k=nikud] [data-v=false]', 'aria-pressed') === 'true', name + ' : par défaut débutante, sans points, sans ניקוד');
   await noScroll('accueil');
   if (OUT) await page.screenshot({ path: `${OUT}/shvil-${name}-home.png`, fullPage: true });
 
@@ -48,7 +54,11 @@ for (const [name, vp] of [['s24', { width: 360, height: 780 }], ['desktop', { wi
   ok(await page.locator('.chip').count() === 3, name + ' : 3 questions proposées');
   await page.click('.chip >> nth=0'); await page.waitForSelector('.msg.assistant:has-text("תשובה לבדיקה")');
   ok(calls.at(-1).agent === 'water' && calls.at(-1).messages.length === 1 && calls.at(-1).messages[0].role === 'user', name + ' : envoi au serveur (agent + 1 message)');
+  ok(calls.at(-1).level === 'easy' && calls.at(-1).nikud === false, name + ' : niveau débutante envoyé');
+  await page.click('#pf summary'); await page.click('#pf [data-k=level] [data-v=hard]'); await page.click('#pf [data-k=nikud] [data-v=true]');
+  ok(/מתקדמת/.test(await page.textContent('#pfsum')) && /נִקּוּד/.test(await page.textContent('#pfsum')), name + ' : réglages changés dans la conversation');
   await page.fill('#q', 'ועוד שאלה'); await page.click('#send'); await page.waitForSelector('.msg.assistant:has-text("3 הודעות")');
+  ok(calls.at(-1).level === 'hard' && calls.at(-1).nikud === true, name + ' : niveau avancé + ניקוד envoyés');
   ok(true, name + ' : la conversation garde le fil (3 messages envoyés)');
   await page.reload(); await page.waitForSelector('.msg.user');
   ok(await page.locator('.msg.user').count() === 2, name + ' : conversation gardée après rechargement');
@@ -81,8 +91,21 @@ for (const [name, vp] of [['s24', { width: 360, height: 780 }], ['desktop', { wi
   await page.goto(base + 'shvil.html#/a/map/tool'); await page.waitForSelector('.stripes');
   ok(await page.locator('a[href="map.html?f=trails,camp"]').count() === 1, name + ' : lien carte avec sentiers');
 
-  // Quiz
+  // Quiz : réglages remis à « débutante, sans points, sans ניקוד »
+  await page.evaluate(() => localStorage.removeItem('mdl_shvil_prefs'));
   await page.goto(base + 'shvil.html#/a/learn/tool'); await page.waitForSelector('.opt');
+  ok(await page.locator('.score').count() === 0, name + ' : sans points, pas de score affiché');
+  await page.click('.opt >> nth=1'); await page.waitForSelector('#nx');
+  ok(/ענית נכון על \d+ מתוך 1/.test(await page.textContent('#exp')), name + ' : sans points → « ענית נכון על … מתוך … »');
+  await page.click('#pf summary'); await page.click('#pf [data-k=score] [data-v=true]'); await page.waitForSelector('.score');
+  ok(/⭐ 0 נקודות/.test(await page.textContent('.score')), name + ' : avec points → score affiché');
+  await page.click('.opt >> nth=0'); await page.waitForSelector('#nx');
+  const won = await page.locator('.opt.ok[data-i="0"]').count() === 1;
+  ok((await page.textContent('.score')).includes(won ? '⭐ 10 נקודות' : '⭐ 0 נקודות'), name + ' : score mis à jour tout de suite (' + (won ? '+10' : '0') + ')');
+  await page.click('#nx'); await page.waitForSelector('.opt:not(.ok)');
+  await page.click('#pf [data-k=nikud] [data-v=true]'); await page.waitForSelector('#nk:has-text("ניקוד אוטומטי")');
+  ok(/[\u05B0-\u05C7]/.test(await page.textContent('.q')) && calls.at(-1).kind === 'nikud', name + ' : ניקוד ajouté à la question (réponse simulée, vérifiée)');
+  await page.click('#pf [data-k=nikud] [data-v=false]'); await page.waitForSelector('.opt');
   ok(await page.locator('.opt').count() === 4, name + ' : quiz 4 réponses');
   await page.click('.opt >> nth=0'); await page.waitForSelector('#nx');
   ok(await page.locator('.opt.ok').count() === 1 && /מקור/.test(await page.textContent('#exp')), name + ' : correction + source');
