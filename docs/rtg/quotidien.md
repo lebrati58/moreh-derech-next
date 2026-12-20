@@ -2537,3 +2537,10 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **Blocage 1, PR #212 en conflit avec `main`** (`mergeable_state: dirty`). Le seul fichier en conflit est `public/panorama/panorama.json`. La branche porte le commit `dfd59a1` « data(panorama) », posé par un autre agent ; `main` a déjà sa propre version (`68cf155`, même intitulé). Non résolu ici, pour ne pas réécrire ce travail. Proposition : garder la version de `main` pour ce fichier.
 - **Aucun code ni fichier public RTG modifié**, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
 - **Questions pour Lionel** : (a) une brochure en anglais peut-elle ouvrir un nouveau lieu (חמת טבריה) ? Si oui, la fiche serait en hébreu avec des citations en anglais : cela s'écarte du niveau de preuve actuel, à valider. (b) Ou arrête-t-on la tâche ? (c) Feu vert pour résoudre le conflit de la PR #212 en gardant la version de `main` pour `panorama.json` ?
+
+## 20 décembre 2026, passage programmé (8 h 23) — aucune fiche
+
+- **Aucune fiche écrite à ce passage.** Aucun lieu de la carte n'est ouvert, et aucune brochure en hébreu nouvelle n'est exploitable (les 46 documents prioritaires sans fiche ont été passés en revue le 14 décembre). Seule candidate restante : חמת טבריה (`e37700b9fa58`, brochure anglaise seule), toujours en attente de la décision de Lionel.
+- **Recomptes sur `origin/main` (f935935)** : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant sur la carte ; 65 fichiers dans `content/rtg/facts/` ; 102 documents prioritaires, 56 avec fiche, 46 sans.
+- **Blocage** : PR #212 en conflit avec `main` (`mergeable_state: dirty`), non résolu ici.
+- Aucune source lue, aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
