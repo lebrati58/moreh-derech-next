@@ -6,6 +6,14 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ---
 
+## 20 décembre 2026 · 🥾 שביל ישראל — 5 מלווים לדרך (Claude) — branche `claude/affectionate-faraday-5i8fer`
+- **Demande de Lionel** : 5 agents pour une marcheuse du שביל ישראל (Eilat → Hermon), consultables avec ou sans réseau : matériel, carte et « Waze ברגל », eau et sécurité, savoir et quiz, carnet et photos. **Hébreu d'abord**, autres langues après (dictionnaire français déjà prêt).
+- **Fait** : `public/shvil.html` + `public/shvil/` ; fonction `supabase/functions/shvil-agent/` (Claude, consignes côté serveur, quota du correcteur IA réutilisé) ; prompt en hébreu à coller ailleurs : `docs/shvil-prompt-he.md`. Détails : [docs/shvil.md](docs/shvil.md).
+- Faits sourcés, chiffres contradictoires écartés (longueur, nombre d'étapes) ; 101/100/102 confirmés ; eau 5 L sud / 3 L nord « à vérifier ».
+- Tests : `test:shvil` (10) vert ; `e2e:shvil` vert en navigateur S24 + ordinateur avec réponse de Claude **simulée** ; `npm test` : mêmes 53 échecs Postgres qu'avant. 🟡 Pas sur un vrai téléphone. Cache `sw.js` v207.
+- ⛔ **Déployer la fonction `shvil-agent`** (aucun nouveau SQL ; prérequis = ceux du correcteur IA). Sinon la conversation affiche « pas encore activé » et seuls les outils marchent.
+- ⏳ Lien depuis l'accueil ; relecture de l'hébreu par Lionel.
+
 ## 16 décembre 2026 · היום בהיסטוריה · version locale
 
 Calque sous מורשת. 118 fiches, 88 dates dont 6 masquées par défaut, 5 adresses et 33 sites issus de la carte. Aucun tracé de rue validé. Tests ciblés et parcours Chromium réussis. Aucun déploiement. [Méthode et limites](docs/on-this-day.md).
