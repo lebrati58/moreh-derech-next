@@ -2574,3 +2574,13 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **Blocage, PR #212 en conflit avec `main`** (`mergeable: false`, `mergeable_state: dirty`, base `5c293de`). Non résolu ici, pour ne pas réécrire le travail d'un autre agent.
 - Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
 - **Prochain lieu** : aucun. La suite dépend de la réponse de Lionel.
+
+## 20 décembre 2026, 22 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant.
+- **Recomptes sur `origin/main` (e4cdbcf)**, comptés dans le dépôt : 50 lieux, 65 fichiers dans `content/rtg/facts/`, 102 documents prioritaires dont 56 avec fiche et 46 sans. `main` a avancé depuis le passage de 19 h 23 (73d233c → e4cdbcf) mais sans changement sur les fichiers רט״ג.
+- **Candidates restantes, en anglais seul, hors carte** : חמת טבריה (`e37700b9fa58`), גמלא, תל דן, חי בר כרמל. Aucune n'est écrite : la question posée à Lionel le 17 décembre (une brochure en anglais peut-elle ouvrir un lieu ?) n'a toujours pas de réponse, ni sur l'issue #80 ni sur la PR #212.
+- **Source non lue** : aucune nouvelle tentative d'accès au PDF de חמת טבריה (refusé par le proxy aux passages précédents). Aucune page vue.
+- **Blocage, PR #212 en conflit avec `main`** : vérifié à ce passage par `git merge-tree`, quatre fichiers en conflit (`public/antiq/antiq.json`, `public/graves/graves.json`, `public/graves/wiki-template.json`, `public/panorama/panorama.json`). Ce sont des données d'autres agents. Non résolu ici.
+- Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+- **Prochain lieu** : aucun. Questions pour Lionel, dans la PR #212 : (a) une brochure en anglais peut-elle ouvrir un lieu ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit de la PR en gardant la version de `main` pour les fichiers de données ?
