@@ -44,6 +44,13 @@ Calque sous מורשת. 118 fiches, 88 dates dont 6 masquées par défaut, 5 adr
 
 ## 2. Journal des sessions
 
+### 2026-12-20 — 🏘️ Jérusalem 3D : maisons de la ville, première étape vers la vidéo « The Human Archives » (Claude) — branche `claude/j3d-maisons`
+- **Demande de Lionel** : que la carte 3D soit aussi précise que la vidéo (reconstitution de Jérusalem sur 4 000 ans). Audit comparatif fait d'abord : le plus gros écart est la **ville dense** (la nôtre n'avait que murailles et monuments), puis relief/arbres et caméra de film. Plan en 4 étapes ; **cette PR = étape 1 (maisons)**. Restent : arbres et teintes, mode film (survol + légende + contour lumineux), mesure sur vrai téléphone.
+- **Fait** : `public/jerusalem3d/houses.js` (module pur, testé) : maisons posées sur le relief dans l'enveloppe des murailles de chaque période, ruelles, pâtés orientés, hors esplanade et hors contours des monuments, tirage déterministe, densité et hauteur par période, plafond 14 000. `app.js` : une seule `InstancedMesh` (10 m de maille en HD, 14 m en SD). Bouton 🏘️ dans le menu outils (mémorisé), 4 langues.
+- **Honnêteté** : les maisons sont **une illustration, jamais un fait attesté** : mention permanente sous le titre (« הבתים: המחשה… ») tant qu'elles sont affichées.
+- **Pas encore** : vrais bâtiments d'OpenStreetMap pour « aujourd'hui » (idée suivante) ; les maisons d'aujourd'hui sont aussi générées.
+- Tests : `tests/houses.test.mjs` (2), `jerusalem3d.test.mjs` 7/7, `e2e:jerusalem3d` 46 contrôles verts (téléphone simulé, rendu logiciel). 🟡 **Fluidité non mesurée** : à regarder sur ton vrai téléphone ; si ça rame, mets SD (le bouton qualité) ou masque les maisons. Cache `sw.js` v208.
+
 ### 2026-12-14 — 🏺 Calque עתיקות : liste des objets trouvés sur le site (Claude) — branche `claude/antiq-objets`
 - **Demande de Lionel** : vérifier si la liste des objets trouvés est dans le filtre des fouilles ; sinon la mettre pour ce qui existe, même partiellement. Constat : elle n'y était pas (nom, type, période, explication, liens vers les rapports seulement).
 - **Fait** : `tools/antiq-finds.mjs` + étape dans `tools/build-antiq.mjs` : objets Wikidata dont le **lieu de découverte (P189)** est le site, avec nom **en hébreu seulement**, nature, date approximative, musée. Max 12 par site, champ `fd` dans `antiq.json`. Fiche : rubrique « 🏺 ממצאים מהאתר » (liste, ou message « pas encore de liste » ; mention que la liste est partielle).

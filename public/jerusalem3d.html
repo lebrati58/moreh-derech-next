@@ -58,6 +58,7 @@ body.mode2d #plan2d{display:block}body.mode2d #stage{display:none}
 .lb.old{opacity:.75;border-style:dashed}
 .lb.dist{font-size:13px;font-weight:900;padding:5px 10px;background:#0b1230b8;border-width:2px;letter-spacing:.2px}
 .distcard{position:fixed;z-index:21;top:calc(112px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);max-width:min(72vw,520px);padding:7px 14px;border-radius:14px;background:#0b1230e6;border:1px solid var(--line);border-inline-start:5px solid var(--c,#fff);font-size:13px;font-weight:800;line-height:1.35;text-align:center;pointer-events:none}
+#houseNote{display:block;color:#ffd878;white-space:normal;max-width:62vw;line-height:1.25}#houseNote[hidden]{display:none}
 .distcard[hidden]{display:none}.distcard small{display:block;font-weight:600;color:var(--soft);font-size:11.5px}
 /* transition entre périodes : l'en-tête glisse, la frise défile */
 @keyframes pflip{0%{opacity:0;transform:translateY(10px);filter:blur(4px)}100%{opacity:1;transform:none;filter:none}}
@@ -242,7 +243,7 @@ body.cinema #museumChip{display:none!important}
 
 <header class="top">
   <a href="map.html" id="back">→ <span data-t="map">מפה</span></a>
-  <h1><span data-t="title">ירושלים · העיר העתיקה</span><small data-t="sub">שחזור לפי מקורות — לא עיר דמיונית</small></h1>
+  <h1><span data-t="title">ירושלים · העיר העתיקה</span><small data-t="sub">שחזור לפי מקורות — לא עיר דמיונית</small><small id="houseNote" hidden></small></h1>
   <div class="langs" role="group" aria-label="Language"><button data-lang="he">עב</button><button data-lang="fr">FR</button><button data-lang="en">EN</button><button data-lang="ru">RU</button></div>
 </header>
 <div class="tools">
@@ -254,6 +255,7 @@ body.cinema #museumChip{display:none!important}
 <div class="toolsmenu" id="toolsMenu" role="menu">
   <button type="button" id="bStats"><span class="ti">📊</span><span class="tl"></span></button>
   <button type="button" id="bDist" aria-pressed="false"><span class="ti">🏳️</span><span class="tl"></span></button>
+  <button type="button" id="bHouses" aria-pressed="true"><span class="ti">🏘️</span><span class="tl"></span></button>
   <button type="button" id="bCompare" aria-pressed="false"><span class="ti">🧱</span><span class="tl"></span></button>
   <button type="button" id="b2d" aria-pressed="false"><span class="ti" style="font-size:13px;font-weight:900">2D</span><span class="tl"></span></button>
   <button type="button" id="bBase" aria-pressed="false"><span class="ti">🗺️</span><span class="tl"></span></button>
