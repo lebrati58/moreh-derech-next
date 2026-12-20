@@ -39,6 +39,8 @@ function persist() { try {localStorage.setItem(STORE,JSON.stringify(records));re
 function build() {
   if(root) return;
   root=document.createElement('dialog');root.id='md-streetview';root.lang='he';root.dir='rtl';
+  root.setAttribute('data-i18n-skip','');
+  root.setAttribute('translate','no');
   root.setAttribute('aria-label','סיור מהבית עם שמות המבנים');
   root.innerHTML=`<div class="sv-canvas" aria-label="פנורמת גוגל"></div>
     <svg class="sv-lines" aria-hidden="true"></svg><div class="sv-labels"></div>
