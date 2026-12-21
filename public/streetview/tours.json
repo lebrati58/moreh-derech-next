@@ -586,6 +586,66 @@
           "reviewedAt": "2026-12-20"
         }
       ]
+    },
+    {
+      "id": "view-n6875179849",
+      "viewpointId": "n6875179849",
+      "title": "גמלא — המגדל העגול — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ21yX0tPYWc.",
+      "imageDate": "2022-01",
+      "lat": 32.90286845970276,
+      "lon": 35.74041381233092,
+      "heading": 325.78914146012534,
+      "pitch": -19.672657653793035,
+      "zoom": 1,
+      "review": "בתצלום ינואר 2022 מתוך המגדל העגול בגמלא רואים את הדופן הפנימית של קיר האבן. קצה הסימון מצביע על אבן בדופן, ליד השלט המזהה את המגדל.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ21yX0tPYWc.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ21yX0tPYWc.",
+          "imageDate": "2022-01",
+          "lat": 32.90286845970276,
+          "lon": 35.74041381233092,
+          "viewpointId": "n6875179849",
+          "viewpointTitle": "המגדל העגול",
+          "targetId": "n6875179849",
+          "heading": 325.78914146012534,
+          "pitch": -19.672657653793035,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-21T06:30:07.643Z",
+          "reviewedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "view-n1738910163",
+      "viewpointId": "n1738910163",
+      "title": "מגדל התצפית ביער עופר — סיור מהבית",
+      "panoId": "XAxOz5-jDJVlkNtIEwt9mg",
+      "imageDate": "2015-07",
+      "lat": 32.65068573307761,
+      "lon": 34.96467945820845,
+      "heading": 67.70842261545101,
+      "pitch": 10.17900079947995,
+      "zoom": 1,
+      "review": "מתצלום יולי 2015, ברחבת התצפית ביער עופר, נראים גוף הבטון של מגדל תצפית האש, המדרגות החיצוניות והמרפסת. קצה הסימון מצביע על גוף המגדל מתחת למרפסת.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=XAxOz5-jDJVlkNtIEwt9mg",
+      "anchors": [
+        {
+          "panoId": "XAxOz5-jDJVlkNtIEwt9mg",
+          "imageDate": "2015-07",
+          "lat": 32.65068573307761,
+          "lon": 34.96467945820845,
+          "viewpointId": "n1738910163",
+          "viewpointTitle": "מגדל התצפית יער עופר",
+          "targetId": "n1738910163",
+          "heading": 67.70842261545101,
+          "pitch": 10.17900079947995,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-21T06:30:54.353Z",
+          "reviewedAt": "2026-12-21"
+        }
+      ]
     }
   ]
 }
