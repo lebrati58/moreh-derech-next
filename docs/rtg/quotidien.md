@@ -2472,7 +2472,7 @@ Non repris, par prudence : le chapitre « שמירת טבע במערת הנטי�
 
 ## Suite
 
-**La carte est épuisée** : sur 46 lieux, 24 ont leur propre fiche, 22 sont écartés (dont מערת המכפלה, sous lequel la carte affiche la fiche de תל חברון). Aucun ne reste à examiner.
+**La carte est épuisée** : sur 50 lieux (`places.json`), 30 ont leur propre fiche, 20 sont écartés (correction du 21 décembre, 17 h 23 : le compte 24/22 était faux) (dont מערת המכפלה, sous lequel la carte affiche la fiche de תל חברון). Aucun ne reste à examiner.
 
 Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `content/rtg/national-coverage.json`**, la première brochure en hébreu qui n'a pas encore de fiche (`structured: false`), une par passage ; les éditions en d'autres langues d'un lieu déjà fait ne comptent pas. Faits ou écartés le 8 décembre : בטיחה (écarté), בית שערים (fait), אשכול – פארק הבשור (fait), בית אלפא (fait), ארבל (fait), חורשת טל (fait ; son plan de camping écarté), ירקון (fait : fiche sur תל אפק, distincte de מקורות הירקון). Faits le 9 décembre : כורזים, תל מגידו, מעיין חרוד, עין חמד, עין עבדת, קומראן. Faits le 10 décembre : שבטה, תל חצור. Faits le 12 décembre : תל ערד, מכתש רמון, מנזר אבתימיוס, עין פרת, יער יהודיה, כוכב הירדן. Faits le 13 décembre : נחל מערות, נחל שניר, עיינות צוקים, נחל אל־על, נחל ג׳ילבון, נחל עיון. Le 14 décembre : עין אפק (fait), אבטח (écarté), מערת הנטיפים (fait).
 
@@ -2615,3 +2615,15 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **Blocage, PR #212 en conflit avec `main`** (`mergeable: false`, `mergeable_state: dirty`, base `5c293de`). Aucune réponse de Lionel dans la PR (seuls les bots Vercel et Cloudflare y ont commenté). Non résolu ici : ce sont des données d'autres agents.
 - Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu. Questions restées ouvertes dans la PR #212 : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit de la PR en gardant la version de `main` pour les fichiers de données ?
+
+## 21 décembre 2026, 17 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant. Recompté sur `origin/main` (e63da40) et sur la branche : identique.
+- **Recomptes** : `content/rtg/national-coverage.json` a 102 documents prioritaires, 56 avec fiche et 46 sans. Les 46 sans fiche, par langue (catalogue) : 30 en anglais, 10 en hébreu, 3 mixtes, 2 sans langue, 1 en arabe. Les 10 en hébreu sont ceux des passages précédents : 3 écartés, 5 de lieux déjà faits, 2 cartes.
+- **Candidate restante, hors carte, en anglais seul** : חמת טבריה (`e37700b9fa58`, « דפדפת חמת טבריה - באנגלית », 2 pages). Non écrite : même raison qu'aux passages précédents, la décision de Lionel est attendue.
+- **Source non lue** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé. Aucune page vue.
+- **PR #212 toujours en conflit** (`mergeable_state: dirty`, base `5c293de`, `main` à e63da40, 36 commits derrière). Ce qui diffère de `main`, hors journal, ce sont des fichiers de données d'autres agents (`public/antiq`, `public/graves`, `public/panorama`, `public/tanakh`). Non résolu ici.
+- **Aucune réponse de Lionel dans la PR** : seuls les bots Vercel et Cloudflare y ont commenté.
+- Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (dans la PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données ?
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
