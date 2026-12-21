@@ -748,6 +748,50 @@
    "textUrl": "https://www.akko.org.il/route/the-walls-route/",
    "ele": 6,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n1738910163",
+   "layer": "views",
+   "name": {
+    "he": "מגדל התצפית יער עופר",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.65071,
+   "lon": 34.96468,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q6689860",
+   "wp": "he:מצפה עופר",
+   "text": "מגדל התצפית ביער עופר הוקם בידי קק״ל בשנות השישים ומשמש את צופי האש. בתמונה נראים גוף הבטון, מרפסת התצפית והתא בראש המגדל.",
+   "textSrc": "קרן קימת לישראל",
+   "textUrl": "https://www.kkl.org.il/travel/kkl_hof_hacarmel_forest/",
+   "ele": null,
+   "eleSrc": null
+  },
+  {
+   "id": "n6875179849",
+   "layer": "views",
+   "name": {
+    "he": "המגדל העגול",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.90289,
+   "lon": 35.74046,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": "he:גמלא (יישוב עתיק)",
+   "text": "המגדל העגול נמצא בקצה העליון של חומת העיר הקדומה גמלא, סמוך לשרידי רובע מגורים מהתקופה החשמונאית.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/wp-content/uploads/2017/08/golan-maslulim.pdf#page=10",
+   "ele": null,
+   "eleSrc": null
   }
  ]
 }
