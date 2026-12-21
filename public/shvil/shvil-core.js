@@ -81,5 +81,33 @@
     return { w: Math.round((w || 1) * k), h: Math.round((h || 1) * k) };
   }
 
-  return { TURNS, MSG_MAX, water, quizBank, pick, checklistProgress, trimHistory, errorText, journalHtml, fit, esc };
+  // ----- Réglages « super prof » : niveau, points, voyelles -----
+  const LEVELS = { easy: 1, medium: 2, hard: 3 };
+  const DEFAULT_PREFS = { level: 'easy', score: false, nikud: false }; // débutante : facile, sans pression
+  function prefs(p) {
+    const o = Object.assign({}, DEFAULT_PREFS, p || {});
+    if (!LEVELS[o.level]) o.level = 'easy';
+    o.score = o.score === true; o.nikud = o.nikud === true;
+    return o;
+  }
+  // Questions du niveau choisi ; s'il y en a trop peu, on complète avec le niveau voisin le plus facile.
+  function byLevel(bank, level) {
+    const n = LEVELS[level] || 1;
+    const same = bank.filter(q => q.level === n);
+    return same.length >= 20 ? same : same.concat(bank.filter(q => q.level === n - 1));
+  }
+  // Points : 10 × niveau, +5 par bonne réponse d'affilée (bonus plafonné à +25).
+  function points(level, streak) { return 10 * (LEVELS[level] || 1) + Math.min(25, 5 * Math.max(0, (streak || 1) - 1)); }
+  // Après 5 bonnes réponses d'affilée, on propose de monter d'un niveau (sans jamais l'imposer).
+  function nextLevel(level, streak) { return streak >= 5 ? ({ easy: 'medium', medium: 'hard' })[level] || null : null; }
+  const stripNikud = t => String(t || '').replace(/[\u0591-\u05C7]/g, '');
+  // Texte envoyé pour les voyelles : une ligne par morceau ; réponse découpée pareil, refusée si elle ne colle pas.
+  function nikudLines(parts, out) {
+    const lines = String(out || '').split('\n').map(x => x.trim()).filter(Boolean);
+    if (lines.length !== parts.length) return null;
+    for (let i = 0; i < parts.length; i++) if (stripNikud(lines[i]).replace(/\s+/g, ' ') !== String(parts[i]).trim().replace(/\s+/g, ' ')) return null;
+    return lines;
+  }
+
+  return { LEVELS, DEFAULT_PREFS, prefs, byLevel, points, nextLevel, stripNikud, nikudLines, TURNS, MSG_MAX, water, quizBank, pick, checklistProgress, trimHistory, errorText, journalHtml, fit, esc };
 });

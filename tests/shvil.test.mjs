@@ -124,3 +124,50 @@ test('hors-ligne : la page et ses fichiers sont dans le cache du service worker'
   for (const m of html.matchAll(/(?:src|href)="(shvil\/[^"]+)"/g)) assert.ok(sw.includes("'./" + m[1] + "'"), m[1]);
   assert.ok(sw.includes("'./config.js'") && sw.includes("'./campus/lessons.json'"));
 });
+
+test('serveur : niveau et voyelles dans les consignes ; valeurs inconnues refusées', () => {
+  assert.equal(A.validate(ok({ level: 'hard', nikud: true }), ORIGIN), null);
+  assert.equal(A.validate(ok({ level: 'expert' }), ORIGIN), 'bad_level');
+  assert.equal(A.validate(ok({ nikud: 'oui' }), ORIGIN), 'bad_nikud');
+  assert.equal(A.validate(ok({ kind: 'autre' }), ORIGIN), 'bad_kind');
+  const easy = A.buildRequest(ok()).system, hard = A.buildRequest(ok({ level: 'hard', nikud: true })).system;
+  assert.ok(easy.includes(A.LEVELS.easy) && !easy.includes(A.NIKUD_LINE), 'par défaut : débutante, sans voyelles');
+  assert.ok(hard.includes(A.LEVELS.hard) && hard.includes(A.NIKUD_LINE));
+});
+
+test('serveur : voyelles du quiz — refusées si un seul mot change', () => {
+  const nk = { kind: 'nikud', deviceId: DEV, text: 'מה זה מכתש?\nבור' };
+  assert.equal(A.validate(nk, ORIGIN), null);
+  assert.equal(A.validate({ ...nk, text: 'abc' }, ORIGIN), 'bad_text');
+  assert.equal(A.validate({ ...nk, text: 'א'.repeat(A.NIKUD_MAX + 1) }, ORIGIN), 'bad_text');
+  assert.equal(A.validate({ ...nk, deviceId: 'x' }, ORIGIN), 'bad_device');
+  assert.match(A.buildNikud(nk).system, /אל תשנה אף אות/);
+  assert.equal(A.checkNikud('מה זה מכתש?', 'מָה זֶה מַכְתֵּשׁ?'), 'מָה זֶה מַכְתֵּשׁ?');
+  assert.equal(A.checkNikud('מה זה מכתש?', 'מָה זֹאת מַכְתֵּשׁ?'), null);   // mot changé
+  assert.equal(A.checkNikud('מה זה מכתש?', 'מָה זֶה מַכְתֵּשׁ? תשובה: בור'), null); // ajout
+  assert.equal(A.checkNikud('מה זה', ''), null);
+});
+
+test('page : réglages — débutante sans points ni voyelles par défaut ; niveaux, points, montée de niveau', async () => {
+  assert.equal(JSON.stringify(S.prefs()), JSON.stringify({ level: 'easy', score: false, nikud: false }));
+  assert.equal(S.prefs({ level: 'xx', score: 'oui' }).level, 'easy');
+  assert.equal(S.prefs({ score: 'oui' }).score, false);
+  const bank = S.quizBank(await json('public/campus/lessons.json'), DATA.quizWords);
+  for (const [lv, n] of [['easy', 1], ['medium', 2], ['hard', 3]]) {
+    const b = S.byLevel(bank, lv); assert.ok(b.length >= 20, lv + ' ' + b.length);
+    assert.ok(b.every(q => q.level <= n), lv);
+  }
+  assert.deepEqual([S.points('easy', 1), S.points('easy', 2), S.points('hard', 1), S.points('hard', 20)], [10, 15, 30, 55]);
+  assert.equal(S.nextLevel('easy', 4), null); assert.equal(S.nextLevel('easy', 5), 'medium');
+  assert.equal(S.nextLevel('medium', 6), 'hard'); assert.equal(S.nextLevel('hard', 9), null);
+  // Les niveaux de la page et du serveur sont les mêmes
+  assert.deepEqual(Object.keys(S.LEVELS).sort(), Object.keys(A.LEVELS).sort());
+});
+
+test('page : voyelles découpées ligne par ligne, refusées si le texte ne colle pas', () => {
+  const parts = ['מה זה?', 'בור', 'הר'];
+  assert.deepEqual([...S.nikudLines(parts, 'מָה זֶה?\nבּוֹר\nהַר')], ['מָה זֶה?', 'בּוֹר', 'הַר']);
+  assert.equal(S.nikudLines(parts, 'מָה זֶה?\nבּוֹר'), null);
+  assert.equal(S.nikudLines(parts, 'מָה זֶה?\nגּוֹר\nהַר'), null);
+  assert.equal(S.stripNikud('מַכְתֵּשׁ'), 'מכתש');
+});

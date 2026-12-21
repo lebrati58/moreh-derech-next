@@ -67,3 +67,7 @@ label.item.done b{text-decoration:line-through;color:var(--soft)}
 .typing{opacity:.7}
 .file{display:inline-block;position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .field>span{display:block}
+.prefs .field{margin:8px 0}.prefs .seg button{font-size:14px;padding:8px 4px}
+.score{font-weight:800;color:var(--gold);margin:0 0 6px}
+.card.up{background:#163a33;border-color:var(--mint);margin:10px 0}
+#pf summary{font-size:14.5px}
