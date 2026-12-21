@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { loadPalette, applyOriginal, wanted, mountToggle } from '../polychromy.js';
 import { install as installMuseumTools } from './museum-tools.js';
 import { placeHouses } from './houses.js';
+import { hasQuiz, quizButtonHtml, mountQuiz } from './sheet-quiz.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Sky } from 'three/addons/objects/Sky.js';
@@ -174,9 +175,11 @@ function openSheet(id) {
     <div class="badges"><span class="badge c" style="--c:${C.color}">${esc(tx(C.name))}</span><span class="badge">${esc(t('period'))}: ${esc(tx(p.name))} · ${esc(tx(p.dates))}</span></div>
     ${m.builder ? `<div class="box built">🏗️ <b>${esc(t('builtBy'))}:</b> ${esc(tx(m.builder))}</div>` : ''}<p>${esc(tx(m.text))}</p>${sec('function', m.function)}${sec('events', m.events)}${sec('dims', m.dims)}${sec('remains', m.remains)}${sec('debate', m.debate, 'debate')}${sec('other', m.otherView, 'other')}${sec('note', m.placementNote, 'note')}${SCHEMATIC.has((m.shape || {}).type) ? `<div class="box note">📐 ${esc(t('schem'))}</div>` : ''}
     ${museumSheet(id)}
+    ${hasQuiz(m, lang) ? quizButtonHtml(m) : ''}
     <div class="k">${esc(t('sources'))}</div><ul>${m.sources.map(s => `<li>${srcIcon(s.kind)} <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a> <small style="color:var(--soft)">(${esc(t(s.kind))})</small></li>`).join('')}</ul>
     ${placed.has(id) ? `<div class="acts"><button type="button" id="sShow">${esc(t('show'))}</button>${period !== 12 && !compare ? `<button type="button" id="sToday" class="ghostbtn">🔄 ${esc(t('cmpToday'))}</button>` : ''}</div>` : `<div class="box note">${esc(t('noPos'))}</div>`}`;
   $('sheet').classList.add('open');
+  if (hasQuiz(m, lang)) mountQuiz(m);
   const b = $('sShow'); if (b) b.onclick = () => { $('sheet').classList.remove('open'); flyTo(id); };
   const bt = $('sToday'); if (bt) bt.onclick = () => compareToday(id);
   updateLabelSel();
