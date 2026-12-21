@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T06:27:55.171Z",
+ "generatedAt": "2026-12-21T06:27:05.312Z",
  "demo": true,
  "method": "Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.",
  "license": "© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)",
@@ -724,6 +724,50 @@
    "textSrc": "רשות הטבע והגנים",
    "textUrl": "https://static-en.parks.org.il/wp-content/uploads/2018/06/massada_heb.pdf#page=2",
    "ele": -284,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n1738910163",
+   "layer": "views",
+   "name": {
+    "he": "מגדל התצפית יער עופר",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.65071,
+   "lon": 34.96468,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q6689860",
+   "wp": "he:מצפה עופר",
+   "text": "מגדל התצפית ביער עופר הוקם בידי קק״ל בשנות השישים ומשמש את צופי האש. בתמונה נראים גוף הבטון, מרפסת התצפית והתא בראש המגדל.",
+   "textSrc": "קרן קימת לישראל",
+   "textUrl": "https://www.kkl.org.il/travel/kkl_hof_hacarmel_forest/",
+   "ele": 119,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n6875179849",
+   "layer": "views",
+   "name": {
+    "he": "המגדל העגול",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.90289,
+   "lon": 35.74046,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": "he:גמלא (יישוב עתיק)",
+   "text": "המגדל העגול נמצא בקצה העליון של חומת העיר הקדומה גמלא, סמוך לשרידי רובע מגורים מהתקופה החשמונאית.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/wp-content/uploads/2017/08/golan-maslulim.pdf#page=10",
+   "ele": 277,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {

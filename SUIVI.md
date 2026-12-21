@@ -10,7 +10,7 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - **Demande de Lionel** : « pour être un super prof », choisir le niveau, avec ou sans points, avec ou sans ניקוד (« les deux »).
 - **Fait** : réglages sur l'accueil, dans chaque conversation et dans le quiz (défaut : débutante, sans points, sans voyelles). Quiz par niveau, points facultatifs, proposition de monter de niveau après 5 bonnes réponses. Agents : niveau + réponse vocalisée. Quiz vocalisé par Claude, **refusé si le texte change** (contrôle serveur et page). Détails : [docs/shvil.md](docs/shvil.md).
 - **En ligne depuis la 1re partie** : page publiée (PR #232) ; fonction `shvil-agent` **déployée** (v2, `verify_jwt` désactivé car la clé `sb_publishable_` n'est pas un JWT ; protection par origine + quota). Elle répond `not_configured` : ⛔ **clé `ANTHROPIC_API_KEY` à enregistrer** dans Supabase et `supabase/ai_usage.sql` à exécuter si ce n'est pas fait (`grade-answer` n'a jamais été déployée non plus). Cette 2e partie demande de **redéployer** la fonction.
-- Tests : `test:shvil` 14/14 ; `e2e:shvil` 64 contrôles verts (S24 + ordinateur, Claude **simulé**). 🟡 Pas sur un vrai téléphone ; ניקוד réel non vu (clé absente). Cache `sw.js` v208, `?v=2`.
+- Tests : `test:shvil` 14/14 ; `e2e:shvil` 64 contrôles verts (S24 + ordinateur, Claude **simulé**). 🟡 Pas sur un vrai téléphone ; ניקוד réel non vu (clé absente). Cache `sw.js` v211, `?v=2`.
 
 ## 20 décembre 2026 · 🥾 שביל ישראל — 5 מלווים לדרך (Claude) — branche `claude/affectionate-faraday-5i8fer`
 - **Demande de Lionel** : 5 agents pour une marcheuse du שביל ישראל (Eilat → Hermon), consultables avec ou sans réseau : matériel, carte et « Waze ברגל », eau et sécurité, savoir et quiz, carnet et photos. **Hébreu d'abord**, autres langues après (dictionnaire français déjà prêt).
@@ -49,6 +49,21 @@ Calque sous מורשת. 118 fiches, 88 dates dont 6 masquées par défaut, 5 adr
 | Langues | 🟡 | accueil en 4 langues ; **français : interface de 19 pages traduite** (carte, frise, circuit guidé, jeux, mon parcours…), le reste des pages et le contenu (questions, fiches, noms de lieux) en hébreu ; en et ru à venir. Voir `docs/traduction.md` |
 
 ## 2. Journal des sessions
+
+### 2026-12-21 — Jérusalem 3D : fiches du Mont du Temple + questionnaire par fiche
+- Source : « סיור 29 ירושלים הר הבית » (Drive, guide Eyal Miron). Ajoutée aux fiches Mont du Temple, Dôme du Rocher, Al-Aqsa, Porte des Lions, Porte de la Miséricorde (id `golden_gate`) ; textes « événements » ajoutés (Dôme, Al-Aqsa, Porte de la Miséricorde).
+- 36 questions en hébreu (11 / 10 / 8 / 2 / 5), nouveau module `public/jerusalem3d/sheet-quiz.js` : bouton « 📝 שאלון » dans la fiche, **interface hébraïque seulement** (une langue par écran). Le quiz 3D de la phase 2 reste verrouillé (`quiz3dEnabled:false`).
+- Contradiction écartée : qui a bâti Al-Aqsa (Abd al-Malik dans סיור 29, al-Walid dans le résumé des camarades) → aucune question ni texte ne le dit.
+- Pas de monument 3D pour le Dôme de la Chaîne, Al-Kas, les Écuries de Salomon : leurs faits ne servent qu'en questions sur la fiche du Mont du Temple.
+- Testé : tests unitaires + parcours du questionnaire en navigateur (téléphone simulé). Pas vérifié sur un vrai téléphone.
+
+### 2026-12-20 — 🏘️ Jérusalem 3D : maisons de la ville, première étape vers la vidéo « The Human Archives » (Claude) — branche `claude/j3d-maisons`
+- **Demande de Lionel** : que la carte 3D soit aussi précise que la vidéo (reconstitution de Jérusalem sur 4 000 ans). Audit comparatif fait d'abord : le plus gros écart est la **ville dense** (la nôtre n'avait que murailles et monuments), puis relief/arbres et caméra de film. Plan en 4 étapes ; **cette PR = étape 1 (maisons)**. Restent : arbres et teintes, mode film (survol + légende + contour lumineux), mesure sur vrai téléphone.
+- **Fait** : `public/jerusalem3d/houses.js` (module pur, testé) : maisons posées sur le relief dans l'enveloppe des murailles de chaque période, ruelles, pâtés orientés, hors esplanade et hors contours des monuments, tirage déterministe, densité et hauteur par période, plafond 14 000. `app.js` : une seule `InstancedMesh` (10 m de maille en HD, 14 m en SD). Bouton 🏘️ dans le menu outils (mémorisé), 4 langues.
+- **Honnêteté** : les maisons sont **une illustration, jamais un fait attesté** : mention permanente sous le titre (« הבתים: המחשה… ») tant qu'elles sont affichées.
+- **Pas encore** : vrais bâtiments d'OpenStreetMap pour « aujourd'hui » (idée suivante) ; les maisons d'aujourd'hui sont aussi générées.
+- **Qualité** (demande de Lionel : « je veux de la bonne qualité ») : **HD par défaut aussi sur téléphone** ; chien de garde `fpsGuard` : si la moyenne passe sous 16 images/s pendant les 7 premières secondes, repasse en SD une seule fois (`mdl_j3d_autolow`) ; inactif sous automatisation, avec `?q=` ou après un choix manuel du bouton SD/HD. 🟡 Seuil 16 i/s à régler sur un vrai téléphone. Le e2e en HD logiciel est plus lent : 39 contrôles verts, 0 échec, arrêté par la limite de temps avant la fin (le premier passage complet, avant ce changement, avait 46 verts).
+- Tests : `tests/houses.test.mjs` (2), `jerusalem3d.test.mjs` 7/7, `e2e:jerusalem3d` 46 contrôles verts (téléphone simulé, rendu logiciel). 🟡 **Fluidité non mesurée** : à regarder sur ton vrai téléphone ; si ça rame, mets SD (le bouton qualité) ou masque les maisons. Cache `sw.js` v208.
 
 ### 2026-12-14 — 🏺 Calque עתיקות : liste des objets trouvés sur le site (Claude) — branche `claude/antiq-objets`
 - **Demande de Lionel** : vérifier si la liste des objets trouvés est dans le filtre des fouilles ; sinon la mettre pour ce qui existe, même partiellement. Constat : elle n'y était pas (nom, type, période, explication, liens vers les rapports seulement).

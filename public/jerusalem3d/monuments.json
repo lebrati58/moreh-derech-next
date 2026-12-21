@@ -943,6 +943,11 @@
    "sources": [
     {
      "kind": "drive",
+     "label": "סיור 29 — ירושלים הר הבית (מסמך הקורס)",
+     "url": "https://drive.google.com/file/d/1d19wCtxGMHi_wQ4oYTx6sbZllPc87fAi/view"
+    },
+    {
+     "kind": "drive",
      "label": "דגם ירושלים בית שני (סיור 12)",
      "url": "https://drive.google.com/file/d/1kHJGPj6tyQCQH1uKy4FOgNKZHC4-Qyty/view"
     },
@@ -957,7 +962,162 @@
      "url": "https://drive.google.com/file/d/1R4jFoIA8IVfyEAU_eJKSPrJUpHD9Gqsq/view"
     }
    ],
-   "questions": [],
+   "questions": [
+    {
+     "id": "temple_mount-01",
+     "level": 1,
+     "q": "מה שמו של הר הבית בערבית?",
+     "options": [
+      "אל-חרם א-שריף",
+      "אל-קודס",
+      "באב אל-אסבאט",
+      "אל-מרואני"
+     ],
+     "correct": 0,
+     "explanation": "שם הר הבית בערבית הוא אל-חרם א-שריף, המתחם המקודש הנכבד.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "temple_mount-02",
+     "level": 2,
+     "q": "איזה מקום, מלבד הר הבית, זוכה גם הוא לכינוי \"אל-חרם\" באיסלאם הסוני?",
+     "options": [
+      "חברון",
+      "מכה",
+      "קהיר",
+      "דמשק"
+     ],
+     "correct": 1,
+     "explanation": "רק שלושה מקומות זוכים לכינוי אל-חרם באיסלאם הסוני: מכה, מדינה והר הבית בירושלים.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "temple_mount-03",
+     "level": 1,
+     "q": "באיזו שנה החל הורדוס בהרחבת הר הבית?",
+     "options": [
+      "536 לפנה״ס",
+      "516 לפנה״ס",
+      "20 לפנה״ס",
+      "70 לסה״נ"
+     ],
+     "correct": 2,
+     "explanation": "בשנת 20 לפנה״ס החל הורדוס מפעל בנייה ענק שהרחיב את רחבת הר הבית.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "temple_mount-04",
+     "level": 2,
+     "q": "באיזו שנה נבנה בית המקדש השני?",
+     "options": [
+      "586 לפנה״ס",
+      "20 לפנה״ס",
+      "70 לסה״נ",
+      "516 לפנה״ס"
+     ],
+     "correct": 3,
+     "explanation": "בשנת 536 לפנה״ס בנו עולי בבל מזבח, ואחריו ב-516 לפנה״ס את בית המקדש השני.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "temple_mount-05",
+     "level": 3,
+     "q": "מה היה גודל הדביר (קודש הקודשים) מימי בית המקדש הראשון ועד מקדש הורדוס?",
+     "options": [
+      "30 × 10 מטר",
+      "50 × 50 מטר",
+      "20 × 20 מטר",
+      "60 × 15 מטר"
+     ],
+     "correct": 0,
+     "explanation": "גודל הדביר נשאר 30×10 מ׳, אבל המבנה כולו גדל בימי הורדוס עד 50×50×50 מ׳.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "temple_mount-06",
+     "level": 2,
+     "q": "מה קרה להר הבית בתקופה הביזנטית?",
+     "options": [
+      "נבנתה בו כנסיית ענק",
+      "נעזב והפך למזבלה",
+      "הוקם בו מסגד",
+      "שימש כארמון המלך"
+     ],
+     "correct": 1,
+     "explanation": "בתקופה הביזנטית נעזב ההר והפך למזבלה, כדי להדגיש את נטישת האלוהים את היהודים.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "temple_mount-07",
+     "level": 1,
+     "q": "דרך איזה שער נכנסים לא-מוסלמים להר הבית?",
+     "options": [
+      "שער האריות",
+      "שער יפו",
+      "שער המוגרבים",
+      "שער שכם"
+     ],
+     "correct": 2,
+     "explanation": "הכניסה להר הבית נעשית דרך שער המוגרבים בלבד; היציאה מכל שער אחר.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "temple_mount-08",
+     "level": 3,
+     "q": "מי הקימו אורוות סוסים בחלל התת-קרקעי בדרום ההר, ובטעות ייחסו אותו לשלמה המלך?",
+     "options": [
+      "ההוספיטלרים",
+      "הביזנטים",
+      "הפאטימים",
+      "הטמפלרים"
+     ],
+     "correct": 3,
+     "explanation": "בתקופה הצלבנית הקימו הטמפלרים אורוות בחלל התת-קרקעי והעריכו בטעות שנבנה בידי שלמה המלך.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "temple_mount-09",
+     "level": 3,
+     "q": "על שם מי נקרא מסגד אל-מרואני באורוות שלמה?",
+     "options": [
+      "מרואן אבן אל-חכם",
+      "עומר אבן אל-ח׳טאב",
+      "עבד אל-מלכ",
+      "אל-מאמון"
+     ],
+     "correct": 0,
+     "explanation": "המסגד נקרא על שם מרואן אבן אל-חכם, אביו של עבד אל-מלכ.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "temple_mount-10",
+     "level": 2,
+     "q": "מי בנה ב-1320 את מתקן הטהרה אל-כאס בין אל-אקצא לכיפת הסלע?",
+     "options": [
+      "עבד אל-מלכ",
+      "השליט הממלוכי תנכז",
+      "צלאח א-דין",
+      "הורדוס"
+     ],
+     "correct": 1,
+     "explanation": "אל-כאס נבנה ב-1320 על ידי הממלוכי תנכז, והמתפללים שוטפים בו פנים, ידיים ורגליים.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "temple_mount-11",
+     "level": 3,
+     "q": "לפי מסמך הקורס, מה הייתה הבעיה בחפירה שנעשתה ב-1996 לקראת הקמת מסגד אל-מרואני?",
+     "options": [
+      "נמצאו בה רק שרידים מודרניים",
+      "הופסקה אחרי יום אחד",
+      "בוצעה בכלים כבדים וערבבה שכבות ארכאולוגיות",
+      "בוצעה בידי חופרים יהודים בלבד"
+     ],
+     "correct": 2,
+     "explanation": "החפירה בכלים הנדסיים כבדים ערבבה את השכבות הארכאולוגיות ומנעה תיארוך אמיתי של הממצאים.",
+     "src": "סיור 29"
+    }
+   ],
    "quiz3d": null,
    "dims": {
     "he": "הכותל המערבי לכל אורכו: 488 מ׳ (מקור מקוון)",
@@ -2582,6 +2742,11 @@
    "sources": [
     {
      "kind": "drive",
+     "label": "סיור 29 — ירושלים הר הבית (מסמך הקורס)",
+     "url": "https://drive.google.com/file/d/1d19wCtxGMHi_wQ4oYTx6sbZllPc87fAi/view"
+    },
+    {
+     "kind": "drive",
      "label": "סיור 11 — עיר דוד",
      "url": "https://drive.google.com/file/d/1KhTmAzbyOzCbF82ytCzHX7cvrw83cgSJ/view"
     },
@@ -2591,7 +2756,148 @@
      "url": "https://britannica.com/topic/Dome-of-the-Rock/Historical-context-and-construction"
     }
    ],
-   "questions": [],
+   "questions": [
+    {
+     "id": "dome_of_the_rock-01",
+     "level": 1,
+     "q": "מי בנה את כיפת הסלע?",
+     "options": [
+      "עומר אבן אל-ח׳טאב",
+      "צלאח א-דין",
+      "הורדוס",
+      "עבד אל-מלכ"
+     ],
+     "correct": 3,
+     "explanation": "כיפת הסלע הוקמה על ידי עבד אל-מלכ, בימי בית אומייה.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "dome_of_the_rock-02",
+     "level": 1,
+     "q": "באיזו שנה לספירה הוקמה כיפת הסלע?",
+     "options": [
+      "691",
+      "638",
+      "746",
+      "1038"
+     ],
+     "correct": 0,
+     "explanation": "הכתובת מציינת את שנת 691 לסה״נ, 72 להג׳רה.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "dome_of_the_rock-03",
+     "level": 1,
+     "q": "כמה צלעות יש במבנה כיפת הסלע?",
+     "options": [
+      "6",
+      "8",
+      "11",
+      "12"
+     ],
+     "correct": 1,
+     "explanation": "כיפת הסלע בנויה מ-8 צלעות, כמו כנסיות ביזנטיות מרכזיות.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "dome_of_the_rock-04",
+     "level": 2,
+     "q": "מדוע כיפת הסלע לא נפגעה משמעותית ברעידות האדמה?",
+     "options": [
+      "כי נבנתה בקירות עבים מאוד",
+      "כי נבנתה רק במאה ה-20",
+      "כי היא יושבת ישירות על סלע ההר",
+      "כי היא נשענת על קמרונות תת-קרקעיים"
+     ],
+     "correct": 2,
+     "explanation": "המבנה יושב ישירות על סלע ההר, ולכן לא נפגע משמעותית מרעידות האדמה.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "dome_of_the_rock-05",
+     "level": 3,
+     "q": "מאיזה חומר נבנתה הכיפה המקורית?",
+     "options": [
+      "אבן גיר",
+      "עופרת",
+      "אלומיניום מצופה זהב",
+      "עץ מצופה זהב"
+     ],
+     "correct": 3,
+     "explanation": "הכיפה המקורית הייתה כיפת עץ מצופה זהב, שקרסה ברעידת אדמה ב-1016. הכיפה של היום עשויה אלומיניום מצופה זהב.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "dome_of_the_rock-06",
+     "level": 2,
+     "q": "במה הוחלף החלק החיצוני של הפסיפס המקורי?",
+     "options": [
+      "באריחי קרמיקה טורקיים",
+      "באריחי שיש לבן",
+      "בלוחות נחושת",
+      "בפסיפס זהב חדש"
+     ],
+     "correct": 0,
+     "explanation": "החלק החיצוני הוחלף באריחים טורקיים, והפסיפס המקורי נותר בחלקו הפנימי של המבנה.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "dome_of_the_rock-07",
+     "level": 3,
+     "q": "איזה חליף עבאסי ביקש להחליף בכתובת את שם הבונה בשמו?",
+     "options": [
+      "עבד אל-מלכ",
+      "אל-מאמון",
+      "עומר",
+      "מרואן"
+     ],
+     "correct": 1,
+     "explanation": "אל-מאמון שיפץ את המבנה במאה ה-9 וביקש להכניס את שמו; שנת הבנייה המקורית נשארה בכתובת, ולכן יודעים על הניסיון.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "dome_of_the_rock-08",
+     "level": 2,
+     "q": "כיצד משמשת כיפת הסלע בימי תפילות מרכזיות?",
+     "options": [
+      "כבית דין",
+      "כספרייה",
+      "כמסגד נשים",
+      "כמוזיאון"
+     ],
+     "correct": 2,
+     "explanation": "בימי תפילות מרכזיות משמשת כיפת הסלע כמסגד נשים.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "dome_of_the_rock-09",
+     "level": 3,
+     "q": "מדוע אין בכיפת הסלע מינבר (דוכן דרשה) פנימי?",
+     "options": [
+      "כי הוא נשרף ב-1969",
+      "כי הוא הועבר לאל-אקצא",
+      "כי אסור לדרוש בהר הבית",
+      "כי היא לא נבנתה כמסגד"
+     ],
+     "correct": 3,
+     "explanation": "כיפת הסלע לא נבנתה כמסגד ולכן לא נבנה בה מינבר; מינבר הקיץ הוקם מחוץ למבנה ב-1388.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "dome_of_the_rock-10",
+     "level": 2,
+     "q": "מה הפכה כיפת הסלע בתקופה הצלבנית?",
+     "options": [
+      "כנסיית האדון",
+      "ארמון המלך",
+      "בית חולים",
+      "מרכז הטמפלרים"
+     ],
+     "correct": 0,
+     "explanation": "הצלבנים הפכו את כיפת הסלע לכנסיית האדון.",
+     "src": "סיור 29"
+    }
+   ],
    "quiz3d": null,
    "otherView": {
     "he": "מקורות אחרים: נבנה בידי הח׳ליף עבד אל-מלכ; הכתובת מתוארכת לשנת 72 להג׳רה (691–692).",
@@ -2604,6 +2910,12 @@
     "fr": "Contour OpenStreetMap ; la hauteur (35 m) est indicative.",
     "en": "Outline from OpenStreetMap; the 35 m height is indicative.",
     "ru": "Контур по OpenStreetMap; высота 35 м условна."
+   },
+   "events": {
+    "he": "הוקמה ב-691 לסה״נ (72 להג׳רה) על ידי עבד אל-מלכ, על סלע השתייה. מבנה בן 8 צלעות, כמו כנסיות ביזנטיות מרכזיות. הכיפה המקורית, מעץ מצופה זהב, קרסה ברעידת אדמה ב-1016; הכיפה של היום עשויה אלומיניום מצופה זהב (1993). בתקופה הצלבנית הפכה לכנסיית האדון.",
+    "fr": "Bâti en 691 (an 72 de l'Hégire) par Abd al-Malik sur le rocher de la Fondation. Plan octogonal, comme de grandes églises byzantines. La coupole d'origine, en bois doré, s'est effondrée lors du séisme de 1016 ; l'actuelle est en aluminium doré (1993). À l'époque croisée, elle devient l'église du Seigneur.",
+    "en": "Built in 691 CE (AH 72) by Abd al-Malik on the Foundation Stone. An eight-sided plan, like major Byzantine churches. The original gilded wooden dome collapsed in the 1016 earthquake; today's dome is gold-plated aluminium (1993). In the Crusader period it became the Church of the Lord.",
+    "ru": "Построен в 691 г. (72 г. хиджры) Абд аль-Маликом на Камне основания. Восьмигранный план, как у крупных византийских церквей. Первоначальный деревянный позолоченный купол рухнул при землетрясении 1016 г.; нынешний — позолоченный алюминий (1993). В эпоху крестоносцев стал церковью Господней."
    }
   },
   {
@@ -2630,17 +2942,141 @@
    "sources": [
     {
      "kind": "drive",
+     "label": "סיור 29 — ירושלים הר הבית (מסמך הקורס)",
+     "url": "https://drive.google.com/file/d/1d19wCtxGMHi_wQ4oYTx6sbZllPc87fAi/view"
+    },
+    {
+     "kind": "drive",
      "label": "סיור 11 — עיר דוד",
      "url": "https://drive.google.com/file/d/1KhTmAzbyOzCbF82ytCzHX7cvrw83cgSJ/view"
     }
    ],
-   "questions": [],
+   "questions": [
+    {
+     "id": "al_aqsa-01",
+     "level": 2,
+     "q": "מי הקים את המסגד הראשון במקום, מעץ, ב-638?",
+     "options": [
+      "עבד אל-מלכ",
+      "עומר אבן אל-ח׳טאב",
+      "צלאח א-דין",
+      "אל-מאמון"
+     ],
+     "correct": 1,
+     "explanation": "מסגד עץ ראשון הוקם על ידי עומר אל-ח׳טאב עם כיבוש ירושלים ב-638.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "al_aqsa-02",
+     "level": 2,
+     "q": "כמה מסדרונות היו במבנה המקורי של המסגד?",
+     "options": [
+      "7",
+      "11",
+      "15",
+      "21"
+     ],
+     "correct": 2,
+     "explanation": "המבנה המקורי הכיל 15 מסדרונות: מרכזי ושבעה בכל צד.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "al_aqsa-03",
+     "level": 3,
+     "q": "מי שיקם את המסגד ב-1038 למבנה הנוכחי של 7 מסדרונות?",
+     "options": [
+      "העבאסים",
+      "הצלבנים",
+      "הממלוכים",
+      "הפאטימים"
+     ],
+     "correct": 3,
+     "explanation": "אחרי רעידות האדמה של 746 ו-1033 שיקמה השושלת הפאטימית את המסגד ב-1038 ל-7 מסדרונות.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "al_aqsa-04",
+     "level": 2,
+     "q": "מה היה מסגד אל-אקצא בתקופה הצלבנית?",
+     "options": [
+      "ארמון המלך ובהמשך מרכז הטמפלרים",
+      "כנסיית האדון",
+      "אורוות סוסים",
+      "מבצר ההוספיטלרים"
+     ],
+     "correct": 0,
+     "explanation": "בתקופה הצלבנית הפך המסגד לארמון המלך ובהמשך למרכז מסדר הטמפלרים.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "al_aqsa-05",
+     "level": 2,
+     "q": "מה נשרף במסגד אל-אקצא בהצתה של 1969?",
+     "options": [
+      "כיפת הסלע",
+      "מינבר נור א-דין ותקרת המסגד",
+      "הספרייה האסלאמית",
+      "שער המוגרבים"
+     ],
+     "correct": 1,
+     "explanation": "מייקל רוהן הצית את המסגד ושרף את מינבר נור א-דין ואת התקרה; במקומו הוצב שחזור.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "al_aqsa-06",
+     "level": 2,
+     "q": "איזה סיפור מציין מסגד אל-אקצא, \"המסגד שבקצה\"?",
+     "options": [
+      "כיבוש ירושלים בידי עומר",
+      "בניית בית המקדש",
+      "המסע הלילי והעלייה לשמיים של מוחמד",
+      "מסע הצלב הראשון"
+     ],
+     "correct": 2,
+     "explanation": "אל-אקצא מציין את סיפור המסע הלילי (אל-אסראא) והעלייה לשמיים (אל-מעראג׳) של מוחמד.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "al_aqsa-07",
+     "level": 3,
+     "q": "באיזו שנה הוקם המסגד התת-קרקעי \"אל-אקצא הקדים\" מתחת למסגד?",
+     "options": [
+      "1969",
+      "1996",
+      "2019",
+      "1998"
+     ],
+     "correct": 3,
+     "explanation": "ב-1998 הוקם מתחת לאל-אקצא מסגד בקמרונות התת-קרקעיים; הכניסה אליו במדרגות שבקדמת המסגד.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "al_aqsa-08",
+     "level": 3,
+     "q": "על איזו רחבה בנוי מסגד אל-אקצא?",
+     "options": [
+      "על רחבת ההגבהה ההרודיאנית של הר הבית",
+      "על סלע השתייה",
+      "על ראש הר הזיתים",
+      "על שרידי מבצר אנטוניה"
+     ],
+     "correct": 0,
+     "explanation": "המסגד בנוי על רחבת ההגבהה ההרודיאנית וסובל מנזקים של רעידות אדמה.",
+     "src": "סיור 29"
+    }
+   ],
    "quiz3d": null,
    "placementNote": {
     "he": "תאריך הבנייה לא נבדק במסמכי הקורס.",
     "fr": "Date de construction non vérifiée dans les documents du cours.",
     "en": "Construction date not checked in the course documents.",
     "ru": "Дата постройки по документам курса не проверена."
+   },
+   "events": {
+    "he": "בכיבוש ירושלים (638) הקים עומר אבן אל-ח׳טאב מסגד צנוע מעץ. אחריו נבנה מסגד בסיליקה מפואר עם 15 מסדרונות. רעידות האדמה של 746 ו-1033 פגעו בו, והפאטימים שיקמו אותו ב-1038 ל-7 מסדרונות. בתקופה הצלבנית הפך לארמון המלך ואחר כך למרכז הטמפלרים. ב-1969 הוצת ומינבר נור א-דין נשרף; שיפוצים נמשכו עד 2007.",
+    "fr": "À la conquête de Jérusalem (638), Omar ibn al-Khattab fait élever une mosquée modeste en bois. Vient ensuite une somptueuse mosquée à plan basilical de 15 nefs. Les séismes de 746 et 1033 l'endommagent ; les Fatimides la restaurent en 1038 avec 7 nefs. À l'époque croisée, elle devient le palais du roi puis le centre des Templiers. En 1969 elle est incendiée et le minbar de Nur al-Din brûle ; les travaux durent jusqu'en 2007.",
+    "en": "At the conquest of Jerusalem (638), Umar ibn al-Khattab raised a modest wooden mosque. A splendid basilica-plan mosque with 15 aisles followed. The earthquakes of 746 and 1033 damaged it and the Fatimids restored it in 1038 with 7 aisles. In the Crusader period it became the king's palace and then the Templars' headquarters. In 1969 it was set on fire and Nur al-Din's minbar burned; renovations lasted until 2007.",
+    "ru": "При взятии Иерусалима (638) Умар ибн аль-Хаттаб поставил скромную деревянную мечеть. Затем была построена роскошная мечеть-базилика с 15 нефами. Землетрясения 746 и 1033 гг. повредили её; Фатимиды восстановили её в 1038 г. с 7 нефами. В эпоху крестоносцев — дворец короля, затем штаб тамплиеров. В 1969 г. её подожгли, сгорел минбар Нур ад-Дина; ремонт шёл до 2007 г."
    }
   },
   {
@@ -2994,12 +3430,46 @@
    },
    "sources": [
     {
+     "kind": "drive",
+     "label": "סיור 29 — ירושלים הר הבית (מסמך הקורס)",
+     "url": "https://drive.google.com/file/d/1d19wCtxGMHi_wQ4oYTx6sbZllPc87fAi/view"
+    },
+    {
      "kind": "online",
      "label": "Walls of Jerusalem (Wikipedia)",
      "url": "https://en.wikipedia.org/wiki/Walls_of_Jerusalem"
     }
    ],
-   "questions": [],
+   "questions": [
+    {
+     "id": "lions_gate-01",
+     "level": 2,
+     "q": "איזה שם נוסף בערבית יש לשער האריות?",
+     "options": [
+      "שער הרחמים",
+      "שער השבטים (באב אל-אסבאט)",
+      "שער המוגרבים",
+      "שער דמשק"
+     ],
+     "correct": 1,
+     "explanation": "שער האריות נקרא בערבית גם שער השבטים, ובאב אל-אסבאט.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "lions_gate-02",
+     "level": 3,
+     "q": "באיזה צד של הר הבית נמצא שער השבטים?",
+     "options": [
+      "הדרום-מערבי",
+      "המערבי",
+      "הצפון-מזרחי",
+      "הדרומי"
+     ],
+     "correct": 2,
+     "explanation": "שער השבטים הוא השער הצפון-מזרחי של הר הבית.",
+     "src": "סיור 29"
+    }
+   ],
    "quiz3d": null,
    "placementNote": {
     "he": "מיקום: Wikidata. צורת השער (מגדל-שער, קשת מחודדת, מרפסת יציקה, משוננת) לפי מסמך הקורס על שער שכם; המידות סכמטיות.",
@@ -3068,18 +3538,100 @@
    },
    "sources": [
     {
+     "kind": "drive",
+     "label": "סיור 29 — ירושלים הר הבית (מסמך הקורס)",
+     "url": "https://drive.google.com/file/d/1d19wCtxGMHi_wQ4oYTx6sbZllPc87fAi/view"
+    },
+    {
      "kind": "online",
      "label": "Walls of Jerusalem (Wikipedia)",
      "url": "https://en.wikipedia.org/wiki/Walls_of_Jerusalem"
     }
    ],
-   "questions": [],
+   "questions": [
+    {
+     "id": "golden_gate-01",
+     "level": 1,
+     "q": "באיזו שנה נבנה מסגד באב אל-רחמה במבנה שער הרחמים?",
+     "options": [
+      "1996",
+      "1998",
+      "1969",
+      "2019"
+     ],
+     "correct": 3,
+     "explanation": "מסגד שער הרחמים (באב אל-רחמה) נבנה ב-2019, צמוד לחומה המזרחית.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "golden_gate-02",
+     "level": 3,
+     "q": "באיזו תקופה נסגר שער הרחמים משיקולי ביטחון?",
+     "options": [
+      "בימי צלאח א-דין",
+      "בימי הורדוס",
+      "בתקופה הביזנטית",
+      "בימי עומר"
+     ],
+     "correct": 0,
+     "explanation": "השער נסגר בתקופת צלאח א-דין כחלק משיקולי ביטחון.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "golden_gate-03",
+     "level": 2,
+     "q": "לפי המסורת היהודית, דרך איזה שער יכנס המשיח להר הבית?",
+     "options": [
+      "שער האריות",
+      "שער הרחמים",
+      "שער המוגרבים",
+      "שער יפו"
+     ],
+     "correct": 1,
+     "explanation": "המסורת היהודית מספרת שהמשיח יכנס להר הבית דרך שער הרחמים.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "golden_gate-04",
+     "level": 3,
+     "q": "לפי המסורת היהודית, כמה מטרים דרומית לשער הקיים נמצא שער הרחמים (שושן)?",
+     "options": [
+      "כ-4",
+      "כ-400",
+      "כ-40",
+      "כ-1,000"
+     ],
+     "correct": 2,
+     "explanation": "במסורת היהודית שער הרחמים/שושן נמצא כ-40 מ׳ דרומית לשער הקיים.",
+     "src": "סיור 29"
+    },
+    {
+     "id": "golden_gate-05",
+     "level": 3,
+     "q": "לפי מסורת מדריכי הדרך, מדוע נאטמו הפתחים ונבנה לפניהם בית קברות?",
+     "options": [
+      "כדי להגן על המסגד מרעידות אדמה",
+      "כדי לשמר ממצאים ארכאולוגיים",
+      "כדי לחסום מתקפה צלבנית",
+      "כדי למנוע את כניסת המשיח, כי בית קברות מטמא"
+     ],
+     "correct": 3,
+     "explanation": "בתי קברות מטמאים את העובר בהם, ולכן המשיח לא יוכל להיות טהור כשירצה להיכנס (מסורת מדריכי הדרך).",
+     "src": "סיור 29"
+    }
+   ],
    "quiz3d": null,
    "placementNote": {
     "he": "מיקום: Wikidata. צורת השער (מגדל-שער, קשת מחודדת, מרפסת יציקה, משוננת) לפי מסמך הקורס על שער שכם; המידות סכמטיות.",
     "fr": "Position : Wikidata. Forme de la porte (tour-porte, arc brisé, mâchicoulis, créneaux) d’après le cours sur la porte de Damas ; dimensions schématiques.",
     "en": "Position: Wikidata. Gate form (gate tower, pointed arch, machicolation, crenellations) per the course on Damascus Gate; dimensions schematic.",
     "ru": "Положение: Wikidata. Форма ворот (надвратная башня, стрельчатая арка, машикули, зубцы) по курсу о Дамасских воротах; размеры схематичны."
+   },
+   "events": {
+    "he": "במבנה השער, הצמוד לחומה המזרחית של הר הבית, נבנה ב-2019 מסגד באב אל-רחמה. השער נסגר בימי צלאח א-דין משיקולי ביטחון. לפי המסורת היהודית, שער הרחמים (שושן) נמצא כ-40 מ׳ דרומית לשער הקיים, ודרכו יכנס המשיח להר הבית.",
+    "fr": "Dans le bâtiment de la porte, accolé au mur est de l'esplanade, la mosquée Bab al-Rahma a été construite en 2019. La porte fut fermée à l'époque de Saladin pour des raisons de sécurité. Selon la tradition juive, la porte de la Miséricorde (Shoushan) se trouve à environ 40 m au sud de la porte actuelle, et le Messie entrera par elle.",
+    "en": "The Bab al-Rahma mosque was built in 2019 inside the gate building, against the eastern wall of the Temple Mount. The gate was closed in Saladin's time for security reasons. In Jewish tradition, the Gate of Mercy (Shushan) lies about 40 m south of the existing gate, and the Messiah will enter the Temple Mount through it.",
+    "ru": "В здании ворот, примыкающем к восточной стене Храмовой горы, в 2019 г. построена мечеть Баб аль-Рахма. Ворота закрыли при Салах ад-Дине из соображений безопасности. По еврейской традиции, Врата Милосердия (Шушан) находятся примерно в 40 м южнее нынешних, и через них войдёт Мессия."
    }
   },
   {
