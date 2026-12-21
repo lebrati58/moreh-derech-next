@@ -2605,3 +2605,13 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **Blocage, PR #212 en conflit avec `main`** (`mergeable: false`, `mergeable_state: dirty`, base `5c293de`, tête `e6bfd1d`). Non résolu ici : ce sont des données d'autres agents.
 - Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu (questions (a), (b), (c) ci-dessus, dans la PR #212).
+
+## 21 décembre 2026, 11 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant.
+- **Recomptes sur `origin/main` (e63da40)**, comptés dans le dépôt : 50 lieux, 30 avec fiche ; 102 documents prioritaires, dont 56 avec fiche et 46 sans. Les 46 sans fiche sont celles des passages précédents : éditions en anglais, arabe, russe, italien ou français, cartes, et documents déjà traités. Aucune brochure en hébreu nouvelle.
+- **Candidate restante, hors carte, en anglais seul** : חמת טבריה (`e37700b9fa58`). Non écrite, pour la même raison que les passages précédents : une fiche tirée d'une brochure anglaise aurait des citations en anglais sur un écran hébreu, ce que `CLAUDE.md` interdit. Décision de Lionel toujours attendue.
+- **Source non lue** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé. Aucune page vue, ni en image ni en texte.
+- **Blocage, PR #212 en conflit avec `main`** (`mergeable: false`, `mergeable_state: dirty`, base `5c293de`). Aucune réponse de Lionel dans la PR (seuls les bots Vercel et Cloudflare y ont commenté). Non résolu ici : ce sont des données d'autres agents.
+- Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu. Questions restées ouvertes dans la PR #212 : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit de la PR en gardant la version de `main` pour les fichiers de données ?
