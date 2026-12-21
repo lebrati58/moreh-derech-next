@@ -2595,3 +2595,13 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **Blocage, PR #212 en conflit avec `main`** (`mergeable: false`, `mergeable_state: dirty`, tête `7018162`). Non résolu ici : ce sont des données d'autres agents (voir passages du 20 décembre).
 - Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé (rien de nouveau à tester). Aucun SQL, aucun accès à Supabase.
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu. Questions pour Lionel, dans la PR #212 : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit de la PR en gardant la version de `main` pour les fichiers de données ?
+
+## 21 décembre 2026, 8 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant. Aucune brochure en **hébreu** nouvelle dans les 102 documents prioritaires (56 avec fiche, 46 sans).
+- **Recomptes sur `origin/main` (e4cdbcf)**, comptés dans le dépôt : 50 lieux, 30 avec fiche ; 65 fichiers dans `content/rtg/facts/` ; 102 documents prioritaires, dont 56 avec fiche et 46 sans.
+- **Candidate restante, hors carte, en anglais seul** : חמת טבריה (`e37700b9fa58`, « דפדפת חמת טבריה - באנגלית », brochure de 2016). Non écrite, pour la raison du passage de 5 h 23 : des citations en anglais sur un écran hébreu contreviennent à `CLAUDE.md`. La décision de Lionel reste attendue.
+- **Source non lue** : aucune nouvelle tentative d'accès au PDF officiel (refusé par le proxy aux passages précédents). Aucune page vue, ni en image ni en texte.
+- **Blocage, PR #212 en conflit avec `main`** (`mergeable: false`, `mergeable_state: dirty`, base `5c293de`, tête `e6bfd1d`). Non résolu ici : ce sont des données d'autres agents.
+- Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu (questions (a), (b), (c) ci-dessus, dans la PR #212).
