@@ -23,9 +23,19 @@ export const VIEWPOINTS = [
 export const TARGET_LAYERS = { w4709536: 'worship', w280309331: 'worship', w280347366: 'worship', w280345343: 'worship', n2772835990: 'worship',
   n12805705801: 'views', w156839219: 'worship', w280394876: 'worship', w137729554: 'worship', q331729: 'antiq', w126864879: 'worship',
   w1022672085: 'worship', r3925223: 'worship', w290821793: 'worship', w45081545: 'worship', q134821: 'antiq', q2912191: 'antiq', w254156485: 'worship', n976504072: 'worship', w759977545: 'views', n933265036: 'antiq',
-  n2156431602: 'views', n1005375203: 'views', n907899983: 'views', n7023811683: 'views', n7023814710: 'views', w737549503: 'antiq', w737549519: 'antiq', n913527022: 'views', w87684122: 'antiq' };
+  n2156431602: 'views', n1005375203: 'views', n907899983: 'views', n7023811683: 'views', n7023814710: 'views', w737549503: 'antiq', w737549519: 'antiq', n913527022: 'views', w87684122: 'antiq', n1738910163: 'views', n6875179849: 'views' };
 
 const TARGET_DESCRIPTIONS = {
+  "n1738910163": [
+    "מגדל התצפית ביער עופר הוקם בידי קק״ל בשנות השישים ומשמש את צופי האש. בתמונה נראים גוף הבטון, מרפסת התצפית והתא בראש המגדל.",
+    "קרן קימת לישראל",
+    "https://www.kkl.org.il/travel/kkl_hof_hacarmel_forest/"
+  ],
+  "n6875179849": [
+    "המגדל העגול נמצא בקצה העליון של חומת העיר הקדומה גמלא, סמוך לשרידי רובע מגורים מהתקופה החשמונאית.",
+    "רשות הטבע והגנים",
+    "https://www.parks.org.il/wp-content/uploads/2017/08/golan-maslulim.pdf#page=10"
+  ],
   "n2156431602": [
     "בראש הגבעה מעל ערוץ נחל פרת עומד צלב על גבי עמוד אבן מרובע. הצילום מראה את העמוד ואת המצוק שמעבר לו.",
     "OpenStreetMap — נקודת התצפית",
