@@ -1295,3 +1295,7 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 ### 20 décembre 2026 (programmé, 22 h 23) — 🌿 Fiches רט״ג : aucune fiche écrite (Claude, branche `claude/rtg-quotidien`, PR #212)
 
 - Carte épuisée (50 lieux : 30 avec fiche, 20 écartés, 0 restant). Candidates restantes en anglais seul (חמת טבריה, גמלא, תל דן, חי בר כרמל) : décision de Lionel toujours attendue. PR #212 toujours en conflit avec `main` (4 fichiers de données), non résolu. Journal : `docs/rtg/quotidien.md`.
+
+### 21 décembre 2026 (programmé, 5 h 23) — 🌿 Fiches רט״ג : aucune fiche écrite (Claude, branche `claude/rtg-quotidien`, PR #212)
+
+- Carte épuisée (50 lieux : 30 avec fiche, 20 écartés, 0 restant). Candidate restante en anglais seul : חמת טבריה (`e37700b9fa58`), non écrite (citations anglaises sur un écran hébreu interdites par `CLAUDE.md`) ; décision de Lionel toujours attendue. PR #212 toujours en conflit avec `main`, non résolu. Journal : `docs/rtg/quotidien.md`.
