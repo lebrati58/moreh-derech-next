@@ -44,6 +44,13 @@ Calque sous מורשת. 118 fiches, 88 dates dont 6 masquées par défaut, 5 adr
 
 ## 2. Journal des sessions
 
+### 2026-12-21 — Jérusalem 3D : fiches du Mont du Temple + questionnaire par fiche
+- Source : « סיור 29 ירושלים הר הבית » (Drive, guide Eyal Miron). Ajoutée aux fiches Mont du Temple, Dôme du Rocher, Al-Aqsa, Porte des Lions, Porte de la Miséricorde (id `golden_gate`) ; textes « événements » ajoutés (Dôme, Al-Aqsa, Porte de la Miséricorde).
+- 36 questions en hébreu (11 / 10 / 8 / 2 / 5), nouveau module `public/jerusalem3d/sheet-quiz.js` : bouton « 📝 שאלון » dans la fiche, **interface hébraïque seulement** (une langue par écran). Le quiz 3D de la phase 2 reste verrouillé (`quiz3dEnabled:false`).
+- Contradiction écartée : qui a bâti Al-Aqsa (Abd al-Malik dans סיור 29, al-Walid dans le résumé des camarades) → aucune question ni texte ne le dit.
+- Pas de monument 3D pour le Dôme de la Chaîne, Al-Kas, les Écuries de Salomon : leurs faits ne servent qu'en questions sur la fiche du Mont du Temple.
+- Testé : tests unitaires + parcours du questionnaire en navigateur (téléphone simulé). Pas vérifié sur un vrai téléphone.
+
 ### 2026-12-20 — 🏘️ Jérusalem 3D : maisons de la ville, première étape vers la vidéo « The Human Archives » (Claude) — branche `claude/j3d-maisons`
 - **Demande de Lionel** : que la carte 3D soit aussi précise que la vidéo (reconstitution de Jérusalem sur 4 000 ans). Audit comparatif fait d'abord : le plus gros écart est la **ville dense** (la nôtre n'avait que murailles et monuments), puis relief/arbres et caméra de film. Plan en 4 étapes ; **cette PR = étape 1 (maisons)**. Restent : arbres et teintes, mode film (survol + légende + contour lumineux), mesure sur vrai téléphone.
 - **Fait** : `public/jerusalem3d/houses.js` (module pur, testé) : maisons posées sur le relief dans l'enveloppe des murailles de chaque période, ruelles, pâtés orientés, hors esplanade et hors contours des monuments, tirage déterministe, densité et hauteur par période, plafond 14 000. `app.js` : une seule `InstancedMesh` (10 m de maille en HD, 14 m en SD). Bouton 🏘️ dans le menu outils (mémorisé), 4 langues.
