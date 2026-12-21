@@ -2584,3 +2584,14 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **Blocage, PR #212 en conflit avec `main`** : vérifié à ce passage par `git merge-tree`, quatre fichiers en conflit (`public/antiq/antiq.json`, `public/graves/graves.json`, `public/graves/wiki-template.json`, `public/panorama/panorama.json`). Ce sont des données d'autres agents. Non résolu ici.
 - Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
 - **Prochain lieu** : aucun. Questions pour Lionel, dans la PR #212 : (a) une brochure en anglais peut-elle ouvrir un lieu ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit de la PR en gardant la version de `main` pour les fichiers de données ?
+
+## 21 décembre 2026, 5 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant. Aucune brochure en **hébreu** nouvelle : les 46 documents prioritaires sans fiche sont ceux du passage du 14 décembre (10 hébreux traités, 36 en langue étrangère ou indéterminée).
+- **Recomptes sur `origin/main` (e4cdbcf)**, comptés dans le dépôt : 50 lieux, 30 avec fiche, 20 écartés ; 102 documents prioritaires, dont 56 avec fiche et 46 sans (33 brochures, 13 cartes).
+- **Candidate restante, hors carte, en anglais seul** : חמת טבריה (`e37700b9fa58`, « דפדפת חמת טבריה - באנגלית »). Non écrite. Motif : une fiche tirée d'une brochure anglaise aurait des citations en anglais sur un écran hébreu, ce que `CLAUDE.md` interdit (« jamais deux langues mélangées sur un même écran »). Il faut donc la décision de Lionel sur ce point, qui reste sans réponse (issue #80, PR #212).
+- **Source non lue** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé, aucune nouvelle tentative d'accès au PDF officiel. Aucune page vue, ni en image ni en texte.
+- **Cartes non retenues** (rappel, sans les relire) : une carte n'est pas une brochure ou un guide, donc pas une source de fiche au sens de l'étape 1 (carte de Tel Lachish `547ee8eb808f`, Palmachim `3d147944563b`, Ein Tzukim `101ad2817c8d`, Sousita `c57830c6b701`, et les autres cartes sans langue claire).
+- **Blocage, PR #212 en conflit avec `main`** (`mergeable: false`, `mergeable_state: dirty`, tête `7018162`). Non résolu ici : ce sont des données d'autres agents (voir passages du 20 décembre).
+- Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé (rien de nouveau à tester). Aucun SQL, aucun accès à Supabase.
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu. Questions pour Lionel, dans la PR #212 : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit de la PR en gardant la version de `main` pour les fichiers de données ?
