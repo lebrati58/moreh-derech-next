@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T06:27:05.312Z",
+ "generatedAt": "2026-12-22T06:51:00.276Z",
  "demo": true,
  "method": "Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.",
  "license": "© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)",
@@ -771,6 +771,116 @@
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
+   "id": "w219722712",
+   "layer": "antiq",
+   "name": {
+    "he": "כנסיית מרים (תאותוקוס)",
+    "fr": null
+   },
+   "cat": "antiquity",
+   "lat": 32.20117,
+   "lon": 35.27346,
+   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q108760860",
+   "wp": "he:מקדש השומרונים בהר גריזים",
+   "text": "שרידי הכנסייה הביזנטית המתומנת, שהוקדשה למרים, נמצאים במתחם המבוצר בראש הר גריזים.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/reserve-park/הר-גריזים/",
+   "ele": 870,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "w219722714",
+   "layer": "antiq",
+   "name": {
+    "he": "קבר השייח' ר'אנם",
+    "fr": null
+   },
+   "cat": "antiquity",
+   "lat": 32.20151,
+   "lon": 35.27382,
+   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": "he:קבר השייח' ע'אנם",
+   "text": "המבנה בעל הכיפה בפינה הצפון־מזרחית של המתחם המקודש מזוהה במסורת המקומית כקבר שיח׳ ע׳נם.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/reserve-park/הר-גריזים/",
+   "ele": 866,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "q7951237",
+   "layer": "antiq",
+   "name": {
+    "he": "שכם",
+    "fr": null
+   },
+   "cat": "antiquity",
+   "lat": 32.21361,
+   "lon": 35.28194,
+   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q7951237",
+   "wp": "he:שכם הקדומה",
+   "text": "תל שכם (תל בלאטה) משמר את שרידי העיר הקדומה במזרח עמק שכם. בתל נחשפו בין השאר ביצורים ושרידי מבנים מתקופת הברונזה.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/trip/%D7%AA%D7%A6%D7%A4%D7%99%D7%AA-%D7%9E%D7%A9%D7%9B%D7%A8%D7%AA-%D7%9E%D7%90%D7%AA%D7%A8-%D7%94%D7%A8-%D7%92%D7%A8%D7%99%D7%96%D7%99%D7%9D-%D7%95%D7%A9%D7%9B%D7%A9%D7%95%D7%9A-%D7%91%D7%9E%D7%A2%D7%99/",
+   "ele": 525,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "w1193490603",
+   "layer": "worship",
+   "name": {
+    "he": "קבר יוסף",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.21321,
+   "lon": 35.28506,
+   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q1297538",
+   "wp": "ar:قبر يوسف",
+   "text": "מתחם קבר יוסף במזרח שכם נמצא סמוך לתל בלאטה. האתר מזוהה במסורת עם מקום קבורתו של יוסף.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/reserve-park/הר-גריזים/",
+   "ele": 506,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "q601742",
+   "layer": "antiq",
+   "name": {
+    "he": "סרטבה",
+    "fr": null
+   },
+   "cat": "antiquity",
+   "lat": 32.09583,
+   "lon": 35.46139,
+   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q601742",
+   "wp": "he:סרטבה",
+   "text": "בפסגת קרן סרטבה נראים שרידי המבצר אלכסנדריון, המשקיף על בקעת הירדן.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/trip/sartaba/",
+   "ele": 345,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
    "id": "w816172806",
    "layer": "osm",
    "name": {
@@ -792,116 +902,6 @@
    "textUrl": "https://www.akko.org.il/route/the-walls-route/",
    "ele": 6,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
-  },
-  {
-   "id": "w219722712",
-   "layer": "antiq",
-   "name": {
-    "he": "כנסיית מרים (תאותוקוס)",
-    "fr": null
-   },
-   "cat": "antiquity",
-   "lat": 32.20117,
-   "lon": 35.27346,
-   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": "Q108760860",
-   "wp": "he:מקדש השומרונים בהר גריזים",
-   "text": "שרידי הכנסייה הביזנטית המתומנת, שהוקדשה למרים, נמצאים במתחם המבוצר בראש הר גריזים.",
-   "textSrc": "רשות הטבע והגנים",
-   "textUrl": "https://www.parks.org.il/reserve-park/הר-גריזים/",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "w219722714",
-   "layer": "antiq",
-   "name": {
-    "he": "קבר השייח' ר'אנם",
-    "fr": null
-   },
-   "cat": "antiquity",
-   "lat": 32.20151,
-   "lon": 35.27382,
-   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": "he:קבר השייח' ע'אנם",
-   "text": "המבנה בעל הכיפה בפינה הצפון־מזרחית של המתחם המקודש מזוהה במסורת המקומית כקבר שיח׳ ע׳נם.",
-   "textSrc": "רשות הטבע והגנים",
-   "textUrl": "https://www.parks.org.il/reserve-park/הר-גריזים/",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "q7951237",
-   "layer": "antiq",
-   "name": {
-    "he": "שכם",
-    "fr": null
-   },
-   "cat": "antiquity",
-   "lat": 32.21361,
-   "lon": 35.28194,
-   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": "Q7951237",
-   "wp": "he:שכם הקדומה",
-   "text": "תל שכם (תל בלאטה) משמר את שרידי העיר הקדומה במזרח עמק שכם. בתל נחשפו בין השאר ביצורים ושרידי מבנים מתקופת הברונזה.",
-   "textSrc": "רשות הטבע והגנים",
-   "textUrl": "https://www.parks.org.il/trip/%D7%AA%D7%A6%D7%A4%D7%99%D7%AA-%D7%9E%D7%A9%D7%9B%D7%A8%D7%AA-%D7%9E%D7%90%D7%AA%D7%A8-%D7%94%D7%A8-%D7%92%D7%A8%D7%99%D7%96%D7%99%D7%9D-%D7%95%D7%A9%D7%9B%D7%A9%D7%95%D7%9A-%D7%91%D7%9E%D7%A2%D7%99/",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "w1193490603",
-   "layer": "worship",
-   "name": {
-    "he": "קבר יוסף",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 32.21321,
-   "lon": 35.28506,
-   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": "Q1297538",
-   "wp": "ar:قبر يوسف",
-   "text": "מתחם קבר יוסף במזרח שכם נמצא סמוך לתל בלאטה. האתר מזוהה במסורת עם מקום קבורתו של יוסף.",
-   "textSrc": "רשות הטבע והגנים",
-   "textUrl": "https://www.parks.org.il/reserve-park/הר-גריזים/",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "q601742",
-   "layer": "antiq",
-   "name": {
-    "he": "סרטבה",
-    "fr": null
-   },
-   "cat": "antiquity",
-   "lat": 32.09583,
-   "lon": 35.46139,
-   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": "Q601742",
-   "wp": "he:סרטבה",
-   "text": "בפסגת קרן סרטבה נראים שרידי המבצר אלכסנדריון, המשקיף על בקעת הירדן.",
-   "textSrc": "רשות הטבע והגנים",
-   "textUrl": "https://www.parks.org.il/trip/sartaba/",
-   "ele": null,
-   "eleSrc": null
   }
  ]
 }
