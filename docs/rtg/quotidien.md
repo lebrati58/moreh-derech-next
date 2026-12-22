@@ -2672,3 +2672,14 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données ?
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 22 décembre 2026, 14 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant.
+- **Recomptes sur `origin/main` (f3f7d67)**, comptés dans le dépôt : 50 lieux, 30 avec fiche ; 102 documents prioritaires, dont 56 avec fiche et 46 sans. Aucune brochure en **hébreu** nouvelle. Les brochures hébraïques encore ouvertes (אפולוניה, בית גוברין, חורשת טל, אבטח, בטיחה) ont déjà un lieu fait ou sont écartées ; vérifié dans `public/rtg/places.json`.
+- **Source non lue** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé. Rien vu ni en image ni en texte.
+- **Candidate restante, hors carte, anglais seul** : חמת טבריה (`e37700b9fa58`). Non écrite : des citations anglaises sur un écran hébreu, ce que `CLAUDE.md` interdit. Décision de Lionel attendue.
+- **PR #212 toujours en conflit avec `main`** (`mergeable_state: dirty`, base `5c293de`, tête `35d32ab`). Aucun commentaire ni revue de Lionel dans la PR. Non résolu ici : ce sont des données d'autres agents.
+- Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données ?
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
