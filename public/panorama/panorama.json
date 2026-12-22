@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T06:51:00.276Z",
+ "generatedAt": "2026-12-22T07:03:37.148Z",
  "demo": true,
  "method": "Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.",
  "license": "© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)",
@@ -881,6 +881,72 @@
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
+   "id": "n2587877200",
+   "layer": "views",
+   "name": {
+    "he": "מצפור עומר",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 31.28995,
+   "lon": 35.24215,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "מצפור עומר הוקם לזכר עומר רובינוביץ׳. לוח הזיכרון פונה לרחבה הצופה אל בקעת הקנאים ומדבר יהודה.",
+   "textSrc": "יזכור — משרד הביטחון",
+   "textUrl": "https://www.izkor.gov.il/%D7%A2%D7%95%D7%9E%D7%A8-%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%A8%D7%95%D7%91%D7%99%D7%A0%D7%95%D7%91%D7%99%D7%A5/en_969f27dd986c704d3249b3642b31554c",
+   "ele": 595,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n9356463601",
+   "layer": "views",
+   "name": {
+    "he": "מצפה השניים",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.17359,
+   "lon": 35.01357,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "מצפה השניים באלפי מנשה מנציח את שחר קיסוס ושגיא ברקוביץ׳, שנהרגו באסון המסוקים ב־1997. סככת העץ והספסל פונים אל הנוף, ומולם רחבת ההנצחה.",
+   "textSrc": "יזכור — משרד הביטחון",
+   "textUrl": "https://www.izkor.gov.il/monument/en_790637bb77c1d40b3bf77b553e237c18",
+   "ele": 261,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n2398403036",
+   "layer": "views",
+   "name": {
+    "he": "מצפה חזי ספיר",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.14202,
+   "lon": 34.9873,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q127432969",
+   "wp": "he:מצפה חזי ספיר",
+   "text": "רחבת התצפית ביער חורשים, ליד נירית, מנציחה את חזי ספיר. מרחבת האבן בראש הגבעה נשקפים הרי מערב השומרון.",
+   "textSrc": "קרן קימת לישראל",
+   "textUrl": "https://www.kkl.org.il/travel/scenic_lookout_hezi_sapir/",
+   "ele": 136,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
    "id": "w816172806",
    "layer": "osm",
    "name": {
@@ -902,72 +968,6 @@
    "textUrl": "https://www.akko.org.il/route/the-walls-route/",
    "ele": 6,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
-  },
-  {
-   "id": "n2587877200",
-   "layer": "views",
-   "name": {
-    "he": "מצפור עומר",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 31.28995,
-   "lon": 35.24215,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "מצפור עומר הוקם לזכר עומר רובינוביץ׳. לוח הזיכרון פונה לרחבה הצופה אל בקעת הקנאים ומדבר יהודה.",
-   "textSrc": "יזכור — משרד הביטחון",
-   "textUrl": "https://www.izkor.gov.il/%D7%A2%D7%95%D7%9E%D7%A8-%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%A8%D7%95%D7%91%D7%99%D7%A0%D7%95%D7%91%D7%99%D7%A5/en_969f27dd986c704d3249b3642b31554c",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "n9356463601",
-   "layer": "views",
-   "name": {
-    "he": "מצפה השניים",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 32.17359,
-   "lon": 35.01357,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "מצפה השניים באלפי מנשה מנציח את שחר קיסוס ושגיא ברקוביץ׳, שנהרגו באסון המסוקים ב־1997. סככת העץ והספסל פונים אל הנוף, ומולם רחבת ההנצחה.",
-   "textSrc": "יזכור — משרד הביטחון",
-   "textUrl": "https://www.izkor.gov.il/monument/en_790637bb77c1d40b3bf77b553e237c18",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "n2398403036",
-   "layer": "views",
-   "name": {
-    "he": "מצפה חזי ספיר",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 32.14202,
-   "lon": 34.9873,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": "Q127432969",
-   "wp": "he:מצפה חזי ספיר",
-   "text": "רחבת התצפית ביער חורשים, ליד נירית, מנציחה את חזי ספיר. מרחבת האבן בראש הגבעה נשקפים הרי מערב השומרון.",
-   "textSrc": "קרן קימת לישראל",
-   "textUrl": "https://www.kkl.org.il/travel/scenic_lookout_hezi_sapir/",
-   "ele": null,
-   "eleSrc": null
   }
  ]
 }
