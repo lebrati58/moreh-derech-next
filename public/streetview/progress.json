@@ -3768,12 +3768,12 @@
     },
     {
       "viewpointId": "n2398403036",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 5,
       "plannedDate": "2026-12-18",
       "reviewedAt": "2026-12-22",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "editor-image-click",
         "radiusMeters": 100,
         "queryLat": 32.14202,
         "queryLon": 34.9873,
@@ -3783,8 +3783,17 @@
         "lon": 34.987329632710875,
         "offsetMetersApprox": 3,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRG1wOXVKVlE.",
-        "note_he": "נמצאה תמונה בחיפוש קרבה. נדרש אימות נקודת המבט וזיהוי המבנים."
-      }
+        "note_he": "בתצלום פברואר 2022 הסימון מצביע על קיר האבן של רחבת התצפית, סמוך למדרגות המוליכות לספסל שלצד האורן. מבנה הרחבה תואם לתצלום קק״ל.",
+        "visualIdentification": "confirmed",
+        "targetIds": [
+          "n2398403036"
+        ],
+        "references": [
+          "https://www.kkl.org.il/travel/scenic_lookout_hezi_sapir/",
+          "https://www.kkl.org.il/travel/files/Travel_And_Leisure/scenic-lookouts/scenic-lookouts-center/Hezi_839x458.jpg"
+        ]
+      },
+      "tourId": "view-n2398403036"
     },
     {
       "viewpointId": "n5688825922",
@@ -3987,12 +3996,12 @@
     },
     {
       "viewpointId": "n9356463601",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 5,
       "plannedDate": "2026-12-18",
       "reviewedAt": "2026-12-22",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "editor-image-click",
         "radiusMeters": 100,
         "queryLat": 32.17359,
         "queryLon": 35.01357,
@@ -4002,8 +4011,17 @@
         "lon": 35.013584993028445,
         "offsetMetersApprox": 3,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDR5dlNudXdF",
-        "note_he": "נמצאה תמונה בחיפוש קרבה. נדרש אימות נקודת המבט וזיהוי המבנים."
-      }
+        "note_he": "בתצלום ספטמבר 2016 קצה הסימון מצביע על קורת העץ של סככת המצפה. תחתיה הספסל הארוך הפונה לנוף, לצד רחבת ההנצחה לשחר קיסוס ושגיא ברקוביץ׳.",
+        "visualIdentification": "confirmed",
+        "targetIds": [
+          "n9356463601"
+        ],
+        "references": [
+          "https://www.izkor.gov.il/monument/en_790637bb77c1d40b3bf77b553e237c18",
+          "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_9729_helicopter_disaster_memorial_look-out_in_alfei_me.jpg"
+        ]
+      },
+      "tourId": "view-n9356463601"
     },
     {
       "viewpointId": "n2522398688",
@@ -4057,7 +4075,8 @@
         "lon": 35.2896957141307,
         "offsetMetersApprox": 10,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRG02ZTNjLUFF",
-        "note_he": "נמצאה תמונה בחיפוש קרבה. נדרש אימות נקודת המבט וזיהוי המבנים."
+        "note_he": "נראים רחבת המצפור ומעקה האבן מעל הערוץ. קבוצת רוכבים עומדת ליד המעקה, ולוח ההנצחה לא זוהה בתצלום.",
+        "visualIdentification": "partial"
       }
     },
     {
@@ -4718,12 +4737,12 @@
     },
     {
       "viewpointId": "n2587877200",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 6,
       "plannedDate": "2026-12-19",
       "reviewedAt": "2026-12-22",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "editor-image-click",
         "radiusMeters": 100,
         "queryLat": 31.28995,
         "queryLon": 35.24215,
@@ -4733,8 +4752,17 @@
         "lon": 35.24209383058023,
         "offsetMetersApprox": 6,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDRpWkRpaEFF",
-        "note_he": "נמצאה תמונה בחיפוש קרבה. נדרש אימות נקודת המבט וזיהוי המבנים."
-      }
+        "note_he": "בתצלום דצמבר 2016 הסימון מצביע על לוח הזיכרון המשובץ במבנה האבן הזקוף שבקצה הרחבה, מול נוף מדבר יהודה.",
+        "visualIdentification": "confirmed",
+        "targetIds": [
+          "n2587877200"
+        ],
+        "references": [
+          "https://www.parks.org.il/new/the-star-of-masada-2019/",
+          "https://www.goarad.co.il/מצפור-עומר-רובינוביץ-על-מדבר-יהודה/"
+        ]
+      },
+      "tourId": "view-n2587877200"
     },
     {
       "viewpointId": "n4439643391",
