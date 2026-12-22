@@ -2661,3 +2661,14 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données ?
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 22 décembre 2026, 11 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant.
+- **Recomptes sur `origin/main` (fe47de7 pour la branche, main inchangé depuis e63da40)** : 102 documents prioritaires, 56 avec fiche, 46 sans. Les brochures en hébreu encore ouvertes (אפולוניה, בית גוברין, חורשת טל, אבטח, בטיחה) sont des lieux déjà faits ou des documents écartés (voir passages du 14 décembre). Les autres éditions sont en anglais, italien, russe, arabe ou français.
+- **Source non lue** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé.
+- **Candidate restante, hors carte, en anglais seul** : חמת טבריה (`e37700b9fa58`). Non écrite : des citations anglaises sur un écran hébreu, ce que `CLAUDE.md` interdit. Décision de Lionel attendue.
+- **PR #212 toujours en conflit avec `main`** (vérifié avec `git merge-tree`). Non résolu ici : ce sont des données d'autres agents, et Lionel a demandé à trancher.
+- Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données ?
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
