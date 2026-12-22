@@ -1314,3 +1314,7 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 
 ### 21 décembre 2026, 22 h 23 (déclenchement programmé) — 🌿 Fiches רט״ג : aucune fiche écrite (Claude, branche `claude/rtg-quotidien`, PR #212)
 - Carte épuisée (50 lieux, 30 faits, 20 écartés). Seule candidate : חמת טבריה, brochure anglaise seule, en attente de la décision de Lionel. Aucune fiche écrite. PR #212 toujours en conflit avec `main`. Détail : `docs/rtg/quotidien.md`.
+
+### 22 décembre 2026 (5 h 23, passage programmé) — 🌿 RTG quotidien : aucune fiche (branche `claude/rtg-quotidien`, PR #212)
+- Aucune fiche écrite : carte épuisée (50 lieux, 30 avec fiche, 20 écartés), aucune brochure hébraïque nouvelle. Recomptes faits sur `main` (e63da40). Détail : `docs/rtg/quotidien.md`.
+- ⛔ Lionel doit trancher dans la PR #212 : (a) brochure anglaise (חמת טבריה) ? (b) arrêter la tâche quotidienne ? (c) feu vert pour résoudre le conflit de la PR en gardant `main` pour les données.
