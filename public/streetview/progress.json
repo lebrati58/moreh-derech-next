@@ -3046,7 +3046,7 @@
       "status": "needs_review",
       "plannedDay": 4,
       "plannedDate": "2026-12-17",
-      "reviewedAt": "2026-12-21",
+      "reviewedAt": "2026-12-22",
       "evidence": {
         "method": "google-maps-js-streetview-nearest",
         "radiusMeters": 100,
@@ -3058,7 +3058,12 @@
         "lon": 35.46178501960069,
         "offsetMetersApprox": 31,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRHE1YVNxR3c.",
-        "note_he": "נמצאה תמונה בחיפוש קרבה. נדרש אימות נקודת המבט וזיהוי המבנים."
+        "note_he": "בפסגה נראים בלוקים מסותתים וערמות אבן. אין התאמה מספקת של מקטע קיר מובחן לתיעוד החפירות.",
+        "visualIdentification": "partial",
+        "references": [
+          "https://www.parks.org.il/trip/sartaba/",
+          "https://www.biu.ac.il/node/583007"
+        ]
       }
     },
     {
@@ -3783,12 +3788,12 @@
     },
     {
       "viewpointId": "n5688825922",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 5,
       "plannedDate": "2026-12-18",
       "reviewedAt": "2026-12-22",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "editor-image-click",
         "radiusMeters": 100,
         "queryLat": 32.20124,
         "queryLon": 35.27386,
@@ -3798,8 +3803,18 @@
         "lon": 35.27378610910723,
         "offsetMetersApprox": 9,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDRfdkdqZEE.",
-        "note_he": "בתצלום נראים שרידי המתחם בראש הר גריזים. זיהוי היסודות והצבת סימונים דורשים השוואה לתיעוד האתר."
-      }
+        "note_he": "בתצלום אוגוסט 2018 קצה סימון הכנסייה המתומנת מצביע על נדבך האבן בבסיס שרידיה. לחצו על קבר שיח׳ ע׳נם כדי להסתובב אל חזית האבן שמתחת לכיפה, שעליה הוצב הסימון השני.",
+        "visualIdentification": "confirmed",
+        "targetIds": [
+          "w219722712",
+          "w219722714"
+        ],
+        "references": [
+          "https://whc.unesco.org/en/tentativelists/5706",
+          "https://commons.wikimedia.org/wiki/File:Gerizim_Byzantine_church_IMG_2217.JPG"
+        ]
+      },
+      "tourId": "view-n5688825922"
     },
     {
       "viewpointId": "n11755572269",
@@ -3848,12 +3863,12 @@
     },
     {
       "viewpointId": "n2519561835",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 5,
       "plannedDate": "2026-12-18",
       "reviewedAt": "2026-12-22",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "editor-image-click",
         "radiusMeters": 100,
         "queryLat": 32.20764,
         "queryLon": 35.2754,
@@ -3863,8 +3878,17 @@
         "lon": 35.27554910682421,
         "offsetMetersApprox": 18,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDhxZHpnM3dF",
-        "note_he": "נראים מעקה המצפה והעיר במורד העמק. זיהוי מבנים בודדים דורש תמונה חדה ומוגדלת."
-      }
+        "note_he": "בתצלום יולי 2020 הצילום פונה ממצפה יוסף אל עמק שכם. קצה הסימון מצביע על קטע מקירות האבן באזור החפירה הבהיר בתל בלאטה. מתחם קבר יוסף לא זוהה בוודאות בתצלום.",
+        "visualIdentification": "confirmed",
+        "targetIds": [
+          "q7951237"
+        ],
+        "references": [
+          "https://whc.unesco.org/en/tentativelists/6949",
+          "https://civvih.icomos.org/wp-content/uploads/2022/10/Eman-Assi-CIVVIH-Nimes-presentation-2018.pdf#page=6"
+        ]
+      },
+      "tourId": "view-n2519561835"
     },
     {
       "viewpointId": "n7507406846",
@@ -4982,12 +5006,20 @@
       "status": "needs_review",
       "plannedDay": 7,
       "plannedDate": "2026-12-20",
-      "reviewedAt": "2026-12-18",
+      "reviewedAt": "2026-12-22",
       "evidence": {
-        "method": "official-streetview-coverage-query-browser",
+        "method": "google-maps-js-streetview-nearest",
         "radiusMeters": 100,
         "visualIdentification": "partial",
-        "note_he": "בתצלום שנבדק, בכיוון הפתיחה נראו קירות מצוק ואדם סמוך. לא זוהה המבצר."
+        "note_he": "התמונה שנפתחה מציגה את דופן המצוק מקרוב. מבצר אפולוניה לא זוהה בתמונה שנבדקה.",
+        "queryLat": 32.19676,
+        "queryLon": 34.8076,
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDYwSWZVWFE.",
+        "imageDate": "2021-09",
+        "lat": 32.19680974396992,
+        "lon": 34.80728146750986,
+        "offsetMetersApprox": 30,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDYwSWZVWFE."
       }
     },
     {
@@ -5166,7 +5198,7 @@
       "status": "needs_review",
       "plannedDay": 7,
       "plannedDate": "2026-12-20",
-      "reviewedAt": "2026-12-20",
+      "reviewedAt": "2026-12-22",
       "evidence": {
         "method": "google-maps-js-streetview-nearest",
         "radiusMeters": 100,
@@ -5178,7 +5210,11 @@
         "lat": 31.148309426690858,
         "lon": 35.34748898130446,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQ2lsc1BueUFF",
-        "note_he": "נראית תצפית מדברית אל הערוץ. מקום המצד בתוך התמונה טרם אומת."
+        "note_he": "נבדק מבט לצפון ומורד הערוץ. מבנה המצד לא זוהה בוודאות בתמונה.",
+        "visualIdentification": "partial",
+        "references": [
+          "https://hadashot.iaa.org.il/report_detail.aspx?id=25369"
+        ]
       }
     },
     {

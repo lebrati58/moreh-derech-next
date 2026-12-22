@@ -646,6 +646,80 @@
           "reviewedAt": "2026-12-21"
         }
       ]
+    },
+    {
+      "id": "view-n5688825922",
+      "viewpointId": "n5688825922",
+      "title": "הר גריזים — הכנסייה המתומנת וקבר שיח׳ ע׳נם — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDRfdkdqZEE.",
+      "imageDate": "2018-08",
+      "lat": 32.201191200671936,
+      "lon": 35.27378610910723,
+      "heading": 234.12335936758979,
+      "pitch": -2.435360048433306,
+      "zoom": 1,
+      "review": "בתצלום אוגוסט 2018 קצה סימון הכנסייה המתומנת מצביע על נדבך האבן בבסיס שרידיה. לחצו על קבר שיח׳ ע׳נם כדי להסתובב אל חזית האבן שמתחת לכיפה, שעליה הוצב הסימון השני.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDRfdkdqZEE.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDRfdkdqZEE.",
+          "imageDate": "2018-08",
+          "lat": 32.201191200671936,
+          "lon": 35.27378610910723,
+          "viewpointId": "n5688825922",
+          "viewpointTitle": "תצפית מהר גריזים",
+          "targetId": "w219722712",
+          "heading": 234.12335936758979,
+          "pitch": -2.435360048433306,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-22T06:53:44.463Z",
+          "reviewedAt": "2026-12-22"
+        },
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDRfdkdqZEE.",
+          "imageDate": "2018-08",
+          "lat": 32.201191200671936,
+          "lon": 35.27378610910723,
+          "viewpointId": "n5688825922",
+          "viewpointTitle": "תצפית מהר גריזים",
+          "targetId": "w219722714",
+          "heading": 345.4349819468661,
+          "pitch": 11.97063206625705,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-22T06:53:56.445Z",
+          "reviewedAt": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "view-n2519561835",
+      "viewpointId": "n2519561835",
+      "title": "מצפה יוסף — תל שכם (תל בלאטה) — סיור מהבית",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDhxZHpnM3dF",
+      "imageDate": "2020-07",
+      "lat": 32.20753202517001,
+      "lon": 35.27554910682421,
+      "heading": 52.342421235015536,
+      "pitch": -17.340228514654722,
+      "zoom": 3,
+      "review": "בתצלום יולי 2020 הצילום פונה ממצפה יוסף אל עמק שכם. קצה הסימון מצביע על קטע מקירות האבן באזור החפירה הבהיר בתל בלאטה. מתחם קבר יוסף לא זוהה בוודאות בתצלום.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDhxZHpnM3dF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDhxZHpnM3dF",
+          "imageDate": "2020-07",
+          "lat": 32.20753202517001,
+          "lon": 35.27554910682421,
+          "viewpointId": "n2519561835",
+          "viewpointTitle": "מצפה יוסף",
+          "targetId": "q7951237",
+          "heading": 52.342421235015536,
+          "pitch": -17.340228514654722,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-22T06:57:22.092Z",
+          "reviewedAt": "2026-12-22"
+        }
+      ]
     }
   ]
 }
