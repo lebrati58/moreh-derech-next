@@ -720,6 +720,96 @@
           "reviewedAt": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "view-n2587877200",
+      "viewpointId": "n2587877200",
+      "title": "מצפור עומר — לוח הזיכרון — סיור מהבית",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRpWkRpaEFF",
+      "imageDate": "2016-12",
+      "lat": 31.289980691338194,
+      "lon": 35.24209383058023,
+      "heading": 248.17237581291408,
+      "pitch": -1.833363938718677,
+      "zoom": 2,
+      "review": "בתצלום דצמבר 2016 הסימון מצביע על לוח הזיכרון המשובץ במבנה האבן הזקוף שבקצה הרחבה, מול נוף מדבר יהודה.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDRpWkRpaEFF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRpWkRpaEFF",
+          "imageDate": "2016-12",
+          "lat": 31.289980691338194,
+          "lon": 35.24209383058023,
+          "viewpointId": "n2587877200",
+          "viewpointTitle": "מצפור עומר",
+          "targetId": "n2587877200",
+          "heading": 248.17237581291408,
+          "pitch": -1.833363938718677,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-22T07:06:11.299Z",
+          "reviewedAt": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "view-n9356463601",
+      "viewpointId": "n9356463601",
+      "title": "מצפה השניים — אלפי מנשה — סיור מהבית",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDR5dlNudXdF",
+      "imageDate": "2016-09",
+      "lat": 32.17361059486953,
+      "lon": 35.013584993028445,
+      "heading": 136.85510196522887,
+      "pitch": 8.023611063960153,
+      "zoom": 1,
+      "review": "בתצלום ספטמבר 2016 קצה הסימון מצביע על קורת העץ של סככת המצפה. תחתיה הספסל הארוך הפונה לנוף, לצד רחבת ההנצחה לשחר קיסוס ושגיא ברקוביץ׳.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDR5dlNudXdF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDR5dlNudXdF",
+          "imageDate": "2016-09",
+          "lat": 32.17361059486953,
+          "lon": 35.013584993028445,
+          "viewpointId": "n9356463601",
+          "viewpointTitle": "מצפה השניים",
+          "targetId": "n9356463601",
+          "heading": 136.85510196522887,
+          "pitch": 8.023611063960153,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-22T07:07:12.159Z",
+          "reviewedAt": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "id": "view-n2398403036",
+      "viewpointId": "n2398403036",
+      "title": "מצפה חזי ספיר — רחבת התצפית — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRG1wOXVKVlE.",
+      "imageDate": "2022-02",
+      "lat": 32.142033309366056,
+      "lon": 34.987329632710875,
+      "heading": 271.9749521687328,
+      "pitch": 1.1761690351009861,
+      "zoom": 1,
+      "review": "בתצלום פברואר 2022 הסימון מצביע על קיר האבן של רחבת התצפית, סמוך למדרגות המוליכות לספסל שלצד האורן. מבנה הרחבה תואם לתצלום קק״ל.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRG1wOXVKVlE.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRG1wOXVKVlE.",
+          "imageDate": "2022-02",
+          "lat": 32.142033309366056,
+          "lon": 34.987329632710875,
+          "viewpointId": "n2398403036",
+          "viewpointTitle": "מצפה חזי ספיר",
+          "targetId": "n2398403036",
+          "heading": 271.9749521687328,
+          "pitch": 1.1761690351009861,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-22T07:06:34.196Z",
+          "reviewedAt": "2026-12-22"
+        }
+      ]
     }
   ]
 }
