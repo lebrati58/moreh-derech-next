@@ -2739,3 +2739,13 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données ?
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 23 décembre 2026, 22 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant (recompté dans `public/rtg/places.json` de `origin/main` f907a57).
+- **Recomptes** : `content/rtg/national-coverage.json` compte 102 documents prioritaires, dont 56 avec fiche et 46 sans. Parmi les 46, aucune brochure hébraïque nouvelle : les brochures hébraïques restantes sont écartées ou rattachées à un lieu déjà fait. La carte hébraïque de תל לכיש (`547ee8eb808f`) n'est pas une brochure ; Lachish a déjà sa sélection de guide (lot 8).
+- **Source non lue** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé. Rien vu ni en image ni en texte.
+- **Candidate restante, hors carte, anglais seul** : חמת טבריה (`e37700b9fa58`). Non écrite : des citations anglaises sur un écran hébreu, ce que `CLAUDE.md` interdit ; la décision (a) de Lionel est attendue.
+- **PR #212** toujours `mergeable_state: dirty` avec `main` (tête `a4d050f` avant ce commit). Aucune revue ni commentaire de Lionel depuis le 17 décembre (seuls les bots Vercel et Cloudflare). Non résolu ici : ce sont des données d'autres agents.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données ?
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
