@@ -968,6 +968,94 @@
    "textUrl": "https://www.akko.org.il/route/the-walls-route/",
    "ele": 6,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n989241279",
+   "layer": "views",
+   "name": {
+    "he": "מצפה מואב",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 31.26059,
+   "lon": 35.24222,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": 1968,
+   "period": "israel",
+   "wd": null,
+   "wp": "he:מצפור ערד",
+   "text": "פסל הבטון במצפה מואב שבערד הוא יצירתו של יגאל תומרקין, המשקיפה אל מדבר יהודה וים המלח.",
+   "textSrc": "פורטל התיירות 31 מזרח",
+   "textUrl": "https://www.goarad.co.il/מצפור-מואב-והפסל-של-תומרקין-בערד/",
+   "ele": null,
+   "eleSrc": null
+  },
+  {
+   "id": "n12627912001",
+   "layer": "views",
+   "name": {
+    "he": "מצפור תל קאקון",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.3594,
+   "lon": 34.99533,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "בפסגת תל קאקון שרידי מצודה צלבנית־ממלוכית. קירות האבן והחללים המקורים משמרים את המבנה שהשקיף על מזרח השרון.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/reserve-park/tel-kakun/",
+   "ele": null,
+   "eleSrc": null
+  },
+  {
+   "id": "n2494337273",
+   "layer": "views",
+   "name": {
+    "he": "מצפור ויקר",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.34632,
+   "lon": 34.96565,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "מרפסת התצפית המוצלת של מצפור ויקר ניצבת מעל מאגר משמר השרון. המבנה נבנה בתרומתם של לארי וטובה ויקר.",
+   "textSrc": "קרן קימת לישראל",
+   "textUrl": "https://www.kkl.org.il/birding_articles/saknahim_kol_kore_1711/",
+   "ele": null,
+   "eleSrc": null
+  },
+  {
+   "id": "n8311759417",
+   "layer": "views",
+   "name": {
+    "he": "מצפה הדר",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.24084,
+   "lon": 35.03876,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": 2017,
+   "period": "israel",
+   "wd": "Q114529445",
+   "wp": "he:מצפה הדר",
+   "text": "מצפה הדר ליד סלעית מנציח את הדר גולדין. ברחבת התצפית שני שלטי פנורמה קוליים המתארים את הנוף ואת תחנות חייו.",
+   "textSrc": "המועצה המקומית כוכב יאיר צור יגאל",
+   "textUrl": "https://www.kyair.org.il/מסלולי-טיול/",
+   "ele": null,
+   "eleSrc": null
   }
  ]
 }
