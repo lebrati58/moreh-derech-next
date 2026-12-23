@@ -4849,12 +4849,12 @@
     },
     {
       "viewpointId": "n8311759417",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 6,
       "plannedDate": "2026-12-19",
       "reviewedAt": "2026-12-23",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "editor-image-click",
         "radiusMeters": 100,
         "queryLat": 32.24084,
         "queryLon": 35.03876,
@@ -4864,8 +4864,16 @@
         "lon": 35.03876311323958,
         "offsetMetersApprox": 3,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRHFoZV9GcXdF",
-        "note_he": "נמצאה תמונה. נקודת המבט וזיהוי מבנים דורשים בדיקה חזותית."
-      }
+        "note_he": "בתצלום אוקטובר 2019 הסימון מצביע על לוח הפנורמה המותקן במעקה רחבת מצפה הדר. הלוח מציג את תוואי הנוף הנצפה מהרחבה.",
+        "visualIdentification": "confirmed",
+        "targetIds": [
+          "n8311759417"
+        ],
+        "references": [
+          "https://www.kyair.org.il/מסלולי-טיול/"
+        ]
+      },
+      "tourId": "view-n8311759417"
     },
     {
       "viewpointId": "n4736566861",
@@ -4904,7 +4912,8 @@
         "lon": 34.64673113113974,
         "offsetMetersApprox": 12,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ3hncW45S2c.",
-        "note_he": "נמצאה תמונה. נקודת המבט וזיהוי מבנים דורשים בדיקה חזותית."
+        "note_he": "נראים עמודי סככה, ספסל, בנייני העיר והנמל. לא נקבע זיהוי מדויק של בניין מרוחק לסימון.",
+        "visualIdentification": "partial"
       }
     },
     {
@@ -4929,12 +4938,12 @@
     },
     {
       "viewpointId": "n989241279",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 6,
       "plannedDate": "2026-12-19",
       "reviewedAt": "2026-12-23",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "editor-image-click",
         "radiusMeters": 100,
         "queryLat": 31.26059,
         "queryLon": 35.24222,
@@ -4944,8 +4953,16 @@
         "lon": 35.24211696536759,
         "offsetMetersApprox": 11,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDQ4N1hEZEE.",
-        "note_he": "נמצאה תמונה. נקודת המבט וזיהוי מבנים דורשים בדיקה חזותית."
-      }
+        "note_he": "בתצלום נובמבר 2018 הסימון מצביע על החלק האנכי הלבן של פסל תומרקין, מעבר לשביל היורד מהמצפה.",
+        "visualIdentification": "confirmed",
+        "targetIds": [
+          "n989241279"
+        ],
+        "references": [
+          "https://www.goarad.co.il/מצפור-מואב-והפסל-של-תומרקין-בערד/"
+        ]
+      },
+      "tourId": "view-n989241279"
     },
     {
       "viewpointId": "n13713262101",
@@ -5702,12 +5719,12 @@
     },
     {
       "viewpointId": "n2494337273",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 7,
       "plannedDate": "2026-12-20",
       "reviewedAt": "2026-12-23",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "editor-image-click",
         "radiusMeters": 100,
         "queryLat": 32.34632,
         "queryLon": 34.96565,
@@ -5717,17 +5734,25 @@
         "lon": 34.96568301906674,
         "offsetMetersApprox": 5,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRHF5OTIxandF",
-        "note_he": "נמצאה תמונה. נקודת המבט וזיהוי מבנים דורשים בדיקה חזותית."
-      }
+        "note_he": "בתצלום ספטמבר 2015 הסימון מצביע על העמוד התומך בקירוי המרפסת של מצפור ויקר. נראים קורות הצללה, רצפת עץ ומעקה מתכת.",
+        "visualIdentification": "confirmed",
+        "targetIds": [
+          "n2494337273"
+        ],
+        "references": [
+          "https://www.kkl.org.il/birding_articles/saknahim_kol_kore_1711/"
+        ]
+      },
+      "tourId": "view-n2494337273"
     },
     {
       "viewpointId": "n12627912001",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 7,
       "plannedDate": "2026-12-20",
       "reviewedAt": "2026-12-23",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "editor-image-click",
         "radiusMeters": 100,
         "queryLat": 32.3594,
         "queryLon": 34.99533,
@@ -5737,8 +5762,16 @@
         "lon": 34.9952775326931,
         "offsetMetersApprox": 6,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ2M5LVBqV0E.",
-        "note_he": "נמצאה תמונה. נקודת המבט וזיהוי מבנים דורשים בדיקה חזותית."
-      }
+        "note_he": "בתצלום אפריל 2020 הסימון מצביע על אבן בקיר המרוחק של המצודה, מאחורי הקירות שבחזית. נראים נדבכי אבן ופתחים במבנה.",
+        "visualIdentification": "confirmed",
+        "targetIds": [
+          "n12627912001"
+        ],
+        "references": [
+          "https://www.parks.org.il/reserve-park/tel-kakun/"
+        ]
+      },
+      "tourId": "view-n12627912001"
     },
     {
       "viewpointId": "n4643782677",
@@ -5802,7 +5835,8 @@
         "lon": 34.562078236841735,
         "offsetMetersApprox": 1,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRFNycWVUalFF",
-        "note_he": "נמצאה תמונה. נקודת המבט וזיהוי מבנים דורשים בדיקה חזותית."
+        "note_he": "נבדקו המבטים סביב הסככה ובסביבת המאגר. חלילי הרוח לא זוהו בוודאות בתמונה.",
+        "visualIdentification": "partial"
       }
     },
     {
