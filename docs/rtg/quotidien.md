@@ -2707,3 +2707,14 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données ?
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 23 décembre 2026, 8 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant (`public/rtg/places.json` de `origin/main` f3f7d67).
+- **Recomptes sur `origin/main` (f3f7d67)** : `content/rtg/national-coverage.json` compte 102 documents prioritaires, dont 56 avec fiche et 46 sans. Les brochures sans fiche sont des éditions en anglais, en arabe, en italien, en russe ou en français, des cartes, ou des brochures hébraïques déjà rattachées à un lieu fait (אפולוניה, בית גוברין, כורזים, תל חצור) ou écartées (בטיחה, אבטח, plan de חורשת טל).
+- **Seule candidate restante** : חמת טבריה (`e37700b9fa58`), brochure en anglais seul, hors carte. Non écrite : la décision de Lionel (question a) est attendue.
+- **Source non lue** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé. Rien vu ni en image ni en texte.
+- **PR #212 toujours en conflit avec `main`** (`mergeable_state: dirty`). Aucune réponse de Lionel dans la PR. Non résolu ici : ce sont des données d'autres agents, et la résolution attend son feu vert (question c).
+- Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données ?
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
