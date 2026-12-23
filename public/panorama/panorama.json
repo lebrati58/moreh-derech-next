@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T07:03:24.048Z",
+ "generatedAt": "2026-12-23T06:56:43.827Z",
  "demo": true,
  "method": "Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.",
  "license": "© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)",
@@ -947,6 +947,94 @@
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
+   "id": "n989241279",
+   "layer": "views",
+   "name": {
+    "he": "מצפה מואב",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 31.26059,
+   "lon": 35.24222,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": 1968,
+   "period": "israel",
+   "wd": null,
+   "wp": "he:מצפור ערד",
+   "text": "פסל הבטון במצפה מואב שבערד הוא יצירתו של יגאל תומרקין, המשקיפה אל מדבר יהודה וים המלח.",
+   "textSrc": "פורטל התיירות 31 מזרח",
+   "textUrl": "https://www.goarad.co.il/מצפור-מואב-והפסל-של-תומרקין-בערד/",
+   "ele": 551,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n12627912001",
+   "layer": "views",
+   "name": {
+    "he": "מצפור תל קאקון",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.3594,
+   "lon": 34.99533,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "בפסגת תל קאקון שרידי מצודה צלבנית־ממלוכית. קירות האבן והחללים המקורים משמרים את המבנה שהשקיף על מזרח השרון.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/reserve-park/tel-kakun/",
+   "ele": 48,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n2494337273",
+   "layer": "views",
+   "name": {
+    "he": "מצפור ויקר",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.34632,
+   "lon": 34.96565,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "מרפסת התצפית המוצלת של מצפור ויקר ניצבת מעל מאגר משמר השרון. המבנה נבנה בתרומתם של לארי וטובה ויקר.",
+   "textSrc": "קרן קימת לישראל",
+   "textUrl": "https://www.kkl.org.il/birding_articles/saknahim_kol_kore_1711/",
+   "ele": 25,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n8311759417",
+   "layer": "views",
+   "name": {
+    "he": "מצפה הדר",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.24084,
+   "lon": 35.03876,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": 2017,
+   "period": "israel",
+   "wd": "Q114529445",
+   "wp": "he:מצפה הדר",
+   "text": "מצפה הדר ליד סלעית מנציח את הדר גולדין. ברחבת התצפית שני שלטי פנורמה קוליים המתארים את הנוף ואת תחנות חייו.",
+   "textSrc": "המועצה המקומית כוכב יאיר צור יגאל",
+   "textUrl": "https://www.kyair.org.il/מסלולי-טיול/",
+   "ele": 257,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
    "id": "w816172806",
    "layer": "osm",
    "name": {
@@ -968,94 +1056,6 @@
    "textUrl": "https://www.akko.org.il/route/the-walls-route/",
    "ele": 6,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
-  },
-  {
-   "id": "n989241279",
-   "layer": "views",
-   "name": {
-    "he": "מצפה מואב",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 31.26059,
-   "lon": 35.24222,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": 1968,
-   "period": "israel",
-   "wd": null,
-   "wp": "he:מצפור ערד",
-   "text": "פסל הבטון במצפה מואב שבערד הוא יצירתו של יגאל תומרקין, המשקיפה אל מדבר יהודה וים המלח.",
-   "textSrc": "פורטל התיירות 31 מזרח",
-   "textUrl": "https://www.goarad.co.il/מצפור-מואב-והפסל-של-תומרקין-בערד/",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "n12627912001",
-   "layer": "views",
-   "name": {
-    "he": "מצפור תל קאקון",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 32.3594,
-   "lon": 34.99533,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "בפסגת תל קאקון שרידי מצודה צלבנית־ממלוכית. קירות האבן והחללים המקורים משמרים את המבנה שהשקיף על מזרח השרון.",
-   "textSrc": "רשות הטבע והגנים",
-   "textUrl": "https://www.parks.org.il/reserve-park/tel-kakun/",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "n2494337273",
-   "layer": "views",
-   "name": {
-    "he": "מצפור ויקר",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 32.34632,
-   "lon": 34.96565,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "מרפסת התצפית המוצלת של מצפור ויקר ניצבת מעל מאגר משמר השרון. המבנה נבנה בתרומתם של לארי וטובה ויקר.",
-   "textSrc": "קרן קימת לישראל",
-   "textUrl": "https://www.kkl.org.il/birding_articles/saknahim_kol_kore_1711/",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "n8311759417",
-   "layer": "views",
-   "name": {
-    "he": "מצפה הדר",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 32.24084,
-   "lon": 35.03876,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": 2017,
-   "period": "israel",
-   "wd": "Q114529445",
-   "wp": "he:מצפה הדר",
-   "text": "מצפה הדר ליד סלעית מנציח את הדר גולדין. ברחבת התצפית שני שלטי פנורמה קוליים המתארים את הנוף ואת תחנות חייו.",
-   "textSrc": "המועצה המקומית כוכב יאיר צור יגאל",
-   "textUrl": "https://www.kyair.org.il/מסלולי-טיול/",
-   "ele": null,
-   "eleSrc": null
   }
  ]
 }
