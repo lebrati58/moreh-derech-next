@@ -2759,3 +2759,14 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **PR #212** toujours `mergeable: false` (`dirty`) avec `main`. Non résolu ici : ce sont des données d'autres agents.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données ?
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 24 décembre 2026, 8 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant (recompté dans `public/rtg/places.json` de `origin/main` e54b883).
+- **Recomptes** (pas de mémoire) : `content/rtg/national-coverage.json` compte 102 documents prioritaires, dont 56 avec fiche et 46 sans (33 brochures, 13 cartes). Parmi les 46, aucune brochure hébraïque nouvelle.
+- **Candidats restants, hors carte, anglais seul** : חמת טבריה (`e37700b9fa58`, brochure anglaise seule) et **גמלא** (`5f3dda0a6f30`, « Gamla brochure דפדפת גמלא באנגלית », sans fiche propre : Gamla n'est citée que dans la fiche de יער יהודיה). Gamla n'était pas relevée dans les passages précédents : ajoutée ici. Rien n'est écrit sans la décision (a) de Lionel.
+- **Découverte : les fiches de la PR #212 sont déjà sur `main`.** Les 35 fichiers `content/rtg/facts/*.json` cités dans ce journal existent sur `origin/main` (e54b883), et `public/rtg/sites.json` de `main` liste 56 sites, dont korazim. Ils y sont entrés par le commit `6ce75b6` (« data(panorama) … »), qui n'est pas de cette tâche. La fusion de la PR n'ajouterait donc plus de fiche, seulement le journal et le SUIVI. À prendre en compte avant « yallah ».
+- **Conflit** : la PR #212 reste en conflit avec `main`, désormais sur `public/antiq/antiq.json`, `public/graves/graves.json`, `public/graves/wiki-template.json` et `public/panorama/panorama.json` (fichiers de données d'autres agents). Non résolu ici.
+- **Source non lue** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé. Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
