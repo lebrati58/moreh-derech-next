@@ -2793,3 +2793,14 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 24 décembre 2026, 19 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant (recompté dans `public/rtg/places.json` de `origin/main` 4c65a4c).
+- **Recomptes** (pas de mémoire) : `content/rtg/national-coverage.json` compte 102 documents prioritaires, dont 56 avec fiche et 46 sans. Les 46 sans fiche : 33 brochures, 13 cartes. Parmi elles, les seuls documents avec un titre hébreu non marqué d'une autre langue (אפולוניה, בית גוברין, בטיחה, אבטח) ont déjà été lus ou rattachés à un lieu déjà fait : rien de nouveau.
+- **Candidats restants, hors carte, en anglais seul** : חמת טבריה (`e37700b9fa58`) et גמלא (`5f3dda0a6f30`). Non écrits : la décision (a) de Lionel est toujours attendue, et une fiche hébraïque avec des citations anglaises contreviendrait à la règle « jamais deux langues sur un même écran ».
+- **Source non lue** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé. Rien vu ni en image ni en texte.
+- **PR #212** : toujours `mergeable: false` (`dirty`), tête `ad166f9`. Aucun commentaire de Lionel (seuls les bots Vercel et Cloudflare, 17 décembre). Non résolu ici : ce sont des données d'autres agents.
+- Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
