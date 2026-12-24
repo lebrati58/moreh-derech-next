@@ -930,6 +930,156 @@
           "reviewedAt": "2026-12-23"
         }
       ]
+    },
+    {
+      "id": "view-n5155619059",
+      "viewpointId": "n5155619059",
+      "title": "ארובות תחנת הכוח אורות רבין — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ2tvYy1KZHc.",
+      "imageDate": "2019-06",
+      "lat": 32.464742679485056,
+      "lon": 34.89730983405942,
+      "heading": 303.8421584767807,
+      "pitch": 10.671190143279595,
+      "zoom": 1,
+      "review": "בתצלום יוני 2019 הסימון מצביע על גוף הבטון של הארובה הגבוהה השלישית משמאל בקבוצת ארבע הארובות הנראות. מבני התחנה נראים למרגלותיה. לא נקבע מספר יחידת הייצור.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ2tvYy1KZHc.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ2tvYy1KZHc.",
+          "imageDate": "2019-06",
+          "lat": 32.464742679485056,
+          "lon": 34.89730983405942,
+          "viewpointId": "n5155619059",
+          "viewpointTitle": "תצפית תחנות הכח אורות רבין",
+          "targetId": "n5155619059",
+          "heading": 303.8421584767807,
+          "pitch": 10.671190143279595,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-24T06:28:09.892Z",
+          "reviewedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "view-n674647942",
+      "viewpointId": "n674647942",
+      "title": "מגדל התצפית בהר ברקן — סיור מהבית",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJREU3N2FCMXdF",
+      "imageDate": "2016-06",
+      "lat": 32.510183120836025,
+      "lon": 35.408293135087945,
+      "heading": 271.55498229318346,
+      "pitch": 9.001814631438497,
+      "zoom": 1,
+      "review": "בתצלום יוני 2016 הסימון מצביע על קורת המתכת בצד השמאלי של שלד מגדל התצפית, ליד גרם המדרגות. תפר צילום ופגם בתמונה מסתירים חלק מצדו הימני של המגדל. המבנה המסומן הוא זה שנראה בתצלום הישן.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJREU3N2FCMXdF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJREU3N2FCMXdF",
+          "imageDate": "2016-06",
+          "lat": 32.510183120836025,
+          "lon": 35.408293135087945,
+          "viewpointId": "n674647942",
+          "viewpointTitle": "מצפור הר ברקן",
+          "targetId": "n674647942",
+          "heading": 271.55498229318346,
+          "pitch": 9.001814631438497,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-24T06:28:30.152Z",
+          "reviewedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "view-n10767101405",
+      "viewpointId": "n10767101405",
+      "title": "מצבו של האדם — עזרא אוריון — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ0d4cnluV3c.",
+      "imageDate": "2021-10",
+      "lat": 31.04535659583583,
+      "lon": 35.367175879320165,
+      "heading": 343.3793411456673,
+      "pitch": 5.853999880941825,
+      "zoom": 2,
+      "review": "בתצלום אוקטובר 2021 הסימון מצביע על גוף הפלדה האנכי של פסל ״מצבו של האדם״ מאת עזרא אוריון, מעל האדנים הנפרשים למרגלותיו. ראש הפסל מטושטש בתמונה והסימון נמצא על החלק הברור שמתחתיו.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ0d4cnluV3c.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ0d4cnluV3c.",
+          "imageDate": "2021-10",
+          "lat": 31.04535659583583,
+          "lon": 35.367175879320165,
+          "viewpointId": "n10767101405",
+          "viewpointTitle": "מצפור מפעלי ים המלח",
+          "targetId": "n10767101405",
+          "heading": 343.3793411456673,
+          "pitch": 5.853999880941825,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-24T06:29:12.956Z",
+          "reviewedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "view-n4473373462",
+      "viewpointId": "n4473373462",
+      "title": "הפרגולה במצפור דובי וערן שמיר — סיור מהבית",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRfcG5Ra2dF",
+      "imageDate": "2018-01",
+      "lat": 32.46379233461876,
+      "lon": 35.430650892983216,
+      "heading": 14.145255978713408,
+      "pitch": 16.32929163331589,
+      "zoom": 1,
+      "review": "בתצלום ינואר 2018 הסימון מצביע על קורת העץ הקדמית של הפרגולה במצפור דובי וערן שמיר. רואים גם עמודי עץ, קירוי רשת והנוף שמעבר למצפור.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDRfcG5Ra2dF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRfcG5Ra2dF",
+          "imageDate": "2018-01",
+          "lat": 32.46379233461876,
+          "lon": 35.430650892983216,
+          "viewpointId": "n4473373462",
+          "viewpointTitle": "מצפור דובי וערן שמיר",
+          "targetId": "n4473373462",
+          "heading": 14.145255978713408,
+          "pitch": 16.32929163331589,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-24T06:29:41.886Z",
+          "reviewedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "view-n3186808582",
+      "viewpointId": "n3186808582",
+      "title": "מרפסת מצפור ויניה כהן — סיור מהבית",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDAzNy02X3dF",
+      "imageDate": "2019-10",
+      "lat": 32.52330319134515,
+      "lon": 35.38768659160011,
+      "heading": 239.495685379777,
+      "pitch": -21.149746508704272,
+      "zoom": 1,
+      "review": "בתצלום אוקטובר 2019 הסימון מצביע על אבן בקיר התמך של מרפסת מצפור ויניה כהן, מתחת למעקה המתכת הירוק. מבנה המרפסת, המעקה ועצי האורן הושוו גם לצילום המצפור באתר קק״ל.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDAzNy02X3dF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDAzNy02X3dF",
+          "imageDate": "2019-10",
+          "lat": 32.52330319134515,
+          "lon": 35.38768659160011,
+          "viewpointId": "n3186808582",
+          "viewpointTitle": "מצפה ויניה",
+          "targetId": "n3186808582",
+          "heading": 239.495685379777,
+          "pitch": -21.149746508704272,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-24T06:30:07.954Z",
+          "reviewedAt": "2026-12-24"
+        }
+      ]
     }
   ]
 }
