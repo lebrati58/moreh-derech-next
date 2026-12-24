@@ -6129,7 +6129,7 @@
         "lon": 35.430650892983216,
         "offsetMetersApprox": 10,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDRfcG5Ra2dF",
-        "note_he": "בתצלום ינואר 2018 הסימון מצביע על קורת העץ הקדמית של הפרגולה במצפור דובי וערן שמיר. רואים גם עמודי עץ, קירוי רשת והנוף שמעבר למצפור.",
+        "note_he": "בתצלום ינואר 2018 הסימון מצביע על עמוד העץ הקדמי הימני של הפרגולה במצפור דובי וערן שמיר, מתחת לקורת הקירוי. העוגן הוצב מחדש לאחר שבדיקת הפריסה הראתה סטייה קטנה בסימון הקורה הדקה.",
         "visualIdentification": "confirmed",
         "anchors": 1,
         "targetIds": [
@@ -6139,7 +6139,8 @@
           "https://www.izkor.gov.il/monument/en_937c5f089b34e162ad9e9189f5fe39b2/"
         ],
         "visualReviewedAt": "2026-12-24",
-        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n4473373462"
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n4473373462",
+        "correctionAt": "2026-12-24"
       },
       "tourId": "view-n4473373462"
     },
