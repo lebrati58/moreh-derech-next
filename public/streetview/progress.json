@@ -6114,12 +6114,12 @@
     },
     {
       "viewpointId": "n4473373462",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 8,
       "plannedDate": "2026-12-21",
       "reviewedAt": "2026-12-24",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMeters": 100,
         "queryLat": 32.4638,
         "queryLon": 35.43055,
@@ -6129,8 +6129,19 @@
         "lon": 35.430650892983216,
         "offsetMetersApprox": 10,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDRfcG5Ra2dF",
-        "note_he": "נמצאה תמונה בחיפוש הקרבה. נדרשים אימות נקודת הצילום, זיהוי המבנים וסימון מדויק בתמונה לפני פרסום סיור."
-      }
+        "note_he": "בתצלום ינואר 2018 הסימון מצביע על קורת העץ הקדמית של הפרגולה במצפור דובי וערן שמיר. רואים גם עמודי עץ, קירוי רשת והנוף שמעבר למצפור.",
+        "visualIdentification": "confirmed",
+        "anchors": 1,
+        "targetIds": [
+          "n4473373462"
+        ],
+        "references": [
+          "https://www.izkor.gov.il/monument/en_937c5f089b34e162ad9e9189f5fe39b2/"
+        ],
+        "visualReviewedAt": "2026-12-24",
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n4473373462"
+      },
+      "tourId": "view-n4473373462"
     },
     {
       "viewpointId": "n12392549578",
@@ -6349,12 +6360,12 @@
     },
     {
       "viewpointId": "n10767101405",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 8,
       "plannedDate": "2026-12-21",
       "reviewedAt": "2026-12-24",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMeters": 100,
         "queryLat": 31.04531,
         "queryLon": 35.36728,
@@ -6364,8 +6375,19 @@
         "lon": 35.367175879320165,
         "offsetMetersApprox": 11,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ0d4cnluV3c.",
-        "note_he": "נמצאה תמונה בחיפוש הקרבה. נדרשים אימות נקודת הצילום, זיהוי המבנים וסימון מדויק בתמונה לפני פרסום סיור."
-      }
+        "note_he": "בתצלום אוקטובר 2021 הסימון מצביע על גוף הפלדה האנכי של פסל ״מצבו של האדם״ מאת עזרא אוריון, מעל האדנים הנפרשים למרגלותיו. ראש הפסל מטושטש בתמונה והסימון נמצא על החלק הברור שמתחתיו.",
+        "visualIdentification": "confirmed",
+        "anchors": 1,
+        "targetIds": [
+          "n10767101405"
+        ],
+        "references": [
+          "https://ezraorion.org/ביוגרפיה/"
+        ],
+        "visualReviewedAt": "2026-12-24",
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n10767101405"
+      },
+      "tourId": "view-n10767101405"
     },
     {
       "viewpointId": "n5422345121",
@@ -6426,12 +6448,12 @@
     },
     {
       "viewpointId": "n674647942",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 8,
       "plannedDate": "2026-12-21",
       "reviewedAt": "2026-12-24",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMeters": 100,
         "queryLat": 32.51015,
         "queryLon": 35.40828,
@@ -6441,17 +6463,28 @@
         "lon": 35.408293135087945,
         "offsetMetersApprox": 4,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJREU3N2FCMXdF",
-        "note_he": "נמצאה תמונה בחיפוש הקרבה. נדרשים אימות נקודת הצילום, זיהוי המבנים וסימון מדויק בתמונה לפני פרסום סיור."
-      }
+        "note_he": "בתצלום יוני 2016 הסימון מצביע על קורת המתכת בצד השמאלי של שלד מגדל התצפית, ליד גרם המדרגות. תפר צילום ופגם בתמונה מסתירים חלק מצדו הימני של המגדל. המבנה המסומן הוא זה שנראה בתצלום הישן.",
+        "visualIdentification": "confirmed",
+        "anchors": 1,
+        "targetIds": [
+          "n674647942"
+        ],
+        "references": [
+          "https://www.kkl.org.il/files/accessible-5/kkl-watchtowers-seker-north.pdf#page=165"
+        ],
+        "visualReviewedAt": "2026-12-24",
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n674647942"
+      },
+      "tourId": "view-n674647942"
     },
     {
       "viewpointId": "n5155619059",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 8,
       "plannedDate": "2026-12-21",
       "reviewedAt": "2026-12-24",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMeters": 100,
         "queryLat": 32.46464,
         "queryLon": 34.89735,
@@ -6461,8 +6494,19 @@
         "lon": 34.89730983405942,
         "offsetMetersApprox": 12,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ2tvYy1KZHc.",
-        "note_he": "נמצאה תמונה בחיפוש הקרבה. נדרשים אימות נקודת הצילום, זיהוי המבנים וסימון מדויק בתמונה לפני פרסום סיור."
-      }
+        "note_he": "בתצלום יוני 2019 הסימון מצביע על גוף הבטון של הארובה הגבוהה השלישית משמאל בקבוצת ארבע הארובות הנראות. מבני התחנה נראים למרגלותיה. לא נקבע מספר יחידת הייצור.",
+        "visualIdentification": "confirmed",
+        "anchors": 1,
+        "targetIds": [
+          "n5155619059"
+        ],
+        "references": [
+          "https://www.iec.co.il/content/community/imagelistpages/visitorscenters"
+        ],
+        "visualReviewedAt": "2026-12-24",
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n5155619059"
+      },
+      "tourId": "view-n5155619059"
     },
     {
       "viewpointId": "w375687085",
@@ -6531,12 +6575,12 @@
     },
     {
       "viewpointId": "n3186808582",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 8,
       "plannedDate": "2026-12-21",
       "reviewedAt": "2026-12-24",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMeters": 100,
         "queryLat": 32.5231,
         "queryLon": 35.38756,
@@ -6546,8 +6590,20 @@
         "lon": 35.38768659160011,
         "offsetMetersApprox": 26,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDAzNy02X3dF",
-        "note_he": "נמצאה תמונה בחיפוש הקרבה. נדרשים אימות נקודת הצילום, זיהוי המבנים וסימון מדויק בתמונה לפני פרסום סיור."
-      }
+        "note_he": "בתצלום אוקטובר 2019 הסימון מצביע על אבן בקיר התמך של מרפסת מצפור ויניה כהן, מתחת למעקה המתכת הירוק. מבנה המרפסת, המעקה ועצי האורן הושוו גם לצילום המצפור באתר קק״ל.",
+        "visualIdentification": "confirmed",
+        "anchors": 1,
+        "targetIds": [
+          "n3186808582"
+        ],
+        "references": [
+          "https://www.kkl.org.il/travel/scenic_lookout_vinya/",
+          "https://www.kkl.org.il/travel/files/Travel_And_Leisure/scenic-lookouts/scenic-lookouts-north/viniya839x458.jpg"
+        ],
+        "visualReviewedAt": "2026-12-24",
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n3186808582"
+      },
+      "tourId": "view-n3186808582"
     },
     {
       "viewpointId": "n808385861",
