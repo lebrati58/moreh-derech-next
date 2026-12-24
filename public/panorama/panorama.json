@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T06:56:43.827Z",
+ "generatedAt": "2026-12-24T06:24:22.994Z",
  "demo": true,
  "method": "Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.",
  "license": "© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)",
@@ -1035,29 +1035,6 @@
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
-   "id": "w816172806",
-   "layer": "osm",
-   "name": {
-    "he": "מגדלור עכו",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 32.91932,
-   "lon": 35.06643,
-   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": "Q2891457",
-   "wp": "he:מגדלור עכו",
-   "geoUrl": "https://www.openstreetmap.org/way/816172806",
-   "text": "המגדלור מסמן לספינות את הפינה הדרום־מערבית של עכו העתיקה. בתמונה נראים הגוף הצבוע שחור ולבן ותא האור בראשו.",
-   "textSrc": "החברה לפיתוח עכו העתיקה",
-   "textUrl": "https://www.akko.org.il/route/the-walls-route/",
-   "ele": 6,
-   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
-  },
-  {
    "id": "n10767101405",
    "layer": "views",
    "name": {
@@ -1077,8 +1054,8 @@
    "textSrc": "אתר מורשת עזרא אוריון",
    "textUrl": "https://ezraorion.org/ביוגרפיה/",
    "imageLabelHe": "מצבו של האדם — עזרא אוריון",
-   "ele": null,
-   "eleSrc": null
+   "ele": -330,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
    "id": "n674647942",
@@ -1100,8 +1077,8 @@
    "textSrc": "קרן קימת לישראל — סקר מגדלי תצפית, מרחב צפון",
    "textUrl": "https://www.kkl.org.il/files/accessible-5/kkl-watchtowers-seker-north.pdf#page=165",
    "imageLabelHe": "מגדל התצפית בהר ברקן",
-   "ele": null,
-   "eleSrc": null
+   "ele": 495,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
    "id": "n5155619059",
@@ -1123,8 +1100,8 @@
    "textSrc": "חברת החשמל לישראל",
    "textUrl": "https://www.iec.co.il/content/community/imagelistpages/visitorscenters",
    "imageLabelHe": "ארובות תחנת הכוח אורות רבין",
-   "ele": null,
-   "eleSrc": null
+   "ele": 29,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
    "id": "n4473373462",
@@ -1146,8 +1123,8 @@
    "textSrc": "יזכור — משרד הביטחון",
    "textUrl": "https://www.izkor.gov.il/monument/en_937c5f089b34e162ad9e9189f5fe39b2/",
    "imageLabelHe": "הפרגולה במצפור דובי וערן שמיר",
-   "ele": null,
-   "eleSrc": null
+   "ele": 409,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
    "id": "n3186808582",
@@ -1169,8 +1146,31 @@
    "textSrc": "קרן קימת לישראל",
    "textUrl": "https://www.kkl.org.il/travel/scenic_lookout_vinya/",
    "imageLabelHe": "מרפסת מצפור ויניה כהן",
-   "ele": null,
-   "eleSrc": null
+   "ele": 275,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "w816172806",
+   "layer": "osm",
+   "name": {
+    "he": "מגדלור עכו",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.91932,
+   "lon": 35.06643,
+   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q2891457",
+   "wp": "he:מגדלור עכו",
+   "geoUrl": "https://www.openstreetmap.org/way/816172806",
+   "text": "המגדלור מסמן לספינות את הפינה הדרום־מערבית של עכו העתיקה. בתמונה נראים הגוף הצבוע שחור ולבן ותא האור בראשו.",
+   "textSrc": "החברה לפיתוח עכו העתיקה",
+   "textUrl": "https://www.akko.org.il/route/the-walls-route/",
+   "ele": 6,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   }
  ]
 }
