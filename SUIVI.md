@@ -1341,3 +1341,6 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Aucune fiche écrite : carte épuisée (50 lieux, 30 avec fiche, 20 écartés), seule candidate חמת טבריה (anglais seul) en attente de la décision de Lionel. PR #212 toujours en conflit avec `main`. Détail : `docs/rtg/quotidien.md`.
 ### 23 décembre 2026 (22 h 23, programmé) — 🌿 RTG quotidien : aucune fiche (branche `claude/rtg-quotidien`, PR #212)
 - Aucune fiche écrite : carte épuisée (50 lieux, 30 avec fiche, 20 écartés), seule candidate חמת טבריה (anglais seul) en attente de la décision de Lionel. PR #212 toujours en conflit avec `main`. Détail : `docs/rtg/quotidien.md`.
+
+### 24 décembre 2026 (5 h 23, programmé) — 🌿 RTG quotidien : aucune fiche (branche `claude/rtg-quotidien`, PR #212)
+- Aucune fiche écrite : carte épuisée (50 lieux, 30 avec fiche, 20 écartés), seule candidate חמת טבריה (anglais seul) en attente de la décision de Lionel. PR #212 toujours en conflit avec `main`. Détail : `docs/rtg/quotidien.md`.
