@@ -1347,3 +1347,6 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 
 ### 24 décembre 2026 (8 h 23, programmé) — 🌿 RTG quotidien : aucune fiche (branche `claude/rtg-quotidien`, PR #212)
 - Aucune fiche écrite : carte épuisée (50 lieux, 30 avec fiche, 20 écartés). Candidats anglais seuls : חמת טבריה et גמלא (la seconde était oubliée). Les fiches de la PR sont déjà sur `main` (commit `6ce75b6`) ; PR #212 toujours en conflit (données antiq, graves, panorama). Attente des 3 décisions de Lionel. Détail : `docs/rtg/quotidien.md`.
+
+### 24 décembre 2026 (11 h 23, programmé) — 🌿 RTG quotidien : aucune fiche (branche `claude/rtg-quotidien`, PR #212)
+- Aucune fiche écrite : carte épuisée (50 lieux, 30 avec fiche, 20 écartés). Candidats anglais seuls : חמת טבריה et גמלא, en attente de la décision de Lionel. Aucune réponse de Lionel sur la PR #212 ni sur l'issue #80. Détail : `docs/rtg/quotidien.md`.

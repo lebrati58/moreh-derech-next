@@ -2770,3 +2770,15 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - **Source non lue** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé. Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 24 décembre 2026, 11 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte épuisée : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant (recompté dans `public/rtg/places.json` de `origin/main` e54b883).
+- **Recomptes** (pas de mémoire) : `content/rtg/national-coverage.json` compte 102 documents prioritaires, dont 56 avec fiche et 46 sans. Aucune brochure en hébreu nouvelle.
+- **Candidates restantes, hors carte, en anglais seul** : חמת טבריה (`e37700b9fa58`) et גמלא (`5f3dda0a6f30`). Non écrites : la décision (a) de Lionel est toujours attendue, et une fiche hébraïque avec des citations anglaises contreviendrait à la règle « jamais deux langues sur un même écran ».
+- **Pas de réponse de Lionel** : ni sur la PR #212 (derniers commentaires : bots Vercel et Cloudflare, 17 décembre), ni sur l'issue #80.
+- **Source non lue** : aucune nouvelle tentative d'accès à un PDF, aucun workflow `rtg-text-out` lancé. Aucune page vue, ni en image ni en texte.
+- **PR #212** : toujours ouverte. GitHub n'a pas encore calculé son état de fusion à ce passage ; le conflit avec `main` (fichiers de données d'autres agents) avait été relevé aux passages précédents. Non résolu ici.
+- Aucun code ni fichier public RTG modifié, aucun test רט״ג relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
