@@ -9,6 +9,8 @@ let tourPromise=null;
 let targets=[],selected=null,opening=false,shown=true,editing=false,request=0,oldFocus;
 let authFailed=false,previousAuthFailure,authFailureHandler;
 const q=s=>root.querySelector(s);
+// Image labels identify the depicted structure while map names stay canonical.
+const targetLabel=t=>t.imageLabelHe||t.name.he;
 
 function loadTours(){
   if(tourData)return Promise.resolve(tourData);
@@ -19,7 +21,7 @@ async function renderReadyMenu(){
   const holder=document.getElementById('svReady');if(!holder)return;
   try{
     const data=await loadTours();
-    const progress=await fetch('streetview/progress.json?v=5').then(r=>r.ok?r.json():null).catch(()=>null);
+    const progress=await fetch('streetview/progress.json?v=6').then(r=>r.ok?r.json():null).catch(()=>null);
     holder.replaceChildren();
     const count=document.createElement('span');count.className='sv-ready-count';
     count.textContent=(data.tours.length===1?'סיור אחד מוכן מהבית':data.tours.length+' סיורים מוכנים מהבית')+(progress?.items?.length?' מתוך '+progress.items.length+' תצפיות':'');holder.append(count);
@@ -66,7 +68,7 @@ function build() {
   root.addEventListener('cancel',e=>{e.preventDefault();close();});
   q('.sv-edit select').onchange=e=>{selected=targets.find(t=>t.id===e.target.value);};
   q('[data-aim]').onclick=aim;q('[data-save]').onclick=save;
-  q('[data-point]').onclick=()=>{if(!meta||!selected||authFailed)return;pointArmed=true;root.classList.add('sv-point-mode');status('לחצו על המבנה '+selected.name.he+' בתמונה.');};
+  q('[data-point]').onclick=()=>{if(!meta||!selected||authFailed)return;pointArmed=true;root.classList.add('sv-point-mode');status('לחצו על המבנה '+targetLabel(selected)+' בתמונה.');};
   q('.sv-canvas').addEventListener('pointerdown',e=>{if(pointArmed){e.preventDefault();e.stopImmediatePropagation();}},true);
   q('.sv-canvas').addEventListener('pointerup',e=>{if(!pointArmed)return;e.preventDefault();e.stopImmediatePropagation();pointArmed=false;root.classList.remove('sv-point-mode');const box=q('.sv-canvas').getBoundingClientRect();const angle=unproject(e.clientX-box.left,e.clientY-box.top,viewer.getPov(),viewer.getZoom(),box.width,box.height,nativeMetrics(box.width,box.height));saveAngle(angle,'editor-image-click');},true);
   if(AUTHOR){q('.sv-author').hidden=false;q('[data-source]').onchange=e=>openSource(e.target.value);q('[data-next]').onclick=()=>{const select=q('[data-source]');if(select.selectedIndex<select.options.length-1){select.selectedIndex++;openSource(select.value);}};}
@@ -94,14 +96,14 @@ function currentAnchors() {
 function fill() {
   if(!meta&&AUTHOR)q('[data-source-meta]').textContent='';
   const anchors=currentAnchors();q('.sv-edit select').replaceChildren();
-  for(const t of targets){const o=document.createElement('option');o.value=t.id;o.textContent=t.name.he+(anchors.some(a=>a.targetId===t.id)?' · מסומן':' · ללא סימון');q('.sv-edit select').append(o);}
+  for(const t of targets){const o=document.createElement('option');o.value=t.id;o.textContent=targetLabel(t)+(anchors.some(a=>a.targetId===t.id)?' · מסומן':' · ללא סימון');q('.sv-edit select').append(o);}
   if(!selected||!targets.some(t=>t.id===selected.id))selected=targets[0]||null;
   if(selected)q('.sv-edit select').value=selected.id;
   q('[data-point]').disabled=authFailed||!selected||!meta;
   q('[data-save]').disabled=authFailed||!selected||!meta;q('[data-aim]').disabled=authFailed||!selected||!meta;
   q('[data-home]').disabled=!activeTour;
   q('.sv-sites').replaceChildren();
-  for(const a of anchors){const t=targets.find(t=>t.id===a.targetId);if(!t)continue;const b=document.createElement('button');b.type='button';b.textContent=t.name.he;b.onclick=()=>{selected=t;aim();info(t);};q('.sv-sites').append(b);}
+  for(const a of anchors){const t=targets.find(t=>t.id===a.targetId);if(!t)continue;const b=document.createElement('button');b.type='button';b.textContent=targetLabel(t);b.onclick=()=>{selected=t;aim();info(t);};q('.sv-sites').append(b);}
   q('[data-image-date]').textContent=meta?.imageDate?'תאריך צילום התמונה: '+meta.imageDate+'. זו תמונה מוקלטת, לא שידור חי.':'';
 }
 async function syncMeta() {
@@ -155,7 +157,7 @@ function draw() {
     const t=targets.find(t=>t.id===a.targetId);if(!t)continue;
     let y=p.y-30;for(const prev of positions)if(Math.abs(prev.x-p.x)<175&&Math.abs(prev.y-y)<45)y=prev.y-50;
     if(y<75)y=p.y+65;positions.push({x:p.x,y});
-    const b=document.createElement('button');b.type='button';b.textContent=t.name.he;b.style.left=p.x+'px';b.style.top=y+'px';b.onclick=()=>info(t);labels.append(b);
+    const b=document.createElement('button');b.type='button';b.textContent=targetLabel(t);b.style.left=p.x+'px';b.style.top=y+'px';b.onclick=()=>info(t);labels.append(b);
     const ns='http://www.w3.org/2000/svg';if(!lines.querySelector('defs')){const defs=document.createElementNS(ns,'defs'),marker=document.createElementNS(ns,'marker'),tip=document.createElementNS(ns,'path');marker.id='sv-arrow-tip';marker.setAttribute('viewBox','0 0 10 10');marker.setAttribute('refX','9');marker.setAttribute('refY','5');marker.setAttribute('markerWidth','7');marker.setAttribute('markerHeight','7');marker.setAttribute('orient','auto');tip.setAttribute('d','M 0 0 L 10 5 L 0 10 z');tip.setAttribute('fill','#e9bd71');marker.append(tip);defs.append(marker);lines.append(defs);}const path=document.createElementNS(ns,'path');path.setAttribute('marker-end','url(#sv-arrow-tip)');path.setAttribute('d',`M ${p.x} ${y} L ${p.x} ${p.y}`);lines.append(path);
     const c=document.createElementNS(ns,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r',4);lines.append(c);
   }
@@ -170,7 +172,7 @@ function showInfo(title,text,wp,sourceUrl,sourceLabel) {
   }else if(wp?.startsWith('he:')){const a=document.createElement('a');a.href='https://he.wikipedia.org/wiki/'+encodeURIComponent(wp.slice(3));a.target='_blank';a.rel='noopener noreferrer';a.textContent='מקור: ויקיפדיה בעברית (CC BY-SA)';el.append(a);}
   el.hidden=false;
 }
-function info(t){showInfo(t.name.he,t.text||'אין עדיין תיאור במאגר.',t.wp,t.textUrl,t.textSrc);}
+function info(t){showInfo(targetLabel(t),t.text||'אין עדיין תיאור במאגר.',t.wp,t.textUrl,t.textSrc);}
 async function open(place) {
   build();if(opening)return;opening=true;authFailed=false;currentPlace=place;pointArmed=false;root.classList.remove('sv-point-mode');
   if(window.gm_authFailure!==authFailureHandler)previousAuthFailure=window.gm_authFailure;
@@ -182,7 +184,7 @@ async function open(place) {
   try{
     if(!window.MDL_GMAPS_KEY)throw new Error('missing-key');
     await window.MDGMaps.loadApi();
-    catalog ||= await fetch('panorama/panorama.json?v=11').then(r=>{if(!r.ok)throw new Error('data');return r.json();});
+    catalog ||= await fetch('panorama/panorama.json?v=12').then(r=>{if(!r.ok)throw new Error('data');return r.json();});
     await loadTours();
     if(authFailed||id!==request)return;
     activeTour=tourData.tours.find(t=>t.id===place.tourId||t.viewpointId===place.viewpointId)||null;
@@ -215,7 +217,7 @@ function close() {
   if(window.gm_authFailure===authFailureHandler)window.gm_authFailure=previousAuthFailure;
   ++request;opening=false;viewer?.setVisible(false);root.close();document.body.classList.remove('sv-is-open');oldFocus?.focus();
 }
-function loadSources(){if(sourceCatalog)return Promise.resolve(sourceCatalog);sourcePromise ||= Promise.all([fetch('views/views.json').then(r=>r.json()),fetch('streetview/progress.json?v=5').then(r=>r.json())]).then(([views,progress])=>{const order=new Map(progress.items.filter(x=>x.status!=='ready').map((x,i)=>[x.viewpointId,i]));sourceCatalog=views.places.slice().sort((a,b)=>(order.get(a.id)??99999)-(order.get(b.id)??99999));return sourceCatalog;});return sourcePromise;}
+function loadSources(){if(sourceCatalog)return Promise.resolve(sourceCatalog);sourcePromise ||= Promise.all([fetch('views/views.json').then(r=>r.json()),fetch('streetview/progress.json?v=6').then(r=>r.json())]).then(([views,progress])=>{const order=new Map(progress.items.filter(x=>x.status!=='ready').map((x,i)=>[x.viewpointId,i]));sourceCatalog=views.places.slice().sort((a,b)=>(order.get(a.id)??99999)-(order.get(b.id)??99999));return sourceCatalog;});return sourcePromise;}
 async function openSource(id){const list=await loadSources(),v=list.find(v=>v.id===id);if(!v)return;await open({lat:v.lat,lon:v.lon,viewpointId:v.id,title:v.n.he});}
 window.MDStreetView={open,close};
 document.addEventListener('click',e=>{

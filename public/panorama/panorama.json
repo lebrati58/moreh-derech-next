@@ -1056,6 +1056,121 @@
    "textUrl": "https://www.akko.org.il/route/the-walls-route/",
    "ele": 6,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n10767101405",
+   "layer": "views",
+   "name": {
+    "he": "מצפור מפעלי ים המלח",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 31.04531,
+   "lon": 35.36728,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "פסל הפלדה והאדנים ״מצבו של האדם״ של עזרא אוריון הוצב במצפור מפעלי ים המלח בסדום בשנת 1991. בתמונה נראים העמוד האנכי והאדנים הפרושים למרגלותיו.",
+   "textSrc": "אתר מורשת עזרא אוריון",
+   "textUrl": "https://ezraorion.org/ביוגרפיה/",
+   "imageLabelHe": "מצבו של האדם — עזרא אוריון",
+   "ele": null,
+   "eleSrc": null
+  },
+  {
+   "id": "n674647942",
+   "layer": "views",
+   "name": {
+    "he": "מצפור הר ברקן",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.51015,
+   "lon": 35.40828,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "בתצלום מיוני 2016 נראה מגדל המתכת בראש הר ברקן. גרם המדרגות מקיף את שלד המגדל ועולה אל תא תצפית מקורה. הסימון מתאר את המבנה שבתמונה הישנה ואינו אישור לקיומו או לגישה אליו כיום.",
+   "textSrc": "קרן קימת לישראל — סקר מגדלי תצפית, מרחב צפון",
+   "textUrl": "https://www.kkl.org.il/files/accessible-5/kkl-watchtowers-seker-north.pdf#page=165",
+   "imageLabelHe": "מגדל התצפית בהר ברקן",
+   "ele": null,
+   "eleSrc": null
+  },
+  {
+   "id": "n5155619059",
+   "layer": "views",
+   "name": {
+    "he": "תצפית תחנות הכח אורות רבין",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.46464,
+   "lon": 34.89735,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "בתצלום מיוני 2019 נראים מבני הייצור והארובות של אתר תחנות הכוח אורות רבין בחדרה. הסימון מצביע על אחת הארובות הגבוהות באתר, ללא שיוך למספר יחידת ייצור.",
+   "textSrc": "חברת החשמל לישראל",
+   "textUrl": "https://www.iec.co.il/content/community/imagelistpages/visitorscenters",
+   "imageLabelHe": "ארובות תחנת הכוח אורות רבין",
+   "ele": null,
+   "eleSrc": null
+  },
+  {
+   "id": "n4473373462",
+   "layer": "views",
+   "name": {
+    "he": "מצפור דובי וערן שמיר",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.4638,
+   "lon": 35.43055,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q132643193",
+   "wp": "he:מצפור דובי וערן שמיר",
+   "text": "הפרגולה במרכז מצפור דובי וערן שמיר מקורה בקורות עץ ופונה אל בקעת בית שאן. המצפור מנציח את דובי שמיר ואת בנו ערן, ולפני הפרגולה לוחות אבן המתארים את הנוף.",
+   "textSrc": "יזכור — משרד הביטחון",
+   "textUrl": "https://www.izkor.gov.il/monument/en_937c5f089b34e162ad9e9189f5fe39b2/",
+   "imageLabelHe": "הפרגולה במצפור דובי וערן שמיר",
+   "ele": null,
+   "eleSrc": null
+  },
+  {
+   "id": "n3186808582",
+   "layer": "views",
+   "name": {
+    "he": "מצפה ויניה",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.5231,
+   "lon": 35.38756,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "מרפסת מצפור ויניה כהן בגלבוע נמצאת בין עצי אורן וצופה לעבר הר שאול ועמק חרוד. המצפור מנציח את ראובן ״ויניה״ כהן. בתצלום נראים קיר התמך מאבן ומעקה המתכת של המרפסת.",
+   "textSrc": "קרן קימת לישראל",
+   "textUrl": "https://www.kkl.org.il/travel/scenic_lookout_vinya/",
+   "imageLabelHe": "מרפסת מצפור ויניה כהן",
+   "ele": null,
+   "eleSrc": null
   }
  ]
 }
