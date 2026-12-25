@@ -2836,3 +2836,14 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 25 décembre 2026, 11 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant (recompté dans `public/rtg/places.json` de `origin/main` bbfc9b5).
+- **Bibliothèque** : `content/rtg/national-coverage.json` compte 102 documents prioritaires, 46 sans fiche. Parmi eux, **aucune brochure en hébreu** : les entrées en hébreu sont des cartes (`ty: map` dans `public/rtg/catalog.json`) : חוף פלמחים (`3d147944563b`), תל לכיש (`547ee8eb808f`), עינות צוקים (`101ad2817c8d`), מגדל צדק (`5be92ea21a0e`), et des liens « לחצו כאן » (`948af1b9d21a`, `c558e27670ec`, `287c5f89d080`) ; une carte n'est pas une source de fiche. Les autres sont des éditions en anglais, arabe, russe, italien ou français, ou des documents déjà écartés (בטיחה, אבטח, plan de חורשת טל).
+- **Candidats restants, hors carte, en anglais seul** : חמת טבריה (`e37700b9fa58`) et גמלא (`5f3dda0a6f30`). Non écrits : la décision (a) de Lionel est toujours attendue.
+- **Source non lue** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé. Rien vu ni en image ni en texte.
+- **PR #212** : `mergeable: false` (`dirty`) avec `main`. Aucun commentaire de Lionel depuis le 17 décembre (seuls les bots Vercel et Cloudflare). Non résolu ici : ce sont des données d'autres agents.
+- Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
