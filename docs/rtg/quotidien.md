@@ -2847,3 +2847,15 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 25 décembre 2026, 19 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant (recompté dans `public/rtg/places.json` de `origin/main`, après `git fetch --unshallow`).
+- **Bibliothèque** : `content/rtg/national-coverage.json` compte 102 documents prioritaires, 56 avec fiche et 46 sans. Recompté sur la branche : les 46 sans fiche sont 33 brochures et 13 cartes. Aucune brochure en hébreu n'ouvre un lieu nouveau : les brochures en hébreu restantes (אפולוניה `c5c6df1c8fef`, בית גוברין `7484daa8964e`) sont rattachées à des lieux qui ont déjà leur fiche ; בטיחה (`523e7810c433`), אבטח (`d3402bbc8f85`) et le plan de חורשת טל (`0765cccde748`) sont écartés. Les autres brochures sont des éditions en anglais, arabe, russe, italien ou français.
+- **Candidats restants, hors carte, en anglais seul** : חמת טבריה (`e37700b9fa58`) et גמלא (`5f3dda0a6f30`). Non écrits : la décision de Lionel est toujours attendue.
+- **Source non lue** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé. Rien vu ni en image ni en texte.
+- **PR #212** : `mergeable: false`. Le conflit est réel : `git merge-tree` trouve des conflits avec `main` sur quatre fichiers de données d'autres modules (`public/antiq/antiq.json`, `public/graves/graves.json`, `public/graves/wiki-template.json`, `public/panorama/panorama.json`). Aucun fichier RTG n'est en conflit. Non résolu ici : ce sont des données d'autres agents. Aucun commentaire de Lionel depuis le 17 décembre (seuls les bots Vercel et Cloudflare).
+- **Dépôt local** : le clone était peu profond (`shallow`), ce qui cachait l'ancêtre commun ; `git fetch --unshallow` l'a corrigé. Rien d'autre n'a changé.
+- Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
