@@ -1219,6 +1219,10 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - 🏁 Même constat : 50 lieux, 30 avec fiche, 20 écartés ; aucune brochure hébraïque restante ; חמת טבריה (anglais seul) attend la décision de Lionel.
 - ⛔ **PR #212 en conflit avec `main`** (`mergeable_state: dirty`) : à résoudre avant « yallah ». Non réécrite ici, pour ne pas toucher aux commits `data(...)` d'un autre agent.
 
+### 25 décembre 2026 (22 h 23, programmé) — 🌿 RTG quotidien : aucune fiche (branche `claude/rtg-quotidien`, PR #212)
+
+- Aucune fiche écrite : carte épuisée (50 lieux, 30 avec fiche, 20 écartés). Aucune brochure en hébreu ne reste ouverte (recompté : les 46 sans fiche sont rattachés, écartés, ou en autre langue, carte). Candidats anglais seuls (חמת טבריה, גמלא) : décision de Lionel toujours attendue. PR #212 toujours en conflit avec `main`, aucune réponse de Lionel. Détail : `docs/rtg/quotidien.md`.
+
 ### 25 décembre 2026 (19 h 23, programmé) — 🌿 RTG quotidien : aucune fiche (branche `claude/rtg-quotidien`, PR #212)
 
 - Aucune fiche écrite : carte épuisée (50 lieux, 30 avec fiche, 20 écartés). Les brochures en hébreu restantes ouvrent des lieux déjà faits ou sont écartées. Candidats anglais seuls (חמת טבריה, גמלא) : décision de Lionel toujours attendue. PR #212 en conflit réel avec `main` sur 4 fichiers de données d'autres modules (antiq, graves, panorama), aucune réponse de Lionel. Détail : `docs/rtg/quotidien.md`.
