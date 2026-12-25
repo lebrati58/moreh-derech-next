@@ -8065,12 +8065,12 @@
     },
     {
       "viewpointId": "n1081746474",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 10,
       "plannedDate": "2026-12-23",
       "reviewedAt": "2026-12-25",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMeters": 100,
         "queryLat": 32.6766,
         "queryLon": 35.51459,
@@ -8079,9 +8079,19 @@
         "lat": 32.67661287184059,
         "lon": 35.51464778932262,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQ0dnSkR0cVFF",
-        "note_he": "זוהה חזותית שלד המבנה המוגבה עם גרם מדרגות. נדרש להציב עוגן לפני פרסום.",
-        "offsetMetersApprox": 6
-      }
+        "note_he": "בתצלום אוקטובר 2021 הסימון מצביע על חזית בסיס הבטון של מבנה ״החללית״ ברמת סירין. מעל הבסיס נראים שלד מתכת מוגבה וגרם מדרגות. הזיהוי נסמך על תמונת הרחוב ועל תיאור המבנה באתר מועצת הגליל התחתון.",
+        "offsetMetersApprox": 6,
+        "visualIdentification": "confirmed",
+        "anchors": 1,
+        "targetIds": [
+          "n1081746474"
+        ],
+        "references": [
+          "https://glt.org.il/החללית/"
+        ],
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n1081746474"
+      },
+      "tourId": "view-n1081746474"
     },
     {
       "viewpointId": "n3800723609",

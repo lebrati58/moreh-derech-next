@@ -1080,6 +1080,36 @@
           "reviewedAt": "2026-12-24"
         }
       ]
+    },
+    {
+      "id": "view-n1081746474",
+      "viewpointId": "n1081746474",
+      "title": "מבנה החללית ברמת סירין — סיור מהבית",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ0dnSkR0cVFF",
+      "imageDate": "2021-10",
+      "lat": 32.67661287184059,
+      "lon": 35.51464778932262,
+      "heading": 319.88875421524915,
+      "pitch": 10,
+      "zoom": 1,
+      "review": "בתצלום אוקטובר 2021 הסימון מצביע על חזית בסיס הבטון של מבנה ״החללית״ ברמת סירין. מעל הבסיס נראים שלד מתכת מוגבה וגרם מדרגות. הזיהוי נסמך על תמונת הרחוב ועל תיאור המבנה באתר מועצת הגליל התחתון.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQ0dnSkR0cVFF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ0dnSkR0cVFF",
+          "imageDate": "2021-10",
+          "lat": 32.67661287184059,
+          "lon": 35.51464778932262,
+          "viewpointId": "n1081746474",
+          "viewpointTitle": "החללית",
+          "targetId": "n1081746474",
+          "heading": 319.88875421524915,
+          "pitch": 0.31757969030626426,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-25T07:03:06.448Z",
+          "reviewedAt": "2026-12-25"
+        }
+      ]
     }
   ]
 }
