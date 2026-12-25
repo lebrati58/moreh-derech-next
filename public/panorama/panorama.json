@@ -1171,6 +1171,29 @@
    "textUrl": "https://www.akko.org.il/route/the-walls-route/",
    "ele": 6,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n1081746474",
+   "layer": "views",
+   "name": {
+    "he": "החללית",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.6766,
+   "lon": 35.51459,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "מבנה המתכת המכונה ״החללית״ הוקם בקיבוץ אפיקים לצורך הקרנת סרטים. לפי מועצת הגליל התחתון הועבר בתחילת שנות התשעים לרמת סירין לשימוש בשמירה. בתמונה נראים שלד המתכת וגרם המדרגות של המבנה המוגבה.",
+   "textSrc": "המועצה האזורית הגליל התחתון",
+   "textUrl": "https://glt.org.il/החללית/",
+   "imageLabelHe": "מבנה החללית ברמת סירין",
+   "ele": null,
+   "eleSrc": null
   }
  ]
 }

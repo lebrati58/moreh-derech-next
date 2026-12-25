@@ -21,7 +21,7 @@ async function renderReadyMenu(){
   const holder=document.getElementById('svReady');if(!holder)return;
   try{
     const data=await loadTours();
-    const progress=await fetch('streetview/progress.json?v=8').then(r=>r.ok?r.json():null).catch(()=>null);
+    const progress=await fetch('streetview/progress.json?v=9').then(r=>r.ok?r.json():null).catch(()=>null);
     holder.replaceChildren();
     const count=document.createElement('span');count.className='sv-ready-count';
     count.textContent=(data.tours.length===1?'סיור אחד מוכן מהבית':data.tours.length+' סיורים מוכנים מהבית')+(progress?.items?.length?' מתוך '+progress.items.length+' תצפיות':'');holder.append(count);
@@ -184,7 +184,7 @@ async function open(place) {
   try{
     if(!window.MDL_GMAPS_KEY)throw new Error('missing-key');
     await window.MDGMaps.loadApi();
-    catalog ||= await fetch('panorama/panorama.json?v=12').then(r=>{if(!r.ok)throw new Error('data');return r.json();});
+    catalog ||= await fetch('panorama/panorama.json?v=13').then(r=>{if(!r.ok)throw new Error('data');return r.json();});
     await loadTours();
     if(authFailed||id!==request)return;
     activeTour=tourData.tours.find(t=>t.id===place.tourId||t.viewpointId===place.viewpointId)||null;
@@ -217,7 +217,7 @@ function close() {
   if(window.gm_authFailure===authFailureHandler)window.gm_authFailure=previousAuthFailure;
   ++request;opening=false;viewer?.setVisible(false);root.close();document.body.classList.remove('sv-is-open');oldFocus?.focus();
 }
-function loadSources(){if(sourceCatalog)return Promise.resolve(sourceCatalog);sourcePromise ||= Promise.all([fetch('views/views.json').then(r=>r.json()),fetch('streetview/progress.json?v=8').then(r=>r.json())]).then(([views,progress])=>{const order=new Map(progress.items.filter(x=>x.status!=='ready').map((x,i)=>[x.viewpointId,i]));sourceCatalog=views.places.slice().sort((a,b)=>(order.get(a.id)??99999)-(order.get(b.id)??99999));return sourceCatalog;});return sourcePromise;}
+function loadSources(){if(sourceCatalog)return Promise.resolve(sourceCatalog);sourcePromise ||= Promise.all([fetch('views/views.json').then(r=>r.json()),fetch('streetview/progress.json?v=9').then(r=>r.json())]).then(([views,progress])=>{const order=new Map(progress.items.filter(x=>x.status!=='ready').map((x,i)=>[x.viewpointId,i]));sourceCatalog=views.places.slice().sort((a,b)=>(order.get(a.id)??99999)-(order.get(b.id)??99999));return sourceCatalog;});return sourcePromise;}
 async function openSource(id){const list=await loadSources(),v=list.find(v=>v.id===id);if(!v)return;await open({lat:v.lat,lon:v.lon,viewpointId:v.id,title:v.n.he});}
 window.MDStreetView={open,close};
 document.addEventListener('click',e=>{
