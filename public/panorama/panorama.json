@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T06:24:22.994Z",
+ "generatedAt": "2026-12-25T06:59:59.913Z",
  "demo": true,
  "method": "Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.",
  "license": "© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)",
@@ -1035,6 +1035,29 @@
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
+   "id": "n1081746474",
+   "layer": "views",
+   "name": {
+    "he": "החללית",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.6766,
+   "lon": 35.51459,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "מבנה המתכת המכונה ״החללית״ הוקם בקיבוץ אפיקים לצורך הקרנת סרטים. לפי מועצת הגליל התחתון הועבר בתחילת שנות התשעים לרמת סירין לשימוש בשמירה. בתמונה נראים שלד המתכת וגרם המדרגות של המבנה המוגבה.",
+   "textSrc": "המועצה האזורית הגליל התחתון",
+   "textUrl": "https://glt.org.il/החללית/",
+   "imageLabelHe": "מבנה החללית ברמת סירין",
+   "ele": 346,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
    "id": "n10767101405",
    "layer": "views",
    "name": {
@@ -1171,29 +1194,6 @@
    "textUrl": "https://www.akko.org.il/route/the-walls-route/",
    "ele": 6,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
-  },
-  {
-   "id": "n1081746474",
-   "layer": "views",
-   "name": {
-    "he": "החללית",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 32.6766,
-   "lon": 35.51459,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "מבנה המתכת המכונה ״החללית״ הוקם בקיבוץ אפיקים לצורך הקרנת סרטים. לפי מועצת הגליל התחתון הועבר בתחילת שנות התשעים לרמת סירין לשימוש בשמירה. בתמונה נראים שלד המתכת וגרם המדרגות של המבנה המוגבה.",
-   "textSrc": "המועצה האזורית הגליל התחתון",
-   "textUrl": "https://glt.org.il/החללית/",
-   "imageLabelHe": "מבנה החללית ברמת סירין",
-   "ele": null,
-   "eleSrc": null
   }
  ]
 }
