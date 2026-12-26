@@ -1110,6 +1110,156 @@
           "reviewedAt": "2026-12-25"
         }
       ]
+    },
+    {
+      "id": "view-n3800723609",
+      "viewpointId": "n3800723609",
+      "title": "מצפה לוי אשכול — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDRfdkd4Q1E.",
+      "imageDate": "2018-10",
+      "lat": 32.673370423455374,
+      "lon": 35.5398947352034,
+      "heading": 63.18310402152571,
+      "pitch": 0,
+      "zoom": 1,
+      "review": "שמו של לוי אשכול נקרא על שלטי הסלע הבהיר הגדול. הנקודה הוצבה על פני הסלע, מתחת לשלט השם. התיאור והאתר תואמים למקור קק״ל. לא סומנו יישובים מרוחקים שלא זוהו.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDRfdkd4Q1E.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDRfdkd4Q1E.",
+          "imageDate": "2018-10",
+          "lat": 32.673370423455374,
+          "lon": 35.5398947352034,
+          "viewpointId": "n3800723609",
+          "viewpointTitle": "מצפה לוי אשכול",
+          "targetId": "n3800723609",
+          "heading": 63.18310402152571,
+          "pitch": 10.243827412356248,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-26T06:37:48.266Z",
+          "reviewedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "view-n5598295995",
+      "viewpointId": "n5598295995",
+      "title": "מצפור קרל לוץ — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDRfdW1yVnc.",
+      "imageDate": "2018-02",
+      "lat": 32.77372828954548,
+      "lon": 35.5303620139865,
+      "heading": 283.8878849074947,
+      "pitch": 0,
+      "zoom": 1,
+      "review": "נבדקו רחבת האבן, קורות העץ והעמודים הקמורים של הפרגולה. הנקודה הוצבה על קורת העץ הקדמית בתמונה. זיהוי הפרגולה נתמך בתיאור קק״ל; לא זוהו בניינים מרוחקים.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDRfdW1yVnc.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDRfdW1yVnc.",
+          "imageDate": "2018-02",
+          "lat": 32.77372828954548,
+          "lon": 35.5303620139865,
+          "viewpointId": "n5598295995",
+          "viewpointTitle": "מצפור קרל לוץ",
+          "targetId": "n5598295995",
+          "heading": 283.8878849074947,
+          "pitch": 16.42893174109616,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-26T06:38:12.786Z",
+          "reviewedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "view-n760193978",
+      "viewpointId": "n760193978",
+      "title": "מצפור דויד איזן — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRGltWVNrWWc.",
+      "imageDate": "2020-12",
+      "lat": 32.737246707317034,
+      "lon": 35.05455545813696,
+      "heading": 2.8446780471164743,
+      "pitch": 0,
+      "zoom": 1,
+      "review": "לוח השמות וכיתוב ההנצחה בקיר האבן נראים בתמונה ומתאימים לתיאור יזכור. הנקודה הוצבה על הלוח. זיהוי אתר ההנצחה אינו זיהוי של כל המבנים בנוף.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRGltWVNrWWc.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRGltWVNrWWc.",
+          "imageDate": "2020-12",
+          "lat": 32.737246707317034,
+          "lon": 35.05455545813696,
+          "viewpointId": "n760193978",
+          "viewpointTitle": "מצפור דויד איזן",
+          "targetId": "n760193978",
+          "heading": 2.8446780471164743,
+          "pitch": 2.9164364840390355,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-26T06:38:41.848Z",
+          "reviewedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "view-n833181797",
+      "viewpointId": "n833181797",
+      "title": "מצפור הצוק — סיור מהבית",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRfcW12OUFF",
+      "imageDate": "2018-06",
+      "lat": 32.74373817178213,
+      "lon": 35.02561340331842,
+      "heading": 329.4012830307372,
+      "pitch": 0,
+      "zoom": 2,
+      "review": "המגדל הגבוה בעל חזית הבטון והאגף הנמוך נבדק בתצלום בזום 2. הנקודה הוצבה בלחיצה על מרכז החזית הגלויה, ולא על מרכז קו המתאר במפה. אין אימות גאודטי.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDRfcW12OUFF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRfcW12OUFF",
+          "imageDate": "2018-06",
+          "lat": 32.74373817178213,
+          "lon": 35.02561340331842,
+          "viewpointId": "n833181797",
+          "viewpointTitle": "מצפור הצוק",
+          "targetId": "w91057495",
+          "heading": 329.4012830307372,
+          "pitch": 4.610078427122573,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-26T06:39:17.890Z",
+          "reviewedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "view-n5116024883",
+      "viewpointId": "n5116024883",
+      "title": "מצפה המפרץ — סיור מהבית",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRHFvOF9uNndF",
+      "imageDate": "2017-05",
+      "lat": 32.75770187091362,
+      "lon": 35.02764133367542,
+      "heading": 300.82474516961577,
+      "pitch": 0,
+      "zoom": 2,
+      "review": "החלק העליון של מגדל אשכול נראה בין העצים; נבדקו צורתו ואנטנות הגג. הנקודה הוצבה על החזית הגלויה בזום 2, בנפרד מהתצלום ממצפור הצוק. המפה הפתוחה מסמנת את מיקום קו המתאר כמקורב.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRHFvOF9uNndF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRHFvOF9uNndF",
+          "imageDate": "2017-05",
+          "lat": 32.75770187091362,
+          "lon": 35.02764133367542,
+          "viewpointId": "n5116024883",
+          "viewpointTitle": "מצפה המפרץ",
+          "targetId": "w91057495",
+          "heading": 300.82474516961577,
+          "pitch": 9.704885933552436,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-26T06:39:49.595Z",
+          "reviewedAt": "2026-12-26"
+        }
+      ]
     }
   ]
 }
