@@ -2353,6 +2353,49 @@ Non repris, par prudence : le chapitre « שמירת טבע במערת הנטי�
 
 **Les pages n'ont été lues qu'en texte extrait, et converties depuis un ancien gabarit de police** ; la carte d'accès, le schéma et les photos n'ont pas été vus. La brochure n'est pas datée, et elle décrit une visite guidée en groupe qui ne correspond plus à la page officielle d'aujourd'hui : elle est donc ancienne. Les dimensions, la surface et la date de déclaration ne reposent que sur elle. Le cours n'a pas de document sur la grotte. Les deux autres documents de רט״ג ont été lus par une lecture de machine, qui résume. Sélection partielle : le reste de la brochure n'est pas contrôlé. Les exercices sont nouveaux, rédigés d'après la brochure ; ce ne sont pas des questions d'examen.
 
+## 26 décembre 2026, 22 h 23 — חמת טבריה (brochure anglaise)
+
+### Choix du lieu
+- La carte est épuisée (50 lieux, aucun reste), et toutes les brochures en hébreu de la bibliothèque sont faites ou écartées. La consigne actuelle prend ensuite les documents prioritaires restants, dans l'ordre de `priorityDocuments`, sans attendre de réponse : **חמת טבריה** (`e37700b9fa58`) est le premier lieu sans fiche dans cet ordre. Gamla (`5f3dda0a6f30`) vient après ; elle n'a pas de fiche propre (décision antérieure : la brochure de יער יהודיה la couvre).
+- **Changement de cadre** : c'est la première fiche tirée d'une brochure en **anglais**. Le texte affiché reste en hébreu ; les citations sont en anglais.
+- Ce lieu n'est pas sur la carte du jeu (aucun point de `places.json`).
+
+### Comment la source a été lue
+- Copie du PDF officiel : **non accessible** (parks.org.il bloqué depuis la session, comme les fois précédentes). Pas de copie dans le Drive de la bibliothèque (recherche par titre et texte, aucun résultat).
+- Moyen utilisé : le workflow `rtg-text-out` (branche temporaire `rtg-text-tmp`, supprimée ensuite). Le texte sort par page en annotations.
+- **Vu en texte extrait seulement, pas en image** : je n'ai pas pu rendre les pages. La mise en page, le plan et les photos n'ont pas été regardés.
+- Empreinte : SHA-256 de l'inventaire `e37700b9fa58cb1f6cead855b6ac421e0fc193cd090b3768798ba0b8f2852b88` (2 pages). Je n'ai pas recalculé l'empreinte d'un fichier que je tenais.
+
+### Sélection publiée
+- **Cinq repères** (page 2) : eau à 60 °C ; nom de la ville venu du mot hébreu « chaud » ; Tibériade « a englouti » Hamat à l'époque romaine ; le pavement de la deuxième synagogue, le plus ancien de ce type trouvé en Israël, avec ses panneaux ; le hammam de Soliman construit en 1780.
+- **Un conseil** : le hall du hammam est climatisé.
+- **Trois stations** : ארובות הקיטור (Steam Chimneys), בית הכנסת, המעיין הרומי.
+- **Trois exercices** : température de l'eau ; origine du nom et raison de « Hamat Teverya » ; le décor des panneaux de la mosaïque.
+- Chaque citation a été vérifiée par script dans le texte de sa page (2/2, toutes présentes, sur une seule ligne).
+
+### Comparaison avec le cours (Drive)
+- Recherche par texte intégral « חמת טבריה » dans le Drive : aucun document de cours qui parle précisément du site. Deux résumés de campus (גולן וחרמון) portent le mot sans y être lus en détail. **Comparaison limitée : pas de contradiction relevée, mais elle n'a pas été faite en profondeur.**
+
+### Carte et conditions pratiques
+- **Horaires et téléphone non repris** : la brochure n'a pas de date sur la page et son URL indique 2016. Lionel peut trancher s'il faut les ajouter après vérification officielle.
+- Pas de coordonnée sourcée (Wikipédia bloqué) : **pas de groupe de site ni de point sur la carte**. La fiche est reliée à son document (`fx: true`, `public/rtg/facts/e37700b9fa58.json`), accessible par la bibliothèque mais pas depuis la carte.
+
+### Vérifications
+- Contrôle par script de chaque citation dans le texte de sa page : 6/6 (5 repères + 1 conseil).
+- `node --test tests/rtg-*.test.mjs` : 79 contrôles verts, dont le nouveau `tests/rtg-hamat.test.mjs` (4 contrôles) ; compteurs de `tests/rtg-review.test.mjs` mis à 66 fiches et 343 questions.
+- `npm test` : 356 réussis, **53 échecs**, les mêmes tests PostgreSQL que sur `main`.
+- Régénéré : `build-catalog.mjs`, `build-sites.mjs`, `coverage.mjs` (documentsWithStructuredContent 65 → 66).
+- **Pas testé dans un navigateur** : la fiche n'est pas reliée à un site de la carte, donc `tests/rtg-browser.mjs` ne l'atteint pas. Aucun essai à l'écran.
+
+### Limites
+- Lu en texte extrait, pas en image.
+- Traduction de l'anglais vers l'hébreu faite à la main, à relire.
+- Pas de coordonnée : la fiche n'apparaît pas sur la carte.
+
+### Blocage signalé : la PR #212
+- La branche `claude/rtg-quotidien` de la PR #212 **n'a pas d'ancêtre commun avec `main`** (racine « מורה דרך LIVE », 85 fichiers modifiés). Elle ne peut pas être fusionnée proprement, et la réécrire touche à l'historique d'une PR ouverte. **Décision de Lionel** : fermer #212 et garder celle-ci, ou autre chose.
+- Cette fiche est donc sur une **branche neuve `claude/rtg-hamat-tiberias`, issue de `main`**.
+
 ## Lieux sans source officielle
 
 | Date | Lieu | Raison |

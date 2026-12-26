@@ -50,6 +50,11 @@ Calque sous מורשת. 118 fiches, 88 dates dont 6 masquées par défaut, 5 adr
 
 ## 2. Journal des sessions
 
+### 2026-12-26 22 h 23 — Fiches רט״ג quotidiennes : חמת טבריה (passage automatique) — branche `claude/rtg-hamat-tiberias`
+- Carte épuisée ; premier document prioritaire sans fiche : brochure **anglaise** de חמת טבריה (`e37700b9fa58`, texte extrait seulement). Fiche : 5 repères, 1 conseil, 3 stations, 3 exercices ; 6 citations vérifiées par script. Pas de coordonnée sourcée, donc pas sur la carte. Horaires non repris (brochure de 2016 sans date).
+- Tests : `tests/rtg-*` 79/79 ; `npm test` 53 échecs PostgreSQL (comme `main`). Pas testé dans un navigateur.
+- ⛔ **PR #212 (`claude/rtg-quotidien`)** : historique sans ancêtre commun avec `main`, conflit ; décision de Lionel (fermer ou non). Fiche placée sur une branche neuve.
+
 ### 2026-12-21 — Jérusalem 3D : fiches du Mont du Temple + questionnaire par fiche
 - Source : « סיור 29 ירושלים הר הבית » (Drive, guide Eyal Miron). Ajoutée aux fiches Mont du Temple, Dôme du Rocher, Al-Aqsa, Porte des Lions, Porte de la Miséricorde (id `golden_gate`) ; textes « événements » ajoutés (Dôme, Al-Aqsa, Porte de la Miséricorde).
 - 36 questions en hébreu (11 / 10 / 8 / 2 / 5), nouveau module `public/jerusalem3d/sheet-quiz.js` : bouton « 📝 שאלון » dans la fiche, **interface hébraïque seulement** (une langue par écran). Le quiz 3D de la phase 2 reste verrouillé (`quiz3dEnabled:false`).
