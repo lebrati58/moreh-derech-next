@@ -1286,6 +1286,75 @@
    "textUrl": "https://www.haifa.ac.il/2020/12/08/שיקום-חזיתות-הבטון-של-מגדל-אשכול/",
    "ele": 494,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "w196008084",
+   "layer": "worship",
+   "name": {
+    "he": "מסגד אל-ג'אזר",
+    "fr": null
+   },
+   "cat": "muslim",
+   "lat": 32.92273,
+   "lon": 35.07035,
+   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
+   "anchorH": null,
+   "year": 1781,
+   "period": "ottoman",
+   "wd": "Q2855200",
+   "wp": "ar:جامع الجزار",
+   "text": "מסגד אל־ג׳זאר בולט בקו הרקיע של עכו העתיקה בכיפה ירוקה גדולה ובצריח גבוה. לפי החברה לפיתוח עכו העתיקה נחנך המסגד בסביבות 1781 בימי שלטונו של אחמד אל־ג׳זאר. בתמונה נראים הכיפה הירוקה והמבנה הבהיר שמתחתיה.",
+   "textSrc": "החברה לפיתוח עכו העתיקה",
+   "textUrl": "https://www.akko.org.il/attraction/the-mosques-of-old-akko/",
+   "imageLabelHe": "מסגד אל־ג׳זאר",
+   "ele": null,
+   "eleSrc": null
+  },
+  {
+   "id": "n3437920672",
+   "layer": "views",
+   "name": {
+    "he": "עמדת משמר",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.84813,
+   "lon": 35.112,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "עמדת המגן שעל גג טחנת הקמח בעין אפק עשויה בטון ונבנתה בשנת 1936, לפי רשות הטבע והגנים. היא תוספת מאוחרת למבנה הטחנה העתיק. בתמונה נראים הקיר הבהיר וחרכי התצפית המלבניים.",
+   "textSrc": "רשות הטבע והגנים",
+   "textUrl": "https://www.parks.org.il/reserve-park/שמורת-טבע-עין-אפק/",
+   "imageLabelHe": "עמדת המגן על גג טחנת הקמח",
+   "ele": null,
+   "eleSrc": null
+  },
+  {
+   "id": "n9070800134",
+   "layer": "views",
+   "name": {
+    "he": "מצפה עדי",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.79681,
+   "lon": 35.51813,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "מצפה עדי בטבריה מנציח את עדי אביטן, בני אברהם ועומר סואעד. במפלס העליון רחבה מוצלת ומדרגות אבן לישיבה. בתמונה נראים מדרגות הישיבה המעוגלות, עמודי האבן וקירוי המתכת.",
+   "textSrc": "יזכור — משרד הביטחון",
+   "textUrl": "https://www.izkor.gov.il/en_9cf0d16e957370f68f43009430e80b78",
+   "imageLabelHe": "הרחבה המוצלת במצפה עדי",
+   "ele": null,
+   "eleSrc": null
   }
  ]
 }
