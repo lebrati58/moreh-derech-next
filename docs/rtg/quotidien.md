@@ -2915,3 +2915,14 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 26 décembre 2026, 19 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant (recompté dans `public/rtg/places.json` de `origin/main` 338aa64).
+- **Bibliothèque** (recomptée dans `content/rtg/national-coverage.json`) : 102 documents prioritaires, 56 avec fiche et 46 sans.
+- **Candidats en attente** : חמת טבריה (`e37700b9fa58`) et גמלא (`5f3dda0a6f30`), brochures **en anglais seul**. Non ouvertes, non écrites : la décision (a) de Lionel est toujours attendue depuis le 17 décembre.
+- **Source non ouverte** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé.
+- **PR #212** : toujours `mergeable: false` (`dirty`), tête `3a3bed2`, base `5c293de`. Aucune réponse de Lionel : le dernier commentaire date du 17 décembre (bots Vercel et Cloudflare). Conflit non résolu ici, pour ne pas réécrire les données d'autres agents.
+- Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.

@@ -1230,6 +1230,9 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 ### 26 décembre 2026 (14 h 23, programmé) — 🌿 RTG quotidien : aucune fiche (branche `claude/rtg-quotidien`, PR #212)
 - Aucune fiche écrite : carte épuisée (50 lieux, 30 avec fiche, 20 écartés). Candidats anglais seuls (חמת טבריה, גמלא) : décision de Lionel toujours attendue, depuis le 17 décembre. Aucune réponse de Lionel sur la PR #212. Détail : `docs/rtg/quotidien.md`.
 
+### 26 décembre 2026 (19 h 23, programmé) — 🌿 RTG quotidien : aucune fiche (branche `claude/rtg-quotidien`, PR #212)
+- Aucune fiche écrite : carte épuisée (50 lieux, 30 avec fiche, 20 écartés). Candidats anglais seuls (חמת טבריה, גמלא) : décision de Lionel toujours attendue, depuis le 17 décembre. PR #212 toujours en conflit avec `main`, aucune réponse de Lionel. Détail : `docs/rtg/quotidien.md`.
+
 ## 3. À faire / idées (par priorité)
 
 0. ⏳ **Jérusalem 3D** — phase 1 en ligne (voir journal du 25/10). Prochaines étapes : plans géoréférencés des murailles antiques, onglet admin des fiches, phase 2 (quiz 3D) seulement avec accord explicite.
