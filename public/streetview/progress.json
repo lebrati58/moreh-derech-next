@@ -8095,12 +8095,12 @@
     },
     {
       "viewpointId": "n3800723609",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 10,
       "plannedDate": "2026-12-23",
       "reviewedAt": "2026-12-26",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMetres": 100,
         "queriedLocation": {
           "lat": 32.67324,
@@ -8113,8 +8113,19 @@
         "lon": 35.5398947352034,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDRfdkd4Q1E.",
         "note": "נמצאה תמונה בחיפוש קרבה רשמי. כיסוי בלבד אינו אימות חזותי של התצפית או של המבנים.",
-        "offsetMetres": 14.6
-      }
+        "offsetMetres": 14.6,
+        "visualIdentification": "confirmed",
+        "visualReview": "שמו של לוי אשכול נקרא על שלטי הסלע הבהיר הגדול. הנקודה הוצבה על פני הסלע, מתחת לשלט השם. התיאור והאתר תואמים למקור קק״ל. לא סומנו יישובים מרוחקים שלא זוהו.",
+        "anchors": 1,
+        "targetIds": [
+          "n3800723609"
+        ],
+        "references": [
+          "https://www.kkl.org.il/travel/scenic_lookout_eshkol/"
+        ],
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n3800723609"
+      },
+      "tourId": "view-n3800723609"
     },
     {
       "viewpointId": "n3800724217",
@@ -8523,12 +8534,12 @@
     },
     {
       "viewpointId": "n760193978",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 10,
       "plannedDate": "2026-12-23",
       "reviewedAt": "2026-12-26",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMetres": 100,
         "queriedLocation": {
           "lat": 32.73721,
@@ -8541,8 +8552,19 @@
         "lon": 35.05455545813696,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRGltWVNrWWc.",
         "note": "נמצאה תמונה בחיפוש קרבה רשמי. כיסוי בלבד אינו אימות חזותי של התצפית או של המבנים.",
-        "offsetMetres": 7.4
-      }
+        "offsetMetres": 7.4,
+        "visualIdentification": "confirmed",
+        "visualReview": "לוח השמות וכיתוב ההנצחה בקיר האבן נראים בתמונה ומתאימים לתיאור יזכור. הנקודה הוצבה על הלוח. זיהוי אתר ההנצחה אינו זיהוי של כל המבנים בנוף.",
+        "anchors": 1,
+        "targetIds": [
+          "n760193978"
+        ],
+        "references": [
+          "https://www.izkor.gov.il/monument/en_62540235b3bf6066b386f95b03a6f398/"
+        ],
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n760193978"
+      },
+      "tourId": "view-n760193978"
     },
     {
       "viewpointId": "n9105235275",
@@ -8649,12 +8671,12 @@
     },
     {
       "viewpointId": "n833181797",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 10,
       "plannedDate": "2026-12-23",
       "reviewedAt": "2026-12-26",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMetres": 100,
         "queriedLocation": {
           "lat": 32.74373,
@@ -8667,8 +8689,19 @@
         "lon": 35.02561340331842,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDRfcW12OUFF",
         "note": "נמצאה תמונה בחיפוש קרבה רשמי. כיסוי בלבד אינו אימות חזותי של התצפית או של המבנים.",
-        "offsetMetres": 3.5
-      }
+        "offsetMetres": 3.5,
+        "visualIdentification": "confirmed",
+        "visualReview": "המגדל הגבוה בעל חזית הבטון והאגף הנמוך נבדק בתצלום בזום 2. הנקודה הוצבה בלחיצה על מרכז החזית הגלויה, ולא על מרכז קו המתאר במפה. אין אימות גאודטי.",
+        "anchors": 1,
+        "targetIds": [
+          "w91057495"
+        ],
+        "references": [
+          "https://www.haifa.ac.il/2020/12/08/שיקום-חזיתות-הבטון-של-מגדל-אשכול/"
+        ],
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n833181797"
+      },
+      "tourId": "view-n833181797"
     },
     {
       "viewpointId": "n1425189593",
@@ -8773,12 +8806,12 @@
     },
     {
       "viewpointId": "n5116024883",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 10,
       "plannedDate": "2026-12-23",
       "reviewedAt": "2026-12-26",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMetres": 100,
         "queriedLocation": {
           "lat": 32.75774,
@@ -8791,8 +8824,19 @@
         "lon": 35.02764133367542,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRHFvOF9uNndF",
         "note": "נמצאה תמונה בחיפוש קרבה רשמי. כיסוי בלבד אינו אימות חזותי של התצפית או של המבנים.",
-        "offsetMetres": 25.8
-      }
+        "offsetMetres": 25.8,
+        "visualIdentification": "confirmed",
+        "visualReview": "החלק העליון של מגדל אשכול נראה בין העצים; נבדקו צורתו ואנטנות הגג. הנקודה הוצבה על החזית הגלויה בזום 2, בנפרד מהתצלום ממצפור הצוק. המפה הפתוחה מסמנת את מיקום קו המתאר כמקורב.",
+        "anchors": 1,
+        "targetIds": [
+          "w91057495"
+        ],
+        "references": [
+          "https://www.haifa.ac.il/2020/12/08/שיקום-חזיתות-הבטון-של-מגדל-אשכול/"
+        ],
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n5116024883"
+      },
+      "tourId": "view-n5116024883"
     },
     {
       "viewpointId": "n11454119276",
@@ -9179,12 +9223,12 @@
     },
     {
       "viewpointId": "n5598295995",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 11,
       "plannedDate": "2026-12-24",
       "reviewedAt": "2026-12-26",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMetres": 100,
         "queriedLocation": {
           "lat": 32.77372,
@@ -9197,8 +9241,19 @@
         "lon": 35.5303620139865,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDRfdW1yVnc.",
         "note": "נמצאה תמונה בחיפוש קרבה רשמי. כיסוי בלבד אינו אימות חזותי של התצפית או של המבנים.",
-        "offsetMetres": 2.3
-      }
+        "offsetMetres": 2.3,
+        "visualIdentification": "confirmed",
+        "visualReview": "נבדקו רחבת האבן, קורות העץ והעמודים הקמורים של הפרגולה. הנקודה הוצבה על קורת העץ הקדמית בתמונה. זיהוי הפרגולה נתמך בתיאור קק״ל; לא זוהו בניינים מרוחקים.",
+        "anchors": 1,
+        "targetIds": [
+          "n5598295995"
+        ],
+        "references": [
+          "https://www.kkl.org.il/travel/scenic_lookout_kl/"
+        ],
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n5598295995"
+      },
+      "tourId": "view-n5598295995"
     },
     {
       "viewpointId": "n4717819411",
