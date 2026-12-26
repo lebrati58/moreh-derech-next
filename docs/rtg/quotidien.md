@@ -2893,3 +2893,14 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 26 décembre 2026, 11 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant (recompté dans `public/rtg/places.json` de `origin/main` 338aa64).
+- **Bibliothèque** (recomptée dans `content/rtg/national-coverage.json`) : 102 documents prioritaires, 56 avec fiche et 46 sans.
+- **Candidat en attente** : חמת טבריה (`e37700b9fa58`, « דפדפת חמת טבריה - באנגלית »), brochure **en anglais seul**, 2 pages, sujet « מפה ועלון אתר » (carte et feuillet du site). Dans l'inventaire : sections vides, qualité du texte extrait 0,23, donc une lecture à l'image serait nécessaire. Non lue à ce passage et non écrite : la décision (a) de Lionel est toujours attendue. גמלא (`5f3dda0a6f30`) : même statut.
+- **Source non ouverte** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé.
+- **PR #212** : aucune réponse de Lionel (dernier commentaire, des bots Vercel et Cloudflare, le 17 décembre). `mergeable` n'est pas encore recalculé par GitHub à ce passage (`null`) ; le conflit signalé avant concernait des fichiers de données d'autres modules. Non résolu ici.
+- Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
