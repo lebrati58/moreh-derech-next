@@ -1260,6 +1260,156 @@
           "reviewedAt": "2026-12-26"
         }
       ]
+    },
+    {
+      "id": "view-n2056786939",
+      "viewpointId": "n2056786939",
+      "title": "בורג' סנג'אק — סיור מהבית",
+      "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQzJ4dG5hb3dF",
+      "imageDate": "2022-04",
+      "lat": 32.919169998588465,
+      "lon": 35.066391699342795,
+      "heading": 12.972055777704611,
+      "pitch": 0,
+      "zoom": 1,
+      "review": "מגדלור עכו זוהה בגליל השחור־לבן ותא האור מעל חומת בורג׳ סנג׳אק. הנקודה הוצבה על גוף המגדל הלבן הנראה מאחורי הגדר. הזיהוי נתמך בתיאור ובתצלום החברה לפיתוח עכו העתיקה.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQzJ4dG5hb3dF",
+      "anchors": [
+        {
+          "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQzJ4dG5hb3dF",
+          "imageDate": "2022-04",
+          "lat": 32.919169998588465,
+          "lon": 35.066391699342795,
+          "viewpointId": "n2056786939",
+          "viewpointTitle": "בורג' סנג'אק",
+          "targetId": "w816172806",
+          "heading": 12.972055777704611,
+          "pitch": 20.116385153907103,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-26T06:55:16.455Z",
+          "reviewedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "view-n2056786952",
+      "viewpointId": "n2056786952",
+      "title": "בורג' אל-קאשלה — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRHFxLW02Vmc.",
+      "imageDate": "2018-06",
+      "lat": 32.920879615780876,
+      "lon": 35.06650148547654,
+      "heading": 159.0096658491957,
+      "pitch": 0,
+      "zoom": 2,
+      "review": "מגדלור עכו נראה מדרום לבורג׳ אל־קאשלה, מעל החומה ובצבעי שחור ולבן. הנקודה הוצבה על גוף המגדל בזום 2 בתמונה זו, ללא העתקת זוויות מהתצלום בבורג׳ סנג׳אק.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRHFxLW02Vmc.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRHFxLW02Vmc.",
+          "imageDate": "2018-06",
+          "lat": 32.920879615780876,
+          "lon": 35.06650148547654,
+          "viewpointId": "n2056786952",
+          "viewpointTitle": "בורג' אל-קאשלה",
+          "targetId": "w816172806",
+          "heading": 159.0096658491957,
+          "pitch": 8.7422548141482,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-26T06:56:03.175Z",
+          "reviewedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "view-n2056740228",
+      "viewpointId": "n2056740228",
+      "title": "קאפו בורג' — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREVxcC16ZkE.",
+      "imageDate": "2017-10",
+      "lat": 32.921927988876895,
+      "lon": 35.073155920035745,
+      "heading": 285.3373643237338,
+      "pitch": 0,
+      "zoom": 2,
+      "review": "הכיפה הירוקה הגדולה, הצריח הגבוה והחזית הבהירה של מסגד אל־ג׳זאר זוהו והושוו לתצלום באתר החברה לפיתוח עכו העתיקה. הנקודה הוצבה על החזית הבהירה בזום 2. מבנים אחרים בקו הרקיע לא סומנו ללא זיהוי נוסף.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJREVxcC16ZkE.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREVxcC16ZkE.",
+          "imageDate": "2017-10",
+          "lat": 32.921927988876895,
+          "lon": 35.073155920035745,
+          "viewpointId": "n2056740228",
+          "viewpointTitle": "קאפו בורג'",
+          "targetId": "w196008084",
+          "heading": 285.3373643237338,
+          "pitch": 4.527322244633702,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-26T07:04:15.169Z",
+          "reviewedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "view-n3437920672",
+      "viewpointId": "n3437920672",
+      "title": "עמדת משמר — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRGE5b25JZlE.",
+      "imageDate": "2021-08",
+      "lat": 32.8481626193271,
+      "lon": 35.11204780102655,
+      "heading": 234.33343267819276,
+      "pitch": 0,
+      "zoom": 1,
+      "review": "על גג טחנת הקמח נבדקו עמדת הבטון וחרכי התצפית המלבניים. הנקודה הוצבה על החזית הבהירה מעל החרכים. הזיהוי והתאריך 1936 נתמכים בתיאור רשות הטבע והגנים; לא זוהו הבניינים המודרניים הרחוקים.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRGE5b25JZlE.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRGE5b25JZlE.",
+          "imageDate": "2021-08",
+          "lat": 32.8481626193271,
+          "lon": 35.11204780102655,
+          "viewpointId": "n3437920672",
+          "viewpointTitle": "עמדת משמר",
+          "targetId": "n3437920672",
+          "heading": 234.33343267819276,
+          "pitch": 4.980993036133853,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-26T07:03:34.074Z",
+          "reviewedAt": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "view-n9070800134",
+      "viewpointId": "n9070800134",
+      "title": "מצפה עדי — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRHE3WlQtY2c.",
+      "imageDate": "2017-04",
+      "lat": 32.7968002853082,
+      "lon": 35.518103567847554,
+      "heading": 274.57228480002703,
+      "pitch": 0,
+      "zoom": 1,
+      "review": "נבדקו רחבת הישיבה המדורגת, עמודי האבן והקירוי המעוגל של מצפה עדי. הנקודה הוצבה על עמוד אבן בקירוי הרחבה. תיאור האתר המוצל ומדרגות הישיבה תואם ליזכור. אין זיהוי של בנייני טבריה הרחוקים.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRHE3WlQtY2c.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRHE3WlQtY2c.",
+          "imageDate": "2017-04",
+          "lat": 32.7968002853082,
+          "lon": 35.518103567847554,
+          "viewpointId": "n9070800134",
+          "viewpointTitle": "מצפה עדי",
+          "targetId": "n9070800134",
+          "heading": 274.57228480002703,
+          "pitch": 3.014236388689408,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-26T07:03:04.175Z",
+          "reviewedAt": "2026-12-26"
+        }
+      ]
     }
   ]
 }

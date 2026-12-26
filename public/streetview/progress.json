@@ -9504,12 +9504,12 @@
     },
     {
       "viewpointId": "n9070800134",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 11,
       "plannedDate": "2026-12-24",
       "reviewedAt": "2026-12-26",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMetres": 100,
         "queriedLocation": {
           "lat": 32.79681,
@@ -9523,8 +9523,19 @@
         "lon": 35.518103567847554,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRHE3WlQtY2c.",
         "note": "בדיקת כיסוי בלבד; נדרש זיהוי חזותי וסימון לפני סיור מוכן.",
-        "offsetMetres": 2.7
-      }
+        "offsetMetres": 2.7,
+        "visualIdentification": "confirmed",
+        "visualReview": "נבדקו רחבת הישיבה המדורגת, עמודי האבן והקירוי המעוגל של מצפה עדי. הנקודה הוצבה על עמוד אבן בקירוי הרחבה. תיאור האתר המוצל ומדרגות הישיבה תואם ליזכור. אין זיהוי של בנייני טבריה הרחוקים.",
+        "anchors": 1,
+        "targetIds": [
+          "n9070800134"
+        ],
+        "references": [
+          "https://www.izkor.gov.il/en_9cf0d16e957370f68f43009430e80b78"
+        ],
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n9070800134"
+      },
+      "tourId": "view-n9070800134"
     },
     {
       "viewpointId": "n8745460917",
@@ -10001,12 +10012,12 @@
     },
     {
       "viewpointId": "n3437920672",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 11,
       "plannedDate": "2026-12-24",
       "reviewedAt": "2026-12-26",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMetres": 100,
         "queriedLocation": {
           "lat": 32.84813,
@@ -10020,8 +10031,19 @@
         "lon": 35.11204780102655,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRGE5b25JZlE.",
         "note": "בדיקת כיסוי בלבד; נדרש זיהוי חזותי וסימון לפני סיור מוכן.",
-        "offsetMetres": 5.8
-      }
+        "offsetMetres": 5.8,
+        "visualIdentification": "confirmed",
+        "visualReview": "על גג טחנת הקמח נבדקו עמדת הבטון וחרכי התצפית המלבניים. הנקודה הוצבה על החזית הבהירה מעל החרכים. הזיהוי והתאריך 1936 נתמכים בתיאור רשות הטבע והגנים; לא זוהו הבניינים המודרניים הרחוקים.",
+        "anchors": 1,
+        "targetIds": [
+          "n3437920672"
+        ],
+        "references": [
+          "https://www.parks.org.il/reserve-park/שמורת-טבע-עין-אפק/"
+        ],
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n3437920672"
+      },
+      "tourId": "view-n3437920672"
     },
     {
       "viewpointId": "n7411298613",
@@ -10507,12 +10529,12 @@
     },
     {
       "viewpointId": "n2056786939",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 12,
       "plannedDate": "2026-12-25",
       "reviewedAt": "2026-12-26",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMetres": 100,
         "queriedLocation": {
           "lat": 32.91918,
@@ -10526,8 +10548,19 @@
         "lon": 35.066391699342795,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQzJ4dG5hb3dF",
         "note": "בדיקת כיסוי בלבד; נדרש זיהוי חזותי וסימון לפני סיור מוכן.",
-        "offsetMetres": 1.4
-      }
+        "offsetMetres": 1.4,
+        "visualIdentification": "confirmed",
+        "visualReview": "מגדלור עכו זוהה בגליל השחור־לבן ותא האור מעל חומת בורג׳ סנג׳אק. הנקודה הוצבה על גוף המגדל הלבן הנראה מאחורי הגדר. הזיהוי נתמך בתיאור ובתצלום החברה לפיתוח עכו העתיקה.",
+        "anchors": 1,
+        "targetIds": [
+          "w816172806"
+        ],
+        "references": [
+          "https://www.akko.org.il/route/the-walls-route/"
+        ],
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n2056786939"
+      },
+      "tourId": "view-n2056786939"
     },
     {
       "viewpointId": "n2056786929",
@@ -10549,12 +10582,12 @@
     },
     {
       "viewpointId": "n2056786952",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 12,
       "plannedDate": "2026-12-25",
       "reviewedAt": "2026-12-26",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMetres": 100,
         "queriedLocation": {
           "lat": 32.92078,
@@ -10568,17 +10601,28 @@
         "lon": 35.06650148547654,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRHFxLW02Vmc.",
         "note": "בדיקת כיסוי בלבד; נדרש זיהוי חזותי וסימון לפני סיור מוכן.",
-        "offsetMetres": 22.7
-      }
+        "offsetMetres": 22.7,
+        "visualIdentification": "confirmed",
+        "visualReview": "מגדלור עכו נראה מדרום לבורג׳ אל־קאשלה, מעל החומה ובצבעי שחור ולבן. הנקודה הוצבה על גוף המגדל בזום 2 בתמונה זו, ללא העתקת זוויות מהתצלום בבורג׳ סנג׳אק.",
+        "anchors": 1,
+        "targetIds": [
+          "w816172806"
+        ],
+        "references": [
+          "https://www.akko.org.il/route/the-walls-route/"
+        ],
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n2056786952"
+      },
+      "tourId": "view-n2056786952"
     },
     {
       "viewpointId": "n2056740228",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 12,
       "plannedDate": "2026-12-25",
       "reviewedAt": "2026-12-26",
       "evidence": {
-        "method": "google-maps-js-streetview-nearest",
+        "method": "visual-image-review-and-editor-image-click",
         "radiusMetres": 100,
         "queriedLocation": {
           "lat": 32.92195,
@@ -10592,8 +10636,19 @@
         "lon": 35.073155920035745,
         "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJREVxcC16ZkE.",
         "note": "בדיקת כיסוי בלבד; נדרש זיהוי חזותי וסימון לפני סיור מוכן.",
-        "offsetMetres": 2.9
-      }
+        "offsetMetres": 2.9,
+        "visualIdentification": "confirmed",
+        "visualReview": "הכיפה הירוקה הגדולה, הצריח הגבוה והחזית הבהירה של מסגד אל־ג׳זאר זוהו והושוו לתצלום באתר החברה לפיתוח עכו העתיקה. הנקודה הוצבה על החזית הבהירה בזום 2. מבנים אחרים בקו הרקיע לא סומנו ללא זיהוי נוסף.",
+        "anchors": 1,
+        "targetIds": [
+          "w196008084"
+        ],
+        "references": [
+          "https://www.akko.org.il/attraction/the-mosques-of-old-akko/"
+        ],
+        "readyUrl": "https://lebrati58.github.io/moreh-derech-next/map.html?f=views&sv=view-n2056740228"
+      },
+      "tourId": "view-n2056740228"
     },
     {
       "viewpointId": "n5600031734",
