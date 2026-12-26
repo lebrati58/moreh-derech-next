@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T07:00:00.582Z",
+ "generatedAt": "2026-12-26T06:35:59.369Z",
  "demo": true,
  "method": "Points de vue : calque תצפיות (OpenStreetMap). Monuments : calques בתי תפילה, עתיקות, תצפיות (OpenStreetMap, Wikidata, Wikipédia). Altitude du sol : relief SRTM (voir eleSrc). Hauteur des bâtiments inconnue. Masquage : relief seulement, pas les bâtiments. Visibilité réelle : jamais vérifiée par ce robot.",
  "license": "© OpenStreetMap contributors, ODbL ; Wikidata CC0 ; Wikipédia CC BY-SA ; SRTM (NASA)",
@@ -1173,6 +1173,75 @@
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
+   "id": "n760193978",
+   "layer": "views",
+   "name": {
+    "he": "מצפור דויד איזן",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.73721,
+   "lon": 35.05449,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "קיר ההנצחה במצפור דוד איזן נושא את שמות דוד איזן ושבעת חבריו שנפלו עמו ליד תעלת סואץ במאי 1970. בתמונה נראים לוח השמות והכיתוב שבראשו, התואמים לתיאור באתר יזכור.",
+   "textSrc": "יזכור — משרד הביטחון",
+   "textUrl": "https://www.izkor.gov.il/monument/en_62540235b3bf6066b386f95b03a6f398/",
+   "imageLabelHe": "קיר ההנצחה במצפור דוד איזן",
+   "ele": 467,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n5598295995",
+   "layer": "views",
+   "name": {
+    "he": "מצפור קרל לוץ",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.77372,
+   "lon": 35.53034,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q135994813",
+   "wp": "he:מצפור קרל לוץ",
+   "text": "הפרגולה במצפור קרל לוץ מקורה בקורות עץ וניצבת מעל רחבת אבן ביער שווייץ. המצפור מוקדש לדיפלומט השווייצרי קרל לוץ, חסיד אומות העולם שסייע להצלת יהודים בשואה.",
+   "textSrc": "קרן קימת לישראל",
+   "textUrl": "https://www.kkl.org.il/travel/scenic_lookout_kl/",
+   "imageLabelHe": "הפרגולה במצפור קרל לוץ",
+   "ele": 149,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "n3800723609",
+   "layer": "views",
+   "name": {
+    "he": "מצפה לוי אשכול",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.67324,
+   "lon": 35.53988,
+   "anchor": "נקודה במפה הפתוחה (OSM)",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": null,
+   "wp": null,
+   "text": "אנדרטת לוי אשכול בדרך הנוף יבנאל–מנחמיה היא סלע גדול שעליו שלטי הנצחה. היא מוקדשת לראש הממשלה השלישי של ישראל. בתצלום אפשר לקרוא את שמו על הסלע.",
+   "textSrc": "קרן קימת לישראל",
+   "textUrl": "https://www.kkl.org.il/travel/scenic_lookout_eshkol/",
+   "imageLabelHe": "אנדרטת לוי אשכול",
+   "ele": 6,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
    "id": "w816172806",
    "layer": "osm",
    "name": {
@@ -1196,75 +1265,6 @@
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   },
   {
-   "id": "n760193978",
-   "layer": "views",
-   "name": {
-    "he": "מצפור דויד איזן",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 32.73721,
-   "lon": 35.05449,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "קיר ההנצחה במצפור דוד איזן נושא את שמות דוד איזן ושבעת חבריו שנפלו עמו ליד תעלת סואץ במאי 1970. בתמונה נראים לוח השמות והכיתוב שבראשו, התואמים לתיאור באתר יזכור.",
-   "textSrc": "יזכור — משרד הביטחון",
-   "textUrl": "https://www.izkor.gov.il/monument/en_62540235b3bf6066b386f95b03a6f398/",
-   "imageLabelHe": "קיר ההנצחה במצפור דוד איזן",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "n5598295995",
-   "layer": "views",
-   "name": {
-    "he": "מצפור קרל לוץ",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 32.77372,
-   "lon": 35.53034,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": "Q135994813",
-   "wp": "he:מצפור קרל לוץ",
-   "text": "הפרגולה במצפור קרל לוץ מקורה בקורות עץ וניצבת מעל רחבת אבן ביער שווייץ. המצפור מוקדש לדיפלומט השווייצרי קרל לוץ, חסיד אומות העולם שסייע להצלת יהודים בשואה.",
-   "textSrc": "קרן קימת לישראל",
-   "textUrl": "https://www.kkl.org.il/travel/scenic_lookout_kl/",
-   "imageLabelHe": "הפרגולה במצפור קרל לוץ",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
-   "id": "n3800723609",
-   "layer": "views",
-   "name": {
-    "he": "מצפה לוי אשכול",
-    "fr": null
-   },
-   "cat": "other",
-   "lat": 32.67324,
-   "lon": 35.53988,
-   "anchor": "נקודה במפה הפתוחה (OSM)",
-   "anchorH": null,
-   "year": null,
-   "period": null,
-   "wd": null,
-   "wp": null,
-   "text": "אנדרטת לוי אשכול בדרך הנוף יבנאל–מנחמיה היא סלע גדול שעליו שלטי הנצחה. היא מוקדשת לראש הממשלה השלישי של ישראל. בתצלום אפשר לקרוא את שמו על הסלע.",
-   "textSrc": "קרן קימת לישראל",
-   "textUrl": "https://www.kkl.org.il/travel/scenic_lookout_eshkol/",
-   "imageLabelHe": "אנדרטת לוי אשכול",
-   "ele": null,
-   "eleSrc": null
-  },
-  {
    "id": "w91057495",
    "layer": "osm",
    "name": {
@@ -1284,8 +1284,8 @@
    "text": "מגדל אשכול הוא מבנה בולט בקמפוס הכרמל של אוניברסיטת חיפה. חזיתות הבטון שלו שוקמו תוך שמירה על צורתו החיצונית. הסימון החזותי מצביע על חזית המגדל, בנפרד בכל תמונת רחוב.",
    "textSrc": "אוניברסיטת חיפה",
    "textUrl": "https://www.haifa.ac.il/2020/12/08/שיקום-חזיתות-הבטון-של-מגדל-אשכול/",
-   "ele": null,
-   "eleSrc": null
+   "ele": 494,
+   "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
   }
  ]
 }
