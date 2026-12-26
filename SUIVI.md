@@ -6,6 +6,20 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ---
 
+## 25 décembre 2026 · 🥾 שביל ישראל : plan « refaire mieux et plus précis » (Claude) — à reprendre
+- PR #233 fusionnée, publication vérifiée (page en ligne, fonction `shvil-agent` v3 qui répond `not_configured`). Testé en navigateur automatique, pas sur un vrai téléphone.
+- ⛔ Toujours à faire par Lionel : secret `ANTHROPIC_API_KEY` (https://supabase.com/dashboard/project/evvutvnfmbhdxeyzmknv/settings/functions) et `supabase/ai_usage.sql` si pas encore lancé.
+- Lionel veut une version plus précise. Idées proposées, rien n'est encore construit :
+  - **A** : « où je suis sur le Shvil » hors ligne (GPS ramené sur le tracé, km faits et restants, prochain point utile).
+  - **B** : une fiche par tronçon du sud au nord, avec sources (israshvil.org.il est inaccessible d'ici, passer par un workflow GitHub ou par des documents du Drive).
+  - **C** : plan d'étapes jour par jour relié au journal.
+  - **D** : bouton « quelqu'un sait où je suis » (position et heure d'arrivée par WhatsApp ou SMS, rien stocké).
+  - **E** : quiz qui suit le trajet.
+  - **F** : journal en album souvenir.
+  - **G** : activer l'IA.
+- Proposition : commencer par A + B pour le désert (Eilat → Mitzpe Ramon), sur une nouvelle branche avec sa PR.
+- ⏳ Questions ouvertes pour Lionel : que veut dire « supreme guide » ? Y a-t-il des documents du cours sur les tronçons du Shvil ou le Néguev ?
+
 ## 20 décembre 2026 (suite) · 🥾 שביל ישראל : niveaux, points et ניקוד (Claude) — branche `claude/affectionate-faraday-5i8fer`
 - **Demande de Lionel** : « pour être un super prof », choisir le niveau, avec ou sans points, avec ou sans ניקוד (« les deux »).
 - **Fait** : réglages sur l'accueil, dans chaque conversation et dans le quiz (défaut : débutante, sans points, sans voyelles). Quiz par niveau, points facultatifs, proposition de monter de niveau après 5 bonnes réponses. Agents : niveau + réponse vocalisée. Quiz vocalisé par Claude, **refusé si le texte change** (contrôle serveur et page). Détails : [docs/shvil.md](docs/shvil.md).
