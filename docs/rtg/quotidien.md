@@ -2982,3 +2982,14 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 27 décembre 2026, 22 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte, recomptée dans `public/rtg/places.json` de `origin/main` (script) : 50 lieux, 30 avec fiche (`"fx": true`), 20 écartés, 0 restant.
+- **Bibliothèque**, recomptée dans `content/rtg/national-coverage.json` de `origin/main` : 102 documents prioritaires, 56 avec fiche, 46 sans. Le schéma n'a pas de champ de langue : le classement hébreu / autres langues vient de l'analyse du 14 décembre, et les titres des 46 documents sans fiche ont été relus (tous ont un titre en hébreu, y compris les éditions anglaises). Aucune brochure hébraïque nouvelle identifiée.
+- **Candidats en attente** : חמת טבריה (`e37700b9fa58`) et גמלא (`5f3dda0a6f30`), brochures **en anglais seul**. Rien écrit : la décision (a) de Lionel est toujours attendue. חמת טבריה est dans la PR #254 d'un autre agent : ce passage n'y touche pas.
+- **Source non ouverte** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé. Rien vu ni en image ni en texte.
+- **PR #212** : toujours ouverte, en conflit avec `main` (`mergeable: false`). Aucune réponse de Lionel depuis le 17 décembre (seuls les bots Vercel et Cloudflare). Conflit non résolu ici, pour ne pas réécrire le travail d'autres modules.
+- Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
