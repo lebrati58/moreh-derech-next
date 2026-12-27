@@ -1470,6 +1470,66 @@
           "reviewedAt": "2026-12-27"
         }
       ]
+    },
+    {
+      "id": "view-n14391056420",
+      "viewpointId": "n14391056420",
+      "title": "מצפה אלמוגי — סיור מהבית",
+      "panoId": "euVamOZMoz5Hfe_H3GlkDA",
+      "imageDate": "2015-07",
+      "lat": 32.778694677113165,
+      "lon": 35.003510157109055,
+      "heading": 142.22413620764684,
+      "pitch": 7.757382877641702,
+      "zoom": 2,
+      "review": "מגדל אשכול של אוניברסיטת חיפה זוהה על קו הרכס לפי צורתו המלבנית הגבוהה, ביחס לבנייני הסביבה. העוגן הוצב בלחיצה על החזית הגלויה בתמונה הזאת לאחר הגדלה. אין זיהוי של יתר הבניינים ואין מדידה גאודטית. התצלום מציג את הכביש והמעקה ליד התצפית, במרחק של כ-11 מטרים מנקודת הקטלוג.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=euVamOZMoz5Hfe_H3GlkDA",
+      "anchors": [
+        {
+          "panoId": "euVamOZMoz5Hfe_H3GlkDA",
+          "imageDate": "2015-07",
+          "lat": 32.778694677113165,
+          "lon": 35.003510157109055,
+          "viewpointId": "n14391056420",
+          "viewpointTitle": "מצפה אלמוגי",
+          "targetId": "w91057495",
+          "heading": 142.22413620764684,
+          "pitch": 7.757382877641702,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-27T17:01:56.806Z",
+          "reviewedAt": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "view-w67227526",
+      "viewpointId": "w67227526",
+      "title": "גבעת השבשבת — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQzB0ZlhXUHc.",
+      "imageDate": "2019-10",
+      "lat": 32.78544999326194,
+      "lon": 35.01342722838842,
+      "heading": 160.2587007167814,
+      "pitch": 8.035198651607569,
+      "zoom": 2,
+      "review": "מגדל אשכול של אוניברסיטת חיפה זוהה על קו הרכס לפי צורתו המלבנית הגבוהה, ביחס לבנייני הסביבה. העוגן הוצב בלחיצה על החזית הגלויה בתמונה הזאת לאחר הגדלה. אין זיהוי של יתר הבניינים ואין מדידה גאודטית. התצלום מציג את הנוף מגבעת השבשבת; המגדל הגבוה בולט בצד השמאלי של שורת הבניינים.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQzB0ZlhXUHc.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQzB0ZlhXUHc.",
+          "imageDate": "2019-10",
+          "lat": 32.78544999326194,
+          "lon": 35.01342722838842,
+          "viewpointId": "w67227526",
+          "viewpointTitle": "גבעת השבשבת",
+          "targetId": "w91057495",
+          "heading": 160.2587007167814,
+          "pitch": 8.035198651607569,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-27T17:02:47.894Z",
+          "reviewedAt": "2026-12-27"
+        }
+      ]
     }
   ]
 }
