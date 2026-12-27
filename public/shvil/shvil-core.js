@@ -25,6 +25,15 @@
       (q.topic === 'geology' || (words && words.length && re.test(q.q + ' ' + (q.explanation || '')))));
   }
 
+  // « Apprendre par lieu » : les lieux qui ont au moins une question du cours, et les questions d'un lieu.
+  // Mot entier, avec les préfixes hébreux courants (ו ה ב ל מ ש כ) : « רמון » ne doit pas trouver « ארמון ».
+  const wordRe = w => new RegExp('(^|[^\u05D0-\u05EA])[\u05D5\u05D4\u05D1\u05DC\u05DE\u05E9\u05DB]{0,2}' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\u05D0-\u05EA])');
+  const mentions = (q, w) => wordRe(w).test(q.q + ' ' + (q.explanation || '') + ' ' + q.options[q.correct]);
+  function placeWords(bank, words) {
+    return (words || []).map(w => ({ w, n: (bank || []).filter(q => mentions(q, w)).length })).filter(x => x.n > 0);
+  }
+  function byPlace(bank, w) { return w ? (bank || []).filter(q => mentions(q, w)) : []; }
+
   function pick(arr, avoid, rnd) {
     const r = rnd || Math.random;
     const fresh = arr.filter(q => !(avoid && avoid.has(q.id)));
@@ -109,5 +118,5 @@
     return lines;
   }
 
-  return { LEVELS, DEFAULT_PREFS, prefs, byLevel, points, nextLevel, stripNikud, nikudLines, TURNS, MSG_MAX, water, quizBank, pick, checklistProgress, trimHistory, errorText, journalHtml, fit, esc };
+  return { placeWords, byPlace, LEVELS, DEFAULT_PREFS, prefs, byLevel, points, nextLevel, stripNikud, nikudLines, TURNS, MSG_MAX, water, quizBank, pick, checklistProgress, trimHistory, errorText, journalHtml, fit, esc };
 });

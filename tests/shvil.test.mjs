@@ -114,8 +114,35 @@ test('contenu : faits sourcés, numéros d\'urgence, outils existants', async ()
   const app = await read('public/shvil/shvil-app.js');
   for (const a of DATA.agents) {
     assert.ok(new RegExp('\\b' + a.tool + '\\(pane').test(app), 'outil ' + a.tool);
-    assert.equal(a.starters.length, 3, a.id);
+    // Sans IA : chaque compagnon a ses questions-réponses écrites à l'avance (ou « apprendre par lieu »).
+    if (a.learn) { assert.ok(!a.faq, a.id); continue; }
+    assert.ok(a.faq.length >= 3, a.id);
+    for (const f of a.faq) {
+      assert.ok(f.q && f.a.length && f.a.every(x => typeof x === 'string' && x.trim()), a.id + ' : ' + f.q);
+      for (const s of f.src || []) assert.ok(s.t && s.url, f.q);
+    }
   }
+  assert.equal(DATA.agents.filter(a => a.learn).map(a => a.id).join(), 'learn');
+});
+
+test('sans IA : la page n\'appelle plus la fonction pour répondre, et le ניקוד (IA) est masqué', async () => {
+  const app = await read('public/shvil/shvil-app.js');
+  assert.ok(!/function chat\(|ask\(/.test(app), 'plus de chat');
+  assert.ok(/const NIKUD_ON = false/.test(app));
+  assert.ok(!/בינה מלאכותית ויכול/.test(app), 'plus d\'avertissement « IA »');
+  // Une réponse qui reprend un fait sourcé cite au moins une source de ce fait.
+  const facts = new Map(DATA.facts.map(f => [f.he, f.src.map(s => s.url)]));
+  for (const a of DATA.agents) for (const f of a.faq || []) for (const x of f.a)
+    if (facts.has(x)) assert.ok((f.src || []).some(s => facts.get(x).includes(s.url)), f.q);
+});
+
+test('apprendre par lieu : mot entier avec préfixes, lieux sans question ignorés', () => {
+  const Q = (q, e) => ({ q, explanation: e || '', options: ['א', 'ב', 'ג', 'ד'], correct: 0 });
+  const bank = [Q('במכתש רמון רואים מנסרות'), Q('הארמון של הורדוס'), Q('מה יש בים המלח?'), Q('ומרמון יורדים', 'הסבר')];
+  assert.equal(S.byPlace(bank, 'רמון').length, 2);
+  assert.equal(S.byPlace(bank, 'ים המלח').length, 1);
+  assert.equal(S.byPlace(bank, '').length, 0);
+  assert.deepEqual(S.placeWords(bank, ['רמון', 'חרמון']).map(x => [x.w, x.n]).flat(), ['רמון', 2]);
 });
 
 test('hors-ligne : la page et ses fichiers sont dans le cache du service worker', async () => {

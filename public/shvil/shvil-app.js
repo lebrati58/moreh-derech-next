@@ -1,6 +1,8 @@
-// « שביל ישראל — 5 מלווים » : interface. Avec réseau, chaque agent répond via la fonction
-// Supabase « shvil-agent » (Claude). Sans réseau, chaque agent garde un outil qui marche
-// entièrement dans le téléphone : checklist, carte, calcul d'eau, quiz, carnet avec photos.
+// « שביל ישראל — 5 מלווים » : interface, SANS IA (choix de Lionel, 27/12/2026).
+// Chaque compagnon a des questions-réponses écrites à l'avance avec leurs sources (shvil.json)
+// et un outil qui marche entièrement dans le téléphone : checklist, carte, eau, quiz, carnet.
+// La fonction Supabase « shvil-agent » reste en réserve, mais la page ne l'appelle plus
+// (sauf le ניקוד, masqué tant que NIKUD_ON est faux).
 (function () {
   'use strict';
   const S = window.MDShvil, $app = document.getElementById('app'), $net = document.getElementById('net');
@@ -22,14 +24,15 @@
 
   // ------------------------------------------------------------------ réglages « super prof »
   const PREF_KEY = 'mdl_shvil_prefs';
-  const getPrefs = () => S.prefs(store.get(PREF_KEY, {}));
+  const NIKUD_ON = false; // ניקוד = IA : masqué en attendant la décision de Lionel
+  const getPrefs = () => { const p = S.prefs(store.get(PREF_KEY, {})); if (!NIKUD_ON) p.nikud = false; return p; };
   const LEVEL_HE = { easy: '🌱 מתחילה', medium: '🌿 בינונית', hard: '🌳 מתקדמת' };
   function prefsHtml(score) {
     const p = getPrefs();
     const seg = (k, opts) => '<div class="seg" data-k="' + k + '">' + opts.map(o => '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (String(p[k]) === o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
     return '<div class="prefs"><div class="field"><span>רמה</span>' + seg('level', [['easy', LEVEL_HE.easy], ['medium', LEVEL_HE.medium], ['hard', LEVEL_HE.hard]]) + '</div>' +
       (score ? '<div class="field"><span>ספירת נקודות</span>' + seg('score', [['false', '🙂 בלי נקודות'], ['true', '🎯 עם נקודות']]) + '</div>' : '') +
-      '<div class="field"><span>ניקוד</span>' + seg('nikud', [['false', 'בלי ניקוד'], ['true', 'עִם נִקּוּד']]) + '</div></div>';
+      (NIKUD_ON ? '<div class="field"><span>ניקוד</span>' + seg('nikud', [['false', 'בלי ניקוד'], ['true', 'עִם נִקּוּד']]) + '</div>' : '') + '</div>';
   }
   function bindPrefs(root, onChange) {
     root.querySelectorAll('.prefs .seg button').forEach(b => b.onclick = () => {
@@ -39,9 +42,8 @@
       if (onChange) onChange(k);
     });
   }
-  const prefsLine = () => { const p = getPrefs(); return LEVEL_HE[p.level] + ' · ' + (p.nikud ? 'עִם נִקּוּד' : 'בלי ניקוד'); };
+  const prefsLine = () => { const p = getPrefs(); return LEVEL_HE[p.level] + (NIKUD_ON ? ' · ' + (p.nikud ? 'עִם נִקּוּד' : 'בלי ניקוד') : ''); };
 
-  function ask(agent, messages) { const p = getPrefs(); return call({ agent, messages, level: p.level, nikud: p.nikud }); }
   async function call(payload) {
     if (navigator.onLine === false) return { ok: false, error: 'offline' };
     const c = window.MDL_CONFIG; if (!c || !c.url) return { ok: false, error: 'not_configured' };
@@ -59,7 +61,7 @@
   function route() {
     const h = location.hash.replace(/^#\/?/, '').split('/');
     const a = DATA && DATA.agents.find(x => x.id === h[1]);
-    if (h[0] === 'a' && a) agentView(a, h[2] === 'tool' ? 'tool' : 'chat'); else home();
+    if (h[0] === 'a' && a) agentView(a, h[2] === 'tool' ? 'tool' : 'faq'); else home();
     scrollTo(0, 0);
   }
   addEventListener('hashchange', route);
@@ -77,12 +79,12 @@
       '<li>לפתוח את הדף הזה פעם אחת עם רשת, לפני היציאה.</li>' +
       '<li>להוסיף אותו למסך הבית של הטלפון.</li>' +
       '<li>לפתוח גם את המפה עם שכבת השבילים פעם אחת עם רשת.</li>' +
-      '<li>הרשימה, מחשבון המים, החידון והיומן נשמרים בטלפון. רק השיחה עם המלווה צריכה רשת.</li></ul></div>' +
+      '<li>אחרי זה הכול עובד בלי רשת: השאלות והתשובות, הרשימה, מחשבון המים, החידון והיומן.</li></ul></div>' +
       '<details class="card"><summary>📌 עובדות ומקורות — מה בדקנו ומה עוד צריך לבדוק</summary>' +
       d.facts.map(f => '<div class="fact">' + esc(f.he) + (f.check ? '<span class="badge">לבדוק לפני היציאה</span>' : '') + '<br>' +
         f.src.map(s => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.t) + '</a>').join('') + '</div>').join('') +
       '</details>' +
-      '<p class="small center">המלווים הם בינה מלאכותית ויכולים לטעות. בבטיחות — תמיד לעצור ולהתקשר 101.</p>';
+      '<p class="small center">כל התשובות כתובות מראש, בלי בינה מלאכותית. מה שמסומן ״לבדוק״ — לבדוק. בבטיחות — תמיד לעצור ולהתקשר 101.</p>';
     bindPrefs($app);
   }
 
@@ -100,46 +102,51 @@
     $app.innerHTML =
       '<a class="pill" href="#/">→ כל המלווים</a>' +
       '<div class="head"><span class="ico" aria-hidden="true">' + a.emoji + '</span><div><h1>' + esc(a.he) + '</h1><p class="sub" style="margin:0">' + esc(a.tag) + '</p></div></div>' +
-      '<div class="tabs" role="tablist"><button type="button" role="tab" data-t="chat" aria-selected="' + (tab === 'chat') + '">💬 לשאול</button>' +
+      '<div class="tabs" role="tablist"><button type="button" role="tab" data-t="faq" aria-selected="' + (tab === 'faq') + '">' + (a.learn ? '📖 ללמוד לפי מקום' : '📖 שאלות ותשובות') + '</button>' +
       '<button type="button" role="tab" data-t="tool" aria-selected="' + (tab === 'tool') + '">' + esc(a.toolHe) + '</button></div>' +
       '<div id="pane"></div>';
     $app.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { location.hash = '#/a/' + a.id + (b.dataset.t === 'tool' ? '/tool' : ''); });
     const pane = document.getElementById('pane');
-    if (tab === 'chat') chat(a, pane); else TOOLS[a.tool](pane, a);
+    if (tab !== 'faq') TOOLS[a.tool](pane, a); else if (a.learn) places(pane, a); else faq(pane, a);
   }
 
-  function chat(a, pane) {
-    const key = 'mdl_shvil_chat_' + a.id;
-    let hist = store.get(key, []);
-    pane.innerHTML = '<details class="card" id="pf"><summary>⚙️ <span id="pfsum"></span></summary>' + prefsHtml(false) + '<p class="small">המלווה יסביר לפי הרמה, ויכתוב בניקוד אם בחרת.</p></details>' +
-      '<div class="card"><div class="chat" id="chat"></div><div class="chips" id="chips"></div>' +
-      '<div class="ask"><textarea id="q" rows="2" maxlength="' + S.MSG_MAX + '" placeholder="לכתוב שאלה…"></textarea><button class="btn" id="send" type="button">שליחה</button></div>' +
-      '<div class="row"><button class="btn ghost" id="clear" type="button">🗑️ שיחה חדשה</button><a class="btn ghost" href="#/a/' + a.id + '/tool" style="text-decoration:none">' + esc(a.toolHe) + ' (בלי רשת)</a></div>' +
-      '<p class="small">המלווה הוא בינה מלאכותית ויכול לטעות. מה שכתוב ״לבדוק״ — לבדוק. בבטיחות — תמיד 101.</p></div>';
-    const $c = pane.querySelector('#chat'), $q = pane.querySelector('#q'), $s = pane.querySelector('#send');
-    if (window.MDI18N) $q.placeholder = window.MDI18N.t($q.placeholder); // i18n.js ne touche pas aux <textarea>
-    const sum = () => { pane.querySelector('#pfsum').textContent = prefsLine(); };
-    sum(); bindPrefs(pane, sum);
-    function draw(extra) {
-      $c.innerHTML = (hist.length ? '' : '<div class="msg assistant">שלום! אני ' + esc(a.emoji + ' ' + a.he) + '. במה אפשר לעזור?</div>') +
-        hist.map(m => '<div class="msg ' + (m.role === 'user' ? 'user' : m.role === 'note' ? 'note' : 'assistant') + '">' + esc(m.content) + '</div>').join('') + (extra || '');
-      pane.querySelector('#chips').innerHTML = hist.length ? '' : a.starters.map(s => '<button class="chip" type="button">' + esc(s) + '</button>').join('');
-      pane.querySelectorAll('.chip').forEach(b => b.onclick = () => send(b.textContent));
+  const srcLinks = src => (src || []).map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a>').join(' · ');
+  const toolBtn = a => '<div class="row"><a class="btn ghost" style="text-decoration:none" href="#/a/' + a.id + '/tool">' + esc(a.toolHe) + '</a></div>';
+
+  // Questions-réponses écrites à l'avance : chaque fait vient d'une source citée dans shvil.json.
+  function faq(pane, a) {
+    pane.innerHTML = '<div class="card faq">' + a.faq.map((f, i) =>
+      '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(f.q) + '</summary><ul class="rules">' + f.a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+      (f.check ? '<p><span class="badge">לבדוק לפני היציאה</span></p>' : '') +
+      (f.src ? '<p class="small">מקור: ' + srcLinks(f.src) + '</p>' : '') +
+      (f.note ? '<p class="small">' + esc(f.note) + '</p>' : '') +
+      (f.tool ? toolBtn(a) : '') + '</details>').join('') + '</div>' +
+      '<p class="small center">לא מצאת תשובה? באתר שביל ישראל יש מידע מעודכן: <a href="https://israshvil.org.il/" target="_blank" rel="noopener">israshvil.org.il</a></p>';
+  }
+
+  // « Apprendre par lieu » : les questions du cours qui parlent d'un lieu, montrées comme des fiches (bonne réponse + source).
+  async function loadBank() {
+    if (!BANK) BANK = S.quizBank(await (await fetch('campus/lessons.json')).json(), DATA.quizWords);
+    return BANK;
+  }
+  async function places(pane, a) {
+    pane.innerHTML = '<div class="card"><p class="sub">טוען…</p></div>';
+    try { await loadBank(); } catch (e) { pane.innerHTML = '<div class="card"><p>צריך לפתוח את הדף הזה פעם אחת עם רשת. אחר כך הוא עובד גם בלי רשת.</p></div>'; return; }
+    const words = S.placeWords(BANK, DATA.places);
+    let cur = store.get('mdl_shvil_place', '') ; if (!words.some(w => w.w === cur)) cur = words.length ? words[0].w : '';
+    function draw(all) {
+      const cards = S.byPlace(BANK, cur), show = all ? cards : cards.slice(0, 6);
+      pane.innerHTML = '<div class="card"><h2>📍 על מה רוצים ללמוד?</h2><p class="sub">עובדות מחומרי הקורס על המקומות שבדרך.</p><div class="chips">' +
+        words.map(w => '<button class="chip" type="button" data-w="' + esc(w.w) + '" aria-pressed="' + (w.w === cur) + '">' + esc(w.w) + ' (' + w.n + ')</button>').join('') + '</div></div>' +
+        show.map(q => '<div class="card learn"><p class="q">' + esc(q.q) + '</p><p>✔ <b>' + esc(q.options[q.correct]) + '</b></p>' +
+          (q.explanation ? '<p>' + esc(q.explanation) + '</p>' : '') +
+          (q.url ? '<p class="small">מקור: <a href="' + esc(q.url) + '" target="_blank" rel="noopener">' + esc(q.source || 'מסמך הקורס') + '</a></p>' : '<p class="small">מקור: ' + esc(q.source) + '</p>') + '</div>').join('') +
+        (cards.length > show.length ? '<div class="row"><button class="btn ghost" id="more" type="button">עוד ' + (cards.length - show.length) + ' ←</button></div>' : '') +
+        toolBtn(a);
+      pane.querySelectorAll('.chip').forEach(b => b.onclick = () => { cur = b.dataset.w; store.set('mdl_shvil_place', cur); draw(false); });
+      const m = pane.querySelector('#more'); if (m) m.onclick = () => draw(true);
     }
-    async function send(text) {
-      text = String(text || '').trim(); if (!text || $s.disabled) return;
-      hist.push({ role: 'user', content: text.slice(0, S.MSG_MAX) }); $q.value = '';
-      $s.disabled = true; draw('<div class="msg assistant typing">…</div>');
-      const r = await ask(a.id, S.trimHistory(hist.filter(m => m.role !== 'note')));
-      if (r.ok) hist.push({ role: 'assistant', content: r.reply });
-      else hist.push({ role: 'note', content: S.errorText(r.error) });
-      hist = hist.slice(-40); store.set(key, hist); $s.disabled = false; draw();
-      const last = $c.lastElementChild; if (last && last.scrollIntoView) last.scrollIntoView({ block: 'nearest' });
-    }
-    $s.onclick = () => send($q.value);
-    $q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send($q.value); } });
-    pane.querySelector('#clear').onclick = () => { hist = []; store.set(key, hist); draw(); };
-    draw();
+    draw(false);
   }
 
   // ------------------------------------------------------------------ outils (sans réseau)
@@ -152,7 +159,7 @@
         pane.innerHTML = '<div class="card"><h2>✅ רשימת ציוד — ' + p.done + ' / ' + p.n + '</h2><div class="bar"><i style="width:' + p.pct + '%"></i></div>' +
           DATA.checklist.map(g => '<div class="group"><h3>' + esc(g.he) + '</h3>' + g.items.map(it =>
             '<label class="item' + (checked[it.id] ? ' done' : '') + '"><input type="checkbox" data-id="' + it.id + '"' + (checked[it.id] ? ' checked' : '') + '><span><b>' + esc(it.he) + '</b><small>' + esc(it.why) + '</small></span></label>').join('') + '</div>').join('') +
-          '<p class="small">רשימה כללית שלנו, לא מסמך רשמי. לשאלות — ללשונית ״💬 לשאול״.</p>' +
+          '<p class="small">רשימה כללית שלנו, לא מסמך רשמי. לשאלות — ללשונית ״📖 שאלות ותשובות״.</p>' +
           '<div class="row"><button class="btn ghost" id="reset" type="button">↺ לנקות את הסימונים</button></div></div>';
         pane.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = () => { if (c.checked) checked[c.dataset.id] = 1; else delete checked[c.dataset.id]; store.set(key, checked); draw(); });
         pane.querySelector('#reset').onclick = () => { if (confirm('לנקות את כל הסימונים?')) { for (const k in checked) delete checked[k]; store.set(key, checked); draw(); } };
@@ -206,10 +213,8 @@
 
     async quiz(pane) {
       pane.innerHTML = '<div class="card"><p class="sub">טוען שאלות…</p></div>';
-      if (!BANK) {
-        try { BANK = S.quizBank(await (await fetch('campus/lessons.json')).json(), DATA.quizWords); }
-        catch (e) { pane.innerHTML = '<div class="card"><p>החידון צריך להיטען פעם אחת עם רשת. אחר כך הוא עובד גם בלי רשת.</p></div>'; return; }
-      }
+      try { await loadBank(); }
+      catch (e) { pane.innerHTML = '<div class="card"><p>החידון צריך להיטען פעם אחת עם רשת. אחר כך הוא עובד גם בלי רשת.</p></div>'; return; }
       pane.innerHTML = '<details class="card" id="pf"><summary>⚙️ <span id="pfsum"></span></summary>' + prefsHtml(true) + '</details><div id="qz"></div>';
       const $qz = pane.querySelector('#qz');
       const seenKey = 'mdl_shvil_seen', seen = new Set(store.get(seenKey, []));
@@ -232,7 +237,7 @@
           q.options.map((o, i) => '<button class="opt" type="button" data-i="' + i + '">' + L[i] + '. <span>' + esc(o) + '</span></button>').join('') +
           '<p class="small" id="nk"></p><div id="exp"></div></div>';
         const $qEl = $qz.querySelector('.q');
-        if (p.nikud) vowels(q).then(v => {
+        if (NIKUD_ON && p.nikud) vowels(q).then(v => {
           if ($qz.querySelector('.q') !== $qEl) return; // déjà passé à une autre question
           const $nk = $qz.querySelector('#nk');
           if (!v) { $nk.textContent = navigator.onLine === false ? 'הניקוד צריך רשת. בינתיים — בלי ניקוד.' : 'הניקוד לא זמין כרגע. בינתיים — בלי ניקוד.'; return; }

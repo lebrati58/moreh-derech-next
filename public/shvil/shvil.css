@@ -71,3 +71,10 @@ label.item.done b{text-decoration:line-through;color:var(--soft)}
 .score{font-weight:800;color:var(--gold);margin:0 0 6px}
 .card.up{background:#163a33;border-color:var(--mint);margin:10px 0}
 #pf summary{font-size:14.5px}
+/* Questions-réponses écrites à l'avance (sans IA) */
+.faq details{border-bottom:1px solid #2a3560;padding:10px 0}
+.faq details:last-child{border-bottom:0}
+.faq summary{font-size:16px;line-height:1.4}
+.faq .rules{margin:8px 0}
+.chip[aria-pressed="true"]{background:#2b3b80;border-color:var(--gold);color:#fff}
+.learn .q{font-weight:700;margin:0 0 6px}

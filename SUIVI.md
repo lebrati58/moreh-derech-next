@@ -6,9 +6,17 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ---
 
+## 27 décembre 2026 · 🥾 שביל ישראל **sans IA** (Claude) — branche `claude/affectionate-faraday-5i8fer`
+- **Demande de Lionel** : « je veux sans IA ». La fonction `shvil-agent` est **gardée en réserve** (choix de Lionel) : rien n'est supprimé sur Supabase.
+- Le chat des 5 compagnons est remplacé par 📖 **questions-réponses écrites à l'avance** (18 réponses, sources citées, « לבדוק » quand c'est incertain). 📚 devient « **ללמוד לפי מקום** » : fiches tirées des questions du cours, par lieu (mot entier, « רמון » ≠ « ארמון »).
+- ניקוד : masqué (c'était de l'IA), code gardé. ⏳ Lionel n'a pas encore choisi : retirer, ou vocaliser à la main avec relecture.
+- Tests : `test:shvil` 16/16 ✅ ; navigateur S24 + ordinateur tout vert, avec zéro appel à la fonction ✅ ; français sans hébreu restant ✅ ; `npm test` : 53 échecs Postgres, identiques à `main`. 🟡 Pas vérifié sur un vrai téléphone.
+- Cache : `shvil-*.js/css ?v=3`, CACHE `mdl-next-v229-shvil-sans-ia`.
+- Toujours ouvert (plan du 25/12) : A « où je suis sur le Shvil », B fiches par tronçon (désert d'abord), « supreme guide » à identifier.
+
 ## 25 décembre 2026 · 🥾 שביל ישראל : plan « refaire mieux et plus précis » (Claude) — à reprendre
 - PR #233 fusionnée, publication vérifiée (page en ligne, fonction `shvil-agent` v3 qui répond `not_configured`). Testé en navigateur automatique, pas sur un vrai téléphone.
-- ⛔ Toujours à faire par Lionel : secret `ANTHROPIC_API_KEY` (https://supabase.com/dashboard/project/evvutvnfmbhdxeyzmknv/settings/functions) et `supabase/ai_usage.sql` si pas encore lancé.
+- ~~⛔ Toujours à faire par Lionel~~ (plus nécessaire depuis le 27/12, page sans IA) : secret `ANTHROPIC_API_KEY` (https://supabase.com/dashboard/project/evvutvnfmbhdxeyzmknv/settings/functions) et `supabase/ai_usage.sql` si pas encore lancé.
 - Lionel veut une version plus précise. Idées proposées, rien n'est encore construit :
   - **A** : « où je suis sur le Shvil » hors ligne (GPS ramené sur le tracé, km faits et restants, prochain point utile).
   - **B** : une fiche par tronçon du sud au nord, avec sources (israshvil.org.il est inaccessible d'ici, passer par un workflow GitHub ou par des documents du Drive).
@@ -16,7 +24,7 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
   - **D** : bouton « quelqu'un sait où je suis » (position et heure d'arrivée par WhatsApp ou SMS, rien stocké).
   - **E** : quiz qui suit le trajet.
   - **F** : journal en album souvenir.
-  - **G** : activer l'IA.
+  - ~~**G** : activer l'IA~~ → abandonné le 27/12 (sans IA).
 - Proposition : commencer par A + B pour le désert (Eilat → Mitzpe Ramon), sur une nouvelle branche avec sa PR.
 - ⏳ Questions ouvertes pour Lionel : que veut dire « supreme guide » ? Y a-t-il des documents du cours sur les tronçons du Shvil ou le Néguev ?
 
