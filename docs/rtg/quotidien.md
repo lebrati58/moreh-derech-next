@@ -2971,3 +2971,14 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 27 décembre 2026, 19 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte, recomptée dans `public/rtg/places.json` de `origin/main` (script) : 50 lieux, 30 avec fiche (`"fx": true`), 20 sans fiche et écartés (voir « Lieux sans source officielle »), 0 restant.
+- **Bibliothèque**, recomptée dans `content/rtg/national-coverage.json` de `origin/main` : 102 documents prioritaires, 56 avec fiche, 46 sans. Les brochures en hébreu sans fiche (בטיחה, אבטח, le plan de חורשת טל, et les deux brochures d'אפולוניה et de בית גוברין, dont les lieux ont déjà leur fiche) sont toutes écartées ou couvertes : aucune brochure en hébreu nouvelle.
+- **Candidats en attente** : חמת טבריה (`e37700b9fa58`) et גמלא (`5f3dda0a6f30`), brochures **en anglais seul**. Rien écrit : la décision (a) de Lionel est toujours attendue. חמת טבריה est dans la PR #254 d'un autre agent (`claude/rtg-hamat-tiberias`) : ce passage n'y touche pas.
+- **Source non ouverte** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé. Rien vu ni en image ni en texte.
+- **PR #212** : toujours ouverte, tête `a9f7833` (passage de 14 h 23), base `5c293de` (ancienne `main`). Aucun commentaire ni revue de Lionel depuis le 17 décembre (seuls les bots Vercel et Cloudflare). Conflit avec `main` non résolu ici, pour ne pas réécrire le travail d'autres modules.
+- Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
