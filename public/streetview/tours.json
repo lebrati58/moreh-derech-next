@@ -1410,6 +1410,66 @@
           "reviewedAt": "2026-12-26"
         }
       ]
+    },
+    {
+      "id": "view-n2063879191",
+      "viewpointId": "n2063879191",
+      "title": "בורג' נאבי סלאח — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRGt6SXpJQnc.",
+      "imageDate": "2018-07",
+      "lat": 32.92282512291992,
+      "lon": 35.073305005442364,
+      "heading": 271.95819920858196,
+      "pitch": 0,
+      "zoom": 1,
+      "review": "הכיפה הירוקה, הצריח הגבוה והמבנה הבהיר של מסגד אל־ג׳זאר זוהו בתמונה זו. העוגן הוצב בלחיצה על החלק הבהיר הגלוי; לא הועתקו זוויות מתמונה אחרת. המבנים האחרים לא זוהו.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRGt6SXpJQnc.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRGt6SXpJQnc.",
+          "imageDate": "2018-07",
+          "lat": 32.92282512291992,
+          "lon": 35.073305005442364,
+          "viewpointId": "n2063879191",
+          "viewpointTitle": "בורג' נאבי סלאח",
+          "targetId": "w196008084",
+          "heading": 271.95819920858196,
+          "pitch": 1.5087160282767926,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-27T06:55:58.034Z",
+          "reviewedAt": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "view-n2056841707",
+      "viewpointId": "n2056841707",
+      "title": "המאוזוליאום — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRGt6TnpGZkE.",
+      "imageDate": "2018-07",
+      "lat": 32.92305481554567,
+      "lon": 35.0729619826228,
+      "heading": 258.761440404839,
+      "pitch": 0,
+      "zoom": 1,
+      "review": "הכיפה הירוקה, הצריח הגבוה והמבנה הבהיר של מסגד אל־ג׳זאר זוהו בתמונה זו. העוגן הוצב בלחיצה על החלק הבהיר הגלוי; לא הועתקו זוויות מתמונה אחרת. המבנים האחרים לא זוהו.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRGt6TnpGZkE.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRGt6TnpGZkE.",
+          "imageDate": "2018-07",
+          "lat": 32.92305481554567,
+          "lon": 35.0729619826228,
+          "viewpointId": "n2056841707",
+          "viewpointTitle": "המאוזוליאום",
+          "targetId": "w196008084",
+          "heading": 258.761440404839,
+          "pitch": 1.8455051403345415,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-27T06:56:23.449Z",
+          "reviewedAt": "2026-12-27"
+        }
+      ]
     }
   ]
 }
