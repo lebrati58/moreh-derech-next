@@ -2960,3 +2960,14 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 27 décembre 2026, 14 h 23 (déclenchement programmé) — passage sans fiche
+
+- **Aucune fiche écrite à ce passage.** Carte, recomptée dans `public/rtg/places.json` de `origin/main` (1794670, script) : 50 lieux, 30 avec fiche (`"fx": true`), 20 sans fiche et écartés (voir « Lieux sans source officielle »), 0 restant.
+- **Bibliothèque**, recomptée dans `content/rtg/national-coverage.json` de `origin/main` : 102 documents prioritaires, 56 avec fiche, 46 sans (33 brochures, 13 cartes). Parmi les brochures sans fiche, aucune brochure en hébreu nouvelle : les deux brochures en hébreu de אפולוניה et de בית גוברין ont déjà leur fiche, בטיחה, אבטח et le plan de חורשת טל sont écartés, et « מסמך גן לאומי כורזים » et « מסמך גן לאומי תל חצור » sont des éditions en anglais de lieux déjà faits.
+- **Candidats en attente** : חמת טבריה (`e37700b9fa58`) et גמלא (`5f3dda0a6f30`), brochures **en anglais seul**. Rien écrit : la décision (a) de Lionel est toujours attendue. חמת טבריה est déjà dans la PR #254 d'un autre agent (`claude/rtg-hamat-tiberias`, ouverte, mise à jour le 26 décembre à 20 h 30 UTC) : ce passage n'y touche pas.
+- **Source non ouverte** : aucun PDF téléchargé, aucun workflow `rtg-text-out` lancé. Rien vu ni en image ni en texte.
+- **PR #212** : toujours ouverte, base `5c293de` (ancienne `main`), tête `32fe98e`. GitHub n'a pas encore recalculé `mergeable` (`unknown`). Aucun commentaire ni revue de Lionel depuis le 17 décembre (seuls les bots Vercel et Cloudflare). Le conflit signalé avant concernait des fichiers de données d'autres modules : non résolu ici, pour ne pas réécrire leur travail.
+- Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
+- **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
+- **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
