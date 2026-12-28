@@ -1355,6 +1355,29 @@
    "textUrl": "https://www.haifa.ac.il/2020/12/08/שיקום-חזיתות-הבטון-של-מגדל-אשכול/",
    "ele": 494,
    "eleSrc": "SRTM 30 m (NASA), via OpenTopoData"
+  },
+  {
+   "id": "w91970948",
+   "layer": "worship",
+   "name": {
+    "he": "מקדש הבאב",
+    "fr": null
+   },
+   "cat": "other",
+   "lat": 32.81459,
+   "lon": 34.98714,
+   "anchor": "מרכז קו המתאר במפה הפתוחה (OSM) — לא בהכרח החלק הנראה של המבנה",
+   "anchorH": null,
+   "year": null,
+   "period": null,
+   "wd": "Q1462314",
+   "wp": "he:מקדש הבאב",
+   "text": "מקדש הבאב שוכן בטרסה המרכזית של הגנים הבהאיים במדרון הכרמל. זהו מקום קבורתו של הבאב, מבשר הדת הבהאית. במבט מן המרפסת העליונה רואים חלק מכיפת הזהב מבעד לשער הברזל.",
+   "textSrc": "המרכז הבהאי העולמי",
+   "textUrl": "https://ganbahai.org.il/visit-us-haifa/",
+   "imageLabelHe": "כיפת מקדש הבאב",
+   "ele": null,
+   "eleSrc": null
   }
  ]
 }
