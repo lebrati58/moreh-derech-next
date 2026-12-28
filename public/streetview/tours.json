@@ -1530,6 +1530,36 @@
           "reviewedAt": "2026-12-27"
         }
       ]
+    },
+    {
+      "id": "view-n2546650693",
+      "viewpointId": "n2546650693",
+      "title": "הגנים הבהאיים — סיור מהבית",
+      "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREVudURuTWc.",
+      "imageDate": "2018-06",
+      "lat": 32.811521419678726,
+      "lon": 34.98520883313072,
+      "heading": 189.18,
+      "pitch": -8.14,
+      "zoom": 3,
+      "review": "הסיור נפתח מן המרפסת העליונה ברחוב יפה נוף. הכיפה המוזהבת של מקדש הבאב מזוהה בציר הטרסות, ורק חלק ממנה נראה מבעד לשער הברזל. קצה החץ מצביע על החלק הגלוי בתצלום זה. במרכז התמונה עדיין נראית הגדר, ומבני העיר האחרים אינם מסומנים.",
+      "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJREVudURuTWc.",
+      "anchors": [
+        {
+          "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREVudURuTWc.",
+          "imageDate": "2018-06",
+          "lat": 32.811521419678726,
+          "lon": 34.98520883313072,
+          "viewpointId": "n2546650693",
+          "viewpointTitle": "הגנים הבהאים",
+          "targetId": "w91970948",
+          "heading": 189.48865457144785,
+          "pitch": -9.815891377856058,
+          "method": "editor-image-click",
+          "savedAt": "2026-12-28T06:16:44.782Z",
+          "reviewedAt": "2026-12-28"
+        }
+      ]
     }
   ]
 }

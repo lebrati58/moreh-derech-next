@@ -4,7 +4,7 @@
   "createdAt": "2026-12-13",
   "targetDate": "2026-12-28",
   "days": 15,
-  "dailyRequiredForWholeCatalog": 5,
+  "dailyRequiredForWholeCatalog": 1,
   "dailyUserMinimumGoal": 5,
   "dailyUserPreferredGoal": 10,
   "statusDefinitions": {
@@ -9067,7 +9067,7 @@
       "status": "needs_review",
       "plannedDay": 10,
       "plannedDate": "2026-12-23",
-      "reviewedAt": "2026-12-27",
+      "reviewedAt": "2026-12-28",
       "evidence": {
         "method": "google-maps-js-streetview-nearest",
         "radiusMetres": 100,
@@ -9087,6 +9087,11 @@
           "method": "streetview-visual-limited",
           "date": "2026-12-27",
           "note_he": "במבט לכיוון מגדל אשכול נראים דרך ומדרון מיוער; לא זוהתה חזית."
+        },
+        "recheck2026-12-28": {
+          "method": "streetview-visual-limited",
+          "date": "2026-12-28",
+          "note_he": "במבט לכיוון מגדל אשכול נראים כביש, מדרון מיוער ועצים. החזית לא זוהתה."
         }
       }
     },
@@ -9124,7 +9129,7 @@
       "status": "needs_review",
       "plannedDay": 10,
       "plannedDate": "2026-12-23",
-      "reviewedAt": "2026-12-27",
+      "reviewedAt": "2026-12-28",
       "evidence": {
         "method": "google-maps-js-streetview-nearest",
         "radiusMetres": 100,
@@ -9144,6 +9149,11 @@
           "method": "streetview-visual-limited",
           "date": "2026-12-27",
           "note_he": "נראים מבנים רחוקים; התצלום נמצא כ-88 מ׳ מנקודת הקטלוג. לא אומת שהוא מצולם מן המרפסת עצמה."
+        },
+        "recheck2026-12-28": {
+          "method": "streetview-visual-limited",
+          "date": "2026-12-28",
+          "note_he": "נראית צללית בניין גבוהה באופק. התצלום נמצא כ-89 מטר מנקודת הקטלוג ולא אומת שהוא מצולם מן המרפסת."
         }
       }
     },
@@ -9346,7 +9356,7 @@
       "status": "needs_review",
       "plannedDay": 11,
       "plannedDate": "2026-12-24",
-      "reviewedAt": "2026-12-27",
+      "reviewedAt": "2026-12-28",
       "evidence": {
         "method": "google-maps-js-streetview-nearest",
         "radiusMetres": 100,
@@ -9366,6 +9376,11 @@
           "method": "streetview-visual-limited",
           "date": "2026-12-27",
           "note_he": "במבט לכיוון מגדל אשכול נראים כביש ועצים; לא זוהתה חזית המגדל."
+        },
+        "recheck2026-12-28": {
+          "method": "streetview-visual-limited",
+          "date": "2026-12-28",
+          "note_he": "במבט לכיוון מגדל אשכול נראים כביש ועצים בחזית. לא זוהה מגדל אשכול."
         }
       }
     },
@@ -9688,16 +9703,35 @@
     },
     {
       "viewpointId": "n2546650693",
-      "status": "needs_review",
+      "status": "ready",
       "plannedDay": 11,
       "plannedDate": "2026-12-24",
-      "reviewedAt": "2026-12-18",
+      "reviewedAt": "2026-12-28",
       "evidence": {
-        "method": "official-streetview-coverage-query-browser",
-        "radiusMeters": 100,
-        "visualIdentification": "partial",
-        "note_he": "בכיוונים שנבדקו נראו מרפסת, מדרגות וקירות. לא זוהה המקדש בתצלום זה."
-      }
+        "method": "visual-image-review",
+        "batch": "2026-12-28",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJREVudURuTWc.",
+        "imageDate": "2018-06",
+        "lat": 32.811521419678726,
+        "lon": 34.98520883313072,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJREVudURuTWc.",
+        "visualReview": "הסיור נפתח מן המרפסת העליונה ברחוב יפה נוף. הכיפה המוזהבת של מקדש הבאב מזוהה בציר הטרסות, ורק חלק ממנה נראה מבעד לשער הברזל. קצה החץ מצביע על החלק הגלוי בתצלום זה. במרכז התמונה עדיין נראית הגדר, ומבני העיר האחרים אינם מסומנים.",
+        "anchors": 1,
+        "targetIds": [
+          "w91970948"
+        ],
+        "references": [
+          "https://ganbahai.org.il/visit-us-haifa/",
+          "https://mapcarta.com/W91970948"
+        ],
+        "previousEvidence": {
+          "method": "official-streetview-coverage-query-browser",
+          "radiusMeters": 100,
+          "visualIdentification": "partial",
+          "note_he": "בכיוונים שנבדקו נראו מרפסת, מדרגות וקירות. לא זוהה המקדש בתצלום זה."
+        }
+      },
+      "tourId": "view-n2546650693"
     },
     {
       "viewpointId": "n12753894682",
@@ -13210,69 +13244,243 @@
     },
     {
       "viewpointId": "n4497042120",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 30.35631,
+          "lon": 35.17103
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n7579834486",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.1215,
+          "lon": 35.7945
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n366503480",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.12878,
+          "lon": 35.78575
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRDRfdkdrOWdF",
+        "imageDate": "2019-03",
+        "lat": 33.1287171203467,
+        "lon": 35.78574220422628,
+        "offsetMetres": 7.0,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRDRfdkdrOWdF",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n14185618630",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.18303,
+          "lon": 35.55709
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDRfdkhDYmc.",
+        "imageDate": "2018-01",
+        "lat": 33.183092460128336,
+        "lon": 35.557185221474306,
+        "offsetMetres": 11.3,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDRfdkhDYmc.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n5681138121",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.13329,
+          "lon": 35.78138
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRHlwX2VWbFFF",
+        "imageDate": "2021-03",
+        "lat": 33.13302666507509,
+        "lon": 35.78054742383522,
+        "offsetMetres": 83.0,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRHlwX2VWbFFF",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n7294442791",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 30.34341,
+          "lon": 35.18674
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRHF6YktkSUE.",
+        "imageDate": "2017-04",
+        "lat": 30.343405622070772,
+        "lon": 35.18672736913924,
+        "offsetMetres": 1.3,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRHF6YktkSUE.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n9480928077",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.1345,
+          "lon": 35.78053
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRG1oSXJsYnc.",
+        "imageDate": "2022-01",
+        "lat": 33.13413858286115,
+        "lon": 35.77968560484113,
+        "offsetMetres": 88.4,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRG1oSXJsYnc.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n4428941864",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.20056,
+          "lon": 35.55677
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "cuhuF37n-71hIZgmOdCAMw",
+        "imageDate": "2015-07",
+        "lat": 33.200521414350824,
+        "lon": 35.55673515836011,
+        "offsetMetres": 5.4,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=cuhuF37n-71hIZgmOdCAMw",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n9869685535",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.20308,
+          "lon": 35.56252
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "Cdr2MUl23wGK1LuDHxzE_g",
+        "imageDate": "2012-06",
+        "lat": 33.203317821222036,
+        "lon": 35.563384564969354,
+        "offsetMetres": 84.8,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Cdr2MUl23wGK1LuDHxzE_g",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n9155397918",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 30.43833,
+          "lon": 34.56141
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n7235354485",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 30.32686,
+          "lon": 35.02435
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n10204132917",
@@ -13291,51 +13499,177 @@
     },
     {
       "viewpointId": "n4306961117",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.21527,
+          "lon": 35.56202
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRHluSnZUOHdF",
+        "imageDate": "2021-02",
+        "lat": 33.21526556865724,
+        "lon": 35.56201359807239,
+        "offsetMetres": 0.8,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRHluSnZUOHdF",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n278473225",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.2,
+          "lon": 35.65
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n13724246055",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.22052,
+          "lon": 35.54509
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRGNzNmIxTGc.",
+        "imageDate": "2020-04",
+        "lat": 33.220814164009845,
+        "lon": 35.54493100388479,
+        "offsetMetres": 35.9,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRGNzNmIxTGc.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n6649044785",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.22372,
+          "lon": 35.54873
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n1238709589",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 30.31863,
+          "lon": 34.97229
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ09pc2ZZYmc.",
+        "imageDate": "2022-06",
+        "lat": 30.31879038934006,
+        "lon": 34.97261048504078,
+        "offsetMetres": 35.6,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ09pc2ZZYmc.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n1528108726",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.17718,
+          "lon": 35.79796
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQzYzX1NDUUE.",
+        "imageDate": "2021-09",
+        "lat": 33.177184975498456,
+        "lon": 35.79794900528154,
+        "offsetMetres": 1.2,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQzYzX1NDUUE.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n4303278166",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.21167,
+          "lon": 35.65849
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRE80NmJpQ1E.",
+        "imageDate": "2022-07",
+        "lat": 33.211674984816725,
+        "lon": 35.65850027107588,
+        "offsetMetres": 1.1,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRE80NmJpQ1E.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n13665297919",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.23924,
+          "lon": 35.55008
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n1031324526",
@@ -13356,111 +13690,428 @@
     },
     {
       "viewpointId": "n14246486499",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.23181,
+          "lon": 35.6239
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "yJAFBR1hf6yKdyqz4SS0LA",
+        "imageDate": "2012-06",
+        "lat": 33.23201434453027,
+        "lon": 35.623892465006044,
+        "offsetMetres": 22.8,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=yJAFBR1hf6yKdyqz4SS0LA",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n9066861753",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.23404,
+          "lon": 35.62527
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "4HpqjZDBtIcVXPTl_0hgBg",
+        "imageDate": "2012-06",
+        "lat": 33.234016732669126,
+        "lon": 35.62531010129647,
+        "offsetMetres": 4.5,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=4HpqjZDBtIcVXPTl_0hgBg",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n924980784",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.24792,
+          "lon": 35.55149
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ3F6TktFNVFF",
+        "imageDate": "2021-05",
+        "lat": 33.24779408085728,
+        "lon": 35.55169261019462,
+        "offsetMetres": 23.5,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQ3F6TktFNVFF",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n7116250439",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.24988,
+          "lon": 35.54706
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ2toTERsNHdF",
+        "imageDate": "2017-01",
+        "lat": 33.24993502004146,
+        "lon": 35.54717728039697,
+        "offsetMetres": 12.5,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQ2toTERsNHdF",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n11073716713",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.22493,
+          "lon": 35.69012
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRGtrYktMd1FF",
+        "imageDate": "2019-06",
+        "lat": 33.224883638060994,
+        "lon": 35.69019447912171,
+        "offsetMetres": 8.6,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRGtrYktMd1FF",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n6265899801",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.2394,
+          "lon": 35.68166
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRHFrSkdabFFF",
+        "imageDate": "2021-06",
+        "lat": 33.23939999002461,
+        "lon": 35.681636468547964,
+        "offsetMetres": 2.2,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRHFrSkdabFFF",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n4455739496",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.22684,
+          "lon": 35.73891
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n1767786950",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.24096,
+          "lon": 35.68207
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRHFrSnJXQnc.",
+        "imageDate": "2021-06",
+        "lat": 33.240921161299426,
+        "lon": 35.682054319714695,
+        "offsetMetres": 4.6,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRHFrSnJXQnc.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n520410438",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 14,
-      "plannedDate": "2026-12-27"
+      "plannedDate": "2026-12-27",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.24764,
+          "lon": 35.65112
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ2F1S1c3Z3dF",
+        "imageDate": "2021-07",
+        "lat": 33.2475740124912,
+        "lon": 35.6511085155184,
+        "offsetMetres": 7.4,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQ2F1S1c3Z3dF",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n520426252",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.25022,
+          "lon": 35.65237
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRGgxOWYwZUE.",
+        "imageDate": "2023-03",
+        "lat": 33.25019829829123,
+        "lon": 35.65238172205904,
+        "offsetMetres": 2.7,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRGgxOWYwZUE.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n861204256",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.24008,
+          "lon": 35.70297
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRGtrZkt5OEFF",
+        "imageDate": "2019-06",
+        "lat": 33.24014852763389,
+        "lon": 35.70292559412589,
+        "offsetMetres": 8.7,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRGtrZkt5OEFF",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n520452901",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.26832,
+          "lon": 35.57264
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n1077154166",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.269,
+          "lon": 35.58137
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ20ydmJHSXc.",
+        "imageDate": "2021-12",
+        "lat": 33.26901581205733,
+        "lon": 35.58141353637949,
+        "offsetMetres": 4.4,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ20ydmJHSXc.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n7652861031",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.26992,
+          "lon": 35.58205
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ1cwOW43Y2c.",
+        "imageDate": "2022-03",
+        "lat": 33.26990164334399,
+        "lon": 35.582055869107705,
+        "offsetMetres": 2.1,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ1cwOW43Y2c.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n13739429401",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.24814,
+          "lon": 35.69585
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJRHFyZkhldHdF",
+        "imageDate": "2015-12",
+        "lat": 33.24859165259937,
+        "lon": 35.69509673256334,
+        "offsetMetres": 86.3,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJRHFyZkhldHdF",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n343450051",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.27486,
+          "lon": 35.57413
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ3hnZEQzQkE.",
+        "imageDate": "2023-05",
+        "lat": 33.27486101109902,
+        "lon": 35.574111034965085,
+        "offsetMetres": 1.8,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ3hnZEQzQkE.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n1077154595",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.2732,
+          "lon": 35.58445
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJQ20ycmJwSEE.",
+        "imageDate": "2021-12",
+        "lat": 33.27322907108479,
+        "lon": 35.58445019337508,
+        "offsetMetres": 3.2,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJQ20ycmJwSEE.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n343428547",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.27643,
+          "lon": 35.58381
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSF0NJSE0wb2dLRUlDQWdJQ3M1X3FHcmdF",
+        "imageDate": "2020-02",
+        "lat": 33.2763823530725,
+        "lon": 35.58395003221954,
+        "offsetMetres": 14.1,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSF0NJSE0wb2dLRUlDQWdJQ3M1X3FHcmdF",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין.",
+        "recheck2026-12-28": {
+          "method": "streetview-visual-limited",
+          "date": "2026-12-28",
+          "note_he": "במבט מערבה נראים המפל והמצוק. לא זוהה מבנה שאפשר לסמן בוודאות."
+        }
+      }
     },
     {
       "viewpointId": "n6150163598",
@@ -13481,63 +14132,189 @@
     },
     {
       "viewpointId": "n13397134354",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 30.30326,
+          "lon": 34.73769
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n4264865330",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.301,
+          "lon": 35.78894
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRHFvODJQVkE.",
+        "imageDate": "2021-05",
+        "lat": 33.30121406373771,
+        "lon": 35.78888118943132,
+        "offsetMetres": 24.4,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRHFvODJQVkE.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n4908235525",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 33.30356,
+          "lon": 35.79508
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n3888207329",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 30.12858,
+          "lon": 34.86041
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n9482991017",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 30.05369,
+          "lon": 35.03079
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n11196303699",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 30.02032,
+          "lon": 35.0614
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n5336542665",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 29.91828,
+          "lon": 35.00744
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n11196060736",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 29.90159,
+          "lon": 35.00086
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n4497239232",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 29.89494,
+          "lon": 34.83341
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n5339733821",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 29.79242,
+          "lon": 34.91584
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n10254990409",
@@ -13556,33 +14333,93 @@
     },
     {
       "viewpointId": "n8576972017",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 29.72801,
+          "lon": 34.88871
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n8576967917",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 29.72678,
+          "lon": 34.88616
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n6163281586",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 29.6941,
+          "lon": 34.9896
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n8327623117",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 29.66321,
+          "lon": 34.93294
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n11283851609",
-      "status": "pending",
+      "status": "no_panorama",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 29.654,
+          "lon": 34.92664
+        },
+        "batch": "2026-12-28",
+        "result": "ZERO_RESULTS",
+        "note": "החיפוש הרשמי ברדיוס 100 מטר לא החזיר תמונה ביום הבדיקה."
+      }
     },
     {
       "viewpointId": "n1060394004",
@@ -13601,9 +14438,27 @@
     },
     {
       "viewpointId": "n4171587112",
-      "status": "pending",
+      "status": "needs_review",
       "plannedDay": 15,
-      "plannedDate": "2026-12-28"
+      "plannedDate": "2026-12-28",
+      "reviewedAt": "2026-12-28",
+      "evidence": {
+        "method": "google-maps-js-streetview-nearest",
+        "radiusMetres": 100,
+        "queriedLocation": {
+          "lat": 29.62869,
+          "lon": 34.99746
+        },
+        "batch": "2026-12-28",
+        "result": "OK",
+        "panoId": "CAoSFkNJSE0wb2dLRUlDQWdJRDRfdkhPY1E.",
+        "imageDate": "2017-05",
+        "lat": 29.628639204331467,
+        "lon": 34.997472899322005,
+        "offsetMetres": 5.8,
+        "source": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CAoSFkNJSE0wb2dLRUlDQWdJRDRfdkhPY1E.",
+        "note": "נמצאה תמונה בחיפוש קרבה רשמי. יש לאמת חזותית את התאמת התמונה ומבני העניין."
+      }
     },
     {
       "viewpointId": "n7075909285",
