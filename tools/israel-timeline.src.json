@@ -1,5 +1,5 @@
 {
- "_doc": "Frise des événements de la carte d'Israël. AUCUNE coordonnée ici : « at » renvoie à un lieu déjà positionné (stop:<סיור>:<nom> dans places.json, site:<site>:<repère> dans sites3d/<site>/geo.json, j3d:<repère> dans jerusalem3d/geo.json). tools/build-israel-timeline.mjs produit public/israel-timeline.json. kind = fact (fait daté) ou tradition (récit traditionnel, à présenter comme tel). circa = date approximative ; label = libellé de date quand une seule année tromperait.",
+ "_doc": "Frise des événements de la carte d'Israël. AUCUNE coordonnée ici : « at » renvoie à un lieu déjà positionné (stop:<סיור>:<nom> dans places.json, site:<site>:<repère> dans sites3d/<site>/geo.json, j3d:<repère> dans jerusalem3d/geo.json, nt:<id> dans nt/places.json, place:<clé> dans tools/timeline-places.json). tools/build-israel-timeline.mjs produit public/israel-timeline.json. kind = fact (fait daté) ou tradition (récit traditionnel, à présenter comme tel). circa = date approximative ; label = libellé de date quand une seule année tromperait.",
  "events": [
   {
    "id": "megiddo_battle",
@@ -221,6 +221,543 @@
     "fr": "Esdras 1 et 6 ; Aggée",
     "en": "Ezra 1 and 6; Haggai",
     "ru": "Ездра 1 и 6; Аггей"
+   }
+  },
+  {
+   "id": "alexander_gaza",
+   "year": -332,
+   "era": "hellenistic",
+   "kind": "fact",
+   "battle": true,
+   "at": "nt:gaza",
+   "title": {
+    "he": "אלכסנדר מוקדון כובש את עזה",
+    "fr": "Alexandre le Grand prend Gaza",
+    "en": "Alexander the Great takes Gaza",
+    "ru": "Александр Македонский берёт Газу"
+   },
+   "text": {
+    "he": "אחרי ניצחונו באיסוס (333 לפנה״ס) ומצור של שבעה חודשים על צור, אלכסנדר צר על עזה כחודשיים וכובש אותה. השלטון הפרסי בארץ מסתיים.",
+    "fr": "Après sa victoire à Issos (333 av.) et sept mois de siège devant Tyr, Alexandre assiège Gaza environ deux mois et la prend. C’est la fin du pouvoir perse dans le pays.",
+    "en": "After his victory at Issus (333 BCE) and a seven-month siege of Tyre, Alexander besieges Gaza for about two months and takes it. Persian rule in the land ends.",
+    "ru": "После победы при Иссе (333 до н. э.) и семимесячной осады Тира Александр около двух месяцев осаждает Газу и берёт её. Персидская власть в стране заканчивается."
+   },
+   "more": {
+    "he": "מעזה המשיך אלכסנדר למצרים, שקיבלה אותו כמשחרר וללא קרב. הוא מת בבבל בשנת 323 לפנה״ס, ומצביאיו (הדיאדוכים) נלחמו על ירושתו.",
+    "fr": "De Gaza, Alexandre passe en Égypte, qui l’accueille en libérateur, sans combat. Il meurt à Babylone en 323 av. ; ses généraux, les diadoques, se disputent son héritage.",
+    "en": "From Gaza Alexander went on to Egypt, which received him as a liberator without a fight. He died in Babylon in 323 BCE, and his generals, the Diadochi, fought over his inheritance.",
+    "ru": "Из Газы Александр ушёл в Египет, принявший его как освободителя, без боя. Он умер в Вавилоне в 323 до н. э., и его полководцы, диадохи, стали воевать за наследство."
+   },
+   "src": {
+    "he": "אריאנוס, אנבסיס 2.16–27; סיכומי הקורס, התקופה ההלניסטית",
+    "fr": "Arrien, Anabase 2.16–27 ; résumés du cours, époque hellénistique",
+    "en": "Arrian, Anabasis 2.16–27; course notes, Hellenistic period",
+    "ru": "Арриан, Анабасис 2.16–27; конспекты курса, эллинистический период"
+   }
+  },
+  {
+   "id": "alexander_simeon",
+   "year": -332,
+   "era": "hellenistic",
+   "kind": "tradition",
+   "at": "nt:antipatris",
+   "title": {
+    "he": "שמעון הצדיק פוגש את אלכסנדר",
+    "fr": "Siméon le Juste rencontre Alexandre",
+    "en": "Simeon the Just meets Alexander",
+    "ru": "Шимон Праведный встречает Александра"
+   },
+   "text": {
+    "he": "לפי התלמוד יצא הכהן הגדול שמעון הצדיק בבגדי כהונה עם יקירי ירושלים, ופגש את אלכסנדר באנטיפטרוס עם הזריחה. אלכסנדר ירד ממרכבתו והשתחווה לו.",
+    "fr": "Selon le Talmud, le grand prêtre Siméon le Juste sort en habits sacerdotaux avec les notables et rencontre Alexandre à Antipatris au lever du soleil. Alexandre descend de son char et s’incline devant lui.",
+    "en": "According to the Talmud, the high priest Simeon the Just went out in his priestly robes with the notables and met Alexander at Antipatris at sunrise. Alexander stepped down from his chariot and bowed to him.",
+    "ru": "По Талмуду, первосвященник Шимон Праведный вышел в священнических одеждах со знатными людьми и на восходе встретил Александра в Антипатриде. Александр сошёл с колесницы и поклонился ему."
+   },
+   "more": {
+    "he": "אצל יוסף בן מתתיהו הסיפור שונה: הכהן הגדול הוא ידוע והמפגש מתרחש בצופים, מול ירושלים. השם אנטיפטריס ניתן לעיר רק בימי הורדוס. ״יום הר גריזים״ נקשר לסיפור הזה.",
+    "fr": "Chez Josèphe le récit diffère : le grand prêtre est Yaddoua et la rencontre a lieu au mont Scopus, face à Jérusalem. Le nom d’Antipatris ne date que d’Hérode. Le « jour du mont Garizim » est rattaché à ce récit.",
+    "en": "Josephus tells it differently: the high priest is Jaddua and the meeting is at Mount Scopus, facing Jerusalem. The name Antipatris dates only from Herod. The “Day of Mount Gerizim” is tied to this story.",
+    "ru": "У Иосифа Флавия рассказ иной: первосвященник — Яддуа, а встреча происходит на горе Скопус, напротив Иерусалима. Название Антипатрида появилось лишь при Ироде. С этим рассказом связан «День горы Гризим»."
+   },
+   "src": {
+    "he": "בבלי, יומא סט ע״א; יוסף בן מתתיהו, קדמוניות 11.325–339; סיכומי הקורס, התקופה ההלניסטית",
+    "fr": "Talmud de Babylone, Yoma 69a ; Josèphe, Antiquités 11.325–339 ; résumés du cours, époque hellénistique",
+    "en": "Babylonian Talmud, Yoma 69a; Josephus, Antiquities 11.325–339; course notes, Hellenistic period",
+    "ru": "Вавилонский Талмуд, Йома 69а; Иосиф Флавий, Древности 11.325–339; конспекты курса, эллинистический период"
+   }
+  },
+  {
+   "id": "ptolemaic_rule",
+   "year": -301,
+   "era": "hellenistic",
+   "kind": "fact",
+   "at": "j3d:temple_mount",
+   "title": {
+    "he": "ראשית שלטון בית תלמי",
+    "fr": "Début du règne des Ptolémées",
+    "en": "Ptolemaic rule begins",
+    "ru": "Начало власти Птолемеев"
+   },
+   "text": {
+    "he": "אחרי קרב איפסוס מתייצבת החלוקה בין יורשי אלכסנדר. בית תלמי, שבירתו אלכסנדריה, שולט בארץ כמאה שנה (301–200 לפנה״ס).",
+    "fr": "Après la bataille d’Ipsos, le partage entre les héritiers d’Alexandre se stabilise. Les Ptolémées, dont la capitale est Alexandrie, tiennent le pays une centaine d’années (301–200 av. J.-C.).",
+    "en": "After the battle of Ipsus the division among Alexander’s heirs settles. The Ptolemies, with their capital at Alexandria, rule the land for about a century (301–200 BCE).",
+    "ru": "После битвы при Ипсе раздел между наследниками Александра закрепляется. Птолемеи со столицей в Александрии правят страной около ста лет (301–200 до н. э.)."
+   },
+   "more": {
+    "he": "הארץ הייתה חלק מהיחידה ״סוריה ופניקיה״. התלמים לא כפו הלניזם, והכהן הגדול הנהיג את יהודה. מעל המקדש הוקמה מצודת הבירה (בריס). בית סלווקוס לא ויתר על הארץ, ומכאן ״המלחמות הסוריות״.",
+    "fr": "Le pays fait partie de la province « Syrie et Phénicie ». Les Ptolémées n’imposent pas l’hellénisme et le grand prêtre dirige la Judée. La forteresse de la Bira (Baris) domine le Temple. Les Séleucides ne renoncent pas au pays : ce sont les « guerres de Syrie ».",
+    "en": "The land was part of the province of “Syria and Phoenicia”. The Ptolemies did not impose Hellenism, and the high priest led Judea. The Bira (Baris) fortress overlooked the Temple. The Seleucids never gave up their claim: hence the “Syrian Wars”.",
+    "ru": "Страна входила в провинцию «Сирия и Финикия». Птолемеи не навязывали эллинизм, Иудею возглавлял первосвященник. Над Храмом стояла крепость Бира (Барис). Селевкиды не отказались от страны — отсюда «Сирийские войны»."
+   },
+   "src": {
+    "he": "סיכומי הקורס, התקופה ההלניסטית (שיעור 15)",
+    "fr": "Résumés du cours, époque hellénistique (leçon 15)",
+    "en": "Course notes, Hellenistic period (lesson 15)",
+    "ru": "Конспекты курса, эллинистический период (урок 15)"
+   }
+  },
+  {
+   "id": "scythopolis_founded",
+   "year": -260,
+   "era": "hellenistic",
+   "kind": "fact",
+   "at": "site:beitshean:tel",
+   "link": "site3d.html?site=beitshean",
+   "label": {
+    "he": "המאה ה-3 לפנה״ס",
+    "fr": "IIIe siècle av. J.-C.",
+    "en": "3rd century BCE",
+    "ru": "III век до н. э."
+   },
+   "title": {
+    "he": "בית שאן הופכת לסקיתופוליס",
+    "fr": "Beit Shean devient Scythopolis",
+    "en": "Beit She’an becomes Scythopolis",
+    "ru": "Бейт-Шеан становится Скифополем"
+   },
+   "text": {
+    "he": "בימי תלמי השני נוסדת על תל בית שאן עיר הלניסטית בשם סקיתופוליס, ״עיר הסקיתים״.",
+    "fr": "Sous Ptolémée II, une ville hellénistique nommée Scythopolis, « la ville des Scythes », est fondée sur le tel de Beit Shean.",
+    "en": "Under Ptolemy II a Hellenistic city named Scythopolis, “city of the Scythians”, is founded on the mound of Beit She’an.",
+    "ru": "При Птолемее II на телле Бейт-Шеана основан эллинистический город Скифополь, «город скифов»."
+   },
+   "more": {
+    "he": "לפי מסורת הקורס השם בא מחיילים סקיתים שיושבו במקום. בימי אנטיוכוס הרביעי נוסדה העיר מחדש בתל אצטבא, בשם ניסה.",
+    "fr": "Selon le cours, le nom vient de soldats scythes installés sur place. Sous Antiochos IV, la ville est refondée à Tel Itztaba sous le nom de Nysa.",
+    "en": "According to the course, the name comes from Scythian soldiers settled there. Under Antiochus IV the city was refounded at Tel Itztaba under the name Nysa.",
+    "ru": "Согласно курсу, название связано с поселёнными здесь скифскими воинами. При Антиохе IV город был основан заново на Тель-Ицтабе под именем Ниса."
+   },
+   "src": {
+    "he": "משלחת החפירות בתל אצטבא; חומר העזר של הקורס",
+    "fr": "Fouilles de Tel Itztaba ; matériel d’aide du cours",
+    "en": "Tel Itztaba excavations; course help material",
+    "ru": "Раскопки Тель-Ицтабы; вспомогательный материал курса"
+   }
+  },
+  {
+   "id": "ptolemais_akko",
+   "year": -260,
+   "era": "hellenistic",
+   "kind": "fact",
+   "at": "nt:ptolemais",
+   "label": {
+    "he": "ימי תלמי השני (285–246 לפנה״ס)",
+    "fr": "sous Ptolémée II (285–246 av. J.-C.)",
+    "en": "under Ptolemy II (285–246 BCE)",
+    "ru": "при Птолемее II (285–246 до н. э.)"
+   },
+   "title": {
+    "he": "עכו נקראת פטולמאיס",
+    "fr": "Akko devient Ptolémaïs",
+    "en": "Akko becomes Ptolemais",
+    "ru": "Акко становится Птолемаидой"
+   },
+   "text": {
+    "he": "תלמי השני קורא לעכו על שמו: פטולמאיס. היא נמל מרכזי ובירת היחידה ״סוריה ופניקיה״.",
+    "fr": "Ptolémée II donne son nom à Akko : Ptolémaïs. C’est un grand port et la capitale de la province « Syrie et Phénicie ».",
+    "en": "Ptolemy II names Akko after himself: Ptolemais. It is a major port and the capital of the province of “Syria and Phoenicia”.",
+    "ru": "Птолемей II называет Акко своим именем: Птолемаида. Это крупный порт и столица провинции «Сирия и Финикия»."
+   },
+   "more": {
+    "he": "בתקופה ההלניסטית ירדה העיר מן התל והתפשטה עד הים. השם פטולמאיס נשאר בשימוש גם בתקופה הרומית.",
+    "fr": "À l’époque hellénistique, la ville descend du tel et s’étend jusqu’à la mer. Le nom de Ptolémaïs reste en usage à l’époque romaine.",
+    "en": "In the Hellenistic period the city came down from the mound and spread to the sea. The name Ptolemais stayed in use in Roman times.",
+    "ru": "В эллинистическое время город спустился с телля и дошёл до моря. Название Птолемаида сохранялось и в римский период."
+   },
+   "src": {
+    "he": "איגרת אריסטאס 115; סיכומי הקורס, התקופה ההלניסטית",
+    "fr": "Lettre d’Aristée 115 ; résumés du cours, époque hellénistique",
+    "en": "Letter of Aristeas 115; course notes, Hellenistic period",
+    "ru": "Письмо Аристея 115; конспекты курса, эллинистический период"
+   }
+  },
+  {
+   "id": "septuagint",
+   "year": -260,
+   "era": "hellenistic",
+   "kind": "tradition",
+   "at": "j3d:temple_mount",
+   "label": {
+    "he": "ימי תלמי השני (285–246 לפנה״ס)",
+    "fr": "sous Ptolémée II (285–246 av. J.-C.)",
+    "en": "under Ptolemy II (285–246 BCE)",
+    "ru": "при Птолемее II (285–246 до н. э.)"
+   },
+   "title": {
+    "he": "תרגום השבעים",
+    "fr": "La Septante",
+    "en": "The Septuagint",
+    "ru": "Септуагинта"
+   },
+   "text": {
+    "he": "לפי איגרת אריסטאס ביקש תלמי השני מאלעזר הכהן הגדול חכמים שיתרגמו את התורה ליוונית. 72 חכמים יצאו מירושלים לאלכסנדריה.",
+    "fr": "Selon la Lettre d’Aristée, Ptolémée II demande au grand prêtre Éléazar des sages pour traduire la Torah en grec. 72 sages partent de Jérusalem pour Alexandrie.",
+    "en": "According to the Letter of Aristeas, Ptolemy II asked the high priest Eleazar for sages to translate the Torah into Greek. 72 sages set out from Jerusalem for Alexandria.",
+    "ru": "Согласно Письму Аристея, Птолемей II попросил у первосвященника Элеазара мудрецов для перевода Торы на греческий. 72 мудреца отправились из Иерусалима в Александрию."
+   },
+   "more": {
+    "he": "המתרגמים ישבו באי פארוס והשלימו את העבודה ב-72 ימים. זהו סיפור מסורתי; תרגום התורה עצמו מתוארך בדרך כלל למאה ה-3 לפנה״ס. במסורת מאוחרת נקבעה תענית בח׳ בטבת בשל התרגום.",
+    "fr": "Les traducteurs s’installent sur l’île de Pharos et terminent en 72 jours. C’est un récit traditionnel ; la traduction de la Torah elle-même est généralement datée du IIIe siècle av. J.-C. Une tradition tardive fixe un jeûne le 8 Tevet à cause d’elle.",
+    "en": "The translators stayed on the island of Pharos and finished in 72 days. This is a traditional account; the Torah translation itself is usually dated to the 3rd century BCE. A later tradition set a fast on 8 Tevet because of it.",
+    "ru": "Переводчики жили на острове Фарос и закончили за 72 дня. Это традиционный рассказ; сам перевод Торы обычно датируют III веком до н. э. Поздняя традиция установила из-за него пост 8 тевета."
+   },
+   "src": {
+    "he": "איגרת אריסטאס; בבלי, מגילה ט ע״א; סיכומי הקורס, התקופה ההלניסטית",
+    "fr": "Lettre d’Aristée ; Talmud de Babylone, Meguila 9a ; résumés du cours, époque hellénistique",
+    "en": "Letter of Aristeas; Babylonian Talmud, Megillah 9a; course notes, Hellenistic period",
+    "ru": "Письмо Аристея; Вавилонский Талмуд, Мегила 9а; конспекты курса, эллинистический период"
+   }
+  },
+  {
+   "id": "zenon_maresha",
+   "year": -259,
+   "era": "hellenistic",
+   "kind": "fact",
+   "at": "site:beitguvrin:maresha",
+   "link": "site3d.html?site=beitguvrin",
+   "title": {
+    "he": "מסע זנון בארץ",
+    "fr": "Le voyage de Zénon",
+    "en": "Zenon’s journey",
+    "ru": "Путешествие Зенона"
+   },
+   "text": {
+    "he": "זנון, פקידו של אפולוניוס שר האוצר של תלמי השני, מסייר בארץ. מכתביו מזכירים את מרשה, שבה קנה עבדים.",
+    "fr": "Zénon, agent d’Apollonios, le ministre des Finances de Ptolémée II, parcourt le pays. Ses lettres mentionnent Maresha, où il achète des esclaves.",
+    "en": "Zenon, agent of Apollonius, Ptolemy II’s finance minister, tours the land. His letters mention Maresha, where he bought slaves.",
+    "ru": "Зенон, служащий Аполлония, министра финансов Птолемея II, объезжает страну. В его письмах упомянута Мареша, где он купил рабов."
+   },
+   "more": {
+    "he": "ארכיון זנון התגלה בפאיום שבמצרים ונותן תמונה נדירה של הכלכלה בימי בית תלמי. מסלולו עבר גם בקדש שבגליל ובעכו (פטולמאיס). מרשה הייתה בירת אדומיאה.",
+    "fr": "Les archives de Zénon, découvertes au Fayoum en Égypte, donnent une image rare de l’économie sous les Ptolémées. Il passe aussi par Kedesh en Galilée et par Akko (Ptolémaïs). Maresha était la capitale de l’Idumée.",
+    "en": "Zenon’s archive, found in the Fayum in Egypt, gives a rare picture of the economy under the Ptolemies. His route also passed Kedesh in Galilee and Akko (Ptolemais). Maresha was the capital of Idumea.",
+    "ru": "Архив Зенона, найденный в Фаюме в Египте, даёт редкую картину хозяйства при Птолемеях. Его путь прошёл и через Кедеш в Галилее, и через Акко (Птолемаиду). Мареша была столицей Идумеи."
+   },
+   "src": {
+    "he": "פפירוסי זנון, P. Cairo Zen. 59004, 59015",
+    "fr": "Papyrus de Zénon, P. Cairo Zen. 59004 et 59015",
+    "en": "Zenon papyri, P. Cairo Zen. 59004, 59015",
+    "ru": "Папирусы Зенона, P. Cairo Zen. 59004, 59015"
+   }
+  },
+  {
+   "id": "joseph_tobiad",
+   "year": -240,
+   "era": "hellenistic",
+   "kind": "fact",
+   "at": "j3d:temple_mount",
+   "label": {
+    "he": "המאה ה-3 לפנה״ס (בקירוב)",
+    "fr": "IIIe siècle av. J.-C. (environ)",
+    "en": "3rd century BCE (approx.)",
+    "ru": "III век до н. э. (прибл.)"
+   },
+   "title": {
+    "he": "יוסף בן טוביה חוכר המסים",
+    "fr": "Joseph le Tobiade, fermier des impôts",
+    "en": "Joseph the Tobiad, tax farmer",
+    "ru": "Иосиф Товиад, откупщик налогов"
+   },
+   "text": {
+    "he": "הכהן הגדול חוניו מסרב לשלם את המס לתלמי. אחיינו יוסף בן טוביה מפייס את המלך וזוכה בחכירת המסים של האזור.",
+    "fr": "Le grand prêtre Onias refuse de payer l’impôt à Ptolémée. Son neveu Joseph, fils de Tobie, apaise le roi et obtient la ferme des impôts de la région.",
+    "en": "The high priest Onias refuses to pay the tax to Ptolemy. His nephew Joseph son of Tobias placates the king and wins the right to collect the region’s taxes.",
+    "ru": "Первосвященник Ония отказывается платить налог Птолемею. Его племянник Иосиф, сын Товии, умиротворяет царя и получает откуп налогов области."
+   },
+   "more": {
+    "he": "לפי יוסף בן מתתיהו החזיק בתפקיד 22 שנה. בנו הורקנוס בנה את הארמון בעיראק אל-אמיר שבעבר הירדן. התיארוך שנוי במחלוקת: יוסף בן מתתיהו מאחר את הסיפור, ורבים מהחוקרים מקדימים אותו לימי תלמי השלישי.",
+    "fr": "D’après Josèphe, il garde cette charge 22 ans. Son fils Hyrcan bâtit le palais d’Iraq al-Amir, en Transjordanie. La date est discutée : Josèphe place le récit plus tard, beaucoup d’historiens le situent sous Ptolémée III.",
+    "en": "According to Josephus he held the post for 22 years. His son Hyrcanus built the palace at Iraq al-Amir in Transjordan. The date is debated: Josephus places the story later, while many scholars set it under Ptolemy III.",
+    "ru": "По Иосифу Флавию, он занимал эту должность 22 года. Его сын Гиркан построил дворец в Ирак-эль-Амире в Заиорданье. Дата спорна: Флавий относит рассказ к более позднему времени, многие учёные — ко времени Птолемея III."
+   },
+   "src": {
+    "he": "יוסף בן מתתיהו, קדמוניות 12.154–236",
+    "fr": "Josèphe, Antiquités 12.154–236",
+    "en": "Josephus, Antiquities 12.154–236",
+    "ru": "Иосиф Флавий, Древности 12.154–236"
+   }
+  },
+  {
+   "id": "raphia_battle",
+   "year": -217,
+   "era": "hellenistic",
+   "kind": "fact",
+   "battle": true,
+   "at": "place:raphia",
+   "title": {
+    "he": "קרב רפיח",
+    "fr": "Bataille de Raphia",
+    "en": "Battle of Raphia",
+    "ru": "Битва при Рафии"
+   },
+   "text": {
+    "he": "תלמי הרביעי מביס את אנטיוכוס השלישי, והארץ נשארת בידי בית תלמי עוד כעשרים שנה.",
+    "fr": "Ptolémée IV bat Antiochos III : le pays reste aux Ptolémées une vingtaine d’années de plus.",
+    "en": "Ptolemy IV defeats Antiochus III, and the land stays Ptolemaic for about twenty more years.",
+    "ru": "Птолемей IV побеждает Антиоха III, и страна остаётся у Птолемеев ещё около двадцати лет."
+   },
+   "more": {
+    "he": "זהו שיאה של המלחמה הסורית הרביעית: 102 פילים בצבא אנטיוכוס מול 73 בצבא תלמי. לפי מקבים ג׳ ביקר תלמי אחרי הקרב בירושלים וניסה להיכנס לקודש הקודשים. הסימון במפה הוא רפיח של היום; שדה הקרב היה בסביבתה.",
+    "fr": "C’est le sommet de la quatrième guerre de Syrie : 102 éléphants chez Antiochos contre 73 chez Ptolémée. Selon 3 Maccabées, Ptolémée visite ensuite Jérusalem et tente d’entrer dans le Saint des Saints. Le point sur la carte est la ville actuelle ; le champ de bataille était aux environs.",
+    "en": "This was the climax of the Fourth Syrian War: 102 elephants for Antiochus against 73 for Ptolemy. According to 3 Maccabees, Ptolemy then visited Jerusalem and tried to enter the Holy of Holies. The map marks the modern town; the battlefield was nearby.",
+    "ru": "Кульминация Четвёртой Сирийской войны: 102 слона у Антиоха против 73 у Птолемея. По 3-й Маккавейской, затем Птолемей посетил Иерусалим и пытался войти в Святая Святых. На карте отмечен современный город; поле битвы было поблизости."
+   },
+   "src": {
+    "he": "פוליביוס 5.79–86; מקבים ג׳ א–ב; סיכומי הקורס, התקופה ההלניסטית",
+    "fr": "Polybe 5.79–86 ; 3 Maccabées 1–2 ; résumés du cours, époque hellénistique",
+    "en": "Polybius 5.79–86; 3 Maccabees 1–2; course notes, Hellenistic period",
+    "ru": "Полибий 5.79–86; 3 Макк. 1–2; конспекты курса, эллинистический период"
+   }
+  },
+  {
+   "id": "panium_battle",
+   "year": -200,
+   "circa": true,
+   "era": "hellenistic",
+   "kind": "fact",
+   "battle": true,
+   "at": "site:banias:banias",
+   "link": "site3d.html?site=banias",
+   "title": {
+    "he": "קרב פניאון — הארץ עוברת לבית סלווקוס",
+    "fr": "Bataille de Panion : le pays passe aux Séleucides",
+    "en": "Battle of Panium: the land passes to the Seleucids",
+    "ru": "Битва при Панионе: страна переходит к Селевкидам"
+   },
+   "text": {
+    "he": "אנטיוכוס השלישי מנצח את צבא בית תלמי ליד מקורות הירדן בבניאס. מאה שנות שלטון תלמי מסתיימות.",
+    "fr": "Antiochos III bat l’armée des Ptolémées près des sources du Jourdain, à Banias. Un siècle de pouvoir ptolémaïque s’achève.",
+    "en": "Antiochus III defeats the Ptolemaic army near the Jordan’s sources at Banias. A century of Ptolemaic rule ends.",
+    "ru": "Антиох III побеждает войско Птолемеев у истоков Иордана, в Баниасе. Столетие власти Птолемеев заканчивается."
+   },
+   "more": {
+    "he": "המקום נקרא על שם מקדש האל פן. הקרב היה חלק מהמלחמה הסורית החמישית; ההשתלטות על הארץ הושלמה עד 198 לפנה״ס בקירוב. בירת בית סלווקוס הייתה אנטיוכיה שבסוריה.",
+    "fr": "Le lieu tient son nom du sanctuaire du dieu Pan. La bataille fait partie de la cinquième guerre de Syrie ; la conquête du pays s’achève vers 198 av. J.-C. La capitale séleucide est Antioche, en Syrie.",
+    "en": "The place is named for the sanctuary of the god Pan. The battle was part of the Fifth Syrian War; control of the land was complete by about 198 BCE. The Seleucid capital was Antioch in Syria.",
+    "ru": "Место названо по святилищу бога Пана. Битва была частью Пятой Сирийской войны; овладение страной завершилось около 198 до н. э. Столицей Селевкидов была Антиохия в Сирии."
+   },
+   "src": {
+    "he": "פוליביוס 16.18–19; יוסף בן מתתיהו, קדמוניות 12.132; סיכומי הקורס, התקופה ההלניסטית",
+    "fr": "Polybe 16.18–19 ; Josèphe, Antiquités 12.132 ; résumés du cours, époque hellénistique",
+    "en": "Polybius 16.18–19; Josephus, Antiquities 12.132; course notes, Hellenistic period",
+    "ru": "Полибий 16.18–19; Иосиф Флавий, Древности 12.132; конспекты курса, эллинистический период"
+   }
+  },
+  {
+   "id": "antiochus_charter",
+   "year": -198,
+   "circa": true,
+   "era": "hellenistic",
+   "kind": "fact",
+   "at": "j3d:temple_mount",
+   "title": {
+    "he": "כתב הזכויות של אנטיוכוס השלישי",
+    "fr": "La charte d’Antiochos III",
+    "en": "The charter of Antiochus III",
+    "ru": "Грамота Антиоха III"
+   },
+   "text": {
+    "he": "המלך הסלווקי מכיר בזכות היהודים לחיות לפי חוקי אבותיהם, ופוטר את תושבי ירושלים ממסים לשלוש שנים.",
+    "fr": "Le roi séleucide reconnaît aux Juifs le droit de vivre selon les lois de leurs pères et exempte d’impôts les habitants de Jérusalem pendant trois ans.",
+    "en": "The Seleucid king recognizes the Jews’ right to live by their ancestral laws and exempts the people of Jerusalem from taxes for three years.",
+    "ru": "Селевкидский царь признаёт право евреев жить по законам отцов и на три года освобождает жителей Иерусалима от налогов."
+   },
+   "more": {
+    "he": "נוסף על כך נאסרה כניסת נכרים למקדש והכנסת חיות טמאות לעיר. זהו ניגוד חד לגזרות של בנו, אנטיוכוס הרביעי, כשלושים שנה אחר כך.",
+    "fr": "L’entrée du Temple est interdite aux étrangers, et les animaux impurs sont interdits dans la ville. Le contraste est fort avec les décrets de son fils Antiochos IV, une trentaine d’années plus tard.",
+    "en": "Foreigners were also barred from the Temple and impure animals from the city. This contrasts sharply with the decrees of his son Antiochus IV some thirty years later.",
+    "ru": "Кроме того, чужеземцам запрещён вход в Храм, а нечистых животных нельзя вносить в город. Это резко отличается от указов его сына Антиоха IV примерно тридцать лет спустя."
+   },
+   "src": {
+    "he": "יוסף בן מתתיהו, קדמוניות 12.138–146; סיכומי הקורס, התקופה ההלניסטית",
+    "fr": "Josèphe, Antiquités 12.138–146 ; résumés du cours, époque hellénistique",
+    "en": "Josephus, Antiquities 12.138–146; course notes, Hellenistic period",
+    "ru": "Иосиф Флавий, Древности 12.138–146; конспекты курса, эллинистический период"
+   }
+  },
+  {
+   "id": "heliodorus_stele",
+   "year": -178,
+   "era": "hellenistic",
+   "kind": "fact",
+   "at": "site:beitguvrin:maresha",
+   "link": "site3d.html?site=beitguvrin",
+   "title": {
+    "he": "כתובת הליודורוס ממרשה",
+    "fr": "La stèle d’Héliodore à Maresha",
+    "en": "The Heliodorus stele from Maresha",
+    "ru": "Стела Гелиодора из Мареши"
+   },
+   "text": {
+    "he": "סלווקוס הרביעי מודיע לשר הליודורוס על מינוי ממונה על המקדשים באזור. שברי הכתובת נמצאו במרשה.",
+    "fr": "Séleucos IV informe son ministre Héliodore de la nomination d’un responsable des sanctuaires de la région. Des fragments de l’inscription ont été trouvés à Maresha.",
+    "en": "Seleucus IV informs his minister Heliodorus that an overseer of the region’s sanctuaries has been appointed. Fragments of the inscription were found at Maresha.",
+    "ru": "Селевк IV сообщает министру Гелиодору о назначении смотрителя святилищ области. Фрагменты надписи найдены в Мареше."
+   },
+   "more": {
+    "he": "הליודורוס מוכר ממקבים ב׳: הוא נשלח להחרים את אוצר המקדש בירושלים וגורש בנס. הכתובת מאשרת שהיה דמות היסטורית.",
+    "fr": "Héliodore est connu par 2 Maccabées : envoyé saisir le trésor du Temple de Jérusalem, il en est chassé par un miracle. L’inscription confirme que le personnage a existé.",
+    "en": "Heliodorus is known from 2 Maccabees: sent to seize the Temple treasury in Jerusalem, he was driven out by a miracle. The inscription confirms he was a historical figure.",
+    "ru": "Гелиодор известен по 2-й Маккавейской: он был послан изъять сокровища Иерусалимского Храма и изгнан чудом. Надпись подтверждает, что он реальное лицо."
+   },
+   "src": {
+    "he": "כתובת הליודורוס, מוזיאון ישראל; מקבים ב׳ ג",
+    "fr": "Stèle d’Héliodore, Musée d’Israël ; 2 Maccabées 3",
+    "en": "Heliodorus stele, Israel Museum; 2 Maccabees 3",
+    "ru": "Стела Гелиодора, Музей Израиля; 2 Макк. 3"
+   }
+  },
+  {
+   "id": "jerusalem_polis",
+   "year": -175,
+   "era": "hellenistic",
+   "kind": "fact",
+   "at": "j3d:temple_mount",
+   "title": {
+    "he": "ירושלים הופכת לפוליס",
+    "fr": "Jérusalem devient une polis",
+    "en": "Jerusalem becomes a polis",
+    "ru": "Иерусалим становится полисом"
+   },
+   "text": {
+    "he": "אנטיוכוס הרביעי עולה לשלטון. יאסון קונה ממנו את הכהונה הגדולה במקום אחיו חוניו, והופך את ירושלים לעיר יוונית.",
+    "fr": "Antiochos IV monte sur le trône. Jason lui achète la charge de grand prêtre à la place de son frère Onias et fait de Jérusalem une cité grecque.",
+    "en": "Antiochus IV comes to the throne. Jason buys the high priesthood from him in place of his brother Onias and turns Jerusalem into a Greek city.",
+    "ru": "На престол восходит Антиох IV. Ясон покупает у него сан первосвященника вместо брата Онии и превращает Иерусалим в греческий город."
+   },
+   "more": {
+    "he": "העיר נקראה ״אנטיוכיה שבירושלים״, ויאסון הקים בה גימנסיון. המתח בין המתייוונים לשומרי המסורת גבר.",
+    "fr": "La ville prend le nom d’« Antioche à Jérusalem » et Jason y fonde un gymnase. La tension monte entre Juifs hellénisants et fidèles à la tradition.",
+    "en": "The city was named “Antioch in Jerusalem”, and Jason built a gymnasium there. Tension grew between Hellenizers and those loyal to tradition.",
+    "ru": "Город получил имя «Антиохия в Иерусалиме», Ясон основал в нём гимнасий. Росло напряжение между эллинизаторами и хранителями традиции."
+   },
+   "src": {
+    "he": "מקבים ב׳ ד; סיכומי הקורס, התקופה ההלניסטית",
+    "fr": "2 Maccabées 4 ; résumés du cours, époque hellénistique",
+    "en": "2 Maccabees 4; course notes, Hellenistic period",
+    "ru": "2 Макк. 4; конспекты курса, эллинистический период"
+   }
+  },
+  {
+   "id": "temple_looted",
+   "year": -168,
+   "circa": true,
+   "era": "hellenistic",
+   "kind": "fact",
+   "at": "j3d:temple_mount",
+   "title": {
+    "he": "אנטיוכוס הרביעי בוזז את המקדש",
+    "fr": "Antiochos IV pille le Temple",
+    "en": "Antiochus IV plunders the Temple",
+    "ru": "Антиох IV грабит Храм"
+   },
+   "text": {
+    "he": "אנטיוכוס הרביעי נכנס למקדש ולוקח את כלי הקודש ואת האוצרות.",
+    "fr": "Antiochos IV entre dans le Temple et emporte les objets sacrés et les trésors.",
+    "en": "Antiochus IV enters the Temple and carries off the sacred vessels and treasures.",
+    "ru": "Антиох IV входит в Храм и забирает священные сосуды и сокровища."
+   },
+   "more": {
+    "he": "לפי הקורס: 168 לפנה״ס. לפי מקבים א׳ הביזה הייתה בשובו ממסעו הראשון למצרים, ולכן יש המתארכים אותה ל-169 לפנה״ס. ב-168 לפנה״ס אילץ אותו אולטימטום רומי לסגת ממצרים.",
+    "fr": "Date du cours : 168 av. J.-C. Selon 1 Maccabées, le pillage a lieu au retour de sa première campagne d’Égypte ; certains le datent donc de 169 av. J.-C. En 168, un ultimatum romain l’oblige à quitter l’Égypte.",
+    "en": "The course dates it to 168 BCE. In 1 Maccabees the plunder comes on his return from the first Egyptian campaign, so some date it to 169 BCE. In 168 BCE a Roman ultimatum forced him out of Egypt.",
+    "ru": "По курсу — 168 до н. э. В 1-й Маккавейской ограбление происходит при возвращении из первого египетского похода, поэтому некоторые датируют его 169 до н. э. В 168 до н. э. римский ультиматум заставил его уйти из Египта."
+   },
+   "src": {
+    "he": "מקבים א׳ א 20–24; מקבים ב׳ ה; סיכומי הקורס, התקופה ההלניסטית",
+    "fr": "1 Maccabées 1, 20-24 ; 2 Maccabées 5 ; résumés du cours, époque hellénistique",
+    "en": "1 Maccabees 1:20–24; 2 Maccabees 5; course notes, Hellenistic period",
+    "ru": "1 Макк. 1:20–24; 2 Макк. 5; конспекты курса, эллинистический период"
+   }
+  },
+  {
+   "id": "akra_built",
+   "year": -168,
+   "circa": true,
+   "era": "hellenistic",
+   "kind": "fact",
+   "at": "j3d:givati",
+   "label": {
+    "he": "168/167 לפנה״ס",
+    "fr": "168/167 av. J.-C.",
+    "en": "168/167 BCE",
+    "ru": "168/167 до н. э."
+   },
+   "title": {
+    "he": "הקמת החקרא",
+    "fr": "Construction de l’Akra",
+    "en": "The Akra is built",
+    "ru": "Строительство Акры"
+   },
+   "text": {
+    "he": "השלטון הסלווקי מקים בירושלים מצודה, החקרא, ומציב בה חיל מצב ששולט על המקדש.",
+    "fr": "Le pouvoir séleucide élève à Jérusalem une forteresse, l’Akra, dont la garnison contrôle le Temple.",
+    "en": "The Seleucids build a fortress in Jerusalem, the Akra, whose garrison controls the Temple.",
+    "ru": "Селевкиды строят в Иерусалиме крепость Акру, гарнизон которой контролирует Храм."
+   },
+   "more": {
+    "he": "מיקומה שנוי במחלוקת. בחניון גבעתי נחשפו ביצור וחיצים סלווקיים, ויש המזהים שם את החקרא; פרופ׳ יורם צפריר הציע את הפינה הדרום-מזרחית של הר הבית. שמעון החשמונאי כבש אותה ב-141 לפנה״ס.",
+    "fr": "Son emplacement est discuté. Au parking Givati, on a dégagé une fortification et des flèches séleucides, et certains y reconnaissent l’Akra ; le professeur Yoram Tsafrir proposait l’angle sud-est du mont du Temple. Simon l’Hasmonéen la prend en 141 av. J.-C.",
+    "en": "Its location is debated. At the Givati Parking Lot a fortification and Seleucid arrowheads were uncovered, and some identify the Akra there; Prof. Yoram Tsafrir proposed the southeastern corner of the Temple Mount. Simon the Hasmonean took it in 141 BCE.",
+    "ru": "Её местоположение спорно. На стоянке Гивати открыты укрепление и селевкидские стрелы, и некоторые видят там Акру; проф. Йорам Цафрир предлагал юго-восточный угол Храмовой горы. Симон Хасмоней взял её в 141 до н. э."
+   },
+   "src": {
+    "he": "מקבים א׳ א 33–36; יג 49–52; סיכומי הקורס, התקופה ההלניסטית",
+    "fr": "1 Maccabées 1, 33-36 ; 13, 49-52 ; résumés du cours, époque hellénistique",
+    "en": "1 Maccabees 1:33–36; 13:49–52; course notes, Hellenistic period",
+    "ru": "1 Макк. 1:33–36; 13:49–52; конспекты курса, эллинистический период"
+   }
+  },
+  {
+   "id": "antiochus_decrees",
+   "year": -167,
+   "era": "hellenistic",
+   "kind": "fact",
+   "at": "j3d:temple_mount",
+   "title": {
+    "he": "גזרות אנטיוכוס",
+    "fr": "Les décrets d’Antiochos",
+    "en": "The decrees of Antiochus",
+    "ru": "Указы Антиоха"
+   },
+   "text": {
+    "he": "אנטיוכוס הרביעי אוסר על קיום מצוות התורה, ובמקדש מוצב ״שיקוץ משומם״. בתגובה פורץ מרד החשמונאים.",
+    "fr": "Antiochos IV interdit la pratique de la Torah et l’« abomination de la désolation » est dressée au Temple. En réponse éclate la révolte des Hasmonéens.",
+    "en": "Antiochus IV bans the practice of the Torah, and the “abomination of desolation” is set up in the Temple. The Hasmonean revolt breaks out in response.",
+    "ru": "Антиох IV запрещает исполнение заповедей Торы, в Храме ставят «мерзость запустения». В ответ вспыхивает восстание Хасмонеев."
+   },
+   "more": {
+    "he": "נאסרו השבת, ברית המילה והקורבנות. מתתיהו הכהן סירב להקריב במודיעין ויצא עם חמשת בניו למרד — ומכאן מתחילה תקופת החשמונאים.",
+    "fr": "Le shabbat, la circoncision et les sacrifices sont interdits. Le prêtre Mattathias refuse de sacrifier à Modiin et prend la tête de la révolte avec ses cinq fils : ici commence l’époque hasmonéenne.",
+    "en": "Shabbat, circumcision and the sacrifices were forbidden. Mattathias the priest refused to sacrifice at Modiin and rose in revolt with his five sons: here the Hasmonean period begins.",
+    "ru": "Запрещены суббота, обрезание и жертвоприношения. Священник Маттафия отказался принести жертву в Модиине и с пятью сыновьями поднял восстание — здесь начинается эпоха Хасмонеев."
+   },
+   "src": {
+    "he": "מקבים א׳ א 41–64; ב; סיכומי הקורס, התקופה ההלניסטית",
+    "fr": "1 Maccabées 1, 41-64 ; 2 ; résumés du cours, époque hellénistique",
+    "en": "1 Maccabees 1:41–64; 2; course notes, Hellenistic period",
+    "ru": "1 Макк. 1:41–64; 2; конспекты курса, эллинистический период"
    }
   },
   {

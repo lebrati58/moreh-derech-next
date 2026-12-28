@@ -12,16 +12,16 @@ const L = {
   ru: { empty: 'В курсе пока нет датированных событий этого периода', quakes: 'Землетрясения', kg: 'Путь евреев на картах', battles: 'Сражения', more: 'Подробнее', src: 'Источник', title: 'Лента времени', hide: 'Скрыть ленту', show: 'Лента времени', prev: 'Предыдущее событие', next: 'Следующее событие', tradition: 'Предание', d3: '🏛️ В 3D', tour: '🧭 Открыть маршрут', where: 'Место', bce: 'до н. э.', ce: 'н. э.', c: 'ок. ' },
 }[LANG] || {};
 const ERA = {
-  he: { hasmonean: 'החשמונאים', canaanite: 'כנען', iron: 'ימי המקרא', persian: 'פרס', herodian: 'הורדוס', roman: 'רומא', byzantine: 'ביזנטיון', early_islamic: 'האסלאם הקדום', crusader: 'הצלבנים', mamluk: 'האיובים והממלוכים', ottoman: 'העות׳מאנים', mandate: 'המנדט', israel: 'מדינת ישראל' },
-  fr: { hasmonean: 'Hasmonéens', canaanite: 'Canaan', iron: 'Époque biblique', persian: 'Perses', herodian: 'Hérode', roman: 'Rome', byzantine: 'Byzance', early_islamic: 'Premiers temps de l’islam', crusader: 'Croisés', mamluk: 'Ayyoubides et Mamelouks', ottoman: 'Ottomans', mandate: 'Mandat', israel: 'État d’Israël' },
-  en: { hasmonean: 'Hasmoneans', canaanite: 'Canaan', iron: 'Biblical period', persian: 'Persia', herodian: 'Herod', roman: 'Rome', byzantine: 'Byzantium', early_islamic: 'Early Islam', crusader: 'Crusaders', mamluk: 'Ayyubids and Mamluks', ottoman: 'Ottomans', mandate: 'Mandate', israel: 'State of Israel' },
-  ru: { hasmonean: 'Хасмонеи', canaanite: 'Ханаан', iron: 'Библейская эпоха', persian: 'Персия', herodian: 'Ирод', roman: 'Рим', byzantine: 'Византия', early_islamic: 'Ранний ислам', crusader: 'Крестоносцы', mamluk: 'Айюбиды и мамлюки', ottoman: 'Османы', mandate: 'Мандат', israel: 'Государство Израиль' },
+  he: { hasmonean: 'החשמונאים', canaanite: 'כנען', iron: 'ימי המקרא', persian: 'פרס', hellenistic: 'יוון', herodian: 'הורדוס', roman: 'רומא', byzantine: 'ביזנטיון', early_islamic: 'האסלאם הקדום', crusader: 'הצלבנים', mamluk: 'האיובים והממלוכים', ottoman: 'העות׳מאנים', mandate: 'המנדט', israel: 'מדינת ישראל' },
+  fr: { hasmonean: 'Hasmonéens', canaanite: 'Canaan', iron: 'Époque biblique', persian: 'Perses', hellenistic: 'Grecs', herodian: 'Hérode', roman: 'Rome', byzantine: 'Byzance', early_islamic: 'Premiers temps de l’islam', crusader: 'Croisés', mamluk: 'Ayyoubides et Mamelouks', ottoman: 'Ottomans', mandate: 'Mandat', israel: 'État d’Israël' },
+  en: { hasmonean: 'Hasmoneans', canaanite: 'Canaan', iron: 'Biblical period', persian: 'Persia', hellenistic: 'Greeks', herodian: 'Herod', roman: 'Rome', byzantine: 'Byzantium', early_islamic: 'Early Islam', crusader: 'Crusaders', mamluk: 'Ayyubids and Mamluks', ottoman: 'Ottomans', mandate: 'Mandate', israel: 'State of Israel' },
+  ru: { hasmonean: 'Хасмонеи', canaanite: 'Ханаан', iron: 'Библейская эпоха', persian: 'Персия', hellenistic: 'Греки', herodian: 'Ирод', roman: 'Рим', byzantine: 'Византия', early_islamic: 'Ранний ислам', crusader: 'Крестоносцы', mamluk: 'Айюбиды и мамлюки', ottoman: 'Османы', mandate: 'Мандат', israel: 'Государство Израиль' },
 }[LANG] || {};
 const tx = o => (o && (o[LANG] || o.he)) || '';
 // Frise à 3 étages : grandes ères (en bas) → époques → événements (en haut).
 const BIG = [
   { eras: ['canaanite', 'iron'], name: { he: 'ימי המקרא', fr: 'Temps bibliques', en: 'Biblical times', ru: 'Библейские времена' } },
-  { eras: ['persian', 'hasmonean', 'herodian'], name: { he: 'בית שני', fr: 'Second Temple', en: 'Second Temple', ru: 'Второй Храм' } },
+  { eras: ['persian', 'hellenistic', 'hasmonean', 'herodian'], name: { he: 'בית שני', fr: 'Second Temple', en: 'Second Temple', ru: 'Второй Храм' } },
   { eras: ['roman', 'byzantine'], name: { he: 'רומא וביזנטיון', fr: 'Rome et Byzance', en: 'Rome and Byzantium', ru: 'Рим и Византия' } },
   { eras: ['early_islamic', 'crusader', 'mamluk'], name: { he: 'אסלאם וצלבנים', fr: 'Islam et croisades', en: 'Islam and Crusades', ru: 'Ислам и крестоносцы' } },
   { eras: ['ottoman', 'mandate', 'israel'], name: { he: 'העות׳מאנים ועד היום', fr: 'Des Ottomans à aujourd’hui', en: 'Ottomans to today', ru: 'От османов до наших дней' } }];

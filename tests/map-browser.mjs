@@ -206,7 +206,7 @@ ok(fabUp, 'frise : le bouton 🇮🇱 reste au-dessus de la frise');
 ok(await page.locator('#itlBig [data-b]').count() === 5, 'frise : 5 grandes ères en bas');
 const reveal = async id => { const r = await page.evaluate(id => { const T = window.MDTimeline, e = T.events.find(x => x.id === id); return { b: T.bigOf(e.era), e: T.keyOf(e) }; }, id); await page.click(`#itlBig [data-b="${r.b}"]`); await page.click(`#itlPer [data-e="${r.e}"]`); };
 await page.click('#itlBig [data-b="1"]');
-ok(await page.locator('#itlPer [data-e]').count() === 3 && await page.locator('#itl [data-id="masada_falls"]').isHidden(), 'frise : בית שני → 3 époques ; événements filtrés par époque');
+ok(await page.locator('#itlPer [data-e]').count() === 4 && await page.locator('#itl [data-id="masada_falls"]').isHidden(), 'frise : בית שני → 4 époques ; événements filtrés par époque');
 // אסלאם וצלבנים : découpage par dynastie (tableau du cours)
 await page.click('#itlBig [data-b="3"]');
 ok((await page.locator('#itlPer [data-e]').allTextContents()).map(t => t.replace(/\s*\d+.*$/s, '').trim()).join('|') === 'הכיבוש המוסלמי|אומיים|עבאסים|פאטימים|סלג׳וקים|צלבנים I|איובים|צלבנים II|ממלוכים', 'frise : islam et croisades découpés en 9 dynasties');
