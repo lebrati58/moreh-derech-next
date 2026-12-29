@@ -6,6 +6,12 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ---
 
+## 29 décembre 2026 · 🏛️ Frise de la carte : époque grecque (Claude) — branche `claude/frise-hellenistique`
+- **Demande de Lionel** : dans בית שני, il manquait tout entre פרס et החשמונאים (בית תלמי, etc.).
+- **Fait** : nouvelle époque « יוון » avec 16 événements (332–167 av. J.-C.), en 4 langues : Alexandre, בית תלמי, רפיח, פניאון, בית סלווקוס, הליודורוס, פוליס, חקרא, גזרות. Dates du cours ; sources antiques citées ; 2 récits marqués « מסורת » ; dates et lieux discutés signalés.
+- **Sources hors Drive** : voyage de Zénon (papyrus) et stèle d'Héliodore (Musée d'Israël), à faire relire. Position de רפיח : ville actuelle (Wikipédia), dans `tools/timeline-places.json` — ⚠️ même fichier et même préfixe `place:` que la PR #177, à fusionner à la main.
+- Tests : `test:map` vert ; frise vérifiée en navigateur (écran S24), les 16 bulles s'ouvrent. 🟡 Pas sur un vrai téléphone. Cache `sw.js` v232, `israel-timeline.js?v=8`.
+
 ## 20 décembre 2026 (suite) · 🥾 שביל ישראל : niveaux, points et ניקוד (Claude) — branche `claude/affectionate-faraday-5i8fer`
 - **Demande de Lionel** : « pour être un super prof », choisir le niveau, avec ou sans points, avec ou sans ניקוד (« les deux »).
 - **Fait** : réglages sur l'accueil, dans chaque conversation et dans le quiz (défaut : débutante, sans points, sans voyelles). Quiz par niveau, points facultatifs, proposition de monter de niveau après 5 bonnes réponses. Agents : niveau + réponse vocalisée. Quiz vocalisé par Claude, **refusé si le texte change** (contrôle serveur et page). Détails : [docs/shvil.md](docs/shvil.md).

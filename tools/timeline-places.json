@@ -1,0 +1,11 @@
+{
+ "_doc": "Lieux de la frise absents de places.json / sites3d / jerusalem3d / nt. Coordonnées reprises d'une source publique citée dans « from », jamais estimées à la main. Référence dans israel-timeline.src.json : place:<clé>.",
+ "places": {
+  "raphia": {
+   "lat": 31.2725,
+   "lon": 34.25861,
+   "qid": null,
+   "from": "Wikipédia · Rafah (31°16′21″N 34°15′31″E)"
+  }
+ }
+}
