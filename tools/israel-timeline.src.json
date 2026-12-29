@@ -3103,7 +3103,13 @@
     "ru": "Center for Online Judaic Studies — The Amarna Letters, 14th century BCE"
    },
    "circa": true,
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "המכתבים נכתבו באכדית בכתב יתדות. הם עדות חוץ־מקראית לממלכות העיר הכנעניות.",
+    "fr": "Écrites en akkadien cunéiforme, ces lettres constituent un témoignage extrabiblique sur les cités-États cananéennes.",
+    "en": "Written in cuneiform Akkadian, the letters are extrabiblical evidence of Canaanite city-states.",
+    "ru": "Письма на аккадском языке клинописью — внебиблейское свидетельство о ханаанских городах-государствах."
+   }
   },
   {
    "id": "hazor_destroyed",
@@ -3130,7 +3136,13 @@
     "ru": "Levantine Ceramics Project — Hazor; Hebrew University excavations"
    },
    "circa": true,
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "חשוב להבחין בין שכבת החורבן הארכאולוגית לבין הייחוס המקראי של הכיבוש.",
+    "fr": "Distinguer la couche de destruction archéologique de l’attribution biblique de la conquête.",
+    "en": "Distinguish the archaeological destruction layer from the biblical attribution of the conquest.",
+    "ru": "Важно отличать археологический слой разрушения от библейской атрибуции завоевания."
+   }
   },
   {
    "id": "cyrus_return",
@@ -3157,7 +3169,13 @@
     "ru": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6"
    },
    "circa": true,
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "גליל כורש מעיד על מדיניותו הכללית של המלך; ירושלים אינה נזכרת בו בשמה.",
+    "fr": "Le cylindre de Cyrus témoigne de sa politique générale sans nommer Jérusalem.",
+    "en": "The Cyrus Cylinder illustrates his general policy but does not name Jerusalem.",
+    "ru": "Цилиндр Кира отражает его общую политику, но не называет Иерусалим."
+   }
   },
   {
    "id": "darius_temple",
@@ -3182,6 +3200,12 @@
     "fr": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
     "en": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
     "ru": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6"
+   },
+   "more": {
+    "he": "חידוש הבנייה הוא שלב נפרד מחנוכת המקדש בשנת 516 לפנה״ס בקירוב.",
+    "fr": "La reprise des travaux précède la dédicace du Temple vers 516 av. J.-C.",
+    "en": "Resumed construction preceded the Temple dedication around 516 BCE.",
+    "ru": "Возобновление строительства предшествовало освящению храма около 516 г. до н. э."
    }
   },
   {
@@ -3208,7 +3232,13 @@
     "en": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
     "ru": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6"
    },
-   "circa": true
+   "circa": true,
+   "more": {
+    "he": "שנת הגעתו של עזרא נתונה לדיון במחקר, ולכן מוצגת כתאריך משוער.",
+    "fr": "La chronologie de l’arrivée d’Esdras est débattue : il s’agit d’un repère approximatif.",
+    "en": "The chronology of Ezra’s arrival is debated, so this is an approximate date.",
+    "ru": "Хронология прибытия Ездры обсуждается, поэтому дата приблизительная."
+   }
   },
   {
    "id": "nehemiah_walls",
@@ -3235,7 +3265,13 @@
     "ru": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6"
    },
    "circa": true,
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "ספר נחמיה מתאר את מפעל החומות; היקפן ומיקומן המדויק נחקרים בארכאולוגיה.",
+    "fr": "Néhémie décrit le chantier ; l’étendue et le tracé précis des remparts font l’objet de recherches archéologiques.",
+    "en": "Nehemiah describes the rebuilding; the precise extent and route of the walls remain archaeological research topics.",
+    "ru": "Книга Неемии описывает работы; точные размеры и трасса стен изучаются археологами."
+   }
   },
   {
    "id": "simon_independence",
@@ -3261,7 +3297,13 @@
     "en": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)",
     "ru": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "הפטור ממסים אינו זהה לחנוכת המקדש בשנת 164 לפנה״ס; אלה שני שלבים שונים בתולדות החשמונאים.",
+    "fr": "L’exemption fiscale est distincte de la purification du Temple en 164 av. J.-C. : deux étapes de l’histoire hasmonéenne.",
+    "en": "Tax exemption is distinct from the Temple rededication in 164 BCE: two stages of Hasmonean history.",
+    "ru": "Освобождение от налогов и очищение храма в 164 г. до н. э. — разные этапы истории Хасмонеев."
+   }
   },
   {
    "id": "aristobulus_king",
@@ -3286,6 +3328,12 @@
     "fr": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)",
     "en": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)",
     "ru": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)"
+   },
+   "more": {
+    "he": "שלטונו היה קצר, ובשנת 103 לפנה״ס עלה לשלטון אלכסנדר ינאי.",
+    "fr": "Son règne fut bref ; Alexandre Jannée lui succéda en 103 av. J.-C.",
+    "en": "His reign was brief; Alexander Jannaeus succeeded him in 103 BCE.",
+    "ru": "Его правление было кратким; в 103 г. до н. э. ему наследовал Александр Яннай."
    }
   },
   {
@@ -3312,7 +3360,13 @@
     "en": "Foundation of the Hellenic World — A Journey Through the Early Byzantine Period",
     "ru": "Foundation of the Hellenic World — A Journey Through the Early Byzantine Period"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "הניאה קשורה למפעלי הבנייה הגדולים של יוסטיניאנוס בירושלים הביזנטית, לצד הרחבת הקרדו.",
+    "fr": "La Néa s’inscrit dans les grands travaux de Justinien à Jérusalem, avec l’extension du cardo.",
+    "en": "The Nea belongs to Justinian’s major building projects in Jerusalem, alongside expansion of the cardo.",
+    "ru": "Неа относится к крупным строительным проектам Юстиниана в Иерусалиме, наряду с расширением кардо."
+   }
   },
   {
    "id": "heraclius_cross",
@@ -3339,7 +3393,13 @@
     "ru": "Early Medieval Europe, DOI 10.1111/emed.12646"
    },
    "circa": true,
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "המאורע בא לאחר כיבוש ירושלים בידי הסאסאנים בשנת 614; במקורות ובמחקר מופיעות השנים 629 או 630.",
+    "fr": "Après la prise sassanide de Jérusalem en 614, les sources et les études proposent 629 ou 630 pour le retour.",
+    "en": "Following the Sasanian conquest in 614, sources and studies date the return to 629 or 630.",
+    "ru": "После захвата Иерусалима Сасанидами в 614 г. возвращение датируют 629 или 630 г."
+   }
   },
   {
    "id": "baysan_conquest",
@@ -3365,7 +3425,13 @@
     "en": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire",
     "ru": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire"
    },
-   "circa": true
+   "circa": true,
+   "more": {
+    "he": "זהו מעבר השלטון בעיר; התאריך המשוער אינו בהכרח תאריך חורבן ארכאולוגי.",
+    "fr": "Il s’agit du changement de pouvoir dans la ville, non d’une date certaine de destruction archéologique.",
+    "en": "This marks a change of rule, not a definitive date of archaeological destruction.",
+    "ru": "Это смена власти в городе, а не точная дата археологического разрушения."
+   }
   },
   {
    "id": "gaza_conquest",
@@ -3391,7 +3457,13 @@
     "en": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire",
     "ru": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire"
    },
-   "circa": true
+   "circa": true,
+   "more": {
+    "he": "התאריך משמש נקודת ציון בכיבוש האזור; הסמן מצביע על העיר ולא על מקום עימות מדויק.",
+    "fr": "Cette date jalonne la conquête régionale ; le repère indique la ville, non un lieu précis de combat.",
+    "en": "This is a milestone in the regional conquest; the marker identifies the city, not an exact battlefield.",
+    "ru": "Это веха регионального завоевания; метка показывает город, а не точное место сражения."
+   }
   },
   {
    "id": "caesarea_conquest",
@@ -3418,7 +3490,13 @@
     "ru": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire"
    },
    "circa": true,
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "הכיבוש מסמן את סיום שלטון ביזנטיון באחת מערי החוף המרכזיות.",
+    "fr": "La conquête marque la fin du pouvoir byzantin dans l’une des principales villes côtières.",
+    "en": "The conquest marks the end of Byzantine rule in a major coastal city.",
+    "ru": "Завоевание знаменует конец византийской власти в одном из главных приморских городов."
+   }
   },
   {
    "id": "muawiya_660",
@@ -3444,14 +3522,20 @@
     "en": "J. Howard-Johnston, Witnesses to a World Crisis (2010), p. 178",
     "ru": "J. Howard-Johnston, Witnesses to a World Crisis (2010), p. 178"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "ההכרזה בירושלים קודמת לראשית השושלת האומיית המקובלת בשנת 661.",
+    "fr": "La proclamation à Jérusalem précède la date conventionnelle de début de la dynastie omeyyade, 661.",
+    "en": "The Jerusalem proclamation precedes the conventional beginning of the Umayyad dynasty in 661.",
+    "ru": "Провозглашение в Иерусалиме предшествует принятой дате начала династии Омейядов — 661 г."
+   }
   },
   {
    "id": "umayyad_661",
    "year": 661,
    "era": "early_islamic",
    "kind": "fact",
-   "at": "nt:damascus",
+   "at": "nt:jerusalem",
    "title": {
     "he": "ראשית הח׳ליפות האומיית",
     "fr": "Début du califat omeyyade",
@@ -3470,7 +3554,13 @@
     "en": "Dynastic chronology — 661–750; course periodization",
     "ru": "Dynastic chronology — 661–750; course periodization"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "דמשק הייתה מרכז השלטון; הסמן בירושלים מייצג את המעבר לשלטון האומיי בארץ.",
+    "fr": "Damas était le centre politique ; le repère de Jérusalem représente le passage de la région sous pouvoir omeyyade.",
+    "en": "Damascus was the political center; the Jerusalem marker represents the region’s transition to Umayyad rule.",
+    "ru": "Политическим центром был Дамаск; метка Иерусалима обозначает переход региона под власть Омейядов."
+   }
   },
   {
    "id": "aqsa_709",
@@ -3496,7 +3586,13 @@
     "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
    },
-   "circa": true
+   "circa": true,
+   "more": {
+    "he": "המסגד עבר שיקומים רבים לאחר רעידות אדמה; תאריך זה מתייחס לשלב האומיי, לא לכל המבנה הנראה היום.",
+    "fr": "Les nombreuses restaurations après les séismes ont transformé la mosquée : cette date concerne la phase omeyyade.",
+    "en": "Later earthquake repairs transformed the mosque; the date refers to the Umayyad phase.",
+    "ru": "Позднейшие ремонты после землетрясений изменили мечеть; дата относится к омейядскому этапу."
+   }
   },
   {
    "id": "ramla_founded",
@@ -3523,7 +3619,13 @@
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
    },
    "circa": true,
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "רמלה נועדה להיות מרכז מנהלי חדש; השנה המדויקת של ייסודה אינה ודאית.",
+    "fr": "Ramla devait devenir un nouveau centre administratif ; l’année exacte de fondation est incertaine.",
+    "en": "Ramla was intended as a new administrative center; the exact founding year is uncertain.",
+    "ru": "Рамла создавалась как новый административный центр; точный год основания неизвестен."
+   }
   },
   {
    "id": "abbasid_750",
@@ -3549,7 +3651,13 @@
     "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "הסמן בירושלים מייצג את חילופי השלטון בארץ, ולא מקום הקרב שהכריע את השושלת האומיית.",
+    "fr": "Le repère de Jérusalem représente le changement de régime régional, non le lieu de la bataille décisive.",
+    "en": "The Jerusalem marker represents the regional change of rule, not the decisive battlefield.",
+    "ru": "Метка Иерусалима показывает смену власти в регионе, а не место решающего сражения."
+   }
   },
   {
    "id": "mansur_758",
@@ -3574,6 +3682,12 @@
     "fr": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
+   },
+   "more": {
+    "he": "הפעילות מתוארת כשיקום נזקי רעידת האדמה של אמצע המאה השמינית.",
+    "fr": "Ces travaux sont liés à la réparation des dégâts du séisme du milieu du VIIIe siècle.",
+    "en": "The work is associated with repair of damage from the mid-eighth-century earthquake.",
+    "ru": "Работы связаны с устранением последствий землетрясения середины VIII века."
    }
   },
   {
@@ -3600,7 +3714,13 @@
     "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "זוהי דוגמה להמשך השקעה במתחם לאחר חילופי השלטון מאומיים לעבאסים.",
+    "fr": "C’est un exemple de la poursuite des investissements sur l’esplanade après le passage aux Abbassides.",
+    "en": "This illustrates continuing investment in the sanctuary after the transition to Abbasid rule.",
+    "ru": "Это пример продолжения вложений в святилище после перехода к Аббасидам."
+   }
   },
   {
    "id": "mamun_831",
@@ -3625,6 +3745,12 @@
     "fr": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
+   },
+   "more": {
+    "he": "תאריך ההקמה האומיי של הכיפה ותאריך השיקום העבאסי הם שלבים שונים.",
+    "fr": "La fondation omeyyade du Dôme et sa restauration abbasside sont deux phases distinctes.",
+    "en": "The Umayyad foundation and Abbasid restoration are separate phases.",
+    "ru": "Основание Купола при Омейядах и реставрация при Аббасидах — разные этапы."
    }
   },
   {
@@ -3651,7 +3777,13 @@
     "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "הטולונים שלטו ממצרים; הסמן בירושלים מציין את ההשפעה בארץ.",
+    "fr": "Les Toulounides gouvernaient depuis l’Égypte ; le repère de Jérusalem indique l’effet régional.",
+    "en": "The Tulunids ruled from Egypt; the Jerusalem marker indicates regional impact.",
+    "ru": "Тулуниды правили из Египта; метка Иерусалима отражает влияние на регион."
+   }
   },
   {
    "id": "fatimid_969",
@@ -3678,7 +3810,13 @@
     "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
    },
    "circa": true,
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "כיבוש מצרים בשנת 969 הוא נקודת ציון; המעבר בפועל של אזורי הארץ התרחש בהדרגה.",
+    "fr": "La prise de l’Égypte en 969 est un repère ; le changement de pouvoir régional est progressif.",
+    "en": "The conquest of Egypt in 969 is a milestone; regional control changed gradually.",
+    "ru": "Завоевание Египта в 969 г. — веха; власть над регионом менялась постепенно."
+   }
   },
   {
    "id": "zahir_1021",
@@ -3703,6 +3841,12 @@
     "fr": "Timeline of Jerusalem — Fatimid and Seljuk rule (Wikipedia)",
     "en": "Timeline of Jerusalem — Fatimid and Seljuk rule (Wikipedia)",
     "ru": "Timeline of Jerusalem — Fatimid and Seljuk rule (Wikipedia)"
+   },
+   "more": {
+    "he": "זהו שלב שיקום פאטימי, מאות שנים לאחר ההקמה האומיית.",
+    "fr": "Il s’agit d’une restauration fatimide, plusieurs siècles après la fondation omeyyade.",
+    "en": "This is a Fatimid restoration phase, centuries after the Umayyad foundation.",
+    "ru": "Это этап реставрации при Фатимидах, спустя столетия после основания при Омейядах."
    }
   },
   {
@@ -3729,7 +3873,13 @@
     "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "יש להבחין בין השיקום הביזנטי במאה ה־11 לבין חנוכת המבנה הצלבני בשנת 1149.",
+    "fr": "Distinguer cette reconstruction byzantine du XIe siècle de la consécration croisée en 1149.",
+    "en": "Distinguish this 11th-century Byzantine reconstruction from Crusader rededication in 1149.",
+    "ru": "Отличайте византийскую реконструкцию XI века от освящения крестоносцами в 1149 г."
+   }
   },
   {
    "id": "atsiz_1073",
@@ -3755,7 +3905,13 @@
     "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "הכיבוש קדם לחזרת הפאטימים בשנת 1098, ולא היה עדיין הכיבוש הצלבני.",
+    "fr": "Cette conquête précède le retour des Fatimides en 1098 ; ce n’est pas encore la prise croisée.",
+    "en": "This conquest preceded the Fatimid return in 1098; it was not the Crusader conquest.",
+    "ru": "Это завоевание предшествовало возвращению Фатимидов в 1098 г.; оно ещё не было захватом крестоносцами."
+   }
   },
   {
    "id": "jerusalem_revolt_1077",
@@ -3780,6 +3936,12 @@
     "fr": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
+   },
+   "more": {
+    "he": "המרד מדגים את חוסר היציבות של השלטון הטורקמני בירושלים.",
+    "fr": "La révolte illustre l’instabilité du pouvoir turcoman à Jérusalem.",
+    "en": "The revolt illustrates the instability of Turcoman rule in Jerusalem.",
+    "ru": "Восстание иллюстрирует нестабильность туркменской власти в Иерусалиме."
    }
   },
   {
@@ -3805,6 +3967,12 @@
     "fr": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
+   },
+   "more": {
+    "he": "הסמן בעיר מייצג את השינוי בשלטון המקומי בעקבות חילופי הנהגה אזוריים.",
+    "fr": "Le repère de la ville représente le changement de l’autorité locale après une succession régionale.",
+    "en": "The city marker represents the change in local authority following a regional succession.",
+    "ru": "Метка города обозначает изменение местной власти после смены регионального руководства."
    }
   },
   {
@@ -3830,6 +3998,12 @@
     "fr": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
+   },
+   "more": {
+    "he": "בניו של ארתוק שלטו בעיר לפני הכיבוש הפאטימי המחודש בשנת 1098.",
+    "fr": "Les fils d’Artuq contrôlèrent la ville avant la reconquête fatimide de 1098.",
+    "en": "Artuq’s sons controlled the city before the Fatimid reconquest of 1098.",
+    "ru": "Сыновья Артука контролировали город до возвращения Фатимидов в 1098 г."
    }
   },
   {
@@ -3856,7 +4030,13 @@
     "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "בעת הגעת הצלבנים בשנת 1099 שליטתה של ירושלים הייתה פאטימית.",
+    "fr": "Au moment de l’arrivée des croisés en 1099, Jérusalem était sous pouvoir fatimide.",
+    "en": "When the Crusaders arrived in 1099, Jerusalem was under Fatimid rule.",
+    "ru": "К моменту прибытия крестоносцев в 1099 г. Иерусалим находился под властью Фатимидов."
+   }
   },
   {
    "id": "baldwin_1100",
@@ -3881,6 +4061,12 @@
     "fr": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
+   },
+   "more": {
+    "he": "ההכתרה בבית לחם מבדילה את ראשית המלוכה משנת הכיבוש של ירושלים, 1099.",
+    "fr": "Le couronnement à Bethléem distingue le début de la monarchie de la prise de Jérusalem en 1099.",
+    "en": "The Bethlehem coronation distinguishes the start of monarchy from Jerusalem’s conquest in 1099.",
+    "ru": "Коронация в Вифлееме отличает начало монархии от захвата Иерусалима в 1099 г."
    }
   },
   {
@@ -3907,7 +4093,13 @@
     "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "נקודת המוריסטן קשורה לשורשי המסדר בבית החולים שבירושלים.",
+    "fr": "Le Muristan est associé aux origines hospitalières de l’ordre à Jérusalem.",
+    "en": "The Muristan is associated with the hospital origins of the order in Jerusalem.",
+    "ru": "Муристан связан с госпитальными истоками ордена в Иерусалиме."
+   }
   },
   {
    "id": "sepulchre_1149",
@@ -3933,7 +4125,13 @@
     "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "זוהי חנוכה של השלב הצלבני, ולא ההקמה הראשונה בימי קונסטנטינוס.",
+    "fr": "C’est la consécration de la phase croisée, et non la fondation initiale sous Constantin.",
+    "en": "This is the Crusader-phase dedication, not the original foundation under Constantine.",
+    "ru": "Это освящение этапа крестоносцев, а не первоначальное основание при Константине."
+   }
   },
   {
    "id": "jaffa_treaty",
@@ -3959,7 +4157,13 @@
     "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "מושג למבחן: החוף נשאר בידי הצלבנים, בעוד ירושלים נשארה בשליטת צלאח א־דין.",
+    "fr": "À retenir : la côte reste aux croisés, tandis que Jérusalem demeure sous le contrôle de Saladin.",
+    "en": "Remember: Crusaders retain the coastal strip while Jerusalem remains under Saladin’s control.",
+    "ru": "Запомните: побережье остаётся у крестоносцев, а Иерусалим — под властью Саладина."
+   }
   },
   {
    "id": "jerusalem_walls_1219",
@@ -3984,6 +4188,12 @@
     "fr": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
+   },
+   "more": {
+    "he": "הסמן באזור שער שכם מציין את מרחב החומות; השער הנוכחי הוא משלב עות׳מאני מאוחר.",
+    "fr": "Le repère de la porte de Damas indique le secteur des remparts ; la porte actuelle appartient à une phase ottomane ultérieure.",
+    "en": "The Damascus Gate marker represents the wall area; the present gate is from a later Ottoman phase.",
+    "ru": "Метка Дамасских ворот обозначает район стен; нынешние ворота относятся к более позднему османскому этапу."
    }
   },
   {
@@ -4010,7 +4220,13 @@
     "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "ההסכם מדגים הישג מדיני של מסע הצלב השישי, ללא כיבוש העיר בקרב.",
+    "fr": "Le traité illustre un succès diplomatique de la sixième croisade, sans prise de la ville par bataille.",
+    "en": "The treaty illustrates a diplomatic success of the Sixth Crusade, without capturing the city in battle.",
+    "ru": "Договор иллюстрирует дипломатический успех Шестого крестового похода без взятия города с боем."
+   }
   },
   {
    "id": "louis_1250",
@@ -4035,6 +4251,12 @@
     "fr": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
+   },
+   "more": {
+    "he": "בעקבות כישלון מסע הצלב השביעי במצרים, חיזוק ערי החוף הפך ליעד מרכזי.",
+    "fr": "Après l’échec de la septième croisade en Égypte, le renforcement des villes côtières devient prioritaire.",
+    "en": "After the Seventh Crusade failed in Egypt, strengthening coastal towns became a priority.",
+    "ru": "После неудачи Седьмого похода в Египте укрепление прибрежных городов стало приоритетом."
    }
   },
   {
@@ -4060,6 +4282,12 @@
     "fr": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
+   },
+   "more": {
+    "he": "הסכסוך המסחרי והפוליטי נמשך בשנים 1256–1268, לפי טבלת הקורס.",
+    "fr": "Le conflit commercial et politique se prolonge de 1256 à 1268, selon le tableau du cours.",
+    "en": "The commercial and political conflict lasts from 1256 to 1268, according to the course table.",
+    "ru": "Торговый и политический конфликт продолжался в 1256–1268 гг., согласно таблице курса."
    }
   },
   {
@@ -4086,7 +4314,13 @@
     "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "נפילת הבירה הצלבנית השנייה היא נקודת סיום מרכזית בתקופת ממלכת ירושלים.",
+    "fr": "La chute de la seconde capitale croisée est un repère majeur de la fin du royaume de Jérusalem.",
+    "en": "The fall of the second Crusader capital is a major endpoint of the Kingdom of Jerusalem.",
+    "ru": "Падение второй столицы крестоносцев — важная веха конца Иерусалимского королевства."
+   }
   },
   {
    "id": "tankiziyya_1328",
@@ -4112,7 +4346,13 @@
     "en": "Archnet — Madrasa al-Tankiziyya, site 1792",
     "ru": "Archnet — Madrasa al-Tankiziyya, site 1792"
    },
-   "circa": true
+   "circa": true,
+   "more": {
+    "he": "הסמן מציין את אזור שער השלשלת, ולא מדידה של פתח המדרסה; הכתובת מתארכת את המבנה ל־1328–1329.",
+    "fr": "Le repère indique le secteur de la porte de la Chaîne, non l’entrée exacte ; l’inscription date l’édifice de 1328–1329.",
+    "en": "The marker indicates the Chain Gate area, not the precise doorway; the inscription dates the building to 1328–1329.",
+    "ru": "Метка означает район Ворот Цепи, а не точный вход; надпись датирует здание 1328–1329 гг."
+   }
   },
   {
    "id": "ottoman_transition",
@@ -4139,7 +4379,13 @@
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
    },
    "circa": true,
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "1516 מציין את המפנה באזור בעקבות מרג׳ דאבק; כיבוש מצרים הושלם ב־1517.",
+    "fr": "1516 marque le tournant régional après Marj Dabiq ; la conquête de l’Égypte s’achève en 1517.",
+    "en": "1516 marks the regional turning point following Marj Dabiq; the conquest of Egypt is completed in 1517.",
+    "ru": "1516 г. — перелом после Мардж-Дабика; завоевание Египта завершилось в 1517 г."
+   }
   },
   {
    "id": "mandate_1922",
@@ -4165,7 +4411,13 @@
     "en": "League of Nations, Mandate for Palestine (1922); UN A/78/968/Add.1",
     "ru": "League of Nations, Mandate for Palestine (1922); UN A/78/968/Add.1"
    },
-   "examPriority": true
+   "examPriority": true,
+   "more": {
+    "he": "יש להבדיל בין אישור המנדט ב־1922 לכניסתו לתוקף ב־1923.",
+    "fr": "Distinguer l’approbation du Mandat en 1922 de son entrée en vigueur en 1923.",
+    "en": "Distinguish the Mandate’s approval in 1922 from its entry into force in 1923.",
+    "ru": "Отличайте утверждение мандата в 1922 г. от вступления в силу в 1923 г."
+   }
   },
   {
    "id": "arab_revolt_1936",
@@ -4190,6 +4442,12 @@
     "fr": "PalQuest — The 1936–39 Great Arab Revolt",
     "en": "PalQuest — The 1936–39 Great Arab Revolt",
     "ru": "PalQuest — The 1936–39 Great Arab Revolt"
+   },
+   "more": {
+    "he": "המרד התפתח בשלבים בשנים 1936–1939; יפו היא מוקד עירוני ולא נקודת התחלה יחידה.",
+    "fr": "La révolte se développe par phases en 1936–1939 ; Jaffa est un foyer urbain et non l’unique point de départ.",
+    "en": "The revolt developed in phases in 1936–1939; Jaffa is an urban center, not the sole starting point.",
+    "ru": "Восстание развивалось поэтапно в 1936–1939 гг.; Яффа — городской центр, а не единственная исходная точка."
    }
   }
  ],

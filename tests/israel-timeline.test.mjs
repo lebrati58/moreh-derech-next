@@ -16,8 +16,8 @@ test('all 20 timeline periods have 5–15 visible events and at least 5 distinct
 test('generated data matches source and all event locations and translations are valid',()=>{
   assert.deepEqual(data,build());
   assert.equal(new Set(data.events.map(e=>e.id)).size,data.events.length);
-  data.events.forEach(e=>{assert.ok(Number.isFinite(e.lat)&&Number.isFinite(e.lon),e.id);
-    for(const l of ['he','fr','en','ru']){assert.ok(e.title[l],e.id+' title '+l);assert.ok(e.text[l],e.id+' text '+l);}
+  data.events.forEach(e=>{assert.ok(Number.isFinite(e.lat)&&Number.isFinite(e.lon)&&e.lat>29&&e.lat<33.5&&e.lon>34&&e.lon<36,e.id);
+    for(const l of ['he','fr','en','ru']){assert.ok(e.title[l],e.id+' title '+l);assert.ok(e.text[l],e.id+' text '+l);assert.ok(e.more[l]&&e.src[l],e.id+' details/source '+l);}
   });
 });
 
