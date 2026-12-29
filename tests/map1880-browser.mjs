@@ -29,7 +29,11 @@ try{
  await page.waitForSelector('#loading.gone');
  await page.waitForFunction(()=>window.MDHistory1880);
  const initial=await page.evaluate(()=>MDMapLayers());
- assert.ok(await page.locator('#top #md1880Btn').isVisible(),'historical button is visible in the header');
+ assert.equal(await page.locator('#md1880Btn').isVisible(),false,'historical filter stays collapsed by default');
+ assert.equal(await page.locator('#lg_heritage #md1880Btn').count(),1,'historical filter belongs to Heritage');
+ await page.locator('#layers [data-group="heritage"]').click();
+ assert.ok(await page.locator('#lg_heritage #md1880Btn').isVisible(),'historical filter is visible when Heritage is expanded');
+ assert.ok(await page.locator('#md1880Btn').evaluate(e=>e.getBoundingClientRect().height<=40&&e.getBoundingClientRect().width<160),'compact chip, not a banner');
  await page.locator('#md1880Btn').click();
  assert.equal(requests.length,0);
  await page.locator('#md1880Panel input[type=checkbox]').nth(0).check();

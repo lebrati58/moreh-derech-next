@@ -20,8 +20,9 @@
     function link(label,url){const a=el('a',label);const u=safeUrl(url);if(u){a.href=u;a.target='_blank';a.rel='noopener noreferrer';}return a;}
     function button(label,fn){const b=el('button',label);b.type='button';b.addEventListener('click',fn);return b;}
     const css=el('style');css.textContent=`
-      #md1880Btn{display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;width:100%;margin-top:8px;border:1px solid #edcc8e;border-radius:12px;background:#70461f;color:#fff4db;font-size:15px;font-weight:900}
-      #md1880Btn[aria-expanded=true]{background:#ffcb70;color:#31200d;border-color:#fff}
+      #md1880Btn{border-color:#c9a7ff;color:#e3e9ff}
+      #md1880Btn[aria-expanded=true],#md1880Btn[data-active="true"]{background:#c9a7ff;color:#0f1740;border-color:#fff}
+      #layers [data-group="heritage"][data-md1880-active="true"]{border-color:#c9a7ff;box-shadow:inset 0 -2px #c9a7ff}
       body.list-view #md1880Btn{display:none!important}
       #md1880Panel{position:fixed;z-index:2450;inset-inline:12px;bottom:calc(134px + var(--safe-b,0px));max-width:440px;max-height:min(58dvh,520px);overflow:auto;overscroll-behavior:contain;background:#111a3d;color:#f4f6ff;border:1px solid #8296c7;border-radius:16px;padding:12px;box-shadow:0 8px 28px #000a;font:15px/1.45 system-ui,sans-serif}
       #md1880Panel[hidden],body.list-view #md1880Panel{display:none!important}
@@ -41,7 +42,7 @@
       .md1880-cluster{display:grid;place-items:center;color:#fff;background:#784721;border:2px solid #ffdf9c;border-radius:50%;font-weight:800}
       @media(max-width:360px){#md1880Panel{inset-inline:6px;max-height:55dvh}}
     `;d.head.append(css);
-    const btn=button('🗺️ '+t[0],()=>setOpen(panel.hidden));btn.id='md1880Btn';btn.className='lyr';btn.setAttribute('aria-label',t[0]);btn.title=t[0];btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','md1880Panel');const layers=d.getElementById?.('layers');if(layers?.parentNode)layers.parentNode.insertBefore(btn,layers);else d.body.append(btn);
+    const btn=button('🗺️ '+t[0],()=>setOpen(panel.hidden));btn.id='md1880Btn';btn.className='lyr';btn.setAttribute('aria-label',t[0]);btn.title=t[0];btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','md1880Panel');const heritage=d.getElementById?.('lg_heritage');if(heritage)heritage.insertBefore(btn,heritage.firstChild);else d.body.append(btn);
     const panel=el('section');panel.id='md1880Panel';panel.hidden=true;panel.dir=lang==='he'?'rtl':'ltr';panel.setAttribute('aria-label',t[0]);panel.setAttribute('data-i18n-skip','');d.body.append(panel);
     const head=el('header');head.append(el('strong',t[0]),button(t[1],()=>setOpen(false)));panel.append(head);
     function setOpen(on){panel.hidden=!on;btn.setAttribute('aria-expanded',String(on));if(!on)btn.focus({preventScroll:true});}
@@ -50,12 +51,13 @@
     const pane=map.createPane('md1880Tiles');pane.style.zIndex='250';pane.style.pointerEvents='none';
     const raster=L.tileLayer(tiles,{pane:'md1880Tiles',tileSize:512,zoomOffset:-1,minZoom:10,maxZoom:18,minNativeZoom:10,maxNativeZoom:15,bounds:[[31.14,34.27],[33.37,35.75]],opacity:.65,attribution:'<a href="https://map1880.com/developers/he/" target="_blank" rel="noopener">'+tileCredit+'</a>'});
     const tileStatus=el('small',t[19]);raster.on('tileerror',()=>tileStatus.textContent=t[23]);raster.on('loading',()=>tileStatus.textContent=t[19]);
-    function toggleRaster(on){if(on)raster.addTo(map);else map.removeLayer(raster);tileStatus.hidden=!on;}
+    function markActive(){const active=map.hasLayer?.(raster)||map.hasLayer?.(group)||false;btn.setAttribute('data-active',String(active));const groupBtn=d.querySelector?.('#layers [data-group="heritage"]');if(groupBtn)groupBtn.setAttribute('data-md1880-active',String(active));}
+    function toggleRaster(on){if(on)raster.addTo(map);else map.removeLayer(raster);tileStatus.hidden=!on;markActive();}
     const rasterCheck=check(t[2],toggleRaster);
     const slider=el('input');slider.type='range';slider.min='0';slider.max='100';slider.value='65';slider.setAttribute('aria-label',t[3]);const val=el('output','65%'),sl=el('label');sl.append(el('span',t[3]),slider,val);panel.append(sl);slider.addEventListener('input',()=>{val.textContent=slider.value+'%';raster.setOpacity(Number(slider.value)/100);});tileStatus.hidden=true;panel.append(tileStatus);
     const group=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:40,chunkedLoading:true,iconCreateFunction:c=>L.divIcon({className:'md1880-cluster',html:String(c.getChildCount()),iconSize:[34,34]})});
     let data=null, loading=null, detailToken=0, busy=false;
-    const placesCheck=check(t[4],async on=>{if(!on){map.removeLayer(group);map.attributionControl?.removeAttribution(attribution);detailToken++;results.replaceChildren();search.hidden=true;return;}map.attributionControl?.addAttribution(attribution);search.hidden=false;await loadPlaces();if(placesCheck.checked&&data){group.addTo(map);renderList();}});
+    const placesCheck=check(t[4],async on=>{if(!on){map.removeLayer(group);markActive();map.attributionControl?.removeAttribution(attribution);detailToken++;results.replaceChildren();search.hidden=true;return;}map.attributionControl?.addAttribution(attribution);search.hidden=false;await loadPlaces();if(placesCheck.checked&&data){group.addTo(map);markActive();renderList();}});
     const attribution='<a href="https://map1880.com/" target="_blank" rel="noopener">'+credit+'</a>';
     const search=el('input');search.type='search';search.placeholder=t[5];search.setAttribute('aria-label',t[5]);search.hidden=true;panel.append(search);search.addEventListener('input',renderList);
     const results=el('div');results.id='md1880Results';results.setAttribute('aria-live','polite');
