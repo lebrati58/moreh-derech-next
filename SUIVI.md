@@ -6,10 +6,10 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ---
 
-## 29 décembre 2026 · 🎯 Recherche « מילה מדויקת » dans les textes (Claude) — branche `claude/recherche-mot-exact`
-- **Demande de Lionel** : pouvoir chercher le mot exact, sans lettres autour (ששך ne doit pas trouver יששכר).
-- **Fait** : bouton 🎯 sous la barre de recherche du תנ״ך, de la ברית חדשה et du קוראן. Allumé : mots entiers, lettre pour lettre (donc sans כתיב מלא / חסר ni préfixes). Éteint par défaut : recherche inchangée. Choix gardé sur le téléphone. Traduit en français.
-- Tests : `test:tanakh`, `test:i18n`, `test:map`, `test:scripture` verts ; vérifié en navigateur 360 px (hébreu et français) : ששך passe de 42 à 2 versets. 🟡 Pas sur un vrai téléphone. Cache `sw.js` v233.
+## 29 décembre 2026 · 🎯 Recherche dans les textes : mot exact de base (Claude) — branche `claude/recherche-mot-exact`
+- **Demande de Lionel** : la recherche doit trouver le mot exact d'office (ששך ne doit pas trouver יששכר), avec une petite case à cocher pour élargir.
+- **Fait** : תנ״ך, ברית חדשה et קוראן cherchent des mots entiers, lettre pour lettre (donc sans préfixes ni כתיב מלא / חסר). Case « גם בתוך מילים » (décochée par défaut) = ancienne recherche. Choix gardé sur le téléphone. Traduit en français.
+- Tests : `test:tanakh`, `test:i18n`, `test:map`, `test:scripture` verts ; vérifié en navigateur 360 px (hébreu et français) : ששך donne 2 versets, 42 avec la case. 🟡 Pas sur un vrai téléphone. Cache `sw.js` v233.
 
 ## 29 décembre 2026 · 🏛️ Frise de la carte : époque grecque (Claude) — branche `claude/frise-hellenistique`
 - **Demande de Lionel** : dans בית שני, il manquait tout entre פרס et החשמונאים (בית תלמי, etc.).

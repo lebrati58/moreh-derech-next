@@ -74,11 +74,11 @@ test('texte complet du תנ״ך (recherche « בכל התנ״ך »)', async () =
   assert.ok(T.version && T.license, 'version et licence indiquées');
 });
 
-test('🎯 « מילה מדויקת » : mots entiers seulement (ששך ne trouve pas יששכר)', () => {
+test('recherche : mot exact de base (ששך ne trouve pas יששכר), case « גם בתוך מילים » pour élargir', () => {
   const map = readFileSync(new URL('../public/map.html', import.meta.url), 'utf8');
   const code = map.slice(map.indexOf('var SC_FIN='), map.indexOf('function scMark('));
   const make = v => new Function('store', code + ';return {scQ,scMatch};')({ get: () => v });
-  const ex = make('1'), all = make('0');
+  const ex = make(null), all = make('1');
   const m = (o, t, q) => !!o.scMatch(t, o.scQ(q));
   assert.ok(m(all, 'וַתִּקְרָא שְׁמוֹ יִשָּׂשכָר', 'ששך') && !m(ex, 'וַתִּקְרָא שְׁמוֹ יִשָּׂשכָר', 'ששך'));
   const v = 'וּמֶלֶךְ שֵׁשַׁךְ יִשְׁתֶּה אַחֲרֵיהֶם', r = ex.scMatch(v, ex.scQ('ששך'));
