@@ -1,4 +1,5 @@
-// « 🥾 שביל ישראל — 5 מלווים », SANS IA (téléphone simulé S24 + ordinateur) : accueil, questions-réponses écrites
+// « 🥾 שביל ישראל — 5 מלווים », SANS IA (téléphone simulé S24 + ordinateur) : le Shvil raconté par Moreh Derech
+// (GPS simulé → km, prochains lieux du cours, quiz du tronçon), accueil, questions-réponses écrites
 // à l'avance, apprendre par lieu, coupure réseau, checklist, eau, quiz, carnet avec photo + sauvegarde, pas de
 // défilement horizontal, aucune erreur JS, et AUCUN appel à la fonction shvil-agent (simulée ici pour le vérifier).
 import { createServer } from 'node:http';
@@ -49,6 +50,30 @@ for (const [name, vp] of [['s24', { width: 360, height: 780 }], ['desktop', { wi
   ok(/בלי בינה מלאכותית/.test(await page.textContent('#app')), name + ' : la page dit qu\'elle est sans IA');
   await noScroll('accueil');
   if (OUT) await page.screenshot({ path: `${OUT}/shvil-${name}-home.png`, fullPage: true });
+
+  // Le Shvil raconté par Moreh Derech : GPS simulé près de Mitzpe Ramon → km, prochains lieux du cours, quiz du tronçon
+  await page.click('.hero'); await page.waitForSelector('#gps');
+  await ctx.grantPermissions(['geolocation']); await ctx.setGeolocation({ latitude: 30.6086, longitude: 34.8009 });
+  await page.click('#gps'); await page.waitForSelector('#where:has-text("דיוק")');
+  const kmNow = parseFloat((await page.inputValue('#km')));
+  ok(kmNow > 200 && kmNow < 260, name + ' : GPS → km ' + kmNow + ' le long du tracé');
+  ok(/על הנתיב או קרוב/.test(await page.textContent('#where')), name + ' : près du tracé');
+  const nexts = await page.locator('.nexto').allTextContents();
+  ok(nexts.length === 5 && /בעוד/.test(nexts[0]), name + ' : 5 prochains lieux avec la distance');
+  ok(await page.locator('#next .stop[open] a.src').count() > 0, name + ' : le prochain lieu montre ses faits avec la source');
+  ok(await page.locator('#next .stop[open] a[href^="map.html?f=trails&v="]').count() === 1, name + ' : lien vers la carte');
+  await page.fill('#km', '456'); await page.waitForSelector('.nexto:has-text("ערד")');
+  ok(await page.locator('#next a[href^="exam.html#/s/negev/"]').count() > 0 && await page.locator('#next a[href="site3d.html?site=arad"]').count() > 0,
+     name + ' : Arad → fiche d\'examen et site 3D du cours');
+  await noScroll('le Shvil');
+  if (OUT) await page.screenshot({ path: `${OUT}/shvil-${name}-route.png`, fullPage: true });
+  await page.click('a[href="#/shvil/quiz"]'); await page.waitForSelector('.opt');
+  ok(await page.locator('#pf [data-k=level]').count() === 0 && /הקטע הבא/.test(await page.textContent('#sv')), name + ' : quiz du tronçon (sans choix de niveau)');
+  await page.click('.opt >> nth=0'); await page.waitForSelector('#nx');
+  ok(/מקור/.test(await page.textContent('#exp')), name + ' : quiz du tronçon avec la source');
+  await page.reload(); await page.goto(base + 'shvil.html#/shvil'); await page.waitForSelector('#km');
+  ok(parseFloat(await page.inputValue('#km')) === 456, name + ' : le km est gardé dans le téléphone');
+  await page.goto(base + 'shvil.html'); await page.waitForSelector('.agent');
 
   // Compagnon « eau » : questions-réponses écrites à l'avance, sans serveur
   await page.click('.agent[href="#/a/water"]'); await page.waitForSelector('.faq details');

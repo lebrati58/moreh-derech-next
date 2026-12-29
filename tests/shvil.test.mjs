@@ -198,3 +198,51 @@ test('page : voyelles découpées ligne par ligne, refusées si le texte ne coll
   assert.equal(S.nikudLines(parts, 'מָה זֶה?\nגּוֹר\nהַר'), null);
   assert.equal(S.stripNikud('מַכְתֵּשׁ'), 'מכתש');
 });
+
+// ----- Le Shvil raconté par Moreh Derech (public/shvil/route.json, construit par tools/build-shvil-route.mjs)
+const ROUTE = await json('public/shvil/route.json');
+const LINE = S.decodeLine(ROUTE.line, ROUTE.lineKm);
+
+test('parcours : tracé du sud au nord, même longueur que la couche OSM, marqué non vérifié', () => {
+  assert.equal(ROUTE.trail.verified, false);
+  assert.equal(ROUTE.trail.gaps, 0);
+  assert.ok(Math.abs(LINE.km - ROUTE.trail.osmKm) < 1, LINE.km + ' / ' + ROUTE.trail.osmKm);
+  assert.ok(LINE.pts[0][0] < 29.6 && LINE.pts.at(-1)[0] > 33, 'Eilat → nord');
+  for (let i = 1; i < LINE.cum.length; i++) assert.ok(LINE.cum[i] >= LINE.cum[i - 1]);
+});
+
+test('parcours : chaque lieu vient du site, avec ses sources, et il est bien près du tracé', async () => {
+  assert.ok(ROUTE.pois.length >= 40);
+  let prev = -1;
+  for (const p of ROUTE.pois) {
+    assert.ok(p.km >= prev, 'ordre sud → nord : ' + p.he); prev = p.km;
+    assert.ok(p.off <= ROUTE.maxOffKm, p.he);
+    assert.ok(['exam', 'geo', '3d'].includes(p.kind), p.kind);
+    if (p.kind === '3d') { assert.equal(p.facts.length, 0); assert.match(p.link, /^site3d\.html\?site=/); continue; }
+    assert.ok(p.facts.length > 0, p.he);
+    for (const f of p.facts) assert.ok(f.he && f.src && f.src.t && /^https:\/\//.test(f.src.url), p.he);
+    const at = S.locate(LINE, p.lat, p.lon);
+    assert.ok(Math.abs(at.km - p.km) < 3 && at.off <= ROUTE.maxOffKm + 0.2, p.he + ' ' + at.km + '/' + p.km);
+  }
+  // Les faits des sites d'examen sont recopiés mot pour mot depuis public/exam/*.json.
+  const regions = (await json('public/exam/regions.json')).regions;
+  const all = new Set();
+  for (const r of regions) for (const s of (await json('public/exam/' + r.file)).sites || []) for (const f of s.facts || []) all.add(f.he);
+  for (const p of ROUTE.pois.filter(x => x.kind === 'exam')) for (const f of p.facts) assert.ok(all.has(f.he), 'fait recopié : ' + f.he.slice(0, 40));
+  assert.ok(!ROUTE.pois.some(p => (p.status || []).includes('טרם אומת')), 'aucun lieu « טרם אומת »');
+});
+
+test('parcours : « où je suis » et « la suite », quiz du tronçon', () => {
+  const eilat = S.locate(LINE, LINE.pts[0][0], LINE.pts[0][1]);
+  assert.ok(eilat.km < 0.1 && eilat.off < 0.1);
+  const mid = LINE.pts[Math.floor(LINE.pts.length / 2)], at = S.locate(LINE, mid[0], mid[1]);
+  assert.ok(Math.abs(at.km + at.left - LINE.km) < 0.2);
+  const nx = S.ahead(ROUTE.pois, 300, 3);
+  assert.equal(nx.length, 3); assert.ok(nx.every(p => p.km >= 299.9));
+  assert.deepEqual(S.ahead(ROUTE.pois, 99999, 3).length, 0);
+  assert.equal(S.placeKey('תל ערד – העיר'), 'תל ערד');
+  assert.equal(S.placeKey('אפולוניה (העיר)'), 'אפולוניה');
+  const Q = (id, q) => ({ id, q, options: ['א', 'ב', 'ג', 'ד'], correct: 0, source: 'x' });
+  const pool = S.segmentPool({ questions: [Q(1, 'מה יש בתל ערד?'), Q(2, 'בתל ערד ובלכיש'), Q(3, 'הארמון'), Object.assign(Q(4, 'תל ערד'), { source: '' })] }, ['תל ערד', 'תל ערד', 'לכיש', 'ab']);
+  assert.deepEqual([...pool.map(q => q.id)], [1, 2]);
+});

@@ -25,6 +25,45 @@
       (q.topic === 'geology' || (words && words.length && re.test(q.q + ' ' + (q.explanation || '')))));
   }
 
+  // ----- Le Shvil raconté par Moreh Derech (route.json) -----
+  // Tracé codé comme trails.json : [Δlat, Δlon, …] en 1e-5 degré. On ajoute les km cumulés.
+  // kmEnc (facultatif) : km de chaque point mesurés sur le tracé complet, Δ en 10 m (voir tools/build-shvil-route.mjs).
+  function decodeLine(enc, kmEnc) {
+    const pts = []; let y = 0, x = 0;
+    for (let i = 0; i + 1 < (enc || []).length; i += 2) { y += enc[i]; x += enc[i + 1]; pts.push([y / 1e5, x / 1e5]); }
+    if (kmEnc && kmEnc.length === pts.length) { const cum = []; let k = 0; for (const d of kmEnc) { k += d; cum.push(k / 100); } return { pts, cum, km: cum[cum.length - 1] || 0 }; }
+    const cum = [0], rad = Math.PI / 180;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], dl = (b[0] - a[0]) * rad, dn = (b[1] - a[1]) * rad;
+      const h = Math.sin(dl / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dn / 2) ** 2;
+      cum.push(cum[i - 1] + 2 * 6371.0088 * Math.asin(Math.sqrt(h)));
+    }
+    return { pts, cum, km: cum[cum.length - 1] || 0 };
+  }
+  // Position GPS → km le long du tracé + distance au tracé (« Waze à pieds »).
+  function locate(L, lat, lon) {
+    let best = null; const c = Math.cos(lat * Math.PI / 180), X = q => [(q[1] - lon) * 111.32 * c, (q[0] - lat) * 110.57];
+    for (let i = 1; i < L.pts.length; i++) {
+      const a = X(L.pts[i - 1]), b = X(L.pts[i]), dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy;
+      const u = L2 ? Math.max(0, Math.min(1, -(a[0] * dx + a[1] * dy) / L2)) : 0;
+      const off = Math.hypot(a[0] + u * dx, a[1] + u * dy);
+      if (!best || off < best.off) best = { off, km: L.cum[i - 1] + u * (L.cum[i] - L.cum[i - 1]) };
+    }
+    return best && { km: Math.round(best.km * 10) / 10, off: Math.round(best.off * 10) / 10, left: Math.round((L.km - best.km) * 10) / 10 };
+  }
+  // Les prochains lieux en marchant vers le nord (ceux du même km comptent, à 100 m près).
+  function ahead(pois, km, n) { return (pois || []).filter(p => p.km >= km - 0.1).slice(0, n || 5); }
+  // Mot-clé d'un lieu pour chercher ses questions : « תל ערד – העיר » → « תל ערד ».
+  const placeKey = s => String(s || '').split(/\s+[–—-]\s+|\s*\(/)[0].trim();
+
+  // Questions du cours (sourcées, 4 réponses) qui citent au moins un des lieux donnés, sans doublon.
+  function segmentPool(lessons, keys) {
+    const qs = ((lessons && lessons.questions) || []).filter(q => q && q.source && Array.isArray(q.options) && q.options.length === 4 && Number.isInteger(q.correct));
+    const ks = [...new Set((keys || []).filter(k => k && k.length >= 3))], seen = new Set(), out = [];
+    for (const k of ks) for (const q of byPlace(qs, k)) if (!seen.has(q.id)) { seen.add(q.id); out.push(q); }
+    return out;
+  }
+
   // « Apprendre par lieu » : les lieux qui ont au moins une question du cours, et les questions d'un lieu.
   // Mot entier, avec les préfixes hébreux courants (ו ה ב ל מ ש כ) : « רמון » ne doit pas trouver « ארמון ».
   const wordRe = w => new RegExp('(^|[^\u05D0-\u05EA])[\u05D5\u05D4\u05D1\u05DC\u05DE\u05E9\u05DB]{0,2}' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\u05D0-\u05EA])');
@@ -118,5 +157,5 @@
     return lines;
   }
 
-  return { placeWords, byPlace, LEVELS, DEFAULT_PREFS, prefs, byLevel, points, nextLevel, stripNikud, nikudLines, TURNS, MSG_MAX, water, quizBank, pick, checklistProgress, trimHistory, errorText, journalHtml, fit, esc };
+  return { segmentPool, decodeLine, locate, ahead, placeKey, placeWords, byPlace, LEVELS, DEFAULT_PREFS, prefs, byLevel, points, nextLevel, stripNikud, nikudLines, TURNS, MSG_MAX, water, quizBank, pick, checklistProgress, trimHistory, errorText, journalHtml, fit, esc };
 });

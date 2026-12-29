@@ -7,7 +7,7 @@
   'use strict';
   const S = window.MDShvil, $app = document.getElementById('app'), $net = document.getElementById('net');
   const esc = S.esc;
-  let DATA = null, BANK = null;
+  let DATA = null, BANK = null, LESSONS = null, ROUTE = null, LINE = null;
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -27,10 +27,10 @@
   const NIKUD_ON = false; // ניקוד = IA : masqué en attendant la décision de Lionel
   const getPrefs = () => { const p = S.prefs(store.get(PREF_KEY, {})); if (!NIKUD_ON) p.nikud = false; return p; };
   const LEVEL_HE = { easy: '🌱 מתחילה', medium: '🌿 בינונית', hard: '🌳 מתקדמת' };
-  function prefsHtml(score) {
+  function prefsHtml(score, noLevel) {
     const p = getPrefs();
     const seg = (k, opts) => '<div class="seg" data-k="' + k + '">' + opts.map(o => '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (String(p[k]) === o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
-    return '<div class="prefs"><div class="field"><span>רמה</span>' + seg('level', [['easy', LEVEL_HE.easy], ['medium', LEVEL_HE.medium], ['hard', LEVEL_HE.hard]]) + '</div>' +
+    return '<div class="prefs">' + (noLevel ? '' : '<div class="field"><span>רמה</span>' + seg('level', [['easy', LEVEL_HE.easy], ['medium', LEVEL_HE.medium], ['hard', LEVEL_HE.hard]]) + '</div>') +
       (score ? '<div class="field"><span>ספירת נקודות</span>' + seg('score', [['false', '🙂 בלי נקודות'], ['true', '🎯 עם נקודות']]) + '</div>' : '') +
       (NIKUD_ON ? '<div class="field"><span>ניקוד</span>' + seg('nikud', [['false', 'בלי ניקוד'], ['true', 'עִם נִקּוּד']]) + '</div>' : '') + '</div>';
   }
@@ -61,7 +61,9 @@
   function route() {
     const h = location.hash.replace(/^#\/?/, '').split('/');
     const a = DATA && DATA.agents.find(x => x.id === h[1]);
-    if (h[0] === 'a' && a) agentView(a, h[2] === 'tool' ? 'tool' : 'faq'); else home();
+    if (h[0] === 'a' && a) agentView(a, h[2] === 'tool' ? 'tool' : 'faq');
+    else if (h[0] === 'shvil') shvilView(h[1] === 'quiz');
+    else home();
     scrollTo(0, 0);
   }
   addEventListener('hashchange', route);
@@ -72,6 +74,7 @@
     $app.innerHTML =
       '<h1>🥾 שביל ישראל — 5 מלווים לדרך</h1><p class="sub center">' + esc(d.about) + '</p>' +
       sosCard() +
+      '<a class="hero" href="#/shvil"><span class="ico" aria-hidden="true">🥾</span><span><b>השביל עם מורה דרך</b><small>המקומות של הקורס לאורך השביל, מאילת צפונה: איפה אני, מה הבא בדרך, ומה למדנו עליו.</small></span></a>' +
       '<div class="card"><h2>⚙️ איך נוח לך ללמוד?</h2><p class="sub">אפשר לשנות בכל רגע. למתחילות: רמה קלה, בלי נקודות.</p>' + prefsHtml(true) + '</div>' +
       '<div class="agents">' + d.agents.map(a =>
         '<a class="agent" href="#/a/' + a.id + '"><span class="ico" aria-hidden="true">' + a.emoji + '</span><span><b>' + esc(a.he) + '</b><small>' + esc(a.tag) + '</small></span></a>').join('') + '</div>' +
@@ -126,8 +129,82 @@
 
   // « Apprendre par lieu » : les questions du cours qui parlent d'un lieu, montrées comme des fiches (bonne réponse + source).
   async function loadBank() {
-    if (!BANK) BANK = S.quizBank(await (await fetch('campus/lessons.json')).json(), DATA.quizWords);
+    if (!LESSONS) LESSONS = await (await fetch('campus/lessons.json')).json();
+    if (!BANK) BANK = S.quizBank(LESSONS, DATA.quizWords);
     return BANK;
+  }
+  async function loadRoute() {
+    if (!ROUTE) { ROUTE = await (await fetch('shvil/route.json')).json(); LINE = S.decodeLine(ROUTE.line, ROUTE.lineKm); }
+    return ROUTE;
+  }
+
+  // ------------------------------------------------------------------ le Shvil raconté par Moreh Derech
+  const KM_KEY = 'mdl_shvil_km';
+  const fmtKm = k => String(Math.round(k * 10) / 10); // sans séparateur de milliers : l'i18n lit le nombre entier
+  function stopHtml(p, open) {
+    const kind = { exam: '📖 כרטיס אתר', geo: '🪨 גאולוגיה', '3d': '🏛️ תלת-ממד' }[p.kind];
+    return '<details class="stop"' + (open ? ' open' : '') + '><summary><span class="km">ק״מ ' + fmtKm(p.km) + '</span> ' + esc(p.short) + '</summary>' +
+      '<p class="small"><span>' + esc(kind) + '</span>' + (p.region ? ' · <span>' + esc(p.region) + '</span>' : '') + ' · <span>' + fmtKm(p.off) + ' ק״מ מהשביל</span></p>' +
+      (p.status && p.status.length ? '<p>' + p.status.map(x => '<span class="badge ok">' + esc(x) + '</span>').join(' ') + '</p>' : '') +
+      (p.tours && p.tours.length ? '<p class="small"><span>נלמד בסיור:</span> ' + p.tours.map(t => '<span>' + esc(t) + '</span>').join(' · ') + '</p>' : '') +
+      (p.facts.length ? '<ul class="rules">' + p.facts.map(f => '<li>' + esc(f.he) + ' <a class="src" href="' + esc(f.src.url) + '" target="_blank" rel="noopener" title="' + esc(f.src.t) + '">[מקור]</a></li>').join('') + '</ul>' : '') +
+      '<div class="row">' + (p.kind !== '3d' ? '<a class="btn ghost" href="' + esc(p.link) + '">' + (p.kind === 'exam' ? '📖 הכרטיס המלא' : '🪨 בשכבת הגאולוגיה') + '</a>' : '') +
+      (p.site3d ? '<a class="btn ghost" href="' + esc(p.site3d.link) + '">🏛️ בתלת-ממד</a>' : '') +
+      '<a class="btn ghost" href="map.html?f=trails&v=' + p.lat + ',' + p.lon + ',14">🗺️ במפה</a></div></details>';
+  }
+  async function shvilView(quiz) {
+    document.title = '🥾 השביל עם מורה דרך';
+    $app.innerHTML = '<a class="pill" href="#/">→ כל המלווים</a><h1>🥾 השביל עם מורה דרך</h1><div id="sv"><div class="card"><p class="sub">טוען…</p></div></div>';
+    const $sv = document.getElementById('sv');
+    try { await loadRoute(); } catch (e) { $sv.innerHTML = '<div class="card"><p>צריך לפתוח את הדף הזה פעם אחת עם רשת. אחר כך הוא עובד גם בלי רשת.</p></div>'; return; }
+    const R = ROUTE, total = R.trail.km;
+    let km = store.get(KM_KEY, null);
+    if (quiz) return shvilQuiz($sv, km);
+    $sv.innerHTML =
+      '<p class="sub">' + R.pois.length + ' מקומות מתוכן הקורס, עד ' + R.maxOffKm + ' ק״מ מהשביל, מהדרום לצפון. לכל עובדה יש מקור.</p>' +
+      '<div class="card"><h2>📍 איפה אני על השביל?</h2>' +
+      '<div class="row"><button class="btn" id="gps" type="button">📍 לפי ה-GPS</button></div>' +
+      '<label class="field"><span>או לכתוב באיזה ק״מ את (0 = אילת)</span><input type="number" id="km" min="0" max="' + total + '" step="0.5" inputmode="decimal"></label>' +
+      '<div id="where"></div>' +
+      '<p class="small">״ווייז ברגל״ בערך: הק״מ נמדדים לאורך הנתיב של שכבת השבילים (OpenStreetMap, ' + fmtKm(total) + ' ק״מ), שלא נבדק ואינו התוואי הרשמי. המיקום לא נשלח לשום מקום.</p></div>' +
+      '<div id="next"></div>' +
+      '<details class="card"><summary>🗺️ כל המקומות לאורך השביל (' + R.pois.length + ')</summary><div class="stops">' + R.pois.map(p => stopHtml(p, false)).join('') + '</div></details>' +
+      '<p class="small center">' + esc(R.about) + '</p>';
+    const $km = $sv.querySelector('#km');
+    function show(k, fix) {
+      km = Math.max(0, Math.min(total, +k || 0)); store.set(KM_KEY, km); $km.value = km;
+      const nx = S.ahead(R.pois, km, 5), left = Math.max(0, total - km);
+      $sv.querySelector('#where').innerHTML = '<div class="big">ק״מ ' + fmtKm(km) + '</div><p class="center"><span>עוד כ-' + fmtKm(left) + ' ק״מ עד סוף הנתיב בצפון.</span>' +
+        (fix || []).map(x => ' <span>' + esc(x) + '</span>').join('') + '</p>';
+      $sv.querySelector('#next').innerHTML = '<div class="card"><h2>⏭️ הבא בדרך צפונה</h2>' + (nx.length
+        ? nx.map((p, i) => '<p class="nexto">' + (i === 0 ? '👉 ' : '') + '<b>' + esc(p.short) + '</b> <span>— בעוד ' + fmtKm(Math.max(0, p.km - km)) + ' ק״מ</span></p>').join('') +
+          '<div class="stops">' + nx.map((p, i) => stopHtml(p, i === 0)).join('') + '</div>' +
+          '<div class="row"><a class="btn" href="#/shvil/quiz">❓ חידון על הקטע הבא</a></div>'
+        : '<p>אין עוד מקומות של הקורס צפונה מכאן. כל הכבוד! 🎉</p>') + '</div>';
+    }
+    $km.oninput = () => { if ($km.value !== '') show($km.value); };
+    $sv.querySelector('#gps').onclick = () => {
+      const $w = $sv.querySelector('#where');
+      if (!navigator.geolocation) { $w.innerHTML = '<p>אין GPS בדפדפן הזה. אפשר לכתוב את הק״מ.</p>'; return; }
+      $w.innerHTML = '<p class="small">מחפש…</p>';
+      navigator.geolocation.getCurrentPosition(pos => {
+        const at = S.locate(LINE, pos.coords.latitude, pos.coords.longitude);
+        if (!at) { $w.innerHTML = '<p>לא הצלחנו לחשב.</p>'; return; }
+        const far = at.off > 2 ? '⚠️ את בערך ' + fmtKm(at.off) + ' ק״מ מהנתיב — לבדוק את הסימון.' : '✅ את על הנתיב או קרוב אליו (' + fmtKm(at.off) + ' ק״מ).';
+        show(at.km, [far, 'דיוק ה-GPS: ' + Math.round(pos.coords.accuracy) + ' מ׳.']);
+      }, () => { $w.innerHTML = '<p>לא הצלחנו לקבל מיקום. אפשר לכתוב את הק״מ.</p>'; }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+    };
+    show(km == null ? 0 : km);
+  }
+  // Quiz du tronçon : les questions du cours qui parlent des 8 prochains lieux.
+  async function shvilQuiz($sv, km) {
+    try { await loadBank(); } catch (e) { $sv.innerHTML = '<div class="card"><p>החידון צריך להיטען פעם אחת עם רשת. אחר כך הוא עובד גם בלי רשת.</p></div>'; return; }
+    const nx = S.ahead(ROUTE.pois, km || 0, 8);
+    const pool = S.segmentPool(LESSONS, nx.map(p => S.placeKey(p.short)).concat(nx.map(p => S.placeKey(p.he))));
+    $sv.innerHTML = '<a class="pill" href="#/shvil">→ חזרה לשביל</a><p class="sub"><span>שאלות מחומרי הקורס על:</span> ' + nx.map(p => '<span>' + esc(p.short) + '</span>').join(' · ') + '</p><div id="pane"></div>';
+    const pane = $sv.querySelector('#pane');
+    if (!pool.length) { pane.innerHTML = '<div class="card"><p>אין בקורס שאלות על המקומות האלה. אפשר לקרוא עליהם ב״הבא בדרך״.</p></div>'; return; }
+    TOOLS.quiz(pane, null, pool);
   }
   async function places(pane, a) {
     pane.innerHTML = '<div class="card"><p class="sub">טוען…</p></div>';
@@ -172,6 +249,7 @@
         '<div class="card"><h2>הסימון של שביל ישראל</h2><div class="row" style="align-items:center;margin-top:0"><span class="stripes" aria-hidden="true"><i class="o"></i><i class="w"></i><i class="b"></i></span>' +
         '<span>שלושה פסים: כתום, לבן וכחול. <span class="badge">לבדוק בשטח</span></span></div>' +
         '<ul class="rules"><li>לא רואים סימון כבר זמן מה? לחזור לסימון האחרון.</li><li>בכל פרשת דרכים — לחפש את הסימון הבא לפני שממשיכים.</li></ul></div>' +
+        '<a class="hero" href="#/shvil"><span class="ico" aria-hidden="true">🥾</span><span><b>השביל עם מורה דרך</b><small>איפה אני בשביל, ומה המקום הבא של הקורס.</small></span></a>' +
         '<div class="card"><h2>🗺️ המפה של מורה דרך</h2>' +
         '<p>במפה יש שכבת <b>🥾 שבילים</b> עם שביל ישראל, ואתרי לינה בשטח. בכלי <b>🧭 ניווט בשבילים</b> בוחרים נקודה, והמפה מחשבת דרך לאורך שבילים מסומנים, בלי רשת: ״ללכת בסימון X עוד N ק״מ״.</p>' +
         '<p class="small">השבילים במפה באים מ-OpenStreetMap ולא נבדקו: עזר להתמצאות, לא התוואי הרשמי. רקע המפה צריך רשת, לכן כדאי גם אפליקציית מפות שמורידה מפות לשימוש בלי רשת.</p>' +
@@ -211,25 +289,25 @@
       $h.oninput = calc; $r.oninput = calc; calc();
     },
 
-    async quiz(pane) {
+    async quiz(pane, a, only) { // only : liste de questions imposée (quiz du tronçon)
       pane.innerHTML = '<div class="card"><p class="sub">טוען שאלות…</p></div>';
       try { await loadBank(); }
       catch (e) { pane.innerHTML = '<div class="card"><p>החידון צריך להיטען פעם אחת עם רשת. אחר כך הוא עובד גם בלי רשת.</p></div>'; return; }
-      pane.innerHTML = '<details class="card" id="pf"><summary>⚙️ <span id="pfsum"></span></summary>' + prefsHtml(true) + '</details><div id="qz"></div>';
+      pane.innerHTML = '<details class="card" id="pf"><summary>⚙️ <span id="pfsum"></span></summary>' + prefsHtml(true, !!only) + '</details><div id="qz"></div>';
       const $qz = pane.querySelector('#qz');
       const seenKey = 'mdl_shvil_seen', seen = new Set(store.get(seenKey, []));
       const bestKey = 'mdl_shvil_best', best = store.get(bestKey, {});
       let pts = 0, streak = 0, right = 0, total = 0;
-      const sum = () => { const p = getPrefs(); pane.querySelector('#pfsum').textContent = prefsLine() + ' · ' + (p.score ? '🎯 עם נקודות' : '🙂 בלי נקודות'); };
+      const sum = () => { const p = getPrefs(); pane.querySelector('#pfsum').textContent = (only ? '' : prefsLine() + ' · ') + (p.score ? '🎯 עם נקודות' : '🙂 בלי נקודות'); };
       bindPrefs(pane, () => { sum(); pts = 0; streak = 0; right = 0; total = 0; next(); });
       sum();
       function head() {
         const p = getPrefs();
         return p.score ? '<p class="score">⭐ ' + pts + ' נקודות · 🔥 רצף ' + streak + ' · שיא ' + (best[p.level] || 0) + '</p>'
-          : '<p class="small">שאלות מחומרי הקורס על הנופים שבדרך · ' + LEVEL_HE[p.level] + '</p>';
+          : '<p class="small">' + (only ? '<span>שאלות מחומרי הקורס על הקטע הבא</span> · <span>' + only.length + ' שאלות</span>' : 'שאלות מחומרי הקורס על הנופים שבדרך · ' + LEVEL_HE[p.level]) + '</p>';
       }
       function next() {
-        const p = getPrefs(), pool = S.byLevel(BANK, p.level);
+        const p = getPrefs(), pool = only || S.byLevel(BANK, p.level);
         const q = S.pick(pool, seen); if (!q) { $qz.innerHTML = '<div class="card"><p>אין שאלות.</p></div>'; return; }
         const L = ['א', 'ב', 'ג', 'ד'];
         let exp = q.explanation || '';
@@ -255,7 +333,7 @@
           seen.add(q.id); store.set(seenKey, [...seen].slice(-400));
           const $sc = $qz.querySelector('.score'); if ($sc) $sc.outerHTML = head();
           $qz.querySelectorAll('.opt').forEach(x => { const j = +x.dataset.i; if (j === q.correct) x.classList.add('ok'); else if (j === i) x.classList.add('bad'); });
-          const up = ok && S.nextLevel(pr.level, streak);
+          const up = !only && ok && S.nextLevel(pr.level, streak);
           $qz.querySelector('#exp').innerHTML = '<p>' + (ok ? (pr.score ? '✅ נכון! +' + gained : '✅ נכון!') : '❌ לא נורא, לומדים מזה.') + '</p>' + (exp ? '<p>' + esc(exp) + '</p>' : '') +
             (q.url ? '<p class="small">מקור: <a href="' + esc(q.url) + '" target="_blank" rel="noopener">' + esc(q.source || 'מסמך הקורס') + '</a></p>' : q.source ? '<p class="small">מקור: ' + esc(q.source) + '</p>' : '') +
             (up ? '<div class="card up"><p>💪 5 תשובות נכונות ברצף! רוצה לעלות לרמה ' + LEVEL_HE[up] + '?</p><button class="btn ghost" id="lvup" type="button">כן, לעלות רמה</button></div>' : '') +
@@ -263,7 +341,7 @@
             '<div class="row"><button class="btn" id="nx" type="button">לשאלה הבאה ←</button></div>';
           $qz.querySelector('#nx').onclick = next;
           const $up = $qz.querySelector('#lvup');
-          if ($up) $up.onclick = () => { const pp = getPrefs(); pp.level = up; store.set(PREF_KEY, pp); TOOLS.quiz(pane); };
+          if ($up) $up.onclick = () => { const pp = getPrefs(); pp.level = up; store.set(PREF_KEY, pp); TOOLS.quiz(pane, a, only); };
           $qz.querySelector('#exp').scrollIntoView && $qz.querySelector('#exp').scrollIntoView({ block: 'nearest' });
         });
       }

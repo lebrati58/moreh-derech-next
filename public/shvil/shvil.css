@@ -78,3 +78,11 @@ label.item.done b{text-decoration:line-through;color:var(--soft)}
 .faq .rules{margin:8px 0}
 .chip[aria-pressed="true"]{background:#2b3b80;border-color:var(--gold);color:#fff}
 .learn .q{font-weight:700;margin:0 0 6px}
+/* Le Shvil raconté par Moreh Derech */
+.hero{display:flex;gap:12px;align-items:center;margin:12px 0;padding:14px;border-radius:16px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#2b3b80,#16214a);border:1px solid var(--gold)}
+.hero .ico{font-size:34px}.hero b{display:block;font-size:18px}.hero small{display:block;opacity:.85;line-height:1.4}
+.stop{border-bottom:1px solid #2a3560;padding:8px 0}.stop:last-child{border-bottom:0}
+.stop summary{line-height:1.4}.stop .km{display:inline-block;min-width:72px;color:var(--gold);font-variant-numeric:tabular-nums}
+.stop .row .btn{font-size:13.5px;padding:7px 11px;text-decoration:none}
+.nexto{margin:4px 0}.src{font-size:12px;white-space:nowrap}
+.badge.ok{background:#1d4d33;color:#d6ffe6}
