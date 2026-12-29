@@ -6,6 +6,11 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ---
 
+## 29 décembre 2026 (suite) · 🎨 Frise de la carte : nouveau design (Claude) — branche `claude/frise-design`
+- **Demande de Lionel** : la frise était laide (blocs criards, dates et titres coupés, boutons par-dessus la fiche).
+- **Fait** : panneau uni avec en-tête (époque + dates, flèches, outils), cartes sombres à liseré coloré, époques sur toute la largeur, sélecteur de grandes ères. Fiche sombre ; les boutons de la carte s'effacent quand elle est ouverte (le bouton de lecture 🔊 reste). Aucune fonction retirée. Récit traditionnel : 📜 sur la carte.
+- Tests : `test:map` vert, frise vérifiée en navigateur (412 et 360 px). 🟡 Pas sur un vrai téléphone. Cache `sw.js` v233, `israel-timeline.js?v=9`.
+
 ## 29 décembre 2026 · 🏛️ Frise de la carte : époque grecque (Claude) — branche `claude/frise-hellenistique`
 - **Demande de Lionel** : dans בית שני, il manquait tout entre פרס et החשמונאים (בית תלמי, etc.).
 - **Fait** : nouvelle époque « יוון » avec 16 événements (332–167 av. J.-C.), en 4 langues : Alexandre, בית תלמי, רפיח, פניאון, בית סלווקוס, הליודורוס, פוליס, חקרא, גזרות. Dates du cours ; sources antiques citées ; 2 récits marqués « מסורת » ; dates et lieux discutés signalés.
