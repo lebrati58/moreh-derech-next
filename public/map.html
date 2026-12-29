@@ -358,6 +358,7 @@ mark{background:#ffd24a;color:#1b1530;border-radius:3px;padding:0 1px}
 <script src="vendor/googlemutant/Leaflet.GoogleMutant.js?v=0.16.0"></script>
 <script src="gmaps-base.js?v=4"></script><script src="map-base-pick.js?v=2"></script>
 <script src="vendor/leaflet/leaflet.markercluster.js"></script>
+<script src="map1880.js?v=1"></script>
 <script src="config.js"></script>
 <script src="api.js"></script>
 <script src="community.js"></script>
@@ -369,7 +370,7 @@ mark{background:#ffd24a;color:#1b1530;border-radius:3px;padding:0 1px}
 <script src="place-search.js?v=4"></script>
 <script src="trails-nav.js?v=1"></script>
 <script src="geology/field.js?v=2"></script>
-<script type="module" src="israel-timeline.js?v=7"></script>
+<script type="module" src="israel-timeline.js?v=8"></script>
 <script>
 (function(){
 'use strict';
@@ -1231,6 +1232,8 @@ function initMap(){
   // 🛰️ « סוג מפה » (map-base-pick.js, commun à toutes les cartes) : לוויין / מפה פשוטה / תבליט, et les fonds Google si une clé a été posée au déploiement
   var picker=window.MDBasePick?MDBasePick.attach(map,baseTiles,baseTiles.mdOpts,{btn:$('baseBtn'),pan:$('basePick'),onOpen:function(v){document.body.classList.toggle('base-open',v);}}):null;
   window.MDGmapsCtl=picker&&picker.google;
+  // Historical overlay is independent; opt-in and isolated from all existing layers.
+  if(window.MDMap1880)try{window.MDHistory1880=MDMap1880.attach(map,L);}catch(e){console.warn("Map1880",e);}
   initMe();
   $('trailsBar').addEventListener('click',function(e){if(e.target.closest('[data-nav]'))navOpen();});
   $('fit').addEventListener('click',function(){meRelease();closeSheet();map.flyToBounds(ISRAEL,viewPad({duration:.6}));});
@@ -1640,7 +1643,7 @@ window.addEventListener('resize',function(){syncTop();if(current){measure();setS
 syncTop();
 })();
 </script>
-<script type="module" src="streetview/app.js?v=34"></script>
+<script type="module" src="streetview/app.js?v=37"></script>
 <script src="feedback.js" data-float="0"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
 </body>
