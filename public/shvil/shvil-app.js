@@ -10,6 +10,8 @@
   // Site à part (sites/shvil, Vercel) : les modules de Moreh Derech s'ouvrent sur le site complet, dans un nouvel onglet.
   const MD = window.SHVIL_MD || '', ext = MD ? ' target="_blank" rel="noopener"' : '';
   const md = u => esc(MD + u);
+  // Site à part : sa propre présentation (carnet de route, onglets en bas). Sur Moreh Derech : rien ne change.
+  const TRAIL = !!window.SHVIL_SITE;
   let DATA = null, BANK = null, LESSONS = null, ROUTE = null, LINE = null;
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -66,8 +68,54 @@
     const a = DATA && DATA.agents.find(x => x.id === h[1]);
     if (h[0] === 'a' && a) agentView(a, h[2] === 'tool' ? 'tool' : 'faq');
     else if (h[0] === 'shvil') shvilView(h[1] === 'quiz');
-    else home();
+    else if (TRAIL) trailHome(); else home();
+    if (TRAIL) tabbar(h[0] === 'shvil' ? 'shvil' : h[0] === 'a' && a ? a.id : 'home');
     scrollTo(0, 0);
+  }
+
+  // ------------------------------------------------------------------ site à part : carnet de route
+  const TABS = [['home', '#/', '🏠', 'בית'], ['shvil', '#/shvil', '🥾', 'הדרך'], ['learn', '#/a/learn', '📚', 'ללמוד'], ['water', '#/a/water', '💧', 'מים'], ['journal', '#/a/journal/tool', '📓', 'יומן']];
+  function tabbar(cur) {
+    let $t = document.getElementById('tabbar');
+    if (!$t) { $t = document.createElement('nav'); $t.id = 'tabbar'; $t.className = 'tabbar'; $t.setAttribute('aria-label', 'ניווט'); document.body.appendChild($t); }
+    $t.innerHTML = TABS.map(t => '<a href="' + t[1] + '"' + (t[0] === cur ? ' aria-current="page"' : '') + '><i aria-hidden="true">' + t[2] + '</i><span>' + t[3] + '</span></a>').join('');
+  }
+  function trailHome() {
+    document.title = '🥾 שביל ישראל — מלווה לדרך';
+    const d = DATA, tile = (href, ico, b, sm) => '<a class="tile" href="' + href + '"><i aria-hidden="true">' + ico + '</i><b>' + b + '</b><small>' + sm + '</small></a>';
+    $app.innerHTML =
+      '<header class="t-hero"><div class="stripes" aria-hidden="true"><i class="o"></i><i class="w"></i><i class="b"></i></div>' +
+      '<h1>שביל ישראל</h1><p>מלווה לדרך מאילת צפונה: מה לומדים על כל מקום בדרך, ומה צריך כדי ללכת בבטחה.</p></header>' +
+      '<section class="card t-prog" id="prog"><p class="sub">טוען…</p></section>' +
+      '<section id="tip"></section>' +
+      '<div class="tiles">' +
+        tile('#/shvil', '📍', 'איפה אני?', 'ק״מ, והמקומות הבאים בדרך') +
+        tile('#/shvil/quiz', '❓', 'חידון', 'על הקטע שלפנייך') +
+        tile('#/a/learn', '📚', 'ללמוד', 'לפי מקום') +
+        tile('#/a/gear', '🎒', 'ציוד', 'רשימה לסמן') +
+        tile('#/a/map', '🧭', 'ניווט', 'סימון השביל ומפה') +
+        tile('#/a/water', '💧', 'מים ובטיחות', 'כמה מים לקחת') +
+      '</div>' +
+      sosCard() +
+      '<details class="card"><summary>📴 כדי שיעבוד בלי רשת</summary><ul class="rules">' +
+      '<li>לפתוח את האתר פעם אחת עם רשת, לפני היציאה.</li>' +
+      '<li>להוסיף אותו למסך הבית של הטלפון.</li>' +
+      '<li>אחרי זה הכול עובד בלי רשת: המיקום על השביל, השאלות והתשובות, הרשימה, מחשבון המים, החידון והיומן.</li></ul></details>' +
+      '<details class="card"><summary>📌 עובדות ומקורות</summary>' +
+      d.facts.map(f => '<div class="fact">' + esc(f.he) + (f.check ? '<span class="badge">לבדוק לפני היציאה</span>' : '') + '<br>' +
+        f.src.map(s => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.t) + '</a>').join('') + '</div>').join('') +
+      '</details>' +
+      '<p class="small center">הכול כתוב מראש, בלי בינה מלאכותית. העובדות על המקומות לקוחות מחומרי קורס מורי הדרך, ולכל אחת יש מקור.</p>';
+    loadRoute().then(R => {
+      const total = R.trail.km, km = store.get(KM_KEY, null), pct = km == null ? 0 : Math.round(km / total * 1000) / 10;
+      document.getElementById('prog').innerHTML = km == null
+        ? '<h2>🚩 עוד לא התחלת</h2><div class="t-bar"><i style="width:0"></i></div><p class="sub"><span>מאילת עד הצפון:</span> <span>' + fmtKm(total) + ' ק״מ</span></p><a class="btn" href="#/shvil">📍 לסמן איפה אני</a>'
+        : '<h2><span>ק״מ ' + fmtKm(km) + '</span> <small><span>מתוך ' + fmtKm(total) + '</span></small></h2><div class="t-bar"><i style="width:' + pct + '%"></i></div>' +
+          '<p class="sub"><span>עברת ' + pct + '% מהדרך.</span> <span>עוד כ-' + fmtKm(Math.max(0, total - km)) + ' ק״מ.</span></p><a class="btn ghost" href="#/shvil">📍 לעדכן מיקום</a>';
+      const p = S.ahead(R.pois, km || 0, 1)[0], f = p && p.facts && p.facts[0];
+      if (p) document.getElementById('tip').innerHTML = '<a class="card t-tip" href="#/shvil"><span class="t-k">💡 הידעת? · ' + (p.km - (km || 0) < 0.5 ? '<span>ממש לידך</span>' : '<span>בעוד ' + fmtKm(p.km - (km || 0)) + ' ק״מ</span>') + '</span>' +
+        '<b>' + esc(p.short) + '</b>' + (f ? '<p>' + esc(f.he) + '</p>' : '<p>אפשר לראות את המקום בתלת-ממד.</p>') + '<span class="t-more">לקרוא עוד על המקום ←</span></a>';
+    }).catch(() => { document.getElementById('prog').innerHTML = '<p>צריך לפתוח את האתר פעם אחת עם רשת. אחר כך הוא עובד גם בלי רשת.</p>'; });
   }
   addEventListener('hashchange', route);
 
@@ -157,7 +205,7 @@
   }
   async function shvilView(quiz) {
     document.title = '🥾 השביל עם מורה דרך';
-    $app.innerHTML = '<a class="pill" href="#/">→ כל המלווים</a><h1>🥾 השביל עם מורה דרך</h1><div id="sv"><div class="card"><p class="sub">טוען…</p></div></div>';
+    $app.innerHTML = '<a class="pill" href="#/">→ כל המלווים</a><h1>' + (TRAIL ? '📍 הדרך שלי' : '🥾 השביל עם מורה דרך') + '</h1><div id="sv"><div class="card"><p class="sub">טוען…</p></div></div>';
     const $sv = document.getElementById('sv');
     try { await loadRoute(); } catch (e) { $sv.innerHTML = '<div class="card"><p>צריך לפתוח את הדף הזה פעם אחת עם רשת. אחר כך הוא עובד גם בלי רשת.</p></div>'; return; }
     const R = ROUTE, total = R.trail.km;

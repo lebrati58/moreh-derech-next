@@ -18,6 +18,7 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
   - ouvrir le lien dans une fenêtre privée, pour vérifier qu'il s'ouvre sans compte Vercel ;
   - après la fusion de la PR #256, relier le projet au dépôt (Settings > Git, branche de production `main`, Root Directory `sites/shvil`) pour qu'il se redéploie tout seul. Pour l'instant, il reste sur la version de la branche.
 - 🟡 Pas vérifié sur un vrai téléphone.
+- **Nouveau design** (« ça ressemble trop à Moreh Derech ») : carnet de route clair (sable, ocre, olive, police Rubik locale), accueil avec la progression en km et un « 💡 הידעת? » sur le prochain lieu, onglets en bas, la route en frise verticale. Activé seulement sur le site à part (`window.SHVIL_SITE`), la page de Moreh Derech ne change pas. 39 nouveaux textes traduits en français. Testé en navigateur (téléphone 390 px) : 0 erreur, rien qui déborde.
 
 ## 29 décembre 2026 · 🏛️ Frise de la carte : époque grecque (Claude) — branche `claude/frise-hellenistique`
 - **Demande de Lionel** : dans בית שני, il manquait tout entre פרס et החשמונאים (בית תלמי, etc.).
