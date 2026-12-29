@@ -33,7 +33,8 @@
     "en": "Annals of Thutmose III, Karnak temple",
     "ru": "Анналы Тутмоса III, храм Карнака"
    },
-   "battle": true
+   "battle": true,
+   "examPriority": true
   },
   {
    "id": "qeiyafa",
@@ -72,7 +73,8 @@
     "fr": "Fouilles Garfinkel et Ganor ; 1 Samuel 17",
     "en": "Garfinkel & Ganor excavations; 1 Samuel 17",
     "ru": "Раскопки Гарфинкеля и Ганора; 1 Цар. 17"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "elijah_carmel",
@@ -143,7 +145,8 @@
     "en": "2 Kings 18; Lachish reliefs (Nineveh)",
     "ru": "4 Цар. 18; рельефы Лахиша (Ниневия)"
    },
-   "battle": true
+   "battle": true,
+   "examPriority": true
   },
   {
    "id": "first_temple_destroyed",
@@ -182,7 +185,8 @@
     "en": "2 Kings 25; Jeremiah 39",
     "ru": "4 Цар. 25; Иеремия 39"
    },
-   "battle": true
+   "battle": true,
+   "examPriority": true
   },
   {
    "id": "second_temple_dedicated",
@@ -221,7 +225,8 @@
     "fr": "Esdras 1 et 6 ; Aggée",
     "en": "Ezra 1 and 6; Haggai",
     "ru": "Ездра 1 и 6; Аггей"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "alexander_gaza",
@@ -253,7 +258,8 @@
     "fr": "Arrien, Anabase 2.16–27 ; résumés du cours, époque hellénistique",
     "en": "Arrian, Anabasis 2.16–27; course notes, Hellenistic period",
     "ru": "Арриан, Анабасис 2.16–27; конспекты курса, эллинистический период"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "alexander_simeon",
@@ -315,7 +321,8 @@
     "fr": "Résumés du cours, époque hellénistique (leçon 15)",
     "en": "Course notes, Hellenistic period (lesson 15)",
     "ru": "Конспекты курса, эллинистический период (урок 15)"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "scythopolis_founded",
@@ -563,7 +570,8 @@
     "fr": "Polybe 16.18–19 ; Josèphe, Antiquités 12.132 ; résumés du cours, époque hellénistique",
     "en": "Polybius 16.18–19; Josephus, Antiquities 12.132; course notes, Hellenistic period",
     "ru": "Полибий 16.18–19; Иосиф Флавий, Древности 12.132; конспекты курса, эллинистический период"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "antiochus_charter",
@@ -759,7 +767,8 @@
     "fr": "1 Maccabées 1, 41-64 ; 2 ; résumés du cours, époque hellénistique",
     "en": "1 Maccabees 1:41–64; 2; course notes, Hellenistic period",
     "ru": "1 Макк. 1:41–64; 2; конспекты курса, эллинистический период"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "caesarea_founded",
@@ -906,7 +915,8 @@
     "fr": "Josèphe, Guerre des Juifs 1.673",
     "en": "Josephus, Jewish War 1.673",
     "ru": "Иосиф Флавий, Иудейская война 1.673"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "stepped_street",
@@ -1005,7 +1015,8 @@
     "en": "Josephus, Jewish War 6",
     "ru": "Иосиф Флавий, Иудейская война 6"
    },
-   "battle": true
+   "battle": true,
+   "examPriority": true
   },
   {
    "id": "masada_falls",
@@ -1044,7 +1055,8 @@
     "en": "Josephus, Jewish War 7.252–406",
     "ru": "Иосиф Флавий, Иудейская война 7.252–406"
    },
-   "battle": true
+   "battle": true,
+   "examPriority": true
   },
   {
    "id": "bar_kokhba",
@@ -1083,7 +1095,8 @@
     "en": "Cassius Dio 69; Bar Kokhba letters",
     "ru": "Дион Кассий 69; письма Бар-Кохбы"
    },
-   "battle": true
+   "battle": true,
+   "examPriority": true
   },
   {
    "id": "mishnah",
@@ -1116,7 +1129,8 @@
     "fr": "Talmud de Babylone, Ketoubot 103",
     "en": "Babylonian Talmud, Ketubot 103",
     "ru": "Вавилонский Талмуд, Ктубот 103"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "eleutheropolis",
@@ -1180,7 +1194,8 @@
     "fr": "Eusèbe, Vie de Constantin 3",
     "en": "Eusebius, Life of Constantine 3",
     "ru": "Евсевий, Жизнь Константина 3"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "beit_alpha",
@@ -1257,7 +1272,8 @@
     "fr": "Inscription de dédicace du Dôme",
     "en": "Dedication inscription of the Dome",
     "ru": "Посвятительная надпись Купола"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "earthquake_749",
@@ -1290,7 +1306,8 @@
     "en": "Beit She’an archaeology; Syriac sources",
     "ru": "Археология Бейт-Шеана; сирийские источники"
    },
-   "quake": true
+   "quake": true,
+   "examPriority": true
   },
   {
    "id": "crusaders_jerusalem",
@@ -1323,7 +1340,8 @@
     "en": "Crusader and Muslim chronicles",
     "ru": "Хроники крестоносцев и мусульман"
    },
-   "battle": true
+   "battle": true,
+   "examPriority": true
   },
   {
    "id": "atlit_built",
@@ -1354,7 +1372,8 @@
     "fr": "Chroniques croisées",
     "en": "Crusader chronicles",
     "ru": "Хроники крестоносцев"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "nimrod_built",
@@ -1451,7 +1470,8 @@
     "fr": "Chroniques croisées",
     "en": "Crusader chronicles",
     "ru": "Хроники крестоносцев"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "suleiman_walls",
@@ -1489,7 +1509,8 @@
     "fr": "Inscriptions ottomanes des portes",
     "en": "Ottoman gate inscriptions",
     "ru": "Османские надписи на воротах"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "haifa_templers",
@@ -1558,7 +1579,8 @@
     "fr": "Sortie 20 — Rosh Pina",
     "en": "Tour 20 — Rosh Pina",
     "ru": "Экскурсия 20 — Рош-Пина"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "allenby",
@@ -1590,7 +1612,8 @@
     "fr": "Presse et photographies de 1917",
     "en": "1917 press and photographs",
     "ru": "Пресса и фотографии 1917 г."
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "tel_hai",
@@ -1660,7 +1683,8 @@
     "fr": "Sortie 01 — Qumrân",
     "en": "Tour 01 — Qumran",
     "ru": "Экскурсия 01 — Кумран"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "negev_brigade",
@@ -1692,7 +1716,8 @@
     "en": "Tour 03 — Negev Monument",
     "ru": "Экскурсия 03 — Памятник Негеву"
    },
-   "battle": true
+   "battle": true,
+   "examPriority": true
   },
   {
    "id": "masada_excavations",
@@ -2059,7 +2084,8 @@
     "fr": "Josèphe, Antiquités 15.380 ; Guerre 1.401",
     "en": "Josephus, Antiquities 15.380; War 1.401",
     "ru": "Иосиф Флавий, Древности 15.380; Война 1.401"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "crucifixion",
@@ -2098,7 +2124,8 @@
     "fr": "Évangiles ; Tacite, Annales 15.44",
     "en": "Gospels; Tacitus, Annals 15.44",
     "ru": "Евангелия; Тацит, Анналы 15.44"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "beit_shearim",
@@ -2208,7 +2235,8 @@
     "en": "Muslim and Crusader chronicles",
     "ru": "Мусульманские и крестоносные хроники"
    },
-   "battle": true
+   "battle": true,
+   "examPriority": true
   },
   {
    "id": "napoleon_carmel",
@@ -2239,7 +2267,8 @@
     "fr": "Résumé de la sortie Haïfa (cours)",
     "en": "Haifa tour summary (course)",
     "ru": "Конспект экскурсии по Хайфе (курс)"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "hula_drained",
@@ -2373,7 +2402,8 @@
     "fr": "1 Maccabées 4 ; 2 Maccabées 10",
     "en": "1 Maccabees 4; 2 Maccabees 10",
     "ru": "1 Макк. 4; 2 Макк. 10"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "pompey_jerusalem",
@@ -2406,7 +2436,8 @@
     "fr": "Josèphe, Antiquités 14.54–79",
     "en": "Josephus, Antiquities 14.54–79",
     "ru": "Иосиф Флавий, Древности 14.54–79"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "herod_takes_jerusalem",
@@ -2439,7 +2470,8 @@
     "fr": "Josèphe, Guerre des Juifs 1.343–357",
     "en": "Josephus, Jewish War 1.343–357",
     "ru": "Иосиф Флавий, Иудейская война 1.343–357"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "persian_614",
@@ -2472,7 +2504,8 @@
     "fr": "Antiochus Strategos ; chroniques byzantines",
     "en": "Antiochus Strategos; Byzantine chronicles",
     "ru": "Антиох Стратиг; византийские хроники"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "umar_638",
@@ -2511,7 +2544,8 @@
     "fr": "Chroniques arabes et byzantines",
     "en": "Arabic and Byzantine chronicles",
     "ru": "Арабские и византийские хроники"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "arsuf_1191",
@@ -2544,7 +2578,8 @@
     "fr": "Chroniques croisées ; Baha al-Din",
     "en": "Crusader chronicles; Baha al-Din",
     "ru": "Хроники крестоносцев; Баха ад-Дин"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "ain_jalut",
@@ -2576,7 +2611,8 @@
     "fr": "Chroniques mameloukes",
     "en": "Mamluk chronicles",
     "ru": "Мамлюкские хроники"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "caesarea_1265",
@@ -2739,7 +2775,8 @@
     "fr": "Enregistrements radio ; histoire militaire de 1967",
     "en": "Radio recordings; 1967 military history",
     "ru": "Радиозаписи; военная история 1967 г."
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "tel_saki_1973",
@@ -2777,7 +2814,8 @@
     "fr": "Sortie 17 — Tel Saki",
     "en": "Tour 17 — Tel Saki",
     "ru": "Экскурсия 17 — Тель-Саки"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "quake_uzziah",
@@ -2975,7 +3013,8 @@
     "fr": "« Sortie 18, Jérusalem byzantine — églises » (Drive du cours)",
     "en": "“Tour 18, Byzantine Jerusalem — churches” (course Drive)",
     "ru": "«Экскурсия 18, византийский Иерусалим — церкви» (диск курса)"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "hospital_1070",
@@ -3063,7 +3102,8 @@
     "en": "Center for Online Judaic Studies — The Amarna Letters, 14th century BCE",
     "ru": "Center for Online Judaic Studies — The Amarna Letters, 14th century BCE"
    },
-   "circa": true
+   "circa": true,
+   "examPriority": true
   },
   {
    "id": "hazor_destroyed",
@@ -3089,7 +3129,8 @@
     "en": "Levantine Ceramics Project — Hazor; Hebrew University excavations",
     "ru": "Levantine Ceramics Project — Hazor; Hebrew University excavations"
    },
-   "circa": true
+   "circa": true,
+   "examPriority": true
   },
   {
    "id": "cyrus_return",
@@ -3115,7 +3156,8 @@
     "en": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
     "ru": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6"
    },
-   "circa": true
+   "circa": true,
+   "examPriority": true
   },
   {
    "id": "darius_temple",
@@ -3192,7 +3234,8 @@
     "en": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
     "ru": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6"
    },
-   "circa": true
+   "circa": true,
+   "examPriority": true
   },
   {
    "id": "simon_independence",
@@ -3217,7 +3260,8 @@
     "fr": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)",
     "en": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)",
     "ru": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "aristobulus_king",
@@ -3267,7 +3311,8 @@
     "fr": "Foundation of the Hellenic World — A Journey Through the Early Byzantine Period",
     "en": "Foundation of the Hellenic World — A Journey Through the Early Byzantine Period",
     "ru": "Foundation of the Hellenic World — A Journey Through the Early Byzantine Period"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "heraclius_cross",
@@ -3293,7 +3338,8 @@
     "en": "Early Medieval Europe, DOI 10.1111/emed.12646",
     "ru": "Early Medieval Europe, DOI 10.1111/emed.12646"
    },
-   "circa": true
+   "circa": true,
+   "examPriority": true
   },
   {
    "id": "baysan_conquest",
@@ -3371,7 +3417,8 @@
     "en": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire",
     "ru": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire"
    },
-   "circa": true
+   "circa": true,
+   "examPriority": true
   },
   {
    "id": "muawiya_660",
@@ -3396,7 +3443,8 @@
     "fr": "J. Howard-Johnston, Witnesses to a World Crisis (2010), p. 178",
     "en": "J. Howard-Johnston, Witnesses to a World Crisis (2010), p. 178",
     "ru": "J. Howard-Johnston, Witnesses to a World Crisis (2010), p. 178"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "umayyad_661",
@@ -3421,7 +3469,8 @@
     "fr": "Dynastic chronology — 661–750; course periodization",
     "en": "Dynastic chronology — 661–750; course periodization",
     "ru": "Dynastic chronology — 661–750; course periodization"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "aqsa_709",
@@ -3473,7 +3522,8 @@
     "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
    },
-   "circa": true
+   "circa": true,
+   "examPriority": true
   },
   {
    "id": "abbasid_750",
@@ -3498,7 +3548,8 @@
     "fr": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "mansur_758",
@@ -3548,7 +3599,8 @@
     "fr": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "mamun_831",
@@ -3598,7 +3650,8 @@
     "fr": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "fatimid_969",
@@ -3624,7 +3677,8 @@
     "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
    },
-   "circa": true
+   "circa": true,
+   "examPriority": true
   },
   {
    "id": "zahir_1021",
@@ -3674,7 +3728,8 @@
     "fr": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "atsiz_1073",
@@ -3699,7 +3754,8 @@
     "fr": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "jerusalem_revolt_1077",
@@ -3799,7 +3855,8 @@
     "fr": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "baldwin_1100",
@@ -3849,7 +3906,8 @@
     "fr": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "sepulchre_1149",
@@ -3874,7 +3932,8 @@
     "fr": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "jaffa_treaty",
@@ -3899,7 +3958,8 @@
     "fr": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "jerusalem_walls_1219",
@@ -3949,7 +4009,8 @@
     "fr": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "louis_1250",
@@ -4024,7 +4085,8 @@
     "fr": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "tankiziyya_1328",
@@ -4076,7 +4138,8 @@
     "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
    },
-   "circa": true
+   "circa": true,
+   "examPriority": true
   },
   {
    "id": "mandate_1922",
@@ -4101,7 +4164,8 @@
     "fr": "League of Nations, Mandate for Palestine (1922); UN A/78/968/Add.1",
     "en": "League of Nations, Mandate for Palestine (1922); UN A/78/968/Add.1",
     "ru": "League of Nations, Mandate for Palestine (1922); UN A/78/968/Add.1"
-   }
+   },
+   "examPriority": true
   },
   {
    "id": "arab_revolt_1936",
@@ -4128,5 +4192,6 @@
     "ru": "PalQuest — The 1936–39 Great Arab Revolt"
    }
   }
- ]
+ ],
+ "_exam_doc": "בחירת תאריכי מפתח ללמידה (לא רשימה רשמית של שאלות מבחן). Révision éditoriale : repères structurants, sites du cours et tableaux de révision consultés (Bronze, croisades et batailles)."
 }

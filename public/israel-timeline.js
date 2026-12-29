@@ -2,14 +2,24 @@
 // Chaque événement est un bloc de la couleur de son époque (mêmes couleurs que Jérusalem 3D et les sites 3D),
 // avec l'année et le titre écrits dedans. Le toucher fait voler la carte jusqu'au lieu exact et ouvre une bulle.
 // Positions : israel-timeline.json, construit par tools/build-israel-timeline.mjs à partir des lieux déjà vérifiés.
-import { eraColor } from './era-timeline.js';
+import { eraColor as baseEraColor } from './era-timeline.js';
+
+// WCAG contrast for compact mobile labels; preserve the historical era color.
+const luminance = color => {
+  const [r,g,b] = color.slice(1).match(/../g).map(x => parseInt(x,16)/255).map(x => x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4);
+  return .2126*r + .7152*g + .0722*b;
+};
+const eraColor = era => {
+  const { c } = baseEraColor(era), l = luminance(c), dark = '#101426', dl = luminance(dark);
+  return {c, ink: (l+.05)/(dl+.05) >= 1.05/(l+.05) ? dark : '#fff'};
+};
 
 const LANG = (document.documentElement.lang || 'he').slice(0, 2);
 const L = {
-  he: { empty: 'אין עדיין אירוע מתוארך בקורס לתקופה הזו', quakes: 'רעידות אדמה', kg: 'מסע בני ישראל במפות', battles: 'קרבות', more: 'לפרטים נוספים', src: 'מקור', title: 'ציר הזמן', hide: 'הסתרת ציר הזמן', show: 'ציר הזמן', prev: 'האירוע הקודם', next: 'האירוע הבא', tradition: 'מסורת', d3: '🏛️ בתלת-ממד', tour: '🧭 פתיחת סיור', where: 'מיקום', bce: 'לפנה״ס', ce: 'לסה״נ', c: 'כ-' },
-  fr: { empty: 'Pas encore d’événement daté dans le cours pour cette période', quakes: 'Tremblements de terre', kg: 'Le voyage des Hébreux en cartes', battles: 'Batailles', more: 'En savoir plus', src: 'Source', title: 'Frise du temps', hide: 'Masquer la frise', show: 'Frise du temps', prev: 'Événement précédent', next: 'Événement suivant', tradition: 'Tradition', d3: '🏛️ En 3D', tour: '🧭 Ouvrir la sortie', where: 'Position', bce: 'av. J.-C.', ce: 'apr. J.-C.', c: 'vers ' },
-  en: { empty: 'No dated event from the course for this period yet', quakes: 'Earthquakes', kg: 'The Hebrews’ journey in maps', battles: 'Battles', more: 'More details', src: 'Source', title: 'Timeline', hide: 'Hide timeline', show: 'Timeline', prev: 'Previous event', next: 'Next event', tradition: 'Tradition', d3: '🏛️ In 3D', tour: '🧭 Open tour', where: 'Position', bce: 'BCE', ce: 'CE', c: 'c. ' },
-  ru: { empty: 'В курсе пока нет датированных событий этого периода', quakes: 'Землетрясения', kg: 'Путь евреев на картах', battles: 'Сражения', more: 'Подробнее', src: 'Источник', title: 'Лента времени', hide: 'Скрыть ленту', show: 'Лента времени', prev: 'Предыдущее событие', next: 'Следующее событие', tradition: 'Предание', d3: '🏛️ В 3D', tour: '🧭 Открыть маршрут', where: 'Место', bce: 'до н. э.', ce: 'н. э.', c: 'ок. ' },
+  he: { exam: 'למבחן', examOnly: 'תאריכי מפתח למבחן בלבד', examEmpty: 'אין תאריכי מפתח בתקופה זו', empty: 'אין עדיין אירוע מתוארך בקורס לתקופה הזו', quakes: 'רעידות אדמה', kg: 'מסע בני ישראל במפות', battles: 'קרבות', more: 'לפרטים נוספים', src: 'מקור', title: 'ציר הזמן', hide: 'הסתרת ציר הזמן', show: 'ציר הזמן', prev: 'האירוע הקודם', next: 'האירוע הבא', tradition: 'מסורת', d3: '🏛️ בתלת-ממד', tour: '🧭 פתיחת סיור', where: 'מיקום', bce: 'לפנה״ס', ce: 'לסה״נ', c: 'כ-' },
+  fr: { exam: 'Examen', examOnly: 'Dates prioritaires pour l’examen uniquement', examEmpty: 'Aucune date prioritaire dans cette période', empty: 'Pas encore d’événement daté dans le cours pour cette période', quakes: 'Tremblements de terre', kg: 'Le voyage des Hébreux en cartes', battles: 'Batailles', more: 'En savoir plus', src: 'Source', title: 'Frise du temps', hide: 'Masquer la frise', show: 'Frise du temps', prev: 'Événement précédent', next: 'Événement suivant', tradition: 'Tradition', d3: '🏛️ En 3D', tour: '🧭 Ouvrir la sortie', where: 'Position', bce: 'av. J.‑C.', ce: 'apr. J.‑C.', c: 'vers ' },
+  en: { exam: 'Exam', examOnly: 'Exam priority dates only', examEmpty: 'No priority dates in this period', empty: 'No dated event from the course for this period yet', quakes: 'Earthquakes', kg: 'The Hebrews’ journey in maps', battles: 'Battles', more: 'More details', src: 'Source', title: 'Timeline', hide: 'Hide timeline', show: 'Timeline', prev: 'Previous event', next: 'Next event', tradition: 'Tradition', d3: '🏛️ In 3D', tour: '🧭 Open tour', where: 'Position', bce: 'BCE', ce: 'CE', c: 'c. ' },
+  ru: { exam: 'Экзамен', examOnly: 'Только ключевые даты экзамена', examEmpty: 'Нет ключевых дат в этом периоде', empty: 'В курсе пока нет датированных событий этого периода', quakes: 'Землетрясения', kg: 'Путь евреев на картах', battles: 'Сражения', more: 'Подробнее', src: 'Источник', title: 'Лента времени', hide: 'Скрыть ленту', show: 'Лента времени', prev: 'Предыдущее событие', next: 'Следующее событие', tradition: 'Предание', d3: '🏛️ В 3D', tour: '🧭 Открыть маршрут', where: 'Место', bce: 'до н. э.', ce: 'н. э.', c: 'ок. ' },
 }[LANG] || {};
 const ERA = {
   he: { hasmonean: 'החשמונאים', canaanite: 'כנען', iron: 'ימי המקרא', persian: 'פרס', hellenistic: 'יוון', herodian: 'הורדוס', roman: 'רומא', byzantine: 'ביזנטיון', early_islamic: 'האסלאם הקדום', crusader: 'הצלבנים', mamluk: 'האיובים והממלוכים', ottoman: 'העות׳מאנים', mandate: 'המנדט', israel: 'מדינת ישראל' },
@@ -58,12 +68,12 @@ body.list-view .itl,body.itl-sheet .itl{display:none}
 .itl .ev{all:unset;box-sizing:border-box;flex:none;width:118px;display:flex;flex-direction:column;cursor:pointer;scroll-snap-align:center;position:relative;-webkit-tap-highlight-color:transparent}
 .itl .era{height:14px;font-size:10.5px;font-weight:900;color:var(--c);white-space:nowrap;overflow:visible;padding-inline-start:4px;margin-bottom:2px}
 .itl .bar{height:52px;padding:5px 8px;background:var(--c);color:var(--ink);border-inline-end:2px solid #0b1230;display:flex;flex-direction:column;justify-content:center;overflow:hidden;transition:transform .15s,box-shadow .15s}
-.itl .bar b{font-size:12.5px;font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.itl .bar span{font-size:11px;font-weight:800;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.itl .bar b{font-size:12.5px;font-weight:900;line-height:1.15;display:flex;align-items:baseline;gap:4px;min-width:0}.itl .event-date{min-width:0;overflow-wrap:normal;white-space:normal}.itl .priority-star{flex:none;font-size:15px;line-height:1}.itl .ev.essential .bar{box-shadow:inset 0 4px 0 #ffe277}.itl .ev.essential .priority-star{background:#382800;color:#ffe277;border-radius:4px;padding:1px 3px}.itl .ev.essential[aria-pressed=true] .bar{box-shadow:inset 0 4px 0 #ffe277,0 0 0 3px #fff,0 8px 18px #000a}
+.itl .bar .event-title{font-size:11px;font-weight:800;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .itl .ev:first-child .bar{border-start-start-radius:12px;border-end-start-radius:12px}
 .itl .ev:last-child .bar{border-start-end-radius:12px;border-end-end-radius:12px;border-inline-end:0}
 .itl .ev.trad .bar{background-image:repeating-linear-gradient(135deg,#0b123059 0 5px,transparent 5px 10px);background-size:100% 6px;background-repeat:no-repeat;background-position:bottom}
-@media(min-width:900px){.itl .ev{width:150px}.itl .bar{height:60px}.itl .bar b{font-size:14.5px}.itl .bar span{font-size:12.5px}.itl .era{font-size:12px;height:16px}}
+@media(min-width:900px){.itl .ev{width:150px}.itl .bar{height:60px}.itl .bar b{font-size:14.5px}.itl .bar .event-title{font-size:12.5px}.itl .era{font-size:12px;height:16px}}
 .itl .ev[aria-pressed=true] .bar{transform:translateY(-6px);box-shadow:0 0 0 3px #fff,0 8px 18px #000a;border-radius:10px;z-index:1;position:relative}
 .itl .ev[aria-pressed=true]::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#fff;z-index:2}
 .itl .ev:focus-visible .bar{outline:3px solid #fff;outline-offset:2px}
@@ -84,11 +94,32 @@ body.list-view .itl,body.itl-sheet .itl{display:none}
 .itl .lv.per .itl-chips button[aria-pressed=true]{background:var(--c);color:var(--ink);box-shadow:0 0 0 2px #fff}
 .itl .lv.per .itl-chips.swap{animation:itlswap .35s ease-out}@keyframes itlswap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .itl .lv.big{padding-top:5px}
-.itl .lv.big button{all:unset;box-sizing:border-box;flex:1 1 0;min-width:0;cursor:pointer;text-align:center;padding:6px 3px;border-radius:10px;font-size:11px;font-weight:900;line-height:1.15;color:var(--ink);background:linear-gradient(90deg,var(--a),var(--b));opacity:.5;filter:saturate(.6);transition:opacity .2s,filter .2s}
-[dir=rtl] .itl .lv.big button{background:linear-gradient(270deg,var(--a),var(--b))}
-.itl .lv.big button[aria-pressed=true]{opacity:1;filter:none;box-shadow:0 0 0 2px #fff}
+.itl .lv.big button{all:unset;box-sizing:border-box;flex:1 1 0;min-width:0;cursor:pointer;text-align:center;padding:6px 3px;border-radius:10px;font-size:11px;font-weight:900;line-height:1.15;color:#f3f5ff;background:linear-gradient(90deg,color-mix(in srgb,var(--a) 35%,#141d3d),color-mix(in srgb,var(--b) 35%,#141d3d));border-top:3px solid var(--a);transition:box-shadow .2s}
+[dir=rtl] .itl .lv.big button{background:linear-gradient(270deg,color-mix(in srgb,var(--a) 35%,#141d3d),color-mix(in srgb,var(--b) 35%,#141d3d))}
+.itl .lv.big button[aria-pressed=true]{background:linear-gradient(120deg,color-mix(in srgb,var(--a) 48%,#0b1230),color-mix(in srgb,var(--b) 48%,#0b1230));box-shadow:0 0 0 2px #fff}
 .itl .lv button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.itl .lv.per .tools #itlExam{width:auto;padding:0 8px;white-space:nowrap;color:#ffe277;font-size:12px;border-color:#ffe27788;background:#3a2d13}
+.itl .lv.per .tools #itlExam[aria-pressed=true]{background:#ffe277;color:#342400;border-color:#fff}
 .itl .ev .era{display:none}.itl .strip{padding-top:8px}
+@media(max-width:600px){
+  .itl{gap:4px;padding-top:3px;background:#0b1230f5}
+  .itl .strip{padding:5px 2px 3px;align-items:stretch}
+  .itl .nav{width:44px;height:46px;margin-bottom:12px}
+  .itl .nav:first-child{margin-inline-start:5px}
+  .itl .ev{width:146px}
+  .itl .bar{height:72px;padding:7px 8px;box-sizing:border-box}
+  .itl .bar b{font-size:13px;line-height:1.15}
+  .itl .bar .event-title{font-size:12px;line-height:1.15}
+  .itl .lv{padding-inline:6px}
+  .itl .lv.per{flex-wrap:wrap;gap:4px;padding-top:1px}
+  .itl .lv.per .itl-chips{flex:0 0 100%;width:100%;min-width:0;padding:3px 2px;box-sizing:border-box}
+  .itl .lv.per .itl-chips button{min-height:32px;padding:5px 10px;box-sizing:border-box;font-size:12px}
+  .itl .lv.per .tools{flex:1 1 100%;justify-content:space-between;gap:4px}
+  .itl .lv.per .tools .nav{width:44px;height:44px;border-radius:10px}
+  .itl .lv.per .tools #itlExam{min-width:76px;flex:1;max-width:150px;font-size:13px}
+  .itl .lv.big{padding-top:1px;gap:3px}
+  .itl .lv.big button{min-height:44px;font-size:10.5px;padding:4px 2px;overflow-wrap:normal}
+}
 @media (prefers-reduced-motion:reduce){.itl .lv.per .itl-chips.swap{animation:none}}
 .itl .nav.hide{width:30px;font-size:15px;background:#0b1230;margin-inline-end:8px}
 .itl-open{position:fixed;z-index:950;inset-inline-start:72px;bottom:calc(20px + env(safe-area-inset-bottom,0px));border:1px solid #ffffff40;background:#0b1230e6;color:#fff;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:900}
@@ -107,7 +138,7 @@ body.itl-on .leaflet-bottom{bottom:var(--itl-h,0px)}
 @keyframes itlp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
 .itl-pop .leaflet-popup-content{margin:12px 14px;min-width:200px;max-width:260px;direction:${LANG === 'he' ? 'rtl' : 'ltr'};text-align:start}
 .itl-pop h3{margin:2px 0 4px;font-size:16px;line-height:1.25}.itl-pop .y{display:inline-block;font-size:12px;font-weight:900;padding:3px 9px;border-radius:999px;background:var(--c);color:var(--ink)}
-.itl-pop .tr{display:inline-block;margin-inline-start:6px;font-size:11.5px;font-weight:900;padding:3px 8px;border-radius:999px;background:#5a3b00;color:#ffd98a}
+.itl-pop .exam-badge{display:inline-block;margin-inline-start:6px;padding:3px 8px;border:1px solid #c28b00;border-radius:999px;background:#fff0b5;color:#4a3200;font-size:11.5px;font-weight:900}.itl-pop .tr{display:inline-block;margin-inline-start:6px;font-size:11.5px;font-weight:900;padding:3px 8px;border-radius:999px;background:#5a3b00;color:#ffd98a}
 .itl-pop p{margin:6px 0;font-size:13.5px;line-height:1.5}.itl-pop .acts{display:flex;gap:6px;flex-wrap:wrap}
 .itl-pop .acts a,.itl-pop .acts button{font:inherit;font-size:13px;font-weight:900;border-radius:10px;padding:6px 10px;border:0;background:#1d2a56;color:#fff;text-decoration:none;cursor:pointer}
 .itl-pop small{display:block;margin-top:6px;font-size:11px;opacity:.7}
@@ -123,11 +154,11 @@ async function start() {
   let prevEra = null;
   bar.innerHTML = `<button type="button" class="nav" id="itlPrev" aria-label="${esc(L.prev)}">‹</button><div class="strip" id="itlStrip" role="group">` +
     E.map((e, i) => { const p = eraColor(e.era), first = e.era !== prevEra; prevEra = e.era;
-      return `<button type="button" class="ev${e.kind === 'tradition' ? ' trad' : ''}" data-i="${i}" data-id="${esc(e.id)}" aria-pressed="false" style="--c:${p.c};--ink:${p.ink}"><span class="era">${first ? esc(ERA[e.era] || '') : ''}</span><span class="bar"><b>${e.battle ? '⚔️ ' : ''}${e.quake ? QK : ''}${esc(yearLabel(e))}</b><span>${esc(tx(e.title))}</span></span></button>`; }).join('') +
-    `</div><button type="button" class="nav" id="itlNext" aria-label="${esc(L.next)}">›</button><button type="button" class="nav bt" id="itlKg" title="${esc(L.kg)}" aria-label="${esc(L.kg)}">🗺️</button><button type="button" class="nav bt" id="itlQuakes" aria-pressed="false" title="${esc(L.quakes)}" aria-label="${esc(L.quakes)}">${QK}</button><button type="button" class="nav bt" id="itlBattles" aria-pressed="false" title="${esc(L.battles)}">⚔️</button><button type="button" class="nav hide" id="itlHide" aria-label="${esc(L.hide)}" title="${esc(L.hide)}">✕</button>` +
+      return `<button type="button" class="ev${e.kind === 'tradition' ? ' trad' : ''}${e.examPriority ? ' essential' : ''}" data-i="${i}" data-id="${esc(e.id)}" aria-pressed="false" aria-label="${esc(yearLabel(e) + ' · ' + tx(e.title) + (e.examPriority ? ' · ' + L.exam : ''))}" style="--c:${p.c};--ink:${p.ink}"><span class="era">${first ? esc(ERA[e.era] || '') : ''}</span><span class="bar"><b>${e.examPriority ? '<span class="priority-star" aria-hidden="true">★</span>' : ''}<span class="event-date">${e.battle ? '⚔️ ' : ''}${e.quake ? QK : ''}${esc(yearLabel(e))}</span></b><span class="event-title">${esc(tx(e.title))}</span></span></button>`; }).join('') +
+    `</div><button type="button" class="nav" id="itlNext" aria-label="${esc(L.next)}">›</button><button type="button" class="nav bt" id="itlExam" aria-pressed="false" title="${esc(L.examOnly)}" aria-label="${esc(L.examOnly)}">★ ${esc(L.exam)}</button><button type="button" class="nav bt" id="itlKg" title="${esc(L.kg)}" aria-label="${esc(L.kg)}">🗺️</button><button type="button" class="nav bt" id="itlQuakes" aria-pressed="false" title="${esc(L.quakes)}" aria-label="${esc(L.quakes)}">${QK}</button><button type="button" class="nav bt" id="itlBattles" aria-pressed="false" title="${esc(L.battles)}">⚔️</button><button type="button" class="nav hide" id="itlHide" aria-label="${esc(L.hide)}" title="${esc(L.hide)}">✕</button>` +
     `<div class="lv per"><div class="itl-chips" id="itlPer" role="group" aria-label="${esc(L.title)}"></div><span class="tools" id="itlTools"></span></div><div class="lv big" id="itlBig" role="group"></div>`;
   document.body.appendChild(bar);
-  ['itlKg', 'itlQuakes', 'itlBattles', 'itlHide'].forEach(id => bar.querySelector('#itlTools').appendChild(bar.querySelector('#' + id))); // outils sur la ligne des époques : plus de place pour les événements
+  ['itlExam', 'itlKg', 'itlQuakes', 'itlBattles', 'itlHide'].forEach(id => bar.querySelector('#itlTools').appendChild(bar.querySelector('#' + id))); // outils sur la ligne des époques : plus de place pour les événements
   const openBtn = document.createElement('button'); openBtn.type = 'button'; openBtn.className = 'itl-open'; openBtn.textContent = '⏳ ' + L.show; openBtn.hidden = true; document.body.appendChild(openBtn);
   const $ = id => document.getElementById(id), strip = $('itlStrip');
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -148,9 +179,9 @@ async function start() {
   show(store.get('mdl_itl') !== '0');
 
   const layer = Lf.layerGroup().addTo(map);
-  let cur = -1, selEra = keyOf(E[0]), battleOnly = false, quakeOnly = false;
+  let cur = -1, selEra = keyOf(E[0]), battleOnly = false, quakeOnly = false, examOnly = false;
   const secondaryActive = () => cur >= 0 && E[cur].timelineSecondary;
-  const vis = i => (!battleOnly || E[i].battle) && (!quakeOnly || E[i].quake) &&
+  const vis = i => (!examOnly || E[i].examPriority) && (!battleOnly || E[i].battle) && (!quakeOnly || E[i].quake) &&
     (battleOnly || quakeOnly || (secondaryActive() ? E[i].id !== 'scythopolis_founded' : !E[i].timelineSecondary));
   // les 3 étages : grande ère → époque → événements de l'époque
   function levels(swap) {
@@ -158,10 +189,11 @@ async function start() {
     $('itlBig').innerHTML = BIG.map((b, k) => { const a = eraColor(b.eras[0]), z = eraColor(b.eras[b.eras.length - 1]); return `<button type="button" data-b="${k}" aria-pressed="${k === bi}" style="--a:${a.c};--b:${z.c};--ink:${a.ink}">${esc(tx(b.name))}</button>`; }).join('');
     const per = $('itlPer'); per.innerHTML = eras.map(k => { const sb = SUBS.find(x => x.k === k), c = eraColor(sb ? sb.era : k), n = E.filter((e, j) => keyOf(e) === k && vis(j)).length;
       return `<button type="button" data-e="${k}" aria-pressed="${k === selEra}" class="${n ? '' : 'none'}" style="--c:${c.c};--ink:${c.ink}"${sb ? ` title="${esc(tx(sb) + ' · ' + sb.y + (sb.cap ? ' · ' + tx(sb.cap) : ''))}"` : ''}>${esc(sb ? tx(sb) : (ERA[k] || k))} <small>${n}</small>${sb ? `<i>${esc(sb.y)}${sb.cap ? ' · ' + esc(tx(sb.cap)) : ''}</i>` : ''}</button>`; }).join('');
+    const activeChip = per.querySelector('[aria-pressed=true]'); if (activeChip) activeChip.scrollIntoView({block:'nearest', inline:'nearest'});
     if (swap && !matchMedia('(prefers-reduced-motion: reduce)').matches) { per.classList.remove('swap'); void per.offsetWidth; per.classList.add('swap'); }
     strip.querySelectorAll('.ev').forEach((b, k) => b.classList.toggle('off', keyOf(E[k]) !== selEra || !vis(k)));
     let em = strip.querySelector('.ev-empty'); if (!em) { em = document.createElement('span'); em.className = 'ev-empty'; strip.appendChild(em); }
-    em.textContent = E.some((e, k) => keyOf(e) === selEra && vis(k)) ? '' : L.empty; em.hidden = !em.textContent;
+    em.textContent = E.some((e, k) => keyOf(e) === selEra && vis(k)) ? '' : (examOnly ? L.examEmpty : L.empty); em.hidden = !em.textContent;
     strip.scrollLeft = 0; const on = strip.querySelector('.ev[aria-pressed=true]:not(.off)'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
     sync();
   }
@@ -177,7 +209,7 @@ async function start() {
     const ll = [e.lat, e.lon], zoom = e.at.startsWith('j3d:') ? 16 : 13;
     Lf.marker(ll, { icon: Lf.divIcon({ className: '', html: `<div class="itl-pulse${e.quake ? ' quake' : ''}" style="--c:${p.c}"></div>`, iconSize: [22, 22], iconAnchor: [11, 11] }), keyboard: false }).addTo(layer);
     const tour = e.at.startsWith('stop:') ? e.at.split(':')[1] : null;
-    const html = `<div style="--c:${p.c};--ink:${p.ink}"><span class="y">${esc(yearLabel(e))}</span>${e.kind === 'tradition' ? `<span class="tr">${esc(L.tradition)}</span>` : ''}<h3>${e.battle ? '⚔️ ' : ''}${e.quake ? QK + ' ' : ''}${esc(tx(e.title))}</h3><p>${esc(tx(e.text))}</p>${e.more ? `<details><summary>${esc(L.more)}</summary><p>${num(esc(tx(e.more)))}</p></details>` : ''}${e.src ? `<span class="src">📜 ${esc(L.src)}: ${num(esc(tx(e.src)))}</span>` : ''}
+    const html = `<div style="--c:${p.c};--ink:${p.ink}"><span class="y">${esc(yearLabel(e))}</span>${e.examPriority ? `<span class="exam-badge">★ ${esc(L.exam)}</span>` : ''}${e.kind === 'tradition' ? `<span class="tr">${esc(L.tradition)}</span>` : ''}<h3>${e.battle ? '⚔️ ' : ''}${e.quake ? QK + ' ' : ''}${esc(tx(e.title))}</h3><p>${esc(tx(e.text))}</p>${e.more ? `<details><summary>${esc(L.more)}</summary><p>${num(esc(tx(e.more)))}</p></details>` : ''}${e.src ? `<span class="src">📜 ${esc(L.src)}: ${num(esc(tx(e.src)))}</span>` : ''}
       <div class="acts">${e.link ? `<a href="${esc(e.link)}">${esc(L.d3)}</a>` : ''}${tour && window.MDOpenTour ? `<button type="button" data-tour="${esc(tour)}">${esc(L.tour)} ${esc(tour)}</button>` : ''}</div>
       <small>${esc(L.where)} : ${e.qid ? `<a href="https://www.wikidata.org/wiki/${esc(e.qid)}" target="_blank" rel="noopener">Wikidata ${esc(e.qid)}</a>` : esc(e.from)}</small></div>`;
     const pop = Lf.popup({ className: 'itl-pop', maxHeight: Math.round(innerHeight * 0.45), autoPanPaddingTopLeft: [12, (document.getElementById('top')?.offsetHeight || 120) + 10], autoPanPaddingBottomRight: [12, (bar.hidden ? 0 : bar.offsetHeight) + 10], offset: [0, -8] }).setLatLng(ll).setContent(html);
@@ -189,13 +221,22 @@ async function start() {
   const step = d => { let i = cur < 0 ? (d > 0 ? -1 : E.length) : cur; do { i += d; } while (i >= 0 && i < E.length && !vis(i)); if (i >= 0 && i < E.length) select(i); };
   $('itlPrev').onclick = () => step(-1); $('itlNext').onclick = () => step(1);
   $('itlKg').onclick = () => { if (!window.MDKingdoms) return; const y = cur >= 0 ? E[cur].year : null; const o = y != null && y < -500 ? { year: y } : {}; if (window.MDKingdomsMap) MDKingdomsMap.toggle(o); else MDKingdoms.open(o); };
+  $('itlExam').onclick = () => {
+    examOnly = !examOnly; quakeOnly = false; battleOnly = false;
+    $('itlExam').setAttribute('aria-pressed', String(examOnly));
+    $('itlQuakes').setAttribute('aria-pressed', 'false'); $('itlBattles').setAttribute('aria-pressed', 'false');
+    if (examOnly && cur >= 0 && !E[cur].examPriority) { cur = -1; layer.clearLayers(); map.closePopup(); strip.querySelectorAll('.ev[aria-pressed=true]').forEach(b => b.setAttribute('aria-pressed','false')); }
+    levels();
+  };
   $('itlQuakes').onclick = () => {
+    examOnly = false; $('itlExam').setAttribute('aria-pressed', 'false');
     quakeOnly = !quakeOnly; battleOnly = false; $('itlQuakes').setAttribute('aria-pressed', String(quakeOnly)); $('itlBattles').setAttribute('aria-pressed', 'false');
     if (quakeOnly && !E.some((e, k) => keyOf(e) === selEra && vis(k))) { const k = E.findIndex((e, j) => vis(j)); if (k >= 0) { selEra = keyOf(E[k]); } }
     levels(true);
     if (cur >= 0 && !vis(cur)) step(1);
   };
   $('itlBattles').onclick = () => {
+    examOnly = false; $('itlExam').setAttribute('aria-pressed', 'false');
     battleOnly = !battleOnly; quakeOnly = false; $('itlBattles').setAttribute('aria-pressed', String(battleOnly)); $('itlQuakes').setAttribute('aria-pressed', 'false');
     levels();
     if (cur >= 0 && !vis(cur)) step(1);
@@ -203,6 +244,6 @@ async function start() {
   levels();
   const want = new URLSearchParams(location.search).get('event'), wi = E.findIndex(e => e.id === want);
   if (wi >= 0) { show(true); setTimeout(() => select(wi), 600); }
-  window.MDTimeline = { keyOf, get quakeOnly() { return quakeOnly; }, events: E, select, bigOf, get era() { return selEra; }, get current() { return cur; }, get battleOnly() { return battleOnly; } };
+  window.MDTimeline = { keyOf, get examOnly() { return examOnly; }, get quakeOnly() { return quakeOnly; }, events: E, select, bigOf, get era() { return selEra; }, get current() { return cur; }, get battleOnly() { return battleOnly; } };
 }
 start().catch(e => console.error('frise', e));

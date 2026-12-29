@@ -35,6 +35,7 @@
     "ru": "Анналы Тутмоса III, храм Карнака"
    },
    "battle": true,
+   "examPriority": true,
    "lat": 32.58527778,
    "lon": 35.18444444,
    "qid": "Q208379",
@@ -65,6 +66,7 @@
     "ru": "Center for Online Judaic Studies — The Amarna Letters, 14th century BCE"
    },
    "circa": true,
+   "examPriority": true,
    "lat": 31.77303703,
    "lon": 35.23481082,
    "qid": "Q1177750",
@@ -95,6 +97,7 @@
     "ru": "Levantine Ceramics Project — Hazor; Hebrew University excavations"
    },
    "circa": true,
+   "examPriority": true,
    "lat": 33.01638888888889,
    "lon": 35.56583333333333,
    "qid": null,
@@ -266,6 +269,7 @@
     "en": "Garfinkel & Ganor excavations; 1 Samuel 17",
     "ru": "Раскопки Гарфинкеля и Ганора; 1 Цар. 17"
    },
+   "examPriority": true,
    "lat": 31.69639,
    "lon": 34.95722,
    "qid": "Q910323",
@@ -431,6 +435,7 @@
     "ru": "4 Цар. 18; рельефы Лахиша (Ниневия)"
    },
    "battle": true,
+   "examPriority": true,
    "lat": 31.565,
    "lon": 34.84888889,
    "qid": "Q848509",
@@ -585,6 +590,7 @@
     "ru": "4 Цар. 25; Иеремия 39"
    },
    "battle": true,
+   "examPriority": true,
    "lat": 31.77861111,
    "lon": 35.23472222,
    "qid": "Q193163",
@@ -615,6 +621,7 @@
     "ru": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6"
    },
    "circa": true,
+   "examPriority": true,
    "lat": 31.77861111,
    "lon": 35.23472222,
    "qid": "Q193163",
@@ -687,6 +694,7 @@
     "en": "Ezra 1 and 6; Haggai",
     "ru": "Ездра 1 и 6; Аггей"
    },
+   "examPriority": true,
    "lat": 31.77861111,
    "lon": 35.23472222,
    "qid": "Q193163",
@@ -747,6 +755,7 @@
     "ru": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6"
    },
    "circa": true,
+   "examPriority": true,
    "lat": 31.77303703,
    "lon": 35.23481082,
    "qid": "Q1177750",
@@ -783,6 +792,7 @@
     "en": "Arrian, Anabasis 2.16–27; course notes, Hellenistic period",
     "ru": "Арриан, Анабасис 2.16–27; конспекты курса, эллинистический период"
    },
+   "examPriority": true,
    "lat": 31.5075,
    "lon": 34.45972,
    "qid": "Q47492",
@@ -853,6 +863,7 @@
     "en": "Course notes, Hellenistic period (lesson 15)",
     "ru": "Конспекты курса, эллинистический период (урок 15)"
    },
+   "examPriority": true,
    "lat": 31.77861111,
    "lon": 35.23472222,
    "qid": "Q193163",
@@ -1129,6 +1140,7 @@
     "en": "Polybius 16.18–19; Josephus, Antiquities 12.132; course notes, Hellenistic period",
     "ru": "Полибий 16.18–19; Иосиф Флавий, Древности 12.132; конспекты курса, эллинистический период"
    },
+   "examPriority": true,
    "lat": 33.24861111,
    "lon": 35.69444444,
    "qid": "Q606295",
@@ -1349,6 +1361,7 @@
     "en": "1 Maccabees 1:41–64; 2; course notes, Hellenistic period",
     "ru": "1 Макк. 1:41–64; 2; конспекты курса, эллинистический период"
    },
+   "examPriority": true,
    "lat": 31.77861111,
    "lon": 35.23472222,
    "qid": "Q193163",
@@ -1386,6 +1399,7 @@
     "en": "1 Maccabees 4; 2 Maccabees 10",
     "ru": "1 Макк. 4; 2 Макк. 10"
    },
+   "examPriority": true,
    "lat": 31.77861111,
    "lon": 35.23472222,
    "qid": "Q193163",
@@ -1415,6 +1429,7 @@
     "en": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)",
     "ru": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)"
    },
+   "examPriority": true,
    "lat": 31.77861111,
    "lon": 35.23472222,
    "qid": "Q193163",
@@ -1523,6 +1538,7 @@
     "en": "Josephus, Antiquities 14.54–79",
     "ru": "Иосиф Флавий, Древности 14.54–79"
    },
+   "examPriority": true,
    "lat": 31.77861111,
    "lon": 35.23472222,
    "qid": "Q193163",
@@ -1560,6 +1576,7 @@
     "en": "Josephus, Jewish War 1.343–357",
     "ru": "Иосиф Флавий, Иудейская война 1.343–357"
    },
+   "examPriority": true,
    "lat": 31.77861111,
    "lon": 35.23472222,
    "qid": "Q193163",
@@ -1760,6 +1777,7 @@
     "en": "Josephus, Antiquities 15.380; War 1.401",
     "ru": "Иосиф Флавий, Древности 15.380; Война 1.401"
    },
+   "examPriority": true,
    "lat": 31.77861111,
    "lon": 35.23472222,
    "qid": "Q193163",
@@ -1802,6 +1820,7 @@
     "en": "Josephus, Jewish War 1.673",
     "ru": "Иосиф Флавий, Иудейская война 1.673"
    },
+   "examPriority": true,
    "lat": 31.66583333,
    "lon": 35.24138889,
    "qid": "Q913099",
@@ -1845,6 +1864,7 @@
     "en": "Gospels; Tacitus, Annals 15.44",
     "ru": "Евангелия; Тацит, Анналы 15.44"
    },
+   "examPriority": true,
    "lat": 31.77844444,
    "lon": 35.22975,
    "qid": "Q187702",
@@ -1956,6 +1976,7 @@
     "ru": "Иосиф Флавий, Иудейская война 6"
    },
    "battle": true,
+   "examPriority": true,
    "lat": 31.77557,
    "lon": 35.23259,
    "qid": "Q4854786",
@@ -1999,6 +2020,7 @@
     "ru": "Иосиф Флавий, Иудейская война 7.252–406"
    },
    "battle": true,
+   "examPriority": true,
    "lat": 31.31555556,
    "lon": 35.35388889,
    "qid": "Q186312",
@@ -2042,6 +2064,7 @@
     "ru": "Дион Кассий 69; письма Бар-Кохбы"
    },
    "battle": true,
+   "examPriority": true,
    "lat": 31.66583333,
    "lon": 35.24138889,
    "qid": "Q913099",
@@ -2121,6 +2144,7 @@
     "en": "Babylonian Talmud, Ketubot 103",
     "ru": "Вавилонский Талмуд, Ктубот 103"
    },
+   "examPriority": true,
    "lat": 32.74556,
    "lon": 35.27861,
    "qid": "Q1132798",
@@ -2236,6 +2260,7 @@
     "en": "Eusebius, Life of Constantine 3",
     "ru": "Евсевий, Жизнь Константина 3"
    },
+   "examPriority": true,
    "lat": 31.77844444,
    "lon": 35.22975,
    "qid": "Q187702",
@@ -2344,6 +2369,7 @@
     "en": "Foundation of the Hellenic World — A Journey Through the Early Byzantine Period",
     "ru": "Foundation of the Hellenic World — A Journey Through the Early Byzantine Period"
    },
+   "examPriority": true,
    "lat": 31.77341667,
    "lon": 35.23156667,
    "qid": "Q907482",
@@ -2381,6 +2407,7 @@
     "en": "Antiochus Strategos; Byzantine chronicles",
     "ru": "Антиох Стратиг; византийские хроники"
    },
+   "examPriority": true,
    "lat": 31.77844444,
    "lon": 35.22975,
    "qid": "Q187702",
@@ -2411,6 +2438,7 @@
     "ru": "Early Medieval Europe, DOI 10.1111/emed.12646"
    },
    "circa": true,
+   "examPriority": true,
    "lat": 31.77844444,
    "lon": 35.22975,
    "qid": "Q187702",
@@ -2514,6 +2542,7 @@
     "en": "Arabic and Byzantine chronicles",
     "ru": "Арабские и византийские хроники"
    },
+   "examPriority": true,
    "lat": 31.77861111,
    "lon": 35.23472222,
    "qid": "Q193163",
@@ -2544,6 +2573,7 @@
     "ru": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire"
    },
    "circa": true,
+   "examPriority": true,
    "lat": 32.5,
    "lon": 34.89166667,
    "qid": "Q319242",
@@ -2573,6 +2603,7 @@
     "en": "J. Howard-Johnston, Witnesses to a World Crisis (2010), p. 178",
     "ru": "J. Howard-Johnston, Witnesses to a World Crisis (2010), p. 178"
    },
+   "examPriority": true,
    "lat": 31.77844444,
    "lon": 35.22975,
    "qid": "Q187702",
@@ -2602,6 +2633,7 @@
     "en": "Dynastic chronology — 661–750; course periodization",
     "ru": "Dynastic chronology — 661–750; course periodization"
    },
+   "examPriority": true,
    "lat": 33.51306,
    "lon": 36.29194,
    "qid": "Q3766",
@@ -2644,6 +2676,7 @@
     "en": "Dedication inscription of the Dome",
     "ru": "Посвятительная надпись Купола"
    },
+   "examPriority": true,
    "lat": 31.77805556,
    "lon": 35.23527778,
    "qid": "Q172077",
@@ -2704,6 +2737,7 @@
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
    },
    "circa": true,
+   "examPriority": true,
    "lat": 31.927500000000002,
    "lon": 34.862500000000004,
    "qid": "Q221447",
@@ -2741,6 +2775,7 @@
     "ru": "Археология Бейт-Шеана; сирийские источники"
    },
    "quake": true,
+   "examPriority": true,
    "lat": 32.50184061,
    "lon": 35.50156426,
    "qid": "Q16558174",
@@ -2770,6 +2805,7 @@
     "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
    },
+   "examPriority": true,
    "lat": 31.77667,
    "lon": 35.23417,
    "qid": "Q213274",
@@ -2828,6 +2864,7 @@
     "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
    },
+   "examPriority": true,
    "lat": 31.77617,
    "lon": 35.23583,
    "qid": "Q12192963",
@@ -2886,6 +2923,7 @@
     "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
     "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
    },
+   "examPriority": true,
    "lat": 31.77667,
    "lon": 35.23417,
    "qid": "Q213274",
@@ -2916,6 +2954,7 @@
     "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
    },
    "circa": true,
+   "examPriority": true,
    "lat": 31.77667,
    "lon": 35.23417,
    "qid": "Q213274",
@@ -2951,6 +2990,7 @@
     "en": "“Tour 18, Byzantine Jerusalem — churches” (course Drive)",
     "ru": "«Экскурсия 18, византийский Иерусалим — церкви» (диск курса)"
    },
+   "examPriority": true,
    "lat": 31.77844444,
    "lon": 35.22975,
    "qid": "Q187702",
@@ -3009,6 +3049,7 @@
     "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
    },
+   "examPriority": true,
    "lat": 31.77844444,
    "lon": 35.22975,
    "qid": "Q187702",
@@ -3073,6 +3114,7 @@
     "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
    },
+   "examPriority": true,
    "lat": 31.77667,
    "lon": 35.23417,
    "qid": "Q213274",
@@ -3189,6 +3231,7 @@
     "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
     "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
    },
+   "examPriority": true,
    "lat": 31.77667,
    "lon": 35.23417,
    "qid": "Q213274",
@@ -3226,6 +3269,7 @@
     "ru": "Хроники крестоносцев и мусульман"
    },
    "battle": true,
+   "examPriority": true,
    "lat": 31.783,
    "lon": 35.23375,
    "qid": "Q1484405",
@@ -3284,6 +3328,7 @@
     "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
    },
+   "examPriority": true,
    "lat": 31.7775,
    "lon": 35.22972222,
    "qid": "Q1936208",
@@ -3313,6 +3358,7 @@
     "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
     "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
    },
+   "examPriority": true,
    "lat": 31.77844444,
    "lon": 35.22975,
    "qid": "Q187702",
@@ -3385,6 +3431,7 @@
     "ru": "Мусульманские и крестоносные хроники"
    },
    "battle": true,
+   "examPriority": true,
    "lat": 31.77805556,
    "lon": 35.23527778,
    "qid": "Q172077",
@@ -3422,6 +3469,7 @@
     "en": "Crusader chronicles; Baha al-Din",
     "ru": "Хроники крестоносцев; Баха ад-Дин"
    },
+   "examPriority": true,
    "lat": 32.19527778,
    "lon": 34.80666667,
    "qid": "Q1024886",
@@ -3451,6 +3499,7 @@
     "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
    },
+   "examPriority": true,
    "lat": 32.05222,
    "lon": 34.75306,
    "qid": "Q180294",
@@ -3486,6 +3535,7 @@
     "en": "Crusader chronicles",
     "ru": "Хроники крестоносцев"
    },
+   "examPriority": true,
    "lat": 32.69101,
    "lon": 34.94266,
    "qid": "Q757398",
@@ -3581,6 +3631,7 @@
     "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
    },
+   "examPriority": true,
    "lat": 31.77844444,
    "lon": 35.22975,
    "qid": "Q187702",
@@ -3675,6 +3726,7 @@
     "en": "Mamluk chronicles",
     "ru": "Мамлюкские хроники"
    },
+   "examPriority": true,
    "lat": 32.54889,
    "lon": 35.35694,
    "qid": "Q603425",
@@ -3784,6 +3836,7 @@
     "en": "Crusader chronicles",
     "ru": "Хроники крестоносцев"
    },
+   "examPriority": true,
    "lat": 32.69101,
    "lon": 34.94266,
    "qid": "Q757398",
@@ -3813,6 +3866,7 @@
     "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
    },
+   "examPriority": true,
    "lat": 32.9281,
    "lon": 35.08437,
    "qid": "Q126084",
@@ -3873,6 +3927,7 @@
     "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
    },
    "circa": true,
+   "examPriority": true,
    "lat": 31.77667,
    "lon": 35.23417,
    "qid": "Q213274",
@@ -3915,6 +3970,7 @@
     "en": "Ottoman gate inscriptions",
     "ru": "Османские надписи на воротах"
    },
+   "examPriority": true,
    "lat": 31.781639,
    "lon": 35.2305,
    "qid": "Q947597",
@@ -3986,6 +4042,7 @@
     "en": "Haifa tour summary (course)",
     "ru": "Конспект экскурсии по Хайфе (курс)"
    },
+   "examPriority": true,
    "lat": 32.82667,
    "lon": 34.97028,
    "qid": "Q1606585",
@@ -4099,6 +4156,7 @@
     "en": "Tour 20 — Rosh Pina",
     "ru": "Экскурсия 20 — Рош-Пина"
    },
+   "examPriority": true,
    "lat": 32.97,
    "lon": 35.54222,
    "qid": "Q525649",
@@ -4135,6 +4193,7 @@
     "en": "1917 press and photographs",
     "ru": "Пресса и фотографии 1917 г."
    },
+   "examPriority": true,
    "lat": 31.776528,
    "lon": 35.227694,
    "qid": "Q312812",
@@ -4200,6 +4259,7 @@
     "en": "League of Nations, Mandate for Palestine (1922); UN A/78/968/Add.1",
     "ru": "League of Nations, Mandate for Palestine (1922); UN A/78/968/Add.1"
    },
+   "examPriority": true,
    "lat": 31.77667,
    "lon": 35.23417,
    "qid": "Q213274",
@@ -4271,6 +4331,7 @@
     "en": "Tour 01 — Qumran",
     "ru": "Экскурсия 01 — Кумран"
    },
+   "examPriority": true,
    "lat": 31.74083,
    "lon": 35.45861,
    "qid": "Q223399",
@@ -4307,6 +4368,7 @@
     "ru": "Экскурсия 03 — Памятник Негеву"
    },
    "battle": true,
+   "examPriority": true,
    "lat": 31.26666,
    "lon": 34.8206,
    "qid": "Q456424",
@@ -4606,6 +4668,7 @@
     "en": "Radio recordings; 1967 military history",
     "ru": "Радиозаписи; военная история 1967 г."
    },
+   "examPriority": true,
    "lat": 31.78083333,
    "lon": 35.23694444,
    "qid": "Q129278",
@@ -4648,6 +4711,7 @@
     "en": "Tour 17 — Tel Saki",
     "ru": "Экскурсия 17 — Тель-Саки"
    },
+   "examPriority": true,
    "lat": 32.86639,
    "lon": 35.83056,
    "qid": "Q4327908",

@@ -20,3 +20,12 @@ test('generated data matches source and all event locations and translations are
     for(const l of ['he','fr','en','ru']){assert.ok(e.title[l],e.id+' title '+l);assert.ok(e.text[l],e.id+' text '+l);}
   });
 });
+
+test('exam revision marks 2–4 key dates per period, without hiding the full timeline',()=>{
+  for(const p of periods){
+    const ev=data.events.filter(e=>keyOf(e)===p&&e.examPriority);
+    assert.ok(ev.length>=2&&ev.length<=4,p+': '+ev.length);
+    assert.ok(ev.every(e=>!e.timelineSecondary&&e.kind==='fact'),p+': priority facts');
+  }
+  assert.match(js,/let cur = -1, selEra = keyOf\(E\[0\]\), battleOnly = false, quakeOnly = false, examOnly = false/);
+});
