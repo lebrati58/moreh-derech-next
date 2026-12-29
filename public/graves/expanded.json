@@ -419,6 +419,42 @@
       ],
       "died": "1944-08-12",
       "dateBasis": "converted"
+    },
+    {
+      "id": "cur-avraham-kook",
+      "lat": 31.77384,
+      "lon": 35.24307,
+      "n": {
+        "he": "קבר הרב אברהם יצחק הכהן קוק",
+        "fr": "Tombe du Rav Avraham Yitshak HaCohen Kook",
+        "en": "Rabbi Abraham Isaac Kook"
+      },
+      "rel": "jewish",
+      "relBy": "source",
+      "src": "curated",
+      "at": "בית העלמין הר הזיתים, ירושלים",
+      "atFr": "Cimetière du mont des Oliviers, Jérusalem",
+      "person": {
+        "he": "הרב אברהם יצחק הכהן קוק",
+        "fr": "Rav Avraham Yitshak HaCohen Kook"
+      },
+      "category": "rabbi",
+      "died": "1935-09-01",
+      "h": {
+        "d": 3,
+        "m": "elul",
+        "k": "h",
+        "he": "ג׳ באלול"
+      },
+      "description": {
+        "he": "הרב הראשי האשכנזי הראשון לארץ ישראל ומייסד ישיבת מרכז הרב.",
+        "fr": "Premier grand rabbin ashkénaze de la Palestine mandataire, fondateur de Merkaz HaRav."
+      },
+      "sources": [
+        "https://mercazharav.org.il/en/our-leaders/maran-rabbi-kook/",
+        "https://www.hadracha.org/en/historyView.asp?historyID=4&method=r",
+        "https://en.wikipedia.org/wiki/Mount_of_Olives_Jewish_Cemetery"
+      ]
     }
   ],
   "anniversaries": [
@@ -1334,7 +1370,19 @@
       "category": "rabbi",
       "sources": [
         "https://www.zadikim.net/en/tzadikim/rabbi-yosef-chaim-sonnenfeld-jerusalem"
-      ]
+      ],
+      "who": null,
+      "wp": null,
+      "bio": null,
+      "wk": null,
+      "person": {
+        "he": "הרב יוסף חיים זוננפלד",
+        "fr": "Rav Yossef Haïm Sonnenfeld"
+      },
+      "description": {
+        "he": "רבה של העדה החרדית בירושלים וממנהיגי היישוב הישן.",
+        "fr": "Rabbin de l’ancienne communauté juive de Jérusalem."
+      }
     },
     "w161058945": {
       "category": "bible",
@@ -1368,6 +1416,34 @@
       },
       "sources": [
         "https://www.chabad.org/calendar/view/day_cdo/aid/210834/jewish/Passing-of-Methuselah.htm"
+      ]
+    },
+    "n3560888686": {
+      "n": {
+        "he": "קבר הרב צבי יהודה קוק",
+        "en": "Grave of Rabbi Zvi Yehuda Kook",
+        "fr": "Tombe du Rav Tsvi Yehouda Kook",
+        "name": "קבר הרב קוק"
+      },
+      "person": {
+        "he": "הרב צבי יהודה קוק",
+        "fr": "Rav Tsvi Yehouda Kook"
+      },
+      "category": "rabbi",
+      "died": "1982-03-09",
+      "h": {
+        "d": 14,
+        "m": "adar",
+        "k": "h",
+        "he": "י״ד באדר"
+      },
+      "description": {
+        "fr": "Fils de Rav Avraham Yitshak Kook, dirigeant de la yeshiva Merkaz HaRav.",
+        "he": "בנו של הרב אברהם יצחק קוק וראש ישיבת מרכז הרב."
+      },
+      "sources": [
+        "https://tashma.co.il/rabanan/2605",
+        "https://www.upi.com/Archives/1982/03/09/Rabbi-Kook-dead-at-91/9656384498000/"
       ]
     }
   }

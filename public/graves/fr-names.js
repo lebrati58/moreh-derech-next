@@ -27,7 +27,7 @@ window.MDGravesFR = {
   "n3512867683": "Tombes du Sanhédrin",
   "n3550815093": "Tombe de l'Admour de Nadvorna",
   "n3560807035": "Tombe de Menahem Begin",
-  "n3560888686": "Tombe du Rav Kook",
+  "n3560888686": "Tombe du Rav Tsvi Yehouda Kook",
   "n3560891390": "Tombe du Rav Yossef Haïm Sonnenfeld",
   "n3560903951": "Tombe collective des victimes du quartier juif",
   "n3613191103": "Tombe de Rabbi Yehouda ben Tema",

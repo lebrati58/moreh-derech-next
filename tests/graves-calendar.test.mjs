@@ -13,6 +13,10 @@ test('curated places and calendar-only records are distinct and sourced',()=>{
   assert.equal(data.anniversaries.find(p=>p.id==='ann-solomon').h,undefined);
   assert.equal(data.anniversaries.find(p=>p.id==='ann-aaron').dateBasis,'scripture');
   assert.equal(data.patches.n3560891390.died,'1932-03-27');
+  assert.equal(data.patches.n3560891390.bio,null);
+  assert.equal(data.patches.n3560891390.who,null);
+  assert.equal(data.patches.n3560888686.h.d,14);
+  assert.equal(data.places.find(p=>p.id==='cur-avraham-kook').h.d,3);
   assert.equal(data.places.find(p=>p.id==='cur-ovadia').h.d,3);
 });
 test('both kinds of anniversary use the existing map and bilingual calendar',()=>{
