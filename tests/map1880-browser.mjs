@@ -29,6 +29,7 @@ try{
  await page.waitForSelector('#loading.gone');
  await page.waitForFunction(()=>window.MDHistory1880);
  const initial=await page.evaluate(()=>MDMapLayers());
+ assert.ok(await page.locator('#top #md1880Btn').isVisible(),'historical button is visible in the header');
  await page.locator('#md1880Btn').click();
  assert.equal(requests.length,0);
  await page.locator('#md1880Panel input[type=checkbox]').nth(0).check();
@@ -48,6 +49,9 @@ try{
  await page.locator('#md1880Panel input[type=checkbox]').nth(0).uncheck();
  assert.deepEqual(await page.evaluate(()=>MDMapLayers()),initial);
  assert.ok(await page.evaluate(()=>!MDMap.hasLayer(MDHistory1880.raster)&&!MDMap.hasLayer(MDHistory1880.group)));
+ await page.goto('http://127.0.0.1:'+server.address().port+'/map.html?mode=guided&history=1880');
+ await page.waitForFunction(()=>window.MDHistory1880&&MDMap.hasLayer(MDHistory1880.raster));
+ assert.ok(await page.locator('#md1880Panel').isVisible());
  assert.equal(errors.length,0,errors.join(';'));
  console.log('PASS real map: 360x800, native historical overlay, opacity, GeoJSON search, quote scan, toggle off, existing layers unchanged, no JS errors.');
 }finally{await browser.close();server.close()}
