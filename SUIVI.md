@@ -1268,3 +1268,10 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Site : https://lebrati58.github.io/moreh-derech-next/ (déployé automatiquement à chaque push sur `main`).
 - Sur le téléphone : Accueil → « ☀️ אתגר היום » → répondre aux 5 questions → « 📈 המסע שלי » → « 🔁 טעויות לתיקון ».
 - Tests : `npm test` (Postgres local requis pour les tests SQL) ; `CHROME=/chemin/chrome node tests/journey-browser.mjs`.
+
+
+## 29/12/2026 — Hiloulot, Bible et grandes figures d’Israël
+
+- Couche curatée séparée de la génération OSM : 12 nouvelles personnes avec emplacement de cimetière (pas de position de tombe inventée), 45 fiches de calendrier dont les figures bibliques sans date confirmée, 6 corrections/qualifications. Dates religieuses et anniversaires civils distingués ; correction de l’attribution de la date de Rav Sonnenfeld. Sources consultables.
+- Nouveau calendrier bilingue `public/graves/calendar.html`, accessible par bouton de la carte; liens partageables, sélection du jour, catégories, recherche, couverture affichée, répertoire externe pour compléter les jours non couverts. Dates civiles converties signalées; date hébraïque au coucher du soleil : consulter le jour suivant. L’Adar variable et les dates antiques restent à vérifier.
+- Générateur optionnel de dates civiles CC0 Wikidata au déploiement, calendrier uniquement, sans localisation inventée. Les dates calculées sont à confirmer et ne constituent pas des Hiloulot attestées. Un échec réseau ne bloque pas le site.
