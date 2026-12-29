@@ -225,6 +225,8 @@ body.sheet-full .scrim{opacity:1;pointer-events:auto}
 .sc-find input{flex:1;min-width:0;height:38px;border-radius:12px;border:1px solid var(--sc,#e8c27a);background:#101a40f2;padding:0 12px;font:inherit;font-size:16px;font-weight:700;color:#fff}
 .sc-find input::-webkit-search-cancel-button{display:none}
 .sc-find input::placeholder{color:#8f9fca}
+.sc-find .sc-ex{margin-top:6px;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--sc,#e8c27a);background:#1d1a2ef2;color:#fff;font:inherit;font-size:14px;font-weight:700}
+.sc-find .sc-ex[aria-pressed="true"]{background:var(--sc,#e8c27a);color:#0f1740}
 .sc-find .sc-x{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#1d1a2ef2;color:#fff;font-size:15px}
 .sc-res{margin-top:6px;max-height:38vh;overflow-y:auto;border-radius:12px;background:#0c1434f5;border:1px solid var(--line)}.sc-res:empty{display:none}
 .sc-res .n{padding:7px 12px;font-size:12.5px;font-weight:800;color:var(--muted)}
@@ -1046,9 +1048,12 @@ function scFold(str,loose){var o=[],m=[];str=String(str||'');for(var i=0;i<str.l
   if((cc>=0x591&&cc<=0x5C7)||(cc>=0x64B&&cc<=0x65F)||cc===0x670||cc===0x34F||cc===0x200E||cc===0x200F||cc===0x640||/[׳״'"`.,:;!?()\[\]{}״׃׀“”‘’]/.test(c))continue;
   var l=c.toLowerCase();if(loose&&(l==='\u05D9'||l==='\u05D5'))continue;o.push(SC_FIN[l]||l);m.push(i);}
   while(o.length&&o[o.length-1]===' '){o.pop();m.pop();}return {t:o.join(''),m:m};}
-function scQ(raw){var a=scFold(raw,false).t.trim(),b=scFold(raw,true).t.trim();return a?{a:a,b:b.length>=2?b:''}:null;}
+// 🎯 « מילה מדויקת » : ne garde que les mots entiers, lettre pour lettre (ששך ne trouve plus יששכר) ; choix gardé sur le téléphone, commun aux trois textes
+var scExact=store.get('mdlScExact')==='1';
+function scIdx(t,a,w){return w?(' '+t+' ').indexOf(' '+a+' '):t.indexOf(a);}
+function scQ(raw){var a=scFold(raw,false).t.trim(),b=scFold(raw,true).t.trim();return a?{a:a,b:!scExact&&b.length>=2?b:'',w:scExact}:null;}
 // cherche q dans str ; rend la position dans le texte d'origine (avec ניקוד) ou null
-function scMatch(str,q){if(!q||!str)return null;var f=scFold(str,false),i=f.t.indexOf(q.a),n=q.a.length;
+function scMatch(str,q){if(!q||!str)return null;var f=scFold(str,false),i=scIdx(f.t,q.a,q.w),n=q.a.length;
   if(i<0&&q.b){f=scFold(str,true);i=f.t.indexOf(q.b);n=q.b.length;}if(i<0)return null;
   var a=f.m[i],e=f.m[i+n-1]+1;while(e<str.length){var cc=str.charCodeAt(e);if((cc>=0x591&&cc<=0x5C7&&cc!==0x5BE)||cc===0x34F||(cc>=0x64B&&cc<=0x65F))e++;else break;}return {a:a,e:e};}
 function scMark(str,q,cut){var r=scMatch(str,q);if(!r)return esc(str);var a=0,e=str.length;
@@ -1065,7 +1070,7 @@ function tkfLoad(s){if(TKF.v||TKF.loading||TKF.err)return;
 // כתיב מלא / חסר : dès 3 lettres sans י ni ו, ירושלים trouve aussi ירושלם (les résultats exacts d'abord)
 function tkfSearch(s,q){if(!TKF.v)return null;var B=s.book,a=q.a,lb=q.b&&q.b.replace(/ /g,'').length>=3?q.b:'';
   if(lb&&!TKF.loose){TKF.v.forEach(function(x){x.l=scFold(x.t,true).t;});TKF.loose=true;}
-  var ex=[],lo=[];TKF.v.forEach(function(x){if(B!=='all'&&x.b!==B)return;if(x.f.indexOf(a)>=0)ex.push(x);else if(lb&&x.l.indexOf(lb)>=0)lo.push(x);});
+  var ex=[],lo=[];TKF.v.forEach(function(x){if(B!=='all'&&x.b!==B)return;if(scIdx(x.f,a,q.w)>=0)ex.push(x);else if(lb&&x.l.indexOf(lb)>=0)lo.push(x);});
   return ex.concat(lo);}
 function tkfLabel(x){return x.bh+' '+gemN(x.c)+', '+gemN(x.n);}
 /* « התכוונתם ל…? » : quand rien n'est trouvé, le mot du תנ״ך le plus proche (une lettre inversée, en trop, en moins ou changée) */
@@ -1084,11 +1089,14 @@ function tkfSuggest(q){var W=tkfWords(),words=q.a.split(' '),changed=false;
   return changed?out.map(tkfFinal).join(' '):null;}
 function tkfLink(x){return 'https://www.sefaria.org.il/'+encodeURIComponent(x.b.replace(/ /g,'_'))+'.'+x.c+'.'+x.n+'?lang=he';}
 function scFindBuild(s){var F=$(s.p+'Find');
-  F.innerHTML='<div class="sc-in"><label class="sr" for="'+s.p+'FindQ">'+esc(s.ph)+'</label><input id="'+s.p+'FindQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="'+esc(s.ph)+'"><button type="button" class="sc-x" aria-label="ניקוי החיפוש" title="ניקוי">✕</button></div><div class="sc-res" role="list" aria-live="polite"></div>';
+  F.innerHTML='<div class="sc-in"><label class="sr" for="'+s.p+'FindQ">'+esc(s.ph)+'</label><input id="'+s.p+'FindQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="'+esc(s.ph)+'"><button type="button" class="sc-x" aria-label="ניקוי החיפוש" title="ניקוי">✕</button></div><button type="button" class="sc-ex" aria-pressed="'+scExact+'">🎯 <span>מילה מדויקת</span></button><div class="sc-res" role="list" aria-live="polite"></div>';
   var I=F.querySelector('input'),t;
   I.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){s.fq=I.value;s.fullN=100;scFind(s,true);},250);});
   I.addEventListener('focus',function(){F.querySelector('.sc-res').hidden=false;syncTop();});
   I.addEventListener('keydown',function(e){if(e.key==='Enter')I.blur();});
+  F.querySelector('.sc-ex').addEventListener('click',function(){scExact=!scExact;store.set('mdlScExact',scExact?'1':'0');
+    document.querySelectorAll('.sc-ex').forEach(function(x){x.setAttribute('aria-pressed',String(scExact));});
+    clearTimeout(t);s.fq=I.value;SCK.forEach(function(k){var o=SC[k];if(o.fq&&o.places){o.fullN=100;scFind(o,o===s);}});});
   F.querySelector('.sc-x').addEventListener('click',function(){I.value='';s.fq='';scFind(s,true);I.focus();});
   F.querySelector('.sc-res').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-full]')){e.preventDefault();e.target.click();}});
   F.querySelector('.sc-res').addEventListener('click',function(e){if(e.target.closest('a'))return;var fb=e.target.closest('[data-full]');
