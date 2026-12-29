@@ -9,6 +9,7 @@ content/ezer/chomer-ezer.json
 
 # Site séparé « טיול בארץ » (généré)
 sites/tiyul/dist/
+sites/shvil/dist/
 
 # Version ordinateur (.exe) — fichiers générés
 desktop/dist/

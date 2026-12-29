@@ -7,6 +7,9 @@
   'use strict';
   const S = window.MDShvil, $app = document.getElementById('app'), $net = document.getElementById('net');
   const esc = S.esc;
+  // Site à part (sites/shvil, Vercel) : les modules de Moreh Derech s'ouvrent sur le site complet, dans un nouvel onglet.
+  const MD = window.SHVIL_MD || '', ext = MD ? ' target="_blank" rel="noopener"' : '';
+  const md = u => esc(MD + u);
   let DATA = null, BANK = null, LESSONS = null, ROUTE = null, LINE = null;
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -148,9 +151,9 @@
       (p.status && p.status.length ? '<p>' + p.status.map(x => '<span class="badge ok">' + esc(x) + '</span>').join(' ') + '</p>' : '') +
       (p.tours && p.tours.length ? '<p class="small"><span>נלמד בסיור:</span> ' + p.tours.map(t => '<span>' + esc(t) + '</span>').join(' · ') + '</p>' : '') +
       (p.facts.length ? '<ul class="rules">' + p.facts.map(f => '<li>' + esc(f.he) + ' <a class="src" href="' + esc(f.src.url) + '" target="_blank" rel="noopener" title="' + esc(f.src.t) + '">[מקור]</a></li>').join('') + '</ul>' : '') +
-      '<div class="row">' + (p.kind !== '3d' ? '<a class="btn ghost" href="' + esc(p.link) + '">' + (p.kind === 'exam' ? '📖 הכרטיס המלא' : '🪨 בשכבת הגאולוגיה') + '</a>' : '') +
-      (p.site3d ? '<a class="btn ghost" href="' + esc(p.site3d.link) + '">🏛️ בתלת-ממד</a>' : '') +
-      '<a class="btn ghost" href="map.html?f=trails&v=' + p.lat + ',' + p.lon + ',14">🗺️ במפה</a></div></details>';
+      '<div class="row">' + (p.kind !== '3d' ? '<a class="btn ghost" href="' + md(p.link) + '"' + ext + '>' + (p.kind === 'exam' ? '📖 הכרטיס המלא' : '🪨 בשכבת הגאולוגיה') + '</a>' : '') +
+      (p.site3d ? '<a class="btn ghost" href="' + md(p.site3d.link) + '"' + ext + '>🏛️ בתלת-ממד</a>' : '') +
+      '<a class="btn ghost" href="' + md('map.html?f=trails&v=' + p.lat + ',' + p.lon + ',14') + '"' + ext + '>🗺️ במפה</a></div></details>';
   }
   async function shvilView(quiz) {
     document.title = '🥾 השביל עם מורה דרך';
@@ -253,7 +256,7 @@
         '<div class="card"><h2>🗺️ המפה של מורה דרך</h2>' +
         '<p>במפה יש שכבת <b>🥾 שבילים</b> עם שביל ישראל, ואתרי לינה בשטח. בכלי <b>🧭 ניווט בשבילים</b> בוחרים נקודה, והמפה מחשבת דרך לאורך שבילים מסומנים, בלי רשת: ״ללכת בסימון X עוד N ק״מ״.</p>' +
         '<p class="small">השבילים במפה באים מ-OpenStreetMap ולא נבדקו: עזר להתמצאות, לא התוואי הרשמי. רקע המפה צריך רשת, לכן כדאי גם אפליקציית מפות שמורידה מפות לשימוש בלי רשת.</p>' +
-        '<div class="row"><a class="btn" style="text-decoration:none" href="map.html?f=trails,camp">🗺️ לפתוח את המפה עם השבילים</a></div></div>' +
+        '<div class="row"><a class="btn" style="text-decoration:none" href="' + md('map.html?f=trails,camp') + '"' + ext + '>🗺️ לפתוח את המפה עם השבילים</a></div></div>' +
         '<div class="card"><h2>״Waze ברגל״ — איך חושבים</h2><ul class="rules">' +
         '<li>מודדים מרחק <b>לאורך השביל</b>, לא בקו אווירי. בקו אווירי זה תמיד נראה קרוב יותר.</li>' +
         '<li>מיקום אחד לא מדויק לא מספיק. מחכים רגע ובודקים שוב.</li>' +
