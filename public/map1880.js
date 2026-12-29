@@ -14,7 +14,7 @@
       types:'איזה מקומות להציג?',all:'הכול',dots:'להציג את המקומות על המפה',pins:'להציג גם את הסיכות של מורה דרך',
       about:['המפה היא סקר ארץ ישראל המערבית של הקרן לחקר ארץ ישראל (PEF), שפורסם ב־1880.','הנקודות מובילות לציטוטים מספרי נוסעים בני המאה ה־19.','הציטוטים, המיקומים והתרגומים נאספו בידי AI מסריקות ולא נבדקו בידי אדם. לפני שמצטטים, משווים לעמוד הסרוק.'],site:'לאתר המקור',tileFail:'חלק מהמפה לא נטען. בדקו את החיבור.',
       type:{ruin:'חורבה',town:'עיר',tell:'תל',village:'כפר',spring:'מעיין',building:'מבנה',crossing:'מעבר',tomb:'קבר',shrine:'מקום קדוש',pool:'בריכה',peak:'פסגה',other:'אחר'}},
-    fr:{chip:'Carte 1880',title:'La Terre d’Israël en 1880',exit:'Quitter la carte de 1880',size:'Agrandir ou réduire le panneau',today:'Aujourd’hui',slider:'Passer de la carte actuelle à celle de 1880',search:'Chercher un lieu',tabs:['Lieux','Filtrer','À propos'],
+    fr:{chip:'Carte 1880',title:'La Terre d’Israël en 1880',exit:'Quitter la carte de 1880',size:'Agrandir ou réduire le panneau',today:'Actuel',slider:'Passer de la carte actuelle à celle de 1880',search:'Chercher un lieu',tabs:['Lieux','Filtrer','À propos'],
       near:'Lieux dans cette zone',found:'Résultats',more:n=>'Encore '+n+' lieux. Zoomez ou cherchez un nom.',none:'Aucun lieu ici. Déplacez la carte ou cherchez un nom.',noFound:'Aucun lieu à ce nom.',loading:'Chargement…',fail:'Chargement impossible. Vérifiez la connexion.',retry:'Réessayer',back:'Tous les lieux',
       quotes:n=>n+(n>1?' citations':' citation'),survey:'Description du relevé PEF',pef:'Nom PEF',sheet:'feuille',visit:'visite',scan:'Page scannée',approx:'lien approximatif',region:'Position approximative',orig:'Texte original',machine:'traduction automatique',caution:'Récit d’un voyageur occidental : erreurs et préjugés possibles.',moreQ:'Autres citations',noQ:'Aucune citation pour ce lieu.',onSite:'Voir sur le site source',
       types:'Quels lieux afficher ?',all:'Tous',dots:'Afficher les lieux sur la carte',pins:'Afficher aussi les repères de Moreh Derech',
@@ -45,7 +45,8 @@ body.list-view #md1880Btn,body.list-view .m80,body.list-view .m80-cmp{display:no
 body.md1880-on:not(.list-view) :is(#layers,#searchRow,#chips,#irBar,#svReady,.tk-bar,.sc-find,.hil-bar,.itl,.itl-open,.count-pill,.base-pick,#fit,.light-fab,.g-fab){display:none!important}
 body.md1880-on:not(.md1880-pins) .leaflet-marker-pane,body.md1880-solid .leaflet-tile-pane,body.md1880-solid .leaflet-mdHeLabels-pane{visibility:hidden}
 body.md1880-solid #map{background:#eee4d0}
-body.md1880-on .leaflet-control-attribution{background:#fffc;color:#4a3d30;font-size:9.5px;line-height:1.3}body.md1880-on .leaflet-control-attribution a{color:#4a3d30}
+body.md1880-on .leaflet-control-attribution{background:#ffffffd9!important;color:#4a3d30!important;font-size:9.5px;line-height:1.3}body.md1880-on .leaflet-control-attribution a{color:#4a3d30!important}
+body.md1880-on .sheet:not(.peek):not(.full){box-shadow:none}
 body.md1880-on .leaflet-bottom{bottom:var(--m80-h,0px)!important}
 body.md1880-on:not(.list-view) .map-fab.me-fab{inset-inline:auto 12px!important;bottom:calc(var(--m80-h,0px) + 28px)!important}
 body.md1880-on:not(.list-view) .cf-fab{bottom:calc(var(--m80-h,0px) + 28px)!important}
