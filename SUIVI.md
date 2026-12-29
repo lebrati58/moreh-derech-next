@@ -1423,3 +1423,6 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 
 ### 29 décembre 2026 (8 h 23, programmé) — 🌿 RTG quotidien : aucune fiche (branche `claude/rtg-quotidien`, PR #212)
 - Aucune fiche écrite : carte épuisée (50 lieux, 30 avec fiche, 20 écartés), bibliothèque sans brochure en hébreu restante. Candidats anglais seuls (חמת טבריה, גמלא) : décision de Lionel toujours attendue. PR #212 en conflit avec `main` (branche sans ancêtre commun) : à résoudre après feu vert de Lionel. Détail : `docs/rtg/quotidien.md`.
+
+### 29 décembre 2026 (11 h 23, programmé) — 🌿 RTG quotidien : aucune fiche (branche `claude/rtg-quotidien`, PR #212)
+- Aucune fiche écrite : carte épuisée (50 lieux, 30 avec fiche, 20 écartés), bibliothèque sans brochure en hébreu restante. Candidats anglais seuls (חמת טבריה, גמלא) : décision de Lionel toujours attendue. PR #212 toujours sans ancêtre commun avec `main`. Détail : `docs/rtg/quotidien.md`.
