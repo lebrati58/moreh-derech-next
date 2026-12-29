@@ -3073,3 +3073,9 @@ Les passages suivants prennent, **dans l'ordre de `priorityDocuments` de `conten
 - Commit de documentation seulement. Aucun code ni fichier public RTG modifié, aucun test relancé. Aucun SQL, aucun accès à Supabase.
 - **Points à trancher par Lionel (PR #212), 3, inchangés** : (a) une brochure en anglais peut-elle ouvrir un lieu (חמת טבריה, גמלא) ? (b) sinon, arrête-t-on la tâche quotidienne ? (c) feu vert pour résoudre le conflit en gardant la version de `main` pour les fichiers de données.
 - **Prochain lieu** : aucun tant que Lionel n'a pas répondu.
+
+## 29 décembre 2026, 15 h 55 — arrêt de la tâche quotidienne (décision de Lionel)
+
+- Lionel a répondu « Arrete » à la question du passage de 14 h 23 : la tâche quotidienne s'arrête. La tâche planifiée « Fiches רט״ג (6 par jour) » (`trig_0175cQ2CLtVtkNGZENRBuV1n`) est **désactivée** ; les autres tâches planifiées ne sont pas touchées.
+- Aucun lieu n'a été ajouté. Les trois points de la PR #212 (brochures en anglais, arrêt, conflit avec `main`) restent sans réponse écrite ; l'arrêt tranche le point (b). Les points (a) et (c) ne sont pas réglés.
+- La PR #212 reste ouverte et en conflit avec `main` : rien n'a été fermé ni réécrit. À décider par Lionel.

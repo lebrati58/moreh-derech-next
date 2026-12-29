@@ -1429,3 +1429,6 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 
 ### 29 décembre 2026 (14 h 23, programmé) — 🌿 RTG quotidien : aucune fiche (branche `claude/rtg-quotidien`, PR #212)
 - Aucune fiche écrite : carte épuisée (50 lieux, 30 avec fiche, 20 écartés), bibliothèque sans brochure en hébreu restante. Candidats anglais seuls (חמת טבריה, גמלא) : décision de Lionel toujours attendue ; חמת טבריה est dans la PR #254 d'un autre agent. PR #212 toujours sans ancêtre commun avec `main`. Détail : `docs/rtg/quotidien.md`.
+
+### 29 décembre 2026 (15 h 55) — 🛑 RTG quotidien arrêté (décision de Lionel)
+- Lionel a dit « Arrete ». La tâche planifiée « Fiches רט״ג (6 par jour) » (`trig_0175cQ2CLtVtkNGZENRBuV1n`) est désactivée ; les autres tâches ne sont pas touchées. PR #212 laissée ouverte et en conflit avec `main` : à décider par Lionel. Détail : `docs/rtg/quotidien.md`.
