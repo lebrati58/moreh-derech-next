@@ -1,6 +1,7 @@
-// « 🥾 שביל ישראל — 5 מלווים » (téléphone simulé S24 + ordinateur) : accueil, 5 agents, conversation avec une
-// réponse SIMULÉE de la fonction shvil-agent, coupure réseau, checklist, eau, quiz, carnet avec photo + sauvegarde,
-// pas de défilement horizontal, aucune erreur JS. La vraie fonction Supabase n'est PAS appelée ici.
+// « 🥾 שביל ישראל — 5 מלווים », SANS IA (téléphone simulé S24 + ordinateur) : le Shvil raconté par Moreh Derech
+// (GPS simulé → km, prochains lieux du cours, quiz du tronçon), accueil, questions-réponses écrites
+// à l'avance, apprendre par lieu, coupure réseau, checklist, eau, quiz, carnet avec photo + sauvegarde, pas de
+// défilement horizontal, aucune erreur JS, et AUCUN appel à la fonction shvil-agent (simulée ici pour le vérifier).
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -44,34 +45,63 @@ for (const [name, vp] of [['s24', { width: 360, height: 780 }], ['desktop', { wi
   ok(await page.locator('.sos .nums a[href="tel:101"]').count() === 1, name + ' : 101 cliquable');
   ok(/יש רשת/.test(await page.textContent('#net')), name + ' : état réseau');
   ok(await page.getAttribute('.prefs [data-k=level] [data-v=easy]', 'aria-pressed') === 'true' &&
-     await page.getAttribute('.prefs [data-k=score] [data-v=false]', 'aria-pressed') === 'true' &&
-     await page.getAttribute('.prefs [data-k=nikud] [data-v=false]', 'aria-pressed') === 'true', name + ' : par défaut débutante, sans points, sans ניקוד');
+     await page.getAttribute('.prefs [data-k=score] [data-v=false]', 'aria-pressed') === 'true', name + ' : par défaut débutante, sans points');
+  ok(await page.locator('[data-k=nikud]').count() === 0, name + ' : sans IA, pas de réglage ניקוד');
+  ok(/בלי בינה מלאכותית/.test(await page.textContent('#app')), name + ' : la page dit qu\'elle est sans IA');
   await noScroll('accueil');
   if (OUT) await page.screenshot({ path: `${OUT}/shvil-${name}-home.png`, fullPage: true });
 
-  // Conversation (réponse simulée)
-  await page.click('.agent[href="#/a/water"]'); await page.waitForSelector('#chat');
-  ok(await page.locator('.chip').count() === 3, name + ' : 3 questions proposées');
-  await page.click('.chip >> nth=0'); await page.waitForSelector('.msg.assistant:has-text("תשובה לבדיקה")');
-  ok(calls.at(-1).agent === 'water' && calls.at(-1).messages.length === 1 && calls.at(-1).messages[0].role === 'user', name + ' : envoi au serveur (agent + 1 message)');
-  ok(calls.at(-1).level === 'easy' && calls.at(-1).nikud === false, name + ' : niveau débutante envoyé');
-  await page.click('#pf summary'); await page.click('#pf [data-k=level] [data-v=hard]'); await page.click('#pf [data-k=nikud] [data-v=true]');
-  ok(/מתקדמת/.test(await page.textContent('#pfsum')) && /נִקּוּד/.test(await page.textContent('#pfsum')), name + ' : réglages changés dans la conversation');
-  await page.fill('#q', 'ועוד שאלה'); await page.click('#send'); await page.waitForSelector('.msg.assistant:has-text("3 הודעות")');
-  ok(calls.at(-1).level === 'hard' && calls.at(-1).nikud === true, name + ' : niveau avancé + ניקוד envoyés');
-  ok(true, name + ' : la conversation garde le fil (3 messages envoyés)');
-  await page.reload(); await page.waitForSelector('.msg.user');
-  ok(await page.locator('.msg.user').count() === 2, name + ' : conversation gardée après rechargement');
-  await noScroll('conversation');
-  if (OUT) await page.screenshot({ path: `${OUT}/shvil-${name}-chat.png`, fullPage: true });
+  // Le Shvil raconté par Moreh Derech : GPS simulé près de Mitzpe Ramon → km, prochains lieux du cours, quiz du tronçon
+  await page.click('.hero'); await page.waitForSelector('#gps');
+  await ctx.grantPermissions(['geolocation']); await ctx.setGeolocation({ latitude: 30.6086, longitude: 34.8009 });
+  await page.click('#gps'); await page.waitForSelector('#where:has-text("דיוק")');
+  const kmNow = parseFloat((await page.inputValue('#km')));
+  ok(kmNow > 200 && kmNow < 260, name + ' : GPS → km ' + kmNow + ' le long du tracé');
+  ok(/על הנתיב או קרוב/.test(await page.textContent('#where')), name + ' : près du tracé');
+  const nexts = await page.locator('.nexto').allTextContents();
+  ok(nexts.length === 5 && /בעוד/.test(nexts[0]), name + ' : 5 prochains lieux avec la distance');
+  ok(await page.locator('#next .stop[open] a.src').count() > 0, name + ' : le prochain lieu montre ses faits avec la source');
+  ok(await page.locator('#next .stop[open] a[href^="map.html?f=trails&v="]').count() === 1, name + ' : lien vers la carte');
+  await page.fill('#km', '456'); await page.waitForSelector('.nexto:has-text("ערד")');
+  ok(await page.locator('#next a[href^="exam.html#/s/negev/"]').count() > 0 && await page.locator('#next a[href="site3d.html?site=arad"]').count() > 0,
+     name + ' : Arad → fiche d\'examen et site 3D du cours');
+  await noScroll('le Shvil');
+  if (OUT) await page.screenshot({ path: `${OUT}/shvil-${name}-route.png`, fullPage: true });
+  await page.click('a[href="#/shvil/quiz"]'); await page.waitForSelector('.opt');
+  ok(await page.locator('#pf [data-k=level]').count() === 0 && /הקטע הבא/.test(await page.textContent('#sv')), name + ' : quiz du tronçon (sans choix de niveau)');
+  await page.click('.opt >> nth=0'); await page.waitForSelector('#nx');
+  ok(/מקור/.test(await page.textContent('#exp')), name + ' : quiz du tronçon avec la source');
+  await page.reload(); await page.goto(base + 'shvil.html#/shvil'); await page.waitForSelector('#km');
+  ok(parseFloat(await page.inputValue('#km')) === 456, name + ' : le km est gardé dans le téléphone');
+  await page.goto(base + 'shvil.html'); await page.waitForSelector('.agent');
 
-  // Coupure réseau : message clair, outils accessibles
+  // Compagnon « eau » : questions-réponses écrites à l'avance, sans serveur
+  await page.click('.agent[href="#/a/water"]'); await page.waitForSelector('.faq details');
+  ok(await page.locator('.faq details').count() >= 3, name + ' : questions-réponses présentes');
+  ok(await page.locator('textarea').count() === 0, name + ' : plus de chat');
+  ok(await page.locator('.faq details[open] a[href*="wikivoyage"]').count() > 0, name + ' : la réponse sur l\'eau cite sa source');
+  await page.click('.faq details:nth-child(2) summary');
+  ok(/101/.test(await page.textContent('.faq details:nth-child(2)')), name + ' : signes de danger avec le 101');
+  await noScroll('questions-réponses');
+  if (OUT) await page.screenshot({ path: `${OUT}/shvil-${name}-faq.png`, fullPage: true });
+
+  // Coupure réseau : les réponses restent là
   await ctx.setOffline(true); await page.evaluate(() => dispatchEvent(new Event('offline')));
-  await page.fill('#q', 'אין קליטה?'); await page.click('#send'); await page.waitForSelector('.msg.note');
-  ok(/אין קליטה/.test(await page.textContent('.msg.note')), name + ' : hors ligne → message + renvoi vers les outils');
   ok(/בלי רשת/.test(await page.textContent('#net')), name + ' : état « בלי רשת »');
+  await page.click('.faq details:nth-child(4) summary');
+  ok(/סינון/.test(await page.textContent('.faq details:nth-child(4)')), name + ' : réponses lisibles hors ligne');
   await ctx.setOffline(false); await page.evaluate(() => dispatchEvent(new Event('online')));
 
+  // Apprendre par lieu : fiches du cours avec la bonne réponse et la source
+  await page.goto(base + 'shvil.html#/a/learn'); await page.waitForSelector('.card.learn');
+  ok(await page.locator('.chips .chip').count() >= 5, name + ' : plusieurs lieux à choisir');
+  await page.click('.chip[data-w="רמון"]'); await page.waitForSelector('.chip[data-w="רמון"][aria-pressed="true"]');
+  const cards = await page.locator('.card.learn').allTextContents();
+  ok(cards.length > 0 && cards.every(t => /(^|[^\u05D0-\u05EA])[והבלמשכ]{0,2}רמון(?![\u05D0-\u05EA])/.test(t) && /מקור/.test(t)), name + ' : fiches « רמון » (mot entier) avec leur source');
+  await noScroll('apprendre');
+  if (OUT) await page.screenshot({ path: `${OUT}/shvil-${name}-learn.png`, fullPage: true });
+
+  await page.goto(base + 'shvil.html#/a/water/tool');
   // Outil eau
   await page.click('.tabs button[data-t="tool"]'); await page.waitForSelector('#need');
   await page.click('#reg button[data-v="south"]'); await page.fill('#hours', '8'); await page.fill('#rate', '0.9');
@@ -103,9 +133,7 @@ for (const [name, vp] of [['s24', { width: 360, height: 780 }], ['desktop', { wi
   const won = await page.locator('.opt.ok[data-i="0"]').count() === 1;
   ok((await page.textContent('.score')).includes(won ? '⭐ 10 נקודות' : '⭐ 0 נקודות'), name + ' : score mis à jour tout de suite (' + (won ? '+10' : '0') + ')');
   await page.click('#nx'); await page.waitForSelector('.opt:not(.ok)');
-  await page.click('#pf [data-k=nikud] [data-v=true]'); await page.waitForSelector('#nk:has-text("ניקוד אוטומטי")');
-  ok(/[\u05B0-\u05C7]/.test(await page.textContent('.q')) && calls.at(-1).kind === 'nikud', name + ' : ניקוד ajouté à la question (réponse simulée, vérifiée)');
-  await page.click('#pf [data-k=nikud] [data-v=false]'); await page.waitForSelector('.opt');
+  ok(await page.locator('#pf [data-k=nikud]').count() === 0, name + ' : quiz sans réglage ניקוד');
   ok(await page.locator('.opt').count() === 4, name + ' : quiz 4 réponses');
   await page.click('.opt >> nth=0'); await page.waitForSelector('#nx');
   ok(await page.locator('.opt.ok').count() === 1 && /מקור/.test(await page.textContent('#exp')), name + ' : correction + source');
@@ -126,6 +154,7 @@ for (const [name, vp] of [['s24', { width: 360, height: 780 }], ['desktop', { wi
   await page.click('[data-del]'); await page.waitForSelector('#list >> text=עוד אין ימים');
   ok(true, name + ' : suppression');
 
+  ok(calls.length === 0, name + ' : aucun appel à la fonction IA');
   ok(errors.length === 0, name + ' : aucune erreur JS' + (errors.length ? ' — ' + errors.join(' | ') : ''));
   await ctx.close();
 }

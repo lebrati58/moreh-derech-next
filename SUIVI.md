@@ -12,6 +12,42 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 - **Sources hors Drive** : voyage de Zénon (papyrus) et stèle d'Héliodore (Musée d'Israël), à faire relire. Position de רפיח : ville actuelle (Wikipédia), dans `tools/timeline-places.json` — ⚠️ même fichier et même préfixe `place:` que la PR #177, à fusionner à la main.
 - Tests : `test:map` vert ; frise vérifiée en navigateur (écran S24), les 16 bulles s'ouvrent. 🟡 Pas sur un vrai téléphone. Cache `sw.js` v232, `israel-timeline.js?v=8`.
 
+## 29 décembre 2026 · 🥾 « השביל עם מורה דרך » : le Shvil raconté par le contenu du site (Claude) — branche `claude/affectionate-faraday-5i8fer`, PR #256
+- **Remarque de Lionel** : la page sans IA « n'a aucun rapport avec Moreh Derech ». Il valide le plan, et tout va dans la même PR #256 (pas de fusion séparée).
+- **Fait** : `tools/build-shvil-route.mjs` (`npm run build:shvil`) → `public/shvil/route.json` (97 Ko, en cache hors ligne).
+  - Le tracé du שביל vient de la couche sentiers (OSM, **non vérifié**) : 8 morceaux recollés du sud au nord, 1 067,9 km (= OSM), 0 trou.
+  - Les lieux viennent **du site seulement**, à 3 km au plus du tracé : 39 sites d'examen (faits copiés mot pour mot avec leur source Drive, rien de « טרם אומת »), 11 fiches de géologie, 4 sites 3D seuls (9 autres sont rattachés comme lien 🏛️). 54 arrêts en tout.
+- **Écran `#/shvil`** (carte d'accueil 🥾) :
+  - 📍 « où je suis » par GPS ou par km écrit, avec la distance au tracé ;
+  - ⏭️ les 5 prochains lieux, chacun avec ses faits et ses sources, et des liens vers la fiche d'examen, la 3D, la carte ;
+  - ❓ quiz du tronçon : les questions du cours sur les 8 prochains lieux ;
+  - la liste complète des lieux.
+  - Le km est gardé dans le téléphone, et la position n'est envoyée nulle part.
+- ⚠️ Le tracé OSM passe à 0,3 km de Massada et s'arrête vers Dan, sans aller jusqu'au Hermon. Les km sont présentés comme « approximatifs, pas le tracé officiel ».
+- Tests : `test:shvil` 19/19 ✅ ; navigateur S24 + ordinateur vert (GPS simulé à Mitzpe Ramon → km ≈ 241, Arad → fiche d'examen + 3D, quiz du tronçon) ✅ ; français : aucun texte d'interface en hébreu ✅. 🟡 Pas vérifié sur un vrai téléphone ni sur le terrain.
+- Cache : `?v=4`, CACHE `mdl-next-v233-shvil-moreh-derech`.
+
+## 27 décembre 2026 · 🥾 שביל ישראל **sans IA** (Claude) — branche `claude/affectionate-faraday-5i8fer`
+- **Demande de Lionel** : « je veux sans IA ». La fonction `shvil-agent` est **gardée en réserve** (choix de Lionel) : rien n'est supprimé sur Supabase.
+- Le chat des 5 compagnons est remplacé par 📖 **questions-réponses écrites à l'avance** (18 réponses, sources citées, « לבדוק » quand c'est incertain). 📚 devient « **ללמוד לפי מקום** » : fiches tirées des questions du cours, par lieu (mot entier, « רמון » ≠ « ארמון »).
+- ניקוד : masqué (c'était de l'IA), code gardé. ⏳ Lionel n'a pas encore choisi : retirer, ou vocaliser à la main avec relecture.
+- Tests : `test:shvil` 16/16 ✅ ; navigateur S24 + ordinateur tout vert, avec zéro appel à la fonction ✅ ; français sans hébreu restant ✅ ; `npm test` : 53 échecs Postgres, identiques à `main`. 🟡 Pas vérifié sur un vrai téléphone.
+- Cache : `shvil-*.js/css ?v=3`, CACHE `mdl-next-v229-shvil-sans-ia`.
+- Toujours ouvert (plan du 25/12) : A « où je suis sur le Shvil », B fiches par tronçon (désert d'abord), « supreme guide » à identifier.
+
+## 25 décembre 2026 · 🥾 שביל ישראל : plan « refaire mieux et plus précis » (Claude) — à reprendre
+- PR #233 fusionnée, publication vérifiée (page en ligne, fonction `shvil-agent` v3 qui répond `not_configured`). Testé en navigateur automatique, pas sur un vrai téléphone.
+- ~~⛔ Toujours à faire par Lionel~~ (plus nécessaire depuis le 27/12, page sans IA) : secret `ANTHROPIC_API_KEY` (https://supabase.com/dashboard/project/evvutvnfmbhdxeyzmknv/settings/functions) et `supabase/ai_usage.sql` si pas encore lancé.
+- Lionel veut une version plus précise. Idées proposées, rien n'est encore construit :
+  - **A** : « où je suis sur le Shvil » hors ligne (GPS ramené sur le tracé, km faits et restants, prochain point utile).
+  - **B** : une fiche par tronçon du sud au nord, avec sources (israshvil.org.il est inaccessible d'ici, passer par un workflow GitHub ou par des documents du Drive).
+  - **C** : plan d'étapes jour par jour relié au journal.
+  - **D** : bouton « quelqu'un sait où je suis » (position et heure d'arrivée par WhatsApp ou SMS, rien stocké).
+  - **E** : quiz qui suit le trajet.
+  - **F** : journal en album souvenir.
+  - ~~**G** : activer l'IA~~ → abandonné le 27/12 (sans IA).
+- Proposition : commencer par A + B pour le désert (Eilat → Mitzpe Ramon), sur une nouvelle branche avec sa PR.
+- ⏳ Questions ouvertes pour Lionel : que veut dire « supreme guide » ? Y a-t-il des documents du cours sur les tronçons du Shvil ou le Néguev ?
 ## 20 décembre 2026 (suite) · 🥾 שביל ישראל : niveaux, points et ניקוד (Claude) — branche `claude/affectionate-faraday-5i8fer`
 - **Demande de Lionel** : « pour être un super prof », choisir le niveau, avec ou sans points, avec ou sans ניקוד (« les deux »).
 - **Fait** : réglages sur l'accueil, dans chaque conversation et dans le quiz (défaut : débutante, sans points, sans voyelles). Quiz par niveau, points facultatifs, proposition de monter de niveau après 5 bonnes réponses. Agents : niveau + réponse vocalisée. Quiz vocalisé par Claude, **refusé si le texte change** (contrôle serveur et page). Détails : [docs/shvil.md](docs/shvil.md).
