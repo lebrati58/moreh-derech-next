@@ -2,7 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<script src="i18n.js?v=9"></script>
+<script src="i18n.js?v=10"></script>
+<script src="graves/fr-names.js?v=1"></script>
 <script src="comfort.js" data-scope="read"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -276,6 +277,12 @@ mark{background:#ffd24a;color:#1b1530;border-radius:3px;padding:0 1px}
 .ir-city{border-radius:8px;background:#164c62;color:white}
 .ir-active{background:#ffce76;color:#382012;outline:3px solid #422a16}
 .ir-actions{justify-content:safe center}
+/* Mode public : uniquement les tombes juives, sans les outils de cours. */
+.graves-focus #modeChip,.graves-focus #moreBtn,.graves-focus #top>.row>a:first-child,.graves-focus #layers .grp,.graves-focus #layers .lg-sub,.graves-focus #layers [data-layer],.graves-focus #grBar,.graves-focus #filtBtn,.graves-focus .itl,.graves-focus .itl-open,.graves-focus #nearBox{display:none!important}
+.graves-focus #shareGrTitle{display:block!important;flex:1;min-width:0;margin:0;font-size:clamp(14px,3.8vw,19px);line-height:1.2}
+.graves-focus #shareGrLang,.graves-focus #shareGrBtn{display:inline-grid!important;place-items:center;min-width:38px;height:38px;padding:0 7px;background:var(--panel-2);border:1px solid var(--line);border-radius:11px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:750}
+.graves-focus #layers{margin-block:2px}
+.graves-focus #layers .lg-row{min-height:0}
 </style>
 </head>
 <body>
@@ -284,6 +291,7 @@ mark{background:#ffd24a;color:#1b1530;border-radius:3px;padding:0 1px}
 <header class="top" id="top">
   <div class="row">
     <a class="icon-btn" href="index.html" aria-label="חזרה לבחירת מצב" title="חזרה">→</a>
+    <h1 id="shareGrTitle" style="display:none"></h1><a id="shareGrLang" style="display:none"></a><button id="shareGrBtn" type="button" style="display:none">↗</button>
     <button type="button" class="mode-chip" id="modeChip" aria-haspopup="dialog" aria-label="מצב משחק"><span class="mi" id="modeIcon">🧭</span><span class="ml" id="modeLabel">סיור מודרך</span><span aria-hidden="true">▾</span></button>
     <button type="button" class="icon-btn" id="moreBtn" aria-expanded="false" aria-controls="morePanel" aria-label="עוד פעולות" title="עוד">⋯</button>
     <div class="seg" role="group" aria-label="תצוגה">
@@ -390,13 +398,25 @@ var MODES={
   sim:{icon:'🧪',label:'סימולציה',desc:'בודקים מסלול ושאלות בלי לשלוח כלום לתלמידים.',levels:false}
 };
 var params=new URLSearchParams(location.search);
+var grFocus=params.get('focus')==='graves',grIsFr=document.documentElement.lang==='fr';
+if(grFocus){
+  document.body.classList.add('graves-focus');
+  $('shareGrTitle').textContent=grIsFr?'🪦 Tombes juives • Hilloulot':'🪦 קברים יהודיים והילולות';
+  document.title=grIsFr?'Tombes juives et Hilloulot • Moré Derekh':'קברים יהודיים והילולות • מורה דרך';
+  var grLangLink=$('shareGrLang'),grLangUrl=new URL(location.href);
+  grLangUrl.searchParams.set('lang',grIsFr?'he':'fr');
+  grLangLink.href=grLangUrl.href;grLangLink.textContent=grIsFr?'עברית':'FR';
+  grLangLink.setAttribute('aria-label',grIsFr?'עברית':'Français');
+  $('shareGrBtn').setAttribute('aria-label',grIsFr?'Partager la carte':'שיתוף המפה');
+  $('shareGrBtn').onclick=function(){shareMap();};
+}
 var mode=params.get('mode');if(!MODES[mode])mode=store.get('mdl_map_mode');if(!MODES[mode])mode='guided';
 var level=Number(store.get('mdl_map_level'))||1;if([1,2,3].indexOf(level)<0)level=1;
 var LEVELS=[{n:1,icon:'🌱',label:'קל'},{n:2,icon:'⭐',label:'בינוני'},{n:3,icon:'🔥',label:'קשה'}];
 
 var catalog,places,counts,road,tours=[],filter={q:'',region:'all',theme:'all'},current=null,openStop=null,map,cluster,focusLayer,markers=[],roadLayer=null;
 /* ----- calques : une seule carte, on coche ce qu'on veut voir (le choix est mémorisé) ----- */
-var historyLang=store.get('mdl_mode_lang')||store.get('mdl_lang')||'he';
+var historyLang=(params.get('lang')==='fr'||params.get('lang')==='he')?params.get('lang'):(store.get('mdl_mode_lang')||store.get('mdl_lang')||'he');
 var historyTitle=({fr:'Ce jour dans l’histoire',en:'Today in history',ru:'Этот день в истории'})[historyLang]||'היום בהיסטוריה';
 var STAYS=[["hotel", "מלונות", "🏨", "#95caff"], ["apartment", "דירות נופש", "🏢", "#b3b6ff"], ["hostel", "אכסניות", "🛏️", "#9de2d0"], ["camp", "קמפינג", "⛺", "#f2c16d"], ["zimmer", "צימרים", "🛖", "#f2b5dc"], ["guest", "בתי הארחה", "🏠", "#c9dc8d"], ["resort", "כפרי נופש", "🌴", "#8edbad"], ["khan", "חאנים", "🐪", "#e9af73"], ["caravan", "חניוני קרוואנים", "🚐", "#f3a8a6"], ["motel", "מוטלים", "🛎️", "#9ce2f6"], ["fieldschool", "בתי ספר שדה", "🥾", "#b0df94"]];
 var STAY_KEYS=STAYS.map(function(x){return x[0];});
@@ -419,6 +439,7 @@ if(layers.incense)lgOpen={heritage:true};
 if(/p=rain(:|%3A)/i.test(location.hash))layers.rain=true;
 if(/p=trail(:|%3A)/i.test(location.hash))layers.trails=true; // lien direct vers un sentier : le calque 🥾 s'allume
  // lien direct vers un trajet de goutte : le calque 💧 s'allume
+if(grFocus){layers={graves:true};lgOpen={};}
 var examSites=null,rtgPlaces=null,examLoading=null,rtgLoading=null,signs=[];
 /* ----- calque קברים (OpenStreetMap) : la religion est précisée pour chaque tombe ----- */
 var GR_REL={jewish:{he:'יהודי',i:'✡️',c:'#7fb3ff'},muslim:{he:'מוסלמי',i:'☪️',c:'#5fd18b'},christian:{he:'נוצרי',i:'✝️',c:'#ff9d9d'},druze:{he:'דרוזי',i:'⭐',c:'#ffd24d'},samaritan:{he:'שומרוני',i:'📜',c:'#e8c27a'},bahai:{he:'בהאי',i:'✴️',c:'#ffb36b'},other:{he:'אחר',i:'◆',c:'#c9c9c9'},unknown:{he:'לא צוין',i:'❔',c:'#9aa3bf'}};
@@ -592,6 +613,7 @@ var gr=null,grPlaces=null,grLoading=null,grOn={};try{grOn=JSON.parse(store.get('
 function subSets(){var o={graves:grOn,museums:muOn};POIK.forEach(function(k){o[k]=poiOn[k];});return o;}
 if(params.has('f')){var _ss=subSets();Object.keys(_ss).forEach(function(k){Object.keys(_ss[k]).forEach(function(t){delete _ss[k][t];});});
   (params.get('s')||'').split(',').forEach(function(tok){var m=tok.match(/^([a-z0-9_]+)\.([\w-]+?)(!?)$/i);if(m&&_ss[m[1]])_ss[m[1]][m[2]]=m[3]?true:false;});}
+if(grFocus){Object.keys(GR_REL).forEach(function(k){grOn[k]=k==='jewish';});}
 var urlT=null,urlReady=false;
 function urlState(){var u=new URL(location.href);['f','s','r','th','q','v','layers','tour'].forEach(function(k){u.searchParams.delete(k);});
   u.searchParams.set('mode',mode);u.searchParams.set('f',Object.keys(layers).filter(on).join(','));
@@ -936,7 +958,7 @@ function ensureLayers(){
     render(false);}).catch(function(){rtgPlaces=[];});}
   SCK.forEach(function(k){scLoad(SC[k]);});
   if(on('graves')&&!grPlaces&&!grLoading){grLoading=MDTours.getJSON('graves/graves.json').then(function(j){gr=j;
-    grPlaces=(j.places||[]).map(function(o){return {kind:'graves',key:'gr:'+o.id,id:'gr:'+o.id,p:o,title:grName(o),lat:o.lat,lon:o.lon,placed:[{name:grName(o),lat:o.lat,lon:o.lon}],search:norm(Object.keys(o.n).map(function(k){return o.n[k];}).join(' ')+' '+(GR_REL[o.rel]||{}).he+(o.h?' הילולא '+o.h.he:''))};});
+    grPlaces=(j.places||[]).map(function(o){return {kind:'graves',key:'gr:'+o.id,id:'gr:'+o.id,p:o,title:grName(o),lat:o.lat,lon:o.lon,placed:[{name:grName(o),lat:o.lat,lon:o.lon}],search:norm(grName(o)+' '+Object.keys(o.n).map(function(k){return o.n[k];}).join(' ')+' '+(GR_REL[o.rel]||{}).he+(o.h?' הילולא '+o.h.he:''))};});
     buildGr();render(false);}).catch(function(){grPlaces=[];});}
   if(on('museums')&&!muPlaces&&!muLoading){muLoading=MDTours.getJSON('museums/museums.json').then(function(j){mu=j;
     muPlaces=(j.places||[]).map(function(o){return {kind:'museums',key:'mu:'+o.id,id:'mu:'+o.id,p:o,title:o.n.he,lat:o.lat,lon:o.lon,placed:[{name:o.n.he,lat:o.lat,lon:o.lon}],search:norm([o.n.he,o.n.en,o.n.name,o.city,'מוזיאון',(MU_T[o.t]||{}).he].filter(Boolean).join(' '))};});
@@ -944,7 +966,10 @@ function ensureLayers(){
   loadPoi();loadRain();loadTrails();
   syncSc();syncGr();syncMu();syncPoi();syncRain();syncTrails();
 }
-function grName(o){return o.n.he||o.n.name||o.n.en||o.n.ar;}
+function grName(o){return grIsFr&&((window.MDGravesFR||{})[o.id]||o.n.fr||o.n.en)||o.n.he||o.n.name||o.n.en||o.n.ar;}
+var GR_MONTH_FR={tishrei:'Tichri',cheshvan:'Hechvan',kislev:'Kislev',tevet:'Tévet',shevat:'Chevat',adar:'Adar',adar1:'Adar I',adar2:'Adar II',nisan:'Nissan',iyar:'Iyar',sivan:'Sivan',tamuz:'Tamouz',av:'Av',elul:'Eloul'};
+function grDateLabel(h){return grIsFr&&GR_MONTH_FR[h.m]?h.d+' '+GR_MONTH_FR[h.m]:h.he;}
+function grNote(h){return grIsFr?({'פסח שני':'Pessa’h Chéni','ל״ג בעומר':'Lag BaOmer','לג בעומר':'Lag BaOmer','ז׳ באב':'7 Av'})[h.note]||h.note:h.note;}
 /* hiloula : date hébraïque fixe → prochaine date civile (calendrier hébreu du navigateur, Intl) */
 var GR_HMK=[[/^adar ?(ii|2)/,'adar2'],[/^adar ?(i|1)\b/,'adar1'],[/^adar/,'adar'],[/^t[ie]?shr/,'tishrei'],[/^c?hesh?v|^marc?hesh/,'cheshvan'],[/^kisl/,'kislev'],[/^tev/,'tevet'],[/^she?vat/,'shevat'],[/^nis/,'nisan'],[/^iy/,'iyar'],[/^siv/,'sivan'],[/^tamm?uz/,'tamuz'],[/^av/,'av'],[/^elul/,'elul']];
 var grNextC={};
@@ -955,24 +980,25 @@ function grNext(o){var h=o.h;if(!h)return null;if(o.id in grNextC)return grNextC
       var k='';for(var j=0;j<GR_HMK.length;j++)if(GR_HMK[j][0].test(m)){k=GR_HMK[j][1];break;}
       if(d===h.d&&ok[k])res={date:dt,days:i};}}catch(e){}
   return grNextC[o.id]=res;}
-function grFr(dt){return new Intl.DateTimeFormat('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(dt);}
-function grDays(n){return n===1?'מחר':n===2?'בעוד יומיים':'בעוד '+n+' ימים';}
+function grFr(dt){return new Intl.DateTimeFormat(grIsFr?'fr-FR':'he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(dt);}
+function grDays(n){return grIsFr?(n===0?'Aujourd’hui':n===1?'Demain':'Dans '+n+' jours'):(n===1?'מחר':n===2?'בעוד יומיים':'בעוד '+n+' ימים');}
 function grHilHtml(o,c){var h=o.h;if(!h)return '';var nx=grNext(o),hil=h.k==='h';
-  var eve=nx&&new Intl.DateTimeFormat('he-IL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(nx.date-864e5));
+  var eve=nx&&new Intl.DateTimeFormat(grIsFr?'fr-FR':'he-IL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(nx.date-864e5));
   var tx=nx?(nx.days===0?(hil?'ההילולא היום':'יום השנה היום')+' ('+grFr(nx.date)+'), החל מאתמול בערב.':(hil?'ההילולא הבאה':'יום השנה הבא')+': <span style="font-weight:800">'+grFr(nx.date)+'</span>, החל מהערב הקודם ('+eve+'). '+grDays(nx.days)+'.'):'לא ניתן לחשב את התאריך הבא במכשיר זה.';
-  return '<div class="tk-ref" style="border-inline-start-color:'+c+'"><b>🕯️ '+(hil?'הילולא':'יום הפטירה')+'</b><p style="font-size:18px;font-weight:700">'+esc(h.he)+(h.note?' <small style="font-weight:400;color:var(--muted)">('+esc(h.note)+')</small>':'')+'</p><p style="font-size:13.5px">'+tx+'</p>'+(h.auto?'<p style="font-size:12px;color:var(--muted)">חושב מתאריך הפטירה הלועזי (ויקינתונים). אם הפטירה הייתה אחרי השקיעה, התאריך העברי מאוחר ביום.</p>':hil?'':'<p style="font-size:12px;color:var(--muted)">לפי תאריך הפטירה העברי.</p>')+'</div>';}
+  if(grIsFr)tx=nx?(nx.days===0?(hil?'Hilloula aujourd’hui':'Anniversaire du décès aujourd’hui')+' ('+grFr(nx.date)+'), depuis hier soir.':(hil?'Prochaine hilloula':'Prochain anniversaire du décès')+' : <b>'+grFr(nx.date)+'</b>, à partir de la veille au soir ('+eve+'). '+grDays(nx.days)+'.'):'Impossible de calculer la prochaine date sur cet appareil.';
+  return '<div class="tk-ref" style="border-inline-start-color:'+c+'"><b>🕯️ '+(hil?'הילולא':'יום הפטירה')+'</b><p style="font-size:18px;font-weight:700">'+esc(grDateLabel(h))+(h.note?' <small style="font-weight:400;color:var(--muted)">('+esc(grNote(h))+')</small>':'')+'</p><p style="font-size:13.5px">'+tx+'</p>'+(h.auto?'<p style="font-size:12px;color:var(--muted)">חושב מתאריך הפטירה הלועזי (ויקינתונים). אם הפטירה הייתה אחרי השקיעה, התאריך העברי מאוחר ביום.</p>':hil?'':'<p style="font-size:12px;color:var(--muted)">לפי תאריך הפטירה העברי.</p>')+'</div>';}
 function visGr(){return on('graves')&&grPlaces?grPlaces.filter(function(s){return grOn[s.p.rel]!==false&&(!filter.q||s.search.indexOf(filter.q)>=0);}):[];}
 /* prochaines hiloulot (tsadikim), calculées à l'ouverture : la liste avance toute seule avec le calendrier */
 var grUpC=null;
 function grUpcoming(n){if(!grPlaces)return [];if(!grUpC){var seen={};grUpC=grPlaces.filter(function(p){return p.p.h&&p.p.h.k==='h';}).map(function(p){return {p:p,nx:grNext(p.p)};}).filter(function(x){return x.nx;})
     .sort(function(a,b){return a.nx.days-b.nx.days;}).filter(function(x){var k=(x.p.p.bio&&x.p.p.bio.k==='person'?x.p.p.bio.t:x.p.title.replace(/^(קבר|ציון|קברי)\s+/,''))+'|'+x.p.p.h.he;if(seen[k])return false;seen[k]=1;return true;});}
   return grUpC.slice(0,n);}
-function grShort(t){return t.replace(/^(ציון קבר|קבר|ציון|קברי)\s+/,'');}
-function grWhen(d){return d===0?'היום':grDays(d);}
+function grShort(t){return t.replace(/^(ציון קבר|קבר|ציון|קברי)\s+/,'').replace(/^(?:Tombe de |Tombe du |Tombe des |Tombe d'|Tombes de |Tombes des )/,'');}
+function grWhen(d){return d===0?(grIsFr?'Aujourd’hui':'היום'):grDays(d);}
 function buildGr(){var order=['jewish','muslim','christian','druze','samaritan','bahai','other','unknown'].filter(function(k){return gr.counts[k];});
-  var ups=grUpcoming(8),hb=$('hilBar'),sd=new Intl.DateTimeFormat('he-IL',{weekday:'short',day:'numeric',month:'numeric',timeZone:'UTC'});
-  hb.innerHTML=ups.map(function(u,i){var o=u.p.p,w=u.nx.days===0?'היום':grDays(u.nx.days);
-    return '<button type="button" data-hil="'+esc(u.p.id)+'"'+(i?'':' class="first"')+' aria-label="'+esc((i?'הילולא':'ההילולא הקרובה')+': '+grShort(u.p.title)+', '+o.h.he+', '+w)+'"><span class="hw">🕯️ '+(i?'':'ההילולא הקרובה · ')+w+'</span><span class="hn">'+esc(grShort(u.p.title))+'</span><span class="hd">'+esc(o.h.he)+' · '+sd.format(u.nx.date)+'</span></button>';}).join('');
+  var ups=grUpcoming(8),hb=$('hilBar'),sd=new Intl.DateTimeFormat(grIsFr?'fr-FR':'he-IL',{weekday:'short',day:'numeric',month:'numeric',timeZone:'UTC'});
+  hb.innerHTML=ups.map(function(u,i){var o=u.p.p,w=grWhen(u.nx.days);
+    return '<button type="button" data-hil="'+esc(u.p.id)+'"'+(i?'':' class="first"')+' aria-label="'+esc((i?'הילולא':'ההילולא הקרובה')+': '+grShort(u.p.title)+', '+grDateLabel(o.h)+', '+w)+'"><span class="hw">🕯️ '+(i?'':'ההילולא הקרובה · ')+w+'</span><span class="hn">'+esc(grShort(u.p.title))+'</span><span class="hd">'+esc(grDateLabel(o.h))+' · '+sd.format(u.nx.date)+'</span></button>';}).join('');
   hb.dataset.n=ups.length;
   if(!hb._w){hb._w=1;hb.addEventListener('click',function(e){var b=e.target.closest('[data-hil]');if(b)openPlaceKey(b.dataset.hil);});}
   $('grBar').innerHTML='<span class="lbl">🪦 דת:</span>'+order.map(function(k){var r=GR_REL[k];return '<button type="button" data-grr="'+k+'" aria-pressed="'+(grOn[k]!==false)+'" style="--c:'+r.c+'">'+r.i+' '+esc(r.he)+' · '+gr.counts[k]+'</button>';}).join('');
@@ -1032,7 +1058,7 @@ function renderGrSheet(p){
   lk.push(fNav(o));
   h+='<div id="nearBox"></div><div class="sec-title">🔗 מקורות וניווט</div><p class="notice">'+lk.join(' · ')+'</p>';
   h+='<p class="foot">מיקום, שם ודת: '+(o.src==='wikidata'?'ויקינתונים (CC0)':o.src==='wikipedia'?'ויקיפדיה (CC BY-SA)':'© תורמי OpenStreetMap (ODbL)')+'. זיהוי קברים קדומים הוא לרוב מסורת, לא ממצא ארכאולוגי.</p>';
-  $('sheetBody').innerHTML=h;$('closeSheet').addEventListener('click',function(){closeSheet();});nearFill(p);wxFill(p,o,r.c,false);
+  $('sheetBody').innerHTML=(grIsFr?'<p class="notice">Les noms et dates sont en français ; les biographies d’origine peuvent rester en hébreu.</p>':'')+h;$('closeSheet').addEventListener('click',function(){closeSheet();});if(!grFocus)nearFill(p);wxFill(p,o,r.c,false);
 }
 /* ----- calques des textes : filtre par livre, un parcours à la fois ----- */
 function scLoad(s){if(!on(s.id)||s.places||s.loading)return;
@@ -1404,8 +1430,8 @@ function render(fit){
   var scTot=0;SCK.forEach(function(k){var s=SC[k],sv=visSc(s);scTot+=sv.length;
     if(sv.length)h+='<div class="sec-title">'+s.icon+' '+esc(s.count)+'</div>'+sv.map(function(p){return '<button type="button" class="tcard" data-place="'+esc(p.id)+'"><span class="tnum" style="--c:'+s.c+'">'+scIcon(p)+'</span><span class="tbody"><b>'+esc(p.title)+'</b><small>'+esc(p.p.refs.map(function(r){return r.label;}).join(' · '))+'</small></span></button>';}).join('');});
   var grv=visGr();
-  if(grv.length&&!filter.q){var ups=grUpcoming(6);if(ups.length)h+='<div class="sec-title">🕯️ הילולות קרובות</div>'+ups.map(function(x){var o=x.p.p;return '<button type="button" class="tcard" data-place="'+esc(x.p.id)+'"><span class="tnum" style="--c:#ffd24d">🕯️</span><span class="tbody"><b>'+esc(grShort(x.p.title))+'</b><small>'+esc(o.h.he)+(o.h.note?' ('+esc(o.h.note)+')':'')+' · '+grFr(x.nx.date)+' · '+grWhen(x.nx.days)+'</small></span></button>';}).join('');}
-  if(grv.length)h+='<div class="sec-title">🪦 קברים</div>'+grv.slice(0,400).map(function(p){var r=GR_REL[p.p.rel]||GR_REL.unknown;return '<button type="button" class="tcard" data-place="'+esc(p.id)+'"><span class="tnum" style="--c:'+r.c+'">'+r.i+'</span><span class="tbody"><b>'+esc(p.title)+'</b><small>'+esc(r.he)+(p.p.relBy==='name'?' (לפי השם)':'')+(p.p.h?' · 🕯️ '+esc(p.p.h.he):'')+'</small></span></button>';}).join('')+(grv.length>400?'<p class="notice">מוצגים 400 הראשונים מתוך '+grv.length+'. אפשר לחפש לפי שם.</p>':'');
+  if(grv.length&&!filter.q){var ups=grUpcoming(6);if(ups.length)h+='<div class="sec-title">🕯️ הילולות קרובות</div>'+ups.map(function(x){var o=x.p.p;return '<button type="button" class="tcard" data-place="'+esc(x.p.id)+'"><span class="tnum" style="--c:#ffd24d">🕯️</span><span class="tbody"><b>'+esc(grShort(x.p.title))+'</b><small>'+esc(grDateLabel(o.h))+(o.h.note?' ('+esc(grNote(o.h))+')':'')+' · '+grFr(x.nx.date)+' · '+grWhen(x.nx.days)+'</small></span></button>';}).join('');}
+  if(grv.length)h+='<div class="sec-title">🪦 קברים</div>'+grv.slice(0,400).map(function(p){var r=GR_REL[p.p.rel]||GR_REL.unknown;return '<button type="button" class="tcard" data-place="'+esc(p.id)+'"><span class="tnum" style="--c:'+r.c+'">'+r.i+'</span><span class="tbody"><b>'+esc(p.title)+'</b><small>'+esc(r.he)+(p.p.relBy==='name'?' (לפי השם)':'')+(p.p.h?' · 🕯️ '+esc(grDateLabel(p.p.h)):'')+'</small></span></button>';}).join('')+(grv.length>400?'<p class="notice">מוצגים 400 הראשונים מתוך '+grv.length+'. אפשר לחפש לפי שם.</p>':'');
   var muv=visMu();
   if(muv.length)h+='<div class="sec-title">🖼️ מוזיאונים</div>'+muv.slice(0,400).map(function(p){var t=MU_T[p.p.t]||MU_T.other;return '<button type="button" class="tcard" data-place="'+esc(p.id)+'"><span class="tnum" style="--c:'+t.c+'">'+t.i+'</span><span class="tbody"><b>'+esc(p.title)+'</b><small>'+esc(t.he)+(p.p.city?' · '+esc(p.p.city):'')+'</small></span></button>';}).join('')+(muv.length>400?'<p class="notice">מוצגים 400 הראשונים מתוך '+muv.length+'. אפשר לחפש לפי שם.</p>':'');
   var poiTot=0;POIK.forEach(function(k){var pv=visPoi(k);poiTot+=pv.length;if(pv.length)h+='<div class="sec-title">'+POI[k].icon+' '+esc(POI[k].he)+'</div>'+pv.slice(0,400).map(function(p){var t=poiT(k,p.p);return '<button type="button" class="tcard" data-place="'+esc(p.id)+'"><span class="tnum" style="--c:'+t.c+'">'+t.i+'</span><span class="tbody"><b>'+esc(p.title)+'</b><small>'+(POI[k].T?esc(t.he):'')+(p.p.city?(POI[k].T?' · ':'')+esc(p.p.city):'')+(k==='swim'&&p.p.guard===1?' · 🛟 מציל':'')+(k==='swim'&&p.p.t==='spring'&&p.p.bath&&!p.p.hot?' · אפשר לטבול':'')+'</small></span></button>';}).join('')+(pv.length>400?'<p class="notice">מוצגים 400 הראשונים מתוך '+pv.length+'. אפשר לחפש לפי שם.</p>':'');});
@@ -1420,8 +1446,8 @@ function render(fit){
 }
 $('cards').addEventListener('click',function(e){var b=e.target.closest('[data-tour]');if(b)return openTour(b.dataset.tour);var p=e.target.closest('[data-place]');if(p)openPlaceKey(p.dataset.place);});
 document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view);});});
-function setView(v){document.body.classList.toggle('list-view',v==='list');document.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.view===v));});store.set('mdl_map_view',v);if(v==='map'&&map)setTimeout(function(){map.invalidateSize();if(current&&current.kind==='rain')drawRain(current);},50);}
-if(store.get('mdl_map_view')==='list')setView('list');
+function setView(v){document.body.classList.toggle('list-view',v==='list');document.querySelectorAll('[data-view]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.view===v));});if(!grFocus)store.set('mdl_map_view',v);if(v==='map'&&map)setTimeout(function(){map.invalidateSize();if(current&&current.kind==='rain')drawRain(current);},50);}
+if(!grFocus&&store.get('mdl_map_view')==='list')setView('list');
 
 /* ----- fiche coulissante ----- */
 var sheet=$('sheet'),sheetState='closed';

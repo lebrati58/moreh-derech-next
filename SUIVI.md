@@ -6,6 +6,11 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ---
 
+## 29 décembre 2026 · 🪦 Partage du calque des tombes juives (ChatGPT)
+- Les liens de carte existants `f=graves&s=…` restent valides. `focus=graves` masque les commandes des autres calques et verrouille l'affichage des tombes juives. Carte/liste et recherche, partage, Hiloulot et fiches d'origine conservés. `lang=fr|he` impose la langue du lien sans modifier celle enregistrée.
+- Les 220 noms actuels ont une traduction/transcription française indexée par ID ; les dates hébraïques et civiles et le compte à rebours sont affichés en français. Les sources, coordonnées, dates et biographies hébraïques ne sont pas modifiées ; les traductions des biographies restent à faire. Certaines tombes sont celles de figures historiques, non des tsadikim au sens religieux.
+- Tests ciblés : syntaxe JS et `node --test tests/graves-share.test.mjs` (2/2) verts. Publication GitHub Pages et vérification navigateur à confirmer. Cache sw v234.
+
 ## 29 décembre 2026 · 🎯 Recherche dans les textes : mot exact de base (Claude) — branche `claude/recherche-mot-exact`
 - **Demande de Lionel** : la recherche doit trouver le mot exact d'office (ששך ne doit pas trouver יששכר), avec une petite case à cocher pour élargir.
 - **Fait** : תנ״ך, ברית חדשה et קוראן cherchent des mots entiers, lettre pour lettre (donc sans préfixes ni כתיב מלא / חסר). Case « גם בתוך מילים » (décochée par défaut) = ancienne recherche. Choix gardé sur le téléphone. Traduit en français.

@@ -13,6 +13,9 @@
   'use strict';
   var lang = 'he';
   try { lang = localStorage.getItem('mdl_mode_lang') || localStorage.getItem('mdl_lang') || 'he'; } catch (e) {}
+  // Un lien partagé peut imposer la langue sans modifier les préférences enregistrées.
+  var explicit = new URLSearchParams(location.search).get('lang');
+  if (explicit === 'he' || explicit === 'fr') lang = explicit;
   if (!/^(fr)$/.test(lang)) return; // langues qui ont un dictionnaire (en et ru : à venir)
   var root = document.documentElement;
   root.lang = lang;
