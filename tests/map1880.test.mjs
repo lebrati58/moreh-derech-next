@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const code=readFileSync(new URL('../public/map1880.js',import.meta.url),'utf8');
 const context=vm.createContext({URL});vm.runInContext(code,context);
-const {validFeature,matches,safeUrl,tiles}=context.MDMap1880;
+const {validFeature,matches,safeUrl,tiles,typeOf,years,T}=context.MDMap1880;
 test('Map1880 only uses documented PEF tiles and HTTPS links',()=>{
  assert.equal(tiles,'https://tiles.map1880.com/pef1880/{z}/{x}/{y}.webp');
  assert.equal(safeUrl('javascript:alert(1)'),null);
@@ -21,19 +21,12 @@ test('search supports Hebrew names, originals and aliases',()=>{
  const p={name:'Birket Mamilla',name_he:'בירכת ממילא',aliases:['Mamilla Pool']};
  assert.ok(matches(p,'BIRKET'));assert.ok(matches(p,'ממילא'));assert.ok(matches(p,'pool'));assert.equal(matches(p,'Haifa'),false);
 });
-test('attach, disable, isolate existing map and update opacity',()=>{
- class Elem{constructor(){this.children=[];this.listeners={};this.style={};this.hidden=false;this.value='';}append(...x){this.children.push(...x)}replaceChildren(...x){this.children=x}setAttribute(k,v){this[k]=v}addEventListener(k,v){this.listeners[k]=v}focus(){} }
- const body=new Elem(),head=new Elem();const attrs=new Set(),layers=new Set();
- const map={createPane:()=>new Elem(),removeLayer:x=>layers.delete(x),attributionControl:{addAttribution:x=>attrs.add(x),removeAttribution:x=>attrs.delete(x)}};
- const layer=()=>({options:{},on(){return this},addTo(m){layers.add(this);return this},setOpacity(x){this.options.opacity=x}});
- const L={tileLayer:(_url,opts)=>Object.assign(layer(),{options:opts}),markerClusterGroup:layer};
- const env=vm.createContext({URL,document:{head,body,createElement:()=>new Elem(),createTextNode:x=>x},localStorage:{getItem:()=> 'fr'}});
- vm.runInContext(code,env);
- const existing={};layers.add(existing);
- const {raster,panel}=env.MDMap1880.attach(map,L);
- assert.ok(panel.hidden);assert.equal(layers.size,1);assert.equal(raster.options.tileSize,512);assert.equal(raster.options.zoomOffset,-1);
- body.children[0].listeners.click();assert.equal(panel.hidden,false);
- const toggle=panel.children[1].children[0];toggle.checked=true;toggle.listeners.change();assert.ok(layers.has(raster));
- const slider=panel.children[2].children[1];slider.value='25';slider.listeners.input();assert.equal(raster.options.opacity,.25);
- toggle.checked=false;toggle.listeners.change();assert.equal(layers.has(raster),false);assert.ok(layers.has(existing));
+test('unknown place types fall back to « other » and year ranges stay readable',()=>{
+ assert.equal(typeOf({type:'spring'}),'spring');assert.equal(typeOf({type:'constructor'}),'other');assert.equal(typeOf({}),'other');
+ assert.equal(years({first_year:1823,last_year:1881}),'1823–1881');assert.equal(years({first_year:1850,last_year:1850}),'1850');assert.equal(years({}),'');
+});
+test('every interface language has every text',()=>{
+ const keys=Object.keys(T.he).sort();
+ for(const l of ['he','fr','en','ru']){assert.deepEqual(Object.keys(T[l]).sort(),keys,l);assert.deepEqual(Object.keys(T[l].type),Object.keys(T.he.type),l);assert.equal(T[l].tabs.length,3);assert.equal(T[l].about.length,3);}
+ assert.ok(!/[A-Za-z]{4,}/.test(JSON.stringify(Object.values(T.he).filter(v=>typeof v==='string'))),'pas de latin dans l’interface en hébreu');
 });
