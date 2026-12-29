@@ -41,6 +41,66 @@
    "from": "sites3d/megiddo/geo.json · megiddo"
   },
   {
+   "id": "amarna_jerusalem",
+   "year": -1350,
+   "era": "canaanite",
+   "kind": "fact",
+   "at": "j3d:city_of_david",
+   "title": {
+    "he": "מכתבי אל־עמארנה",
+    "fr": "Lettres d’Amarna",
+    "en": "Amarna letters",
+    "ru": "Амарнские письма"
+   },
+   "text": {
+    "he": "עבדיחבה, שליט ירושלים הכנענית, כותב לפרעה.",
+    "fr": "Abdi-Heba, souverain de Jérusalem cananéenne, écrit au pharaon.",
+    "en": "Abdi-Heba, ruler of Canaanite Jerusalem, writes to Pharaoh.",
+    "ru": "Абди-Хеба, правитель ханаанского Иерусалима, пишет фараону."
+   },
+   "src": {
+    "he": "Center for Online Judaic Studies — The Amarna Letters, 14th century BCE",
+    "fr": "Center for Online Judaic Studies — The Amarna Letters, 14th century BCE",
+    "en": "Center for Online Judaic Studies — The Amarna Letters, 14th century BCE",
+    "ru": "Center for Online Judaic Studies — The Amarna Letters, 14th century BCE"
+   },
+   "circa": true,
+   "lat": 31.77303703,
+   "lon": 35.23481082,
+   "qid": "Q1177750",
+   "from": "jerusalem3d/geo.json · city_of_david"
+  },
+  {
+   "id": "hazor_destroyed",
+   "year": -1200,
+   "era": "canaanite",
+   "kind": "fact",
+   "at": "place:hazor",
+   "title": {
+    "he": "חורבן חצור הכנענית",
+    "fr": "Destruction de Hazor",
+    "en": "Destruction of Hazor",
+    "ru": "Разрушение Хацора"
+   },
+   "text": {
+    "he": "חצור נהרסת בשרפה במאה ה־13 לפנה״ס; זהות המחריבים שנויה במחלוקת.",
+    "fr": "Hazor est détruite par un incendie au XIIIe siècle av. J.-C. ; l’identité des destructeurs est débattue.",
+    "en": "Hazor burns in the 13th century BCE; the identity of its destroyers is debated.",
+    "ru": "Хацор разрушен пожаром в XIII веке до н. э.; виновники спорны."
+   },
+   "src": {
+    "he": "Levantine Ceramics Project — Hazor; Hebrew University excavations",
+    "fr": "Levantine Ceramics Project — Hazor; Hebrew University excavations",
+    "en": "Levantine Ceramics Project — Hazor; Hebrew University excavations",
+    "ru": "Levantine Ceramics Project — Hazor; Hebrew University excavations"
+   },
+   "circa": true,
+   "lat": 33.01638888888889,
+   "lon": 35.56583333333333,
+   "qid": null,
+   "from": "tools/timeline-places.json · hazor · UNESCO World Heritage Centre — Biblical Tels, map ID 1108-002"
+  },
+  {
    "id": "gideon_harod",
    "year": -1150,
    "circa": true,
@@ -531,6 +591,65 @@
    "from": "jerusalem3d/geo.json · temple_mount"
   },
   {
+   "id": "cyrus_return",
+   "year": -538,
+   "era": "persian",
+   "kind": "fact",
+   "at": "j3d:temple_mount",
+   "title": {
+    "he": "הצהרת כורש ושיבת ציון",
+    "fr": "Édit de Cyrus et retour à Sion",
+    "en": "Cyrus and the return to Zion",
+    "ru": "Указ Кира и возвращение в Сион"
+   },
+   "text": {
+    "he": "לפי ספר עזרא, כורש מתיר לשבים לבנות את המקדש בירושלים.",
+    "fr": "Selon Esdras, Cyrus autorise le retour et la reconstruction du Temple à Jérusalem.",
+    "en": "According to Ezra, Cyrus permits the return and rebuilding of Jerusalem’s Temple.",
+    "ru": "Согласно Ездре, Кир разрешает возвращение и восстановление храма."
+   },
+   "src": {
+    "he": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
+    "fr": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
+    "en": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
+    "ru": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6"
+   },
+   "circa": true,
+   "lat": 31.77861111,
+   "lon": 35.23472222,
+   "qid": "Q193163",
+   "from": "jerusalem3d/geo.json · temple_mount"
+  },
+  {
+   "id": "darius_temple",
+   "year": -520,
+   "era": "persian",
+   "kind": "fact",
+   "at": "j3d:temple_mount",
+   "title": {
+    "he": "חידוש בניית המקדש",
+    "fr": "Reprise de la construction du Temple",
+    "en": "Temple construction resumes",
+    "ru": "Возобновление строительства храма"
+   },
+   "text": {
+    "he": "בימי דריווש הראשון, חגי וזכריה מעודדים את חידוש הבנייה.",
+    "fr": "Sous Darius Ier, Aggée et Zacharie encouragent la reprise des travaux.",
+    "en": "Under Darius I, Haggai and Zechariah encourage rebuilding.",
+    "ru": "При Дарии I Аггей и Захария призывают возобновить строительство."
+   },
+   "src": {
+    "he": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
+    "fr": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
+    "en": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
+    "ru": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6"
+   },
+   "lat": 31.77861111,
+   "lon": 35.23472222,
+   "qid": "Q193163",
+   "from": "jerusalem3d/geo.json · temple_mount"
+  },
+  {
    "id": "second_temple_dedicated",
    "year": -516,
    "circa": true,
@@ -572,6 +691,66 @@
    "lon": 35.23472222,
    "qid": "Q193163",
    "from": "jerusalem3d/geo.json · temple_mount"
+  },
+  {
+   "id": "ezra_458",
+   "year": -458,
+   "era": "persian",
+   "kind": "fact",
+   "at": "j3d:temple_mount",
+   "title": {
+    "he": "עזרא הסופר",
+    "fr": "Esdras à Jérusalem",
+    "en": "Ezra in Jerusalem",
+    "ru": "Ездра в Иерусалиме"
+   },
+   "text": {
+    "he": "עזרא מגיע לירושלים ומחזק את לימוד התורה; התאריך לפי הכרונולוגיה המקובלת.",
+    "fr": "Esdras arrive et renforce l’enseignement de la Torah ; datation conventionnelle.",
+    "en": "Ezra arrives and promotes Torah instruction; conventional dating.",
+    "ru": "Ездра прибывает и укрепляет изучение Торы; традиционная датировка."
+   },
+   "src": {
+    "he": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
+    "fr": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
+    "en": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
+    "ru": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6"
+   },
+   "circa": true,
+   "lat": 31.77861111,
+   "lon": 35.23472222,
+   "qid": "Q193163",
+   "from": "jerusalem3d/geo.json · temple_mount"
+  },
+  {
+   "id": "nehemiah_walls",
+   "year": -445,
+   "era": "persian",
+   "kind": "fact",
+   "at": "j3d:city_of_david",
+   "title": {
+    "he": "נחמיה משקם את החומות",
+    "fr": "Néhémie relève les murailles",
+    "en": "Nehemiah rebuilds the walls",
+    "ru": "Неемия восстанавливает стены"
+   },
+   "text": {
+    "he": "נחמיה מארגן את שיקום חומות ירושלים.",
+    "fr": "Néhémie organise la reconstruction des remparts de Jérusalem.",
+    "en": "Nehemiah organizes rebuilding of Jerusalem’s walls.",
+    "ru": "Неемия организует восстановление стен Иерусалима."
+   },
+   "src": {
+    "he": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
+    "fr": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
+    "en": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6",
+    "ru": "Center for Online Judaic Studies — Persian Period, 537–332 BCE (cojs.org); Ezra 1–7; Nehemiah 2–6"
+   },
+   "circa": true,
+   "lat": 31.77303703,
+   "lon": 35.23481082,
+   "qid": "Q1177750",
+   "from": "jerusalem3d/geo.json · city_of_david"
   },
   {
    "id": "alexander_gaza",
@@ -875,6 +1054,7 @@
     "en": "Josephus, Antiquities 12.154–236",
     "ru": "Иосиф Флавий, Древности 12.154–236"
    },
+   "timelineSecondary": true,
    "lat": 31.77861111,
    "lon": 35.23472222,
    "qid": "Q193163",
@@ -1212,6 +1392,35 @@
    "from": "jerusalem3d/geo.json · temple_mount"
   },
   {
+   "id": "simon_independence",
+   "year": -142,
+   "era": "hasmonean",
+   "kind": "fact",
+   "at": "j3d:temple_mount",
+   "title": {
+    "he": "עצמאות חשמונאית",
+    "fr": "Indépendance hasmonéenne",
+    "en": "Hasmonean independence",
+    "ru": "Независимость Хасмонеев"
+   },
+   "text": {
+    "he": "שמעון מקבל פטור ממסים מהמלך הסלאוקי, צעד מכריע לעצמאות יהודה.",
+    "fr": "Simon obtient l’exemption fiscale séleucide, étape décisive vers l’indépendance de la Judée.",
+    "en": "Simon gains Seleucid tax exemption, a decisive step toward Judean independence.",
+    "ru": "Симон добивается освобождения от налогов, важный шаг к независимости Иудеи."
+   },
+   "src": {
+    "he": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)",
+    "fr": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)",
+    "en": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)",
+    "ru": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)"
+   },
+   "lat": 31.77861111,
+   "lon": 35.23472222,
+   "qid": "Q193163",
+   "from": "jerusalem3d/geo.json · temple_mount"
+  },
+  {
    "id": "gerizim_temple",
    "year": -111,
    "circa": true,
@@ -1252,6 +1461,35 @@
    "lon": 35.27326,
    "qid": "Q1288751",
    "from": "places.json · סיור 09 · הר גריזים"
+  },
+  {
+   "id": "aristobulus_king",
+   "year": -104,
+   "era": "hasmonean",
+   "kind": "fact",
+   "at": "j3d:temple_mount",
+   "title": {
+    "he": "אריסטובולוס הראשון",
+    "fr": "Aristobule Ier",
+    "en": "Aristobulus I",
+    "ru": "Аристобул I"
+   },
+   "text": {
+    "he": "אריסטובולוס הראשון יורש את יוחנן הורקנוס ונוטל תואר מלך.",
+    "fr": "Aristobule Ier succède à Jean Hyrcan et prend le titre royal.",
+    "en": "Aristobulus I succeeds John Hyrcanus and assumes the royal title.",
+    "ru": "Аристобул I наследует Иоанну Гиркану и принимает царский титул."
+   },
+   "src": {
+    "he": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)",
+    "fr": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)",
+    "en": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)",
+    "ru": "Center for Online Judaic Studies — The Hasmonean Dynasty (142–37 BCE)"
+   },
+   "lat": 31.77861111,
+   "lon": 35.23472222,
+   "qid": "Q193163",
+   "from": "jerusalem3d/geo.json · temple_mount"
   },
   {
    "id": "pompey_jerusalem",
@@ -2083,6 +2321,35 @@
    "from": "places.json · סיור 04 · בית אלפא"
   },
   {
+   "id": "nea_543",
+   "year": 543,
+   "era": "byzantine",
+   "kind": "fact",
+   "at": "j3d:nea_church",
+   "title": {
+    "he": "חנוכת כנסיית הניאה",
+    "fr": "Consécration de la Néa",
+    "en": "Dedication of the Nea Church",
+    "ru": "Освящение церкви Неа"
+   },
+   "text": {
+    "he": "יוסטיניאנוס מקים בירושלים בזיליקה גדולה המוקדשת למרים.",
+    "fr": "Justinien fait édifier à Jérusalem une grande basilique dédiée à Marie.",
+    "en": "Justinian commissions a great basilica in Jerusalem dedicated to Mary.",
+    "ru": "Юстиниан возводит в Иерусалиме большую базилику Девы Марии."
+   },
+   "src": {
+    "he": "Foundation of the Hellenic World — A Journey Through the Early Byzantine Period",
+    "fr": "Foundation of the Hellenic World — A Journey Through the Early Byzantine Period",
+    "en": "Foundation of the Hellenic World — A Journey Through the Early Byzantine Period",
+    "ru": "Foundation of the Hellenic World — A Journey Through the Early Byzantine Period"
+   },
+   "lat": 31.77341667,
+   "lon": 35.23156667,
+   "qid": "Q907482",
+   "from": "jerusalem3d/geo.json · nea_church"
+  },
+  {
    "id": "persian_614",
    "year": 614,
    "era": "byzantine",
@@ -2118,6 +2385,96 @@
    "lon": 35.22975,
    "qid": "Q187702",
    "from": "jerusalem3d/geo.json · holy_sepulchre"
+  },
+  {
+   "id": "heraclius_cross",
+   "year": 630,
+   "era": "byzantine",
+   "kind": "fact",
+   "at": "j3d:holy_sepulchre",
+   "title": {
+    "he": "הרקליוס משיב את הצלב",
+    "fr": "Héraclius restitue la Croix",
+    "en": "Heraclius restores the Cross",
+    "ru": "Ираклий возвращает Крест"
+   },
+   "text": {
+    "he": "בשנת 629/630 הקיסר משיב את שריד הצלב לירושלים לאחר המלחמה בפרסים.",
+    "fr": "En 629/630, l’empereur rapporte la relique de la Croix à Jérusalem après la guerre perse.",
+    "en": "In 629/630 the emperor returns the relic of the Cross to Jerusalem after the Persian war.",
+    "ru": "В 629/630 г. император возвращает реликвию Креста в Иерусалим."
+   },
+   "src": {
+    "he": "Early Medieval Europe, DOI 10.1111/emed.12646",
+    "fr": "Early Medieval Europe, DOI 10.1111/emed.12646",
+    "en": "Early Medieval Europe, DOI 10.1111/emed.12646",
+    "ru": "Early Medieval Europe, DOI 10.1111/emed.12646"
+   },
+   "circa": true,
+   "lat": 31.77844444,
+   "lon": 35.22975,
+   "qid": "Q187702",
+   "from": "jerusalem3d/geo.json · holy_sepulchre"
+  },
+  {
+   "id": "baysan_conquest",
+   "year": 634,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "site:beitshean:tel",
+   "title": {
+    "he": "כיבוש בית שאן",
+    "fr": "Conquête de Beit Shean",
+    "en": "Conquest of Beit Shean",
+    "ru": "Завоевание Бейт-Шеана"
+   },
+   "text": {
+    "he": "בית שאן עוברת לשלטון מוסלמי בראשית הכיבוש.",
+    "fr": "Beit Shean passe sous domination musulmane au début de la conquête.",
+    "en": "Beit Shean comes under Muslim rule early in the conquest.",
+    "ru": "Бейт-Шеан переходит под мусульманское управление в начале завоевания."
+   },
+   "src": {
+    "he": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire",
+    "fr": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire",
+    "en": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire",
+    "ru": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire"
+   },
+   "circa": true,
+   "lat": 32.50184061,
+   "lon": 35.50156426,
+   "qid": "Q16558174",
+   "from": "sites3d/beitshean/geo.json · tel"
+  },
+  {
+   "id": "gaza_conquest",
+   "year": 637,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "nt:gaza",
+   "title": {
+    "he": "כיבוש עזה",
+    "fr": "Conquête de Gaza",
+    "en": "Conquest of Gaza",
+    "ru": "Завоевание Газы"
+   },
+   "text": {
+    "he": "עזה עוברת לשלטון מוסלמי במהלך הכיבוש של דרום הלבנט.",
+    "fr": "Gaza passe sous domination musulmane lors de la conquête du sud du Levant.",
+    "en": "Gaza comes under Muslim rule during the conquest of the southern Levant.",
+    "ru": "Газа переходит под мусульманское управление при завоевании южного Леванта."
+   },
+   "src": {
+    "he": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire",
+    "fr": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire",
+    "en": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire",
+    "ru": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire"
+   },
+   "circa": true,
+   "lat": 31.5075,
+   "lon": 34.45972,
+   "qid": "Q47492",
+   "from": "nt/places.json · gaza"
   },
   {
    "id": "umar_638",
@@ -2163,6 +2520,94 @@
    "from": "jerusalem3d/geo.json · temple_mount"
   },
   {
+   "id": "caesarea_conquest",
+   "year": 640,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "site:caesarea:caesarea",
+   "title": {
+    "he": "כיבוש קיסריה",
+    "fr": "Conquête de Césarée",
+    "en": "Conquest of Caesarea",
+    "ru": "Завоевание Кесарии"
+   },
+   "text": {
+    "he": "קיסריה הביזנטית עוברת לידי הכוחות המוסלמיים, סביב 639–640.",
+    "fr": "Césarée byzantine passe aux forces musulmanes vers 639–640.",
+    "en": "Byzantine Caesarea falls to Muslim forces around 639–640.",
+    "ru": "Византийская Кесария переходит к мусульманским силам около 639–640 гг."
+   },
+   "src": {
+    "he": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire",
+    "fr": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire",
+    "en": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire",
+    "ru": "Palestine: A History of the Land and Its People, ch. 11, The Islamic Empire"
+   },
+   "circa": true,
+   "lat": 32.5,
+   "lon": 34.89166667,
+   "qid": "Q319242",
+   "from": "sites3d/caesarea/geo.json · caesarea"
+  },
+  {
+   "id": "muawiya_660",
+   "year": 660,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "j3d:holy_sepulchre",
+   "title": {
+    "he": "מועאויה מוכרז בירושלים",
+    "fr": "Proclamation de Muawiya",
+    "en": "Muawiya proclaimed in Jerusalem",
+    "ru": "Провозглашение Муавии"
+   },
+   "text": {
+    "he": "מקורות בני התקופה מתארים את ההכרזה על מועאויה בירושלים.",
+    "fr": "Des sources contemporaines relatent la proclamation de Muawiya à Jérusalem.",
+    "en": "Contemporary sources describe Muawiya’s proclamation in Jerusalem.",
+    "ru": "Современные событиям источники описывают провозглашение Муавии в Иерусалиме."
+   },
+   "src": {
+    "he": "J. Howard-Johnston, Witnesses to a World Crisis (2010), p. 178",
+    "fr": "J. Howard-Johnston, Witnesses to a World Crisis (2010), p. 178",
+    "en": "J. Howard-Johnston, Witnesses to a World Crisis (2010), p. 178",
+    "ru": "J. Howard-Johnston, Witnesses to a World Crisis (2010), p. 178"
+   },
+   "lat": 31.77844444,
+   "lon": 35.22975,
+   "qid": "Q187702",
+   "from": "jerusalem3d/geo.json · holy_sepulchre"
+  },
+  {
+   "id": "umayyad_661",
+   "year": 661,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "nt:damascus",
+   "title": {
+    "he": "ראשית הח׳ליפות האומיית",
+    "fr": "Début du califat omeyyade",
+    "en": "Start of the Umayyad Caliphate",
+    "ru": "Начало халифата Омейядов"
+   },
+   "text": {
+    "he": "מועאויה מייסד את השושלת האומיית ומרכז השלטון בדמשק.",
+    "fr": "Muawiya établit la dynastie omeyyade, dont le centre politique est Damas.",
+    "en": "Muawiya establishes the Umayyad dynasty, centered on Damascus.",
+    "ru": "Муавия основывает династию Омейядов с центром в Дамаске."
+   },
+   "src": {
+    "he": "Dynastic chronology — 661–750; course periodization",
+    "fr": "Dynastic chronology — 661–750; course periodization",
+    "en": "Dynastic chronology — 661–750; course periodization",
+    "ru": "Dynastic chronology — 661–750; course periodization"
+   },
+   "lat": 33.51306,
+   "lon": 36.29194,
+   "qid": "Q3766",
+   "from": "nt/places.json · damascus"
+  },
+  {
    "id": "dome_of_the_rock",
    "year": 691,
    "era": "early_islamic",
@@ -2205,6 +2650,66 @@
    "from": "jerusalem3d/geo.json · dome_of_the_rock"
   },
   {
+   "id": "aqsa_709",
+   "year": 709,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "j3d:al_aqsa",
+   "title": {
+    "he": "מסגד אל־אקצא",
+    "fr": "Mosquée Al-Aqsa",
+    "en": "Al-Aqsa Mosque",
+    "ru": "Мечеть Аль-Акса"
+   },
+   "text": {
+    "he": "בניית המסגד האומיי מושלמת בתקופת אל־וליד הראשון.",
+    "fr": "La mosquée omeyyade est achevée sous Al-Walid Ier.",
+    "en": "The Umayyad mosque is completed under Al-Walid I.",
+    "ru": "Мечеть Омейядов завершена при аль-Валиде I."
+   },
+   "src": {
+    "he": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "fr": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
+   },
+   "circa": true,
+   "lat": 31.77617,
+   "lon": 35.23583,
+   "qid": "Q12192963",
+   "from": "jerusalem3d/geo.json · al_aqsa"
+  },
+  {
+   "id": "ramla_founded",
+   "year": 712,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "place:ramla",
+   "title": {
+    "he": "ייסוד רמלה",
+    "fr": "Fondation de Ramla",
+    "en": "Foundation of Ramla",
+    "ru": "Основание Рамлы"
+   },
+   "text": {
+    "he": "סולימאן בן עבד אל־מלכ מייסד את רמלה כמרכז מנהלי.",
+    "fr": "Sulayman ibn Abd al-Malik fonde Ramla comme centre administratif.",
+    "en": "Sulayman ibn Abd al-Malik founds Ramla as an administrative center.",
+    "ru": "Сулейман ибн Абд аль-Малик основывает Рамлу как административный центр."
+   },
+   "src": {
+    "he": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "fr": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
+   },
+   "circa": true,
+   "lat": 31.927500000000002,
+   "lon": 34.862500000000004,
+   "qid": "Q221447",
+   "from": "tools/timeline-places.json · ramla · Wikidata Q221447 — coordinate location"
+  },
+  {
    "id": "earthquake_749",
    "year": 749,
    "era": "early_islamic",
@@ -2242,6 +2747,181 @@
    "from": "sites3d/beitshean/geo.json · tel"
   },
   {
+   "id": "abbasid_750",
+   "year": 750,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "nt:jerusalem",
+   "title": {
+    "he": "ראשית השלטון העבאסי",
+    "fr": "Début du pouvoir abbasside",
+    "en": "Beginning of Abbasid rule",
+    "ru": "Начало власти Аббасидов"
+   },
+   "text": {
+    "he": "העבאסים מחליפים את האומיים; הארץ עוברת למערכת שלטון חדשה.",
+    "fr": "Les Abbassides remplacent les Omeyyades ; le pays change de cadre politique.",
+    "en": "The Abbasids replace the Umayyads; the region enters a new political order.",
+    "ru": "Аббасиды сменяют Омейядов; регион входит в новый политический порядок."
+   },
+   "src": {
+    "he": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "fr": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
+   },
+   "lat": 31.77667,
+   "lon": 35.23417,
+   "qid": "Q213274",
+   "from": "nt/places.json · jerusalem"
+  },
+  {
+   "id": "mansur_758",
+   "year": 758,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "j3d:temple_mount",
+   "title": {
+    "he": "שיקום בימי אל־מנצור",
+    "fr": "Restaurations d’Al-Mansur",
+    "en": "Al-Mansur’s restorations",
+    "ru": "Реставрации аль-Мансура"
+   },
+   "text": {
+    "he": "הח׳ליף אל־מנצור מורה על שיקום מתחם הר הבית לאחר רעידת אדמה.",
+    "fr": "Le calife Al-Mansur ordonne des réparations sur l’esplanade après le séisme.",
+    "en": "Caliph Al-Mansur orders repairs on the Temple Mount after an earthquake.",
+    "ru": "Халиф аль-Мансур велит восстановить комплекс после землетрясения."
+   },
+   "src": {
+    "he": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "fr": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
+   },
+   "lat": 31.77861111,
+   "lon": 35.23472222,
+   "qid": "Q193163",
+   "from": "jerusalem3d/geo.json · temple_mount"
+  },
+  {
+   "id": "mahdi_779",
+   "year": 779,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "j3d:al_aqsa",
+   "title": {
+    "he": "שיקום אל־אקצא",
+    "fr": "Restauration d’Al-Aqsa",
+    "en": "Restoration of Al-Aqsa",
+    "ru": "Восстановление Аль-Аксы"
+   },
+   "text": {
+    "he": "אל־מהדי מורה על שיקום נזקי רעידת האדמה של 775.",
+    "fr": "Al-Mahdi ordonne de réparer les dégâts du séisme de 775.",
+    "en": "Al-Mahdi orders repairs to damage from the 775 earthquake.",
+    "ru": "Аль-Махди распоряжается устранить повреждения землетрясения 775 г."
+   },
+   "src": {
+    "he": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "fr": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
+   },
+   "lat": 31.77617,
+   "lon": 35.23583,
+   "qid": "Q12192963",
+   "from": "jerusalem3d/geo.json · al_aqsa"
+  },
+  {
+   "id": "mamun_831",
+   "year": 831,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "j3d:dome_of_the_rock",
+   "title": {
+    "he": "שיקום כיפת הסלע",
+    "fr": "Restauration du Dôme du Rocher",
+    "en": "Dome of the Rock restoration",
+    "ru": "Реставрация Купола Скалы"
+   },
+   "text": {
+    "he": "אל־מאמון מורה על שיקום כיפת הסלע.",
+    "fr": "Al-Mamun ordonne la restauration du Dôme du Rocher.",
+    "en": "Al-Mamun orders restoration of the Dome of the Rock.",
+    "ru": "Аль-Мамун велит восстановить Купол Скалы."
+   },
+   "src": {
+    "he": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "fr": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
+   },
+   "lat": 31.77805556,
+   "lon": 35.23527778,
+   "qid": "Q172077",
+   "from": "jerusalem3d/geo.json · dome_of_the_rock"
+  },
+  {
+   "id": "tulunid_877",
+   "year": 877,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "nt:jerusalem",
+   "title": {
+    "he": "השלטון הטולוני",
+    "fr": "Domination toulounide",
+    "en": "Tulunid rule",
+    "ru": "Власть Тулунидов"
+   },
+   "text": {
+    "he": "אחמד אבן טולון מחיל את שלטון מצרים על הארץ.",
+    "fr": "Ahmad ibn Tulun rattache la région à son pouvoir égyptien.",
+    "en": "Ahmad ibn Tulun brings the region under his Egyptian rule.",
+    "ru": "Ахмад ибн Тулун подчиняет регион своей египетской власти."
+   },
+   "src": {
+    "he": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "fr": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "en": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)",
+    "ru": "Discover Islamic Art / Museum With No Frontiers — Palestine timeline (islamicart.museumwnf.org)"
+   },
+   "lat": 31.77667,
+   "lon": 35.23417,
+   "qid": "Q213274",
+   "from": "nt/places.json · jerusalem"
+  },
+  {
+   "id": "fatimid_969",
+   "year": 969,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "nt:jerusalem",
+   "title": {
+    "he": "ראשית השלטון הפאטימי",
+    "fr": "Début du pouvoir fatimide",
+    "en": "Beginning of Fatimid rule",
+    "ru": "Начало власти Фатимидов"
+   },
+   "text": {
+    "he": "הפאטימים משתלטים על מצרים ובהמשך על הארץ וירושלים.",
+    "fr": "Les Fatimides prennent l’Égypte puis la région et Jérusalem.",
+    "en": "The Fatimids take Egypt and subsequently the region and Jerusalem.",
+    "ru": "Фатимиды захватывают Египет, затем регион и Иерусалим."
+   },
+   "src": {
+    "he": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "fr": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
+   },
+   "circa": true,
+   "lat": 31.77667,
+   "lon": 35.23417,
+   "qid": "Q213274",
+   "from": "nt/places.json · jerusalem"
+  },
+  {
    "id": "hakim_1009",
    "year": 1009,
    "era": "early_islamic",
@@ -2270,6 +2950,64 @@
     "fr": "« Sortie 18, Jérusalem byzantine — églises » (Drive du cours)",
     "en": "“Tour 18, Byzantine Jerusalem — churches” (course Drive)",
     "ru": "«Экскурсия 18, византийский Иерусалим — церкви» (диск курса)"
+   },
+   "lat": 31.77844444,
+   "lon": 35.22975,
+   "qid": "Q187702",
+   "from": "jerusalem3d/geo.json · holy_sepulchre"
+  },
+  {
+   "id": "zahir_1021",
+   "year": 1021,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "j3d:dome_of_the_rock",
+   "title": {
+    "he": "שיקום כיפת הסלע",
+    "fr": "Rénovation du Dôme du Rocher",
+    "en": "Dome of the Rock renovation",
+    "ru": "Обновление Купола Скалы"
+   },
+   "text": {
+    "he": "הח׳ליף אל־ט׳אהר מחדש את כיפת הסלע.",
+    "fr": "Le calife Al-Zahir fait rénover le Dôme du Rocher.",
+    "en": "Caliph Al-Zahir renovates the Dome of the Rock.",
+    "ru": "Халиф аз-Захир обновляет Купол Скалы."
+   },
+   "src": {
+    "he": "Timeline of Jerusalem — Fatimid and Seljuk rule (Wikipedia)",
+    "fr": "Timeline of Jerusalem — Fatimid and Seljuk rule (Wikipedia)",
+    "en": "Timeline of Jerusalem — Fatimid and Seljuk rule (Wikipedia)",
+    "ru": "Timeline of Jerusalem — Fatimid and Seljuk rule (Wikipedia)"
+   },
+   "lat": 31.77805556,
+   "lon": 35.23527778,
+   "qid": "Q172077",
+   "from": "jerusalem3d/geo.json · dome_of_the_rock"
+  },
+  {
+   "id": "sepulchre_1048",
+   "year": 1048,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "j3d:holy_sepulchre",
+   "title": {
+    "he": "שיקום כנסיית הקבר",
+    "fr": "Reconstruction du Saint-Sépulcre",
+    "en": "Reconstruction of Holy Sepulchre",
+    "ru": "Восстановление храма Гроба Господня"
+   },
+   "text": {
+    "he": "הקיסר קונסטנטינוס התשיעי משלים את שיקום הכנסייה שנהרסה ב־1009.",
+    "fr": "L’empereur Constantin IX fait reconstruire l’église détruite en 1009.",
+    "en": "Emperor Constantine IX rebuilds the church destroyed in 1009.",
+    "ru": "Император Константин IX восстанавливает церковь, разрушенную в 1009 г."
+   },
+   "src": {
+    "he": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
+    "fr": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
+    "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
+    "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
    },
    "lat": 31.77844444,
    "lon": 35.22975,
@@ -2312,6 +3050,151 @@
    "from": "jerusalem3d/geo.json · muristan"
   },
   {
+   "id": "atsiz_1073",
+   "year": 1073,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "nt:jerusalem",
+   "title": {
+    "he": "אתסיז כובש את ירושלים",
+    "fr": "Atsiz prend Jérusalem",
+    "en": "Atsiz captures Jerusalem",
+    "ru": "Атсыз захватывает Иерусалим"
+   },
+   "text": {
+    "he": "האמיר הטורקמני אתסיז כובש את ירושלים, שהייתה תחת שלטון פאטימי.",
+    "fr": "L’émir turcoman Atsiz prend Jérusalem aux Fatimides.",
+    "en": "Turcoman emir Atsiz takes Jerusalem from the Fatimids.",
+    "ru": "Туркменский эмир Атсыз захватывает Иерусалим у Фатимидов."
+   },
+   "src": {
+    "he": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "fr": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
+   },
+   "lat": 31.77667,
+   "lon": 35.23417,
+   "qid": "Q213274",
+   "from": "nt/places.json · jerusalem"
+  },
+  {
+   "id": "jerusalem_revolt_1077",
+   "year": 1077,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "nt:jerusalem",
+   "title": {
+    "he": "מרד בירושלים",
+    "fr": "Révolte à Jérusalem",
+    "en": "Revolt in Jerusalem",
+    "ru": "Восстание в Иерусалиме"
+   },
+   "text": {
+    "he": "העיר מורדת בשלטון אתסיז; הוא מחזיר לעצמו את השליטה.",
+    "fr": "La ville se révolte contre Atsiz, qui rétablit sa domination.",
+    "en": "The city revolts against Atsiz, who restores his control.",
+    "ru": "Город восстаёт против Атсыза, который восстанавливает контроль."
+   },
+   "src": {
+    "he": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "fr": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
+   },
+   "lat": 31.77667,
+   "lon": 35.23417,
+   "qid": "Q213274",
+   "from": "nt/places.json · jerusalem"
+  },
+  {
+   "id": "tutush_1079",
+   "year": 1079,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "nt:jerusalem",
+   "title": {
+    "he": "תותוש מחליף את שלטון אתסיז",
+    "fr": "Tutush succède à Atsiz",
+    "en": "Tutush replaces Atsiz",
+    "ru": "Тутуш сменяет Атсыза"
+   },
+   "text": {
+    "he": "עם נפילת אתסיז, תותוש מחזק את השלטון הסלג׳וקי באזור.",
+    "fr": "Après la chute d’Atsiz, Tutush consolide la domination seldjoukide dans la région.",
+    "en": "After Atsiz falls, Tutush consolidates Seljuk control of the region.",
+    "ru": "После падения Атсыза Тутуш укрепляет сельджукскую власть в регионе."
+   },
+   "src": {
+    "he": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "fr": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
+   },
+   "lat": 31.77667,
+   "lon": 35.23417,
+   "qid": "Q213274",
+   "from": "nt/places.json · jerusalem"
+  },
+  {
+   "id": "artuq_1091",
+   "year": 1091,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "nt:jerusalem",
+   "title": {
+    "he": "מות ארתוק",
+    "fr": "Mort d’Artuq",
+    "en": "Death of Artuq",
+    "ru": "Смерть Артука"
+   },
+   "text": {
+    "he": "מושל ירושלים ארתוק מת ובניו יורשים אותו.",
+    "fr": "Artuq, gouverneur de Jérusalem, meurt et ses fils lui succèdent.",
+    "en": "Artuq, governor of Jerusalem, dies and his sons succeed him.",
+    "ru": "Артук, правитель Иерусалима, умирает; ему наследуют сыновья."
+   },
+   "src": {
+    "he": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "fr": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
+   },
+   "lat": 31.77667,
+   "lon": 35.23417,
+   "qid": "Q213274",
+   "from": "nt/places.json · jerusalem"
+  },
+  {
+   "id": "fatimid_return_1098",
+   "year": 1098,
+   "era": "early_islamic",
+   "kind": "fact",
+   "at": "nt:jerusalem",
+   "title": {
+    "he": "הפאטימים שבים לירושלים",
+    "fr": "Retour des Fatimides",
+    "en": "Fatimid return",
+    "ru": "Возвращение Фатимидов"
+   },
+   "text": {
+    "he": "הפאטימים משיבים לעצמם את ירושלים כשנה לפני הכיבוש הצלבני.",
+    "fr": "Les Fatimides reprennent Jérusalem environ un an avant la prise par les croisés.",
+    "en": "The Fatimids regain Jerusalem about a year before the Crusaders take it.",
+    "ru": "Фатимиды возвращают Иерусалим примерно за год до его захвата крестоносцами."
+   },
+   "src": {
+    "he": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "fr": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "en": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)",
+    "ru": "History of Jerusalem during the Early Muslim period — Fatimids and Seljuks (Wikipedia)"
+   },
+   "lat": 31.77667,
+   "lon": 35.23417,
+   "qid": "Q213274",
+   "from": "nt/places.json · jerusalem"
+  },
+  {
    "id": "crusaders_jerusalem",
    "year": 1099,
    "era": "crusader",
@@ -2347,6 +3230,93 @@
    "lon": 35.23375,
    "qid": "Q1484405",
    "from": "jerusalem3d/geo.json · herods_gate"
+  },
+  {
+   "id": "baldwin_1100",
+   "year": 1100,
+   "era": "crusader",
+   "kind": "fact",
+   "at": "nt:bethlehem",
+   "title": {
+    "he": "הכתרת בלדווין הראשון",
+    "fr": "Couronnement de Baudouin Ier",
+    "en": "Coronation of Baldwin I",
+    "ru": "Коронация Балдуина I"
+   },
+   "text": {
+    "he": "בלדווין הראשון מוכתר למלך ירושלים בבית לחם.",
+    "fr": "Baudouin Ier est couronné roi de Jérusalem à Bethléem.",
+    "en": "Baldwin I is crowned king of Jerusalem in Bethlehem.",
+    "ru": "Балдуин I коронован королём Иерусалима в Вифлееме."
+   },
+   "src": {
+    "he": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
+    "fr": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
+    "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
+    "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
+   },
+   "lat": 31.70306,
+   "lon": 35.19556,
+   "qid": "Q5776",
+   "from": "nt/places.json · bethlehem"
+  },
+  {
+   "id": "hospital_recognition",
+   "year": 1113,
+   "era": "crusader",
+   "kind": "fact",
+   "at": "j3d:muristan",
+   "title": {
+    "he": "הכרה במסדר ההוספיטלרים",
+    "fr": "Reconnaissance des Hospitaliers",
+    "en": "Recognition of the Hospitallers",
+    "ru": "Признание госпитальеров"
+   },
+   "text": {
+    "he": "האפיפיור מכיר רשמית במסדר שמקורו בבית החולים בירושלים.",
+    "fr": "Le pape reconnaît officiellement l’ordre issu de l’hôpital de Jérusalem.",
+    "en": "The pope formally recognizes the order originating in Jerusalem’s hospital.",
+    "ru": "Папа официально признаёт орден, возникший при госпитале Иерусалима."
+   },
+   "src": {
+    "he": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
+    "fr": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
+    "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
+    "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
+   },
+   "lat": 31.7775,
+   "lon": 35.22972222,
+   "qid": "Q1936208",
+   "from": "jerusalem3d/geo.json · muristan"
+  },
+  {
+   "id": "sepulchre_1149",
+   "year": 1149,
+   "era": "crusader",
+   "kind": "fact",
+   "at": "j3d:holy_sepulchre",
+   "title": {
+    "he": "חנוכת כנסיית הקבר הצלבנית",
+    "fr": "Consécration du Saint-Sépulcre croisé",
+    "en": "Dedication of Crusader Holy Sepulchre",
+    "ru": "Освящение храма крестоносцев"
+   },
+   "text": {
+    "he": "הצלבנים חונכים מחדש את כנסיית הקבר לאחר עבודות הבנייה.",
+    "fr": "Les croisés consacrent à nouveau le Saint-Sépulcre après les travaux.",
+    "en": "The Crusaders rededicate the Holy Sepulchre after rebuilding.",
+    "ru": "Крестоносцы вновь освящают храм Гроба Господня после перестройки."
+   },
+   "src": {
+    "he": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
+    "fr": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
+    "en": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary",
+    "ru": "Adrian J. Boas, Jerusalem in the Time of the Crusades (2001), chronological summary"
+   },
+   "lat": 31.77844444,
+   "lon": 35.22975,
+   "qid": "Q187702",
+   "from": "jerusalem3d/geo.json · holy_sepulchre"
   },
   {
    "id": "belvoir_1168",
@@ -2458,6 +3428,35 @@
    "from": "sites3d/apollonia/geo.json · apollonia"
   },
   {
+   "id": "jaffa_treaty",
+   "year": 1192,
+   "era": "mamluk",
+   "kind": "fact",
+   "at": "nt:joppa",
+   "title": {
+    "he": "חוזה יפו",
+    "fr": "Traité de Jaffa",
+    "en": "Treaty of Jaffa",
+    "ru": "Яффский договор"
+   },
+   "text": {
+    "he": "ריצ׳רד לב הארי וצלאח א־דין מסכימים על שביתת נשק וזכות עלייה לרגל.",
+    "fr": "Richard Cœur de Lion et Saladin concluent une trêve permettant les pèlerinages.",
+    "en": "Richard the Lionheart and Saladin agree a truce permitting pilgrimages.",
+    "ru": "Ричард Львиное Сердце и Саладин заключают перемирие, разрешающее паломничества."
+   },
+   "src": {
+    "he": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "fr": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
+   },
+   "lat": 32.05222,
+   "lon": 34.75306,
+   "qid": "Q180294",
+   "from": "nt/places.json · joppa"
+  },
+  {
    "id": "atlit_built",
    "year": 1218,
    "era": "crusader",
@@ -2491,6 +3490,35 @@
    "lon": 34.94266,
    "qid": "Q757398",
    "from": "places.json · סיור 08 · עתלית"
+  },
+  {
+   "id": "jerusalem_walls_1219",
+   "year": 1219,
+   "era": "mamluk",
+   "kind": "fact",
+   "at": "j3d:damascus_gate",
+   "title": {
+    "he": "הריסת ביצורי ירושלים",
+    "fr": "Démantèlement des remparts",
+    "en": "Dismantling Jerusalem’s walls",
+    "ru": "Снос стен Иерусалима"
+   },
+   "text": {
+    "he": "אל־מועט׳ם עיסא מורה להרוס את ביצורי ירושלים.",
+    "fr": "Al-Muazzam Isa ordonne le démantèlement des fortifications de Jérusalem.",
+    "en": "Al-Muazzam Isa orders Jerusalem’s fortifications dismantled.",
+    "ru": "Аль-Муаззам Иса приказывает разобрать укрепления Иерусалима."
+   },
+   "src": {
+    "he": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "fr": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
+   },
+   "lat": 31.781639,
+   "lon": 35.2305,
+   "qid": "Q947597",
+   "from": "jerusalem3d/geo.json · damascus_gate"
   },
   {
    "id": "nimrod_built",
@@ -2528,6 +3556,93 @@
    "lon": 35.714722222222,
    "qid": "Q1404704",
    "from": "sites3d/nimrod/geo.json · nimrod"
+  },
+  {
+   "id": "frederick_treaty_1229",
+   "year": 1229,
+   "era": "mamluk",
+   "kind": "fact",
+   "at": "j3d:holy_sepulchre",
+   "title": {
+    "he": "הסכם פרידריך השני",
+    "fr": "Accord de Frédéric II",
+    "en": "Frederick II’s treaty",
+    "ru": "Договор Фридриха II"
+   },
+   "text": {
+    "he": "אל־כאמל מוסר את ירושלים לצלבנים בהסכם, למעט מתחם הר הבית.",
+    "fr": "Al-Kamil restitue Jérusalem aux croisés par traité, sauf l’esplanade du Temple.",
+    "en": "Al-Kamil returns Jerusalem to the Crusaders by treaty, excluding the Temple Mount.",
+    "ru": "Аль-Камиль возвращает Иерусалим крестоносцам по договору, кроме Храмовой горы."
+   },
+   "src": {
+    "he": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "fr": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
+   },
+   "lat": 31.77844444,
+   "lon": 35.22975,
+   "qid": "Q187702",
+   "from": "jerusalem3d/geo.json · holy_sepulchre"
+  },
+  {
+   "id": "louis_1250",
+   "year": 1250,
+   "era": "crusader",
+   "kind": "fact",
+   "at": "nt:ptolemais",
+   "title": {
+    "he": "לואי התשיעי בעכו",
+    "fr": "Louis IX à Acre",
+    "en": "Louis IX in Acre",
+    "ru": "Людовик IX в Акко"
+   },
+   "text": {
+    "he": "לאחר שחרורו במצרים לואי התשיעי מגיע לעכו ומשקם את ביצורי הממלכה.",
+    "fr": "Après sa libération en Égypte, Louis IX arrive à Acre et renforce les fortifications du royaume.",
+    "en": "After release in Egypt, Louis IX arrives in Acre and strengthens the kingdom’s defenses.",
+    "ru": "После освобождения в Египте Людовик IX прибывает в Акко и укрепляет оборону королевства."
+   },
+   "src": {
+    "he": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "fr": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
+   },
+   "lat": 32.9281,
+   "lon": 35.08437,
+   "qid": "Q126084",
+   "from": "nt/places.json · ptolemais"
+  },
+  {
+   "id": "saint_sabas_1256",
+   "year": 1256,
+   "era": "crusader",
+   "kind": "fact",
+   "at": "nt:ptolemais",
+   "title": {
+    "he": "מלחמת סן סבה",
+    "fr": "Guerre de Saint-Sabas",
+    "en": "War of Saint Sabas",
+    "ru": "Война Святого Саввы"
+   },
+   "text": {
+    "he": "סכסוך בין ונציה לג׳נובה בעכו מחליש את הממלכה הצלבנית.",
+    "fr": "Le conflit entre Venise et Gênes à Acre affaiblit le royaume croisé.",
+    "en": "Conflict between Venice and Genoa in Acre weakens the Crusader kingdom.",
+    "ru": "Конфликт Венеции и Генуи в Акко ослабляет королевство крестоносцев."
+   },
+   "src": {
+    "he": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "fr": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
+   },
+   "lat": 32.9281,
+   "lon": 35.08437,
+   "qid": "Q126084",
+   "from": "nt/places.json · ptolemais"
   },
   {
    "id": "ain_jalut",
@@ -2673,6 +3788,95 @@
    "lon": 34.94266,
    "qid": "Q757398",
    "from": "places.json · סיור 08 · עתלית"
+  },
+  {
+   "id": "acre_falls_1291",
+   "year": 1291,
+   "era": "mamluk",
+   "kind": "fact",
+   "at": "nt:ptolemais",
+   "title": {
+    "he": "כיבוש עכו בידי הממלוכים",
+    "fr": "Prise d’Acre par les Mamelouks",
+    "en": "Mamluk capture of Acre",
+    "ru": "Взятие Акко мамлюками"
+   },
+   "text": {
+    "he": "אל־אשרף ח׳ליל כובש את עכו ומביא לקץ הממלכה הצלבנית השנייה.",
+    "fr": "Al-Ashraf Khalil prend Acre, mettant fin au second royaume croisé.",
+    "en": "Al-Ashraf Khalil takes Acre, ending the second Crusader kingdom.",
+    "ru": "Аль-Ашраф Халиль захватывает Акко, положив конец второму королевству крестоносцев."
+   },
+   "src": {
+    "he": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "fr": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
+   },
+   "lat": 32.9281,
+   "lon": 35.08437,
+   "qid": "Q126084",
+   "from": "nt/places.json · ptolemais"
+  },
+  {
+   "id": "tankiziyya_1328",
+   "year": 1328,
+   "era": "mamluk",
+   "kind": "fact",
+   "at": "j3d:western_wall",
+   "title": {
+    "he": "מדרסת התנכזיה",
+    "fr": "Madrasa al-Tankiziyya",
+    "en": "Al-Tankiziyya madrasa",
+    "ru": "Медресе ат-Танкизия"
+   },
+   "text": {
+    "he": "מדרסת התנכזיה נשלמת ב־1328–1329 ליד שער השלשלת.",
+    "fr": "La madrasa est achevée en 1328–1329 près de la porte de la Chaîne ; repère de quartier.",
+    "en": "The madrasa is completed in 1328–1329 near the Chain Gate; neighborhood marker.",
+    "ru": "Медресе завершено в 1328–1329 гг. у Ворот Цепи; метка района."
+   },
+   "src": {
+    "he": "Archnet — Madrasa al-Tankiziyya, site 1792",
+    "fr": "Archnet — Madrasa al-Tankiziyya, site 1792",
+    "en": "Archnet — Madrasa al-Tankiziyya, site 1792",
+    "ru": "Archnet — Madrasa al-Tankiziyya, site 1792"
+   },
+   "circa": true,
+   "lat": 31.77694722,
+   "lon": 35.23425,
+   "qid": "Q134821",
+   "from": "jerusalem3d/geo.json · western_wall"
+  },
+  {
+   "id": "ottoman_transition",
+   "year": 1516,
+   "era": "mamluk",
+   "kind": "fact",
+   "at": "nt:jerusalem",
+   "title": {
+    "he": "סוף השלטון הממלוכי",
+    "fr": "Fin de la domination mamelouke",
+    "en": "End of Mamluk rule",
+    "ru": "Конец власти мамлюков"
+   },
+   "text": {
+    "he": "בעקבות הניצחון העות׳מאני בסוריה, הארץ עוברת לשלטון עות׳מאני ב־1516–1517.",
+    "fr": "Après la victoire ottomane en Syrie, le pays passe sous domination ottomane en 1516–1517.",
+    "en": "After Ottoman victory in Syria, the region passes under Ottoman rule in 1516–1517.",
+    "ru": "После османской победы в Сирии регион переходит под османскую власть в 1516–1517 гг."
+   },
+   "src": {
+    "he": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "fr": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "en": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)",
+    "ru": "טבלאות מסעי הצלב וקרבות – ימי הביניים (Google Drive, 26.12.2026)"
+   },
+   "circa": true,
+   "lat": 31.77667,
+   "lon": 35.23417,
+   "qid": "Q213274",
+   "from": "nt/places.json · jerusalem"
   },
   {
    "id": "suleiman_walls",
@@ -2971,6 +4175,64 @@
    "lon": 35.57833,
    "qid": "Q2094886",
    "from": "places.json · סיור 20 · תל חי"
+  },
+  {
+   "id": "mandate_1922",
+   "year": 1922,
+   "era": "mandate",
+   "kind": "fact",
+   "at": "nt:jerusalem",
+   "title": {
+    "he": "אישור המנדט הבריטי",
+    "fr": "Approbation du Mandat britannique",
+    "en": "Approval of the British Mandate",
+    "ru": "Утверждение британского мандата"
+   },
+   "text": {
+    "he": "חבר הלאומים מאשר את המנדט; הוא נכנס לתוקף ב־1923. ירושלים היא המרכז המנהלי.",
+    "fr": "La SDN approuve le mandat, entré en vigueur en 1923. Jérusalem en est le centre administratif.",
+    "en": "The League of Nations approves the Mandate, effective in 1923. Jerusalem is its administrative center.",
+    "ru": "Лига Наций утверждает мандат, вступивший в силу в 1923 г. Иерусалим — административный центр."
+   },
+   "src": {
+    "he": "League of Nations, Mandate for Palestine (1922); UN A/78/968/Add.1",
+    "fr": "League of Nations, Mandate for Palestine (1922); UN A/78/968/Add.1",
+    "en": "League of Nations, Mandate for Palestine (1922); UN A/78/968/Add.1",
+    "ru": "League of Nations, Mandate for Palestine (1922); UN A/78/968/Add.1"
+   },
+   "lat": 31.77667,
+   "lon": 35.23417,
+   "qid": "Q213274",
+   "from": "nt/places.json · jerusalem"
+  },
+  {
+   "id": "arab_revolt_1936",
+   "year": 1936,
+   "era": "mandate",
+   "kind": "fact",
+   "at": "nt:joppa",
+   "title": {
+    "he": "ראשית המרד הערבי",
+    "fr": "Début de la révolte arabe",
+    "en": "Start of the Arab revolt",
+    "ru": "Начало арабского восстания"
+   },
+   "text": {
+    "he": "שביתה כללית ומרד מתפתחים נגד השלטון הבריטי; יפו היא מוקד מרכזי.",
+    "fr": "Une grève générale et une révolte se développent contre le pouvoir britannique ; Jaffa est un foyer important.",
+    "en": "A general strike and revolt develop against British rule; Jaffa is a major center.",
+    "ru": "Всеобщая забастовка и восстание развиваются против британской власти; Яффа — важный центр."
+   },
+   "src": {
+    "he": "PalQuest — The 1936–39 Great Arab Revolt",
+    "fr": "PalQuest — The 1936–39 Great Arab Revolt",
+    "en": "PalQuest — The 1936–39 Great Arab Revolt",
+    "ru": "PalQuest — The 1936–39 Great Arab Revolt"
+   },
+   "lat": 32.05222,
+   "lon": 34.75306,
+   "qid": "Q180294",
+   "from": "nt/places.json · joppa"
   },
   {
    "id": "dead_sea_scrolls",

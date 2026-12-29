@@ -30,14 +30,14 @@ const QK = '<svg class="qk" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7
 const bigOf = era => Math.max(0, BIG.findIndex(b => b.eras.includes(era)));
 // « אסלאם וצלבנים » découpé par dynastie, d'après le tableau du cours (שיעור 32–33, ד״ר אייל מירון)
 const SUBS = [
-  { k: 'conquest', era: 'early_islamic', to: 661, y: '638–661', he: 'הכיבוש המוסלמי', fr: 'Conquête musulmane', en: 'Muslim conquest', ru: 'Мусульманское завоевание' },
+  { k: 'conquest', era: 'early_islamic', to: 661, y: '634–661', he: 'הכיבוש המוסלמי', fr: 'Conquête musulmane', en: 'Muslim conquest', ru: 'Мусульманское завоевание' },
   { k: 'umayyad', era: 'early_islamic', to: 750, y: '661–750', cap: { he: 'דמשק', fr: 'Damas', en: 'Damascus', ru: 'Дамаск' }, he: 'אומיים', fr: 'Omeyyades', en: 'Umayyads', ru: 'Омейяды' },
   { k: 'abbasid', era: 'early_islamic', to: 969, y: '750–969', cap: { he: 'בגדד', fr: 'Bagdad', en: 'Baghdad', ru: 'Багдад' }, he: 'עבאסים', fr: 'Abbassides', en: 'Abbasids', ru: 'Аббасиды' },
   { k: 'fatimid', era: 'early_islamic', to: 1071, y: '969–1071', cap: { he: 'קהיר', fr: 'Le Caire', en: 'Cairo', ru: 'Каир' }, he: 'פאטימים', fr: 'Fatimides', en: 'Fatimids', ru: 'Фатимиды' },
   { k: 'seljuk', era: 'early_islamic', to: 1099, y: '1071–1098', cap: { he: 'איספהאן', fr: 'Ispahan', en: 'Isfahan', ru: 'Исфахан' }, he: 'סלג׳וקים', fr: 'Seldjoukides', en: 'Seljuks', ru: 'Сельджуки' },
   { k: 'crusader1', era: 'crusader', to: 1187, y: '1099–1187', cap: { he: 'ירושלים', fr: 'Jérusalem', en: 'Jerusalem', ru: 'Иерусалим' }, he: 'צלבנים I', fr: 'Croisés I', en: 'Crusaders I', ru: 'Крестоносцы I' },
   { k: 'ayyubid', era: 'mamluk', to: 1260, y: '1187–1260', cap: { he: 'קהיר', fr: 'Le Caire', en: 'Cairo', ru: 'Каир' }, he: 'איובים', fr: 'Ayyoubides', en: 'Ayyubids', ru: 'Айюбиды' },
-  { k: 'crusader2', era: 'crusader', to: 1292, y: '1192–1291', cap: { he: 'עכו', fr: 'Acre', en: 'Acre', ru: 'Акко' }, he: 'צלבנים II', fr: 'Croisés II', en: 'Crusaders II', ru: 'Крестоносцы II' },
+  { k: 'crusader2', era: 'crusader', to: 1292, y: '1191–1291', cap: { he: 'עכו', fr: 'Acre', en: 'Acre', ru: 'Акко' }, he: 'צלבנים II', fr: 'Croisés II', en: 'Crusaders II', ru: 'Крестоносцы II' },
   { k: 'mamluk', era: 'mamluk', to: 1518, y: '1260–1516/17', cap: { he: 'קהיר', fr: 'Le Caire', en: 'Cairo', ru: 'Каир' }, he: 'ממלוכים', fr: 'Mamelouks', en: 'Mamluks', ru: 'Мамлюки' }];
 const subOf = e => (SUBS.find(x => x.era === e.era && e.year < x.to) || SUBS.filter(x => x.era === e.era).pop()).k;
 const keyOf = e => bigOf(e.era) === 3 ? subOf(e) : e.era;
@@ -149,7 +149,9 @@ async function start() {
 
   const layer = Lf.layerGroup().addTo(map);
   let cur = -1, selEra = keyOf(E[0]), battleOnly = false, quakeOnly = false;
-  const vis = i => (!battleOnly || E[i].battle) && (!quakeOnly || E[i].quake);
+  const secondaryActive = () => cur >= 0 && E[cur].timelineSecondary;
+  const vis = i => (!battleOnly || E[i].battle) && (!quakeOnly || E[i].quake) &&
+    (battleOnly || quakeOnly || (secondaryActive() ? E[i].id !== 'scythopolis_founded' : !E[i].timelineSecondary));
   // les 3 étages : grande ère → époque → événements de l'époque
   function levels(swap) {
     const bi = keyBig(selEra), eras = bi === 3 ? SUBS.map(x => x.k) : BIG[bi].eras.filter(k => E.some(e => e.era === k));
@@ -166,8 +168,9 @@ async function start() {
   $('itlBig').addEventListener('click', ev => { const b = ev.target.closest('[data-b]'); if (!b) return; const first = E.find(e => bigOf(e.era) === +b.dataset.b), k = first && keyOf(first); if (k && k !== selEra) { selEra = k; levels(true); } });
   $('itlPer').addEventListener('click', ev => { const b = ev.target.closest('[data-e]'); if (b && b.dataset.e !== selEra) { selEra = b.dataset.e; levels(); } });
   function select(i, fly = true) {
-    if (i < 0 || i >= E.length) return; cur = i; const e = E[i], p = eraColor(e.era);
+    if (i < 0 || i >= E.length) return; const hadSecondary = secondaryActive(); cur = i; const e = E[i], p = eraColor(e.era);
     if (keyOf(e) !== selEra) { const sw = bigOf(e.era) !== keyBig(selEra); selEra = keyOf(e); levels(sw); }
+    else if (hadSecondary !== secondaryActive()) levels();
     strip.querySelectorAll('.ev').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
     const btn = strip.querySelector(`[data-i="${i}"]`); if (btn) btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     layer.clearLayers();

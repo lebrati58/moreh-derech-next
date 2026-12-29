@@ -6,6 +6,18 @@
    "lon": 34.25861,
    "qid": null,
    "from": "Wikipédia · Rafah (31°16′21″N 34°15′31″E)"
+  },
+  "hazor": {
+   "lat": 33.01638888888889,
+   "lon": 35.56583333333333,
+   "qid": null,
+   "from": "UNESCO World Heritage Centre — Biblical Tels, map ID 1108-002"
+  },
+  "ramla": {
+   "lat": 31.927500000000002,
+   "lon": 34.862500000000004,
+   "qid": "Q221447",
+   "from": "Wikidata Q221447 — coordinate location"
   }
  }
 }

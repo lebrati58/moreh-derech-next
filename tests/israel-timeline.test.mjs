@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { build } from '../tools/build-israel-timeline.mjs';
+const data = JSON.parse(readFileSync(new URL('../public/israel-timeline.json',import.meta.url),'utf8'));
+const js = readFileSync(new URL('../public/israel-timeline.js',import.meta.url),'utf8');
+const keyOf = new Function(js.slice(js.indexOf('const BIG ='),js.indexOf('const keyBig ='))+'\nreturn keyOf;')();
+const periods=['canaanite','iron','persian','hellenistic','hasmonean','herodian','roman','byzantine','conquest','umayyad','abbasid','fatimid','seljuk','crusader1','ayyubid','crusader2','mamluk','ottoman','mandate','israel'];
+test('all 20 timeline periods have 5–15 visible events and at least 5 distinct years',()=>{
+  for(const p of periods){const ev=data.events.filter(e=>keyOf(e)===p&&!e.timelineSecondary);
+    assert.ok(ev.length>=5&&ev.length<=15,p+': '+ev.length);
+    assert.ok(new Set(ev.map(e=>e.year)).size>=5,p+': distinct years');
+  }
+  assert.deepEqual(new Set(data.events.map(keyOf)),new Set(periods));
+});
+test('generated data matches source and all event locations and translations are valid',()=>{
+  assert.deepEqual(data,build());
+  assert.equal(new Set(data.events.map(e=>e.id)).size,data.events.length);
+  data.events.forEach(e=>{assert.ok(Number.isFinite(e.lat)&&Number.isFinite(e.lon),e.id);
+    for(const l of ['he','fr','en','ru']){assert.ok(e.title[l],e.id+' title '+l);assert.ok(e.text[l],e.id+' text '+l);}
+  });
+});
