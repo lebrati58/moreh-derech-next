@@ -6,6 +6,12 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ---
 
+## 29 décembre 2026 · 🗺️ Carte 1880 : nouveau design (Claude) — branche `claude/map1880-design`
+- **Demande de Lionel** : le filtre 1880 n'était pas clair ; le refaire dans l'esprit du site d'origine (map1880.com).
+- **Fait** : un appui sur « מפת 1880 » affiche directement la vieille carte et ses lieux. Feuille blanche à trois hauteurs (titre, recherche, מקומות / סינון / אודות), curseur היום ⟷ 1880, points selon le nombre de citations, filtre par type de lieu, fiche avec citation en hébreu et texte original replié. Pendant ce mode, la frise, les filtres et les repères du site s'effacent ; ✕ remet tout. 4 langues (le russe manquait).
+- **Pas repris du site d'origine** : itinéraires des voyageurs, filtre par décennie, relief 3D.
+- Tests : `tests/map1880.test.mjs` et `tests/map1880-browser.mjs` (téléphone hébreu et français, ordinateur) verts, avec des données de test. 🟡 À vérifier en ligne avec les vraies données, et sur un vrai téléphone. Cache `sw.js` v234, `map1880.js?v=4`.
+
 ## 29 décembre 2026 · 🎯 Recherche dans les textes : mot exact de base (Claude) — branche `claude/recherche-mot-exact`
 - **Demande de Lionel** : la recherche doit trouver le mot exact d'office (ששך ne doit pas trouver יששכר), avec une petite case à cocher pour élargir.
 - **Fait** : תנ״ך, ברית חדשה et קוראן cherchent des mots entiers, lettre pour lettre (donc sans préfixes ni כתיב מלא / חסר). Case « גם בתוך מילים » (décochée par défaut) = ancienne recherche. Choix gardé sur le téléphone. Traduit en français.
