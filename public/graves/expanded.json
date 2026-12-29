@@ -1,0 +1,1374 @@
+{
+  "version": 1,
+  "method": "Curated additions; cemetery coordinates shared openly with exact-location caveat. Gregorian conversions assume daytime and are estimates. Biblical dates traditional except scripture. Existing base kept separately.",
+  "places": [
+    {
+      "id": "cur-ovadia",
+      "lat": 31.797,
+      "lon": 35.221,
+      "n": {
+        "he": "קבר הרב עובדיה יוסף",
+        "fr": "Tombe de Rav Ovadia Yossef",
+        "en": "Rav Ovadia Yossef"
+      },
+      "rel": "jewish",
+      "relBy": "source",
+      "src": "curated",
+      "at": "בית העלמין סנהדריה, ירושלים",
+      "atFr": "Cimetière Sanhedria, Jérusalem",
+      "person": {
+        "he": "הרב עובדיה יוסף",
+        "fr": "Rav Ovadia Yossef"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 3,
+        "m": "cheshvan",
+        "k": "h",
+        "he": "ג׳ בחשוון"
+      },
+      "description": {
+        "he": "הראשון לציון ופוסק הלכה ספרדי.",
+        "fr": "Ancien grand rabbin séfarade d’Israël et décisionnaire majeur."
+      },
+      "sources": [
+        "https://shulgo.com/tzaddik/ovadia-yosef",
+        "https://mapcarta.com/W55414052"
+      ],
+      "died": "2013-10-07"
+    },
+    {
+      "id": "cur-kaduri",
+      "lat": 31.79817,
+      "lon": 35.17882,
+      "n": {
+        "he": "קבר הרב יצחק כדורי",
+        "fr": "Tombe de Rav Yitshak Kadouri",
+        "en": "Rav Yitshak Kadouri"
+      },
+      "rel": "jewish",
+      "relBy": "source",
+      "src": "curated",
+      "at": "הר המנוחות, ירושלים",
+      "atFr": "Har HaMenouhot, Jérusalem",
+      "person": {
+        "he": "הרב יצחק כדורי",
+        "fr": "Rav Yitshak Kadouri"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 29,
+        "m": "tevet",
+        "k": "h",
+        "he": "כ״ט בטבת"
+      },
+      "description": {
+        "he": "מקובל מירושלים.",
+        "fr": "Kabbaliste de Jérusalem."
+      },
+      "sources": [
+        "https://hiloulots.com/rabbin/rav-kaduri/",
+        "https://en.wikipedia.org/wiki/Har_HaMenuchot"
+      ]
+    },
+    {
+      "id": "cur-hida",
+      "lat": 31.79817,
+      "lon": 35.17882,
+      "n": {
+        "he": "קבר החיד״א",
+        "fr": "Tombe de Rabbi Haïm Yossef David Azoulay (Hida)",
+        "en": "Rabbi Haïm Yossef David Azoulay (Hida)"
+      },
+      "rel": "jewish",
+      "relBy": "source",
+      "src": "curated",
+      "at": "הר המנוחות, ירושלים",
+      "atFr": "Har HaMenouhot, Jérusalem",
+      "person": {
+        "he": "החיד״א",
+        "fr": "Rabbi Haïm Yossef David Azoulay (Hida)"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 11,
+        "m": "adar",
+        "k": "h",
+        "he": "י״א באדר"
+      },
+      "description": {
+        "he": "פוסק, מקובל וביבליוגרף.",
+        "fr": "Érudit séfarade, kabbaliste et auteur du Birké Yossef."
+      },
+      "sources": [
+        "https://hiloulots.com/rabbin/hida/",
+        "https://en.wikipedia.org/wiki/Har_HaMenuchot"
+      ]
+    },
+    {
+      "id": "cur-karo",
+      "lat": 32.967,
+      "lon": 35.489,
+      "n": {
+        "he": "קבר רבי יוסף קארו",
+        "fr": "Tombe de Rabbi Yossef Karo",
+        "en": "Rabbi Yossef Karo"
+      },
+      "rel": "jewish",
+      "relBy": "source",
+      "src": "curated",
+      "at": "בית העלמין העתיק בצפת",
+      "atFr": "Ancien cimetière de Safed",
+      "person": {
+        "he": "רבי יוסף קארו",
+        "fr": "Rabbi Yossef Karo"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 13,
+        "m": "nisan",
+        "k": "h",
+        "he": "י״ג בניסן"
+      },
+      "description": {
+        "he": "מחבר השולחן ערוך.",
+        "fr": "Auteur du Choulhan Aroukh."
+      },
+      "sources": [
+        "https://hiloulots.com/rabbin/rabbi-yossef-karo/",
+        "https://en.wikipedia.org/wiki/Old_Jewish_Cemetery,_Safed"
+      ]
+    },
+    {
+      "id": "cur-rachash",
+      "lat": 31.77384,
+      "lon": 35.24307,
+      "n": {
+        "he": "קבר רבי שלום שרעבי",
+        "fr": "Tombe de Rabbi Chalom Charabi (Rachach)",
+        "en": "Rabbi Chalom Charabi (Rachach)"
+      },
+      "rel": "jewish",
+      "relBy": "source",
+      "src": "curated",
+      "at": "בית העלמין הר הזיתים, ירושלים",
+      "atFr": "Cimetière du mont des Oliviers, Jérusalem",
+      "person": {
+        "he": "רבי שלום שרעבי",
+        "fr": "Rabbi Chalom Charabi (Rachach)"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 10,
+        "m": "shevat",
+        "k": "h",
+        "he": "י׳ בשבט"
+      },
+      "description": {
+        "he": "ראש ישיבת המקובלים בית אל.",
+        "fr": "Maître kabbaliste de la yeshiva Beit El."
+      },
+      "sources": [
+        "https://hiloulots.com/rabbin/rachach-charabi/",
+        "https://en.wikipedia.org/wiki/Mount_of_Olives_Jewish_Cemetery"
+      ]
+    },
+    {
+      "id": "cur-or-hahaim",
+      "lat": 31.77384,
+      "lon": 35.24307,
+      "n": {
+        "he": "קבר רבי חיים בן עטר",
+        "fr": "Tombe de Rabbi Haïm ben Attar (Or HaHaïm)",
+        "en": "Rabbi Haïm ben Attar (Or HaHaïm)"
+      },
+      "rel": "jewish",
+      "relBy": "source",
+      "src": "curated",
+      "at": "בית העלמין הר הזיתים, ירושלים",
+      "atFr": "Cimetière du mont des Oliviers, Jérusalem",
+      "person": {
+        "he": "רבי חיים בן עטר",
+        "fr": "Rabbi Haïm ben Attar (Or HaHaïm)"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 15,
+        "m": "tamuz",
+        "k": "h",
+        "he": "ט״ו בתמוז"
+      },
+      "description": {
+        "he": "פרשן התורה ומקובל ממרוקו.",
+        "fr": "Commentateur de la Torah originaire du Maroc."
+      },
+      "sources": [
+        "https://hiloulots.com/rabbin/or-hahaim/",
+        "https://en.wikipedia.org/wiki/Mount_of_Olives_Jewish_Cemetery"
+      ]
+    },
+    {
+      "id": "cur-messas",
+      "lat": 31.79817,
+      "lon": 35.17882,
+      "n": {
+        "he": "קבר הרב שלום משאש",
+        "fr": "Tombe de Rav Chalom Messas",
+        "en": "Rav Chalom Messas"
+      },
+      "rel": "jewish",
+      "relBy": "source",
+      "src": "curated",
+      "at": "הר המנוחות, ירושלים",
+      "atFr": "Har HaMenouhot, Jérusalem",
+      "person": {
+        "he": "הרב שלום משאש",
+        "fr": "Rav Chalom Messas"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 10,
+        "m": "nisan",
+        "k": "h",
+        "he": "י׳ בניסן"
+      },
+      "description": {
+        "he": "רבה של ירושלים ולשעבר רבה הראשי של מרוקו.",
+        "fr": "Ancien grand rabbin du Maroc puis de Jérusalem."
+      },
+      "sources": [
+        "https://hiloulots.com/rabbin/rabbi-chalom-messas/",
+        "https://en.wikipedia.org/wiki/Har_HaMenuchot"
+      ]
+    },
+    {
+      "id": "cur-eliyahu",
+      "lat": 31.79817,
+      "lon": 35.17882,
+      "n": {
+        "he": "קבר הרב מרדכי אליהו",
+        "fr": "Tombe de Rav Mordekhaï Eliyahou",
+        "en": "Rav Mordekhaï Eliyahou"
+      },
+      "rel": "jewish",
+      "relBy": "source",
+      "src": "curated",
+      "at": "הר המנוחות, ירושלים",
+      "atFr": "Har HaMenouhot, Jérusalem",
+      "person": {
+        "he": "הרב מרדכי אליהו",
+        "fr": "Rav Mordekhaï Eliyahou"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 25,
+        "m": "sivan",
+        "k": "h",
+        "he": "כ״ה בסיוון"
+      },
+      "description": {
+        "he": "הראשון לציון.",
+        "fr": "Ancien grand rabbin séfarade d’Israël."
+      },
+      "sources": [
+        "https://hiloulots.com/rabbin/rav-mordekhai-eliyahou/",
+        "https://en.wikipedia.org/wiki/Har_HaMenuchot"
+      ]
+    },
+    {
+      "id": "cur-shalom-cohen",
+      "lat": 31.797,
+      "lon": 35.221,
+      "n": {
+        "he": "קבר הרב שלום כהן",
+        "fr": "Tombe de Rav Chalom Cohen",
+        "en": "Rav Chalom Cohen"
+      },
+      "rel": "jewish",
+      "relBy": "source",
+      "src": "curated",
+      "at": "בית העלמין סנהדריה, ירושלים",
+      "atFr": "Cimetière Sanhedria, Jérusalem",
+      "person": {
+        "he": "הרב שלום כהן",
+        "fr": "Rav Chalom Cohen"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 25,
+        "m": "av",
+        "k": "h",
+        "he": "כ״ה באב"
+      },
+      "description": {
+        "he": "ראש ישיבת פורת יוסף.",
+        "fr": "Rosh yeshiva de Porat Yossef."
+      },
+      "sources": [
+        "https://www.israelnationalnews.com/news/358528",
+        "https://mapcarta.com/W55414052"
+      ],
+      "died": "2022-08-22",
+      "dateBasis": "converted"
+    },
+    {
+      "id": "cur-rachel-poet",
+      "lat": 32.71945,
+      "lon": 35.57146,
+      "n": {
+        "he": "קבר רחל המשוררת",
+        "fr": "Tombe de Rachel Bluwstein",
+        "en": "Rachel Bluwstein"
+      },
+      "rel": "jewish",
+      "relBy": "source",
+      "src": "curated",
+      "at": "בית העלמין כנרת",
+      "atFr": "Cimetière de Kinneret",
+      "person": {
+        "he": "רחל המשוררת",
+        "fr": "Rachel Bluwstein"
+      },
+      "category": "israel",
+      "h": {
+        "d": 29,
+        "m": "nisan",
+        "k": "y",
+        "he": "כ״ט בניסן"
+      },
+      "description": {
+        "he": "משוררת עברית מחלוצות העלייה השנייה.",
+        "fr": "Poétesse hébraïque et pionnière."
+      },
+      "sources": [
+        "https://timelines.co.il/en/stories/rachel-the-poet",
+        "https://mapcarta.com/W76845699"
+      ],
+      "died": "1931-04-16",
+      "dateBasis": "converted"
+    },
+    {
+      "id": "cur-szenes",
+      "lat": 31.77416,
+      "lon": 35.18066,
+      "n": {
+        "he": "קבר חנה סנש",
+        "fr": "Tombe de Hannah Szenes",
+        "en": "Hannah Szenes"
+      },
+      "rel": "jewish",
+      "relBy": "source",
+      "src": "curated",
+      "at": "בית העלמין הצבאי הר הרצל, גוש א, חלקה 19, שורה 2, קבר 1",
+      "atFr": "Cimetière militaire du mont Herzl, zone A, carré 19, rangée 2, tombe 1",
+      "person": {
+        "he": "חנה סנש",
+        "fr": "Hannah Szenes"
+      },
+      "category": "israel",
+      "h": {
+        "d": 21,
+        "m": "cheshvan",
+        "k": "y",
+        "he": "כ״א בחשוון"
+      },
+      "description": {
+        "he": "משוררת וצנחנית יהודייה שנרצחה בהונגריה.",
+        "fr": "Poétesse et résistante juive, réinhumée au mont Herzl."
+      },
+      "sources": [
+        "https://www.izkor.gov.il/%D7%97%D7%A0%D7%94%20%D7%A1%D7%A0%D7%A9/en_d08e335eb03a4a651db0a501087cf898/",
+        "https://www.nli.org.il/en/archives/nnl_archive_al997009165988705171/NLI",
+        "https://mapcarta.com/12935238"
+      ],
+      "died": "1944-11-07",
+      "dateBasis": "documented"
+    },
+    {
+      "id": "cur-berl",
+      "lat": 32.71945,
+      "lon": 35.57146,
+      "n": {
+        "he": "קבר ברל כצנלסון",
+        "fr": "Tombe de Berl Katznelson",
+        "en": "Berl Katznelson"
+      },
+      "rel": "jewish",
+      "relBy": "source",
+      "src": "curated",
+      "at": "בית העלמין כנרת",
+      "atFr": "Cimetière de Kinneret",
+      "person": {
+        "he": "ברל כצנלסון",
+        "fr": "Berl Katznelson"
+      },
+      "category": "israel",
+      "h": {
+        "d": 23,
+        "m": "av",
+        "k": "y",
+        "he": "כ״ג באב"
+      },
+      "description": {
+        "he": "ממנהיגי תנועת העבודה בארץ ישראל.",
+        "fr": "Figure majeure du sionisme travailliste."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Berl_Katznelson",
+        "https://mapcarta.com/W76845699"
+      ],
+      "died": "1944-08-12",
+      "dateBasis": "converted"
+    }
+  ],
+  "anniversaries": [
+    {
+      "id": "ann-moshe",
+      "person": {
+        "he": "משה רבנו",
+        "fr": "Moïse"
+      },
+      "category": "bible",
+      "h": {
+        "d": 7,
+        "m": "adar",
+        "k": "h",
+        "he": "ז׳ באדר"
+      },
+      "description": {
+        "fr": "Prophète de l’Exode ; sépulture inconnue (Deutéronome 34:6).",
+        "he": "מנהיג יציאת מצרים; מקום הקבורה אינו ידוע."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/6797582/jewish/15-Facts-You-Should-Know-About-Moses-Passing.htm"
+      ],
+      "dateBasis": "tradition"
+    },
+    {
+      "id": "ann-aaron",
+      "person": {
+        "he": "אהרן הכהן",
+        "fr": "Aaron"
+      },
+      "category": "bible",
+      "h": {
+        "d": 1,
+        "m": "av",
+        "k": "h",
+        "he": "א׳ באב"
+      },
+      "description": {
+        "fr": "Premier grand prêtre ; date explicitement donnée dans Nombres 33:38.",
+        "he": "הכהן הגדול הראשון; התאריך מפורש בבמדבר לג, לח."
+      },
+      "sources": [
+        "https://www.chabad.org/calendar/view/day_cdo/aid/297585/jewish/Passing-of-Aaron.htm"
+      ],
+      "dateBasis": "scripture"
+    },
+    {
+      "id": "ann-miriam",
+      "person": {
+        "he": "מרים הנביאה",
+        "fr": "Miriam"
+      },
+      "category": "bible",
+      "h": {
+        "d": 10,
+        "m": "nisan",
+        "k": "h",
+        "he": "י׳ בניסן"
+      },
+      "description": {
+        "fr": "Prophétesse, sœur de Moïse et Aaron.",
+        "he": "נביאה, אחות משה ואהרן."
+      },
+      "sources": [
+        "https://www.chabad.org/calendar/view/day_cdo/aid/272464/jewish/Miriams-Passing.htm"
+      ],
+      "dateBasis": "tradition"
+    },
+    {
+      "id": "ann-ezra",
+      "person": {
+        "he": "עזרא הסופר",
+        "fr": "Ezra le Scribe"
+      },
+      "category": "bible",
+      "h": {
+        "d": 9,
+        "m": "tevet",
+        "k": "h",
+        "he": "ט׳ בטבת"
+      },
+      "description": {
+        "fr": "Figure du retour de l’exil de Babylone ; date traditionnelle.",
+        "he": "ממנהיגי שיבת ציון."
+      },
+      "sources": [
+        "https://www.chabad.org/calendar/view/day_cdo/aid/240749/jewish/Jewish-History.htm"
+      ],
+      "dateBasis": "tradition"
+    },
+    {
+      "id": "ann-methuselah",
+      "person": {
+        "he": "מתושלח",
+        "fr": "Mathusalem"
+      },
+      "category": "bible",
+      "h": {
+        "d": 11,
+        "m": "cheshvan",
+        "k": "h",
+        "he": "י״א בחשוון"
+      },
+      "description": {
+        "fr": "Personnage antédiluvien de la Genèse.",
+        "he": "דמות מספר בראשית."
+      },
+      "sources": [
+        "https://www.chabad.org/calendar/view/day_cdo/aid/210834/jewish/Passing-of-Methuselah.htm"
+      ],
+      "dateBasis": "tradition"
+    },
+    {
+      "id": "ann-ezekiel",
+      "person": {
+        "he": "יחזקאל הנביא",
+        "fr": "Ézéchiel"
+      },
+      "category": "bible",
+      "h": {
+        "d": 6,
+        "m": "sivan",
+        "k": "h",
+        "he": "ו׳ בסיוון"
+      },
+      "description": {
+        "fr": "Prophète de l’exil babylonien ; date traditionnelle.",
+        "he": "נביא גלות בבל."
+      },
+      "sources": [
+        "https://hiloulots.com/hiloulot/sivan"
+      ],
+      "dateBasis": "tradition"
+    },
+    {
+      "id": "ann-abraham",
+      "person": {
+        "he": "אברהם אבינו",
+        "fr": "Abraham"
+      },
+      "category": "bible",
+      "description": {
+        "fr": "Patriarche ou matriarche ; sépulture traditionnellement associée à Hébron.",
+        "he": "מאבות ואמהות האומה; מסורת הקבורה במערת המכפלה."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/595482/jewish/Is-It-Known-When-the-Patriarchs-Matriarchs-Were-Born-and-Died.htm"
+      ],
+      "mapId": "p6291",
+      "dateBasis": "uncertain"
+    },
+    {
+      "id": "ann-isaac",
+      "person": {
+        "he": "יצחק אבינו",
+        "fr": "Isaac"
+      },
+      "category": "bible",
+      "description": {
+        "fr": "Patriarche ou matriarche ; sépulture traditionnellement associée à Hébron.",
+        "he": "מאבות ואמהות האומה; מסורת הקבורה במערת המכפלה."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/595482/jewish/Is-It-Known-When-the-Patriarchs-Matriarchs-Were-Born-and-Died.htm"
+      ],
+      "mapId": "p6291",
+      "dateBasis": "uncertain"
+    },
+    {
+      "id": "ann-jacob",
+      "person": {
+        "he": "יעקב אבינו",
+        "fr": "Jacob"
+      },
+      "category": "bible",
+      "description": {
+        "fr": "Patriarche ou matriarche ; sépulture traditionnellement associée à Hébron.",
+        "he": "מאבות ואמהות האומה; מסורת הקבורה במערת המכפלה."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/595482/jewish/Is-It-Known-When-the-Patriarchs-Matriarchs-Were-Born-and-Died.htm"
+      ],
+      "mapId": "p6291",
+      "dateBasis": "uncertain"
+    },
+    {
+      "id": "ann-sarah",
+      "person": {
+        "he": "שרה אמנו",
+        "fr": "Sarah"
+      },
+      "category": "bible",
+      "description": {
+        "fr": "Patriarche ou matriarche ; sépulture traditionnellement associée à Hébron.",
+        "he": "מאבות ואמהות האומה; מסורת הקבורה במערת המכפלה."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/595482/jewish/Is-It-Known-When-the-Patriarchs-Matriarchs-Were-Born-and-Died.htm"
+      ],
+      "mapId": "p6291",
+      "dateBasis": "uncertain"
+    },
+    {
+      "id": "ann-rivka",
+      "person": {
+        "he": "רבקה אמנו",
+        "fr": "Rébecca"
+      },
+      "category": "bible",
+      "description": {
+        "fr": "Patriarche ou matriarche ; sépulture traditionnellement associée à Hébron.",
+        "he": "מאבות ואמהות האומה; מסורת הקבורה במערת המכפלה."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/595482/jewish/Is-It-Known-When-the-Patriarchs-Matriarchs-Were-Born-and-Died.htm"
+      ],
+      "mapId": "p6291",
+      "dateBasis": "uncertain"
+    },
+    {
+      "id": "ann-leah",
+      "person": {
+        "he": "לאה אמנו",
+        "fr": "Léa"
+      },
+      "category": "bible",
+      "description": {
+        "fr": "Patriarche ou matriarche ; sépulture traditionnellement associée à Hébron.",
+        "he": "מאבות ואמהות האומה; מסורת הקבורה במערת המכפלה."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/595482/jewish/Is-It-Known-When-the-Patriarchs-Matriarchs-Were-Born-and-Died.htm"
+      ],
+      "mapId": "p6291",
+      "dateBasis": "uncertain"
+    },
+    {
+      "id": "ann-solomon",
+      "person": {
+        "he": "שלמה המלך",
+        "fr": "Le roi Salomon"
+      },
+      "category": "bible",
+      "description": {
+        "fr": "Roi d’Israël et bâtisseur du Premier Temple selon le récit biblique.",
+        "he": "דמות מקראית; תאריך פטירה לא אומת."
+      },
+      "sources": [
+        "https://www.sefaria.org/1_Kings.11.43"
+      ],
+      "dateBasis": "uncertain"
+    },
+    {
+      "id": "ann-hezekiah",
+      "person": {
+        "he": "חזקיהו המלך",
+        "fr": "Le roi Ézéchias"
+      },
+      "category": "bible",
+      "description": {
+        "fr": "Roi de Juda.",
+        "he": "דמות מקראית; תאריך פטירה לא אומת."
+      },
+      "sources": [
+        "https://www.sefaria.org/2_Chronicles.32.33"
+      ],
+      "dateBasis": "uncertain"
+    },
+    {
+      "id": "ann-josiah",
+      "person": {
+        "he": "יאשיהו המלך",
+        "fr": "Le roi Josias"
+      },
+      "category": "bible",
+      "description": {
+        "fr": "Roi de Juda.",
+        "he": "דמות מקראית; תאריך פטירה לא אומת."
+      },
+      "sources": [
+        "https://www.sefaria.org/2_Kings.23.30"
+      ],
+      "dateBasis": "uncertain"
+    },
+    {
+      "id": "ann-saul",
+      "person": {
+        "he": "שאול המלך",
+        "fr": "Le roi Saül"
+      },
+      "category": "bible",
+      "description": {
+        "fr": "Premier roi d’Israël selon le récit biblique.",
+        "he": "דמות מקראית; תאריך פטירה לא אומת."
+      },
+      "sources": [
+        "https://www.sefaria.org/1_Samuel.31.13"
+      ],
+      "dateBasis": "uncertain"
+    },
+    {
+      "id": "ann-elijah",
+      "person": {
+        "he": "אליהו הנביא",
+        "fr": "Élie"
+      },
+      "category": "bible",
+      "description": {
+        "fr": "Prophète, sans décès attesté dans le récit biblique.",
+        "he": "דמות מקראית; תאריך פטירה לא אומת."
+      },
+      "sources": [
+        "https://www.sefaria.org/2_Kings.2.11"
+      ],
+      "dateBasis": "uncertain"
+    },
+    {
+      "id": "ann-esther",
+      "person": {
+        "he": "אסתר המלכה",
+        "fr": "La reine Esther"
+      },
+      "category": "bible",
+      "description": {
+        "fr": "Héroïne du Livre d’Esther.",
+        "he": "דמות מקראית; תאריך פטירה לא אומת."
+      },
+      "sources": [
+        "https://www.sefaria.org/Esther.10"
+      ],
+      "dateBasis": "uncertain"
+    },
+    {
+      "id": "ann-ruth",
+      "person": {
+        "he": "רות",
+        "fr": "Ruth"
+      },
+      "category": "bible",
+      "description": {
+        "fr": "Aïeule du roi David.",
+        "he": "דמות מקראית; תאריך פטירה לא אומת."
+      },
+      "sources": [
+        "https://www.sefaria.org/Ruth.4.17"
+      ],
+      "dateBasis": "uncertain",
+      "mapId": "n6557972137"
+    },
+    {
+      "id": "ann-rashi",
+      "person": {
+        "he": "רש״י",
+        "fr": "Rachi"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 29,
+        "m": "tamuz",
+        "k": "h",
+        "he": "כ״ט בתמוז"
+      },
+      "description": {
+        "fr": "Grand commentateur de la Torah et du Talmud, à Troyes.",
+        "he": "פרשן המקרא והתלמוד."
+      },
+      "sources": [
+        "https://www.chabad.org/calendar/view/day_cdo/aid/297712/jewish/Passing-of-Rashi.htm"
+      ]
+    },
+    {
+      "id": "ann-ramban",
+      "person": {
+        "he": "הרמב״ן",
+        "fr": "Nahmanide (Ramban)"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 11,
+        "m": "nisan",
+        "k": "h",
+        "he": "י״א בניסן"
+      },
+      "description": {
+        "fr": "Rabbin, exégète et philosophe médiéval ; sépulture discutée.",
+        "he": "פרשן, פוסק ומקובל."
+      },
+      "sources": [
+        "https://www.chabad.org/calendar/view/day_cdo/aid/303081/jewish/Passing-of-Nachmanides.htm"
+      ]
+    },
+    {
+      "id": "ann-besht",
+      "person": {
+        "he": "הבעל שם טוב",
+        "fr": "Baal Chem Tov"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 6,
+        "m": "sivan",
+        "k": "h",
+        "he": "ו׳ בסיוון"
+      },
+      "description": {
+        "fr": "Fondateur du hassidisme.",
+        "he": "דמות בתולדות חסידות חב״ד."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/357752/jewish/Chabad-Calendar.htm"
+      ]
+    },
+    {
+      "id": "ann-magid",
+      "person": {
+        "he": "המגיד ממזריטש",
+        "fr": "Maguid de Mézéritch"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 19,
+        "m": "kislev",
+        "k": "h",
+        "he": "י״ט בכסלו"
+      },
+      "description": {
+        "fr": "Maître hassidique.",
+        "he": "דמות בתולדות חסידות חב״ד."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/357752/jewish/Chabad-Calendar.htm"
+      ]
+    },
+    {
+      "id": "ann-alter-rebbe",
+      "person": {
+        "he": "רבי שניאור זלמן מלאדי",
+        "fr": "Rabbi Chnéour Zalman de Liadi"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 24,
+        "m": "tevet",
+        "k": "h",
+        "he": "כ״ד בטבת"
+      },
+      "description": {
+        "fr": "Fondateur du mouvement Habad.",
+        "he": "דמות בתולדות חסידות חב״ד."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/357752/jewish/Chabad-Calendar.htm"
+      ]
+    },
+    {
+      "id": "ann-mitteler",
+      "person": {
+        "he": "רבי דובער שניאורי",
+        "fr": "Rabbi Dovber de Loubavitch"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 9,
+        "m": "kislev",
+        "k": "h",
+        "he": "ט׳ בכסלו"
+      },
+      "description": {
+        "fr": "Deuxième Rabbi de Habad.",
+        "he": "דמות בתולדות חסידות חב״ד."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/357752/jewish/Chabad-Calendar.htm"
+      ]
+    },
+    {
+      "id": "ann-tzemach",
+      "person": {
+        "he": "הצמח צדק",
+        "fr": "Tsemah Tsedek"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 13,
+        "m": "nisan",
+        "k": "h",
+        "he": "י״ג בניסן"
+      },
+      "description": {
+        "fr": "Troisième Rabbi de Habad.",
+        "he": "דמות בתולדות חסידות חב״ד."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/357752/jewish/Chabad-Calendar.htm"
+      ]
+    },
+    {
+      "id": "ann-maharash",
+      "person": {
+        "he": "המהר״ש",
+        "fr": "Rabbi Chmouel de Loubavitch"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 13,
+        "m": "tishrei",
+        "k": "h",
+        "he": "י״ג בתשרי"
+      },
+      "description": {
+        "fr": "Quatrième Rabbi de Habad.",
+        "he": "דמות בתולדות חסידות חב״ד."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/357752/jewish/Chabad-Calendar.htm"
+      ]
+    },
+    {
+      "id": "ann-rashab",
+      "person": {
+        "he": "הרש״ב",
+        "fr": "Rabbi Chalom Dovber de Loubavitch"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 2,
+        "m": "nisan",
+        "k": "h",
+        "he": "ב׳ בניסן"
+      },
+      "description": {
+        "fr": "Cinquième Rabbi de Habad.",
+        "he": "דמות בתולדות חסידות חב״ד."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/357752/jewish/Chabad-Calendar.htm"
+      ]
+    },
+    {
+      "id": "ann-rayatz",
+      "person": {
+        "he": "הריי״צ",
+        "fr": "Rabbi Yossef Yitshak Schneersohn"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 10,
+        "m": "shevat",
+        "k": "h",
+        "he": "י׳ בשבט"
+      },
+      "description": {
+        "fr": "Sixième Rabbi de Habad.",
+        "he": "דמות בתולדות חסידות חב״ד."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/357752/jewish/Chabad-Calendar.htm"
+      ]
+    },
+    {
+      "id": "ann-rebbe",
+      "person": {
+        "he": "הרבי מליובאוויטש",
+        "fr": "Rabbi Menahem Mendel Schneerson"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 3,
+        "m": "tamuz",
+        "k": "h",
+        "he": "ג׳ בתמוז"
+      },
+      "description": {
+        "fr": "Septième Rabbi de Habad.",
+        "he": "דמות בתולדות חסידות חב״ד."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/357752/jewish/Chabad-Calendar.htm"
+      ]
+    },
+    {
+      "id": "ann-rebbetzin-chana",
+      "person": {
+        "he": "הרבנית חנה שניאורסון",
+        "fr": "Rabbanit Hanna Schneerson"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 6,
+        "m": "tishrei",
+        "k": "h",
+        "he": "ו׳ בתשרי"
+      },
+      "description": {
+        "fr": "Mère du septième Rabbi de Habad.",
+        "he": "דמות בתולדות חסידות חב״ד."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/357752/jewish/Chabad-Calendar.htm"
+      ]
+    },
+    {
+      "id": "ann-rebbetzin-mushka",
+      "person": {
+        "he": "הרבנית חיה מושקא",
+        "fr": "Rabbanit Haya Mouchka Schneerson"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 22,
+        "m": "shevat",
+        "k": "h",
+        "he": "כ״ב בשבט"
+      },
+      "description": {
+        "fr": "Épouse du septième Rabbi de Habad.",
+        "he": "דמות בתולדות חסידות חב״ד."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/357752/jewish/Chabad-Calendar.htm"
+      ]
+    },
+    {
+      "id": "ann-levi-itzchak",
+      "person": {
+        "he": "רבי לוי יצחק שניאורסון",
+        "fr": "Rabbi Levi Yitshak Schneerson"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 20,
+        "m": "av",
+        "k": "h",
+        "he": "כ׳ באב"
+      },
+      "description": {
+        "fr": "Rabbin et kabbaliste.",
+        "he": "דמות בתולדות חסידות חב״ד."
+      },
+      "sources": [
+        "https://www.chabad.org/library/article_cdo/aid/357752/jewish/Chabad-Calendar.htm"
+      ]
+    },
+    {
+      "id": "ann-ketzot",
+      "person": {
+        "he": "רבי אריה לייב הלר",
+        "fr": "Rabbi Aryeh Leib Heller (Ketzot HaHochen)"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 19,
+        "m": "tevet",
+        "k": "h",
+        "he": "י״ט בטבת"
+      },
+      "description": {
+        "fr": "Auteur du Ketzot HaHochen, ouvrage de droit rabbinique.",
+        "he": "מחבר קצות החושן."
+      },
+      "sources": [
+        "https://www.chabad.org/calendar/view/day.asp?tdate=12%2F29%2F2026"
+      ]
+    },
+    {
+      "id": "ann-touro",
+      "person": {
+        "he": "יהודה טורו",
+        "fr": "Judah Touro"
+      },
+      "category": "israel",
+      "h": {
+        "d": 19,
+        "m": "tevet",
+        "k": "y",
+        "he": "י״ט בטבת"
+      },
+      "description": {
+        "fr": "Philanthrope juif américain, soutien de communautés juives.",
+        "he": "נדבן יהודי אמריקאי."
+      },
+      "sources": [
+        "https://www.chabad.org/calendar/view/day.asp?tdate=12%2F29%2F2026"
+      ]
+    },
+    {
+      "id": "ann-shmuel-kalfon",
+      "person": {
+        "he": "רבי משה כלפון הכהן",
+        "fr": "Rabbi Moché Kalfon HaCohen"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 18,
+        "m": "tevet",
+        "k": "h",
+        "he": "י״ח בטבת"
+      },
+      "description": {
+        "fr": "Grand rabbin de Djerba.",
+        "he": "רבה של ג׳רבה."
+      },
+      "sources": [
+        "https://hiloulots.com/en"
+      ]
+    },
+    {
+      "id": "ann-abuhatzeira",
+      "person": {
+        "he": "רבי יעקב אבוחצירא",
+        "fr": "Rabbi Yaakov Abouhatseira (Abir Yaakov)"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 20,
+        "m": "tevet",
+        "k": "h",
+        "he": "כ׳ בטבת"
+      },
+      "description": {
+        "fr": "Grand maître marocain, inhumé en Égypte.",
+        "he": "מגדולי חכמי מרוקו."
+      },
+      "sources": [
+        "https://hiloulots.com/en"
+      ]
+    },
+    {
+      "id": "ann-ketav",
+      "person": {
+        "he": "רבי אברהם שמואל בנימין סופר",
+        "fr": "Rabbi Avraham Chmouel Binyamin Sofer (Ketav Sofer)"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 19,
+        "m": "tevet",
+        "k": "h",
+        "he": "י״ט בטבת"
+      },
+      "description": {
+        "fr": "Décisionnaire et dirigeant rabbinique de Presbourg.",
+        "he": "בעל כתב סופר."
+      },
+      "sources": [
+        "https://hiloulots.com/en"
+      ]
+    },
+    {
+      "id": "ann-palache",
+      "person": {
+        "he": "רבי אברהם פאלאג׳י",
+        "fr": "Rabbi Avraham Palachi"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 23,
+        "m": "tevet",
+        "k": "h",
+        "he": "כ״ג בטבת"
+      },
+      "description": {
+        "fr": "Rabbin d’Izmir.",
+        "he": "רב באיזמיר."
+      },
+      "sources": [
+        "https://hiloulots.com/en"
+      ]
+    },
+    {
+      "id": "ann-trumpeldor",
+      "person": {
+        "he": "יוסף טרומפלדור",
+        "fr": "Joseph Trumpeldor"
+      },
+      "category": "israel",
+      "h": {
+        "d": 11,
+        "m": "adar",
+        "k": "y",
+        "he": "י״א באדר"
+      },
+      "description": {
+        "fr": "Pionnier sioniste, figure de Tel Haï.",
+        "he": "חלוץ ציוני, מסמלי תל חי."
+      },
+      "sources": [
+        "https://www.izkor.gov.il/en/fallen/Yosef%20Trumpeldor/en_65f5a245f59dc69bd165261439da8ac7"
+      ],
+      "died": "1920-03-01"
+    },
+    {
+      "id": "ann-sarah-aaron",
+      "person": {
+        "he": "שרה אהרנסון",
+        "fr": "Sarah Aaronsohn"
+      },
+      "category": "israel",
+      "h": {
+        "d": 23,
+        "m": "tishrei",
+        "k": "y",
+        "he": "כ״ג בתשרי"
+      },
+      "description": {
+        "fr": "Figure du réseau NILI.",
+        "he": "ממנהיגי מחתרת ניל״י."
+      },
+      "sources": [
+        "https://www.nli.org.il/en/education/teaching-resources/primary-sources/nnl_edu997013134823905171"
+      ],
+      "died": "1917-10-09",
+      "dateBasis": "converted"
+    },
+    {
+      "id": "ann-ben-yehuda",
+      "person": {
+        "he": "אליעזר בן יהודה",
+        "fr": "Éliézer Ben Yehouda"
+      },
+      "category": "israel",
+      "h": {
+        "d": 26,
+        "m": "kislev",
+        "k": "y",
+        "he": "כ״ו בכסלו"
+      },
+      "description": {
+        "fr": "Acteur majeur de la renaissance de l’hébreu moderne.",
+        "he": "מחייה השפה העברית."
+      },
+      "sources": [
+        "https://www.nli.org.il/en/archives/NNL_ARCHIVE_AL997012472965705171/NLI",
+        "https://en.wikipedia.org/wiki/Eliezer_Ben-Yehuda"
+      ],
+      "died": "1922-12-16",
+      "dateBasis": "converted"
+    },
+    {
+      "id": "ann-chafetz",
+      "person": {
+        "he": "החפץ חיים",
+        "fr": "Hafets Haïm"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 24,
+        "m": "elul",
+        "k": "h",
+        "he": "כ״ד באלול"
+      },
+      "description": {
+        "fr": "Auteur de la Michna Beroura.",
+        "he": "מגדולי חכמי ישראל."
+      },
+      "sources": [
+        "https://hiloulots.com/rabbin/hafets-haim/"
+      ]
+    },
+    {
+      "id": "ann-vilna",
+      "person": {
+        "he": "הגאון מווילנא",
+        "fr": "Gaon de Vilna"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 19,
+        "m": "tishrei",
+        "k": "h",
+        "he": "י״ט בתשרי"
+      },
+      "description": {
+        "fr": "Autorité majeure de l’étude talmudique et de la halakha.",
+        "he": "מגדולי חכמי ישראל."
+      },
+      "sources": [
+        "https://hiloulots.com/rabbin/gaon-de-vilna/"
+      ]
+    },
+    {
+      "id": "ann-nachman",
+      "person": {
+        "he": "רבי נחמן מברסלב",
+        "fr": "Rabbi Nahman de Breslev"
+      },
+      "category": "rabbi",
+      "h": {
+        "d": 18,
+        "m": "tishrei",
+        "k": "h",
+        "he": "י״ח בתשרי"
+      },
+      "description": {
+        "fr": "Fondateur du hassidisme de Breslev. Repose à Ouman.",
+        "he": "מגדולי חכמי ישראל."
+      },
+      "sources": [
+        "https://hiloulots.com/rabbin/rabbi-nahman-de-breslev/"
+      ]
+    }
+  ],
+  "patches": {
+    "n3560891390": {
+      "died": "1932-03-27",
+      "h": {
+        "d": 19,
+        "m": "adar2",
+        "k": "h",
+        "he": "י״ט באדר ב׳"
+      },
+      "category": "rabbi",
+      "sources": [
+        "https://www.zadikim.net/en/tzadikim/rabbi-yosef-chaim-sonnenfeld-jerusalem"
+      ]
+    },
+    "w161058945": {
+      "category": "bible",
+      "dateBasis": "tradition",
+      "person": {
+        "he": "דוד המלך",
+        "fr": "Le roi David"
+      },
+      "sources": [
+        "https://hiloulots.com/hiloulot/sivan"
+      ]
+    },
+    "w1302819576": {
+      "category": "bible",
+      "dateBasis": "tradition"
+    },
+    "w906780278": {
+      "category": "bible",
+      "dateBasis": "tradition"
+    },
+    "n14056739842": {
+      "category": "bible",
+      "dateBasis": "tradition"
+    },
+    "w1002265723": {
+      "category": "bible",
+      "dateBasis": "tradition",
+      "person": {
+        "he": "רחל אמנו",
+        "fr": "Rachel, la matriarche"
+      },
+      "sources": [
+        "https://www.chabad.org/calendar/view/day_cdo/aid/210834/jewish/Passing-of-Methuselah.htm"
+      ]
+    }
+  }
+}
