@@ -6,6 +6,11 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ---
 
+## 29 décembre 2026 · 🎯 Recherche dans les textes : mot exact de base (Claude) — branche `claude/recherche-mot-exact`
+- **Demande de Lionel** : la recherche doit trouver le mot exact d'office (ששך ne doit pas trouver יששכר), avec une petite case à cocher pour élargir.
+- **Fait** : תנ״ך, ברית חדשה et קוראן cherchent des mots entiers, lettre pour lettre (donc sans préfixes ni כתיב מלא / חסר). Case « גם בתוך מילים » (décochée par défaut) = ancienne recherche. Choix gardé sur le téléphone. Traduit en français.
+- Tests : `test:tanakh`, `test:i18n`, `test:map`, `test:scripture` verts ; vérifié en navigateur 360 px (hébreu et français) : ששך donne 2 versets, 42 avec la case. 🟡 Pas sur un vrai téléphone. Cache `sw.js` v233.
+
 ## 29 décembre 2026 · 🏛️ Frise de la carte : époque grecque (Claude) — branche `claude/frise-hellenistique`
 - **Demande de Lionel** : dans בית שני, il manquait tout entre פרס et החשמונאים (בית תלמי, etc.).
 - **Fait** : nouvelle époque « יוון » avec 16 événements (332–167 av. J.-C.), en 4 langues : Alexandre, בית תלמי, רפיח, פניאון, בית סלווקוס, הליודורוס, פוליס, חקרא, גזרות. Dates du cours ; sources antiques citées ; 2 récits marqués « מסורת » ; dates et lieux discutés signalés.
