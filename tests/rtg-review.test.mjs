@@ -20,7 +20,7 @@ test('review validation rejects missing page evidence, unsupported stations and 
 test('reviewed questions preserve original bank identity and level, without adding a duplicate bank',()=>{
  for(const q of review.questions){const old=original.questions[q.sourceQuestionIndex];assert.equal(q.q,old.q);assert.deepEqual(q.expected,old.expected);assert.equal(q.level,old.level);assert.ok(q.refs.every(p=>review.items.some(x=>x.page===p)));}
  const files=fs.readdirSync(new URL('../content/rtg/facts/',import.meta.url)).filter(x=>x.endsWith('.json'));
- assert.equal(files.length,65);assert.equal(files.reduce((n,f)=>n+read('content/rtg/facts/'+f).questions.length,0),340);
+ assert.equal(files.length,66);assert.equal(files.reduce((n,f)=>n+read("content/rtg/facts/"+f).questions.length,0),343);
 });
 
 // Minimal DOM adapter exercises the actual reader/quiz code without a browser or production writes.

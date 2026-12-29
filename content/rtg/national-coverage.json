@@ -147,11 +147,11 @@
       }
     ]
   },
-  "catalogBuilt": "2026-12-14",
+  "catalogBuilt": "2026-12-26",
   "scope": "Existing RTG catalog only; not an exhaustive inventory of Israel",
   "totals": {
     "documents": 727,
-    "documentsWithStructuredContent": 65,
+    "documentsWithStructuredContent": 66,
     "documentsLinkedToGame": 191,
     "registryEntries": 50,
     "auditedSiteEntries": 0,
@@ -1864,7 +1864,7 @@
       "id": "e37700b9fa58",
       "title": "דפדפת חמת טבריה - באנגלית",
       "type": "brochure",
-      "structured": false,
+      "structured": true,
       "source": "https://static.parks.org.il/wp-content/uploads/2022/07/חמת-טבריה-אנגלית-אוגוסט-2016.pdf",
       "reviewStatus": "not_audited"
     },
