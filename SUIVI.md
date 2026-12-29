@@ -6,6 +6,19 @@ Légende : ✅ fait et testé · 🟡 fait, pas encore vérifié en conditions r
 
 ---
 
+## 29 décembre 2026 (suite) · 🥾 Lien séparé pour la marcheuse : site Vercel **shvil-israel** (Claude) — PR #256
+- **Demande de Lionel** : un lien à part de Moreh Derech, sur Vercel.
+- `sites/shvil/` (même modèle que `sites/tiyul/`) : `node sites/shvil/build.mjs` → `dist/`.
+  - La page du Shvil seule, sans IA et sans Supabase, avec son propre service worker : tout marche hors ligne, quiz compris (testé en navigateur, réseau coupé).
+  - L'icône reprend les bandes du balisage.
+  - Les fiches, la 3D et la carte s'ouvrent sur le site complet de Moreh Derech, dans un nouvel onglet.
+- Projet Vercel **shvil-israel** créé (équipe lebrati-6964), production construite depuis la branche `claude/affectionate-faraday-5i8fer` (commit 1d0fd71) : **https://shvil-israel-iota.vercel.app** (l'adresse `shvil-israel.vercel.app` était déjà prise).
+  - Protection : `all_except_custom_domains`, comme `tiyul-baarets`.
+- ⛔ À faire par Lionel :
+  - ouvrir le lien dans une fenêtre privée, pour vérifier qu'il s'ouvre sans compte Vercel ;
+  - après la fusion de la PR #256, relier le projet au dépôt (Settings > Git, branche de production `main`, Root Directory `sites/shvil`) pour qu'il se redéploie tout seul. Pour l'instant, il reste sur la version de la branche.
+- 🟡 Pas vérifié sur un vrai téléphone.
+
 ## 29 décembre 2026 · 🏛️ Frise de la carte : époque grecque (Claude) — branche `claude/frise-hellenistique`
 - **Demande de Lionel** : dans בית שני, il manquait tout entre פרס et החשמונאים (בית תלמי, etc.).
 - **Fait** : nouvelle époque « יוון » avec 16 événements (332–167 av. J.-C.), en 4 langues : Alexandre, בית תלמי, רפיח, פניאון, בית סלווקוס, הליודורוס, פוליס, חקרא, גזרות. Dates du cours ; sources antiques citées ; 2 récits marqués « מסורת » ; dates et lieux discutés signalés.
