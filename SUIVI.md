@@ -1281,3 +1281,8 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 
 ### 2026-12-30 — partage des tombes : localisation française
 - Notices courtes françaises pour les 173 fiches ayant déjà une notice ; notices sources préservées, rapprochements douteux signalés. Les noms de lieux, les cimetières, le calendrier, les fiches, les contrôles et la météo sont localisés ; le mode hébreu garde les données d’origine. Étiquettes géographiques françaises seulement lorsqu’une forme française est disponible ; fonds sans texte Google dans le partage français. Tests de régression et cache actualisés.
+
+### 2026-12-30 — Calendrier annuel de transmission
+- Sélection éditoriale distincte des repères géographiques : 380 fiches sourcées, dont une date choisie pour chacune des 355 positions possibles des mois ordinaires, le 30 Adar I, des femmes, des figures bibliques (traditions signalées) et des pionniers d’Israël. Fusion des doublons connus avec le calendrier existant ; aucun nouveau repère de tombe inventé.
+- 98 des 355 dates ordinaires concordent dans plusieurs répertoires, les autres restent à recouper. Les dates civiles converties, les dates bibliques traditionnelles et les cas d’Adar I sont explicitement différenciés. Les notices biographiques non documentées restent à approfondir.
+- Navigation annuelle/mensuelle, comptage dynamique des jours couverts et sélection d’un jour, en français et en hébreu. Couverture locale testée : 365/365 jours glissants et 385/385 pour 5787, y compris propositions selon certaines coutumes, et non 385 dates historiquement établies. Tests de régression et cache actualisés.

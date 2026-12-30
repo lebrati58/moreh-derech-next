@@ -1445,6 +1445,25 @@
         "https://tashma.co.il/rabanan/2605",
         "https://www.upi.com/Archives/1982/03/09/Rabbi-Kook-dead-at-91/9656384498000/"
       ]
+    },
+    "n3560807035": {
+      "dateBasis": "reported",
+      "sources": [
+        "https://www.begincenter.org.il/timeline/?lang=en",
+        "https://main.knesset.gov.il/EN/About/Lexicon/Pages/begin.aspx"
+      ]
+    },
+    "q469664": {
+      "h": {
+        "d": 30,
+        "m": "shevat",
+        "k": "y",
+        "he": "ל׳ בשבט"
+      },
+      "dateBasis": "reported",
+      "sources": [
+        "https://www.hadassah.org/story/on-her-yahrzeit-revisiting-henrietta-szolds-life-and-legacy"
+      ]
     }
   }
 }

@@ -1,0 +1,7603 @@
+{
+  "title": "Sélection annuelle de commémorations · Moré Derekh",
+  "version": 1,
+  "adarSources": [
+    "https://www.etzion.org.il/en/holidays/purim/adar-i-leap-month-2",
+    "https://www.chabad.org/library/article_cdo/aid/626910/jewish/In-a-Jewish-Leap-Year-in-Which-Adar-Do-I-Observe-Yahrtzeit.htm"
+  ],
+  "anniversaries": [
+    {
+      "id": "year-tishrei-1",
+      "person": {
+        "he": "רבי יהודה עייאש",
+        "fr": "Rabbi Yehouda Ayache"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 1,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/",
+        "https://hiloulots.com/hiloulot/tichri"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "description": {
+        "fr": "Décisionnaire d'Alger, auteur du Beit Yehouda."
+      },
+      "deathYear": 1760
+    },
+    {
+      "id": "year-tishrei-2",
+      "person": {
+        "he": "רבי סלמאן אליהו",
+        "fr": "Rabbi Salman Eliyahou"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 2,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1940
+    },
+    {
+      "id": "year-tishrei-3",
+      "person": {
+        "he": "רבי אברהם אבא גומבינר ('מגן אברהם')",
+        "fr": "Rabbi Avraham Gombiner (Maguen Avraham)"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 3,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "description": {
+        "fr": "Commentateur majeur du Choulhan Aroukh."
+      }
+    },
+    {
+      "id": "year-tishrei-4",
+      "person": {
+        "he": "רבי יהודה אלקלעי",
+        "fr": "Rabbi Yehouda Alkalay"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 4,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "description": {
+        "fr": "Précurseur du sionisme religieux."
+      },
+      "deathYear": 1878
+    },
+    {
+      "id": "year-tishrei-5",
+      "person": {
+        "he": "רבי אהרן בוטבול",
+        "fr": "Rabbi Aharon Boutboul"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 5,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tishrei-6",
+      "person": {
+        "he": "רבי צדקה חוצין (הראשון)",
+        "fr": "Rabbi Tsadaka Houtsin"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 6,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tishrei-7",
+      "person": {
+        "he": "רבי דוד אופנהיים",
+        "fr": "Rabbi David Oppenheim"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 7,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tishrei-8",
+      "person": {
+        "he": "רבי אבנר ישראל הצרפתי",
+        "fr": "Rabbi Avner Israël HaTsarfati"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 8,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1883
+    },
+    {
+      "id": "year-tishrei-9",
+      "person": {
+        "he": "רבי אברהם סבע",
+        "fr": "Rabbi Avraham Saba"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 9,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "description": {
+        "fr": "Auteur du Tsror HaMor."
+      }
+    },
+    {
+      "id": "year-tishrei-10",
+      "person": {
+        "he": "רבי דוד כנאפו",
+        "fr": "Rabbi David Knafo"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 10,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tishrei-11",
+      "person": {
+        "he": "רבי שלמה בוחבוט",
+        "fr": "Rabbi Chlomo Bouhbot"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 11,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tishrei-12",
+      "person": {
+        "he": "רבי אברהם המלאך",
+        "fr": "Rabbi Avraham HaMalakh"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 12,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/",
+        "https://hiloulots.com/hiloulot/tichri"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "deathYear": 1776
+    },
+    {
+      "id": "year-tishrei-13",
+      "person": {
+        "he": "רבי עקיבא איגר",
+        "fr": "Rabbi Akiva Eiger"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 13,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/",
+        "https://hiloulots.com/hiloulot/tichri"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "deathYear": 1837
+    },
+    {
+      "id": "year-tishrei-14",
+      "person": {
+        "he": "רבי עמרם קורח",
+        "fr": "Rabbi Amram Korah"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 14,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1952
+    },
+    {
+      "id": "year-tishrei-15",
+      "person": {
+        "he": "רבי אברהם כהנא שפירא",
+        "fr": "Rabbi Avraham Kahana Shapira"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 15,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 2007
+    },
+    {
+      "id": "year-tishrei-16",
+      "person": {
+        "he": "רבי משה זכות (הרמ\"ז)",
+        "fr": "Rabbi Moché Zacuto (Ramaz)"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 16,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/",
+        "https://hiloulots.com/hiloulot/tichri"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "description": {
+        "fr": "Kabbaliste et auteur de poèmes liturgiques."
+      },
+      "deathYear": 1697
+    },
+    {
+      "id": "year-tishrei-17",
+      "person": {
+        "he": "רבי יצחק אליהו לניאדו",
+        "fr": "Rabbi Yitshak Eliyahou Laniado"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 17,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tishrei-18",
+      "person": {
+        "he": "רבי נחמן מברסלב",
+        "fr": "Rabbi Nahman de Breslev"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 18,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/",
+        "https://hiloulots.com/hiloulot/tichri"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "deathYear": 1810,
+      "mergeInto": "ann-nachman"
+    },
+    {
+      "id": "year-tishrei-19",
+      "person": {
+        "he": "רבי אליהו מוילנא (הגר\"א)",
+        "fr": "Rabbi Eliyahou de Vilna (Gaon de Vilna)"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 19,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "mergeInto": "ann-vilna"
+    },
+    {
+      "id": "year-tishrei-20",
+      "person": {
+        "he": "רבי אליעזר פאפו ('פלא יועץ')",
+        "fr": "Rabbi Eliezer Papo (Pélé Yoets)"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 20,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1827
+    },
+    {
+      "id": "year-tishrei-21",
+      "person": {
+        "he": "רבי רפאל בירדוגו",
+        "fr": "Rabbi Raphaël Berdugo"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 21,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/",
+        "https://hiloulots.com/hiloulot/tichri"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "deathYear": 1821
+    },
+    {
+      "id": "year-tishrei-22",
+      "person": {
+        "he": "רבי משה יעקב רביקוב (הסנדלר)",
+        "fr": "Rabbi Moché Yaakov Ravikov (le cordonnier)"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 22,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1966
+    },
+    {
+      "id": "year-tishrei-23",
+      "person": {
+        "he": "רבי ראובן טימסטית",
+        "fr": "Rabbi Reouven Timstit"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 23,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tishrei-24",
+      "person": {
+        "he": "רבי יעקב משה טולידאנו",
+        "fr": "Rabbi Yaakov Moché Toledano"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 24,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tishrei-25",
+      "person": {
+        "he": "רבי לוי יצחק מברדיטשוב",
+        "fr": "Rabbi Lévi Yitshak de Berditchev"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 25,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://hiloulots.com/hiloulot/tichri"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-tishrei-26",
+      "person": {
+        "he": "רבי אברהם מולכו",
+        "fr": "Rabbi Avraham Molkho"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 26,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tishrei-27",
+      "person": {
+        "he": "ר\"י הזקן (מבעלי התוספות)",
+        "fr": "Rabbi Yitshak l'Ancien (Ri)"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 27,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tishrei-28",
+      "person": {
+        "he": "רבי אברהם אביכזיר",
+        "fr": "Rabbi Avraham Abikhzer"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 28,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1944
+    },
+    {
+      "id": "year-tishrei-29",
+      "person": {
+        "he": "רבי אברהם דוד מבוטשאטש ('אשל אברהם')",
+        "fr": "Rabbi Avraham David de Boutchatch"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 29,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tishrei-30",
+      "person": {
+        "he": "רבי צבי הירש חיות (מהר\"ץ חיות)",
+        "fr": "Rabbi Tsvi Hirsch Chajes"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 30,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/",
+        "https://karvenu.co.il/hillulot/chodesh-tishrei/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1855
+    },
+    {
+      "id": "year-cheshvan-1",
+      "person": {
+        "he": "רבי דוד ומשה",
+        "fr": "Rabbi David ou Moché"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 1,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-cheshvan/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "description": {
+        "fr": "Figure vénérée dans la tradition juive marocaine."
+      }
+    },
+    {
+      "id": "year-cheshvan-2",
+      "person": {
+        "he": "רבי שמואל די-מודינא ('מהרשד\"ם')",
+        "fr": "Rabbi Chmouel de Medina (Maharachdam)"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 2,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-3",
+      "person": {
+        "he": "רבי יוסף זונדל מסלנט",
+        "fr": "Rabbi Yossef Zundel de Salant"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 3,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-4",
+      "person": {
+        "he": "רבי קלונימוס קלמיש שפירא מפיאסצנה",
+        "fr": "Rabbi Kalonymos Kalman Shapira de Piaseczno"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 4,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-cheshvan/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1943
+    },
+    {
+      "id": "year-cheshvan-5",
+      "person": {
+        "he": "רבי צבי הירש קלישר",
+        "fr": "Rabbi Tsvi Hirsch Kalischer"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 5,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-cheshvan/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "description": {
+        "fr": "Précurseur du sionisme religieux."
+      },
+      "deathYear": 1874
+    },
+    {
+      "id": "year-cheshvan-6",
+      "person": {
+        "he": "רבי יהודה החסיד (ביה\"כ 'החורבה')",
+        "fr": "Rabbi Yehouda HaHassid (Jérusalem)"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 6,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-cheshvan/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1700
+    },
+    {
+      "id": "year-cheshvan-7",
+      "person": {
+        "he": "רבי יהודה מאיר שפירא מלובלין",
+        "fr": "Rabbi Méir Shapira de Lublin"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 7,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-cheshvan/",
+        "https://hiloulots.com/hiloulot/hechvan"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "description": {
+        "fr": "Initiateur du Daf Yomi."
+      },
+      "deathYear": 1933
+    },
+    {
+      "id": "year-cheshvan-8",
+      "person": {
+        "he": "רבי נחום מהורדנא",
+        "fr": "Rabbi Nahoum de Grodno"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 8,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-9",
+      "person": {
+        "he": "רבינו אשר (הרא\"ש)",
+        "fr": "Rabbi Asher ben Yehiel (Roch)"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 9,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-10",
+      "person": {
+        "he": "רבי רפאל אהרן בן שמעון",
+        "fr": "Rabbi Raphaël Aharon ben Chimon"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 10,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-cheshvan/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1928
+    },
+    {
+      "id": "year-cheshvan-11",
+      "person": {
+        "he": "רבי יהודה לייב חסמן",
+        "fr": "Rabbi Yehouda Leib Hasman"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 11,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-12",
+      "person": {
+        "he": "רבי יהודה צדקה",
+        "fr": "Rabbi Yehouda Tsadka"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 12,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-13",
+      "person": {
+        "he": "רבי ברוך מקוסוב",
+        "fr": "Rabbi Baroukh de Kossov"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 13,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-14",
+      "person": {
+        "he": "רבי אברהם אלימלך פרלוב מקרלין",
+        "fr": "Rabbi Avraham Elimelekh Perlow de Karlin"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 14,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-15",
+      "person": {
+        "he": "רבי חיים פינטו (השני)",
+        "fr": "Rabbi Haïm Pinto (le second)"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 15,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-16",
+      "person": {
+        "he": "רבי בן ציון אברהם קואינקה",
+        "fr": "Rabbi Ben Tsion Avraham Cuenca"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 16,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-17",
+      "person": {
+        "he": "רבי אברהם דיין",
+        "fr": "Rabbi Avraham Dayan"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 17,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-18",
+      "person": {
+        "he": "רבי רפאל ברוך טולידאנו",
+        "fr": "Rabbi Raphaël Baroukh Toledano"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 18,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/",
+        "https://hiloulots.com/hiloulot/hechvan"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-19",
+      "person": {
+        "he": "רבי דוד צבי הופמן",
+        "fr": "Rabbi David Tsvi Hoffmann"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 19,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-20",
+      "person": {
+        "he": "רבי מרדכי שרעבי",
+        "fr": "Rabbi Mordekhaï Sharabi"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 20,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-cheshvan/",
+        "https://hiloulots.com/hiloulot/hechvan"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "deathYear": 1983
+    },
+    {
+      "id": "year-cheshvan-21",
+      "person": {
+        "he": "רבי מלאכי הכהן",
+        "fr": "Rabbi Malakhi HaCohen"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 21,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-22",
+      "person": {
+        "he": "רבי יששכר דוב רוקח מבעלזא",
+        "fr": "Rabbi Issakhar Dov Rokeach de Belz"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 22,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-23",
+      "person": {
+        "he": "רבי רפאל יוסף חזן ('חקרי לב')",
+        "fr": "Rabbi Raphaël Yossef Hazan (Hikré Lev)"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 23,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-24",
+      "person": {
+        "he": "רבי אברהם אזולאי ('חסד לאברהם')",
+        "fr": "Rabbi Avraham Azoulay (Hessed LeAvraham)"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 24,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/",
+        "https://hiloulots.com/hiloulot/hechvan"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-25",
+      "person": {
+        "he": "רבי דוד הכהן (אל-מג'רבי)",
+        "fr": "Rabbi David HaCohen Al-Maghrebi"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 25,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-26",
+      "person": {
+        "he": "רבי אבא אביחצירא",
+        "fr": "Rabbi Abba Abouhatseira"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 26,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-27",
+      "person": {
+        "he": "רבי יעקב בן חביב ('עין יעקב')",
+        "fr": "Rabbi Yaakov ibn Habib (Ein Yaakov)"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 27,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-28",
+      "person": {
+        "he": "רבי יונה מגירונדי",
+        "fr": "Rabbénou Yona de Gérone"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 28,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-29",
+      "person": {
+        "he": "רבי ידידיה מונסוניגו (הראשון)",
+        "fr": "Rabbi Yedidya Monsonego (l'ancien)"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 29,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-cheshvan-30",
+      "person": {
+        "he": "רבי אליעזר יהודה ולדנברג",
+        "fr": "Rabbi Eliezer Yehouda Waldenberg"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 30,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-cheshvan/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 2006
+    },
+    {
+      "id": "year-kislev-1",
+      "person": {
+        "he": "רבי אפרים אנקווה",
+        "fr": "Rabbi Ephraïm Alnaqua"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 1,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/",
+        "https://karvenu.co.il/hillulot/chodesh-kislev/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "description": {
+        "fr": "Rabbin de Tlemcen, figure majeure du judaïsme algérien."
+      }
+    },
+    {
+      "id": "year-kislev-2",
+      "person": {
+        "he": "רבי אהרון קוטלר",
+        "fr": "Rabbi Aharon Kotler"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 2,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-3",
+      "person": {
+        "he": "רבי מאיר כ\"ץ (אביו של הש\"ך)",
+        "fr": "Rabbi Méir Katz (père du Chakh)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 3,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-4",
+      "person": {
+        "he": "רבי רפאל כדיר צבאן",
+        "fr": "Rabbi Raphaël Kadir Tsaban"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 4,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/",
+        "https://karvenu.co.il/hillulot/chodesh-kislev/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1994
+    },
+    {
+      "id": "year-kislev-5",
+      "person": {
+        "he": "רבי שמואל אליעזר איידל'ש (המהרש\"א)",
+        "fr": "Rabbi Chmouel Eliezer Eidels (Maharcha)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 5,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-6",
+      "person": {
+        "he": "רבי שלמה עבו (מערבי)",
+        "fr": "Rabbi Chlomo Abou (Maaravi)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 6,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-7",
+      "person": {
+        "he": "רבי יוסף דוד זינצהיים",
+        "fr": "Rabbi Yossef David Sinzheim"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 7,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "description": {
+        "fr": "Premier grand rabbin du Consistoire central de France."
+      }
+    },
+    {
+      "id": "year-kislev-8",
+      "person": {
+        "he": "רבי אברהם הכהן יצחקי ('משמרות כהונה')",
+        "fr": "Rabbi Avraham HaCohen Yitshaki"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 8,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-9",
+      "person": {
+        "he": "רבי דובער שניאורי מחב\"ד (האדמו\"ר האמצעי)",
+        "fr": "Rabbi Dov Ber Schneouri (Admour HaEmtsaï)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 9,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/",
+        "https://hiloulots.com/hiloulot/kislev"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "mergeInto": "ann-mitteler"
+    },
+    {
+      "id": "year-kislev-10",
+      "person": {
+        "he": "רבי איסר זלמן מלצר",
+        "fr": "Rabbi Isser Zalman Meltzer"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 10,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/",
+        "https://karvenu.co.il/hillulot/chodesh-kislev/",
+        "https://hiloulots.com/hiloulot/kislev"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "deathYear": 1953
+    },
+    {
+      "id": "year-kislev-11",
+      "person": {
+        "he": "רבי שמחה אשכנזי מדעסוי ('הגהות הש\"ס')",
+        "fr": "Rabbi Simha Ashkenazi de Dessau"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 11,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-12",
+      "person": {
+        "he": "רבי יצחק חזקיה למפרונטי (פחד יצחק)",
+        "fr": "Rabbi Yitshak Hizkiya Lampronti (Pahad Yitshak)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 12,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-13",
+      "person": {
+        "he": "רבי דוד שלוש (מראקש)",
+        "fr": "Rabbi David Chelouche de Marrakech"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 13,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-14",
+      "person": {
+        "he": "רבי דוד אבוחצירא (עטרת ראשנו)",
+        "fr": "Rabbi David Abouhatseira (Ateret Rochénou)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 14,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-15",
+      "person": {
+        "he": "רבי רפאל אבן צור",
+        "fr": "Rabbi Raphaël Ibn Tsur"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 15,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-16",
+      "person": {
+        "he": "רבי יוסף בירדוגו",
+        "fr": "Rabbi Yossef Berdugo"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 16,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-17",
+      "person": {
+        "he": "רבי יוסף הורביץ (הסבא מנובהרדוק)",
+        "fr": "Rabbi Yossef Horowitz (Saba de Novardok)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 17,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-18",
+      "person": {
+        "he": "רבי אברהם בן הרמב\"ם",
+        "fr": "Rabbi Avraham ben Maïmonide"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 18,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/",
+        "https://hiloulots.com/hiloulot/kislev"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-19",
+      "person": {
+        "he": "רבי דב בער (המגיד ממזריטש)",
+        "fr": "Rabbi Dov Ber (Magguid de Mezeritch)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 19,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "mergeInto": "ann-magid"
+    },
+    {
+      "id": "year-kislev-20",
+      "person": {
+        "he": "רבי יצחק הוטנר",
+        "fr": "Rabbi Yitshak Hutner"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 20,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/",
+        "https://karvenu.co.il/hillulot/chodesh-kislev/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1980
+    },
+    {
+      "id": "year-kislev-21",
+      "person": {
+        "he": "רבי צבי פסח פראנק ('הר צבי')",
+        "fr": "Rabbi Tsvi Pessah Frank"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 21,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-22",
+      "person": {
+        "he": "רבי אברהם אביחצירא (בבא הנה)",
+        "fr": "Rabbi Avraham Abouhatseira (Baba Hana)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 22,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-23",
+      "person": {
+        "he": "רבי אריה לייב הכהן (בן ה'חפץ חיים')",
+        "fr": "Rabbi Aryeh Leib HaCohen (fils du Hafets Haïm)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 23,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-24",
+      "person": {
+        "he": "רבי חיים חזקיה מדיני ('שדי חמד')",
+        "fr": "Rabbi Haïm Hezkia Medini (Sdé Hemed)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 24,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-25",
+      "person": {
+        "he": "רבי יעקב עטלינגר ('ערוך לנר')",
+        "fr": "Rabbi Yaakov Ettlinger (Aroukh Laner)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 25,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-26",
+      "person": {
+        "he": "רבי אברהם בן דוד (הראב\"ד - בעל ההשגות)",
+        "fr": "Rabbi Avraham ben David (Raavad)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 26,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-27",
+      "person": {
+        "he": "רבי חיים מצ'רנוביץ ('באר מים חיים')",
+        "fr": "Rabbi Haïm de Tchernovitz (Beer Mayim Haïm)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 27,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-28",
+      "person": {
+        "he": "רבי חזקיהו די-סילוא ('פרי חדש')",
+        "fr": "Rabbi Hizkiya da Silva (Pri Hadach)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 28,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-29",
+      "person": {
+        "he": "רבי אברהם מיוחס",
+        "fr": "Rabbi Avraham Meyouhas"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 29,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-kislev-30",
+      "person": {
+        "he": "רבי אברהם חזן ('כוכבי אור')",
+        "fr": "Rabbi Avraham Hazzan (Kokhvé Or)"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 30,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/",
+        "https://karvenu.co.il/hillulot/chodesh-kislev/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1917
+    },
+    {
+      "id": "year-tevet-1",
+      "person": {
+        "he": "רבי שמעון יאיר חיים בכרך ('חוות יאיר')",
+        "fr": "Rabbi Yaïr Haïm Bacharach (Havot Yaïr)"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 1,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/",
+        "https://karvenu.co.il/hillulot/chodesh-tevet/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1702
+    },
+    {
+      "id": "year-tevet-2",
+      "person": {
+        "he": "רבי יעקב אבן צור",
+        "fr": "Rabbi Yaakov Ibn Tsur (Yaavets)"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 2,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/",
+        "https://karvenu.co.il/hillulot/chodesh-tevet/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1752
+    },
+    {
+      "id": "year-tevet-3",
+      "person": {
+        "he": "רבי דוד (בן ברוך) הכהן אזוג",
+        "fr": "Rabbi David ben Baroukh HaCohen Azog"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 3,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/",
+        "https://hiloulots.com/hiloulot/tevet"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-4",
+      "person": {
+        "he": "רבי שאול דוויק הכהן",
+        "fr": "Rabbi Chaoul Dweck HaCohen"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 4,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/",
+        "https://karvenu.co.il/hillulot/chodesh-tevet/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1933
+    },
+    {
+      "id": "year-tevet-5",
+      "person": {
+        "he": "רבי אברהם יעקב פרידמן מסדיגורא ('אביר יעקב')",
+        "fr": "Rabbi Avraham Yaakov Friedman de Sadigora"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 5,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/",
+        "https://karvenu.co.il/hillulot/chodesh-tevet/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1960
+    },
+    {
+      "id": "year-tevet-6",
+      "person": {
+        "he": "רבי יעקב ריישר ('שבות יעקב')",
+        "fr": "Rabbi Yaakov Reischer (Chevout Yaakov)"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 6,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-7",
+      "person": {
+        "he": "רבי משה דוד וואלי (ת' הרמח\"ל)",
+        "fr": "Rabbi Moché David Vali"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 7,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-8",
+      "person": {
+        "he": "רבי יצחק סבאג",
+        "fr": "Rabbi Yitshak Sebbag"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 8,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/",
+        "https://karvenu.co.il/hillulot/chodesh-tevet/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1971
+    },
+    {
+      "id": "year-tevet-9",
+      "person": {
+        "he": "רבי יוסף הנגיד מגרנדה",
+        "fr": "Yossef HaNaguid de Grenade"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 9,
+        "k": "y"
+      },
+      "category": "israel",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-10",
+      "person": {
+        "he": "רבי נתן שטרנהרץ מברסלב",
+        "fr": "Rabbi Nathan de Breslev"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 10,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/",
+        "https://karvenu.co.il/hillulot/chodesh-tevet/",
+        "https://hiloulots.com/hiloulot/tevet"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "deathYear": 1844
+    },
+    {
+      "id": "year-tevet-11",
+      "person": {
+        "he": "רבי יהושע ציון הלוי",
+        "fr": "Rabbi Yehoshoua Tsion HaLevi"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 11,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-12",
+      "person": {
+        "he": "רבי משה מרגליות ('פני משה')",
+        "fr": "Rabbi Moché Margaliot (Pné Moché)"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 12,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-13",
+      "person": {
+        "he": "רבי עזרא דנגור",
+        "fr": "Rabbi Ezra Dangour"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 13,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-14",
+      "person": {
+        "he": "רבי רפאל מאיר פאניז'ל",
+        "fr": "Rabbi Raphaël Méir Panigel"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 14,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-15",
+      "person": {
+        "he": "רבי חיים מרדכי רוזנבוים מנדבורנא",
+        "fr": "Rabbi Haïm Mordekhaï Rosenbaum de Nadvorna"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 15,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-16",
+      "person": {
+        "he": "רבי חיים קרייזווירטה",
+        "fr": "Rabbi Haïm Kreiswirth"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 16,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-17",
+      "person": {
+        "he": "רבי סלמאן מוצפי",
+        "fr": "Rabbi Salman Moutsafi"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 17,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/",
+        "https://hiloulots.com/hiloulot/tevet"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-18",
+      "person": {
+        "he": "רבי כלפון משה הכהן ('שואל ונשאל')",
+        "fr": "Rabbi Kalfon Moché HaCohen (Choel Venichal)"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 18,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/",
+        "https://hiloulots.com/hiloulot/tevet"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "mergeInto": "ann-shmuel-kalfon"
+    },
+    {
+      "id": "year-tevet-19",
+      "person": {
+        "he": "רבי אריה לייב הלר ('קצות החושן')",
+        "fr": "Rabbi Aryeh Leib Heller (Ktsot HaHochen)"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 19,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "mergeInto": "ann-ketzot"
+    },
+    {
+      "id": "year-tevet-20",
+      "person": {
+        "he": "רבי אליהו אליעזר מישקובסקי",
+        "fr": "Rabbi Eliyahou Eliezer Mishkovsky"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 20,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-21",
+      "person": {
+        "he": "רבי מצליח מאזוז",
+        "fr": "Rabbi Matsliah Mazouz"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 21,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-22",
+      "person": {
+        "he": "רבי שמואל הלר (מצפת)",
+        "fr": "Rabbi Chmouel Heller de Safed"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 22,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-23",
+      "person": {
+        "he": "רבי אברהם פלאג'י",
+        "fr": "Rabbi Avraham Palaggi"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 23,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/",
+        "https://hiloulots.com/hiloulot/tevet"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "mergeInto": "ann-palache"
+    },
+    {
+      "id": "year-tevet-24",
+      "person": {
+        "he": "רבי אליהו אליעזר דסלר ('מכתב מאליהו')",
+        "fr": "Rabbi Eliyahou Eliezer Dessler (Mikhtav MeEliyahou)"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 24,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-25",
+      "person": {
+        "he": "רבי יפת צוברי",
+        "fr": "Rabbi Yefet Tsoubiri"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 25,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-26",
+      "person": {
+        "he": "רבי יהושע מאמאן",
+        "fr": "Rabbi Yehoshoua Maman"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 26,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-27",
+      "person": {
+        "he": "רבי שמשון רפאל הירש",
+        "fr": "Rabbi Samson Raphaël Hirsch"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 27,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/",
+        "https://hiloulots.com/hiloulot/tevet"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-28",
+      "person": {
+        "he": "רבי משה תורג'מן",
+        "fr": "Rabbi Moché Tordjman"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 28,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tevet-29",
+      "person": {
+        "he": "רבי משה יהושע לייב דיסקין (מהרי\"ל דיסקין)",
+        "fr": "Rabbi Moché Yehoshoua Leib Diskin"
+      },
+      "h": {
+        "m": "tevet",
+        "d": 29,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%98%D7%91%D7%AA/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-1",
+      "person": {
+        "he": "רבי משה שיק (מהר\"ם שיק)",
+        "fr": "Rabbi Moché Schick (Maharam Schick)"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 1,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/",
+        "https://karvenu.co.il/hillulot/chodesh-shevat/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1879
+    },
+    {
+      "id": "year-shevat-2",
+      "person": {
+        "he": "רבי יוסף משאש",
+        "fr": "Rabbi Yossef Messas"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 2,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/",
+        "https://karvenu.co.il/hillulot/chodesh-shevat/",
+        "https://hiloulots.com/hiloulot/chevat"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "deathYear": 1974
+    },
+    {
+      "id": "year-shevat-3",
+      "person": {
+        "he": "רבי שמואל דוד מונק",
+        "fr": "Rabbi Chmouel David Munk"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 3,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-4",
+      "person": {
+        "he": "רבי אברהם כץ מקאליסק",
+        "fr": "Rabbi Avraham Katz de Kalisk"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 4,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/",
+        "https://karvenu.co.il/hillulot/chodesh-shevat/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1810
+    },
+    {
+      "id": "year-shevat-5",
+      "person": {
+        "he": "רבי יהודה אריה לייב אלתר מגור ('שפת אמת')",
+        "fr": "Rabbi Yehouda Aryeh Leib Alter (Sfat Emet)"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 5,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/",
+        "https://karvenu.co.il/hillulot/chodesh-shevat/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1905
+    },
+    {
+      "id": "year-shevat-6",
+      "person": {
+        "he": "רבי ישי שרעבי",
+        "fr": "Rabbi Yishaï Sharabi"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 6,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-7",
+      "person": {
+        "he": "רבי חיים חובארה",
+        "fr": "Rabbi Haïm Houbara"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 7,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-8",
+      "person": {
+        "he": "רבי יצחק טייב ('ערך השולחן')",
+        "fr": "Rabbi Yitshak Taïeb (Erekh HaChoulhan)"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 8,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-9",
+      "person": {
+        "he": "רבי אבא שלום שבזי",
+        "fr": "Rabbi Chalom Shabazi"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 9,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "description": {
+        "fr": "Poète et maître de la tradition juive yéménite."
+      }
+    },
+    {
+      "id": "year-shevat-10",
+      "person": {
+        "he": "רבי מאיר קצנלנבוגן (מהר\"ם פדאווה)",
+        "fr": "Rabbi Méir Katzenellenbogen (Maharam de Padoue)"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 10,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-11",
+      "person": {
+        "he": "רבי חיים טולידאנו (הרביעי)",
+        "fr": "Rabbi Haïm Toledano (le quatrième)"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 11,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-12",
+      "person": {
+        "he": "רבי חיים כפוסי",
+        "fr": "Rabbi Haïm Kapoussi"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 12,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-13",
+      "person": {
+        "he": "רבי יששכר שלמה טייכטל",
+        "fr": "Rabbi Issakhar Chlomo Teichtal"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 13,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-14",
+      "person": {
+        "he": "רבי יצחק אבוחצירא (דמן תולאל)",
+        "fr": "Rabbi Yitshak Abouhatseira de Toulal"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 14,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-15",
+      "person": {
+        "he": "רבי חיים מרדכי מרגליות ('שערי תשובה')",
+        "fr": "Rabbi Haïm Mordekhaï Margaliot (Chaaré Techouva)"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 15,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-16",
+      "person": {
+        "he": "רבי יוסף בן נאים",
+        "fr": "Rabbi Yossef Ben Naïm"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 16,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-17",
+      "person": {
+        "he": "רבי חיים פלאג'י",
+        "fr": "Rabbi Haïm Palaggi"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 17,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/",
+        "https://hiloulots.com/hiloulot/chevat"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-18",
+      "person": {
+        "he": "רבי יוסף לאצאטו",
+        "fr": "Rabbi Yossef Luzzatto"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 18,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-19",
+      "person": {
+        "he": "רבי שמעון גרינפלד (מהרש\"ג)",
+        "fr": "Rabbi Chimon Greenfeld"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 19,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-20",
+      "person": {
+        "he": "רבי עובדיה הדאיה",
+        "fr": "Rabbi Ovadia Hadaya"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 20,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/",
+        "https://karvenu.co.il/hillulot/chodesh-shevat/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1969
+    },
+    {
+      "id": "year-shevat-21",
+      "person": {
+        "he": "רבי משה גלאנטי",
+        "fr": "Rabbi Moché Galante"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 21,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-22",
+      "person": {
+        "he": "רבי מנחם מנדל מורגנשטרן (השרף מקוצק)",
+        "fr": "Rabbi Menahem Mendel de Kotzk"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 22,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-23",
+      "person": {
+        "he": "רבי יצחק חי בוכובזה",
+        "fr": "Rabbi Yitshak Haï Bokobza"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 23,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-24",
+      "person": {
+        "he": "רבי איסר יהודה אונטרמן",
+        "fr": "Rabbi Isser Yehouda Unterman"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 24,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-25",
+      "person": {
+        "he": "רבי ישראל ליפקין מסלנט",
+        "fr": "Rabbi Israël Salanter"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 25,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-26",
+      "person": {
+        "he": "רבי יעקב לנדא",
+        "fr": "Rabbi Yaakov Landau"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 26,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-27",
+      "person": {
+        "he": "רבי חיים בירדוגו",
+        "fr": "Rabbi Haïm Berdugo"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 27,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-28",
+      "person": {
+        "he": "רבי חיים נסים אבולעפיה",
+        "fr": "Rabbi Haïm Nissim Aboulafia"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 28,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-29",
+      "person": {
+        "he": "רבי נתן צבי פינקל (הסבא מסלבודקה)",
+        "fr": "Rabbi Nathan Tsvi Finkel (Saba de Slobodka)"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 29,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-shevat-30",
+      "person": {
+        "he": "רבי מנחם מנדל משקלוב",
+        "fr": "Rabbi Menahem Mendel de Shklov"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 30,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-adar-1",
+      "person": {
+        "he": "רבי אברהם אבן עזרא",
+        "fr": "Rabbi Avraham Ibn Ezra"
+      },
+      "h": {
+        "m": "adar",
+        "d": 1,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/",
+        "https://karvenu.co.il/hillulot/chodesh-adar/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "description": {
+        "fr": "Commentateur biblique, poète et savant médiéval."
+      },
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-2",
+      "person": {
+        "he": "רבי יום טוב אלגזי",
+        "fr": "Rabbi Yom Tov Algazi"
+      },
+      "h": {
+        "m": "adar",
+        "d": 2,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-3",
+      "person": {
+        "he": "רבי אליעזר די אבילא",
+        "fr": "Rabbi Eliezer De Avila"
+      },
+      "h": {
+        "m": "adar",
+        "d": 3,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-4",
+      "person": {
+        "he": "רב אחאי בר רב הונא",
+        "fr": "Rav Ahaï bar Rav Houna"
+      },
+      "h": {
+        "m": "adar",
+        "d": 4,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-5",
+      "person": {
+        "he": "רבי מרדכי שלמה פרידמן מבויאן",
+        "fr": "Rabbi Mordekhaï Chlomo Friedman de Boyan"
+      },
+      "h": {
+        "m": "adar",
+        "d": 5,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/",
+        "https://karvenu.co.il/hillulot/chodesh-adar/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "adarUnspecified": true,
+      "deathYear": 1971
+    },
+    {
+      "id": "year-adar-6",
+      "person": {
+        "he": "רבי אברהם אליהו (מוקוטובסקי) כי טוב ('התודעה')",
+        "fr": "Rabbi Avraham Eliyahou Ki Tov (Sefer HaTodaah)"
+      },
+      "h": {
+        "m": "adar",
+        "d": 6,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-7",
+      "person": {
+        "he": "רבי יעקב טולידאנו",
+        "fr": "Rabbi Yaakov Toledano"
+      },
+      "h": {
+        "m": "adar",
+        "d": 7,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-8",
+      "person": {
+        "he": "רבי אליהו הכהן האיתמרי ('שבט מוסר')",
+        "fr": "Rabbi Eliyahou HaCohen d'Izmir (Chevet Moussar)"
+      },
+      "h": {
+        "m": "adar",
+        "d": 8,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-9",
+      "person": {
+        "he": "רבי יצחק בן וואליד",
+        "fr": "Rabbi Yitshak Ben Walid"
+      },
+      "h": {
+        "m": "adar",
+        "d": 9,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/",
+        "https://hiloulots.com/hiloulot/adar"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-10",
+      "person": {
+        "he": "רבי גרשון אשכנזי ('עבודת הגרשוני')",
+        "fr": "Rabbi Guerchon Ashkenazi (Avodat HaGuerchouni)"
+      },
+      "h": {
+        "m": "adar",
+        "d": 10,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-11",
+      "person": {
+        "he": "רבי אברהם בורנשטיין מסוכוטשוב ('אבני נזר')",
+        "fr": "Rabbi Avraham Bornstein (Avné Nezer)"
+      },
+      "h": {
+        "m": "adar",
+        "d": 11,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-12",
+      "person": {
+        "he": "רבי אברהם אלנדאף",
+        "fr": "Rabbi Avraham Al-Nadaf"
+      },
+      "h": {
+        "m": "adar",
+        "d": 12,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-13",
+      "person": {
+        "he": "רבי משה פיינשטיין",
+        "fr": "Rabbi Moché Feinstein"
+      },
+      "h": {
+        "m": "adar",
+        "d": 13,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/",
+        "https://hiloulots.com/hiloulot/adar"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-14",
+      "person": {
+        "he": "רבי סעדיה אבן דנאן",
+        "fr": "Rabbi Saadia Ibn Danan"
+      },
+      "h": {
+        "m": "adar",
+        "d": 14,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-15",
+      "person": {
+        "he": "רבי צבי קיידנובר ('קב הישר')",
+        "fr": "Rabbi Tsvi Kaidanover (Kav HaYachar)"
+      },
+      "h": {
+        "m": "adar",
+        "d": 15,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-16",
+      "person": {
+        "he": "רבי אפרים שלום אנקווה",
+        "fr": "Rabbi Ephraïm Chalom Alnaqua"
+      },
+      "h": {
+        "m": "adar",
+        "d": 16,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-17",
+      "person": {
+        "he": "רבי שמעון סופר ('מכתב סופר')",
+        "fr": "Rabbi Chimon Sofer"
+      },
+      "h": {
+        "m": "adar",
+        "d": 17,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-18",
+      "person": {
+        "he": "רבי אברהם די בוטון ('לחם משנה')",
+        "fr": "Rabbi Avraham de Boton (Lehem Michné)"
+      },
+      "h": {
+        "m": "adar",
+        "d": 18,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-19",
+      "person": {
+        "he": "רבי יוסף חיים זוננפלד",
+        "fr": "Rabbi Yossef Haïm Sonnenfeld"
+      },
+      "h": {
+        "m": "adar",
+        "d": 19,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/",
+        "https://hiloulots.com/hiloulot/adar"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-20",
+      "person": {
+        "he": "רבי שלמה זלמן אויערבאך",
+        "fr": "Rabbi Chlomo Zalman Auerbach"
+      },
+      "h": {
+        "m": "adar",
+        "d": 20,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/",
+        "https://hiloulots.com/hiloulot/adar"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-21",
+      "person": {
+        "he": "רבי אלימלך מליז'נסק ('נועם אלימלך')",
+        "fr": "Rabbi Elimelekh de Lizhensk"
+      },
+      "h": {
+        "m": "adar",
+        "d": 21,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/",
+        "https://hiloulots.com/hiloulot/adar"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-22",
+      "person": {
+        "he": "רבי יחיאל מיכל עפשטיין ('ערוך השולחן')",
+        "fr": "Rabbi Yehiel Mikhel Epstein (Aroukh HaChoulhan)"
+      },
+      "h": {
+        "m": "adar",
+        "d": 22,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-23",
+      "person": {
+        "he": "רבי יאשיהו פינטו (הראשון)",
+        "fr": "Rabbi Yochiyahou Pinto"
+      },
+      "h": {
+        "m": "adar",
+        "d": 23,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/",
+        "https://hiloulots.com/hiloulot/adar"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-24",
+      "person": {
+        "he": "רבי אליעזר רחמים ידיד הלוי",
+        "fr": "Rabbi Eliezer Rahamim Yedid HaLevi"
+      },
+      "h": {
+        "m": "adar",
+        "d": 24,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-25",
+      "person": {
+        "he": "רבי יצחק אביחצירא (הבבא חאקי)",
+        "fr": "Rabbi Yitshak Abouhatseira (Baba Haki)"
+      },
+      "h": {
+        "m": "adar",
+        "d": 25,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-26",
+      "person": {
+        "he": "רבי שלמה סלימאן פרץ",
+        "fr": "Rabbi Chlomo Souliman Peretz"
+      },
+      "h": {
+        "m": "adar",
+        "d": 26,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-27",
+      "person": {
+        "he": "רבי יוסף שאול נתנזון ('שואל ומשיב')",
+        "fr": "Rabbi Yossef Chaoul Nathanson (Choel Ouméchiv)"
+      },
+      "h": {
+        "m": "adar",
+        "d": 27,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-28",
+      "person": {
+        "he": "רבי שמואל אבן דנאן",
+        "fr": "Rabbi Chmouel Ibn Danan"
+      },
+      "h": {
+        "m": "adar",
+        "d": 28,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-adar-29",
+      "person": {
+        "he": "רבי שלמה רבינוביץ מרדומסק ('תפארת שלמה')",
+        "fr": "Rabbi Chlomo Rabinowicz de Radomsk"
+      },
+      "h": {
+        "m": "adar",
+        "d": 29,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%93%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "adarUnspecified": true
+    },
+    {
+      "id": "year-nisan-1",
+      "person": {
+        "he": "רבי שמואל הלוי קעלין ('מחצית השקל')",
+        "fr": "Rabbi Chmouel HaLevi Kellin (Mahatsit HaChekel)"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 1,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-nisan/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1806
+    },
+    {
+      "id": "year-nisan-2",
+      "person": {
+        "he": "רבי ישעיהו באסאן",
+        "fr": "Rabbi Yechayahou Bassan"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 2,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-3",
+      "person": {
+        "he": "רבי אריה לייב גרוסנס",
+        "fr": "Rabbi Aryeh Leib Grossnass"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 3,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-4",
+      "person": {
+        "he": "רבי רחמים נסים יצחק פלאג'י ('יפה ללב')",
+        "fr": "Rabbi Rahamim Nissim Yitshak Palaggi (Yafé LaLev)"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 4,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-nisan/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1907
+    },
+    {
+      "id": "year-nisan-5",
+      "person": {
+        "he": "רבי שלמה מלכה",
+        "fr": "Rabbi Chlomo Malka"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 5,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-6",
+      "person": {
+        "he": "רבי חיים אבולעפיה",
+        "fr": "Rabbi Haïm Aboulafia"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 6,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/",
+        "https://hiloulots.com/hiloulot/nissan"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-7",
+      "person": {
+        "he": "רבי שאול צדקה",
+        "fr": "Rabbi Chaoul Tsadka"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 7,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-8",
+      "person": {
+        "he": "רבי שלמה מוסאיוף",
+        "fr": "Rabbi Chlomo Moussaïeff"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 8,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-9",
+      "person": {
+        "he": "רבי אריה לוין",
+        "fr": "Rabbi Aryeh Levin"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 9,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-nisan/",
+        "https://hiloulots.com/hiloulot/nissan"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "deathYear": 1969
+    },
+    {
+      "id": "year-nisan-10",
+      "person": {
+        "he": "רבי חיים בנימין פונטרימולי ('פתח הדביר')",
+        "fr": "Rabbi Haïm Binyamin Pontremoli (Petah HaDvir)"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 10,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-11",
+      "person": {
+        "he": "רבי ישעיה הורביץ ('השל\"ה')",
+        "fr": "Rabbi Yechayahou Horowitz (Chla)"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 11,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-12",
+      "person": {
+        "he": "רבי שמעון מלכה",
+        "fr": "Rabbi Chimon Malka"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 12,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-13",
+      "person": {
+        "he": "רבי משה אלשיך (ה'אלשיך')",
+        "fr": "Rabbi Moché Alcheikh"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 13,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/",
+        "https://hiloulots.com/hiloulot/nissan"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-14",
+      "person": {
+        "he": "רבי אברהם יפה'ן",
+        "fr": "Rabbi Avraham Yaffen"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 14,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-15",
+      "person": {
+        "he": "רבי שמואל הלוי וואזנר",
+        "fr": "Rabbi Chmouel HaLevi Wosner"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 15,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-16",
+      "person": {
+        "he": "רבי אברהם ראובן סופר ('ילקוט הראובני')",
+        "fr": "Rabbi Avraham Reouven Sofer (Yalkout Reouveni)"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 16,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-17",
+      "person": {
+        "he": "רבי מאיר שלום אבוחצירא (בבא מאיר)",
+        "fr": "Rabbi Méir Chalom Abouhatseira (Baba Méir)"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 17,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-18",
+      "person": {
+        "he": "רבי יצחק בילמונטי ('שער המלך')",
+        "fr": "Rabbi Yitshak Belmonte (Chaar HaMelekh)"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 18,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-19",
+      "person": {
+        "he": "רבי אליהו בקשי-דורון",
+        "fr": "Rabbi Eliyahou Bakchi-Doron"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 19,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-20",
+      "person": {
+        "he": "רבי בוגיד חנינא סעדון",
+        "fr": "Rabbi Bougid Hanina Saadoun"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 20,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-nisan/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 2006
+    },
+    {
+      "id": "year-nisan-21",
+      "person": {
+        "he": "רבי יצחק חורי",
+        "fr": "Rabbi Yitshak Houri"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 21,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-22",
+      "person": {
+        "he": "רבי שאול אבן דנאן",
+        "fr": "Rabbi Chaoul Ibn Danan"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 22,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-23",
+      "person": {
+        "he": "רבי משה מטראני ('המבי\"ט')",
+        "fr": "Rabbi Moché de Trani (Mabit)"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 23,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-24",
+      "person": {
+        "he": "רבי מנחם מאזוז",
+        "fr": "Rabbi Menahem Mazouz"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 24,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-25",
+      "person": {
+        "he": "רבי חיים הכהן (מארם צובא)",
+        "fr": "Rabbi Haïm HaCohen d'Alep"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 25,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-26",
+      "person": {
+        "he": "רבי אפרים נבון ('מחנה אפרים')",
+        "fr": "Rabbi Ephraïm Navon (Mahane Ephraïm)"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 26,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-27",
+      "person": {
+        "he": "רבי זכריה יחיאל שרעבי",
+        "fr": "Rabbi Zekharya Yehiel Sharabi"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 27,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-28",
+      "person": {
+        "he": "רבי יחיא צאלח (המהרי\"ץ)",
+        "fr": "Rabbi Yahya Saleh (Maharits)"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 28,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-29",
+      "person": {
+        "he": "רבי משה פאלייר מקוברין",
+        "fr": "Rabbi Moché Pallier de Kobrin"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 29,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-nisan-30",
+      "person": {
+        "he": "רבי יוסף הלוי מיגאש (ר\"י מיגאש)",
+        "fr": "Rabbi Yossef HaLevi Ibn Migash"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 30,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-1",
+      "person": {
+        "he": "רבי יעקב בי רב",
+        "fr": "Rabbi Yaakov Beirav"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 1,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-2",
+      "person": {
+        "he": "רבי יעקב יוסף",
+        "fr": "Rabbi Yaakov Yossef"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 2,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/",
+        "https://karvenu.co.il/hillulot/chodesh-iyar/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 2013
+    },
+    {
+      "id": "year-iyar-3",
+      "person": {
+        "he": "רבי יצחק פרחי",
+        "fr": "Rabbi Yitshak Farhi"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 3,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-4",
+      "person": {
+        "he": "רבי יוסף תאומים ('פרי מגדים')",
+        "fr": "Rabbi Yossef Teomim (Pri Megadim)"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 4,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-5",
+      "person": {
+        "he": "רבי מאיר אויערבך",
+        "fr": "Rabbi Méir Auerbach"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 5,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-6",
+      "person": {
+        "he": "רבי לוי בר גרשום (הרלב\"ג)",
+        "fr": "Rabbi Lévi ben Guershom (Ralbag)"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 6,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "description": {
+        "fr": "Philosophe, astronome et commentateur biblique."
+      }
+    },
+    {
+      "id": "year-iyar-7",
+      "person": {
+        "he": "רבי שלמה אפרים לונטשיץ ('כלי יקר')",
+        "fr": "Rabbi Chlomo Ephraïm Luntschitz (Kli Yakar)"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 7,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-8",
+      "person": {
+        "he": "רבי שאול כהן ('לחם הביכורים')",
+        "fr": "Rabbi Chaoul HaCohen (Lehem HaBikourim)"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 8,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-9",
+      "person": {
+        "he": "רבי שלום משאש ('דברי שלום')",
+        "fr": "Rabbi Chalom Messas"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 9,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "description": {
+        "fr": "Grand rabbin de Jérusalem."
+      }
+    },
+    {
+      "id": "year-iyar-10",
+      "person": {
+        "he": "רבי יצחק אייזיק סאפרין מקומרנא ('היכל הברכה')",
+        "fr": "Rabbi Yitshak Aizik Safrin de Komarno"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 10,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-11",
+      "person": {
+        "he": "רבי אליהו שמאע הלוי",
+        "fr": "Rabbi Eliyahou Shema HaLevi"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 11,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-12",
+      "person": {
+        "he": "רבי מסעוד אביחצירא",
+        "fr": "Rabbi Massoud Abouhatseira"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 12,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-13",
+      "person": {
+        "he": "רבי יעקב אבולעפיה",
+        "fr": "Rabbi Yaakov Aboulafia"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 13,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-14",
+      "person": {
+        "he": "רבי אליהו חיים מייזל",
+        "fr": "Rabbi Eliyahou Haïm Meisels"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 14,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-15",
+      "person": {
+        "he": "רבי דוד יהודיוף",
+        "fr": "Rabbi David Yehoudioff"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 15,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-16",
+      "person": {
+        "he": "רבי יצחק חי טייב (לא מת, 'חלב חטים')",
+        "fr": "Rabbi Yitshak Haï Taïeb"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 16,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-17",
+      "person": {
+        "he": "רבי יחזקאל הלוי לנדא ('נודע ביהודה')",
+        "fr": "Rabbi Yehezkel Landau (Noda BiYehouda)"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 17,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-18",
+      "person": {
+        "he": "רבי שלום בוזאגלו ('מקדש מלך')",
+        "fr": "Rabbi Chalom Bouzaglo (Mikdach Melekh)"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 18,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-19",
+      "person": {
+        "he": "רבי עזרא עטייה",
+        "fr": "Rabbi Ezra Attiya"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 19,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-20",
+      "person": {
+        "he": "רבי חיים אברהם גאגין (אג\"ן)",
+        "fr": "Rabbi Haïm Avraham Gagin"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 20,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/",
+        "https://karvenu.co.il/hillulot/chodesh-iyar/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1848
+    },
+    {
+      "id": "year-iyar-21",
+      "person": {
+        "he": "רבי יחיא אביחצירא",
+        "fr": "Rabbi Yahya Abouhatseira"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 21,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-22",
+      "person": {
+        "he": "רבי שלמה אליעזר אלפנדרי (הסבא קדישא)",
+        "fr": "Rabbi Chlomo Eliezer Alfandari (Saba Kadisha)"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 22,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-23",
+      "person": {
+        "he": "רבי משה מיכאלשווילי",
+        "fr": "Rabbi Moché Mikhaélichvili"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 23,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-24",
+      "person": {
+        "he": "רבי יצחק אבן דנאן",
+        "fr": "Rabbi Yitshak Ibn Danan"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 24,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-25",
+      "person": {
+        "he": "רבי חיים חורי",
+        "fr": "Rabbi Haïm Houri"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 25,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/",
+        "https://hiloulots.com/hiloulot/iyar"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-26",
+      "person": {
+        "he": "רב סעדיה גאון",
+        "fr": "Rav Saadia Gaon"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 26,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-27",
+      "person": {
+        "he": "סול סוליקא חג'וואל (ללה סוליקה)",
+        "fr": "Lalla Soulika Hatchouel"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 27,
+        "k": "y"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "description": {
+        "fr": "Jeune Juive de Fès, connue dans la mémoire juive marocaine sous le nom de Lalla Soulika. Sa commémoration relève de cette tradition.",
+        "he": "צעירה יהודייה מפאס, הידועה במסורת יהדות מרוקו בשם ללה סוליקה."
+      }
+    },
+    {
+      "id": "year-iyar-28",
+      "person": {
+        "he": "רבי יצחק מקורביל ('סמ\"ק')",
+        "fr": "Rabbi Yitshak de Corbeil (Semak)"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 28,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-iyar-29",
+      "person": {
+        "he": "רבי ששון כדורי",
+        "fr": "Rabbi Sasson Kadouri"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 29,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-1",
+      "person": {
+        "he": "רבי יוסף ניסים בורלא",
+        "fr": "Rabbi Yossef Nissim Bourla"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 1,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-2",
+      "person": {
+        "he": "רבי דוד שלוש",
+        "fr": "Rabbi David Chelouche"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 2,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-3",
+      "person": {
+        "he": "רבי עובדיה מברטנורא",
+        "fr": "Rabbi Ovadia de Bertinoro"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 3,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "description": {
+        "fr": "Commentateur de la Michna."
+      }
+    },
+    {
+      "id": "year-sivan-4",
+      "person": {
+        "he": "רבי מנצור מרזוק",
+        "fr": "Rabbi Mansour Marzouk"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 4,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-5",
+      "person": {
+        "he": "רבי מרדכי כרמי ('מאמר מרדכי')",
+        "fr": "Rabbi Mordekhaï Carmi (Maamar Mordekhaï)"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 5,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-sivan/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1825
+    },
+    {
+      "id": "year-sivan-6",
+      "person": {
+        "he": "רבי ישראל בעל שם טוב",
+        "fr": "Rabbi Israël Baal Chem Tov"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 6,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-sivan/",
+        "https://hiloulots.com/hiloulot/sivan"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "description": {
+        "fr": "Figure fondatrice du hassidisme."
+      },
+      "deathYear": 1760,
+      "mergeInto": "ann-besht"
+    },
+    {
+      "id": "year-sivan-7",
+      "person": {
+        "he": "רבי זליג ראובן בנגיס",
+        "fr": "Rabbi Zelig Reuven Bengis"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 7,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-sivan/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1953
+    },
+    {
+      "id": "year-sivan-8",
+      "person": {
+        "he": "רבי יהושע מונסוניגו",
+        "fr": "Rabbi Yehoshoua Monsonego"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 8,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-9",
+      "person": {
+        "he": "רבי יעקב חיים סופר ('כף החיים')",
+        "fr": "Rabbi Yaakov Haïm Sofer (Kaf HaHaïm)"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 9,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-sivan/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1939
+    },
+    {
+      "id": "year-sivan-10",
+      "person": {
+        "he": "רבי יצחק אלפאסי (הרי\"ף)",
+        "fr": "Rabbi Yitshak Alfasi (Rif)"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 10,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-11",
+      "person": {
+        "he": "רבי יחיא יצחק הלוי",
+        "fr": "Rabbi Yahya Yitshak HaLevi"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 11,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-12",
+      "person": {
+        "he": "רבי דוד פארדו ('שושנים לדוד')",
+        "fr": "Rabbi David Pardo (Chochanim LeDavid)"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 12,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-13",
+      "person": {
+        "he": "רבי יעקב מוצפי",
+        "fr": "Rabbi Yaakov Moutsafi"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 13,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/",
+        "https://hiloulots.com/hiloulot/sivan"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-14",
+      "person": {
+        "he": "רבי חיים מוואלוז'ין",
+        "fr": "Rabbi Haïm de Volozhin"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 14,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-15",
+      "person": {
+        "he": "רבי ידידיה רפאל חי אבולעפיה (היר\"א)",
+        "fr": "Rabbi Yedidya Raphaël Haï Aboulafia (Yara)"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 15,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-16",
+      "person": {
+        "he": "רבי גדליה נדל",
+        "fr": "Rabbi Guedalia Nadel"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 16,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-17",
+      "person": {
+        "he": "רבי אליהו שריקי",
+        "fr": "Rabbi Eliyahou Chriki"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 17,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-18",
+      "person": {
+        "he": "רבי ישראל אביחצירא (מקולומבשאר)",
+        "fr": "Rabbi Israël Abouhatseira de Colomb-Béchar"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 18,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-19",
+      "person": {
+        "he": "רבי יהודה בן עטר",
+        "fr": "Rabbi Yehouda Ben Attar"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 19,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-20",
+      "person": {
+        "he": "רבי חיים מרדכי לבטון",
+        "fr": "Rabbi Haïm Mordekhaï Labaton"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 20,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/",
+        "https://karvenu.co.il/hillulot/chodesh-sivan/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1869
+    },
+    {
+      "id": "year-sivan-21",
+      "person": {
+        "he": "רבי רפאל חיים נחמיאס",
+        "fr": "Rabbi Raphaël Haïm Nahmias"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 21,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-22",
+      "person": {
+        "he": "רבי אליהו בכור חזן ('תעלומות לב')",
+        "fr": "Rabbi Eliyahou Bekhor Hazan (Taaloumot Lev)"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 22,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-23",
+      "person": {
+        "he": "רבי יהודה אסאד",
+        "fr": "Rabbi Yehouda Assad"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 23,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-24",
+      "person": {
+        "he": "רבי מסעוד הכהן אלחדד",
+        "fr": "Rabbi Massoud HaCohen Elhadad"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 24,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-25",
+      "person": {
+        "he": "רבן שמעון בן גמליאל (הזקן)",
+        "fr": "Rabban Chimon ben Gamliel l'Ancien"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 25,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-26",
+      "person": {
+        "he": "רבי דוד בן שושן",
+        "fr": "Rabbi David Ben Chochan"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 26,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-27",
+      "person": {
+        "he": "רבי חנינא בן תרדיון",
+        "fr": "Rabbi Hanania ben Teradion"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 27,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/",
+        "https://hiloulots.com/hiloulot/sivan"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-28",
+      "person": {
+        "he": "רבי אברהם חיים אדאדי",
+        "fr": "Rabbi Avraham Haïm Addadi"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 28,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-29",
+      "person": {
+        "he": "רבי מכלוף אלעסרי",
+        "fr": "Rabbi Makhlouf Elassri"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 29,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-sivan-30",
+      "person": {
+        "he": "רבי שלמה קלוגר",
+        "fr": "Rabbi Chlomo Kluger"
+      },
+      "h": {
+        "m": "sivan",
+        "d": 30,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A1%D7%99%D7%95%D7%9F/",
+        "https://hiloulots.com/hiloulot/sivan"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-1",
+      "person": {
+        "he": "רבי קלונימוס קלמן עפשטיין ('מאור ושמש')",
+        "fr": "Rabbi Kalonymos Kalman Epstein (Maor VaChemech)"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 1,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-2",
+      "person": {
+        "he": "רבי יוסף בן וואליד",
+        "fr": "Rabbi Yossef Ben Walid"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 2,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-3",
+      "person": {
+        "he": "רבי יהושע ישעיה נויבירט ('שמירת שבת כהלכתה')",
+        "fr": "Rabbi Yehoshoua Yechaya Neuwirth (Chemirat Chabbat Kehilkhata)"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 3,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-4",
+      "person": {
+        "he": "רבי יעקב תם (רבינו תם)",
+        "fr": "Rabbi Yaakov Tam (Rabbénou Tam)"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 4,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/",
+        "https://karvenu.co.il/hillulot/chodesh-tammuz/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1171
+    },
+    {
+      "id": "year-tamuz-5",
+      "person": {
+        "he": "רבי כליפה כהן (השני)",
+        "fr": "Rabbi Khalifa HaCohen (le second)"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 5,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-6",
+      "person": {
+        "he": "רבי יעקב ספיר",
+        "fr": "Rabbi Yaakov Sapir"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 6,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-7",
+      "person": {
+        "he": "רבי מרדכי קורקוס",
+        "fr": "Rabbi Mordekhaï Corcos"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 7,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-8",
+      "person": {
+        "he": "רבי אליהו מני",
+        "fr": "Rabbi Eliyahou Mani"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 8,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/",
+        "https://karvenu.co.il/hillulot/chodesh-tammuz/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1899
+    },
+    {
+      "id": "year-tamuz-9",
+      "person": {
+        "he": "רבי זלמן סורוצקין",
+        "fr": "Rabbi Zalman Sorotzkin"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 9,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-10",
+      "person": {
+        "he": "רבי דוד חסין",
+        "fr": "Rabbi David Hassine"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 10,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/",
+        "https://karvenu.co.il/hillulot/chodesh-tammuz/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "description": {
+        "fr": "Poète liturgique marocain."
+      },
+      "deathYear": 1792
+    },
+    {
+      "id": "year-tamuz-11",
+      "person": {
+        "he": "רבי צבי הירש מזידיטשוב",
+        "fr": "Rabbi Tsvi Hirsch de Zhydatchov"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 11,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-12",
+      "person": {
+        "he": "רבי יעקב (בעל הטורים)",
+        "fr": "Rabbi Yaakov ben Asher (Baal HaTourim)"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 12,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-13",
+      "person": {
+        "he": "רבי יעקב פיתוסי",
+        "fr": "Rabbi Yaakov Fitoussi"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 13,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-14",
+      "person": {
+        "he": "רבי יוסף מטראני (מהרי''ט)",
+        "fr": "Rabbi Yossef de Trani (Maharit)"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 14,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-15",
+      "person": {
+        "he": "רבי אריה לייב גינצבורג ('שאגת אריה')",
+        "fr": "Rabbi Aryeh Leib Ginzburg (Chaagat Aryeh)"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 15,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-16",
+      "person": {
+        "he": "רבי אברהם יהושע ה. מקופיטשניץ",
+        "fr": "Rabbi Avraham Yehoshoua Heschel de Kopitchnitz"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 16,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-17",
+      "person": {
+        "he": "רבי ישראל אנקווה ('מנורת המאור')",
+        "fr": "Rabbi Israël Alnaqua (Menorat HaMaor)"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 17,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-18",
+      "person": {
+        "he": "רבי יוסף קאפח",
+        "fr": "Rabbi Yossef Kafih"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 18,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-19",
+      "person": {
+        "he": "רבי בן ציון אבא שאול",
+        "fr": "Rabbi Ben Tsion Abba Chaoul"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 19,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/",
+        "https://hiloulots.com/hiloulot/tamouz"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-20",
+      "person": {
+        "he": "רבי אברהם חיים נאה ('קצות השלחן')",
+        "fr": "Rabbi Avraham Haïm Naeh"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 20,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/",
+        "https://karvenu.co.il/hillulot/chodesh-tammuz/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1954
+    },
+    {
+      "id": "year-tamuz-21",
+      "person": {
+        "he": "רבי יצחק גברא",
+        "fr": "Rabbi Yitshak Gabra"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 21,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-22",
+      "person": {
+        "he": "רבי רפאל משה אלבאז (הרמ\"א)",
+        "fr": "Rabbi Raphaël Moché Elbaz"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 22,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-23",
+      "person": {
+        "he": "רבי יוסף חיים ילוז",
+        "fr": "Rabbi Yossef Haïm Yelouz"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 23,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-24",
+      "person": {
+        "he": "רבי יהושע בירדוגו",
+        "fr": "Rabbi Yehoshoua Berdugo"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 24,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-25",
+      "person": {
+        "he": "רבי ישראל אליהו יהושע טרונק מקוטנא",
+        "fr": "Rabbi Israël Yehoshoua Trunk de Kutno"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 25,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-26",
+      "person": {
+        "he": "רבי אהרן ברכיה ממודינה ('מעבר יבק')",
+        "fr": "Rabbi Aharon Berekhya de Modène (Maavar Yabok)"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 26,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-27",
+      "person": {
+        "he": "רבי אלעזר אבוחצירא",
+        "fr": "Rabbi Elazar Abouhatseira"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 27,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-28",
+      "person": {
+        "he": "רבי שלמה גאנצפריד ('קיצור שולחן ערוך')",
+        "fr": "Rabbi Chlomo Ganzfried (Kitsour Choulhan Aroukh)"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 28,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-tamuz-29",
+      "person": {
+        "he": "רבי שלמה יצחקי (רש\"י)",
+        "fr": "Rabbi Chlomo Yitshaki (Rachi)"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 29,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "sourceCount": 1,
+      "annual": true,
+      "description": {
+        "fr": "Commentateur de la Bible et du Talmud."
+      },
+      "mergeInto": "ann-rashi"
+    },
+    {
+      "id": "year-av-1",
+      "person": {
+        "he": "רבי מרדכי סגרון",
+        "fr": "Rabbi Mordekhaï Sagron"
+      },
+      "h": {
+        "m": "av",
+        "d": 1,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-2",
+      "person": {
+        "he": "רבי שריה דבליצקי",
+        "fr": "Rabbi Seraya Deblitzky"
+      },
+      "h": {
+        "m": "av",
+        "d": 2,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-3",
+      "person": {
+        "he": "רבי שמשון מאוסטרופולי",
+        "fr": "Rabbi Chimchon d'Ostropoli"
+      },
+      "h": {
+        "m": "av",
+        "d": 3,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/",
+        "https://karvenu.co.il/hillulot/chodesh-av/",
+        "https://hiloulots.com/hiloulot/av"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "deathYear": 1648
+    },
+    {
+      "id": "year-av-4",
+      "person": {
+        "he": "רבי רפאל אנקווה",
+        "fr": "Rabbi Raphaël Alnaqua"
+      },
+      "h": {
+        "m": "av",
+        "d": 4,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/",
+        "https://karvenu.co.il/hillulot/chodesh-av/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1935
+    },
+    {
+      "id": "year-av-5",
+      "person": {
+        "he": "רבי גדליה חיון",
+        "fr": "Rabbi Guedalia Hayoun"
+      },
+      "h": {
+        "m": "av",
+        "d": 5,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-6",
+      "person": {
+        "he": "רבי מנחם אבן זרח",
+        "fr": "Rabbi Menahem Ibn Zerah"
+      },
+      "h": {
+        "m": "av",
+        "d": 6,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-7",
+      "person": {
+        "he": "רבי שלום נח ברזובסקי מסלונים ('נתיבות שלום')",
+        "fr": "Rabbi Chalom Noah Berezovsky (Netivot Chalom)"
+      },
+      "h": {
+        "m": "av",
+        "d": 7,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/",
+        "https://karvenu.co.il/hillulot/chodesh-av/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 2000
+    },
+    {
+      "id": "year-av-8",
+      "person": {
+        "he": "רבי שמחה זיסל זיו (הסבא מקלם)",
+        "fr": "Rabbi Simha Zissel Ziv (Saba de Kelm)"
+      },
+      "h": {
+        "m": "av",
+        "d": 8,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-9",
+      "person": {
+        "he": "רבי יצחק ניסים",
+        "fr": "Rabbi Yitshak Nissim"
+      },
+      "h": {
+        "m": "av",
+        "d": 9,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-10",
+      "person": {
+        "he": "רבי מסעוד חי רוקח ('מעשה רוקח')",
+        "fr": "Rabbi Massoud Haï Rokeah (Maassé Rokeah)"
+      },
+      "h": {
+        "m": "av",
+        "d": 10,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-11",
+      "person": {
+        "he": "רבי יצחק בלאזר",
+        "fr": "Rabbi Yitshak Blazer"
+      },
+      "h": {
+        "m": "av",
+        "d": 11,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-12",
+      "person": {
+        "he": "רבי מאיר הכהן מרוטנבורג ('הגהות מיימוניות')",
+        "fr": "Rabbi Méir HaCohen de Rothenburg (Hagahot Maïmoniyot)"
+      },
+      "h": {
+        "m": "av",
+        "d": 12,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-13",
+      "person": {
+        "he": "רבי נתן נטע שפירא ('מגלה עמוקות')",
+        "fr": "Rabbi Nathan Nata Shapira (Megalé Amoukot)"
+      },
+      "h": {
+        "m": "av",
+        "d": 13,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-14",
+      "person": {
+        "he": "נחום איש גמזו",
+        "fr": "Rabbi Nahoum Ich Gamzou"
+      },
+      "h": {
+        "m": "av",
+        "d": 14,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-15",
+      "person": {
+        "he": "רבי עמרם בן דיוואן",
+        "fr": "Rabbi Amram Ben Diwan"
+      },
+      "h": {
+        "m": "av",
+        "d": 15,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-16",
+      "person": {
+        "he": "רבי משה מונטפיורי",
+        "fr": "Sir Moïse Montefiore"
+      },
+      "h": {
+        "m": "av",
+        "d": 16,
+        "k": "y"
+      },
+      "category": "israel",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-17",
+      "person": {
+        "he": "רבי שמשון ורטהיימר",
+        "fr": "Rabbi Samson Wertheimer"
+      },
+      "h": {
+        "m": "av",
+        "d": 17,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-18",
+      "person": {
+        "he": "רבי שם טוב גאגין",
+        "fr": "Rabbi Chem Tov Gaguine"
+      },
+      "h": {
+        "m": "av",
+        "d": 18,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-19",
+      "person": {
+        "he": "רבי יעקב כולי ('מעם לועז')",
+        "fr": "Rabbi Yaakov Kouli (Meam Loez)"
+      },
+      "h": {
+        "m": "av",
+        "d": 19,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/",
+        "https://hiloulots.com/hiloulot/av"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-av-20",
+      "person": {
+        "he": "רבי יחיא קורח",
+        "fr": "Rabbi Yahya Korah"
+      },
+      "h": {
+        "m": "av",
+        "d": 20,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-21",
+      "person": {
+        "he": "רבי יעקב חי זריהן",
+        "fr": "Rabbi Yaakov Haï Zerihan"
+      },
+      "h": {
+        "m": "av",
+        "d": 21,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-22",
+      "person": {
+        "he": "רבי מרדכי (בן הלל, 'המרדכי')",
+        "fr": "Rabbi Mordekhaï ben Hillel"
+      },
+      "h": {
+        "m": "av",
+        "d": 22,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-23",
+      "person": {
+        "he": "רבי משה עדס",
+        "fr": "Rabbi Moché Adès"
+      },
+      "h": {
+        "m": "av",
+        "d": 23,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-24",
+      "person": {
+        "he": "רבי אפרים זלמן מרגליות",
+        "fr": "Rabbi Ephraïm Zalman Margaliot"
+      },
+      "h": {
+        "m": "av",
+        "d": 24,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-25",
+      "person": {
+        "he": "רבי שלום כהן",
+        "fr": "Rabbi Chalom Cohen"
+      },
+      "h": {
+        "m": "av",
+        "d": 25,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-26",
+      "person": {
+        "he": "רבי יששכר אצראף",
+        "fr": "Rabbi Issakhar Assaraf"
+      },
+      "h": {
+        "m": "av",
+        "d": 26,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-27",
+      "person": {
+        "he": "רבי יהודה פתייה",
+        "fr": "Rabbi Yehouda Fetaya"
+      },
+      "h": {
+        "m": "av",
+        "d": 27,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-28",
+      "person": {
+        "he": "רבי דוד כהן (הנזיר)",
+        "fr": "Rabbi David Cohen (le Nazir)"
+      },
+      "h": {
+        "m": "av",
+        "d": 28,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-av-29",
+      "person": {
+        "he": "רבי שמואל סלנט",
+        "fr": "Rabbi Chmouel Salant"
+      },
+      "h": {
+        "m": "av",
+        "d": 29,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/",
+        "https://hiloulots.com/hiloulot/av"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-av-30",
+      "person": {
+        "he": "רבי זלמן נחמיה גולדברג",
+        "fr": "Rabbi Zalman Nehemia Goldberg"
+      },
+      "h": {
+        "m": "av",
+        "d": 30,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/",
+        "https://karvenu.co.il/hillulot/chodesh-av/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 2020
+    },
+    {
+      "id": "year-elul-1",
+      "person": {
+        "he": "רבי שמואל אבוהב ('דבר שמואל')",
+        "fr": "Rabbi Chmouel Aboab (Devar Chmouel)"
+      },
+      "h": {
+        "m": "elul",
+        "d": 1,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/",
+        "https://hiloulots.com/hiloulot/eloul"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-elul-2",
+      "person": {
+        "he": "רבי יצחק בר ששת ('ריב\"ש')",
+        "fr": "Rabbi Yitshak bar Chéchet (Rivach)"
+      },
+      "h": {
+        "m": "elul",
+        "d": 2,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/",
+        "https://karvenu.co.il/hillulot/chodesh-elul/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1408
+    },
+    {
+      "id": "year-elul-3",
+      "person": {
+        "he": "רבי אברהם צבי אייזנשטט ('פתחי תשובה')",
+        "fr": "Rabbi Avraham Tsvi Hirsch Eisenstadt (Pithé Techouva)"
+      },
+      "h": {
+        "m": "elul",
+        "d": 3,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-4",
+      "person": {
+        "he": "רבי מאיר שמחה הכהן מדווינסק ('אור שמח')",
+        "fr": "Rabbi Méir Simha HaCohen de Dvinsk (Or Sameah)"
+      },
+      "h": {
+        "m": "elul",
+        "d": 4,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/",
+        "https://karvenu.co.il/hillulot/chodesh-elul/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1926
+    },
+    {
+      "id": "year-elul-5",
+      "person": {
+        "he": "רבי משה אהרן פינטו",
+        "fr": "Rabbi Moché Aharon Pinto"
+      },
+      "h": {
+        "m": "elul",
+        "d": 5,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/",
+        "https://karvenu.co.il/hillulot/chodesh-elul/",
+        "https://hiloulots.com/hiloulot/eloul"
+      ],
+      "sourceCount": 3,
+      "annual": true
+    },
+    {
+      "id": "year-elul-6",
+      "person": {
+        "he": "רבי שמשון חיים נחמני ('זרע שמשון')",
+        "fr": "Rabbi Chimchon Haïm Nahmani (Zera Chimchon)"
+      },
+      "h": {
+        "m": "elul",
+        "d": 6,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-7",
+      "person": {
+        "he": "רבי ראובן מרגליות",
+        "fr": "Rabbi Reouven Margaliot"
+      },
+      "h": {
+        "m": "elul",
+        "d": 7,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/",
+        "https://karvenu.co.il/hillulot/chodesh-elul/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1971
+    },
+    {
+      "id": "year-elul-8",
+      "person": {
+        "he": "רבי יחיא עמר",
+        "fr": "Rabbi Yahya Amar"
+      },
+      "h": {
+        "m": "elul",
+        "d": 8,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-9",
+      "person": {
+        "he": "רבי צדוק הכהן מלובלין",
+        "fr": "Rabbi Tsadok HaCohen de Lublin"
+      },
+      "h": {
+        "m": "elul",
+        "d": 9,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/",
+        "https://karvenu.co.il/hillulot/chodesh-elul/",
+        "https://hiloulots.com/hiloulot/eloul"
+      ],
+      "sourceCount": 3,
+      "annual": true,
+      "deathYear": 1900
+    },
+    {
+      "id": "year-elul-10",
+      "person": {
+        "he": "רבי פנחס שפירא מקוריץ",
+        "fr": "Rabbi Pinhas Shapira de Koretz"
+      },
+      "h": {
+        "m": "elul",
+        "d": 10,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/",
+        "https://karvenu.co.il/hillulot/chodesh-elul/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1791
+    },
+    {
+      "id": "year-elul-11",
+      "person": {
+        "he": "רבי יוסף אלמליח",
+        "fr": "Rabbi Yossef Elmaleh"
+      },
+      "h": {
+        "m": "elul",
+        "d": 11,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-12",
+      "person": {
+        "he": "רבי שמחה בונים מפשיסחא",
+        "fr": "Rabbi Simha Bounim de Pshischa"
+      },
+      "h": {
+        "m": "elul",
+        "d": 12,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/",
+        "https://hiloulots.com/hiloulot/eloul"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-elul-13",
+      "person": {
+        "he": "רבי יוסף חיים ('בן איש חי')",
+        "fr": "Rabbi Yossef Haïm de Bagdad (Ben Ich Haï)"
+      },
+      "h": {
+        "m": "elul",
+        "d": 13,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-14",
+      "person": {
+        "he": "רבי יעקב מלול",
+        "fr": "Rabbi Yaakov Maloul"
+      },
+      "h": {
+        "m": "elul",
+        "d": 14,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-15",
+      "person": {
+        "he": "רבי משה אלאשקר (מהר\"ם אלשקר)",
+        "fr": "Rabbi Moché Alachkar"
+      },
+      "h": {
+        "m": "elul",
+        "d": 15,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-16",
+      "person": {
+        "he": "רבי דוד לעזיז דנינו",
+        "fr": "Rabbi David Laaziz Danino"
+      },
+      "h": {
+        "m": "elul",
+        "d": 16,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-17",
+      "person": {
+        "he": "רבי חיים שמואל הכהן קונורטי",
+        "fr": "Rabbi Haïm Chmouel HaCohen Conorti"
+      },
+      "h": {
+        "m": "elul",
+        "d": 17,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-18",
+      "person": {
+        "he": "רבי עבדאללה סומך",
+        "fr": "Rabbi Abdallah Somekh"
+      },
+      "h": {
+        "m": "elul",
+        "d": 18,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-19",
+      "person": {
+        "he": "רבי חיים בנבנישתי ('כנסת הגדולה')",
+        "fr": "Rabbi Haïm Benveniste (Knesset HaGuedola)"
+      },
+      "h": {
+        "m": "elul",
+        "d": 19,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-20",
+      "person": {
+        "he": "רבי יוסף שלמה כהנמן",
+        "fr": "Rabbi Yossef Chlomo Kahaneman"
+      },
+      "h": {
+        "m": "elul",
+        "d": 20,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/",
+        "https://karvenu.co.il/hillulot/chodesh-elul/"
+      ],
+      "sourceCount": 2,
+      "annual": true,
+      "deathYear": 1969
+    },
+    {
+      "id": "year-elul-21",
+      "person": {
+        "he": "רבי יהונתן אייבשיץ",
+        "fr": "Rabbi Yehonatan Eybeschütz"
+      },
+      "h": {
+        "m": "elul",
+        "d": 21,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/",
+        "https://hiloulots.com/hiloulot/eloul"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-elul-22",
+      "person": {
+        "he": "רבי אהרן אביחצירא",
+        "fr": "Rabbi Aharon Abouhatseira"
+      },
+      "h": {
+        "m": "elul",
+        "d": 22,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-23",
+      "person": {
+        "he": "רבי מאיר יהודה גץ",
+        "fr": "Rabbi Méir Yehouda Getz"
+      },
+      "h": {
+        "m": "elul",
+        "d": 23,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-24",
+      "person": {
+        "he": "רבי בן ציון מאיר חי עוזיאל",
+        "fr": "Rabbi Ben Tsion Méir Haï Uziel"
+      },
+      "h": {
+        "m": "elul",
+        "d": 24,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/",
+        "https://hiloulots.com/hiloulot/eloul"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-elul-25",
+      "person": {
+        "he": "רבי וידאל די טולוזא (הרב המגיד - 'מגיד משנה')",
+        "fr": "Rabbi Vidal de Tolosa (Maguid Michné)"
+      },
+      "h": {
+        "m": "elul",
+        "d": 25,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-26",
+      "person": {
+        "he": "רבי חיים פינטו (הראשון)",
+        "fr": "Rabbi Haïm Pinto (le premier)"
+      },
+      "h": {
+        "m": "elul",
+        "d": 26,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/",
+        "https://hiloulots.com/hiloulot/eloul"
+      ],
+      "sourceCount": 2,
+      "annual": true
+    },
+    {
+      "id": "year-elul-27",
+      "person": {
+        "he": "רבי נתן הכהן אדלר",
+        "fr": "Rabbi Nathan HaCohen Adler"
+      },
+      "h": {
+        "m": "elul",
+        "d": 27,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-28",
+      "person": {
+        "he": "רבי חיים יהודה לייב אויערבאך",
+        "fr": "Rabbi Haïm Yehouda Leib Auerbach"
+      },
+      "h": {
+        "m": "elul",
+        "d": 28,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-elul-29",
+      "person": {
+        "he": "רבי פרג' חלימי",
+        "fr": "Rabbi Faraj Halimi"
+      },
+      "h": {
+        "m": "elul",
+        "d": 29,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directory",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "sourceCount": 1,
+      "annual": true
+    },
+    {
+      "id": "year-adar1-30-graanboom",
+      "person": {
+        "he": "רבי אהרן משה יצחק גראנבום",
+        "fr": "Rabbi Aharon Moché Yitshak Graanboom"
+      },
+      "h": {
+        "m": "adar1",
+        "d": 30,
+        "k": "h"
+      },
+      "category": "rabbi",
+      "dateBasis": "directories",
+      "sources": [
+        "https://www.zadikim.net/yi/tzadikim/rabbi-yitzhak-graanboom-amsterdam",
+        "https://www.torahtots.com/timecapsule/thismonth/adar.htm",
+        "https://www.dbnl.org/tekst/molh003nieu06_01/molh003nieu06_01_0935.php"
+      ],
+      "description": {
+        "fr": "Rabbin à Amsterdam, auteur du Zera Yitshak ; le millésime du décès diffère selon les sources.",
+        "he": "רב באמסטרדם, מחבר זרע יצחק; המקורות חלוקים לגבי שנת הפטירה."
+      },
+      "annual": true,
+      "sourceCount": 2
+    },
+    {
+      "id": "year-nechama-leibowitz",
+      "person": {
+        "he": "נחמה ליבוביץ",
+        "fr": "Nechama Leibowitz"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 5,
+        "k": "y"
+      },
+      "category": "rabbi",
+      "dateBasis": "reported",
+      "sources": [
+        "https://voices.sefaria.org/sheets/160468",
+        "https://dbs.anumuseum.org.il/skn/e24563042"
+      ],
+      "description": {
+        "fr": "Enseignante et commentatrice du Tanakh, elle a renouvelé l'étude de la Torah par des questions et des comparaisons de commentaires.",
+        "he": "מורה ופרשנית תנ״ך שחידשה את לימוד המקרא באמצעות שאלות והשוואת פרשנויות."
+      },
+      "annual": true,
+      "deathYear": 1997
+    },
+    {
+      "id": "year-sara-schenirer",
+      "person": {
+        "he": "שרה שנירר",
+        "fr": "Sara Schenirer"
+      },
+      "h": {
+        "m": "adar1",
+        "d": 26,
+        "k": "y"
+      },
+      "category": "rabbi",
+      "dateBasis": "converted",
+      "sources": [
+        "https://sarasch.com/about/history"
+      ],
+      "description": {
+        "fr": "Fondatrice des écoles Beit Yaakov, pionnière de l’éducation juive des filles.",
+        "he": "מייסדת רשת בית יעקב וחלוצה בחינוך הבנות היהודיות."
+      },
+      "annual": true,
+      "died": "1935-03-01",
+      "deathYear": 1935
+    },
+    {
+      "id": "year-ruth-dayan",
+      "person": {
+        "he": "רות דיין",
+        "fr": "Ruth Dayan"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 23,
+        "k": "y"
+      },
+      "category": "israel",
+      "dateBasis": "converted",
+      "sources": [
+        "https://www.jpost.com/israel-news/ruth-dayan-fashion-icon-and-wife-of-moshe-dayan-passes-at-103-657969",
+        "https://www.timesofisrael.com/ruth-dayan-storied-social-activist-and-1st-wife-of-moshe-dayan-dead-at-103/amp/"
+      ],
+      "description": {
+        "fr": "Créatrice de Maskit et militante sociale qui a valorisé l’artisanat de communautés d’immigrants.",
+        "he": "מייסדת משכית ופעילה חברתית שטיפחה מלאכות יד של קהילות עולים."
+      },
+      "annual": true,
+      "died": "2021-02-05",
+      "deathYear": 2021
+    },
+    {
+      "id": "year-hannah-meisel",
+      "person": {
+        "he": "חנה מייזל שוחט",
+        "fr": "Hannah Meisel Shohat"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 13,
+        "k": "y"
+      },
+      "category": "israel",
+      "dateBasis": "converted",
+      "sources": [
+        "https://timelines.co.il/en/stories/hannah-meisel-shohat"
+      ],
+      "description": {
+        "fr": "Pionnière de la formation agricole des femmes dans le Yichouv.",
+        "he": "חלוצה בהכשרה חקלאית לנשים ביישוב."
+      },
+      "annual": true,
+      "died": "1972-03-28",
+      "deathYear": 1972
+    },
+    {
+      "id": "year-bible-sarah",
+      "person": {
+        "he": "שרה אמנו",
+        "fr": "Sarah"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 1,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "description": {
+        "fr": "Matriarche d’Israël. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "מארבע האמהות. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true,
+      "mergeInto": "ann-sarah"
+    },
+    {
+      "id": "year-bible-gedalia",
+      "person": {
+        "he": "גדליה בן אחיקם",
+        "fr": "Guédalia fils d’Ahikam"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 3,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "description": {
+        "fr": "Gouverneur de Juda après la destruction du Premier Temple ; le jeûne commémoratif suit la tradition. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "מושל יהודה לאחר חורבן בית ראשון; צום גדליה מנציח את מותו. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true
+    },
+    {
+      "id": "year-bible-naphtali",
+      "person": {
+        "he": "נפתלי בן יעקב",
+        "fr": "Naphtali"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 5,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "description": {
+        "fr": "Fils de Jacob et ancêtre de la tribu de Naphtali. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "בן יעקב ואבי שבט נפתלי. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true
+    },
+    {
+      "id": "year-bible-zebulun",
+      "person": {
+        "he": "זבולון בן יעקב",
+        "fr": "Zabulon"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 7,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "description": {
+        "fr": "Fils de Jacob et ancêtre de la tribu de Zabulon. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "בן יעקב ואבי שבט זבולון. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true
+    },
+    {
+      "id": "year-bible-jacob",
+      "person": {
+        "he": "יעקב אבינו",
+        "fr": "Jacob"
+      },
+      "h": {
+        "m": "tishrei",
+        "d": 15,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%A9%D7%A8%D7%99/"
+      ],
+      "description": {
+        "fr": "Patriarche, père des tribus d’Israël. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "מאבות האומה, אבי השבטים. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true,
+      "mergeInto": "ann-jacob"
+    },
+    {
+      "id": "year-bible-gad",
+      "person": {
+        "he": "גד בן יעקב",
+        "fr": "Gad"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 10,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%97%D7%A9%D7%95%D7%9F/"
+      ],
+      "description": {
+        "fr": "Fils de Jacob et ancêtre de la tribu de Gad. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "בן יעקב ואבי שבט גד. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true
+    },
+    {
+      "id": "year-bible-reuben",
+      "person": {
+        "he": "ראובן בן יעקב",
+        "fr": "Ruben"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 14,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%9B%D7%A1%D7%9C%D7%95/"
+      ],
+      "description": {
+        "fr": "Premier fils de Jacob. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "בכור בני יעקב. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true
+    },
+    {
+      "id": "year-bible-asher",
+      "person": {
+        "he": "אשר בן יעקב",
+        "fr": "Asher"
+      },
+      "h": {
+        "m": "shevat",
+        "d": 20,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A9%D7%91%D7%98/"
+      ],
+      "description": {
+        "fr": "Fils de Jacob et ancêtre de la tribu d’Asher. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "בן יעקב ואבי שבט אשר. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true
+    },
+    {
+      "id": "year-bible-nadav",
+      "person": {
+        "he": "נדב ואביהוא",
+        "fr": "Nadav et Avihou"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 1,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "description": {
+        "fr": "Fils d’Aaron ; leur mort est racontée en Lévitique 10. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "בני אהרן; מותם מתואר בויקרא י. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true
+    },
+    {
+      "id": "year-bible-abraham",
+      "person": {
+        "he": "אברהם אבינו",
+        "fr": "Abraham"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 14,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "description": {
+        "fr": "Patriarche d’Israël. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "מאבות האומה. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true,
+      "mergeInto": "ann-abraham"
+    },
+    {
+      "id": "year-bible-levi",
+      "person": {
+        "he": "לוי בן יעקב",
+        "fr": "Lévi"
+      },
+      "h": {
+        "m": "nisan",
+        "d": 16,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%A0%D7%99%D7%A1%D7%9F/"
+      ],
+      "description": {
+        "fr": "Fils de Jacob et ancêtre des Lévites. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "בן יעקב ואבי שבט לוי. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true
+    },
+    {
+      "id": "year-bible-eli",
+      "person": {
+        "he": "עלי הכהן",
+        "fr": "Éli le grand prêtre"
+      },
+      "h": {
+        "m": "iyar",
+        "d": 10,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%99%D7%99%D7%A8/"
+      ],
+      "description": {
+        "fr": "Prêtre à Silo, mentor du prophète Samuel. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "כהן בשילה ומורו של שמואל הנביא. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true
+    },
+    {
+      "id": "year-bible-joseph",
+      "person": {
+        "he": "יוסף הצדיק",
+        "fr": "Joseph"
+      },
+      "h": {
+        "m": "tamuz",
+        "d": 1,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%AA%D7%9E%D7%95%D7%96/"
+      ],
+      "description": {
+        "fr": "Fils de Jacob ; son histoire est racontée dans la Genèse. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "בן יעקב; סיפורו מתואר בספר בראשית. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true
+    },
+    {
+      "id": "year-bible-issachar",
+      "person": {
+        "he": "יששכר בן יעקב",
+        "fr": "Issachar"
+      },
+      "h": {
+        "m": "av",
+        "d": 10,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%91/"
+      ],
+      "description": {
+        "fr": "Fils de Jacob et ancêtre de la tribu d’Issachar. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "בן יעקב ואבי שבט יששכר. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true
+    },
+    {
+      "id": "year-bible-dan",
+      "person": {
+        "he": "דן בן יעקב",
+        "fr": "Dan"
+      },
+      "h": {
+        "m": "elul",
+        "d": 9,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "description": {
+        "fr": "Fils de Jacob et ancêtre de la tribu de Dan. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "בן יעקב ואבי שבט דן. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true
+    },
+    {
+      "id": "year-bible-saul",
+      "person": {
+        "he": "שאול המלך",
+        "fr": "Le roi Saül"
+      },
+      "h": {
+        "m": "elul",
+        "d": 28,
+        "k": "y"
+      },
+      "category": "bible",
+      "dateBasis": "tradition",
+      "sources": [
+        "https://hilulot.com/chodesh/%D7%90%D7%9C%D7%95%D7%9C/"
+      ],
+      "description": {
+        "fr": "Premier roi d’Israël selon le récit biblique. Date d'un répertoire de traditions, non établie par une preuve historique.",
+        "he": "מלך ישראל הראשון לפי המקרא. התאריך לפי לוח מסורתי, אינו עובדה היסטורית מוכחת."
+      },
+      "annual": true,
+      "mergeInto": "ann-saul"
+    },
+    {
+      "id": "year-haviva-reik",
+      "person": {
+        "he": "חביבה רייק",
+        "fr": "Haviva Reik"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 4,
+        "k": "y"
+      },
+      "category": "israel",
+      "dateBasis": "converted",
+      "sources": [
+        "https://wwv.yadvashem.org/yv/en/exhibitions/ready2print/pdf/jews-rescue-60-90.pdf#page=17"
+      ],
+      "description": {
+        "fr": "Parachutiste juive du Yichouv, engagée dans le sauvetage des Juifs de Slovaquie pendant la Shoah.",
+        "he": "צנחנית היישוב שפעלה להצלת יהודי סלובקיה בשואה."
+      },
+      "died": "1944-11-20",
+      "deathYear": 1944,
+      "annual": true
+    },
+    {
+      "id": "year-rachel-yanait",
+      "person": {
+        "he": "רחל ינאית בן־צבי",
+        "fr": "Rachel Yanait Ben-Zvi"
+      },
+      "h": {
+        "m": "cheshvan",
+        "d": 26,
+        "k": "y"
+      },
+      "category": "israel",
+      "dateBasis": "converted",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rachel_Yanait_Ben-Zvi"
+      ],
+      "description": {
+        "fr": "Éducatrice, écrivaine et militante du sionisme travailliste, lauréate du prix Israël en 1978.",
+        "he": "מחנכת, סופרת ופעילת ציונות העבודה, כלת פרס ישראל ב-1978."
+      },
+      "died": "1979-11-16",
+      "deathYear": 1979,
+      "annual": true
+    },
+    {
+      "id": "year-yehoshua-hankin",
+      "person": {
+        "he": "יהושע חנקין",
+        "fr": "Yehoshoua Hankin"
+      },
+      "h": {
+        "m": "kislev",
+        "d": 6,
+        "k": "y"
+      },
+      "category": "israel",
+      "dateBasis": "converted",
+      "sources": [
+        "https://www.jsmuseum.org/en/person/yehoshua-hankin/",
+        "https://entities.oclc.org/worldcat/entity/E39PBJtH6Kh3wqmCRGtGK6y8G3.html"
+      ],
+      "description": {
+        "fr": "Acteur important des acquisitions de terres du Yichouv, notamment dans la vallée de Jezréel.",
+        "he": "איש מרכזי ברכישת קרקעות ליישוב, ובפרט בעמק יזרעאל."
+      },
+      "died": "1945-11-11",
+      "deathYear": 1945,
+      "annual": true
+    },
+    {
+      "id": "year-rivka-guber",
+      "person": {
+        "he": "רבקה גובר",
+        "fr": "Rivka Guber"
+      },
+      "h": {
+        "m": "elul",
+        "d": 11,
+        "k": "y"
+      },
+      "category": "israel",
+      "dateBasis": "converted",
+      "sources": [
+        "https://www.jta.org/archive/rivka-guber-dead-at-79"
+      ],
+      "description": {
+        "fr": "Éducatrice et militante de l’intégration des nouveaux immigrants, appelée la mère des fils en Israël.",
+        "he": "מחנכת ופעילה לקליטת עולים, שנודעה בכינוי אם הבנים."
+      },
+      "died": "1981-09-10",
+      "deathYear": 1981,
+      "annual": true
+    }
+  ]
+}
