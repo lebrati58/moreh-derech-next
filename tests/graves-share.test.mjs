@@ -6,6 +6,7 @@ const read=p=>readFileSync(new URL('../public/'+p,import.meta.url),'utf8');
 const graves=JSON.parse(read('graves/graves.json'));
 const ctx={window:{},grIsFr:true};
 runInNewContext(read('graves/fr-names.js'),ctx);
+runInNewContext(read('graves/fr-content.js'),ctx);
 const script=read('map.html');
 const helpers=script.slice(script.indexOf('function grName(o)'),script.indexOf('/* hiloula : date'));
 runInNewContext(helpers,ctx);

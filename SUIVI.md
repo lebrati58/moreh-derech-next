@@ -1277,3 +1277,7 @@ Photo du sujet envoyée par Lionel (3 questions, une au choix, 5 courtes + 1 lon
 - Générateur optionnel de dates civiles CC0 Wikidata au déploiement, calendrier uniquement, sans localisation inventée. Les dates calculées sont à confirmer et ne constituent pas des Hiloulot attestées. Un échec réseau ne bloque pas le site.
 
 - Vérification supplémentaire : dissociation complète des données erronées de Rav Ovadia sur la fiche Sonnenfeld, distinction de Rav Avraham Yitshak Kook et de Rav Tsvi Yehouda Kook (avec sources et dates séparées).
+
+
+### 2026-12-30 — partage des tombes : localisation française
+- Notices courtes françaises pour les 173 fiches ayant déjà une notice ; notices sources préservées, rapprochements douteux signalés. Les noms de lieux, les cimetières, le calendrier, les fiches, les contrôles et la météo sont localisés ; le mode hébreu garde les données d’origine. Étiquettes géographiques françaises seulement lorsqu’une forme française est disponible ; fonds sans texte Google dans le partage français. Tests de régression et cache actualisés.

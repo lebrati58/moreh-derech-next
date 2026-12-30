@@ -26,5 +26,5 @@ test('both kinds of anniversary use the existing map and bilingual calendar',()=
  assert.match(cal,/o\.category==='bible'/);
  assert.match(cal,/365/);
  assert.match(cal,/Date non confirmée/);
- assert.match(cal,/Yahrzeit/);
+ assert.match(cal,/Anniversaire du décès/);
 });

@@ -29,7 +29,7 @@
   // ui (facultatif) : { btn, pan, onOpen(ouvert) } fournis par la page, sinon bouton posé dans la carte.
   function attach(map, tiles, opts, ui) {
     if (!window.L || !L.Control || !window.MDHeMap || !MDHeMap.tiles) return null;
-    opts = opts || {}; css();
+    opts = opts || {}; css(); var fr=opts.lang==='fr', typeLabel=fr?'Fond de carte':'סוג מפה', names=fr?{sat:'Satellite',gray:'Carte simple',relief:'Relief',google:'Google Maps',gsat:'Google satellite',gterrain:'Google relief'}:LABEL;
     var kind = MDHeMap.KINDS[opts.kind] ? opts.kind : 'sat', cur = tiles, gctl = null, btn, pan, box;
     if (ui && ui.btn && ui.pan) { btn = ui.btn; pan = ui.pan; }
     else {
@@ -40,10 +40,10 @@
       var Ctl = L.Control.extend({ onAdd: function () { return box; } });
       new Ctl({ position: 'topright' }).addTo(map);
     }
-    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'סוג מפה'); btn.title = 'סוג מפה';
-    pan.classList.add('md-bp-pan'); pan.hidden = true; pan.setAttribute('role', 'group'); pan.setAttribute('aria-label', 'סוג מפה');
-    pan.innerHTML = '<div class="md-bp-t">סוג מפה</div><div class="md-bp-grid">' + FREE.concat(GOOGLE).map(function (k) {
-      return '<button type="button" data-base="' + k + '" aria-pressed="false"' + (GTYPE[k] ? ' hidden' : '') + '><span>' + ICON[k] + '</span>' + LABEL[k] + '</button>';
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', typeLabel); btn.title = typeLabel;
+    pan.classList.add('md-bp-pan'); pan.hidden = true; pan.setAttribute('role', 'group'); pan.setAttribute('aria-label', typeLabel);
+    pan.innerHTML = '<div class="md-bp-t">' + typeLabel + '</div><div class="md-bp-grid">' + FREE.concat(GOOGLE).map(function (k) {
+      return '<button type="button" data-base="' + k + '" aria-pressed="false"' + (GTYPE[k] ? ' hidden' : '') + '><span>' + ICON[k] + '</span>' + names[k] + '</button>';
     }).join('') + '</div>';
     function current() { return gctl && gctl.isOn() ? GKIND[gctl.type()] : kind; }
     function paint() {
@@ -64,13 +64,13 @@
       paint();
     }
     btn.addEventListener('click', function (e) { e.stopPropagation(); open(pan.hidden); });
-    pan.addEventListener('click', function (e) { var b = e.target.closest('button[data-base]'); if (!b) return; btn.title = 'סוג מפה'; choose(b.getAttribute('data-base')); open(false); });
+    pan.addEventListener('click', function (e) { var b = e.target.closest('button[data-base]'); if (!b) return; btn.title = typeLabel; choose(b.getAttribute('data-base')); open(false); });
     map.on('click movestart', function () { open(false); });
     function outside(e) { if (!pan.hidden && !pan.contains(e.target) && !btn.contains(e.target)) open(false); }
     function esc(e) { if (e.key === 'Escape' && !pan.hidden) { open(false); btn.focus(); } }
     document.addEventListener('click', outside); document.addEventListener('keydown', esc);
     map.on('unload', function () { document.removeEventListener('click', outside); document.removeEventListener('keydown', esc); });
-    if (window.MDGMaps) gctl = MDGMaps.attach(map, {
+    if (!fr && window.MDGMaps) gctl = MDGMaps.attach(map, {
       getBase: function () { return cur; }, onChange: paint,
       isLight: function () { return !!opts.light || document.body.classList.contains('map-light'); },
       toast: function (t) { Array.prototype.forEach.call(pan.querySelectorAll('[data-base^=g]'), function (b) { b.title = t; }); btn.title = t; }

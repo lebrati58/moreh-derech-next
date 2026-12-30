@@ -2,7 +2,7 @@
 (function(){
 const q=new URLSearchParams(location.search),fr=q.get('lang')!=='he',lang=fr?'fr':'he',locale=fr?'fr-FR':'he-IL';
 document.documentElement.lang=lang;document.documentElement.dir=fr?'ltr':'rtl';
-const $=id=>document.getElementById(id),T=(a,b)=>fr?a:b;
+const $=id=>document.getElementById(id),T=(a,b)=>fr?a:b,F=window.MDGravesFrench;
 const M={tishrei:['Tichri','תשרי'],cheshvan:['Hechvan','חשוון'],kislev:['Kislev','כסלו'],tevet:['Tévet','טבת'],shevat:['Chevat','שבט'],adar:['Adar','אדר'],adar1:['Adar I','אדר א׳'],adar2:['Adar II','אדר ב׳'],nisan:['Nissan','ניסן'],iyar:['Iyar','אייר'],sivan:['Sivan','סיוון'],tamuz:['Tamouz','תמוז'],av:['Av','אב'],elul:['Eloul','אלול']};
 const kind={all:T('Toutes','הכול'),bible:T('📜 Bible','📜 תנ״ך'),rabbi:T('🕯️ Sages et rabbins','🕯️ חכמים ורבנים'),israel:T('🇮🇱 Israël et histoire juive','🇮🇱 ישראל והיסטוריה יהודית')};
 const hf=new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),cf=new Intl.DateTimeFormat(locale,{dateStyle:'full',timeZone:'UTC'});
@@ -13,25 +13,25 @@ const dayms=86400000,today=israelToday();let active=today,category='all',all=fal
 const iso=x=>new Date(x).toISOString().slice(0,10);
 function hebnum(d){const small=['','א','ב','ג','ד','ה','ו','ז','ח','ט'];return d===15?'טו':d===16?'טז':(d>=30?'ל':d>=20?'כ':d>=10?'י':'')+small[d%10];}
 function match(h,x){return !!h&&h.d===x.d&&(h.m===x.m||h.m==='adar'&&x.m==='adar2'||x.m==='adar'&&(h.m==='adar1'||h.m==='adar2'));}
-function label(h){return h?fr?h.d+' '+(M[h.m]||[h.m])[0]:h.he||hebnum(h.d)+' '+(M[h.m]||['',h.m])[1]:T('Date non confirmée','תאריך לא אומת');}
+function label(h){return h?fr?h.d+' '+(M[h.m]||['Mois non confirmé'])[0]:h.he||hebnum(h.d)+' '+(M[h.m]||['',h.m])[1]:T('Date non confirmée','תאריך לא אומת');}
 function elem(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;}
 function link(label,url,external){const a=elem('a',label);a.href=url;if(external){a.target='_blank';a.rel='noopener';}return a;}
 function short(n){return String(n||'').replace(/^(?:Tombe de |Tombe du |Tombe d[’']|Tombe des |Tombes de |קברי? |ציון )/,'');}
 function normalize(s){return String(s||'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');}
 function sources(o){if(o.sources?.length)return o.sources;if(o.who)return ['https://www.wikidata.org/wiki/'+o.who];if(o.wp){const a=/^(\w+):(.+)$/.exec(o.wp);if(a)return ['https://'+a[1]+'.wikipedia.org/wiki/'+encodeURIComponent(a[2])];}return [];}
-function format(o,isMap){const n=o.n||{},p=o.person||{he:short(o.bio?.t||n.he||n.name),fr:short(window.MDGravesFR?.[o.id]||n.fr||n.en||n.he||n.name)};
- return {...o,person:p,mapId:isMap?o.id:o.mapId,category:o.category||(o.h?.k==='h'?'rabbi':'israel'),sources:sources(o)};}
+function format(o,isMap){const n=o.n||{},p=o.person||{he:short(o.bio?.t||n.he||n.name),fr:short(F.name(o))};
+ return {...o,person:{...p,fr:short(F.first(p.fr,F.name(o))||'Nom français non renseigné')},mapId:isMap?o.id:o.mapId,category:o.category||(o.h?.k==='h'?'rabbi':'israel'),sources:sources(o)};}
 function credit(o){if(!o.h)return T('Date non confirmée','תאריך לא אומת');if(o.dateBasis==='scripture')return T('Date donnée dans le texte biblique','תאריך מפורש במקרא');if(o.dateBasis==='tradition'||o.category==='bible')return T('Date selon la tradition','תאריך לפי המסורת');if(o.dateBasis==='wikidata')return T('Wikidata : date civile convertie, à confirmer','ויקינתונים: תאריך לועזי מומר, לאימות');if(o.dateBasis==='converted'||o.h.auto)return T('Date civile convertie ; heure du décès non vérifiée','תאריך לועזי מומר; שעת הפטירה לא אומתה');return T('Date rapportée par les sources','תאריך לפי המקורות');}
 function mapurl(id){return '../map.html?focus=graves&lang='+lang+'&mode=guided'+(id?'#p='+encodeURIComponent('gr:'+id):'');}
-function card(o){const c=elem('article',null,'card');c.append(elem('div',o.category==='bible'?kind.bible:o.category==='rabbi'?kind.rabbi:kind.israel,'type'),elem('h3',o.person[lang]||o.person.he||o.person.fr));
- if(fr&&o.person.he)c.append(elem('div',o.person.he,'person-he'));
- const k=o.h?.k==='h'?T('Hiloula','הילולא'):o.h?T('Yahrzeit','יום זיכרון'):T('Date inconnue','תאריך לא ידוע');
+function card(o){const c=elem('article',null,'card');c.append(elem('div',o.category==='bible'?kind.bible:o.category==='rabbi'?kind.rabbi:kind.israel,'type'),elem('h3',fr?o.person.fr:(o.person.he||o.person.fr)));
+ // The Hebrew name remains searchable, but never appears in the French view.
+ const k=o.h?.k==='h'?T('Hiloula','הילולא'):o.h?T('Anniversaire du décès','יום זיכרון'):T('Date inconnue','תאריך לא ידוע');
  c.append(elem('p',k+' · '+label(o.h),'date-tag'),elem('small',credit(o)));
- if(o.description?.[lang])c.append(elem('p',o.description[lang]));
- if(o.died)c.append(elem('p',T('Décès civil : ','פטירה לועזית: ')+o.died,'muted'));
- if(o.at)c.append(elem('p',T('Sépulture : ','מקום קבורה: ')+(fr&&o.atFr||o.at)+' · '+T('repère du cimetière','סימון בית העלמין'),'muted'));
+ const description=fr?F.biography(o):o.description?.he;if(description)c.append(elem('p',description));
+ if(o.died&&(!fr||F.civil(o.died)))c.append(elem('p',T('Décès civil : ','פטירה לועזית: ')+(fr?F.civil(o.died):o.died),'muted'));
+ if(o.at)c.append(elem('p',T('Sépulture : ','מקום קבורה: ')+(fr?F.location(o):o.at)+' · '+T('repère du cimetière','סימון בית העלמין'),'muted'));
  const l=elem('div',null,'links');if(o.mapId)l.append(link(T('📍 Voir sur la carte','📍 במפה'),mapurl(o.mapId)));o.sources.slice(0,4).forEach((s,i)=>{if(/^https:\/\//.test(s))l.append(link(T('Source','מקור')+' '+(i+1)+' ↗',s,true));});if(l.childNodes.length)c.append(l);return c;}
-function render(){const d=hdate(active);$('hebrew').textContent=fr?d.d+' '+(M[d.m]||[d.m])[0]+' '+d.y:hebnum(d.d)+' '+(M[d.m]||['',d.m])[1]+' '+d.y;$('civil').textContent=cf.format(new Date(active));$('dateInput').value=iso(active);$('dayLabel').textContent=active===today?T('Aujourd’hui','היום'):T('Jour sélectionné','יום נבחר');
+function render(){const d=hdate(active);$('hebrew').textContent=fr?d.d+' '+(M[d.m]||['Mois non confirmé'])[0]+' '+d.y:hebnum(d.d)+' '+(M[d.m]||['',d.m])[1]+' '+d.y;$('civil').textContent=cf.format(new Date(active));$('dateInput').value=iso(active);$('dayLabel').textContent=active===today?T('Aujourd’hui','היום'):T('Jour sélectionné','יום נבחר');
  const month=(M[d.m]||[])[1]||'אדר',slug=hebnum(d.d)+'-'+(d.m==='adar1'||d.m==='adar2'?'אדר':month==='חשוון'?'חשון':month==='סיוון'?'סיון':month);
  $('daySource').href='https://hilulot.com/yom/'+encodeURIComponent(slug)+'/';$('daySource').textContent=T('Voir le répertoire hébreu du jour ↗','לוח ההילולות היומי ↗');$('external').hidden=all;
  if(!ready)return;const search=normalize($('search').value.trim());
@@ -41,7 +41,7 @@ function render(){const d=hdate(active);$('hebrew').textContent=fr?d.d+' '+(M[d.
  if(!sorted.length)$('results').append(elem('div',all||search?T('Aucun résultat pour ces filtres.','אין תוצאות לפי הסינון.'):T('Aucune personnalité renseignée localement pour cette date. Consulte le répertoire quotidien ci-dessous ; aucune date ne sera inventée.','לא נמצאה דמות במאגר המקומי לתאריך זה. ניתן לבדוק בלוח היומי למטה.'),'empty'));else sorted.forEach(o=>$('results').append(card(o)));
 }
 let coverage=0;
-$('mapLink').textContent=T('← Carte des tombes','→ מפת הקברים');$('mapLink').href=mapurl();$('lang').textContent=fr?'עברית':'Français';$('lang').onclick=()=>{location.search='?lang='+(fr?'he':'fr')+'&date='+iso(active);};
+$('mapLink').textContent=T('← Carte des tombes','→ מפת הקברים');$('mapLink').href=mapurl();$('lang').textContent=fr?'Hébreu':'Français';$('lang').onclick=()=>{location.search='?lang='+(fr?'he':'fr')+'&date='+iso(active);};
 $('share').textContent=T('Partager','שיתוף');$('share').onclick=async()=>{const url=location.origin+location.pathname+'?lang='+lang+(active!==today?'&date='+iso(active):'');try{if(navigator.share)await navigator.share({title:document.title,url});else{await navigator.clipboard.writeText(url);$('share').textContent=T('Lien copié','הקישור הועתק');}}catch(e){if(e.name!=='AbortError')prompt(T('Copie ce lien','העתק את הקישור'),url);}};
 $('title').textContent=T('Hiloulot et anniversaires','הילולות וימי זיכרון');document.title=$('title').textContent+' · Moré Derekh';$('intro').textContent=T('Sages, personnages bibliques et personnalités qui ont marqué Israël. Les dates sont hébraïques.','חכמים, דמויות מן התנ״ך ואישים בתולדות ישראל. התאריכים לפי הלוח העברי.');
 $('prev').textContent=T('‹ Veille','אתמול ‹');$('next').textContent=T('Suivant ›','› מחר');$('today').textContent=T('Aujourd’hui','היום');$('prev').onclick=()=>{active-=dayms;all=false;$('all').setAttribute('aria-pressed','false');$('search').value='';render();};$('next').onclick=()=>{active+=dayms;all=false;$('all').setAttribute('aria-pressed','false');$('search').value='';render();};$('today').onclick=()=>{active=today;all=false;$('all').setAttribute('aria-pressed','false');$('search').value='';render();};

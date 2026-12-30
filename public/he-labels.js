@@ -62,14 +62,15 @@
     css();
     if (!map.getPane('mdHeLabels')) { var pane = map.createPane('mdHeLabels'); pane.style.zIndex = 450; pane.style.pointerEvents = 'none'; }
     if (opts && opts.light) map.getContainer().classList.add('md-hl-light');
-    var group = L.layerGroup().addTo(map), shown = {};
+    var group = L.layerGroup().addTo(map), shown = {}, fr=opts&&opts.lang==='fr', french=null;
     function draw() {
       if (!data || !map._loaded) return;
-      var want = pick(map, data), keep = {};
+      if(fr&&!french){var names=window.MDGravesFrench&&window.MDGravesFrench.L||{};french=data.filter(function(p){return Object.prototype.hasOwnProperty.call(names,p[2]);}).map(function(p){return [p[0],p[1],names[p[2]],p[3]];});}
+      var want = pick(map, fr?french:data), keep = {};
       want.forEach(function (x) {
         var id = x.p[0] + ',' + x.p[1] + ',' + x.fs; keep[id] = 1;
         if (shown[id]) return;
-        var el = document.createElement('div'); el.className = 'md-hl r' + x.p[3]; el.style.fontSize = x.fs + 'px'; el.style.width = x.w + 'px'; el.style.paddingTop = '4px'; el.textContent = x.p[2];
+        var el = document.createElement('div'); el.className = 'md-hl r' + x.p[3]; if(fr)el.style.direction='ltr'; el.style.fontSize = x.fs + 'px'; el.style.width = x.w + 'px'; el.style.paddingTop = '4px'; el.textContent = x.p[2];
         shown[id] = L.marker([x.p[0], x.p[1]], { pane: 'mdHeLabels', interactive: false, keyboard: false, icon: L.divIcon({ html: el.outerHTML, className: '', iconSize: [x.w, x.h] }) }).addTo(group);
       });
       Object.keys(shown).forEach(function (id) { if (!keep[id]) { group.removeLayer(shown[id]); delete shown[id]; } });
